@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_saft_import.saft_import_template" t-inherit="account_base_import.accountImportTemplate" t-inherit-mode="extension">
+        <xpath position="inside" expr="//div[hasclass('saft-import')]">
+            <t t-if="this.saftState.available">
+                <section class="o_import_section o_saft_import_section">
+                    <h2>SAF-T</h2>
+                    <p>Many accounting systems export SAF-T audit files. Use SAF-T Import to load accounts and journal history into this database; imported entries stay in draft.</p>
+                    <button type="button" class="btn btn-primary o_import_primary" t-on-click="() => this.onImportSaft()">Import SAF-T</button>
+                </section>
+            </t>
+        </xpath>
+    </t>
+</templates>

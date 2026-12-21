@@ -1,0 +1,86 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="account_intrastat_code_view_search" model="ir.ui.view">
+        <field name="name" eval="'account.intrastat.code.search'"/>
+        <field name="model" eval="'account.intrastat.code'"/>
+        <field name="arch" type="xml">
+            <search string="Intrastat Codes">
+                <field filter_domain="[('code', 'ilike', self)]" name="code"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="country_id"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <separator/>
+                <filter name="group_type" string="By type" context="{'group_by': 'type'}"/>
+                <filter name="group_country" string="By country" context="{'group_by': 'country_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="account_intrastat_code_view_list" model="ir.ui.view">
+        <field name="name" eval="'account.intrastat.code.list'"/>
+        <field name="model" eval="'account.intrastat.code'"/>
+        <field name="arch" type="xml">
+            <list string="Intrastat Codes" expand="1" multi_edit="1">
+                <field name="code"/>
+                <field name="name" string="Description"/>
+                <field name="supplementary_unit" string="Supplementary Unit"/>
+                <field name="type" optional="hide"/>
+                <field name="country_id" optional="hide"/>
+                <field name="description" optional="hide"/>
+                <field optional="hide" name="start_date"/>
+                <field optional="hide" name="expiry_date"/>
+                <field name="active" optional="hide" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="account_intrastat_code_view_form" model="ir.ui.view">
+        <field name="name" eval="'account.intrastat.code.form'"/>
+        <field name="model" eval="'account.intrastat.code'"/>
+        <field name="arch" type="xml">
+            <form name="intrastat_code_form" string="Intrastat Code">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="type"/>
+                        </group>
+                        <group>
+                            <field name="country_id"/>
+                            <field name="supplementary_unit" string="Supplementary Unit"/>
+                            <field name="start_date"/>
+                            <field name="expiry_date"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="account_intrastat_code_view_pivot" model="ir.ui.view">
+        <field name="name">account.intrastat.code.pivot</field>
+        <field name="model" eval="'account.intrastat.code'"/>
+        <field name="arch" type="xml">
+            <pivot string="Intrastat Codes">
+                <field type="row" name="type"/>
+                <field name="country_id" type="row"/>
+                <field name="supplementary_unit" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_report_intrastat_code_tree">
+        <field name="name">Intrastat Codes</field>
+        <field name="res_model" eval="'account.intrastat.code'"/>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="search_view_id" ref="account_intrastat_code_view_search"/>
+        <field name="context" eval="{'search_default_active': 1, 'search_default_group_type': 1}"/>
+    </record>
+    <menuitem id="menu_action_intrastat_codes"
+        name="Intrastat Codes"
+        parent="account.account_account_menu"
+        action="action_report_intrastat_code_tree"
+        sequence="15"
+        groups="account.group_account_readonly,account.group_account_invoice,account.group_account_manager"/>
+</odoo>

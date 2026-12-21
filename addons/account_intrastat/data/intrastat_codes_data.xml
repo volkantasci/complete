@@ -1,0 +1,413 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+    <record id="intrastat_commodity_01012100" model="account.intrastat.code">
+        <field name="code" eval="'01012100'"/>
+        <field name="name" eval="'Pure-bred breeding horses'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01012910" model="account.intrastat.code">
+        <field name="code" eval="'01012910'"/>
+        <field name="name" eval="'Horses for slaughter'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01012990" model="account.intrastat.code">
+        <field name="code" eval="'01012990'"/>
+        <field name="name" eval="'Other live horses'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01013000" model="account.intrastat.code">
+        <field name="code" eval="'01013000'"/>
+        <field name="name" eval="'Live asses'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01019000" model="account.intrastat.code">
+        <field name="code" eval="'01019000'"/>
+        <field name="name" eval="'Live mules and hinnies'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022110" model="account.intrastat.code">
+        <field name="code" eval="'01022110'"/>
+        <field name="name" eval="'Pure-bred breeding heifers'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022130" model="account.intrastat.code">
+        <field name="code" eval="'01022130'"/>
+        <field name="name" eval="'Pure-bred breeding cows'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022190" model="account.intrastat.code">
+        <field name="code" eval="'01022190'"/>
+        <field name="name" eval="'Other pure-bred breeding cattle'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022905" model="account.intrastat.code">
+        <field name="code" eval="'01022905'"/>
+        <field name="name" eval="'Live cattle of the sub-genus Bibos or Poephagus'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022910" model="account.intrastat.code">
+        <field name="code" eval="'01022910'"/>
+        <field name="name" eval="'Live cattle weighing not more than 80 kg'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022921" model="account.intrastat.code">
+        <field name="code" eval="'01022921'"/>
+        <field name="name" eval="'Cattle weighing more than 80 kg but not more than 160 kg, for slaughter'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022929" model="account.intrastat.code">
+        <field name="code" eval="'01022929'"/>
+        <field name="name" eval="'Other live cattle weighing more than 80 kg but not more than 160 kg'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022941" model="account.intrastat.code">
+        <field name="code" eval="'01022941'"/>
+        <field name="name" eval="'Cattle weighing more than 160 kg but not more than 300 kg, for slaughter'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022949" model="account.intrastat.code">
+        <field name="code" eval="'01022949'"/>
+        <field name="name" eval="'Other live cattle weighing more than 160 kg but not more than 300 kg'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022951" model="account.intrastat.code">
+        <field name="code" eval="'01022951'"/>
+        <field name="name" eval="'Heifers weighing more than 300 kg, for slaughter'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022959" model="account.intrastat.code">
+        <field name="code" eval="'01022959'"/>
+        <field name="name" eval="'Other live heifers weighing more than 300 kg'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022961" model="account.intrastat.code">
+        <field name="code" eval="'01022961'"/>
+        <field name="name" eval="'Cows weighing more than 300 kg, for slaughter'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_01022969" model="account.intrastat.code">
+        <field name="code" eval="'01022969'"/>
+        <field name="name" eval="'Other live cows weighing more than 300 kg'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_84811005" model="account.intrastat.code">
+        <field name="code" eval="'84811005'"/>
+        <field name="name" eval="'Pressure-reducing valves of cast iron or steel'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_85011010" model="account.intrastat.code">
+        <field name="code" eval="'85011010'"/>
+        <field name="name" eval="'Synchronous electric motors of an output not exceeding 75 W'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_85011090" model="account.intrastat.code">
+        <field name="code" eval="'85011090'"/>
+        <field name="name" eval="'Other electric motors of an output not exceeding 37.5 W'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_90261021" model="account.intrastat.code">
+        <field name="code" eval="'90261021'"/>
+        <field name="name" eval="'Instruments for measuring or checking the flow of liquids'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_90261029" model="account.intrastat.code">
+        <field name="code" eval="'90261029'"/>
+        <field name="name" eval="'Other flow meters'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_90262020" model="account.intrastat.code">
+        <field name="code" eval="'90262020'"/>
+        <field name="name" eval="'Instruments for measuring or checking pressure'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_85437090" model="account.intrastat.code">
+        <field name="code" eval="'85437090'"/>
+        <field name="name" eval="'Other electrical machines and apparatus'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_84715000" model="account.intrastat.code">
+        <field name="code" eval="'84715000'"/>
+        <field name="name" eval="'Processing units other than those of subheadings 8471 41 or 8471 49'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_commodity_85235100" model="account.intrastat.code">
+        <field name="code" eval="'85235100'"/>
+        <field name="name" eval="'Solid-state non-volatile storage devices'"/>
+        <field name="type" eval="'commodity'"/>
+        <field name="supplementary_unit" eval="'p/st'"/>
+    </record>
+    <record id="intrastat_transport_1" model="account.intrastat.code">
+        <field name="code" eval="'1'"/>
+        <field name="name" eval="'Sea transport'"/>
+        <field name="type" eval="'transport'"/>
+    </record>
+    <record id="intrastat_transport_2" model="account.intrastat.code">
+        <field name="code" eval="'2'"/>
+        <field name="name" eval="'Rail transport'"/>
+        <field name="type" eval="'transport'"/>
+    </record>
+    <record id="intrastat_transport_3" model="account.intrastat.code">
+        <field name="code" eval="'3'"/>
+        <field name="name" eval="'Road transport'"/>
+        <field name="type" eval="'transport'"/>
+    </record>
+    <record id="intrastat_transport_4" model="account.intrastat.code">
+        <field name="code" eval="'4'"/>
+        <field name="name" eval="'Air transport'"/>
+        <field name="type" eval="'transport'"/>
+    </record>
+    <record id="intrastat_transport_5" model="account.intrastat.code">
+        <field name="code" eval="'5'"/>
+        <field name="name" eval="'Postal and courier transport'"/>
+        <field name="type" eval="'transport'"/>
+    </record>
+    <record id="intrastat_transport_7" model="account.intrastat.code">
+        <field name="code" eval="'7'"/>
+        <field name="name" eval="'Fixed transport installations'"/>
+        <field name="type" eval="'transport'"/>
+    </record>
+    <record id="intrastat_transport_8" model="account.intrastat.code">
+        <field name="code" eval="'8'"/>
+        <field name="name" eval="'Inland waterway transport'"/>
+        <field name="type" eval="'transport'"/>
+    </record>
+    <record id="intrastat_transport_9" model="account.intrastat.code">
+        <field name="code" eval="'9'"/>
+        <field name="name" eval="'Own propulsion'"/>
+        <field name="type" eval="'transport'"/>
+    </record>
+    <record id="intrastat_transaction_11" model="account.intrastat.code">
+        <field name="code" eval="'11'"/>
+        <field name="name" eval="'Outright purchase or sale'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_21" model="account.intrastat.code">
+        <field name="code" eval="'21'"/>
+        <field name="name" eval="'Return of goods'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_22" model="account.intrastat.code">
+        <field name="code" eval="'22'"/>
+        <field name="name" eval="'Replacement for returned goods'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_23" model="account.intrastat.code">
+        <field name="code" eval="'23'"/>
+        <field name="name" eval="'Replacement for damaged goods'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_31" model="account.intrastat.code">
+        <field name="code" eval="'31'"/>
+        <field name="name" eval="'Goods for processing under contract'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_32" model="account.intrastat.code">
+        <field name="code" eval="'32'"/>
+        <field name="name" eval="'Goods after processing under contract'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_33" model="account.intrastat.code">
+        <field name="code" eval="'33'"/>
+        <field name="name" eval="'Goods for repair'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_34" model="account.intrastat.code">
+        <field name="code" eval="'34'"/>
+        <field name="name" eval="'Goods after repair'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_41" model="account.intrastat.code">
+        <field name="code" eval="'41'"/>
+        <field name="name" eval="'Goods for construction or civil engineering'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_42" model="account.intrastat.code">
+        <field name="code" eval="'42'"/>
+        <field name="name" eval="'Goods for construction with installation'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_51" model="account.intrastat.code">
+        <field name="code" eval="'51'"/>
+        <field name="name" eval="'Goods in financial leasing'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_52" model="account.intrastat.code">
+        <field name="code" eval="'52'"/>
+        <field name="name" eval="'Goods in operational leasing'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_61" model="account.intrastat.code">
+        <field name="code" eval="'61'"/>
+        <field name="name" eval="'Goods for stock management or consignment'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_62" model="account.intrastat.code">
+        <field name="code" eval="'62'"/>
+        <field name="name" eval="'Goods for sale on approval or consignment'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_71" model="account.intrastat.code">
+        <field name="code" eval="'71'"/>
+        <field name="name" eval="'Goods supplied for military use'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_72" model="account.intrastat.code">
+        <field name="code" eval="'72'"/>
+        <field name="name" eval="'Goods supplied for aid programmes'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_81" model="account.intrastat.code">
+        <field name="code" eval="'81'"/>
+        <field name="name" eval="'Goods for sampling'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_82" model="account.intrastat.code">
+        <field name="code" eval="'82'"/>
+        <field name="name" eval="'Promotional goods'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_91" model="account.intrastat.code">
+        <field name="code" eval="'91'"/>
+        <field name="name" eval="'Goods for own use'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_92" model="account.intrastat.code">
+        <field name="code" eval="'92'"/>
+        <field name="name" eval="'Goods for other purposes'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_transaction_99" model="account.intrastat.code">
+        <field name="code" eval="'99'"/>
+        <field name="name" eval="'Other transactions'"/>
+        <field name="type" eval="'transaction'"/>
+    </record>
+    <record id="intrastat_service_S410" model="account.intrastat.code">
+        <field name="code" eval="'S410'"/>
+        <field name="name" eval="'Road freight transport services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S420" model="account.intrastat.code">
+        <field name="code" eval="'S420'"/>
+        <field name="name" eval="'Sea and coastal freight transport services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S430" model="account.intrastat.code">
+        <field name="code" eval="'S430'"/>
+        <field name="name" eval="'Air freight transport services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S440" model="account.intrastat.code">
+        <field name="code" eval="'S440'"/>
+        <field name="name" eval="'Postal and courier services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S450" model="account.intrastat.code">
+        <field name="code" eval="'S450'"/>
+        <field name="name" eval="'Transport support services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S460" model="account.intrastat.code">
+        <field name="code" eval="'S460'"/>
+        <field name="name" eval="'Inland waterway transport services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S470" model="account.intrastat.code">
+        <field name="code" eval="'S470'"/>
+        <field name="name" eval="'Telecommunications services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S480" model="account.intrastat.code">
+        <field name="code" eval="'S480'"/>
+        <field name="name" eval="'Computer and information services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S490" model="account.intrastat.code">
+        <field name="code" eval="'S490'"/>
+        <field name="name" eval="'Management consulting services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S500" model="account.intrastat.code">
+        <field name="code" eval="'S500'"/>
+        <field name="name" eval="'Advertising and market research services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S510" model="account.intrastat.code">
+        <field name="code" eval="'S510'"/>
+        <field name="name" eval="'Architectural and engineering services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S520" model="account.intrastat.code">
+        <field name="code" eval="'S520'"/>
+        <field name="name" eval="'Legal and accounting services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S530" model="account.intrastat.code">
+        <field name="code" eval="'S530'"/>
+        <field name="name" eval="'Financial and insurance services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S540" model="account.intrastat.code">
+        <field name="code" eval="'S540'"/>
+        <field name="name" eval="'Royalties and licence fees'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S550" model="account.intrastat.code">
+        <field name="code" eval="'S550'"/>
+        <field name="name" eval="'Research and development services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S560" model="account.intrastat.code">
+        <field name="code" eval="'S560'"/>
+        <field name="name" eval="'Employment services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S570" model="account.intrastat.code">
+        <field name="code" eval="'S570'"/>
+        <field name="name" eval="'Security and investigation services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S580" model="account.intrastat.code">
+        <field name="code" eval="'S580'"/>
+        <field name="name" eval="'Packaging and waste treatment services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S590" model="account.intrastat.code">
+        <field name="code" eval="'S590'"/>
+        <field name="name" eval="'Maintenance and repair services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    <record id="intrastat_service_S600" model="account.intrastat.code">
+        <field name="code" eval="'S600'"/>
+        <field name="name" eval="'Other business services'"/>
+        <field name="type" eval="'service'"/>
+    </record>
+    </data>
+</odoo>

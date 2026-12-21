@@ -1,0 +1,156 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_account_import_guide {
+    background: var(--o-view-background-color, #ffffff);
+    min-height: 100%;
+    padding: 24px 16px 48px;
+    color: var(--o-main-text-color, #212529);
+}
+
+.o_import_guide_content {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.o_import_guide_content h1 {
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.o_import_guide_subtitle {
+    color: var(--o-muted-color, #6c757d);
+    margin-bottom: 32px;
+}
+
+.o_import_section h2 {
+    font-size: 20px;
+    font-weight: 400;
+    margin: 24px 0 8px;
+}
+
+.o_import_section > p {
+    color: var(--o-main-text-color, #212529);
+    margin-bottom: 20px;
+}
+
+.o_import_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 64px;
+    row-gap: 28px;
+    align-items: start;
+}
+
+.o_import_card {
+    min-width: 0;
+}
+
+.o_import_grid .o_import_card:nth-child(2),
+.o_import_grid .o_import_card:nth-child(4) {
+    padding-left: 32px;
+    border-left: 1px solid var(--o-border-color, #dee2e6);
+}
+
+.o_import_card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.o_import_card p {
+    margin-bottom: 12px;
+}
+
+.o_import_actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.o_import_template_link,
+.o_import_review_link {
+    color: var(--o-enterprise-primary-color, #017e84);
+    text-decoration: none;
+}
+
+.o_import_template_link:hover,
+.o_import_review_link:hover {
+    text-decoration: underline;
+}
+
+.o_import_primary {
+    background-color: var(--o-brand-primary, #714b67);
+    border-color: var(--o-brand-primary, #714b67);
+}
+
+.o_import_guide_tip {
+    margin-top: 28px;
+    font-size: 12.5px;
+}
+
+.o_saft_import_section {
+    margin-bottom: 24px;
+}
+
+.o_saft_import_upload .o_form_binary_form {
+    width: 100%;
+}
+
+.o_account_import_summary {
+    max-width: 100%;
+}
+
+.o_import_summary_list {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 16px 0 0;
+}
+
+.o_import_summary_list li {
+    margin-bottom: 6px;
+}
+
+.o_import_summary_link {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: var(--o-enterprise-primary-color, #017e84);
+    text-align: left;
+    cursor: pointer;
+}
+
+.o_import_summary_link:hover {
+    text-decoration: underline;
+}
+
+.o_import_settings_link {
+    color: var(--o-enterprise-primary-color, #017e84);
+}
+
+@media (max-width: 767.98px) {
+    .o_account_import_guide {
+        padding: 16px 12px 32px;
+    }
+    .o_import_guide_content h1 {
+        font-size: 26px;
+    }
+    .o_import_grid {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+        row-gap: 24px;
+    }
+    .o_import_grid .o_import_card:nth-child(2),
+    .o_import_grid .o_import_card:nth-child(4) {
+        padding-left: 0;
+        border-left: 0;
+    }
+    .o_import_actions {
+        gap: 8px;
+    }
+    .o_import_card .btn {
+        white-space: normal;
+    }
+}

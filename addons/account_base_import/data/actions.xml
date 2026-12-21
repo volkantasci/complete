@@ -1,0 +1,45 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.client" id="action_open_import_guide">
+        <field name="name" eval="'Accounting Import Guide'"/>
+        <field name="tag" eval="'account_import_guide'"/>
+        <field name="path" eval="'account-import-guide'"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_open_coa_setup">
+        <field name="name" eval="'Chart of Accounts'"/>
+        <field name="res_model" eval="'account.account'"/>
+        <field name="view_mode" eval="'list,form'"/>
+        <field name="view_id" ref="account.view_account_list"/>
+    </record>
+    <record model="ir.actions.client" id="action_partner_import">
+        <field name="name" eval="'Import Contacts'"/>
+        <field name="tag" eval="'account_import_action'"/>
+        <field eval="{'model': 'res.partner'}" name="params"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_import">
+        <field name="name" eval="'Import Chart of Accounts'"/>
+        <field name="tag" eval="'account_import_action'"/>
+        <field eval="{'model': 'account.account'}" name="params"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_move_line_import">
+        <field name="name" eval="'Import Journal Items'"/>
+        <field name="tag" eval="'account_import_action'"/>
+        <field eval="{'model': 'account.move.line'}" name="params"/>
+    </record>
+    <record model="ir.actions.client" id="action_asset_import">
+        <field name="name" eval="'Import Assets'"/>
+        <field name="tag" eval="'account_import_action'"/>
+        <field eval="{'model': 'account.asset'}" name="params"/>
+    </record>
+    <record model="ir.actions.client" id="action_depreciation_model_import">
+        <field name="name" eval="'Import Depreciation Models'"/>
+        <field name="tag" eval="'account_import_action'"/>
+        <field eval="{'model': 'account.asset.profile'}" name="params"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_import_summary">
+        <field name="name" eval="'Import Summary'"/>
+        <field name="res_model" eval="'account.import.summary'"/>
+        <field name="view_mode" eval="'form'"/>
+    </record>
+</odoo>

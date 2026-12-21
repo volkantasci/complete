@@ -1,0 +1,49 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_ar_root:has(.o_intrastat_mode_chip) .o_ar_filter_bar > .o_ar_dropdown:first-child {
+    order: 5;
+}
+
+.o_ar_root:has(.o_intrastat_mode_chip) .o_ar_filter_bar > .o_ar_dropdown:last-child {
+    order: 10;
+}
+
+.o_intrastat_mode_chip {
+    max-width: 280px;
+}
+
+.o_intrastat_line_details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.2;
+    color: var(--o-muted-color, #6c757d);
+}
+
+.o_intrastat_invoice_details {
+    font-size: 11px;
+    color: var(--o-main-text-color, #212529);
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 2px 4px;
+        text-align: left;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_ar_root:has(.o_intrastat_mode_chip) .o_ar_filter_bar {
+        gap: 4px;
+    }
+    .o_intrastat_mode_chip {
+        max-width: 210px;
+    }
+    .o_intrastat_invoice_details {
+        overflow-x: auto;
+    }
+}

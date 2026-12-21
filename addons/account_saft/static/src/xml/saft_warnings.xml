@@ -1,0 +1,10 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_saft.company_data_warning">
+        <div class="o_saft_company_warning">
+            <span>Complete the company details before exporting SAF-T.</span>
+            <button t-if="action and action_text" type="button" class="o_ar_banner_link" t-out="action_text"/>
+        </div>
+    </t>
+</templates>

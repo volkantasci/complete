@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="product_template_form_view_intrastat" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.intrastat</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//page[@name='invoicing']//group[@name='accounting']" position="inside">
+                    <group string="Intrastat" name="intrastat">
+                        <field name="valid_intrastat_code_ids" invisible="1"/>
+                        <field name="intrastat_code_domain" invisible="1"/>
+                        <field name="intrastat_code_id"
+                            domain="[('type', 'in', ('commodity', 'service')), ('active', '=', True), '&amp;', '|', ('start_date', '=', False), ('start_date', '&lt;=', context_today().strftime('%Y-%m-%d')), '&amp;', '|', ('expiry_date', '=', False), ('expiry_date', '&gt;', context_today().strftime('%Y-%m-%d'))]"
+                            options="{'no_create': True}"/>
+                        <label for="intrastat_supplementary_unit_amount" string="Intrastat Supplementary Unit Amount"/>
+                        <div class="o_row" name="intrastat_supplementary_unit_wrap">
+                            <field name="intrastat_supplementary_unit_amount" nolabel="1"/>
+                            <field name="intrastat_supplementary_unit" nolabel="1" readonly="1"/>
+                        </div>
+                        <field name="intrastat_origin_country_id" options="{'no_create': True}"/>
+                    </group>
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>
