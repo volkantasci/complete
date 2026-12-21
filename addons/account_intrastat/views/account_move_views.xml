@@ -12,8 +12,8 @@
                     <field name="intrastat_transport_mode_id" domain="[('type', '=', 'transport')]" options="{'no_create': True}"/>
                 </xpath>
                 <xpath expr="//field[@name='invoice_line_ids']/list[@name='journal_items']" position="inside">
-                    <field column_invisible="True" name="intrastat_transaction_id"/>
-                    <field name="intrastat_product_origin_country_id" column_invisible="True"/>
+                    <field name="intrastat_transaction_id" optional="hide"/>
+                    <field name="intrastat_product_origin_country_id" optional="hide"/>
                 </xpath>
             </data>
         </field>
