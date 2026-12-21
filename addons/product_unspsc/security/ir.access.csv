@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_product_unspsc_code_user,Read UNSPSC codes,product.unspsc.code,base.group_user,r,
+access_product_unspsc_code_product_manager,Manage UNSPSC codes,product.unspsc.code,product.group_product_manager,crud,
+access_product_unspsc_code_account_manager,Manage UNSPSC codes,product.unspsc.code,account.group_account_manager,crud,
+access_product_unspsc_code_system,Manage UNSPSC codes,product.unspsc.code,base.group_system,crud,

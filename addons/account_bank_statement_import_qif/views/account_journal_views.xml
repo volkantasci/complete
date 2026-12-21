@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_account_journal_form_inherited" model="ir.ui.view">
+        <field name="name">account.journal.form.inherit.qif</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='bank_account_number']/field[@name='bank_statements_source']" position="after">
+                <field
+                    name="qif_decimal_point"
+                    size="2"
+                    invisible="bank_statements_source not in ('file_import', 'file_import_oca')"
+                />
+                <field
+                    name="qif_date_format"
+                    invisible="bank_statements_source not in ('file_import', 'file_import_oca')"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="move_form_inherit">
+        <field name="name">account.move.form.inherit.external.tax</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field invisible="1" name="is_tax_computed_externally"/>
+                <field name="is_move_sent" invisible="1"/>
+                <button
+                    name="button_external_tax_calculation"
+                    string="Compute Taxes"
+                    type="object"
+                    class="btn-secondary"
+                    groups="account.group_account_invoice"
+                    invisible="state != 'draft' or not is_tax_computed_externally or is_move_sent or move_type == 'entry'"
+                />
+            </xpath>
+            <xpath position="attributes" expr="//field[@id='document_tax_mode']">
+                <attribute name="invisible">is_tax_computed_externally</attribute>
+            </xpath>
+            <xpath position="attributes" expr="//field[@id='document_tax_mode_mobile']">
+                <attribute name="invisible">is_tax_computed_externally</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
