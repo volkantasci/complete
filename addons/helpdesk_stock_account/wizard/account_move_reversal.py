@@ -98,7 +98,7 @@ class AccountMoveReversal(models.TransientModel):
                 product = wizard.product_id
                 wizard.suitable_move_ids = wizard.suitable_move_ids.filtered(
                     lambda move, product=product: product
-                    in move.invoice_line_ids.product_id
+                    in (getattr(move, "_origin", False) or move).invoice_line_ids.product_id
                 )
 
     @api.depends(
@@ -114,7 +114,7 @@ class AccountMoveReversal(models.TransientModel):
                 product = wizard.product_id
                 wizard.suitable_sale_order_ids = wizard.suitable_sale_order_ids.filtered(
                     lambda order, product=product: product
-                    in order.order_line.product_id
+                    in (getattr(order, "_origin", False) or order).order_line.product_id
                 )
 
     def reverse_moves(self, is_modify=False):

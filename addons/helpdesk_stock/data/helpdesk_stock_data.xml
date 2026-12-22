@@ -9,8 +9,11 @@
         <field name="body_html" type="html">
             <div>
                 <p>
-                    A replacement delivery <t t-out="object.name"/> has been created from
-                    <t t-out="object.ticket_id._get_html_link()"/>.
+                    A replacement delivery <t t-out="object.name"/> has been created
+                    <t t-if="object.ticket_id">
+                        from <t t-out="object.ticket_id._get_html_link()"/>
+                    </t>
+                    .
                 </p>
             </div>
         </field>
@@ -26,7 +29,8 @@
                 <t t-set="replacement" t-value="object.picking_ids.filtered('is_replacement').sorted('id')[-1:]"/>
                 <p>
                     A replacement delivery
-                    <t t-out="replacement._get_helpdesk_html_link()"/> has been created for this ticket.
+                    <t t-if="replacement" t-out="replacement._get_helpdesk_html_link()"/>
+                    has been created for this ticket.
                 </p>
             </div>
         </field>

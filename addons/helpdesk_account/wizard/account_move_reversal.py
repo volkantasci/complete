@@ -116,9 +116,17 @@ class AccountMoveReversal(models.TransientModel):
     def _compute_move_ids(self):
         for wizard in self:
             if wizard.helpdesk_ticket_id:
-                moves = wizard.suitable_move_ids
+                domain = wizard._get_suitable_move_domain()
                 if wizard.helpdesk_sale_order_id:
-                    moves &= wizard.helpdesk_sale_order_id.invoice_ids
+                    sale_order = wizard.helpdesk_sale_order_id
+                    sale_order = getattr(sale_order, "_origin", False) or sale_order
+                    invoice_ids = wizard._normalize_relation_ids(
+                        sale_order.invoice_ids
+                    )
+                    domain.append(("id", "in", sorted(invoice_ids)))
+                moves = self.env["account.move"].search(domain).filtered(
+                    lambda move, wizard=wizard: wizard._is_move_suitable(move)
+                )
                 wizard.move_ids = moves
             elif wizard._origin:
                 wizard.move_ids = wizard._origin.move_ids
@@ -132,6 +140,19 @@ class AccountMoveReversal(models.TransientModel):
                     )
                 else:
                     wizard.move_ids = self.env["account.move"]
+
+    def _normalize_relation_ids(self, records):
+        normalized = set()
+        for record in records:
+            origin = getattr(record, "_origin", False)
+            for candidate in (origin, record):
+                if not candidate:
+                    continue
+                candidate_id = candidate.id
+                if isinstance(candidate_id, int) and candidate_id:
+                    normalized.add(candidate_id)
+                    break
+        return normalized
 
     def _get_default_sale_journal(self):
         self.ensure_one()

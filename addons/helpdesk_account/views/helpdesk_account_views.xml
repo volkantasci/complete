@@ -5,10 +5,11 @@
         <field name="name">account.move.reversal.helpdesk</field>
         <field name="model">account.move.reversal</field>
         <field name="inherit_id" ref="account.view_account_move_reversal"/>
+        <field name="mode">primary</field>
         <field name="priority">90</field> <!-- clean-room bridge -->
         <field name="arch" type="xml">
             <xpath expr="//field[@name='move_ids']" position="replace"/>
-            <xpath expr="//field[@name='move_type']" position="after"> <!-- clean-room bridge -->
+            <xpath expr="//field[@name='reason']" position="before">
                 <field name="helpdesk_ticket_id" invisible="1"/> <!-- clean-room bridge -->
                 <field
                     name="helpdesk_sale_order_id"
