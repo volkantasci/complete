@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="crm_lead_view_form_helpdesk">
+        <field name="name">crm.lead.form.helpdesk</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_convert_to_opportunity']" position="after">
+                <button
+                    name="%(crm_lead_convert2ticket_action)d"
+                    type="action"
+                    string="Convert to Ticket"
+                    class="btn-secondary"
+                    invisible="type != 'lead' or not active or not context.get('show_create_ticket', True)"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

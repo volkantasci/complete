@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="helpdesk_team_view_form_helpdesk_planning_field_service">
+        <field name="name">complete.helpdesk.team.form.planning.field.service</field>
+        <field name="priority">80</field>
+        <field name="model" eval="'helpdesk.team'"/>
+        <field name="inherit_id" ref='helpdesk.helpdesk_team_view_form'/>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[@id='after-sales']//div[hasclass('o_settings_container')] | //div[hasclass('o_helpdesk_settings_section')][not(//div[@id='after-sales'])][last()]//div[hasclass('o_settings_container')]"
+                position="inside"
+            >
+                <setting
+                    class="col-12 col-lg-6"
+                    id="team_field_service_setting"
+                    string="Field Service"
+                    help="Schedule onsite interventions and track their completion from team tickets"
+                >
+                    <field name="use_fsm"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

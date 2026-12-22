@@ -1,0 +1,50 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="helpdesk_ticket_view_form_helpdesk_planning_field_service">
+        <field name="name">complete.helpdesk.ticket.form.planning.field.service</field>
+        <field name="priority">80</field>
+        <field name="model" eval="'helpdesk.ticket'"/>
+        <field name="inherit_id" ref='helpdesk.helpdesk_ticket_view_form'/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <button
+                    name='action_plan_intervention'
+                    type="object"
+                    string="Plan Intervention"
+                    class="btn-secondary"
+                    hotkey="w"
+                    groups='planning.group_planning_user'
+                    invisible="not use_fsm"
+                />
+            </xpath>
+            <xpath expr="//field[@name='display_extra_info']" position="after">
+                <field name="use_fsm" invisible="1"/>
+                <field name="planning_slot_count" invisible="1"/>
+                <field name="planning_slot_done_count" invisible="1"/>
+                <field
+                    name="scheduled_datetime"
+                    invisible="1"
+                    groups='planning.group_planning_user'
+                />
+            </xpath>
+            <xpath position="before" expr="//button[@name='action_open_helpdesk_ticket']">
+                <button
+                    name='action_view_interventions'
+                    type="object"
+                    class="oe_stat_button"
+                    icon="clear_all"
+                    groups='planning.group_planning_user'
+                    invisible="not use_fsm or not scheduled_datetime or planning_slot_count == 0"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Shifts / Done</span>
+                        <span class="o_stat_value">
+                            <field name="planning_slot_count"/> / <field name="planning_slot_done_count"/>
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

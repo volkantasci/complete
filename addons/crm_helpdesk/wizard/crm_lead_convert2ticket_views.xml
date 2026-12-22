@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="crm_lead_convert2ticket_view_form">
+        <field name="name" eval="'crm.lead.convert2ticket.form'"/>
+        <field name="model" eval="'crm.lead.convert2ticket'"/>
+        <field name="arch" type="xml">
+            <form string='Convert to Ticket'>
+                <field invisible="1" name="lead_id"/>
+                <group>
+                    <field name="team_id" string="Assign to" required="1"/>
+                    <field name="partner_id" string="Customer"/>
+                </group>
+                <footer>
+                    <button
+                        name="action_lead_to_helpdesk_ticket"
+                        string="Create Ticket"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="crm_lead_convert2ticket_action">
+        <field name="name" eval="'Convert to Ticket'"/>
+        <field name="res_model" eval="'crm.lead.convert2ticket'"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="crm_lead_convert2ticket_view_form"/>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'medium'}</field>
+    </record>
+</odoo>

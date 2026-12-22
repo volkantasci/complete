@@ -1,0 +1,40 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="helpdesk_stage_view_tree_sms">
+        <field name="name">complete.helpdesk.stage.list.sms</field>
+        <field name="model" eval="'helpdesk.stage'"/>
+        <field name="inherit_id" ref='helpdesk.helpdesk_stage_view_tree'/>
+        <field name="arch" type="xml">
+            <xpath position="after" expr="//field[@name='template_id']">
+                <field name="sms_template_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_stage_view_form_sms">
+        <field name="name">complete.helpdesk.stage.form.sms</field>
+        <field name="model" eval="'helpdesk.stage'"/>
+        <field name="inherit_id" ref='helpdesk.helpdesk_stage_view_form'/>
+        <field name="arch" type="xml">
+            <xpath position="after" expr="//field[@name='template_id']">
+                <field
+                    name="sms_template_id"
+                    domain="[('model', '=', 'helpdesk.ticket')]"
+                    options="{'no_quick_create': True}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_stage_view_search_sms">
+        <field name="name">complete.helpdesk.stage.search.sms</field>
+        <field name="model" eval="'helpdesk.stage'"/>
+        <field name="inherit_id" ref='helpdesk.helpdesk_stage_view_search'/>
+        <field name="arch" type="xml">
+            <xpath position="after" expr="//field[@name='template_id']">
+                <field name="sms_template_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

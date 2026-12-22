@@ -1,0 +1,44 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="helpdesk_ticket_to_lead_view_form">
+        <field name="name">helpdesk.ticket.to.lead.form</field>
+        <field name="model" eval="'helpdesk.ticket.to.lead'"/>
+        <field name="arch" type="xml">
+            <form string="Convert to Lead">
+                <field invisible="1" name="ticket_id"/>
+                <field name="convert_to" invisible="1"/>
+                <field name="force_assignment" invisible="1"/>
+                <group string="Customer">
+                    <field name="action" widget="radio"/>
+                    <field name="partner_id" invisible="action != 'exist'"/>
+                </group>
+                <group string="Sales Team">
+                    <field name="team_id" options="{'no_create': True}"/>
+                    <field
+                        name="user_id"
+                        widget="many2one_avatar_leader_user"
+                        teamField="team_id"
+                    />
+                </group>
+                <footer>
+                    <button
+                        name="action_convert_to_lead"
+                        string="Convert to Lead"
+                        type="object"
+                        class="btn-primary"
+                        invisible="convert_to != 'lead'"
+                    />
+                    <button
+                        name="action_convert_to_lead"
+                        string="Convert to Opportunity"
+                        type="object"
+                        class="btn-primary"
+                        invisible="convert_to != 'opportunity'"
+                    />
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

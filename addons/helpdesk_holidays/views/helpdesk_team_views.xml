@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="helpdesk_team_view_form_holidays">
+        <field name="name">complete.helpdesk.team.form.holidays</field>
+        <field name="model" eval="'helpdesk.team'"/>
+        <field name="inherit_id" ref='helpdesk.helpdesk_team_view_form'/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='member_ids']" position="after">
+                <div class="d-flex align-items-start gap-2 text-muted small mt-2">
+                    <i class="oi" data-icon="lightbulb" title="Tip"/>
+                    <span>Team members on approved or pending time off are left out when tickets are assigned automatically.</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

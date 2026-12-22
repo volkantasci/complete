@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_helpdesk_team_salesperson,helpdesk.team salesperson read,helpdesk.team,sales_team.group_sale_salesman,r,"['|', ('privacy_visibility', '!=', 'invited_internal'), ('message_partner_ids', 'in', [user.partner_id.id])]"
+access_crm_lead_convert2ticket_salesperson,crm.lead.convert2ticket salesperson,crm.lead.convert2ticket,sales_team.group_sale_salesman,cru,
+access_helpdesk_ticket_to_lead_user,helpdesk.ticket.to.lead helpdesk user,helpdesk.ticket.to.lead,helpdesk.group_helpdesk_user,cru,
