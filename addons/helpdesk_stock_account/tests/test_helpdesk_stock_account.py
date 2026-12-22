@@ -1,7 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -119,3 +119,15 @@ class TestHelpdeskStockAccount(TransactionCase):
         self.assertEqual(len(credit_note.invoice_line_ids), 1)
         self.assertAlmostEqual(credit_note.invoice_line_ids.quantity, 3.0)
         self.assertIn(credit_note, self.ticket.invoice_ids)
+
+    def test_live_product_selection_preserves_invoices(self):
+        reversal = self.env["account.move.reversal"].with_context(
+            default_helpdesk_ticket_id=self.ticket.id
+        )
+        with Form(
+            reversal, view="helpdesk_account.view_helpdesk_account_move_reversal"
+        ) as form:
+            self.assertIn(self.invoice, form.move_ids)
+            form.product_id = self.product
+            self.assertIn(self.invoice, form.move_ids)
+            self.assertEqual(form.helpdesk_sale_order_id, self.sale_order)

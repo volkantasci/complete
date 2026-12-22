@@ -25,7 +25,6 @@ class StockReturnPickingHelpdesk(models.TransientModel):
         compute="_compute_picking_id",
         store=True,
         readonly=False,
-        precompute=True,
     )
     suitable_picking_ids = fields.Many2many(
         "stock.picking",

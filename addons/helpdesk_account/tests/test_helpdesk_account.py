@@ -153,3 +153,17 @@ class TestHelpdeskAccount(TransactionCase):
         self.assertTrue(
             self.env.ref("helpdesk_account.view_move_form_helpdesk", raise_if_not_found=False)
         )
+
+    def test_refund_view_is_primary_and_scoped(self):
+        view = self.env.ref("helpdesk_account.view_helpdesk_account_move_reversal")
+        self.assertEqual(view.mode, "primary")
+        standard_arch = self.env["account.move.reversal"].get_view(
+            view_id=self.env.ref("account.view_account_move_reversal").id,
+            view_type="form",
+        )["arch"]
+        self.assertNotIn("helpdesk_sale_order_id", standard_arch)
+        helpdesk_arch = self.env["account.move.reversal"].get_view(
+            view_id=view.id,
+            view_type="form",
+        )["arch"]
+        self.assertIn("helpdesk_sale_order_id", helpdesk_arch)
