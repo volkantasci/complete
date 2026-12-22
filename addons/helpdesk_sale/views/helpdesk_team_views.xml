@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="helpdesk_team_view_form_after_sales" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.after.sales</field>
+        <field name="model">helpdesk.team</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_team_view_form"/> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_ids']" position="before">
+                <div class="o_helpdesk_settings_section" id="after-sales">
+                    <h2 class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">
+                        After-Sales
+                    </h2>
+                    <div class="row mt16 o_settings_container" id="after_sales_settings"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

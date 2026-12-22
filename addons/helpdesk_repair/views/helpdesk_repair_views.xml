@@ -1,0 +1,65 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_repair_order_form" model="ir.actions.act_window">
+        <field name="name">Repair</field>
+        <field name="res_model">repair.order</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="repair.view_repair_order_form"/>
+    </record>
+
+    <record id="helpdesk_ticket_view_form_repair" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.repair</field>
+        <field name="model">helpdesk.ticket</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/> <!-- clean-room bridge -->
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <button
+                    name="action_repair_order_form"
+                    string="Repair"
+                    type="object"
+                    groups="stock.group_stock_user"
+                    data-hotkey="t"
+                    invisible="not use_product_repairs"
+                />
+            </xpath>
+            <xpath
+                expr="//div[@name='button_box']/button[@name='action_open_helpdesk_ticket']"
+                position="before"
+            >
+                <button
+                    name="action_view_repairs"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="build"
+                    groups="stock.group_stock_user"
+                    invisible="repairs_count == 0"
+                >
+                    <field name="repairs_count" widget="statinfo" string="Repairs"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_team_view_form_repair" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.repair</field>
+        <field name="model">helpdesk.team</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_team_view_form"/> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[@id='after-sales']//div[hasclass('o_settings_container')]"
+                position="inside"
+            >
+                <setting
+                    class="col-12 col-lg-6"
+                    id="team_product_repairs_setting"
+                    string="Repairs"
+                    help="Create and track repair orders from tickets handled by this team"
+                >
+                    <field name="use_product_repairs"/> <!-- clean-room bridge -->
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_account_move_reversal_stock_account" model="ir.ui.view">
+        <field name="name">account.move.reversal.helpdesk.stock</field>
+        <field name="model">account.move.reversal</field>
+        <field name="inherit_id" ref="helpdesk_account.view_helpdesk_account_move_reversal"/>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='helpdesk_sale_order_id']" position="after">
+                <field
+                    name="product_id"
+                    groups="stock.group_stock_user"
+                    options="{'no_create': True}"
+                />
+                <field
+                    name="lot_id"
+                    groups="stock.group_stock_user"
+                    invisible="not tracking"
+                    options="{'no_create': True}"
+                />
+                <field name="tracking" invisible="1"/>
+                <field name="suitable_product_ids" invisible="1"/> <!-- clean-room bridge -->
+            </xpath>
+        </field>
+    </record>
+</odoo>

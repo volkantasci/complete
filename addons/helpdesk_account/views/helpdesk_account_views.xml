@@ -1,0 +1,111 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_helpdesk_account_move_reversal" model="ir.ui.view">
+        <field name="name">account.move.reversal.helpdesk</field>
+        <field name="model">account.move.reversal</field>
+        <field name="inherit_id" ref="account.view_account_move_reversal"/>
+        <field name="priority">90</field> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids']" position="replace"/>
+            <xpath expr="//field[@name='move_type']" position="after"> <!-- clean-room bridge -->
+                <field name="helpdesk_ticket_id" invisible="1"/> <!-- clean-room bridge -->
+                <field
+                    name="helpdesk_sale_order_id"
+                    options="{'no_create': True}"
+                />
+                <field
+                    name="move_ids"
+                    widget="many2many_tags"
+                    options="{'no_create': True, 'no_create_edit': True}"
+                />
+                <field name="suitable_sale_order_ids" invisible="1"/> <!-- clean-room bridge -->
+                <field name="suitable_move_ids" invisible="1"/> <!-- clean-room bridge -->
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_action_refund" model="ir.actions.act_window"> <!-- clean-room bridge -->
+        <field name="name">Refund</field> <!-- clean-room bridge -->
+        <field name="res_model">account.move.reversal</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_helpdesk_account_move_reversal"/>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'medium'}</field>
+    </record>
+
+    <record id="view_move_form_helpdesk" model="ir.ui.view"> <!-- clean-room bridge -->
+        <field name="name">account.move.form.helpdesk</field> <!-- clean-room bridge -->
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_business_doc']" position="before"> <!-- clean-room bridge -->
+                <field name="ticket_id" invisible="1"/> <!-- clean-room bridge -->
+                <button
+                    name="action_view_helpdesk_ticket"
+                    type="object" groups="helpdesk.group_helpdesk_user"
+                    class="oe_stat_button"
+                    icon="support"
+                    string="Ticket"
+                    invisible="not ticket_id"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_view_form_account" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.account</field>
+        <field name="model">helpdesk.ticket</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/> <!-- clean-room bridge -->
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <button
+                    name="%(helpdesk_ticket_action_refund)d"
+                    string="Refund"
+                    type="action"
+                    groups="account.group_account_invoice"
+                    data-hotkey="x"
+                    invisible="not use_credit_notes or not partner_id"
+                    context="{'default_helpdesk_ticket_id': id}"
+                />
+            </xpath>
+            <xpath
+                expr="//div[@name='button_box']/button[@name='action_open_helpdesk_ticket']"
+                position="before"
+            >
+                <button
+                    name="action_view_credit_notes"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="edit_square"
+                    groups="account.group_account_invoice"
+                    invisible="invoices_count == 0"
+                >
+                    <field name="invoices_count" widget="statinfo" string="Credit Notes"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_team_view_form_account" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.account</field>
+        <field name="model">helpdesk.team</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_team_view_form"/> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[@id='after-sales']//div[hasclass('o_settings_container')]"
+                position="inside"
+            >
+                <setting
+                    class="col-12 col-lg-6"
+                    id="team_credit_notes_setting"
+                    string="Refunds"
+                    help="Create credit notes for refunds directly from tickets handled by this team"
+                >
+                    <field name="use_credit_notes"/> <!-- clean-room bridge -->
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

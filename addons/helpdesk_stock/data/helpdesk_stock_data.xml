@@ -1,0 +1,34 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="replacement_creation_picking" model="mail.template">
+        <field name="name">Helpdesk: Replacement Delivery Created</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="subject">Replacement delivery {{ object.name }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <p>
+                    A replacement delivery <t t-out="object.name"/> has been created from
+                    <t t-out="object.ticket_id._get_html_link()"/>.
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <record id="replacement_creation_ticket" model="mail.template">
+        <field name="name">Helpdesk: Replacement Delivery for Ticket</field>
+        <field name="model_id" ref="helpdesk.model_helpdesk_ticket"/> <!-- clean-room bridge -->
+        <field name="subject">Replacement delivery for {{ object.display_name }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <t t-set="replacement" t-value="object.picking_ids.filtered('is_replacement').sorted('id')[-1:]"/>
+                <p>
+                    A replacement delivery
+                    <t t-out="replacement._get_helpdesk_html_link()"/> has been created for this ticket.
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

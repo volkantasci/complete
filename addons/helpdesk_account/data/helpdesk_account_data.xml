@@ -1,0 +1,13 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="mt_ticket_refund_created" model="mail.message.subtype"> <!-- clean-room bridge -->
+        <field name="name">Refund Created</field> <!-- clean-room bridge -->
+        <field name="res_model">helpdesk.ticket</field> <!-- clean-room bridge -->
+        <field name="default" eval="False"/>
+        <field name="internal" eval="True"/>
+        <field name="hidden" eval="True"/>
+        <field name="sequence">9</field>
+        <field name="description">Refund created</field>
+    </record>
+</odoo>

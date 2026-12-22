@@ -1,0 +1,21 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="tickets_followup_account_links"
+        name="Helpdesk Ticket Followup: Credit Notes links"
+        inherit_id="helpdesk.tickets_followup"
+    >
+        <xpath expr="//div[@id='ticket-nav']/ul" position="inside">
+            <t t-if="ticket_link_section and ticket_link_section_renderer == 'helpdesk_account'">
+                <t t-foreach="ticket_link_section" t-as="link" t-key="link['url']">
+                    <li class="nav-item">
+                        <a class="nav-link p-0" t-att-href="link['url']">
+                            <t t-out="link['label']"/>
+                        </a>
+                    </li>
+                </t>
+            </t>
+        </xpath>
+    </template>
+</odoo>

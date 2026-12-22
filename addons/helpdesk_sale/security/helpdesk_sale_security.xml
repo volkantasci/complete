@@ -1,0 +1,7 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="group_use_helpdesk_sale_timesheet" model="res.groups"> <!-- clean-room bridge -->
+        <field name="name">Use Time Billing</field> <!-- clean-room bridge -->
+    </record>
+</odoo>
