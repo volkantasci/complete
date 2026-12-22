@@ -9,7 +9,7 @@ implementer_sessions:
   - e5a-core
 verifier_session: PENDING
 overlap:
-  ratio: 0.0071
+  ratio: 0.0070
   longest_run: 1
   reviewed_matches: []
 audit_log_sha256: PENDING
