@@ -48,10 +48,15 @@ class TestWebsiteHelpdeskBundle(HttpCase):
             .mapped("name")
         )
         self.assertEqual(installed, set(SCOPED_BRIDGES))
-        deferred = self.env["ir.module.module"].search(
-            [("name", "=", "website_helpdesk_sale_loyalty"), ("state", "=", "installed")]
+        # Wave E5a closed the E1a deferral: the bridge auto-installs once both
+        # of its parents are installed in the current suite.
+        installed_names = set(
+            self.env["ir.module.module"]
+            .search([("state", "=", "installed")])
+            .mapped("name")
         )
-        self.assertFalse(deferred)
+        if {"helpdesk_sale_loyalty", "website_sale_loyalty"} <= installed_names:
+            self.assertIn("website_helpdesk_sale_loyalty", installed_names)
 
     def test_02_team_form_cloning_and_menu_lifecycle(self):
         existing = self.env["helpdesk.team"].search([("use_website_helpdesk_form", "=", True)])
