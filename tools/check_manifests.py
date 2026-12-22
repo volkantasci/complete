@@ -193,6 +193,18 @@ COMPATIBILITY_NAMES = frozenset({
     "website_enterprise",  # slice 038-wave-d10-compliance-imports-saas
     "website_sale_dashboard",  # slice 038-wave-d10-compliance-imports-saas
     "social_push_notifications",  # slice 038-wave-d10-compliance-imports-saas
+    "crm_helpdesk",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_sale",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_account",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_holidays",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_mail_plugin",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_planning_field_service",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_stock",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_stock_account",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_repair",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_sale_loyalty",  # slice 039-wave-e5a-helpdesk-bridges
+    "website_helpdesk_sale_loyalty",  # slice 039-wave-e5a-helpdesk-bridges
+    "helpdesk_sms",  # slice 039-wave-e5a-helpdesk-bridges
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
