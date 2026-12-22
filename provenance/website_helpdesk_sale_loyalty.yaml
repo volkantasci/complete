@@ -1,0 +1,23 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: website_helpdesk_sale_loyalty
+track: clean_room
+slice: 039-wave-e5a-helpdesk-bridges
+spec_sha256: e18adb1043dc063f88abc39bc9d0b73e71f4ae3b0857798c7daf11a5fa12cd15
+ee_build: "20261106"
+implementer_sessions:
+  - e5a-aftersales
+verifier_session: PENDING
+overlap:
+  ratio: 0.0000
+  longest_run: 0
+  reviewed_matches: []
+audit_log_sha256: PENDING
+escape_test: "PENDING"
+dates:
+  spec_approved: "2026-12-22"
+  implemented: "2026-12-22"
+  verified: "PENDING"
+approvals:
+  - "owner: PENDING (owner delegated full authority for Wave E5 progression 2026-12-22; approving Wave E5a 039-wave-e5a-helpdesk-bridges Q1 12 COMPATIBILITY_NAMES, Q2 Option A 12 included + 4 deferred to E5b, Q3 Option A self-contained After-Sales section, Q4 Option A portal controller sidebars, Step 7 merge/push sign-off)"
+  - "verifier: PENDING"
