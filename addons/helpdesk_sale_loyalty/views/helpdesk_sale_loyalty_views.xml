@@ -41,10 +41,8 @@
                 <field name="points_granted" invisible="1"/>
                 <sheet>
                     <group>
-                        <group>
-                            <field name="program" options="{'no_create': True}"/>
-                            <field name="valid_until"/>
-                        </group>
+                        <field name="program" options="{'no_create': True}"/>
+                        <field name="valid_until"/>
                     </group>
                 </sheet>
                 <footer>
@@ -74,6 +72,7 @@
         <field name="name">loyalty.generate.wizard.form.helpdesk</field>
         <field name="model">loyalty.generate.wizard</field>
         <field name="inherit_id" ref="loyalty.loyalty_generate_wizard_view_form"/>
+        <field name="mode">primary</field>
         <field name="priority">100</field>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='program_id']" position="attributes">

@@ -15,8 +15,10 @@ class LoyaltyGenerateWizard(models.TransientModel):
         required=False,
         default=lambda self: (
             self.env.context.get("active_id", False)
-            or self.env.context.get("default_program_id", False)
-        ),
+            if self.env.context.get("active_model") == "loyalty.program"
+            else False
+        )
+        or self.env.context.get("default_program_id", False),
     )
     ticket_id = fields.Many2one(
         "helpdesk.ticket",

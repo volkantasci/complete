@@ -3,9 +3,10 @@
 
 from datetime import timedelta
 
+from lxml import etree
 from odoo import fields
 from odoo.exceptions import ValidationError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -148,3 +149,76 @@ class TestHelpdeskSaleLoyalty(TransactionCase):
         action = self.ticket.with_context(program_type="coupons").open_coupons()
         self.assertEqual(action["res_id"], card.id)
         self.assertEqual(action["view_mode"], "form")
+
+    def test_giftcard_wizard_defaults_ignore_ticket_active_id(self):
+        GiftProgram = self.env["loyalty.program"].sudo()
+        ticket_program = GiftProgram.create(
+            {
+                "name": "Ticket Gift Program",
+                "program_type": "gift_card",
+                "company_id": self.env.company.id,
+            }
+        )
+        explicit_program = GiftProgram.create(
+            {
+                "name": "Explicit Gift Program",
+                "program_type": "gift_card",
+                "company_id": self.env.company.id,
+            }
+        )
+        max_program_id = max(GiftProgram.search([]).ids)
+        ticket = self.ticket
+        while ticket.id <= max_program_id:
+            ticket = self.env["helpdesk.ticket"].create(
+                {
+                    "name": "Gift card ticket after programs",
+                    "team_id": self.team.id,
+                    "partner_id": self.partner.id,
+                }
+            )
+        self.assertGreater(ticket.id, ticket_program.id)
+        ticket.default_giftcard_program_id = ticket_program
+        Wizard = self.env["loyalty.generate.wizard"].with_context(
+            active_id=ticket.id,
+            active_model="helpdesk.ticket",
+            default_ticket_id=ticket.id,
+        )
+        wizard = Wizard.create({})
+        self.assertEqual(wizard.ticket_id, ticket)
+        self.assertEqual(wizard.program_id, ticket_program)
+        explicit = Wizard.with_context(default_program_id=explicit_program.id).create({})
+        self.assertEqual(explicit.program_id, explicit_program)
+        ticket.default_giftcard_program_id = False
+        fallback = Wizard.create({})
+        self.assertEqual(fallback.program_id.program_type, "gift_card")
+        self.assertTrue(fallback.program_id.active)
+        self.assertIn(
+            fallback.program_id.company_id.id,
+            (ticket.company_id.id, False),
+        )
+        with Form(
+            Wizard,
+            view="helpdesk_sale_loyalty.helpdesk_sale_giftcard_generate_wizard_view_form",
+        ) as form:
+            form.program_id = ticket_program
+            form.description = "Gift card for the ticket follow-up"
+        self.assertEqual(form.record.program_id, ticket_program)
+
+    def test_giftcard_modal_view_is_primary(self):
+        gift_view = self.env.ref(
+            "helpdesk_sale_loyalty.helpdesk_sale_giftcard_generate_wizard_view_form"
+        )
+        self.assertEqual(gift_view.mode, "primary")
+        base_view = self.env.ref("loyalty.loyalty_generate_wizard_view_form")
+        self.assertNotIn("helpdesk_sale_loyalty", base_view.arch_db or "")
+        self.assertNotIn("generate_giftcard", base_view.arch_db or "")
+
+    def test_coupon_modal_single_full_width_group(self):
+        view = self.env.ref("helpdesk_sale_loyalty.helpdesk_sale_coupon_generate_view_form")
+        sheet = etree.fromstring(view.arch_db).find(".//sheet")
+        groups = sheet.findall("group")
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(
+            [field.get("name") for field in groups[0].findall("field")],
+            ["program", "valid_until"],
+        )

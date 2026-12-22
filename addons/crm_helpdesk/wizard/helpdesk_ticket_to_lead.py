@@ -24,7 +24,7 @@ class HelpdeskTicketToLeadWizard(models.TransientModel):
             ("exist", "Link to an existing customer"),
             ("nothing", "Do not link a customer"),
         ],
-        string="Customer",
+        string="Customer Action",
         compute="_compute_action",
         store=True,
         readonly=False,
