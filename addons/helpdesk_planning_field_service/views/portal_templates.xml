@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="tickets_followup_helpdesk_planning_field_service"
+        inherit_id="helpdesk.tickets_followup"
+        name="Helpdesk Ticket Portal: Field Service link"
+    >
+        <xpath expr="//div[@id='ticket-nav']/ul" position="inside">
+            <t t-if="ticket_link_section_renderer == 'helpdesk_planning_field_service' and ticket_link_section">
+                <t t-foreach="ticket_link_section" t-as="link">
+                    <li class="nav-item">
+                        <a class="nav-link p-0" t-att-href="link['url']" t-out="link['label']"/>
+                    </li>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+    <template
+        id="portal_field_service_detail_helpdesk"
+        inherit_id="planning_field_service.portal_field_service_detail"
+        name="Field Service Report: Ticket back link"
+    >
+        <xpath expr="//h1[hasclass('mb-1')]" position="after">
+            <div t-if="ticket_portal_url" class="mb-2">
+                <a t-att-href="ticket_portal_url" class="btn btn-secondary btn-sm">
+                    <i class="oi me-1" data-icon="support"/>Ticket
+                </a>
+            </div>
+        </xpath>
+    </template>
+</odoo>

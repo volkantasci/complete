@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="mail.message.subtype" id="mt_ticket_intervention_completed">
+        <field name="name" eval="'Intervention Completed'"/>
+        <field name="res_model" eval="'helpdesk.ticket'"/>
+        <field name="internal" eval="True"/>
+        <field name="default" eval="False"/>
+        <field name="sequence">19</field>
+        <field name="description">Onsite intervention completed</field>
+    </record>
+    <record model="mail.message.subtype" id="mt_team_ticket_intervention_completed">
+        <field name="name" eval="'Intervention Completed'"/>
+        <field name="res_model" eval="'helpdesk.team'"/>
+        <field ref="mt_ticket_intervention_completed" name="parent_id"/>
+        <field name="relation_field">team_id</field>
+        <field name="default" eval="False"/>
+        <field name="sequence">14</field>
+    </record>
+</odoo>

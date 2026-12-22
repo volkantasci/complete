@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.server" id="action_helpdesk_ticket_to_lead">
+        <field name="name" eval="'Convert to Opportunity/Lead'"/>
+        <field ref="helpdesk.model_helpdesk_ticket" name="model_id"/>
+        <field ref="helpdesk.model_helpdesk_ticket" name="binding_model_id"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_convert_to_lead()</field>
+    </record>
+</odoo>
