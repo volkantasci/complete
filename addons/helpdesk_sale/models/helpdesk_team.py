@@ -36,6 +36,18 @@ class HelpdeskTeam(models.Model):  # clean-room bridge
             helpdesk_user_group.sudo().write({"implied_ids": [(3, feature_group.id)]})
             feature_group.sudo().write({"user_ids": [(5, 0, 0)]})
 
+    def _compute_dashboard_counters(self):
+        if not self.ids:
+            for team in self:
+                team.open_ticket_count = 0
+                team.unassigned_tickets = 0
+                team.urgent_ticket = 0
+                team.sla_failed = 0
+                team.ticket_closed = 0
+                team.success_rate = -1.0
+            return
+        return super()._compute_dashboard_counters()
+
     @api.model_create_multi
     def create(self, vals_list):
         teams = super().create(vals_list)  # clean-room bridge
