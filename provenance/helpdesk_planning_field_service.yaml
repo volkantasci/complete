@@ -7,17 +7,17 @@ spec_sha256: e18adb1043dc063f88abc39bc9d0b73e71f4ae3b0857798c7daf11a5fa12cd15
 ee_build: "20261106"
 implementer_sessions:
   - e5a-core
-verifier_session: PENDING
+verifier_session: a2886e31-ba6e-4d97-bdd4-5f1aaaccca14
 overlap:
   ratio: 0.0030
   longest_run: 1
   reviewed_matches: []
-audit_log_sha256: PENDING
-escape_test: "PENDING"
+audit_log_sha256: 42e7fbc2f56ff126aef5da72313ab4bf90b5f37481d2bbf73381a48b406aa45f
+escape_test: "PASS (isolation-check-20261107; R3 PASS review)"
 dates:
   spec_approved: "2026-12-22"
   implemented: "2026-12-22"
-  verified: "PENDING"
+  verified: "2026-12-22"
 approvals:
-  - "owner: PENDING (owner delegated full authority for Wave E5 progression 2026-12-22; approving Wave E5a 039-wave-e5a-helpdesk-bridges Q1 12 COMPATIBILITY_NAMES, Q2 Option A 12 included + 4 deferred to E5b, Q3 Option A self-contained After-Sales section, Q4 Option A portal controller sidebars, Step 7 merge/push sign-off)"
-  - "verifier: PENDING"
+  - "owner: PENDING (owner granted full authority for Wave E5 progression 2026-12-22; Q1-Q4 decisions and Step 7 merge/push under delegated authority)"
+  - "verifier: PASS (a2886e31-ba6e-4d97-bdd4-5f1aaaccca14 @ complete-specs a843c8d7, 2026-12-22; 22/22 scenarios, 22/22 screens, 12/12 overlap PASS)"

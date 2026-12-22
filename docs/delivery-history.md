@@ -6,14 +6,14 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 
 ---
 
-## Current Baseline (`main` @ `69d7440b` + Wave D10 `038`)
+## Current Baseline (`main` @ `54904cea` + Wave E5a `039`)
 
 | Metric | Value |
 |---|---|
-| **Total Co-Installed Modules** | **`312`** (`200` `addons/` + `109` `oca/` + `3` `upstream/`) |
-| **Provenance Records** | **`200 / 200`** (`100%` verified by `tools/check_provenance.py`) |
-| **Track A-UX Verified Slices** | **`39 / 39` PASS** |
-| **Cumulative Acceptance Scenarios** | **`708 / 708` PASS** |
+| **Total Co-Installed Modules** | **`324`** (`212` `addons/` + `109` `oca/` + `3` `upstream/`) |
+| **Provenance Records** | **`212 / 212`** (`100%` verified by `tools/check_provenance.py`) |
+| **Track A-UX Verified Slices** | **`40 / 40` PASS** |
+| **Cumulative Acceptance Scenarios** | **`730 / 730` PASS** |
 | **GitHub Actions CI** | **`6 / 6` GREEN** (`checks`, `erp-modules`, `web-shell`, `gantt-core`, `gantt-attendance`, `gantt-holidays`) |
 
 ---
@@ -36,7 +36,7 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 
 ---
 
-## Track A-UX Visual & UX Parity Waves (`39 / 39` Slices PASS)
+## Track A-UX Visual & UX Parity Waves (`40 / 40` Slices PASS)
 
 ### Waves A, B & C (`003`–`023` — `21/21` Slices, `344/344` Scenarios)
 
@@ -47,7 +47,7 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 | **Wave C** | `019`–`023` (5 slices) | `hr_appraisal`, `approvals`, `marketing_automation`, `mrp_plm`, `sale_renting`, `room`, `data_cleaning`, `worksheet`, `quality_control_worksheet`, `maintenance_worksheet` | **5/5 PASS** (`129/129` scenarios) |
 | **Quick Win** | `023b` (1 slice) | `l10n_tr_nilvera_edispatch_quality`, `l10n_tr_nilvera_einvoice_subscription_sale` (Türkiye `9/9` EE parity), `phonenumbers` in venv, 12 superseded legacy `complete_*` retired | **PASS** (`15/15` scenarios) |
 
-### Wave E — Cross-App Integration Bundles (`E1a`–`E4` — `7/7` Slices, `138/138` Scenarios)
+### Wave E — Cross-App Integration Bundles (`E1a`–`E4` + `E5a` — `8/8` Slices, `160/160` Scenarios)
 
 | Slice | Bundle | Modules | Verification |
 |---|---|---|---|
@@ -58,6 +58,7 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 | `028` | **E3** — Ops, MRP, Quality & Maintenance Bridges | `maintenance_enterprise`, `mrp_maintenance`, `mrp_subcontracting_quality`, `mrp_workorder_plm`, `purchase_*quality*`, `quality_mrp*`, `quality_repair`, `stock_fleet_enterprise` (11) | **21/21** scenarios, **26/26** screens PASS |
 | `028b` | **E3b** — Stock Barcode Bridges | `stock_barcode_{fleet,mrp,mrp_subcontracting,product_expiry,quality_control,quality_mrp}` (6 — **Wave E3 100%**) | **16/16** scenarios, **24/24** screens PASS |
 | `029` | **E4** — Sign, Approvals & HR Bridges | `approvals_purchase*`, `hr_sign`, `hr_recruitment_sign`, `whatsapp_sign`, `documents_hr_sign`, `hr_appraisal_{skills,survey}`, `base_automation_hr` (9) | **17/17** scenarios, **26/26** screens PASS |
+| `039` | **E5a** — Helpdesk Bridges | `crm_helpdesk`, `helpdesk_sale`, `helpdesk_account`, `helpdesk_holidays`, `helpdesk_mail_plugin`, `helpdesk_planning_field_service`, `helpdesk_stock`, `helpdesk_stock_account`, `helpdesk_repair`, `helpdesk_sale_loyalty`, `website_helpdesk_sale_loyalty`, `helpdesk_sms` (12; 4 Helpdesk-Timesheet candidates + 2 prerequisites deferred to E5b) | **22/22** scenarios, **22/22** screens PASS |
 
 ### Wave D — Core Enterprise Engines & Applications (`D1`–`D10` — `10/10` Slices, `211/211` Scenarios)
 

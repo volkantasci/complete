@@ -7,9 +7,9 @@
 [![CI](https://github.com/volkantasci/complete/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/volkantasci/complete/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE)
 [![Odoo 20.0 CE](https://img.shields.io/badge/Odoo-20.0%20Community-714B67.svg)](docker/versions.env)
-[![Modules](https://img.shields.io/badge/Co--Installed%20Modules-312-2ea44f.svg)](docs/delivery-history.md)
-[![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-200%2F200-017E84.svg)](provenance/README.md)
-[![Track A-UX](https://img.shields.io/badge/Track%20A--UX%20Parity-39%2F39%20Slices%20%C2%B7%20708%2F708%20Scenarios-success.svg)](docs/delivery-history.md)
+[![Modules](https://img.shields.io/badge/Co--Installed%20Modules-324-2ea44f.svg)](docs/delivery-history.md)
+[![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-212%2F212-017E84.svg)](provenance/README.md)
+[![Track A-UX](https://img.shields.io/badge/Track%20A--UX%20Parity-40%2F40%20Slices%20%C2%B7%20730%2F730%20Scenarios-success.svg)](docs/delivery-history.md)
 
 [Quick Start](#quick-start) · [Product Suites](#whats-included) · [Screenshots](#screenshots) · [Architecture](#repository-layout) · [Clean-Room Process](docs/process.md) · [Roadmap](docs/roadmap.md)
 
@@ -19,9 +19,9 @@
 
 **Complete** rebuilds the functionality, visual polish, and daily workflows of Odoo Enterprise as free, open-source modules for **Odoo 20.0 Community Edition** — complemented by Odoo 20.0 ports of [OCA](oca/SOURCES.md) modules, preserved LGPL-3 upstream connectors, self-hosted AI & OCR services, and full Türkiye statutory accounting & payroll compliance.
 
-- **100% Clean-Room & Auditable:** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`200/200`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`).
+- **100% Clean-Room & Auditable:** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`212/212`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`).
 - **Visual & UX Parity (Track A-UX):** Verified across desktop light mode, desktop dark mode, and mobile touch (`390×844`, `0px` horizontal overflow) with Material Symbols iconography and zero vendor upsells, IAP credit walls, or upgrade banners.
-- **Full-Suite Co-Install Verified:** All **`312` modules** (`200` `addons/` + `109` `oca/` + `3` `upstream/`) + `l10n_tr` are installed together and tested on every push across 6 parallel GitHub Actions CI shards.
+- **Full-Suite Co-Install Verified:** All **`324` modules** (`212` `addons/` + `109` `oca/` + `3` `upstream/`) + `l10n_tr` are installed together and tested on every push across 6 parallel GitHub Actions CI shards.
 - **Self-Hosted AI & OCR:** Replaces proprietary IAP extraction and cloud AI relays with self-hosted LLM & OCR integrations via `complete_ai_gateway` and `complete_ocr`.
 
 ---
@@ -70,6 +70,22 @@ All screenshots below are captured directly from Complete running on Odoo 20.0 C
 |---|---|
 | ![Functional Groups](docs/assets/mail_enterprise/functional_group.png) | ![Social Push Post](docs/assets/social_push_notifications/social_push_post.png) |
 
+| Helpdesk After-Sales Settings (`helpdesk_sale`) | Helpdesk Ticket Bridges (`helpdesk`) |
+|---|---|
+| ![After-Sales Settings](docs/assets/helpdesk_bridges/02-helpdesk-team-after-sales-settings.png) | ![Ticket Bridges](docs/assets/helpdesk_bridges/03-helpdesk-ticket-bridges-overview.png) |
+
+| Helpdesk Refund Wizard (`helpdesk_account`) | Ticket-to-Lead Wizard (`crm_helpdesk`) |
+|---|---|
+| ![Refund Wizard](docs/assets/helpdesk_bridges/07-helpdesk-account-refund-wizard.png) | ![Ticket to Lead](docs/assets/helpdesk_bridges/06-helpdesk-ticket-to-lead-wizard.png) |
+
+| Field Service Planning (`helpdesk_planning_field_service`) | Portal Ticket Links (`helpdesk_account`) |
+|---|---|
+| ![Field Service Planning](docs/assets/helpdesk_bridges/14-helpdesk-fsm-planning-slot-form.png) | ![Portal Ticket Links](docs/assets/helpdesk_bridges/16-helpdesk-portal-ticket-links.png) |
+
+| Dark Mode Ticket Bridges | Mobile After-Sales Settings (`helpdesk_sale`) |
+|---|---|
+| ![Dark Mode Ticket Bridges](docs/assets/helpdesk_bridges/17-helpdesk-ticket-bridges-overview.dark.png) | ![Mobile After-Sales Settings](docs/assets/helpdesk_bridges/21-helpdesk-team-after-sales.mobile.png) |
+
 ---
 
 ## What's Included
@@ -98,10 +114,10 @@ For the full phase-by-phase and slice-by-slice verification ledger, see [Deliver
 
 ```text
 complete/
-├── addons/         # 200 clean-room AGPL-3.0-only & statutory modules
+├── addons/         # 212 clean-room AGPL-3.0-only & statutory modules
 ├── oca/            # 109 Odoo 20.0 ports of OCA modules (see oca/SOURCES.md)
 ├── upstream/       # 3 preserved LGPL-3 upstream modules (l10n_tr_nilvera*)
-├── provenance/     # 200/200 per-module clean-room provenance YAML records
+├── provenance/     # 212/212 per-module clean-room provenance YAML records
 ├── docker/         # Pinned Odoo 20.0 CE container & Postgres 17 compose stack
 ├── tools/          # Static gates (headers, manifests, sources, provenance, links, pytest)
 └── docs/           # Architecture, process, licensing, module guides & screenshots
@@ -143,7 +159,7 @@ python -m tools.check_docs_links
 
 - [Clean-Room Process](docs/process.md) & [Isolation Model](docs/isolation.md) — how Track A-UX separates specification, blind implementation, and verification
 - [Provenance Ledger](provenance/README.md) — per-module spec hashes, verifier sessions, overlap metrics, and approvals
-- [Delivery History](docs/delivery-history.md) & [Roadmap](docs/roadmap.md) — completed waves (`39/39` Track A-UX slices) and upcoming waves (`E5`–`E8`, `F`, `G`)
+- [Delivery History](docs/delivery-history.md) & [Roadmap](docs/roadmap.md) — completed waves (`40/40` Track A-UX slices) and upcoming waves (`E5b`–`E8`, `F`, `G`)
 - [Licensing Policy](docs/licensing.md) & [Module Authoring Guide](docs/module-authoring.md) — what may enter the repository and how modules are structured
 - [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md)
 
