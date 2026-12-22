@@ -1,0 +1,151 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_stock_return_picking_form" model="ir.ui.view"> <!-- clean-room bridge -->
+        <field name="name">stock.return.picking.helpdesk.form</field>
+        <field name="model">stock.return.picking.helpdesk</field> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <form string="Return">
+                <field name="ticket_id" invisible="1"/> <!-- clean-room bridge -->
+                <field name="suitable_sale_order_ids" invisible="1"/> <!-- clean-room bridge -->
+                <field name="suitable_picking_ids" invisible="1"/>
+                <field name="partner_id" invisible="1"/>
+                <group>
+                    <field
+                        name="sale_order_id"
+                        domain="[('id', 'in', suitable_sale_order_ids)]"
+                        options="{'no_create': True}"
+                    />
+                    <field
+                        name="picking_id"
+                        domain="[('id', 'in', suitable_picking_ids)]"
+                        options="{'no_create': True}"
+                    />
+                </group>
+                <footer>
+                    <button
+                        name="action_return_picking"
+                        string="Return"
+                        type="object"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stock_return_picking" model="ir.actions.act_window"> <!-- clean-room bridge -->
+        <field name="name">Return</field> <!-- clean-room bridge -->
+        <field name="res_model">stock.return.picking.helpdesk</field> <!-- clean-room bridge -->
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stock_return_picking_form"/>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'medium'}</field>
+    </record>
+
+    <record id="view_picking_form_helpdesk" model="ir.ui.view"> <!-- clean-room bridge -->
+        <field name="name">stock.picking.form.helpdesk</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="ticket_id" invisible="1"/> <!-- clean-room bridge -->
+                <field name="ticket_visibility" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_detailed_operations']" position="before"> <!-- clean-room bridge -->
+                <button
+                    name="action_linked_ticket"
+                    type="object" groups="helpdesk.group_helpdesk_user"
+                    class="oe_stat_button"
+                    icon="support"
+                    string="Ticket"
+                    invisible="not ticket_id or ticket_visibility == 'invited_internal'"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_view_form_stock" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.stock</field>
+        <field name="model">helpdesk.ticket</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/> <!-- clean-room bridge -->
+        <field name="priority">45</field> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <button
+                    name="%(action_stock_return_picking)d"
+                    string="Return"
+                    type="action"
+                    groups="stock.group_stock_user"
+                    data-hotkey="q"
+                    invisible="not use_product_returns"
+                    context="{'default_ticket_id': id}"
+                />
+                <button
+                    name="action_create_replacement"
+                    string="Replace"
+                    type="object"
+                    groups="stock.group_stock_user"
+                    data-hotkey="l"
+                    invisible="not use_product_replacements"
+                />
+            </xpath>
+            <xpath
+                expr="//div[@name='button_box']/button[@name='action_open_helpdesk_ticket']"
+                position="before"
+            >
+                <button
+                    name="action_view_pickings"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="undo"
+                    groups="stock.group_stock_user"
+                    invisible="pickings_count == 0"
+                >
+                    <field name="pickings_count" widget="statinfo" string="Returns"/>
+                </button>
+                <button
+                    name="action_view_replacements"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="local_shipping"
+                    groups="stock.group_stock_user"
+                    invisible="replacement_count == 0 or not use_product_replacements"
+                >
+                    <field name="replacement_count" widget="statinfo" string="Deliveries"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_team_view_form_stock" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.stock</field>
+        <field name="model">helpdesk.team</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_team_view_form"/> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[@id='after-sales']//div[hasclass('o_settings_container')]"
+                position="inside"
+            >
+                <setting
+                    class="col-12 col-lg-6"
+                    id="team_product_returns_setting"
+                    string="Returns"
+                    help="Create and track product return transfers from tickets handled by this team"
+                >
+                    <field name="use_product_returns"/> <!-- clean-room bridge -->
+                </setting>
+                <setting
+                    class="col-12 col-lg-6"
+                    id="team_product_replacements_setting"
+                    string="Replacements"
+                    help="Send replacement deliveries for tickets handled by this team"
+                >
+                    <field name="use_product_replacements"/> <!-- clean-room bridge -->
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

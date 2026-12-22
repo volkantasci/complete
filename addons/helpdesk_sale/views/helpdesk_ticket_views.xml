@@ -1,0 +1,66 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="helpdesk_ticket_view_form_sale" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.sale</field>
+        <field name="model">helpdesk.ticket</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="context">{'res_partner_search_mode': 'customer'}</attribute>
+            </xpath>
+            <xpath expr="//label[@for='partner_phone']/following-sibling::div[1]" position="after">
+                <field name="commercial_partner_id" invisible="1"/>
+                <field
+                    name="sale_order_id"
+                    groups="sales_team.group_sale_salesman,account.group_account_invoice"
+                    options="{'no_create': True}"
+                />
+            </xpath>
+            <xpath expr="//header" position="after">
+                <div class="alert alert-warning" role="alert" invisible="not sale_warning_text">
+                    <field name="sale_warning_text" readonly="1" class="mb-0 fw-bold"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_view_form_quick_create_sale" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.quick.create.sale</field>
+        <field name="model">helpdesk.ticket</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form_quick_create"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="context">{'res_partner_search_mode': 'customer'}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_view_tree_sale" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.list.sale</field>
+        <field name="model">helpdesk.ticket</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="context">{'res_partner_search_mode': 'customer'}</attribute>
+                <attribute name="options">{'no_open': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_view_search_sale" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.search.sale</field>
+        <field name="model">helpdesk.ticket</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field
+                    name="sale_order_id"
+                    string="Sales Order"
+                    filter_domain="[('sale_order_id', 'ilike', self)]"
+                    groups="helpdesk_sale.group_use_helpdesk_sale_timesheet"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

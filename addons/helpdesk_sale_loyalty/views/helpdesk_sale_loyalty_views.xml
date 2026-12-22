@@ -1,0 +1,219 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="loyalty_card_view_form_helpdesk_sale_loyalty" model="ir.ui.view"> <!-- clean-room bridge -->
+        <field name="name">loyalty.card.form.helpdesk.sale.loyalty</field>
+        <field name="model">loyalty.card</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Coupon">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="code" readonly="1"/>
+                            <field name="program_id" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="expiration_date" invisible="program_type == 'loyalty'" readonly="1"/>
+                            <field name="points_display" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="loyalty_open_card_action" model="ir.actions.act_window"> <!-- clean-room bridge -->
+        <field name="name">Coupon</field>
+        <field name="res_model">loyalty.card</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="loyalty_card_view_form_helpdesk_sale_loyalty"/>
+    </record>
+
+    <record id="helpdesk_sale_coupon_generate_view_form" model="ir.ui.view"> <!-- clean-room bridge -->
+        <field name="name">helpdesk.sale.coupon.generate.form</field> <!-- clean-room bridge -->
+        <field name="model">helpdesk.sale.coupon.generate</field> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <form string="Generate a Coupon"> <!-- clean-room bridge -->
+                <field name="ticket_id" invisible="1"/> <!-- clean-room bridge -->
+                <field name="company_id" invisible="1"/>
+                <field name="points_name" invisible="1"/>
+                <field name="points_granted" invisible="1"/>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="program" options="{'no_create': True}"/>
+                            <field name="valid_until"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button
+                        name="action_coupon_generate_send"
+                        string="Send by Email"
+                        type="object"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="helpdesk_sale_coupon_generate_action" model="ir.actions.act_window"> <!-- clean-room bridge -->
+        <field name="name">Generate a Coupon</field> <!-- clean-room bridge -->
+        <field name="res_model">helpdesk.sale.coupon.generate</field> <!-- clean-room bridge -->
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="helpdesk_sale_coupon_generate_view_form"/> <!-- clean-room bridge -->
+        <field name="target">new</field>
+        <field name="context">{'default_ticket_id': active_id, 'dialog_size': 'medium'}</field>
+    </record>
+
+    <record id="helpdesk_sale_giftcard_generate_wizard_view_form" model="ir.ui.view"> <!-- clean-room bridge -->
+        <field name="name">loyalty.generate.wizard.form.helpdesk</field>
+        <field name="model">loyalty.generate.wizard</field>
+        <field name="inherit_id" ref="loyalty.loyalty_generate_wizard_view_form"/>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='program_id']" position="attributes">
+                <attribute name="invisible"/>
+            </xpath>
+            <xpath expr="//field[@name='mode']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='customer_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='customer_tag_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='coupon_qty']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='confirmation_message']/.." position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="ticket_id" invisible="1"/> <!-- clean-room bridge -->
+                <field name="company_id" invisible="1"/>
+                <field name="valid_until_in_past" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='valid_until']" position="after">
+                <div
+                    class="alert alert-warning d-flex align-items-center mb-0"
+                    role="alert"
+                    invisible="not valid_until_in_past"
+                >
+                    <i class="oi pe-2" data-icon="warning"/>
+                    <span>Please choose a validity date in the future.</span>
+                </div>
+            </xpath>
+            <xpath expr="//button[@name='generate_coupons']" position="replace">
+                <button
+                    name="generate_giftcard"
+                    type="object"
+                    class="btn-primary"
+                    data-hotkey="q"
+                    string="Generate &amp; Send Gift Card"
+                />
+            </xpath>
+            <xpath expr="//button[@special='cancel']" position="attributes">
+                <attribute name="string">Discard</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_sale_giftcard_generate_wizard_action" model="ir.actions.act_window"> <!-- clean-room bridge -->
+        <field name="name">Generate &amp; Send Gift Card</field> <!-- clean-room bridge -->
+        <field name="res_model">loyalty.generate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="helpdesk_sale_giftcard_generate_wizard_view_form"/> <!-- clean-room bridge -->
+        <field name="target">new</field>
+        <field name="context">{'default_ticket_id': active_id, 'dialog_size': 'medium'}</field>
+    </record>
+
+    <record id="helpdesk_ticket_view_form_sale_loyalty" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.sale.loyalty</field>
+        <field name="model">helpdesk.ticket</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/> <!-- clean-room bridge -->
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <button
+                    name="%(helpdesk_sale_giftcard_generate_wizard_action)d"
+                    string="Gift Card"
+                    type="action"
+                    groups="sales_team.group_sale_salesman"
+                    data-hotkey="g" invisible="not use_giftcards or not partner_id"
+                    context="{'default_ticket_id': id}"
+                />
+                <button
+                    name="%(helpdesk_sale_coupon_generate_action)d"
+                    string="Coupon"
+                    type="action"
+                    groups="sales_team.group_sale_salesman"
+                    data-hotkey="o"
+                    invisible="not use_coupons"
+                    context="{'default_ticket_id': id}"
+                />
+            </xpath>
+            <xpath
+                expr="//div[@name='button_box']/button[@name='action_open_helpdesk_ticket']"
+                position="before"
+            >
+                <button
+                    name="open_coupons"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="sell"
+                    groups="sales_team.group_sale_salesman"
+                    invisible="gift_card_count == 0 or not use_giftcards"
+                    context="{'program_type': 'gift_card'}"
+                >
+                    <field name="gift_card_count" widget="statinfo" string="Gift Cards"/>
+                </button>
+                <button
+                    name="open_coupons"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="confirmation_number"
+                    groups="sales_team.group_sale_salesman"
+                    invisible="coupons_count == 0"
+                    context="{'program_type': 'coupons'}"
+                >
+                    <field name="coupons_count" widget="statinfo" string="Coupons"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_team_view_form_sale_loyalty" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.sale.loyalty</field>
+        <field name="model">helpdesk.team</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk.helpdesk_team_view_form"/> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[@id='after-sales']//div[hasclass('o_settings_container')]"
+                position="inside"
+            >
+                <setting
+                    class="col-12 col-lg-6"
+                    id="team_giftcards_setting"
+                    string="Gift Cards"
+                    help="Issue reimbursement gift cards to customers from tickets handled by this team"
+                >
+                    <field name="use_giftcards"/>
+                </setting>
+                <setting
+                    class="col-12 col-lg-6"
+                    id="team_coupons_setting"
+                    string="Coupons"
+                    help="Generate and share promotional coupons from tickets handled by this team"
+                >
+                    <field name="use_coupons"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

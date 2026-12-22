@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="helpdesk_sale_coupon_generate_view_form_website" model="ir.ui.view">
+        <field name="name">helpdesk.sale.coupon.generate.form.website</field>
+        <field name="model">helpdesk.sale.coupon.generate</field> <!-- clean-room bridge -->
+        <field name="inherit_id" ref="helpdesk_sale_loyalty.helpdesk_sale_coupon_generate_view_form"/> <!-- clean-room bridge -->
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_coupon_generate_send']" position="after">
+                <button
+                    name="action_coupon_generate_share"
+                    string="Get Share Link"
+                    type="object"
+                    class="btn-primary"
+                    data-hotkey="w"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
