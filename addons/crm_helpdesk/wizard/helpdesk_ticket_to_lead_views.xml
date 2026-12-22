@@ -10,7 +10,7 @@
                 <field name="convert_to" invisible="1"/>
                 <field name="force_assignment" invisible="1"/>
                 <group string="Customer">
-                    <field name="action" widget="radio" nolabel="1"/>
+                    <field name="action" widget="radio" nolabel="1" colspan="2"/>
                     <field name="partner_id" invisible="action != 'exist'"/>
                 </group>
                 <group string="Sales Team">

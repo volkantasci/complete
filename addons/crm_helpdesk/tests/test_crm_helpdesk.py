@@ -185,3 +185,4 @@ class TestCrmHelpdesk(TransactionCase):
         self.assertNotEqual(fields["action"].string, fields["partner_id"].string)
         view = self.env.ref("crm_helpdesk.helpdesk_ticket_to_lead_view_form")
         self.assertIn('nolabel="1"', view.arch_db or "")
+        self.assertIn('colspan="2"', view.arch_db or "")
