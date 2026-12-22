@@ -19,5 +19,5 @@ dates:
   implemented: "2026-12-22"
   verified: "2026-12-22"
 approvals:
-  - "owner: PENDING (owner granted full authority for Wave E5 progression 2026-12-22; Q1-Q4 decisions and Step 7 merge/push under delegated authority)"
+  - "owner: APPROVED (2026-12-22 UTC; owner granted full authority for Wave E5 progression; Q1 12 COMPATIBILITY_NAMES, Q2 Option A 12 included + 4 deferred to E5b, Q3 Option A self-contained After-Sales section, Q4 Option A portal controller sidebars, Step 7 merge & push approved under delegated authority)"
   - "verifier: PASS (a2886e31-ba6e-4d97-bdd4-5f1aaaccca14 @ complete-specs a843c8d7, 2026-12-22; 22/22 scenarios, 22/22 screens, 12/12 overlap PASS)"
