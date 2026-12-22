@@ -178,3 +178,10 @@ class TestCrmHelpdesk(TransactionCase):
         )
         action = wizard.action_convert_to_lead()
         self.assertEqual(action["res_model"], "helpdesk.ticket")
+
+    def test_ticket_to_lead_customer_labels_are_distinct(self):
+        fields = self.env["helpdesk.ticket.to.lead"]._fields
+        self.assertEqual(fields["partner_id"].string, "Customer")
+        self.assertNotEqual(fields["action"].string, fields["partner_id"].string)
+        view = self.env.ref("crm_helpdesk.helpdesk_ticket_to_lead_view_form")
+        self.assertIn('nolabel="1"', view.arch_db or "")
