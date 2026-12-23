@@ -25,9 +25,12 @@
         "web.assets_backend": [
             "account_reports/static/src/scss/account_report.scss",
             "account_reports/static/src/scss/audit_kanban.scss",
+            "account_reports/static/src/scss/account_pdf_export_template.scss",
             "account_reports/static/src/components/account_report_icons.xml",
             "account_reports/static/src/components/account_report_action.xml",
             "account_reports/static/src/components/account_report_action.js",
+            "account_reports/static/src/components/accrual_list_controller.js",
+            "account_reports/static/src/components/accrual_list_view.xml",
         ],
         "web.assets_web_dark": [
             "account_reports/static/src/scss/account_report.dark.scss",

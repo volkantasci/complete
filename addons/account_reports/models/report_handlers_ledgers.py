@@ -60,7 +60,17 @@ class GeneralLedgerHandler(models.AbstractModel):
         options["highlight_negative"] = True
         options["search_bar"] = True
         options["column_headers"] = []
-        options["columns"] = [
+        configured = [
+            {
+                "name": col.name,
+                "expression_label": col.expression_label,
+                "figure_type": col.figure_type,
+                "sortable": bool(col.sortable),
+                "blank_if_zero": bool(col.blank_if_zero),
+            }
+            for col in report.column_ids.sorted(key=lambda c: (c.sequence, c.id))
+        ]
+        options["columns"] = configured or [
             {
                 "name": self.env._("Date"),
                 "expression_label": "date",
@@ -144,7 +154,7 @@ class GeneralLedgerHandler(models.AbstractModel):
 
     def _prior_earnings_totals(self, report, options: dict, cg: dict) -> tuple[float, float, float]:
         _t, _c, rows = report._fetch_aml_totals(
-            [("account_id.account_type", "in", list(PNL_TYPES))],
+            [("account_id.account_type", "in", list(PNL_TYPES) + ["equity_retained"])],
             options,
             cg,
             "to_beginning_of_fiscalyear",
@@ -180,6 +190,36 @@ class GeneralLedgerHandler(models.AbstractModel):
             running += r["balance"]
         page = rows[offset : offset + limit]
         out = []
+        def _cell_for(col: dict, r: dict | None, running_val: float, acc_id: int):
+            elbl = col.get("expression_label")
+            if r is None:
+                if elbl == "debit":
+                    return report._make_cell(init_dr, col, options)
+                if elbl == "credit":
+                    return report._make_cell(init_cr, col, options)
+                if elbl == "balance":
+                    return report._make_cell(init_bal, col, options)
+                return report._make_cell("", col, options)
+            curr_txt = ""
+            if r["currency_id"] and r["currency_id"] != main_curr.id:
+                rc = self.env["res.currency"].browse(r["currency_id"])
+                curr_txt = f"{rc.symbol} {r['amount_currency']:,.{rc.decimal_places}f}"
+            extra = None
+            if elbl in ("debit", "credit") and r.get("id"):
+                extra = {"auditable": True, "domain": [("id", "=", r["id"])]}
+            val = {
+                "date": format_date(self.env, r["date"]),
+                "partner_name": r["partner_name"],
+                "amount_currency": curr_txt,
+                "debit": r["debit"],
+                "credit": r["credit"],
+                "balance": running_val,
+                "journal_code": r["journal_code"],
+                "journal_name": r["journal_name"],
+                "account_code": r["account_code"],
+                "account_name": r["account_name"],
+            }.get(elbl, "")
+            return report._make_cell(val, col, options, extra=extra)
         if offset == 0 and (abs(init_dr) > 1e-9 or abs(init_cr) > 1e-9 or abs(init_bal) > 1e-9):
             out.append(
                 {
@@ -187,22 +227,11 @@ class GeneralLedgerHandler(models.AbstractModel):
                     "name": self.env._("Initial Balance"),
                     "level": 3,
                     "parent_id": line_dict_id,
-                    "columns": [
-                        report._make_cell("", cols[0], options),
-                        report._make_cell("", cols[1], options),
-                        report._make_cell("", cols[2], options),
-                        report._make_cell(init_dr, cols[3], options),
-                        report._make_cell(init_cr, cols[4], options),
-                        report._make_cell(init_bal, cols[5], options),
-                    ],
+                    "columns": [_cell_for(col, None, 0.0, acc_id) for col in cols],
                 }
             )
         for r in page:
             running += r["balance"]
-            curr_txt = ""
-            if r["currency_id"] and r["currency_id"] != main_curr.id:
-                rc = self.env["res.currency"].browse(r["currency_id"])
-                curr_txt = f"{rc.symbol} {r['amount_currency']:,.{rc.decimal_places}f}"
             lbl = (
                 f"{r['move_name']} {r['name']}".strip()
                 if r["name"] != r["move_name"]
@@ -226,24 +255,7 @@ class GeneralLedgerHandler(models.AbstractModel):
                             "move_id": r["move_id"],
                         }
                     ],
-                    "columns": [
-                        report._make_cell(format_date(self.env, r["date"]), cols[0], options),
-                        report._make_cell(r["partner_name"], cols[1], options),
-                        report._make_cell(curr_txt, cols[2], options),
-                        report._make_cell(
-                            r["debit"],
-                            cols[3],
-                            options,
-                            extra={"auditable": True, "domain": [("id", "=", r["id"])]},
-                        ),
-                        report._make_cell(
-                            r["credit"],
-                            cols[4],
-                            options,
-                            extra={"auditable": True, "domain": [("id", "=", r["id"])]},
-                        ),
-                        report._make_cell(running, cols[5], options),
-                    ],
+                    "columns": [_cell_for(col, r, running, acc_id) for col in cols],
                 }
             )
         if offset + limit < len(rows):
@@ -281,6 +293,25 @@ class GeneralLedgerHandler(models.AbstractModel):
         d_from, d_to = report._resolve_date_scope(cg["date"], "strict_range")
         lines = []
         tot_dr = tot_cr = tot_bal = 0.0
+        first_journal_by_acc: dict[int, tuple[str, str]] = {}
+        for r in period_rows:
+            aid = r["account_id"]
+            if aid not in first_journal_by_acc:
+                first_journal_by_acc[aid] = (
+                    r.get("journal_code") or "",
+                    r.get("journal_name") or "",
+                )
+
+        def _row_cells(acc, values: dict) -> list[dict]:
+            cells = []
+            for col in cols:
+                elbl = col.get("expression_label")
+                extra = None
+                if elbl in ("debit", "credit", "balance") and acc is not None:
+                    extra = {"auditable": True, "domain": audit_dom, "name": title}
+                val = values.get(elbl, "")
+                cells.append(report._make_cell(val, col, options, extra=extra))
+            return cells
         for acc in accounts:
             idr, icr, ibal = init_map.get(acc.id, (0.0, 0.0, 0.0))
             pdr, pcr, pbal = per_map.get(acc.id, (0.0, 0.0, 0.0))
@@ -298,6 +329,7 @@ class GeneralLedgerHandler(models.AbstractModel):
             ]
             if not options.get("all_entries"):
                 audit_dom.append(("parent_state", "=", "posted"))
+            jcode, jname = first_journal_by_acc.get(acc.id, ("", ""))
             row = {
                 "id": lid,
                 "name": title,
@@ -316,29 +348,18 @@ class GeneralLedgerHandler(models.AbstractModel):
                         "name": title,
                     }
                 ],
-                "columns": [
-                    report._make_cell("", cols[0], options),
-                    report._make_cell("", cols[1], options),
-                    report._make_cell("", cols[2], options),
-                    report._make_cell(
-                        dr,
-                        cols[3],
-                        options,
-                        extra={"auditable": True, "domain": audit_dom, "name": title},
-                    ),
-                    report._make_cell(
-                        cr,
-                        cols[4],
-                        options,
-                        extra={"auditable": True, "domain": audit_dom, "name": title},
-                    ),
-                    report._make_cell(
-                        bal,
-                        cols[5],
-                        options,
-                        extra={"auditable": True, "domain": audit_dom, "name": title},
-                    ),
-                ],
+                "columns": _row_cells(
+                    acc,
+                    {
+                        "debit": dr,
+                        "credit": cr,
+                        "balance": bal,
+                        "journal_code": jcode,
+                        "journal_name": jname,
+                        "account_code": acc.code or "",
+                        "account_name": acc.name or "",
+                    },
+                ),
             }
             if is_open and options.get("totals_below_sections"):
                 row["columns"] = [
@@ -357,14 +378,18 @@ class GeneralLedgerHandler(models.AbstractModel):
                             "level": 1,
                             "is_total": True,
                             "parent_id": lid,
-                            "columns": [
-                                report._make_cell("", cols[0], options),
-                                report._make_cell("", cols[1], options),
-                                report._make_cell("", cols[2], options),
-                                report._make_cell(dr, cols[3], options),
-                                report._make_cell(cr, cols[4], options),
-                                report._make_cell(bal, cols[5], options),
-                            ],
+                            "columns": _row_cells(
+                                None,
+                                {
+                                    "debit": dr,
+                                    "credit": cr,
+                                    "balance": bal,
+                                    "journal_code": jcode,
+                                    "journal_name": jname,
+                                    "account_code": acc.code or "",
+                                    "account_name": acc.name or "",
+                                },
+                            ),
                         }
                     )
         bf_dr, bf_cr, bf_bal = self._prior_earnings_totals(report, options, cg)
@@ -377,14 +402,9 @@ class GeneralLedgerHandler(models.AbstractModel):
                     "id": encode_line_id([("brought_forward", None, None)]),
                     "name": self.env._("Result Brought Forward"),
                     "level": 1,
-                    "columns": [
-                        report._make_cell("", cols[0], options),
-                        report._make_cell("", cols[1], options),
-                        report._make_cell("", cols[2], options),
-                        report._make_cell(bf_dr, cols[3], options),
-                        report._make_cell(bf_cr, cols[4], options),
-                        report._make_cell(bf_bal, cols[5], options),
-                    ],
+                    "columns": _row_cells(
+                        None, {"debit": bf_dr, "credit": bf_cr, "balance": bf_bal}
+                    ),
                 }
             )
         if lines:
@@ -394,14 +414,9 @@ class GeneralLedgerHandler(models.AbstractModel):
                     "name": self.env._("Total General Ledger"),
                     "level": 0,
                     "is_total": True,
-                    "columns": [
-                        report._make_cell("", cols[0], options),
-                        report._make_cell("", cols[1], options),
-                        report._make_cell("", cols[2], options),
-                        report._make_cell(tot_dr, cols[3], options),
-                        report._make_cell(tot_cr, cols[4], options),
-                        report._make_cell(tot_bal, cols[5], options),
-                    ],
+                    "columns": _row_cells(
+                        None, {"debit": tot_dr, "credit": tot_cr, "balance": tot_bal}
+                    ),
                 }
             )
         return lines
@@ -492,7 +507,26 @@ class TrialBalanceHandler(models.AbstractModel):
         totals = [0.0] * len(cols)
         for acc in accounts:
             ibal = init_map.get(acc.id, (0.0, 0.0, 0.0))[2]
-            cells = [report._make_cell(ibal, cols[0], options)]
+            init_dom = [
+                ("account_id", "=", acc.id),
+                ("date", "<=", earliest_cg["date"]["date_from"]),
+                ("company_id", "in", options["company_ids"]),
+            ]
+            if not options.get("all_entries"):
+                init_dom.append(("parent_state", "=", "posted"))
+            cells = [
+                report._make_cell(
+                    ibal,
+                    cols[0],
+                    options,
+                    extra={
+                        "auditable": True,
+                        "domain": init_dom,
+                        "column_group_key": options["column_groups"][0]["key"],
+                        "cta_date_to": earliest_cg["date"]["date_to"],
+                    },
+                )
+            ]
             totals[0] += ibal
             ci = 1
             for per, pm in per_maps:

@@ -302,7 +302,7 @@
             <record model="account.report.expression" id="bs_eq_cap_expr">
                 <field name="label" eval="'balance'"/>
                 <field name="engine" eval="'domain'"/>
-                <field name="formula" eval="&quot;[('account_id.account_type', 'in', ('equity', 'equity_unaffected'))]&quot;"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', 'in', ('equity', 'equity_unaffected', 'equity_retained'))]&quot;"/>
                 <field name="subformula" eval="'-sum'"/>
                 <field name="date_scope" eval="'from_beginning'"/>
             </record>
@@ -1395,7 +1395,7 @@
         <field ref="cycle_equity" name="cycle_id"/>
         <field name="description" eval="'Confirm prior fiscal-year net income has been transferred accurately to retained earnings or reserves.'"/>
         <field name="model" eval="'account.move.line'"/>
-        <field name="domain" eval="&quot;[('parent_state', '=', 'posted'), ('account_id.account_type', 'in', ('equity', 'equity_unaffected')), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
+        <field name="domain" eval="&quot;[('parent_state', '=', 'posted'), ('account_id.account_type', 'in', ('equity', 'equity_unaffected', 'equity_retained')), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
     </record>
     <record model="account.return.check.template" id="chk_tpl_audit_equity_docs">
         <field name="name" eval="'Capital movement documentation'"/>

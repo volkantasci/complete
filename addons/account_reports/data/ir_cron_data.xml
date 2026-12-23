@@ -26,7 +26,7 @@
         <field name="code" eval="'model._cron_create_snapshots()'"/>
         <field name="interval_number" eval="1"/>
         <field name="interval_type" eval="'days'"/>
-        <field name="active" eval="False"/>
+        <field name="active" eval="True"/>
     </record>
     <record model="ir.cron" id="cron_ar_gc_snapshots">
         <field name="name" eval="'Accounting Reports: Purge invalidated snapshots'"/>
@@ -37,5 +37,9 @@
         <field name="interval_type" eval="'days'"/>
         <field name="priority" eval="0"/>
         <field name="active" eval="False"/>
+    </record>
+    <record model="ir.config_parameter" id="snapshot_lock">
+        <field name="key">account_reports.snapshot_lock</field>
+        <field name="value">1970-01-01 00:00:00</field>
     </record>
 </odoo>

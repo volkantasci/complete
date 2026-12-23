@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_reports.AccrualListView" t-inherit="web.ListView" t-inherit-mode="primary">
+        <xpath expr="//tbody" position="before">
+            <t t-if="this.accrual.hasActive" class="o_ar_accrual_banner_wrapper">
+                <div class="o_ar_accrual_banner alert alert-info d-flex align-items-center gap-2">
+                    <span>
+                        Some accrual lines are not listed because they already have an active accrual entry as of the chosen date.
+                    </span>
+                    <button type="button" class="btn btn-link p-0" t-on-click="() => this.onSeeActiveAccrualEntries()">
+                        See these entries
+                    </button>
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

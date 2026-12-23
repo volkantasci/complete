@@ -115,6 +115,26 @@ def validate_aggregation_formula(raw_formula: str) -> None:
 class AccountAuditExtension(models.Model):
     _inherit = "account.account"
 
+    @api.model
+    @api.readonly
+    def name_search(self, name="", domain=None, operator="ilike", limit=100):
+        if name:
+            return super().name_search(name, domain, operator, limit)
+        ctx = self.env.context
+        allowed_types = ctx.get("name_search_account_type")
+        if isinstance(allowed_types, str):
+            allowed_types = [allowed_types]
+        extra_dom = []
+        if allowed_types:
+            extra_dom.append(("account_type", "in", list(allowed_types)))
+        if ctx.get("non_trade"):
+            extra_dom.append(("non_trade", "=", True))
+        if not extra_dom:
+            return super().name_search(name, domain, operator, limit)
+        search_dom = list(domain or []) + extra_dom
+        records = self.search(search_dom, limit=limit)
+        return [(rec.id, rec.display_name) for rec in records]
+
     exclude_provision_currency_ids = fields.Many2many(
         "res.currency",
         "account_reval_excl_currency_rel",
@@ -157,6 +177,42 @@ class AccountAuditExtension(models.Model):
         search="_search_audit_status",
     )
     last_message = fields.Char("Last Message", compute="_compute_last_message")
+    audit_has_entries = fields.Boolean(
+        "Has Audit Entries",
+        compute="_compute_audit_has_entries",
+        search="_search_audit_has_entries",
+    )
+
+    def _compute_audit_has_entries(self) -> None:
+        audit_ret = self._active_audit_return()
+        today = fields.Date.context_today(self)
+        d_to = audit_ret.date_to if audit_ret else today
+        domain = [
+            ("account_id", "in", self.ids),
+            ("company_id", "in", self.env.companies.ids),
+            ("parent_state", "=", "posted"),
+            ("date", "<=", d_to),
+        ]
+        rows = self.env["account.move.line"]._read_group(domain, ["account_id"])
+        with_entries = {r[0].id for r in rows if r[0]}
+        for acc in self:
+            acc.audit_has_entries = acc.id in with_entries
+
+    def _search_audit_has_entries(self, operator, value):
+        want = bool(value) if operator in ("=", "") else not bool(value)
+        audit_ret = self._active_audit_return()
+        today = fields.Date.context_today(self)
+        d_to = audit_ret.date_to if audit_ret else today
+        groups = self.env["account.move.line"]._read_group(
+            [
+                ("company_id", "in", self.env.companies.ids),
+                ("parent_state", "=", "posted"),
+                ("date", "<=", d_to),
+            ],
+            ["account_id"],
+        )
+        ids = [r[0].id for r in groups if r[0]]
+        return [("id", "in" if want else "not in", ids or [-1])]
 
     def _active_audit_return(self):
         ret_id = self.env.context.get("active_audit_id") or self.env.context.get("return_id")
@@ -311,12 +367,133 @@ class JournalReturnExtension(models.Model):
     is_tax_return_journal = fields.Boolean("Tax Return Journal")
 
 
+class AccountLockExceptionReportsExtension(models.Model):
+    _inherit = "account.lock_exception"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        exceptions = super().create(vals_list)
+        exceptions.filtered(
+            lambda e: e.lock_date_field in ("tax_lock_date", "fiscalyear_lock_date")
+        )._garbage_collect_report_snapshots_for_lock_exception()
+        return exceptions
+
+    def write(self, vals):
+        res = super().write(vals)
+        if self.ids and (
+            "lock_date" in vals
+            or "lock_date_field" in vals
+            or "active" in vals
+            or "company_id" in vals
+            or "end_datetime" in vals
+        ):
+            self._garbage_collect_report_snapshots_for_lock_exception()
+        return res
+
+    def unlink(self):
+        snapshots = self._collect_report_snapshots_for_lock_exception()
+        res = super().unlink()
+        if snapshots:
+            snapshots.unlink()
+            self._trigger_report_snapshot_creation()
+        return res
+
+    def _get_impacted_snapshot_domain(self) -> list:
+        self.ensure_one()
+        comp = self.company_id
+        branch_ids = (
+            self.env["res.company"].sudo().search([("id", "child_of", comp.id)]).ids
+        )
+        dom = [("company_id", "in", branch_ids)]
+        if self.lock_date:
+            dom.append(("date", ">", self.lock_date))
+        if self.lock_date_field == "tax_lock_date":
+            report = self.env.ref("account.generic_tax_report", raise_if_not_found=False)
+            if report:
+                root = report.root_report_id or report
+                dom.append(
+                    (
+                        "report_id.root_report_id",
+                        "in",
+                        [root.id, report.id],
+                    )
+                )
+        else:
+            report = self.env.ref("account.generic_tax_report", raise_if_not_found=False)
+            if report:
+                root = report.root_report_id or report
+                dom.extend(
+                    [
+                        "|",
+                        ("report_id.root_report_id", "not in", [root.id, report.id]),
+                        ("report_id.root_report_id", "=", False),
+                    ]
+                )
+        return dom
+
+    def _collect_report_snapshots_for_lock_exception(self):
+        snap_env = self.env["account.report.snapshot"].sudo()
+        snaps = snap_env
+        for exc in self:
+            if exc.lock_date_field not in ("tax_lock_date", "fiscalyear_lock_date"):
+                continue
+            snaps |= snap_env.search(exc._get_impacted_snapshot_domain())
+        return snaps
+
+    def _garbage_collect_report_snapshots_for_lock_exception(self) -> None:
+        for exc in self:
+            if exc.lock_date_field not in ("tax_lock_date", "fiscalyear_lock_date"):
+                continue
+            snap_env = self.env["account.report.snapshot"].sudo()
+            snap_env.search(exc._get_impacted_snapshot_domain()).unlink()
+            self._trigger_report_snapshot_creation()
+
+    @api.model
+    def _trigger_report_snapshot_creation(self) -> None:
+        cron = self.env.ref("account_reports.cron_ar_create_snapshots", raise_if_not_found=False)
+        if cron:
+            cron.sudo().write({"active": True})
+            cron.sudo()._trigger()
+
+
+class AccountMergeWizardReportsExtension(models.TransientModel):
+    _name = "account.merge.wizard"
+    _inherit = ["account.merge.wizard"]
+
+    @api.model
+    def _action_merge(self, accounts):
+        snap_env = self.env["account.report.snapshot"].sudo()
+        snap_env._acquire_snapshot_lock()
+        res = super()._action_merge(accounts)
+        company_ids = accounts.sudo().company_ids.ids
+        snaps = snap_env.search([("company_id", "in", company_ids)])
+        if snaps:
+            snaps.unlink()
+            self.env["account.lock_exception"]._trigger_report_snapshot_creation()
+        return res
+
+
+class PartnerMergeWizardReportsExtension(models.TransientModel):
+    _name = "base.partner.merge.automatic.wizard"
+    _inherit = ["base.partner.merge.automatic.wizard"]
+
+    def _merge(self, partner_ids, dst_partner=None, extra_checks=True):
+        snap_env = self.env["account.report.snapshot"].sudo()
+        snap_env._acquire_snapshot_lock()
+        res = super()._merge(partner_ids, dst_partner=dst_partner, extra_checks=extra_checks)
+        snaps = snap_env.search([("groupby", "ilike", "partner")])
+        snaps.unlink()
+        self.env["account.lock_exception"]._trigger_report_snapshot_creation()
+        return res
+
+
 class MoveReturnExtension(models.Model):
     _inherit = "account.move"
 
     closing_return_id = fields.Many2one(
         "account.return", "Closing Return", ondelete="set null", index=True
     )
+    is_deferral_entry = fields.Boolean("Is a Deferral Entry", index=True)
 
     def _invalidate_report_snapshots(self) -> None:
         cids = self.mapped("company_id").ids
@@ -343,6 +520,14 @@ class MoveLineReportExtension(models.Model):
 
     deferred_start_date = fields.Date("Start Date", index="btree_not_null")
     deferred_end_date = fields.Date("End Date", index="btree_not_null")
+    deferral_move_ids = fields.Many2many(
+        "account.move",
+        "account_move_line_deferral_rel",
+        "line_id",
+        "move_id",
+        string="Generated Deferral Moves",
+    )
+    cta_date_to = fields.Date("CTA Date")
     exclude_bank_lines = fields.Boolean(
         "Exclude Bank Lines", store=False, search="_search_exclude_bank_lines"
     )
@@ -362,7 +547,7 @@ class MoveLineReportExtension(models.Model):
         for line in self:
             dist = line.analytic_distribution or {}
             line.analytic_coverage = sum(float(v or 0.0) for v in dist.values())
-
+    @api.depends_context("date_from", "date_to", "cta_date_to")
     def _compute_cta_value(self) -> None:
         for line in self:
             line.cta_value = 0.0
@@ -403,6 +588,8 @@ class CompanyReportsExtension(models.Model):
     account_revaluation_income_provision_account_id = fields.Many2one(
         "account.account", "Revaluation Income Account"
     )
+    deferred_expense_account_id = fields.Many2one("account.account", "Deferred Expense Account")
+    deferred_revenue_account_id = fields.Many2one("account.account", "Deferred Revenue Account")
     account_tax_unit_ids = fields.Many2many(
         "account.tax.unit", "account_tax_unit_company_rel", "company_id", "tax_unit_id", "Tax Units"
     )
@@ -417,6 +604,42 @@ class CompanyReportsExtension(models.Model):
             comp.account_display_representative_field = bool(
                 comp.account_representative_id or comp.vat
             )
+
+    def write(self, vals):
+        res = super().write(vals)
+        lock_fields = {"fiscalyear_lock_date", "hard_lock_date", "tax_lock_date"}
+        if lock_fields.intersection(vals):
+            self._garbage_collect_report_snapshots_for_company_locks()
+        return res
+
+    def _garbage_collect_report_snapshots_for_company_locks(self) -> None:
+        snap_env = self.env["account.report.snapshot"].sudo()
+        snap_env._acquire_snapshot_lock()
+        tax_root = self.env.ref("account.generic_tax_report", raise_if_not_found=False)
+        tax_root_id = (tax_root.root_report_id or tax_root).id if tax_root else False
+        min_date = fields.Date.from_string("1900-01-01")
+        for comp in self:
+            branch_ids = self.env["res.company"].search([("id", "child_of", comp.id)]).ids
+            fiscal_lock = max(
+                comp._get_user_lock_date("fiscalyear_lock_date") or min_date,
+                comp._get_user_lock_date("hard_lock_date") or min_date,
+            )
+            tax_lock = comp._get_user_lock_date("tax_lock_date") or min_date
+            non_tax_dom = [("company_id", "in", branch_ids), ("date", ">", fiscal_lock)]
+            tax_dom = [("company_id", "in", branch_ids), ("date", ">", tax_lock)]
+            if tax_root_id:
+                non_tax_dom.extend(
+                    [
+                        "|",
+                        ("report_id.root_report_id", "not in", [tax_root_id]),
+                        ("report_id.root_report_id", "=", False),
+                    ]
+                )
+                tax_dom.append(("report_id.root_report_id", "=", tax_root_id))
+            to_delete = snap_env.search(non_tax_dom) | snap_env.search(tax_dom)
+            if to_delete:
+                to_delete.unlink()
+                self.env["account.lock_exception"]._trigger_report_snapshot_creation()
 
 
 class ConfigSettingsReportsExtension(models.TransientModel):

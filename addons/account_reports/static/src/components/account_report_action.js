@@ -4,6 +4,7 @@
 import { Component, onMounted, onWillUnmount, proxy, t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { user } from "@web/core/user";
 
 const AUDIT_CYCLE = ["todo", "reviewed", "supervised", "anomaly"];
 const AUDIT_LABELS = {
@@ -63,9 +64,18 @@ class ArIcon extends Component {
     });
 }
 
+export class DeferralWarningPopover extends Component {
+    static template = "account_reports.DeferralWarningPopover";
+    props = useProps({
+        popup: t.object(),
+        onView: t.function(),
+        onClose: t.function(),
+    });
+}
+
 export class AccountReportAction extends Component {
     static template = "account_reports.AccountReportAction";
-    static components = { ArIcon };
+    static components = { ArIcon, DeferralWarningPopover };
 
     props = useProps({
         action: t.object().optional(),
@@ -78,6 +88,8 @@ export class AccountReportAction extends Component {
         this.orm = useService("orm");
         this.actionService = useService("action");
         this.notification = useService("notification");
+        this.reloadKey = "account_reports_company_reload_action";
+        this.loadSeq = 0;
         this.state = proxy({
             loading: true,
             reportId: null,
@@ -110,6 +122,7 @@ export class AccountReportAction extends Component {
             chatterMessages: [],
             chatterDraft: "",
             chatterIsNote: true,
+            deferralPopup: null,
         });
         this._onDocClick = (ev) => {
             if (this.state.openMenu && !ev.target.closest(".o_ar_dropdown")) {
@@ -302,6 +315,56 @@ export class AccountReportAction extends Component {
         const act = this.props.action || {};
         const ctx = act.context || {};
         const params = act.params || {};
+        const storedRaw = (() => {
+            try {
+                return sessionStorage.getItem(this.reloadKey);
+            } catch {
+                return null;
+            }
+        })();
+        if (storedRaw) {
+            try {
+                sessionStorage.removeItem(this.reloadKey);
+            } catch {
+                // ignore storage errors
+            }
+        }
+        const reqCompanies = ctx.allowed_company_ids;
+        const activeCompanies = (user.activeCompanies || []).map((c) => c.id);
+        if (
+            Array.isArray(reqCompanies) &&
+            reqCompanies.length &&
+            (reqCompanies.length !== activeCompanies.length ||
+                reqCompanies.some((cid) => !activeCompanies.includes(cid)))
+        ) {
+            try {
+                sessionStorage.setItem(
+                    this.reloadKey,
+                    JSON.stringify({
+                        context: ctx,
+                        params,
+                        action: { ...act, context: { ...ctx, allowed_company_ids: undefined } },
+                    })
+                );
+            } catch {
+                // ignore storage errors
+            }
+            await user.activateCompanies(reqCompanies, {
+                includeChildCompanies: false,
+                reload: false,
+            });
+            window.location.reload();
+            return;
+        }
+        if (storedRaw) {
+            try {
+                const restored = JSON.parse(storedRaw);
+                Object.assign(ctx, restored.context || {});
+                Object.assign(params, restored.params || {});
+            } catch {
+                // ignore malformed storage payload
+            }
+        }
         const resolved = await this.orm.call("account.report", "resolve_report_for_client", [], {
             report_id: params.report_id || ctx.report_id || false,
             report_xmlid: params.report_xmlid || ctx.report_xmlid || false,
@@ -378,22 +441,33 @@ export class AccountReportAction extends Component {
         }
         this.state.rateDrafts = drafts;
         this._saveOptions(opts);
+        this.state.searchQuery = opts.filter_search_bar || this.state.searchQuery || "";
     }
 
     async loadReport(nextOptions) {
         if (!this.state.reportId) {
             return;
         }
+        const seq = ++this.loadSeq;
         this.state.loading = true;
+        const optsToSend = {
+            ...nextOptions,
+            filter_search_bar: (this.state.searchQuery || "").trim(),
+        };
         try {
             const payload = await this.orm.call(
                 "account.report",
                 "get_report_information",
-                [[this.state.reportId], nextOptions]
+                [[this.state.reportId], optsToSend]
             );
+            if (seq !== this.loadSeq) {
+                return;
+            }
             this._applyPayload(payload);
         } finally {
-            this.state.loading = false;
+            if (seq === this.loadSeq) {
+                this.state.loading = false;
+            }
         }
     }
 
@@ -707,6 +781,56 @@ export class AccountReportAction extends Component {
         this.state.searchQuery = "";
     }
 
+    onOpenDeferralWarning(line, cell, ev) {
+        if (ev) {
+            ev.stopPropagation();
+        }
+        if (
+            this.state.deferralPopup &&
+            this.state.deferralPopup.lineId === line.id &&
+            this.state.deferralPopup.cellIndex === line.columns.indexOf(cell)
+        ) {
+            this.state.deferralPopup = null;
+            return;
+        }
+        const idx = line.columns.indexOf(cell);
+        const pop = cell.deferral_warning_popup_data || {};
+        this.state.deferralPopup = {
+            lineId: line.id,
+            cellIndex: idx,
+            accountId: pop.account_id || line.res_id,
+            columnGroupIndex: pop.column_group_index || 0,
+            data: pop,
+        };
+    }
+
+    async onViewDeferralWarningItems() {
+        const popup = this.state.deferralPopup;
+        if (!popup) {
+            return;
+        }
+        this.state.deferralPopup = null;
+        const opts = {
+            ...this.state.options,
+            filter_search_bar: (this.state.searchQuery || "").trim(),
+        };
+        const act = await this.orm.call(
+            "account.report",
+            "open_deferred_lines_without_deferral_entry",
+            [
+                [this.state.reportId],
+                opts,
+                {
+                    account_id: popup.accountId,
+                    column_group_index: popup.columnGroupIndex,
+                },
+            ]
+        );
+        if (act && act.type !== "ir.actions.act_window_close") {
+            await this.actionService.doAction(act);
+        }
+    }
+
     async onDismissWarning(warnId) {
         this.state.warnings = this.state.warnings.filter((w) => w.id !== warnId);
         const list = [...(this.state.options.dismissed_warnings || []), warnId];
@@ -762,8 +886,12 @@ export class AccountReportAction extends Component {
             ]
         );
         const next = [...this.state.lines];
-        next[idx] = { ...line, unfolded: true };
-        next.splice(idx + 1, 0, ...children);
+        const curIdx = next.findIndex((r) => r.id === line.id);
+        if (curIdx === -1) {
+            return;
+        }
+        next[curIdx] = { ...next[curIdx], unfolded: true };
+        next.splice(curIdx + 1, 0, ...children);
         this.state.lines = next;
         const unfolded = new Set(this.state.options.unfolded_lines || []);
         unfolded.add(line.id);
@@ -802,10 +930,14 @@ export class AccountReportAction extends Component {
     }
 
     async onAuditCell(line, cell) {
+        const opts = {
+            ...this.state.options,
+            filter_search_bar: (this.state.searchQuery || "").trim(),
+        };
         const act = await this.orm.call(
             "account.report",
             "action_audit_cell",
-            [[this.state.reportId], this.state.options, { ...cell, name: cell.audit_name || line.name }]
+            [[this.state.reportId], opts, { ...cell, name: cell.audit_name || line.name }]
         );
         if (act) {
             await this.actionService.doAction(act);
@@ -869,10 +1001,14 @@ export class AccountReportAction extends Component {
 
     async onCaretAction(_line, opt) {
         this.state.openMenu = null;
+        const opts = {
+            ...this.state.options,
+            filter_search_bar: (this.state.searchQuery || "").trim(),
+        };
         const act = await this.orm.call(
             "account.report",
             "dispatch_report_action",
-            [[this.state.reportId], this.state.options, opt.action, opt]
+            [[this.state.reportId], opts, opt.action, opt]
         );
         if (act && act.type !== "ir.actions.act_window_close") {
             await this.actionService.doAction(act);

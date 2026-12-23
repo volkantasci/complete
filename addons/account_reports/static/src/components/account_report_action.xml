@@ -7,11 +7,11 @@
                 <t t-foreach="headerRows" t-as="hrow" t-key="hrow_index">
                     <tr>
                         <th class="is-label"/>
-                        <t t-foreach="hrow" t-as="hcell" t-key="hcell_index">
+<t t-foreach="hrow || []" t-as="hcell" t-key="hcell_index">
                             <th
                                 t-att-colspan="hcell.colspan || 1"
                                 t-attf-class="#{(hcell.colspan || 1) > 1 ? 'is-center' : 'is-num'} #{hcell.shaded ? 'is-shaded' : ''}"
-                                t-out="hcell.name"
+                                t-out="hcell.name || ''"
                             />
                         </t>
                     </tr>
@@ -135,6 +135,19 @@
                         </td>
                         <t t-foreach="line.columns || []" t-as="cell" t-key="cell_index">
                             <td t-att-class="this.cellClasses(cell, columns[cell_index])">
+                                <t t-if="cell.cell_label">
+                                    <small class="o_ar_cell_label text-muted me-1" t-out="cell.cell_label"/>
+                                </t>
+                                <t t-if="cell.deferral_warning_popup_data">
+                                    <button
+                                        type="button"
+                                        class="o_ar_deferral_warning"
+                                        title="Deferred account warning"
+                                        t-on-click.stop="(ev) => this.onOpenDeferralWarning(line, cell, ev)"
+                                    >
+                                        <ArIcon name="'warning'" size="13"/>
+                                    </button>
+                                </t>
                                 <t t-if="this.isEditingCell(line.id, cell_index)">
                                     <input
                                         type="text"
@@ -157,6 +170,12 @@
                                 <t t-else="">
                                     <span t-out="cell.name"/>
                                 </t>
+                                <DeferralWarningPopover
+                                    t-if="this.state.deferralPopup and this.state.deferralPopup.lineId === line.id and this.state.deferralPopup.cellIndex === cell_index"
+                                    popup="this.state.deferralPopup"
+                                    onView="() => this.onViewDeferralWarningItems()"
+                                    onClose="() => (this.state.deferralPopup = null)"
+                                />
                             </td>
                         </t>
                     </tr>
@@ -959,6 +978,16 @@
                         </t>
                     </div>
                 </aside>
+            </div>
+        </div>
+    </t>
+    <t t-name="account_reports.DeferralWarningPopover">
+        <div class="o_ar_deferral_popover" t-on-click.stop="">
+            <div class="o_ar_deferral_popover_body">
+                <span>Journal items in this deferred account are not associated with a deferral entry.</span>
+            </div>
+            <div class="o_ar_deferral_popover_footer">
+                <button type="button" class="o_ar_btn_primary" t-on-click="() => this.props.onView()">View Items</button>
             </div>
         </div>
     </t>

@@ -298,6 +298,7 @@ class MulticurrencyRevaluationHandler(models.AbstractModel):
         prev = previous_options or {}
         comp = self.env["res.company"].browse(options["main_company_id"])
         as_of = fields.Date.to_date(options["date"]["date_to"])
+        rate_date = as_of + timedelta(days=1)
         foreign = self.env["res.currency"].search(
             [("active", "=", True), ("id", "!=", comp.currency_id.id)]
         )
@@ -308,7 +309,9 @@ class MulticurrencyRevaluationHandler(models.AbstractModel):
             if key in prev_rates and float(prev_rates[key].get("rate") or 0) > 0:
                 rate_val = float(prev_rates[key]["rate"])
             else:
-                rate_val = comp.currency_id._get_conversion_rate(comp.currency_id, cur, comp, as_of)
+                rate_val = comp.currency_id._get_conversion_rate(
+                    comp.currency_id, cur, comp, rate_date
+                )
             rates[key] = {
                 "currency_id": cur.id,
                 "currency_name": cur.name,
@@ -318,6 +321,12 @@ class MulticurrencyRevaluationHandler(models.AbstractModel):
                 "rate": rate_val,
             }
         options["currency_rates"] = rates
+        options["load_more_limit"] = (
+            5000 if prev.get("revaluation_adjustment_mode") else 80
+        )
+        options["revaluation_adjustment_mode"] = bool(
+            prev.get("revaluation_adjustment_mode", False)
+        )
         options["highlight_negative"] = True
         options["column_headers"] = []
         options["columns"] = [
@@ -414,6 +423,7 @@ class MulticurrencyRevaluationHandler(models.AbstractModel):
         cols = options["columns"]
         included, excluded = self._compute_revaluation_data(report, options)
         lines = []
+        adjustment_mode = bool(options.get("revaluation_adjustment_mode"))
         for sec_code, sec_title, items, is_excl in (
             ("to_adjust", self.env._("Accounts To Adjust"), included, False),
             ("excluded", self.env._("Excluded Accounts"), excluded, True),
@@ -457,6 +467,8 @@ class MulticurrencyRevaluationHandler(models.AbstractModel):
                 )
                 for it in c_items:
                     toggle_lbl = self.env._("Include") if is_excl else self.env._("Exclude")
+                    if adjustment_mode:
+                        continue
                     lines.append(
                         {
                             "id": encode_line_id(
@@ -505,8 +517,42 @@ class MulticurrencyRevaluationHandler(models.AbstractModel):
 
     def action_open_revaluation_wizard(self, report, options: dict, action_param=None) -> dict:
         comp = self.env["res.company"].browse(options["main_company_id"])
-        included, _excl = self._compute_revaluation_data(report, options)
+        wizard_report = self.env["account.report"].search(
+            [("custom_handler_model_id.model", "=", self._name)], limit=1
+        ) or report
+        preview_opts = wizard_report.get_options(
+            {
+                **{k: v for k, v in options.items() if k != "column_groups"},
+                "export_mode": "file",
+                "revaluation_adjustment_mode": True,
+                "unfold_all": True,
+                "selected_horizontal_group_id": False,
+                "selected_budget_ids": [],
+                "selected_journal_ids": [],
+                "selected_journal_group_id": False,
+                "selected_ir_filter_ids": [],
+                "analytic_accounts": [],
+                "analytic_plans": [],
+                "analytic_accounts_groupby": [],
+                "analytic_plans_groupby": [],
+                "tax_unit": False,
+                "tax_unit_id": False,
+                "line_comparison_id": False,
+                "comparison": {
+                    "filter": "no_comparison",
+                    "period_order": "descending",
+                    "display_mode": "percentage",
+                    "number_period": 1,
+                },
+            }
+        )
+        included, _excl = self._compute_revaluation_data(wizard_report, preview_opts)
         as_of = fields.Date.to_date(options["date"]["date_to"])
+        journal = comp.account_revaluation_journal_id or self.env["account.journal"].search(
+            [("company_id", "=", comp.id), ("type", "=", "general")],
+            order="sequence asc, id asc",
+            limit=1,
+        )
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Foreign Currency Revaluation Entry"),
@@ -518,7 +564,7 @@ class MulticurrencyRevaluationHandler(models.AbstractModel):
                 "default_company_id": comp.id,
                 "default_date": str(as_of),
                 "default_reversal_date": str(as_of + timedelta(days=1)),
-                "default_journal_id": comp.account_revaluation_journal_id.id or False,
+                "default_journal_id": journal.id or False,
                 "default_expense_provision_account_id": (
                     comp.account_revaluation_expense_provision_account_id.id or False
                 ),
@@ -547,6 +593,7 @@ class DeferredReportBaseHandler(models.AbstractModel):
             else "account"
         )
         options["deferred_grouping"] = gb
+        options["show_generated_deferrals"] = bool(prev.get("show_generated_deferrals", False))
         options["column_headers"] = []
         options["columns"] = [
             {
@@ -600,6 +647,8 @@ class DeferredReportBaseHandler(models.AbstractModel):
                 "primary": False,
             }
         )
+        options["show_deferred_account_warning"] = True
+
 
     def _prorate_buckets(self, total: float, s_dt, e_dt, p_from, p_to) -> dict[str, float]:
         span = max(1, (e_dt - s_dt).days + 1)
@@ -653,14 +702,36 @@ class DeferredReportBaseHandler(models.AbstractModel):
             ("deferred_end_date", "!=", False),
             ("account_id.account_type", "in", acc_types),
         ]
-        amls = self.env["account.move.line"].search(dom)
+        cache_key = (
+            "deferred_lines",
+            self._deferred_kind,
+            tuple(options["company_ids"]),
+            p_from,
+            p_to,
+        )
+        cached = self.env.cr.cache.get(cache_key)
+        if cached is None:
+            amls = self.env["account.move.line"].search(dom)
+            cached = list(amls.ids)
+            self.env.cr.cache[cache_key] = cached
+        amls = self.env["account.move.line"].browse(cached)
         sign = -1.0 if self._deferred_kind == "revenue" else 1.0
         entries = []
         for ln in amls:
             if ln.deferred_end_date < ln.deferred_start_date:
                 continue
+            line_date = ln.date
+            if line_date and (line_date < p_from or line_date > p_to):
+                continue
+            deductible = getattr(ln, "deductible_percentage", 1.0)
+            if deductible is None:
+                deductible = 1.0
             b = self._prorate_buckets(
-                ln.balance * sign, ln.deferred_start_date, ln.deferred_end_date, p_from, p_to
+                ln.balance * sign * deductible,
+                ln.deferred_start_date,
+                ln.deferred_end_date,
+                p_from,
+                p_to,
             )
             entries.append(
                 {
@@ -673,6 +744,51 @@ class DeferredReportBaseHandler(models.AbstractModel):
             )
         return entries
 
+    def _get_lines(self, report, options: dict) -> list[dict]:
+        items = self._query_deferred_lines(report, options)
+        if options.get("show_generated_deferrals"):
+            return items
+        return [it for it in items if not it["aml"].move_id.is_deferral_entry]
+
+    def _get_deferred_accounts(self, report, options: dict):
+        comp = self.env["res.company"].browse(options["main_company_id"])
+        if self._deferred_kind == "expense":
+            return comp.deferred_expense_account_id or self.env["account.account"].search(
+                [("company_ids", "in", [comp.id]), ("account_type", "=", "asset_prepayments")],
+                limit=1,
+            )
+        return comp.deferred_revenue_account_id or self.env["account.account"].search(
+            [("company_ids", "in", [comp.id]), ("code", "=", "2120")], limit=1
+        )
+
+    def _customize_warnings(self, report, options: dict, warnings: list[dict]) -> None:
+        if len(options.get("company_ids") or []) != 1:
+            return
+        acc = self._get_deferred_accounts(report, options)
+        if not acc:
+            return
+        dom = report._get_deferred_lines_without_deferral_entry_domain(options, acc)
+        lines = self.env["account.move.line"].search(dom)
+        if not lines:
+            return
+        action = report.open_deferred_lines_without_deferral_entry(
+            options, {"account_id": acc.id, "kind": self._deferred_kind}
+        )
+        action["context"] = {**(action.get("context") or {}), "create": False}
+        warnings.append(
+            {
+                "id": "deferred_account_without_deferral_entry",
+                "level": "warning",
+                "message": self.env._(
+                    "Journal items exist in the default deferred account (%s) "
+                    "without a deferral entry.",
+                    acc.display_name,
+                ),
+                "action_text": self.env._("Journal Items"),
+                "action": action,
+            }
+        )
+
     def _dynamic_lines_generator(self, report, options: dict) -> list[dict]:
         cols = options["columns"]
         keys = (
@@ -684,7 +800,7 @@ class DeferredReportBaseHandler(models.AbstractModel):
             "within_12m",
             "after_12m",
         )
-        items = self._query_deferred_lines(report, options)
+        items = self._get_lines(report, options)
         if not items:
             return []
         lines = []
@@ -760,7 +876,7 @@ class DeferredReportBaseHandler(models.AbstractModel):
 
     def action_generate_deferral_entry(self, report, options: dict, action_param=None) -> dict:
         comp = self.env["res.company"].browse(options["main_company_id"])
-        items = self._query_deferred_lines(report, options)
+        items = self._get_lines(report, options)
         if not items:
             raise UserError(
                 self.env._("No deferred items with active schedules were found for this period.")
@@ -871,6 +987,27 @@ class BankReconciliationReportHandler(models.AbstractModel):
     _description = "Bank Reconciliation Summary Handler"
     _handles_growth_internally = True
 
+    def action_open_statement_widget(self, report, options: dict, params: dict) -> dict:
+        ids = params.get("statement_line_ids") or []
+        j_ids = options.get("selected_journal_ids") or []
+        journal = (
+            self.env["account.journal"].browse(j_ids[:1]).exists()
+            if j_ids
+            else self.env["account.journal"]
+        )
+        return {
+            "type": "ir.actions.act_window",
+            "name": params.get("name") or self.env._("Bank Statements"),
+            "res_model": "account.bank.statement.line",
+            "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
+            "domain": [("id", "in", ids or [-1])],
+            "context": {
+                "create": False,
+                "default_journal_id": journal.id if journal else False,
+            },
+        }
+
     def _custom_options_initializer(self, report, options: dict, previous_options=None) -> None:
         options["show_currency_symbol"] = True
         options["highlight_negative"] = True
@@ -944,6 +1081,26 @@ class EcSalesCommonHandler(models.AbstractModel):
     _inherit = ["account.report.custom.handler"]
     _description = "EC Sales List Common Handler"
     _handles_growth_internally = True
+
+    def _get_ec_sales_taxes_to_include(self, report, options: dict) -> tuple:
+        tags = self.env["account.tax"].search(
+            [("type_tax_use", "=", "sale"), ("active", "=", True)]
+        )
+        return tuple(tags.ids) or ()
+
+    def _customize_warnings(self, report, options: dict, warnings: list[dict]) -> None:
+        taxes = self._get_ec_sales_taxes_to_include(report, options)
+        if not taxes:
+            warnings.append(
+                {
+                    "id": "sales_report_warning_no_taxes_to_include",
+                    "level": "warning",
+                    "alert_type": "warning",
+                    "message": self.env._(
+                        "No EC sales taxes are included; the report may be empty."
+                    ),
+                }
+            )
 
     def _custom_options_initializer(self, report, options: dict, previous_options=None) -> None:
         options["column_headers"] = []

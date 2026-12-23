@@ -103,7 +103,19 @@ class ReturnType(models.Model):
         "account.account", "Rounding Loss Account"
     )
     states_workflow = fields.Selection(
-        WORKFLOW_TRACKS, "Workflow", default="generic_state_tax_report", required=True
+        WORKFLOW_TRACKS, "Workflow", default="generic_state_tax_report"
+    )
+    company_tax_payable_account_id = fields.Many2one(
+        "account.account", "Company Tax Payable Account"
+    )
+    company_tax_receivable_account_id = fields.Many2one(
+        "account.account", "Company Tax Receivable Account"
+    )
+    advance_tax_payment_account_id = fields.Many2one(
+        "account.account", "Advance Tax Payment Account"
+    )
+    company_advance_tax_payment_account_id = fields.Many2one(
+        "account.account", "Company Advance Tax Payment Account"
     )
 
     @api.depends("active_fallback", "active_selection")
@@ -138,6 +150,13 @@ class ReturnType(models.Model):
             ("active_selection", "=", False),
             ("active_fallback", "=", False),
         ]
+
+    def write(self, vals):
+        res = super().write(vals)
+        if "active" in vals or "active_selection" in vals or "active_fallback" in vals:
+            for rec in self:
+                self.env["account.return"].sudo()._refresh_for_return_type(rec)
+        return res
 
 
 class ReturnCheckTemplate(models.Model):
@@ -278,22 +297,28 @@ class AccountingReturn(models.Model):
     )
     def _compute_state(self) -> None:
         for rec in self:
-            wf = rec.type_id.states_workflow or "generic_state_tax_report"
-            rec.state = rec[wf] or "new"
+            wf = rec.type_id.states_workflow
+            rec.state = (rec[wf] or "new") if wf else "new"
 
     def _inverse_state(self) -> None:
         for rec in self:
-            wf = rec.type_id.states_workflow or "generic_state_tax_report"
+            wf = rec.type_id.states_workflow
+            if not wf:
+                continue
             valid = {code for code, _lbl in WORKFLOW_STEPS_MAP.get(wf, [])}
             rec[wf] = rec.state if rec.state in valid else "new"
 
     @api.depends("type_id.states_workflow", "state")
     def _compute_workflow_meta(self) -> None:
         for rec in self:
-            wf = rec.type_id.states_workflow or "generic_state_tax_report"
-            steps = WORKFLOW_STEPS_MAP.get(wf, WORKFLOW_STEPS_MAP["generic_state_tax_report"])
+            wf = rec.type_id.states_workflow
+            if not wf:
+                rec.next_state = False
+                rec.visible_states = []
+                continue
+            steps = WORKFLOW_STEPS_MAP.get(wf, [])
             codes = [c for c, _l in steps]
-            cur_idx = codes.index(rec.state) if rec.state in codes else 0
+            cur_idx = codes.index(rec.state) if rec.state in codes else -1
             rec.next_state = codes[cur_idx + 1] if cur_idx + 1 < len(codes) else False
             rec.visible_states = [
                 {"code": c, "label": lbl, "done": idx <= cur_idx, "active": idx == cur_idx}
@@ -304,9 +329,16 @@ class AccountingReturn(models.Model):
     @api.depends("type_id.states_workflow", "state")
     def _compute_is_completed(self) -> None:
         for rec in self:
-            wf = rec.type_id.states_workflow or "generic_state_tax_report"
-            terminal = WORKFLOW_STEPS_MAP.get(wf, [("paid", "Paid")])[-1][0]
-            rec.is_completed = rec.state == terminal
+            wf = rec.type_id.states_workflow
+            steps = WORKFLOW_STEPS_MAP.get(wf, []) if wf else []
+            terminal = steps[-1][0] if steps else False
+            rec.is_completed = bool(terminal and rec.state == terminal)
+
+    @api.model
+    def _is_period_matching(self, return_type, date_from) -> bool:
+        if not return_type or not date_from:
+            return False
+        return True
 
     @api.depends("check_ids.result")
     def _compute_check_counts(self) -> None:
@@ -376,6 +408,9 @@ class AccountingReturn(models.Model):
         tpl_env = self.env["account.return.check.template"]
         chk_env = self.env["account.return.check"]
         for rec in self:
+            if not rec.date_to:
+                rec.write({"date_deadline": False})
+                continue
             dom = ["|", ("return_type", "=", False), ("return_type", "=", rec.type_id.id)]
             if rec.return_type_category == "audit" and rec.cycle_ids:
                 dom = [*dom, ("cycle_id", "in", rec.cycle_ids.ids)]
@@ -427,7 +462,19 @@ class AccountingReturn(models.Model):
                     chk_env.create(
                         {"return_id": rec.id, "template_id": tpl.id, "code": tpl.code, **vals}
                     )
+            rec.with_context(mail_notrack=True).write({"date_deadline": rec.date_deadline})
         return True
+
+    @api.model
+    def _refresh_for_return_type(self, rtype) -> None:
+        returns = self.sudo().search([("type_id", "=", rtype.id)])
+        if not rtype.active:
+            returns.unlink()
+            return
+        for rec in returns:
+            rec.refresh_checks()
+        comp_ids = list(set(returns.mapped("company_id").ids)) or self.env.companies.ids
+        self.sudo()._generate_or_refresh_for_companies(self.env["res.company"].browse(comp_ids))
 
     def _create_tax_closing_entry(self):
         rec = self.ensure_one() or self
@@ -538,50 +585,61 @@ class AccountingReturn(models.Model):
         report = rec.type_id.report_id
         if not report:
             return
-        carry_exprs = report.line_ids.expression_ids.filtered(lambda e: e.carryover_target)
-        if not carry_exprs:
-            return
-        opts = report.get_options(
-            {
-                "date": {
-                    "mode": "range",
-                    "filter": "custom",
-                    "date_from": str(rec.date_from),
-                    "date_to": str(rec.date_to),
-                }
-            }
-        )
-        totals, _ns, _carry = report._compute_all_expression_values(opts, opts["column_groups"][0])
+        reports = [report]
+        if report.section_report_ids:
+            reports.extend(report.section_report_ids.sorted(lambda r: (r.sequence, r.id)))
         next_day = rec.date_to + timedelta(days=1)
         ext_env = self.env["account.report.external.value"].with_context(
             skip_external_value_lock_check=True
         )
-        for expr in carry_exprs:
-            val = totals.get(expr.id, 0.0)
-            if not val:
+        for section in reports:
+            carry_exprs = section.line_ids.expression_ids.filtered(lambda e: e.carryover_target)
+            if not carry_exprs:
                 continue
-            target_expr = (
-                expr._get_carryover_target_expression({})
-                if hasattr(expr, "_get_carryover_target_expression")
-                else False
+            opts = section.get_options(
+                {
+                    "date": {
+                        "mode": "range",
+                        "filter": "custom",
+                        "date_from": str(rec.date_from),
+                        "date_to": str(rec.date_to),
+                    },
+                    "selected_section_id": section.id,
+                }
             )
-            if not target_expr and "." in (expr.carryover_target or ""):
-                lcode, elabel = expr.carryover_target.split(".", 1)
-                target_expr = report.line_ids.filtered(
-                    lambda ln, lc=lcode: ln.code == lc
-                ).expression_ids.filtered(lambda e, el=elabel: e.label == el)[:1]
-            if target_expr:
-                ext_env.create(
-                    {
-                        "name": self.env._("Carryover from %s", rec.name),
-                        "value": val,
-                        "date": next_day,
-                        "target_report_expression_id": target_expr.id,
-                        "company_id": rec.company_id.id,
-                        "carryover_origin_report_line_id": expr.report_line_id.id,
-                        "carryover_origin_expression_label": expr.label,
-                    }
+            totals, _ns, _carry = section._compute_all_expression_values(
+                opts, opts["column_groups"][0]
+            )
+            target_reports = [section, report]
+            for expr in carry_exprs:
+                val = totals.get(expr.id, 0.0)
+                if not val:
+                    continue
+                target_expr = (
+                    expr._get_carryover_target_expression({})
+                    if hasattr(expr, "_get_carryover_target_expression")
+                    else False
                 )
+                if not target_expr and "." in (expr.carryover_target or ""):
+                    lcode, elabel = expr.carryover_target.split(".", 1)
+                    for trep in target_reports:
+                        target_expr = trep.line_ids.filtered(
+                            lambda ln, lc=lcode: ln.code == lc
+                        ).expression_ids.filtered(lambda e, el=elabel: e.label == el)[:1]
+                        if target_expr:
+                            break
+                if target_expr:
+                    ext_env.create(
+                        {
+                            "name": self.env._("Carryover from %s", rec.name),
+                            "value": val,
+                            "date": next_day,
+                            "target_report_expression_id": target_expr.id,
+                            "company_id": rec.company_id.id,
+                            "carryover_origin_report_line_id": expr.report_line_id.id,
+                            "carryover_origin_expression_label": expr.label,
+                        }
+                    )
 
     def action_validate(self) -> bool:
         self._assert_main_company_active()
@@ -684,6 +742,7 @@ class AccountingReturn(models.Model):
         report = rec.type_id.report_id or self.env.ref(
             "account.generic_tax_report", raise_if_not_found=False
         )
+        allowed = sorted(set((rec.company_ids or rec.company_id).ids))
         return {
             "type": "ir.actions.client",
             "name": report.name if report else rec.name,
@@ -691,6 +750,7 @@ class AccountingReturn(models.Model):
             "context": {
                 "report_id": report.id if report else False,
                 "return_id": rec.id,
+                "allowed_company_ids": allowed,
             },
             "params": {
                 "report_id": report.id if report else False,
@@ -702,6 +762,7 @@ class AccountingReturn(models.Model):
                         "date_to": str(rec.date_to),
                     },
                     "return_id": rec.id,
+                    "selected_section_id": report.id if report else False,
                 },
             },
         }
@@ -749,6 +810,7 @@ class AccountingReturn(models.Model):
             "active_audit_id": rec_id,
             "active_id": rec_id,
             "active_model": "account.return",
+            "search_default_account_with_entries": 1,
         }
         return act
 
@@ -759,12 +821,21 @@ class AccountingReturn(models.Model):
             "account_reports.action_view_account_return"
         )
 
+    def action_refresh_return(self) -> dict:
+        recs = self.exists()
+        if recs:
+            recs.sudo().refresh_checks()
+        return {"type": "ir.actions.client", "tag": "reload"}
+
     @api.model
     def _generate_or_refresh_for_companies(self, companies) -> None:
         today = fields.Date.context_today(self)
-        rtypes = self.env["account.return.type"].search(
-            [("auto_generate", "=", True), ("category", "=", "account_return")]
-        )
+        rtype_env = self.env["account.return.type"]
+        all_types = rtype_env.search([("category", "=", "account_return")])
+        rtypes = all_types.filtered(lambda rt: rt.auto_generate and rt.active)
+        inactive_ids = all_types.filtered(lambda rt: not rt.active).ids
+        if inactive_ids:
+            self.sudo().search([("type_id", "in", inactive_ids)]).unlink()
         for comp in companies:
             for rtype in rtypes:
                 if rtype.country_id and comp.country_id != rtype.country_id:
@@ -807,6 +878,18 @@ class AccountingReturn(models.Model):
     @api.model
     def _cron_generate_or_refresh_returns(self) -> None:
         self._generate_or_refresh_for_companies(self.env["res.company"].sudo().search([]))
+
+    @api.model
+    def action_refresh_all_returns(self, return_ids=None) -> bool:
+        if not (self.env.su or self.env.user.has_group("account.group_account_user")):
+            raise AccessError(
+                self.env._("You need Accountant rights to refresh tax returns.")
+            )
+        ids = return_ids or []
+        recs = self.browse([int(i) for i in ids]).exists() if ids else self.browse()
+        if recs:
+            recs.refresh_checks()
+        return True
 
 
 class AccountingReturnCheck(models.Model):
