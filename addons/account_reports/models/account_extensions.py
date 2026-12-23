@@ -449,11 +449,11 @@ class AccountLockExceptionReportsExtension(models.Model):
             self._trigger_report_snapshot_creation()
 
     @api.model
-    def _trigger_report_snapshot_creation(self) -> None:
+    def _trigger_report_snapshot_creation(self, at=None) -> None:
         cron = self.env.ref("account_reports.cron_ar_create_snapshots", raise_if_not_found=False)
         if cron:
             cron.sudo().write({"active": True})
-            cron.sudo()._trigger()
+            cron.sudo()._trigger(at=at)
 
 
 class AccountMergeWizardReportsExtension(models.TransientModel):

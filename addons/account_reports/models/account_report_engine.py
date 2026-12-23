@@ -1937,6 +1937,7 @@ class AccountReportEngine(models.Model):
         """Return (by_expr_id, namespace_code_label, carryover_by_expr_id)."""
         self.ensure_one()
         snap_env = self.env["account.report.snapshot"].sudo()
+        snap_env._purge_outdated_engine_snapshots()
         snap_sig = None
         if (
             self.enable_snapshots
@@ -2037,18 +2038,7 @@ class AccountReportEngine(models.Model):
                 break
 
         if snap_sig is not None:
-            try:
-                with self.env.cr.savepoint():
-                    snap_env._acquire_snapshot_lock()
-            except Exception:
-                self.env.cr.execute(
-                    """
-                    SELECT 1 FROM ir_config_parameter
-                     WHERE key = 'account_reports.snapshot_lock' FOR UPDATE NOWAIT
-                    """
-                )
-                return by_id, ns, carry
-            snap_env.create(
+            snapshot = snap_env.create(
                 {
                     "report_id": self.id,
                     "engine_func": "all_expressions",
@@ -2064,6 +2054,15 @@ class AccountReportEngine(models.Model):
                     },
                 }
             )
+            try:
+                with self.env.cr.savepoint():
+                    snap_env._acquire_snapshot_lock()
+            except Exception:
+                snapshot.unlink()
+                self.env["account.lock_exception"]._trigger_report_snapshot_creation(
+                    at=fields.Datetime.now() + timedelta(minutes=5)
+                )
+                return by_id, ns, carry
         return by_id, ns, carry
 
     def _compute_namespace(self, options: dict, col_group: dict) -> dict:
@@ -2541,6 +2540,48 @@ class AccountReportEngine(models.Model):
         expr = ln.expression_ids[:1]
         if not expr:
             return []
+        snap_env = self.env["account.report.snapshot"].sudo()
+        snap_key = None
+        if (
+            self.enable_snapshots
+            and offset == 0
+            and not options.get("all_entries")
+            and not options.get("cash_basis")
+            and not self._snapshot_forbidden()
+        ):
+            d_to = fields.Date.to_date(options["date"]["date_to"])
+            if d_to < fields.Date.context_today(self):
+                snap_key = {
+                    "line_id": ln.id,
+                    "groupby": groupby,
+                    "column_groups": [
+                        {
+                            k: cg.get(k)
+                            for k in ("key", "date", "forced_domain", "analytic_account_id")
+                        }
+                        for cg in options.get("column_groups") or []
+                    ],
+                    "columns": [c.get("expression_label") for c in options.get("columns") or []],
+                }
+                hit = snap_env.search(
+                    [
+                        ("report_id", "=", self.id),
+                        ("engine_func", "=", "grouped"),
+                        ("engine_version", "=", ENGINE_VERSION),
+                        ("company_id", "=", options["main_company_id"]),
+                        ("date", "=", d_to),
+                        ("groupby", "=", groupby),
+                        ("invalidated", "=", False),
+                    ],
+                    limit=1,
+                )
+                if (
+                    hit
+                    and hit.serialized_options == snap_key
+                    and isinstance(hit.result, dict)
+                    and isinstance(hit.result.get("rows"), list)
+                ):
+                    return hit.result["rows"]
         col_groups = [cg for cg in options["column_groups"] if not cg.get("is_budget")]
         leaf_cols = [c for c in options["columns"] if not c.get("is_comparison")]
         budget_ids = options.get("selected_budget_ids") or []
@@ -2700,6 +2741,20 @@ class AccountReportEngine(models.Model):
                     cmp_val = cells[1].get("no_format")
                 pct_data = self._compute_analytic_coverage_comparison(first_val, cmp_val)
                 out[-1]["column_percent_comparison_data"] = pct_data
+        if snap_key is not None:
+            snap_env.create(
+                {
+                    "report_id": self.id,
+                    "engine_func": "grouped",
+                    "engine_version": ENGINE_VERSION,
+                    "serialized_options": snap_key,
+                    "serialized_formulas_dict": self._get_snapshot_formulas_dict(),
+                    "company_id": options["main_company_id"],
+                    "date": fields.Date.to_date(options["date"]["date_to"]),
+                    "groupby": groupby,
+                    "result": {"rows": out},
+                }
+            )
         if offset + limit < len(sorted_keys):
             out.append(
                 {
@@ -3668,6 +3723,7 @@ class AccountReportEngine(models.Model):
     @api.model
     def _cron_create_snapshots(self) -> int:
         reps = self.search([("enable_snapshots", "=", True)])
+        self.env["account.report.snapshot"].sudo()._purge_outdated_engine_snapshots()
         for rep in reps:
             if rep._snapshot_forbidden():
                 continue
@@ -3679,6 +3735,19 @@ class AccountReportEngine(models.Model):
                 for cg in opts["column_groups"]:
                     if not cg.get("is_budget"):
                         with_comp.with_company(comp)._compute_all_expression_values(opts, cg)
+                for ln in with_comp.line_ids.filtered(
+                    lambda line: line.foldability == "always_unfolded"
+                    and (line.groupby or line.user_groupby)
+                ):
+                    gb = ln.user_groupby or ln.groupby
+                    with_comp.with_company(comp)._expand_declarative_line(
+                        ln,
+                        encode_line_id([(None, "account.report.line", ln.id)]),
+                        gb,
+                        opts,
+                        budget_maps={},
+                        offset=0,
+                    )
         return len(reps)
 
     @api.model

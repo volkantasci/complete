@@ -235,6 +235,28 @@ class ReportSnapshot(models.Model):
     result = fields.Json("Cached Result")
     invalidated = fields.Boolean("Invalidated", default=False, index=True)
 
+    SUBENGINE_VERSIONS = {
+        "gl_initial_balance": 2,
+        "_report_engine_gl_initial_balance": 2,
+        "partner_ledger_initial_balance": 2,
+        "_report_engine_partner_ledger_initial_balance": 2,
+        "tax_tags": 2,
+        "_report_engine_tax_tags": 2,
+        "account_codes": 4,
+        "_report_engine_account_codes": 4,
+    }
+
+    @api.model
+    def _purge_outdated_engine_snapshots(self) -> int:
+        count = 0
+        for engine_func, min_version in self.SUBENGINE_VERSIONS.items():
+            old = self.sudo().search(
+                [("engine_func", "=", engine_func), ("engine_version", "<", min_version)]
+            )
+            count += len(old)
+            old.unlink()
+        return count
+
     _snapshot_identity_uniq = models.UniqueIndex(
         "(report_id, engine_func, engine_version, date_scope, company_id, date, "
         "groupby, serialized_options, serialized_formulas_dict) NULLS NOT DISTINCT",
