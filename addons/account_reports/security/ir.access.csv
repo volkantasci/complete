@@ -1,9 +1,9 @@
 id,name,model_id,group_id/id,operation,domain
 access_ar_report_basic,account.report basic,account.report,account.group_account_basic,r,"[('is_basic_readable_report', '=', True)]"
-access_ar_report_invoice,account.report invoice,account.report,account.group_account_invoice,r,
-access_ar_report_line_invoice,account.report.line invoice,account.report.line,account.group_account_invoice,r,
-access_ar_report_col_invoice,account.report.column invoice,account.report.column,account.group_account_invoice,r,
-access_ar_report_expr_invoice,account.report.expression invoice,account.report.expression,account.group_account_invoice,r,
+access_ar_report_invoice,account.report invoice,account.report,account.group_account_invoice,r,"[('is_basic_readable_report', '=', True)]"
+access_ar_report_line_invoice,account.report.line invoice,account.report.line,account.group_account_invoice,r,"[('report_id.is_basic_readable_report', '=', True)]"
+access_ar_report_col_invoice,account.report.column invoice,account.report.column,account.group_account_invoice,r,"[('report_id.is_basic_readable_report', '=', True)]"
+access_ar_report_expr_invoice,account.report.expression invoice,account.report.expression,account.group_account_invoice,r,"[('report_line_id.report_id.is_basic_readable_report', '=', True)]"
 access_ar_annotation_invoice,account.report.annotation invoice,account.report.annotation,account.group_account_invoice,r,
 access_ar_annotation_readonly,account.report.annotation readonly,account.report.annotation,account.group_account_readonly,r,
 access_ar_annotation_user,account.report.annotation user,account.report.annotation,account.group_account_user,crud,

@@ -1012,6 +1012,28 @@ class TestAccountReportsCore(HttpCase):
         with self.assertRaises(AccessError):
             self.co_env["account.return.type"].with_user(usr_basic2).search([])
         self.assertIsNotNone(self.co_env["account.tax.unit"].with_user(usr_basic2).search([]))
+        partner_rep2 = self.co_env.ref("account_reports.partner_ledger_report")
+        bs_rep2 = self.co_env.ref("account_reports.balance_sheet")
+        self.assertTrue(partner_rep2.with_user(usr_basic2).has_access("read"))
+        self.assertFalse(bs_rep2.with_user(usr_basic2).has_access("read"))
+        snap = self.co_env["account.report.snapshot"].create(
+            {
+                "report_id": partner_rep2.id,
+                "engine_func": "all_expressions",
+                "engine_version": 1,
+                "company_id": self.company.id,
+            }
+        )
+        self.assertTrue(snap.with_user(usr_basic2).has_access("read"))
+        bs_snap = self.co_env["account.report.snapshot"].create(
+            {
+                "report_id": bs_rep2.id,
+                "engine_func": "all_expressions",
+                "engine_version": 1,
+                "company_id": self.company.id,
+            }
+        )
+        self.assertFalse(bs_snap.with_user(usr_basic2).has_access("read"))
 
         # D21 empty horizontal group yields no columns
         empty_hg = self.co_env["account.report.horizontal.group"].create(

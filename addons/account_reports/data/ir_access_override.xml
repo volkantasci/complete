@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Dropped basic read access on all report definitions (Wave R1 D1/D4) -->
+    <record id="account.access_account_report_basic" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <!-- Limit basic read access on report lines/expressions/columns to partner reports -->
+    <record id="account.access_account_report_line_basic" model="ir.access">
+        <field name="domain">[('report_id.is_basic_readable_report', '=', True)]</field>
+    </record>
+    <record id="account.access_account_report_expression_basic" model="ir.access">
+        <field name="domain">[('report_line_id.report_id.is_basic_readable_report', '=', True)]</field>
+    </record>
+    <record id="account.access_account_report_column_basic" model="ir.access">
+        <field name="domain">[('report_id.is_basic_readable_report', '=', True)]</field>
+    </record>
+</odoo>

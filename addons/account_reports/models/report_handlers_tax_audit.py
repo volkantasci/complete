@@ -65,6 +65,18 @@ class TaxReportBaseHandler(models.AbstractModel):
                     },
                 }
             )
+        if self.env["account.return"].has_access("read"):
+            returns = self.env["account.return"].search(
+                [("company_id", "in", options.get("company_ids") or self.env.companies.ids)]
+            )
+            for ret in returns.filtered(lambda r: r.return_type_category == "account_return"):
+                warnings.append(
+                    {
+                        "id": f"return_pending_{ret.id}",
+                        "level": "warning",
+                        "message": self.env._("Tax return '%s' is pending.", ret.name),
+                    }
+                )
 
 
 class GenericTaxReportHandler(models.AbstractModel):

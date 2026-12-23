@@ -11,6 +11,7 @@
     "depends": ["account_accountant", "analytic", "mail"],
     "data": [
         "security/ir.access.csv",
+        "data/ir_access_override.xml",
         "data/reports_data.xml",
         "data/actions_data.xml",
         "data/ir_cron_data.xml",
