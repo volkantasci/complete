@@ -15,10 +15,14 @@ vendored byte-identical from the same commit. Upstream has no separate
 Modified on 2026-11-06 (R33 source build): only the `Dockerfile` differs from
 upstream. The other three files and `LICENSE` are unchanged.
 
+On 2026-12-23 the source pin was updated to the `20261223` Community nightly
+(`ODOO_SOURCE_SHA256=d050a7e95aa9a4d4df67d2b41a84f5b2026316ac3d50621c06616277347d37a1`);
+the Docker recipe itself is unchanged.
+
 1. The `.deb` download and install step is replaced by an install from the
    Community nightly source tarball
    `https://nightly.odoo.com/20.0/nightly/src/odoo_20.0.${ODOO_RELEASE}.tar.gz`.
-   The build args are `ODOO_RELEASE` (default `20261106`) and
+   The build args are `ODOO_RELEASE` (default `20261223`) and
    `ODOO_SOURCE_SHA256` (replacing `ODOO_SHA`). The tarball is verified with
    `sha256sum -c`, extracted to `/opt/odoo/src`, and installed with pip into the
    virtualenv `/opt/odoo/venv`. `/usr/bin/odoo` links to the venv's `odoo`.

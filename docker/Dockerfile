@@ -73,8 +73,8 @@ RUN apt-get update && \
 
 # Install Odoo from the CE nightly source tarball (replaces the .deb install)
 ENV ODOO_VERSION=20.0
-ARG ODOO_RELEASE=20261106
-ARG ODOO_SOURCE_SHA256=0e050d1514b26ac28428f3abd48a62b35ee173370d4e6aa5881aafe6c711a9bd
+ARG ODOO_RELEASE=20261223
+ARG ODOO_SOURCE_SHA256=d050a7e95aa9a4d4df67d2b41a84f5b2026316ac3d50621c06616277347d37a1
 LABEL org.opencontainers.image.version="20.0+${ODOO_RELEASE}" \
       com.complete.odoo.source-sha256="${ODOO_SOURCE_SHA256}"
 # libpq-dev must come from the same pgdg repo as the installed libpq5 (noble's libpq-dev needs the older libpq5)
