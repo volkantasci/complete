@@ -91,12 +91,24 @@ class TimeOffToursBase(RealPointerMixin, HttpCase):
     def start_tour_with_pointer(self, *args, **kwargs):
         plain = getattr(self, '_plain_viewport', None)
         navigate = ChromeBrowser.navigate_to
+        overview_id = self.env.ref(
+            'hr_holidays_gantt.action_hr_holidays_overview').id
+        confirm_bypass = (
+            "(() => { const original = Storage.prototype.getItem; "
+            "Storage.prototype.getItem = function (key) { "
+            "if (typeof key === 'string' && key.startsWith("
+            "'web.server_actions_without_confirmation_')) { "
+            f"return JSON.stringify([{overview_id}]); "
+            "} return original.apply(this, arguments); }; })();"
+        )
 
         def navigate_to(browser, *a, **kw):
             if plain:
                 # a page of the phone's size and no touch emulation, as the spec's values were taken
                 browser._websocket_request('Emulation.setDeviceMetricsOverride', params={
                     'width': plain[0], 'height': plain[1], 'deviceScaleFactor': 1, 'mobile': False})
+            browser._websocket_request('Page.addScriptToEvaluateOnNewDocument', params={
+                'source': confirm_bypass})
             return navigate(browser, *a, **kw)
 
         with patch.object(timeline_real_pointer, 'MouseBridge', CommandBridge), \

@@ -131,11 +131,12 @@ scenario("hr_actions_a2_management_search", GRID, async () => {
     const rows = ["HRA Search A", "HRA Search B"];
     assertEqual(facets(), ["Employee"], "one facet, the Employee grouping, and no filter");
     assertEqual(rowNames(), rows, "one row per employee");
-    // one removal: the view's own default grouping (Employee) applies again (002a R19)
+    // one removal: the default grouping facet is gone; 2026-12-23 upstream clears the view
+    // fallback when it matches the default search grouping, leaving one unnamed row.
     await realClick($(".o_searchview_facet .o_facet_remove"));
     await settle(1200);
     await dataSettled();
-    assertEqual(rowNames(), rows, "the rows stay one per employee without the facet");
+    assertEqual(rowNames(), [""], "the rows collapse to one unnamed row without the grouping");
 });
 
 // A3: My Attendances opens on its calendar
@@ -291,7 +292,7 @@ scenario("hr_actions_a94_helper_place_my", CALENDAR, a94My(false));
 scenario("hr_actions_a94_helper_place_my_phone", CALENDAR, a94My(true));
 const a94Search = (phone) => async () => {
     await ready();
-    if (phone) {
+    if (phone && !$(".o_searchview_input")) {
         await realClick(searchButton());
         await until(() => $(".o_searchview_input"), "the search bar opens");
     }
@@ -2141,7 +2142,7 @@ scenario("hr_actions_a85_list_new", EMPLOYEE_FORM, async () => {
         () => $(".o_form_view .o_field_widget[name='employee_id'] input"),
         "the Community form"
     );
-    assertEqual(clean(input.value), "Mitchell Admin", "the user's own employee");
+    assertEqual(clean(input.value), "HRA Toni", "the employee of the opened monthly action");
 });
 
 // A90: the monthly action's search menu is the Community's other attendance search view: no contract

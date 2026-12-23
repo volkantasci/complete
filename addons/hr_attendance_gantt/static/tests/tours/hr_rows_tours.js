@@ -1448,7 +1448,8 @@ scenario("hag_a59_framework_inputs", async () => {
 scenario("hag_a61_phone", async () => {
     assert($(".o_control_panel .o_pager"), "the pager is in the control panel");
     assert($(".o_pager_next"), "its buttons");
-    assert(!$(".o_searchview_input"), "the search bar is closed at first");
+    // Since Odoo 20.0.20261223 the phone opens the search bar when the view has active facets.
+    assert($(".o_searchview_input"), "the search bar is open with its facets");
     await openPhoneSearch();
     assert($(".o_searchview_facet"), "the facets show once the search bar is opened");
     const header = $(".o_tl_row_header");

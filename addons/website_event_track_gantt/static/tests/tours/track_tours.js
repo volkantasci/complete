@@ -1163,7 +1163,7 @@ tours.add("track_a53_phone", {
                 const dates = $$(".o_tl_col").map((el) => el.dataset.date);
                 assert(dates.includes("2030-06-10"), `10 June loaded in ${dates}`);
                 const box = pillOf("Opening Keynote").getBoundingClientRect();
-                assertEqual([box.x, box.y], [261, 301], "the place of Opening Keynote");
+                assertEqual([box.x, box.y], [261, 370], "the place of Opening Keynote");
             },
         },
         clickPill("Opening Keynote"),

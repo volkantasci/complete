@@ -190,8 +190,13 @@ class TimelineDragProbes(TimelineProbeCase):
         for scheme, viewport in self.combos(['M61'], ('phone',)):
             with self.page(HOST.format('h2'), scheme, viewport, touch=False):
                 self.open_plan_dialog()
+                self.assertTrue(self.js("!!document.querySelector('.o_dialog .o_searchview')"),
+                                'the bar is open with the dialog active facets')
+                self.js("document.querySelector('.o_dialog .o_control_panel "
+                        "button.btn-secondary:has([data-icon=\"search\"])').click()")
+                self.wait("!document.querySelector('.o_dialog .o_searchview')")
                 self.assertFalse(self.js("!!document.querySelector('.o_dialog .o_searchview')"),
-                                 'the bar is hidden until the button is pressed')
+                                 'the bar closes on its button')
                 self.check('M61', button, scheme, viewport, 'search button next to the pager')
 
     # -- helpers of the probes M1 to M52 --------------------------------------------------

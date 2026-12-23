@@ -207,7 +207,21 @@ class TimelineProbeCase(HttpCase):
             if ready is None:
                 ready = ('.o_list_view' if 'view_type=list' in query
                          else '.o_tl_renderer .o_tl_row')
-            self.wait(f"!!document.querySelector({json.dumps(ready)})", timeout=60)
+            confirm_server_action = (
+                "!!document.querySelector('.modal-title') && "
+                "document.querySelector('.modal-title').textContent"
+                ".includes('Server action execution')"
+            )
+            self.wait(
+                f"!!document.querySelector({json.dumps(ready)}) || ({confirm_server_action})",
+                timeout=60,
+            )
+            if self.js(confirm_server_action):
+                self.js(
+                    "[...document.querySelectorAll('.modal button')]"
+                    ".find((b) => b.textContent.trim() === 'Confirm').click()"
+                )
+                self.wait(f"!!document.querySelector({json.dumps(ready)})", timeout=60)
             self.wait("document.readyState === 'complete'")
             if scheme == 'dark':
                 loaded = self.js("getComputedStyle(document.documentElement)"

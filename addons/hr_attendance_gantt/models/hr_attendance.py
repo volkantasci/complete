@@ -175,7 +175,7 @@ class HrAttendance(models.Model):
         arguments = (
             domain, groupby, read_specification, limit, offset,
             unavailability_fields, progress_bar_fields, start_date, stop_date, scale)
-        by_employee = groupby == ['employee_id']
+        by_employee = groupby[-1:] == ['employee_id']
         user_domain = self.env.context.get('user_domain') or []
         if by_employee and self._hrg_concerns_only(user_domain, 'employee_id'):
             result = self._get_gantt_data_with_empty(*arguments)

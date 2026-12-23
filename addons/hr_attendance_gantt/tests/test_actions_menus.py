@@ -84,7 +84,11 @@ class TestActionsMenus(TransactionCase):
         self.assertEqual(
             action['views'], [[False, 'list'], [False, 'form'], [monthly.id, 'gantt']])
         self.assertEqual(action['res_model'], 'hr.attendance')
-        self.assertEqual(action['context'], {'group_by': ['check_in:week']})
+        self.assertEqual(action['context']['group_by'], ['check_in:week'])
+        self.assertEqual(
+            action['context'],
+            super(BridgeEmployee, employee).action_open_last_month_attendances()['context'],
+        )
         copy = self.env.ref('hr_attendance_gantt.hr_attendance_gantt_view_default_scale_month')
         self.assertEqual((monthly.mode, monthly.inherit_id), ('primary', copy))
         combined = monthly._get_combined_arch()
