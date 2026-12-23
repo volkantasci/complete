@@ -214,6 +214,15 @@ async function toTheWeek() {
     await step(1);
 }
 
+/** Folds the phone search bar when the upstream default opened it with active facets. */
+async function foldSearchIfOpen() {
+    if ($(".o_searchview_input")) {
+        await realTap(searchToggler());
+        await until(() => !$(".o_searchview_input"), "the search bar folds");
+        await settle(500);
+    }
+}
+
 /** The button of the control panel that shows and folds the search bar (not the bar's own icon). */
 const searchToggler = () =>
     $$(".o_control_panel button.btn-secondary").find((el) => $("i[data-icon='search']", el));
@@ -251,6 +260,7 @@ const actPill = (index) =>
 
 async function sheetOfAnita({ dark }) {
     await toTheWeek();
+    await foldSearchIfOpen();
     const mark = noteMark();
     const check = checker();
     const pill = pillByTitle("Anita Oliver", "PTO 1d");
@@ -275,6 +285,7 @@ scenario("hhg_a56_phone_sheet_dark", () => sheetOfAnita({ dark: true }));
 
 scenario("hhg_a57_phone_short_window", async () => {
     await toTheWeek();
+    await foldSearchIfOpen();
     const check = checker();
     const pill = pillByTitle("Anita Oliver", "PTO 1d");
     await tapOpen(pill);
