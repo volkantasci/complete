@@ -307,6 +307,108 @@ class TestBankMatchingDeltas(TransactionCase):
         self.assertEqual(line.product_id, product)
         self.assertEqual(line.account_id, self.income)
 
+    def test_d16_predictive_product_account_tax_from_history(self):
+        purchase_journal = self.env["account.journal"].search(
+            [("type", "=", "purchase"), ("company_id", "=", self.company.id)], limit=1
+        )
+        purchase_tax = self.env["account.tax"].search(
+            [
+                ("company_id", "=", self.company.id),
+                ("type_tax_use", "=", "purchase"),
+            ],
+            limit=1,
+        )
+        self.assertTrue(purchase_journal and purchase_tax)
+        product = self.env["product.product"].create(
+            {
+                "name": "History Product",
+                "type": "service",
+                "purchase_ok": True,
+                "supplier_taxes_id": [Command.set(purchase_tax.ids)],
+            }
+        )
+        expense_account = self.env["account.account"].search(
+            [
+                ("account_type", "=", "expense"),
+                ("company_ids", "in", [self.company.id]),
+            ],
+            limit=1,
+        )
+        self.assertTrue(expense_account)
+        prior = self.env["account.move"].create(
+            {
+                "move_type": "in_invoice",
+                "journal_id": purchase_journal.id,
+                "partner_id": self.partner_a.id,
+                "invoice_date": fields.Date.context_today(self.env.user),
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "product_id": product.id,
+                            "name": "History label",
+                            "account_id": expense_account.id,
+                            "quantity": 1.0,
+                            "price_unit": 42.0,
+                            "tax_ids": [Command.set(purchase_tax.ids)],
+                        }
+                    )
+                ],
+            }
+        )
+        prior.action_post()
+        # A draft bill on the same partner and label predicts product/account/tax/price.
+        bill = self.env["account.move"].create(
+            {
+                "move_type": "in_invoice",
+                "journal_id": purchase_journal.id,
+                "partner_id": self.partner_a.id,
+                "invoice_date": fields.Date.context_today(self.env.user),
+            }
+        )
+        new_line = self.env["account.move.line"].new(
+            {
+                "move_id": bill.id,
+                "display_type": "product",
+                "partner_id": self.partner_a.id,
+                "account_id": self.income.id,
+                "label": "History label",
+                "quantity": 1.0,
+                "price_unit": 1.0,
+            }
+        )
+        new_line._onchange_name_predictive()
+        self.assertEqual(new_line.name, "History label")
+        self.assertEqual(new_line.product_id, product)
+        self.assertEqual(new_line.account_id, expense_account)
+        self.assertEqual(new_line.tax_ids.ids, purchase_tax.ids)
+        self.assertAlmostEqual(new_line.price_unit, 42.0)
+        # With a product already selected, product/account/taxes are kept.
+        existing = self.env["account.move.line"].new(
+            {
+                "move_id": bill.id,
+                "display_type": "product",
+                "partner_id": self.partner_a.id,
+                "product_id": product.id,
+                "account_id": self.income.id,
+                "tax_ids": [Command.clear()],
+                "label": "History Product\nDetail line",
+                "quantity": 1.0,
+                "price_unit": 7.0,
+            }
+        )
+        existing._onchange_name_predictive()
+        self.assertEqual(existing.product_id, product)
+        self.assertEqual(existing.account_id, self.income)
+        self.assertFalse(existing.tax_ids)
+        self.assertEqual(existing.name, "Detail line")
+        # Disabled prediction leaves the label untouched.
+        new_line.name = "Existing"
+        with self.env["account.move.line"].with_context(
+            disable_onchange_name_predictive=["all"]
+        ).env.cr.savepoint():
+            new_line._onchange_name_predictive()
+        self.assertEqual(new_line.name, "Existing")
+
     def test_d9_auto_created_rule_label_expansion(self):
         single = self.env["account.reconcile.model"].create(
             {

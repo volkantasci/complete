@@ -24,3 +24,13 @@ Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) 
 ![Batch Payments List](../../docs/assets/sepa_payments/03-batch-payments-list.png)
 
 ![Batch Payment Sent](../../docs/assets/sepa_payments/04-batch-payment-sent.png)
+
+Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/account_batch_payment/`:
+
+![Customer Batch Payments List](../../docs/assets/account_batch_payment/01-batch-payments-list.png)
+
+![Customer Batch Payments List (Dark)](../../docs/assets/account_batch_payment/02-batch-payments-list-dark.png)
+
+![Customer Batch Payments List (Mobile)](../../docs/assets/account_batch_payment/03-batch-payments-list.mobile.png)
+
+![Batch Payment Form](../../docs/assets/account_batch_payment/04-batch-payment-sent.png)

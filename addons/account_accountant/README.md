@@ -24,6 +24,8 @@ Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) 
 
 ![Accounting Dashboard](../../docs/assets/account_accountant/01-accounting-dashboard.png)
 
+![Accounting Dashboard (Mobile)](../../docs/assets/account_accountant/01-accounting-dashboard.mobile.png)
+
 ![Bank Matching Kanban (Dark)](../../docs/assets/account_accountant/02-bank-matching-kanban-dark.png)
 
 ![Bank Matching Kanban (Mobile)](../../docs/assets/account_accountant/02-bank-matching-kanban.mobile.png)
@@ -33,3 +35,7 @@ Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) 
 ![Reconcile Dialog](../../docs/assets/account_accountant/03-reconcile-dialog.png)
 
 ![Statement List PDF](../../docs/assets/account_accountant/04-statement-list-pdf.png)
+
+![Edit Line Dialog](../../docs/assets/account_accountant/05-edit-line-dialog.png)
+
+![Edit Line Suspense Dialog](../../docs/assets/account_accountant/06-edit-line-suspense-dialog.png)

@@ -44,8 +44,15 @@
                 <div class="alert alert-warning" role="alert">
                     <field name="error_message" nolabel="1" readonly="1"/>
                 </div>
+                <field name="payment_ids" widget="many2many_tags" readonly="1"/>
                 <footer>
-                    <button string="Close" class="btn-primary" special="cancel"/>
+                    <button
+                        name="action_create_batch"
+                        string="Create Batch"
+                        type="object"
+                        class="btn-primary o_bp_create_batch_btn"
+                    />
+                    <button string="Close" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>

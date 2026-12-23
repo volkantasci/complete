@@ -141,51 +141,83 @@ class CompleteAccountMoveLine(models.Model):
         if self.env.context.get("disable_onchange_name_predictive"):
             return
         for line in self:
-            label = line.label or ""
-            product = line.product_id
-            if product:
-                lang = line.move_id._get_lang() if line.move_id else None
-                product_name = product.with_context(lang=lang).display_name
-                stripped = label
-                if stripped.startswith(product_name):
-                    stripped = stripped[len(product_name):]
-                    if stripped.startswith("\n"):
-                        stripped = stripped[1:]
-                line.name = stripped
+            label = (line.label or "").strip()
+            if line.product_id:
+                # An already selected product and its account/taxes win over
+                # prediction; only the internal description follows the label.
+                line.name = self._derive_name_from_label(line, label)
                 continue
-            if not label or line.display_type != "product":
+            if line.display_type != "product":
                 continue
-            line.name = label
-            if (
+            if not label:
+                line.name = False
+                continue
+            move = line.move_id
+            can_predict = bool(
                 line.partner_id
-                and line.move_id
-                and not line.move_id.name
-                and not line.product_id
-            ):
-                line.account_id = self._predict_account_for_label(line, label)
+                and move
+                and (
+                    move.is_purchase_document(include_receipts=True)
+                    or move.quick_edit_mode
+                )
+                and move.state == "draft"
+                and move.name in (False, "/")
+            )
+            prediction = self._predict_from_history(line, label) if can_predict else None
+            protected = self._get_name_predictive_protected_fields()
+            with self.env.protecting(protected, line):
+                if prediction:
+                    if prediction.product_id:
+                        line.product_id = prediction.product_id
+                    if prediction.account_id:
+                        line.account_id = prediction.account_id
+                    if prediction.tax_ids:
+                        line.tax_ids = prediction.tax_ids
+                    if prediction.price_unit:
+                        line.price_unit = prediction.price_unit
+                line.name = self._derive_name_from_label(line, label)
 
-    def _predict_account_for_label(self, line, label):
-        """Predict an account from prior lines with the same partner and label."""
-        if not label:
-            return line.account_id
-        if line.move_id.is_sale_document(include_receipts=True):
-            account_types = ("income",)
-        elif line.move_id.is_purchase_document(include_receipts=True):
-            account_types = ("expense",)
+    def _get_name_predictive_protected_fields(self):
+        """Fields protected against recomputation while predicting from the label."""
+        return [self._fields["name"], self._fields["label"]]
+
+    def _derive_name_from_label(self, line, label):
+        product = line.product_id
+        if not product:
+            return label
+        lang = line.move_id._get_lang() if line.move_id else None
+        product_name = product.with_context(lang=lang).display_name
+        if label.startswith(product_name):
+            label = label[len(product_name):]
+            if label.startswith("\n"):
+                label = label[1:]
+        return label
+
+    def _predict_from_history(self, line, label):
+        """Return a prior posted line with the same partner/label and direction."""
+        move = line.move_id
+        if move.is_purchase_document(include_receipts=True):
+            move_types = ("in_invoice", "in_refund", "in_receipt")
+        elif move.is_sale_document(include_receipts=True):
+            move_types = ("out_invoice", "out_refund", "out_receipt")
         else:
-            return line.account_id
+            move_types = ()
+        if not move_types:
+            return self.env["account.move.line"]
+        partner = line.partner_id.commercial_partner_id or line.partner_id
         prior = self.env["account.move.line"].search(
             [
                 ("parent_state", "=", "posted"),
                 ("display_type", "=", "product"),
-                ("partner_id", "=", line.partner_id.id),
-                ("account_id.account_type", "in", account_types),
+                ("company_id", "=", line.company_id.id),
+                ("partner_id", "=", partner.id),
+                ("move_id.move_type", "in", move_types),
                 ("name", "=", label),
             ],
-            order="id desc",
+            order="date desc, id desc",
             limit=1,
         )
-        return prior.account_id or line.account_id
+        return prior
 
     @api.depends("balance", "matched_debit_ids", "matched_credit_ids", "move_id")
     def _calc_full_amount_switch_html(self):
