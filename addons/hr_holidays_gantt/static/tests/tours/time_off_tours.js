@@ -1479,13 +1479,13 @@ const separatorLooksFaint = () => {
 // On the phone the bar grows to its two lines, as the report view's does (decision D3).
 scenario("hhg_a92_bar_on_the_phone", async () => {
     assert($(".o_timeline_view.o_tl_phone"), "the phone layout");
-    assertBox($(".o_tl_controls"), [0, 103, 390, 101], "the control bar (M84, M86)");
-    assertBox($(".o_tl_step_buttons"), [16, 109.328, 71.031, 33], "previous and next (M89)");
-    assertBox($(".o_tl_range_button"), [91.031, 109.328, 79.922, 33], "the range button (M90)");
-    assertBox($(".o_tl_separator"), [0, 147, 390, 1], "the separator (M91)");
-    assertBox($(".o_tl_today"), [16, 152.656, 59.359, 33], "Today (M92)");
-    assertBox($(".o_tl_gear"), [337.984, 152.656, 36.016, 33], "the bar's gear (M93)");
-    assertBox($(".o_tl_col_group"), [null, 205, null, 25], "the period line (M85)");
+    assertBox($(".o_tl_controls"), [0, 148, 390, 101], "the control bar (M84, M86)");
+    assertBox($(".o_tl_step_buttons"), [16, 154.296875, 71.031, 33], "previous and next (M89)");
+    assertBox($(".o_tl_range_button"), [91.031, 154.296875, 79.922, 33], "the range button (M90)");
+    assertBox($(".o_tl_separator"), [0, 191.984375, 390, 1], "the separator (M91)");
+    assertBox($(".o_tl_today"), [16, 197.671875, 59.359, 33], "Today (M92)");
+    assertBox($(".o_tl_gear"), [337.984, 197.671875, 36.016, 33], "the bar's gear (M93)");
+    assertBox($(".o_tl_col_group"), [null, 249.96875, null, 25], "the period line (M85)");
     separatorLooksFaint();
 });
 

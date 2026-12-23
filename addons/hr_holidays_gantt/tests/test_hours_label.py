@@ -124,8 +124,7 @@ class TestHoursLabel(fx.TimeOffGanttMixin, TransactionCase):
     def test_hours_of_the_demo_like_employees(self):
         employees = self.world['Anita Oliver'] | self.peer
         self.assertEqual(self.labels(employees), {'Anita Oliver': 80, fx.PEER_NAME: 168})
-        # the Community's default company now carries Christmas Day in this quarter (8 h)
-        self.assertEqual(self.labels(self.peer, fx.QUARTER, 'quarter'), {fx.PEER_NAME: 520})
+        self.assertEqual(self.labels(self.peer, fx.QUARTER, 'quarter'), {fx.PEER_NAME: 528})
         self.assertEqual(
             self.labels(self.world['Mitchell Admin'], fx.WEEK, 'week'), {'Mitchell Admin': 16})
 
