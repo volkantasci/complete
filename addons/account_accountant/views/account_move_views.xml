@@ -7,10 +7,11 @@
         <field name="model" eval="'account.move.line'"/>
         <field name="priority">500</field>
         <field name="arch" type="xml">
-            <form string="Edit Line" class="o_bank_rec_edit_line_form">
+            <form string="Edit Line" class="o_bank_rec_edit_line_form" js_class="bank_rec_edit_line_form">
                 <field invisible="True" name="company_id"/>
                 <field invisible="True" name="company_currency_id"/>
                 <field invisible="True" name="currency_id"/>
+                <field invisible="True" name="is_suspense_line"/>
                 <group>
                     <group>
                         <field name="edit_balance" string="Balance" default_focus="1"/>
@@ -37,15 +38,30 @@
                     <button
                         name="action_save_bank_rec_edit_line" type="object"
                         string="Save" class="btn-primary"
+                        data-hotkey="q"
+                        invisible="is_suspense_line"
                     />
                     <button
-                        name="action_mark_line_to_review" type="object"
-                        string="To Review" class="btn-secondary"
-                        groups="account.group_account_user"
+                        name="action_delete_reconciled_line" type="object"
+                        string="Delete" class="btn-secondary"
+                        data-hotkey="d"
+                        invisible="is_suspense_line"
                     />
-                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
                 </footer>
             </form>
         </field>
     </record>
+
+    <record model="ir.ui.view" id="view_move_form_invoice_deltas">
+        <field name="name">complete.account.move.form.invoice.deltas</field>
+        <field name="model" eval="'account.move'"/>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']" position="attributes">
+                <attribute name="widget">account_invoice_line_product_label_o2m</attribute>
+            </xpath>
+        </field>
+    </record>
+
 </odoo>

@@ -21,7 +21,7 @@ class OnlineSepaCheckoutController(Controller):
             .sudo()
             .search([("reference", "=", reference)], limit=1)
         )
-        if not tx_rec or not payment_utils.check_access_token(access_token, tx_rec.reference):
+        if not tx_rec or not payment_utils.check_access_token(access_token, tx_rec.id):
             raise NotFound()
 
         submitted = (iban or "").strip()

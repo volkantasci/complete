@@ -7,6 +7,7 @@ import base64
 from markupsafe import Markup
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import SQL
 
 _BATCH_STATUS_ITEMS = [("draft", "New"), ("sent", "Sent"), ("reconciled", "Reconciled")]
 _BATCH_FLOW_ITEMS = [("inbound", "Inbound"), ("outbound", "Outbound")]
@@ -179,6 +180,19 @@ class CompleteBatchPayment(models.Model):
             else:
                 rec.state = "draft"
 
+    def _order_to_sql(self, table, order, reverse=False):
+        sql_order = super()._order_to_sql(table, order, reverse)
+        if order == self._order and (preferred := self.env.context.get("preferred_batch_ids")):
+            direction = "ASC" if reverse else "DESC"
+            sql_order = SQL(
+                "%(id)s in %(preferred)s %(direction)s, %(base_order)s",
+                id=table.id,
+                preferred=tuple(map(int, preferred)),
+                direction=SQL(direction),
+                base_order=sql_order,
+            )
+        return sql_order
+
     def _convert_amount(self, amount, src_curr, dst_curr, company, rate_date):
         if dst_curr and src_curr != dst_curr:
             return src_curr._convert(amount, dst_curr, company, rate_date)
@@ -309,11 +323,10 @@ class CompleteBatchPayment(models.Model):
                     bj=rec.journal_id.display_name,
                 )
             )
-        if item.payment_type != rec.batch_type:
+        if rec.batch_type not in set(rec.payment_ids.mapped("payment_type")):
             raise ValidationError(
                 _(
-                    "Payment %(name)s direction does not match this %(btype)s batch.",
-                    name=item.display_name,
+                    "Batch type %(btype)s does not match the direction of its selected payments.",
                     btype=rec.batch_type,
                 )
             )

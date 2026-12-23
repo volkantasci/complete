@@ -171,7 +171,7 @@
                                                 t-out="row.card.partner_name"
                                             />
                                             <button
-                                                t-if="!row.card.counterpart_lines.length and !row.card.is_hashed"
+                                                t-if="!row.card.counterpart_lines.filter(cp => !cp.is_suspense).length and !row.card.is_hashed"
                                                 type="button"
                                                 class="o_bank_rec_clear_partner"
                                                 title="Clear partner"
@@ -184,11 +184,35 @@
                                         <t t-elif="row.card.raw_partner_name">
                                             <span class="text-muted me-1" t-out="row.card.raw_partner_name"/>
                                         </t>
-                                        <span t-out="row.card.payment_ref"/>
+                                        <span
+                                            class="o_bank_rec_line_name"
+                                            t-on-click.stop="() => this.editCardDefault(row.card)"
+                                            t-out="row.card.payment_ref"
+                                        />
+                                        <span
+                                            t-if="row.card.suspense_line and row.card.suspense_line.account_name and !row.card.is_reconciled"
+                                            class="o_bank_rec_suspense_info text-muted ms-1 small text-truncate"
+                                        >
+                                            <span t-out="row.card.suspense_line.account_name"/>
+                                            <span class="ms-1" t-out="row.card.suspense_line.balance_fmt"/>
+                                        </span>
                                     </div>
 
                                     <!-- Column 3: Contextual Action Strip / Reconciled Status -->
                                     <div class="o_bank_rec_col_actions" t-on-click.stop="">
+                                        <button
+                                            t-if="row.card.batch_count &gt; 0"
+                                            type="button"
+                                            class="btn btn-sm btn-secondary o_bank_rec_batches_btn"
+                                            t-on-click="() => this.openBatchSelection(row.card)"
+                                        >
+                                            <span>Batches</span>
+                                            <span
+                                                t-if="row.card.suggested_batch_count &gt; 0"
+                                                class="badge rounded-pill text-bg-primary ms-1"
+                                                t-out="row.card.suggested_batch_count"
+                                            />
+                                        </button>
                                         <!-- Case A: Reconciled -->
                                         <t t-if="row.card.is_reconciled">
                                             <button
@@ -303,7 +327,7 @@
                                     class="o_bank_rec_counterparts"
                                 >
                                     <div
-                                        t-foreach="row.card.counterpart_lines"
+                                        t-foreach="row.card.counterpart_lines.filter(cp => !cp.is_suspense)"
                                         t-as="cp"
                                         t-key="cp.id"
                                         class="o_bank_rec_counterpart_row"
@@ -317,14 +341,25 @@
                                                 t-on-click.prevent.stop="() => this.openPartnerForm(cp.partner_id)"
                                                 t-out="cp.partner_name"
                                             />
-                                            <span t-out="cp.account_name"/>
+                                            <span
+                                                t-att-class="cp.is_suspense ? 'text-muted' : ''"
+                                                t-out="cp.account_name"
+                                            />
                                             <span
                                                 t-foreach="cp.tax_names"
                                                 t-as="tx"
                                                 t-key="tx"
                                                 class="badge rounded-pill text-bg-secondary"
+                                                t-on-click.stop="() => this.editCounterpartLine(row.card, cp, 'tax')"
                                                 t-out="tx"
                                             />
+                                            <span
+                                                t-if="cp.analytic_distribution and Object.keys(cp.analytic_distribution).length"
+                                                class="badge rounded-pill text-bg-info"
+                                                t-on-click.stop="() => this.editCounterpartLine(row.card, cp, 'analytic_distribution')"
+                                            >
+                                                Analytic
+                                            </span>
                                         </div>
                                         <div class="min-w-0">
                                             <a
@@ -341,6 +376,7 @@
                                         <div class="text-end" t-out="cp.balance_fmt"/>
                                         <div class="o_bank_rec_cp_tools" t-if="!row.card.is_hashed">
                                             <button
+                                                t-if="!cp.is_suspense"
                                                 type="button"
                                                 title="Edit Line"
                                                 t-on-click.stop="() => this.editCounterpartLine(row.card, cp)"
@@ -348,6 +384,7 @@
                                                 <i class="oi" data-icon="edit"/>
                                             </button>
                                             <button
+                                                t-if="!cp.is_suspense"
                                                 type="button"
                                                 title="Remove Line"
                                                 t-on-click.stop="() => this.removeCounterpartLine(row.card, cp)"

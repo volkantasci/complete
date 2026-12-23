@@ -210,7 +210,7 @@ class TestPaymentSepaDirectDebit(HttpCase):
                 }
             )
         )
-        token_str = payment_utils.generate_access_token(tx.reference, env=self.env)
+        token_str = payment_utils.generate_access_token(tx.id, env=self.env)
 
         # Invalid access token -> NotFound (HTTP 404 or JSON-RPC NotFound error)
         resp_404 = self._post_jsonrpc(
@@ -226,6 +226,56 @@ class TestPaymentSepaDirectDebit(HttpCase):
             or (
                 "error" in resp_404.json()
                 and "NotFound" in resp_404.json()["error"].get("data", {}).get("name", "")
+            )
+        )
+
+        # A token generated from the transaction reference is rejected
+        ref_based_token = payment_utils.generate_access_token(tx.reference, env=self.env)
+        resp_ref = self._post_jsonrpc(
+            "/payment/sepa_direct_debit/set_mandate",
+            {
+                "reference": tx.reference,
+                "iban": "FR76 3000 6000 0112 3456 7890 189",
+                "access_token": ref_based_token,
+            },
+        )
+        self.assertTrue(
+            resp_ref.status_code == 404
+            or (
+                "error" in resp_ref.json()
+                and "NotFound" in resp_ref.json()["error"].get("data", {}).get("name", "")
+            )
+        )
+        # A token generated for another transaction is rejected
+        other_tx = (
+            self.env["payment.transaction"]
+            .sudo()
+            .create(
+                {
+                    "provider_id": self.provider.id,
+                    "payment_method_id": self.pm.id,
+                    "reference": "INV/SDD/ONLINE/OTHER",
+                    "amount": 100.0,
+                    "currency_id": self.eur.id,
+                    "partner_id": self.partner.id,
+                    "operation": "online_direct",
+                }
+            )
+        )
+        other_token = payment_utils.generate_access_token(other_tx.id, env=self.env)
+        resp_other = self._post_jsonrpc(
+            "/payment/sepa_direct_debit/set_mandate",
+            {
+                "reference": tx.reference,
+                "iban": "FR76 3000 6000 0112 3456 7890 189",
+                "access_token": other_token,
+            },
+        )
+        self.assertTrue(
+            resp_other.status_code == 404
+            or (
+                "error" in resp_other.json()
+                and "NotFound" in resp_other.json()["error"].get("data", {}).get("name", "")
             )
         )
 

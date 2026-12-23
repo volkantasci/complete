@@ -8,7 +8,7 @@
     "author": "Complete contributors",
     "website": "https://github.com/volkantasci/complete",
     "license": "AGPL-3",
-    "depends": ["account", "mail"],
+    "depends": ["account", "mail", "account_fiscal_year"],
     "data": [
         "security/ir.access.csv",
         "data/account_accountant_data.xml",
@@ -27,6 +27,8 @@
             "account_accountant/static/src/scss/bank_rec.scss",
             "account_accountant/static/src/widgets/bank_rec_widgets.js",
             "account_accountant/static/src/widgets/bank_rec_widgets.xml",
+            "account_accountant/static/src/widgets/product_label_invoice_lines.js",
+            "account_accountant/static/src/bank_rec_dialog/bank_rec_edit_line_form.js",
             "account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.js",
             "account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml",
             "account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.js",

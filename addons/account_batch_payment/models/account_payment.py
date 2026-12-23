@@ -73,7 +73,11 @@ class AccountPayment(models.Model):
         journals = self.mapped("journal_id")
         rules = [
             (
-                bool(self.filtered(lambda r: r.state not in _ELIGIBLE_STATES)),
+                bool(
+                    self.filtered(
+                        lambda r: r.state not in self.env["account.payment"]._valid_payment_states()
+                    )
+                ),
                 _("All selected payments must be confirmed (Paid)."),
             ),
             (
@@ -93,12 +97,12 @@ class AccountPayment(models.Model):
                 _("All selected payments must belong to the same bank journal."),
             ),
             (
-                len(set(self.mapped("payment_type"))) != 1,
-                _("Cannot mix inbound and outbound payments inside one batch."),
-            ),
-            (
                 len(self.mapped("payment_method_id")) != 1,
                 _("All selected payments must share the same payment method."),
+            ),
+            (
+                bool(self.filtered("move_id")) and not all(self.mapped("move_id")),
+                _("All selected payments must have the same entry presence."),
             ),
             (
                 any(r.amount <= 0 for r in self),
@@ -114,7 +118,10 @@ class AccountPayment(models.Model):
         if issues:
             if self.env.context.get("open_create_batch_error_wizard"):
                 notice = self.env["account.create.batch.error.wizard"].create(
-                    {"error_message": "\n".join(f"• {txt}" for txt in issues)}
+                    {
+                        "error_message": "\n".join(f"• {txt}" for txt in issues),
+                        "payment_ids": [(6, 0, self.ids)],
+                    }
                 )
                 return _single_form_action(
                     _("Cannot Create Batch Payment"),
@@ -129,7 +136,7 @@ class AccountPayment(models.Model):
                 "journal_id": self[0].journal_id.id,
                 "payment_ids": [(6, 0, self.ids)],
                 "payment_method_id": self[0].payment_method_id.id,
-                "batch_type": self[0].payment_type,
+                "batch_type": self[0].payment_method_id.payment_type or self[0].payment_type,
             }
         )
         return _single_form_action(_("Batch Payment"), "account.batch.payment", created.id)

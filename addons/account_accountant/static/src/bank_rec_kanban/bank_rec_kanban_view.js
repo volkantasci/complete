@@ -66,6 +66,7 @@ export class BankRecKanbanController extends KanbanController {
                 if (this.model.isReady()) {
                     const ids = this.records.map((r) => r.resId).filter(Boolean);
                     this.loadCardsMeta(ids);
+                    this.autoUnfoldUnreconciledLines();
                 }
             },
             () => [
@@ -136,6 +137,7 @@ export class BankRecKanbanController extends KanbanController {
             jId ? this.orm.call("account.journal", "get_total_journal_amount", [jId]) : null,
         ]);
         this.bankRec.cards = cards || {};
+        this.autoUnfoldUnreconciledLines();
         if (total) {
             this.bankRec.journalId = total.journal_id;
             this.bankRec.balanceFmt = total.balance_fmt;
@@ -145,6 +147,24 @@ export class BankRecKanbanController extends KanbanController {
                 ids.find((id) => this.bankRec.cards[id]?.is_reconciled && this.bankRec.cards[id]?.has_attachments) ||
                 ids[0];
             this.bankRec.activeLineId = preferred || false;
+        }
+    }
+
+    autoUnfoldUnreconciledLines() {
+        const next = new Set(this.bankRec.unfoldedIds);
+        let changed = false;
+        for (const rec of this.records) {
+            const card = this.bankRec.cards[rec.resId];
+            const hasOtherLines = (card?.counterpart_lines || []).some((cp) => !cp.is_suspense);
+            if (card && !card.is_reconciled && hasOtherLines) {
+                if (!next.has(card.id)) {
+                    next.add(card.id);
+                    changed = true;
+                }
+            }
+        }
+        if (changed) {
+            this.bankRec.unfoldedIds = [...next];
         }
     }
 
@@ -343,9 +363,50 @@ export class BankRecKanbanController extends KanbanController {
         await this.reloadBankRec();
     }
 
-    async editCounterpartLine(card, cp) {
-        const act = await this.callLineRpc("edit_reconcile_line", [[card.id], cp.id]);
+    async editCounterpartLine(card, cp, focusField = null) {
+        await this.editLineWithFocus(card, cp.id, focusField);
+    }
+
+    async editLineWithFocus(card, lineId, focusField = null) {
+        const act = await this.callLineRpc("edit_reconcile_line", [[card.id], lineId, focusField]);
         await this.actionService.doAction(act, { onClose: () => this.reloadBankRec() });
+    }
+
+    editCardDefault(card) {
+        const lines = card.counterpart_lines || [];
+        const target = card.is_reconciled
+            ? lines.find((cp) => !cp.is_suspense) || lines[0]
+            : card.suspense_line || lines.find((cp) => cp.is_suspense) || lines[0];
+        if (!card.is_hashed && target) {
+            return this.editLineWithFocus(card, target.id, "account");
+        }
+    }
+
+    getBatchSelectionProps(card) {
+        const suggested = card.suggested_batch_ids || [];
+        return {
+            title: _t("Batch Payments"),
+            resModel: "account.batch.payment",
+            domain: [["journal_id", "=", this.activeJournalId]],
+            context: { preferred_batch_ids: suggested },
+            noCreate: true,
+            multiSelect: false,
+            onSelected: async (batchIds) => {
+                if (batchIds.length) {
+                    await this.actionService.doAction({
+                        type: "ir.actions.act_window",
+                        res_model: "account.batch.payment",
+                        res_id: batchIds[0],
+                        views: [[false, "form"]],
+                        target: "current",
+                    });
+                }
+            },
+        };
+    }
+
+    openBatchSelection(card) {
+        this.dialog.add(SelectCreateDialog, this.getBatchSelectionProps(card));
     }
 
     async removeCounterpartLine(card, cp) {

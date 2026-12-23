@@ -9,7 +9,8 @@
                 <field string="Reference" name="name" class="o_bp_ref"/>
                 <field string="Bank" name="journal_id" class="o_bp_bank"/>
                 <field string="Date" name="date" class="o_bp_date"/>
-                <field string="Amount" name="amount" sum="Total" class="o_bp_amt"/>
+                <field string="Amount" name="amount" sum="Total" optional="hide" class="o_bp_amt"/>
+                <field string="Residual Amount" name="amount_residual_currency" class="o_bp_residual"/>
                 <field column_invisible="1" name="currency_id"/>
                 <field widget="list_activity" optional="show" name="activity_ids"/>
                 <field widget="badge" string="State" name="state" class="o_bp_state" decoration-muted="state == 'reconciled'" decoration-success="state == 'sent'" decoration-info="state == 'draft'"/>
@@ -95,7 +96,7 @@
                     </group>
                     <notebook class="o_bp_tabs">
                         <page name="batch_content" string="Batch Content" class="o_bp_page_content">
-                            <field nolabel="1" widget="many2many" name="payment_ids" readonly="state in ('sent', 'reconciled')" domain="[('journal_id', '=', journal_id), ('payment_type', '=', batch_type), ('payment_method_id', '=', payment_method_id), ('batch_payment_id', '=', False), ('is_sent', '=', False), ('is_matched', '=', False), ('state', 'in', ('paid', 'reconciled')), ('amount', '&gt;', 0)]">
+                            <field nolabel="1" widget="many2many" name="payment_ids" readonly="state in ('sent', 'reconciled')" domain="[('journal_id', '=', journal_id), ('payment_method_id', '=', payment_method_id), ('batch_payment_id', '=', False), ('is_sent', '=', False), ('is_matched', '=', False), ('state', 'in', ('paid', 'reconciled')), ('amount', '&gt;', 0)]">
                                 <list delete="1" string="Included Payments" class="o_bp_lines">
                                     <field string="Number" name="name" class="o_bp_ln_num"/>
                                     <field string="Date" name="date" class="o_bp_ln_date"/>

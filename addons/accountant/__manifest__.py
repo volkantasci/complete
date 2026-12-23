@@ -36,6 +36,7 @@
     ],
     "data": [
         "views/accountant_reporting_menus.xml",
+        "views/account_move_views.xml",
     ],
     "installable": True,
     "application": True,

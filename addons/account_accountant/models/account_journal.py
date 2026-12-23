@@ -61,14 +61,14 @@ class CompleteAccountJournal(models.Model):
         return action
 
     def action_open_auto_reconcile_wizard(self):
-        self.ensure_one()
+        journal = self[:1]
         return {
             "type": "ir.actions.act_window",
             "name": _("Run Auto Reconciliation"),
             "res_model": "bank.rec.auto.reconcile.wizard",
             "view_mode": "form",
             "target": "new",
-            "context": {"default_journal_id": self.id},
+            "context": {"default_journal_id": journal.id} if journal else {},
         }
 
     @api.model

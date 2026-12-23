@@ -24,7 +24,8 @@
                 </button>
             </xpath>
             <xpath expr="//div[@id='dashboard_bank_cash_balance']/span" position="replace">
-                <a type="object" name="action_open_bank_balance_in_gl">Balance</a>
+                <a type="object" name="action_open_bank_balance_in_gl" groups="account.group_account_readonly">Balance</a>
+                <span groups="!account.group_account_readonly">Balance</span>
             </xpath>
             <xpath expr="//div[@id='dashboard_bank_cash_right']/t[@t-call='JournalChecks']" position="before">
                 <div
