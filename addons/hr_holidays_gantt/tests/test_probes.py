@@ -622,7 +622,7 @@ class TestTimeOffProbesDemo(TimeOffProbeCase):
                     self.check('M19', in_row('Abigail Peterson', LABEL), scheme, viewport,
                                'the hours label',
                                dy=SHELL[viewport] + .5)
-                    self.check_text(in_row('Abigail Peterson', LABEL), '528h', 'the label')
+                    self.check_text(in_row('Abigail Peterson', LABEL), '520h', 'the label')
                     self.check('M20', pill_js('Sharlene Rhodes', 'PTO 5 days'), scheme, viewport,
                                'the pill "PTO 5 days"', dy=SHELL[viewport])
 

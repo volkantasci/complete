@@ -54,12 +54,24 @@ class TestTimeOffRoleMatrixTours(ReportToursBase):
         """The server's day at 10:00 UTC, as the browser's clock for the deletion tours."""
         return datetime.combine(fields.Datetime.now().date(), time(10, 0))
 
-    def _working_days_after_today(self, count):
+    def _working_days_after_today(self, count, employee):
         days = []
         day = fields.Datetime.now().date()
         while len(days) < count:
             day += timedelta(days=1)
-            if day.weekday() < 5:
+            if day.weekday() >= 5:
+                continue
+            start = datetime.combine(day, time.min)
+            end = start + timedelta(days=1)
+            holiday = self.env['resource.calendar.leaves'].sudo().search_count([
+                ('date_from', '<', end),
+                ('date_to', '>', start),
+                '|', ('company_id', '=', False),
+                ('company_id', '=', employee.company_id.id),
+                '|', ('resource_id', '=', False),
+                ('resource_id', '=', employee.resource_id.id),
+            ])
+            if not holiday:
                 days.append(day)
         return days
 
@@ -67,7 +79,7 @@ class TestTimeOffRoleMatrixTours(ReportToursBase):
         """Three requests of ``login``'s own employee on the working days after the server's day:
         To Approve, Second Approval and Cancelled (by the user)."""
         employee = self.role_employees[login]
-        first, second, third = self._working_days_after_today(3)
+        first, second, third = self._working_days_after_today(3, employee)
         sto = fx.find_type(self.env, 'STO')
         confirm = fx.make_waiting(self.env, employee, sto, first)
         validate1 = fx.make_second_approval(self.env, employee, second)
