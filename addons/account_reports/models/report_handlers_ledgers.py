@@ -123,8 +123,15 @@ class GeneralLedgerHandler(models.AbstractModel):
     def _initial_by_account(
         self, report, options: dict, cg: dict
     ) -> dict[int, tuple[float, float, float]]:
+        unaffected_types = ("equity_unaffected", "equity_retained")
         _t1, _c1, bs_rows = report._fetch_aml_totals(
-            [("account_id.account_type", "not in", list(PNL_TYPES))],
+            [
+                (
+                    "account_id.account_type",
+                    "not in",
+                    list(PNL_TYPES) + list(unaffected_types),
+                )
+            ],
             options,
             cg,
             "to_beginning_of_period",
@@ -138,7 +145,14 @@ class GeneralLedgerHandler(models.AbstractModel):
                 "date": {**cg["date"], "date_from": str(fy_start), "date_to": str(d_from)},
             }
             _t2, _c2, raw_pnl = report._fetch_aml_totals(
-                [("account_id.account_type", "in", list(PNL_TYPES)), ("date", "<", d_from)],
+                [
+                    (
+                        "account_id.account_type",
+                        "in",
+                        list(PNL_TYPES) + list(unaffected_types),
+                    ),
+                    ("date", "<", d_from),
+                ],
                 options,
                 pnl_cg,
                 "strict_range",
@@ -154,7 +168,13 @@ class GeneralLedgerHandler(models.AbstractModel):
 
     def _prior_earnings_totals(self, report, options: dict, cg: dict) -> tuple[float, float, float]:
         _t, _c, rows = report._fetch_aml_totals(
-            [("account_id.account_type", "in", list(PNL_TYPES) + ["equity_retained"])],
+            [
+                (
+                    "account_id.account_type",
+                    "in",
+                    list(PNL_TYPES) + ["equity_unaffected", "equity_retained"],
+                )
+            ],
             options,
             cg,
             "to_beginning_of_fiscalyear",
@@ -523,6 +543,8 @@ class TrialBalanceHandler(models.AbstractModel):
                         "auditable": True,
                         "domain": init_dom,
                         "column_group_key": options["column_groups"][0]["key"],
+                        "date_from": earliest_cg["date"]["date_from"],
+                        "date_to": earliest_cg["date"]["date_to"],
                         "cta_date_to": earliest_cg["date"]["date_to"],
                     },
                 )
@@ -762,34 +784,143 @@ class JournalAuditHandler(models.AbstractModel):
     def _get_export_extra_sections(self, report, options: dict) -> list[dict]:
         cg = options["column_groups"][0]
         dom = report._base_aml_domain(options, cg, "strict_range")
-        lines = self.env["account.move.line"].search(dom)
-        summary = {}
-        for ln in lines:
-            for tax in ln.tax_ids:
-                key = (ln.journal_id.name, tax.name)
-                slot = summary.setdefault(key, [0.0, 0.0])
-                slot[0] += ln.balance
-            if ln.tax_line_id:
-                key = (ln.journal_id.name, ln.tax_line_id.name)
-                slot = summary.setdefault(key, [0.0, 0.0])
-                slot[1] += ln.balance
-        if not summary:
+        lines = self.env["account.move.line"].search(dom, order="date asc, id asc")
+        if not lines:
             return []
         return [
-            {
-                "title": self.env._("Tax Summary by Journal"),
-                "headers": [
-                    self.env._("Journal"),
-                    self.env._("Tax"),
-                    self.env._("Base"),
-                    self.env._("Tax Amount"),
-                ],
-                "rows": [
-                    [jn, tn, round(vals[0], 2), round(vals[1], 2)]
-                    for (jn, tn), vals in sorted(summary.items())
-                ],
-            }
+            self._export_tax_summary(lines),
+            self._export_grid_summary(lines),
+            self._export_journal_entries_detail(lines),
         ]
+
+    def _tax_for_non_deductible_line(self, ln):
+        taxes = (
+            ln.move_id.line_ids.filtered(
+                lambda mvline: mvline.tax_ids
+                and (mvline.deductible_percentage or 0.0) < 1.0
+            ).mapped("tax_ids")
+        )
+        return taxes if len(taxes) == 1 else self.env["account.tax"]
+
+    def _export_tax_summary(self, lines) -> dict:
+        summary = {}
+        for ln in lines:
+            jn = ln.journal_id.name or ln.journal_id.code or ""
+            for tax in ln.tax_ids:
+                key = (jn, tax.name or "")
+                slot = summary.setdefault(key, [0.0, 0.0, 0.0])
+                slot[0] += ln.balance or 0.0
+            if ln.tax_line_id:
+                key = (jn, ln.tax_line_id.name or "")
+                slot = summary.setdefault(key, [0.0, 0.0, 0.0])
+                slot[1] += ln.balance or 0.0
+            if ln.display_type == "non_deductible_tax":
+                tax = self._tax_for_non_deductible_line(ln)
+                key = (jn, tax.name if tax else self.env._("Non-Deductible"))
+                slot = summary.setdefault(key, [0.0, 0.0, 0.0])
+                slot[2] += ln.balance or 0.0
+        rows = []
+        for (jn, tn), (base, deductible, non_deductible) in sorted(summary.items()):
+            gross_tax = deductible + non_deductible
+            rows.append(
+                [
+                    jn,
+                    tn,
+                    base,
+                    gross_tax,
+                    non_deductible,
+                    deductible,
+                    gross_tax,
+                ]
+            )
+        return {
+            "title": self.env._("Tax Summary by Journal"),
+            "headers": [
+                self.env._("Journal"),
+                self.env._("Tax"),
+                self.env._("Base"),
+                self.env._("Tax"),
+                self.env._("Non-Deductible"),
+                self.env._("Deductible"),
+                self.env._("Tax Due"),
+            ],
+            "rows": rows,
+        }
+
+    def _export_grid_summary(self, lines) -> dict:
+        grid = {}
+        for ln in lines:
+            jn = ln.journal_id.name or ln.journal_id.code or ""
+            slot = grid.setdefault(
+                jn,
+                {"moves": set(), "debit": 0.0, "credit": 0.0, "balance": 0.0},
+            )
+            slot["moves"].add(ln.move_id.id)
+            slot["debit"] += ln.debit or 0.0
+            slot["credit"] += ln.credit or 0.0
+            slot["balance"] += ln.balance or 0.0
+        rows = []
+        for jn, vals in sorted(grid.items()):
+            moves = self.env["account.move"].browse(list(vals["moves"]))
+            if "checked" in moves._fields:
+                to_review = len(moves.filtered(lambda m: m.state == "draft" or not m.checked))
+            else:
+                to_review = len(moves.filtered(lambda m: m.state == "draft"))
+            rows.append(
+                [
+                    jn,
+                    len(moves),
+                    to_review,
+                    vals["debit"],
+                    vals["credit"],
+                    vals["debit"] - vals["credit"],
+                    vals["balance"],
+                ]
+            )
+        return {
+            "title": self.env._("Grid Summary by Journal"),
+            "headers": [
+                self.env._("Journal"),
+                self.env._("Documents"),
+                self.env._("To Review"),
+                self.env._("Debit"),
+                self.env._("Credit"),
+                self.env._("Signed"),
+                self.env._("Balance"),
+            ],
+            "rows": rows,
+        }
+
+    def _export_journal_entries_detail(self, lines) -> dict:
+        rows = []
+        for ln in lines:
+            acc = f"{ln.account_id.code or ''} {ln.account_id.name or ''}".strip()
+            rows.append(
+                [
+                    ln.date,
+                    ln.journal_id.name or ln.journal_id.code or "",
+                    ln.move_id.name or "",
+                    acc,
+                    ln.name or "",
+                    ln.debit or 0.0,
+                    ln.credit or 0.0,
+                    ln.balance or 0.0,
+                ]
+            )
+        return {
+            "title": self.env._("Journal Entries Detail"),
+            "headers": [
+                self.env._("Date"),
+                self.env._("Journal"),
+                self.env._("Entry"),
+                self.env._("Account"),
+                self.env._("Label"),
+                self.env._("Debit"),
+                self.env._("Credit"),
+                self.env._("Balance"),
+            ],
+            "rows": rows,
+        }
 
 
 class PartnerLedgerHandler(models.AbstractModel):

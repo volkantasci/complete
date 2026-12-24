@@ -652,6 +652,12 @@ class AccountingReturn(models.Model):
             if rec.return_type_category == "audit":
                 rec.audit_status = "done"
             rec.message_post(body=self.env._("Return validated and marked as Reviewed."))
+            rec._notify_return_recipients(
+                subject=self.env._("Tax Return Validated: %s", rec.name),
+                body=self.env._(
+                    "<p>Tax return <strong>%s</strong> has been validated.</p>", rec.name
+                ),
+            )
         return True
 
     def action_submit(self) -> dict:
@@ -890,6 +896,64 @@ class AccountingReturn(models.Model):
         if recs:
             recs.refresh_checks()
         return True
+
+    @api.model
+    def _get_return_notification_users(self, company=None):
+        company = company or self.env.company
+        journal = company.account_tax_return_journal_id
+        if not journal:
+            journal = self.env["account.journal"].search(
+                [("company_id", "=", company.id), ("is_tax_return_journal", "=", True)], limit=1
+            )
+        if not journal:
+            journal = self.env["account.journal"].search(
+                [("company_id", "=", company.id), ("type", "=", "general")], limit=1
+            )
+        has_email = bool(journal and journal.incoming_einvoice_notification_email)
+        allowed_xmlids = (
+            ("account.group_account_user", "account.group_account_readonly")
+            if has_email
+            else ("account.group_account_manager",)
+        )
+        users = self.env["res.users"].search(
+            [("active", "=", True), ("company_ids", "in", [company.id])]
+        )
+        return users.filtered(
+            lambda u: any(u.has_group(x) for x in allowed_xmlids)
+            and not (
+                u.has_group("account.group_account_basic")
+                and not any(
+                    u.has_group(x)
+                    for x in (
+                        "account.group_account_user",
+                        "account.group_account_readonly",
+                        "account.group_account_manager",
+                    )
+                )
+            )
+        )
+
+    def _notify_return_recipients(self, subject, body):
+        recs = self.exists()
+        if not recs:
+            return self.env["mail.mail"]
+        company = recs[0].company_id
+        users = self._get_return_notification_users(company)
+        emails = [u.email for u in users if u.email]
+        if not emails:
+            return self.env["mail.mail"]
+        return self.env["mail.mail"].sudo().create(
+            [
+                {
+                    "subject": subject,
+                    "body_html": body,
+                    "email_to": ", ".join(emails),
+                    "model": "account.return",
+                    "res_id": rec.id,
+                }
+                for rec in recs
+            ]
+        )
 
 
 class AccountingReturnCheck(models.Model):

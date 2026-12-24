@@ -67,7 +67,9 @@ class BalanceSheetHandler(models.AbstractModel):
             (
                 "account_id.account_type",
                 "in",
-                INCOME_TYPES + EXPENSE_TYPES + ("equity_retained",),
+                INCOME_TYPES
+                + EXPENSE_TYPES
+                + ("equity_unaffected", "equity_retained"),
             )
         ]
         total, _cnt, _rows = report._fetch_aml_totals(dom, options, col_group, "from_fiscalyear")
@@ -80,7 +82,9 @@ class BalanceSheetHandler(models.AbstractModel):
             (
                 "account_id.account_type",
                 "in",
-                INCOME_TYPES + EXPENSE_TYPES + ("equity_retained",),
+                INCOME_TYPES
+                + EXPENSE_TYPES
+                + ("equity_unaffected", "equity_retained"),
             )
         ]
         total, _cnt, _rows = report._fetch_aml_totals(

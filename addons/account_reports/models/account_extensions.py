@@ -366,6 +366,11 @@ class JournalReturnExtension(models.Model):
 
     is_tax_return_journal = fields.Boolean("Tax Return Journal")
 
+    def _get_return_notification_recipients(self, company=None):
+        self.ensure_one()
+        company = company or self.company_id
+        return self.env["account.return"]._get_return_notification_users(company)
+
 
 class AccountLockExceptionReportsExtension(models.Model):
     _inherit = "account.lock_exception"
@@ -411,12 +416,12 @@ class AccountLockExceptionReportsExtension(models.Model):
             report = self.env.ref("account.generic_tax_report", raise_if_not_found=False)
             if report:
                 root = report.root_report_id or report
-                dom.append(
-                    (
-                        "report_id.root_report_id",
-                        "in",
-                        [root.id, report.id],
-                    )
+                dom.extend(
+                    [
+                        "|",
+                        ("report_id", "in", [root.id, report.id]),
+                        ("report_id.root_report_id", "in", [root.id, report.id]),
+                    ]
                 )
         else:
             report = self.env.ref("account.generic_tax_report", raise_if_not_found=False)
@@ -425,8 +430,12 @@ class AccountLockExceptionReportsExtension(models.Model):
                 dom.extend(
                     [
                         "|",
-                        ("report_id.root_report_id", "not in", [root.id, report.id]),
+                        "&",
+                        ("report_id", "not in", [root.id, report.id]),
                         ("report_id.root_report_id", "=", False),
+                        "&",
+                        ("report_id", "not in", [root.id, report.id]),
+                        ("report_id.root_report_id", "not in", [root.id, report.id]),
                     ]
                 )
         return dom
@@ -494,6 +503,21 @@ class MoveReturnExtension(models.Model):
         "account.return", "Closing Return", ondelete="set null", index=True
     )
     is_deferral_entry = fields.Boolean("Is a Deferral Entry", index=True)
+    deferral_type = fields.Selection(
+        [
+            ("original", "Deferral Original"),
+            ("deferred", "Deferred Entry"),
+            ("recognition", "Deferred Recognition"),
+        ],
+        string="Deferral Type",
+        index=True,
+    )
+    deferral_origin_move_id = fields.Many2one(
+        "account.move", "Deferral Origin Move", ondelete="set null", index=True
+    )
+
+    def _is_deferral_original(self) -> bool:
+        return self.deferral_type == "original"
 
     def _invalidate_report_snapshots(self) -> None:
         cids = self.mapped("company_id").ids
@@ -535,6 +559,15 @@ class MoveLineReportExtension(models.Model):
     cta_value = fields.Monetary(
         "CTA Value", compute="_compute_cta_value", currency_field="company_currency_id"
     )
+
+    def _get_deferral_deductible_balance(self) -> float:
+        self.ensure_one()
+        deductible = self.deductible_percentage if self.deductible_percentage is not None else 1.0
+        comp_currency = self.company_id.currency_id
+        if deductible >= 1.0:
+            return self.balance
+        non_deductible = round(self.balance * (1.0 - deductible), comp_currency.decimal_places)
+        return self.balance - non_deductible
 
     def _search_exclude_bank_lines(self, operator, value):
         vals = set(value) if isinstance(value, (list, tuple, set)) else {bool(value)}
@@ -631,11 +664,21 @@ class CompanyReportsExtension(models.Model):
                 non_tax_dom.extend(
                     [
                         "|",
-                        ("report_id.root_report_id", "not in", [tax_root_id]),
+                        "&",
+                        ("report_id", "not in", [tax_root_id]),
                         ("report_id.root_report_id", "=", False),
+                        "&",
+                        ("report_id", "not in", [tax_root_id]),
+                        ("report_id.root_report_id", "not in", [tax_root_id]),
                     ]
                 )
-                tax_dom.append(("report_id.root_report_id", "=", tax_root_id))
+                tax_dom.extend(
+                    [
+                        "|",
+                        ("report_id", "=", tax_root_id),
+                        ("report_id.root_report_id", "=", tax_root_id),
+                    ]
+                )
             to_delete = snap_env.search(non_tax_dom) | snap_env.search(tax_dom)
             if to_delete:
                 to_delete.unlink()
@@ -811,19 +854,34 @@ class ReportExpressionValidationExtension(models.Model):
                 return {**vals, "subformula": raw_formula}
         return vals
 
+    def _trigger_snapshot_creation_for_expressions(self) -> None:
+        reports = self.report_line_id.report_id
+        reports |= reports.mapped("root_report_id")
+        if not reports.filtered(lambda r: r.enable_snapshots):
+            return
+        cron = self.env.ref(
+            "account_reports.cron_ar_create_snapshots", raise_if_not_found=False
+        )
+        if cron:
+            cron.sudo()._trigger()
+
     @api.model_create_multi
     def create(self, vals_list):
         prepared = [
             self._preserve_reference_target(v) if v.get("engine") == "reference" else v
             for v in vals_list
         ]
-        return super().create(prepared)
+        records = super().create(prepared)
+        records._trigger_snapshot_creation_for_expressions()
+        return records
 
     def write(self, vals):
         if "model_id" in vals and "formula" in vals and "subformula" not in vals:
             if vals.get("engine") == "reference" or any(r.engine == "reference" for r in self):
                 vals = self._preserve_reference_target(vals)
-        return super().write(vals)
+        res = super().write(vals)
+        self._trigger_snapshot_creation_for_expressions()
+        return res
 
     @api.constrains("engine", "formula", "subformula")
     def _check_ar_expression_syntax(self) -> None:

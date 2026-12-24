@@ -124,6 +124,34 @@
         <field name="path" eval="'interco-comparison'"/>
         <field name="context" eval="{'report_id': ref('interco_comparison_report')}"/>
     </record>
+    <record model="ir.actions.client" id="action_account_report_accrual">
+        <field name="name" eval="'Accrual Entries'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'accrual-entries'"/>
+        <field name="context" eval="{'report_id': ref('accrual_entries_report')}"/>
+    </record>
+    <record model="ir.ui.view" id="view_account_move_list_accrual">
+        <field name="name">account.move.list.accrual</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <list string="Accrual Entries" js_class="account_reports.AccrualListView" create="0">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="ref"/>
+                <field name="journal_id"/>
+                <field name="state"/>
+                <field name="amount_total_signed"/>
+            </list>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_view_account_accrual_entries">
+        <field name="name" eval="'Accrual Entries'"/>
+        <field name="res_model" eval="'account.move'"/>
+        <field name="view_mode" eval="'list,form'"/>
+        <field name="view_id" ref="view_account_move_list_accrual"/>
+        <field name="context" eval="{'create': False}"/>
+        <field name="domain" eval="[('move_type', '=', 'entry')]"/>
+    </record>
 
     <!-- Configuration & Return Actions -->
     <record model="ir.actions.act_window" id="action_account_report_tree">
@@ -155,6 +183,10 @@
         <field name="view_mode" eval="'kanban,calendar,list,form'"/>
         <field name="domain" eval="[('return_type_category', '=', 'account_return')]"/>
         <field name="context" eval="{'search_default_group_month': 1, 'default_category': 'account_return'}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing left to file</p>
+            <p>New tax returns appear here when their period becomes due.</p>
+        </field>
     </record>
     <record model="ir.actions.server" id="action_server_open_view_account_return">
         <field name="name" eval="'Tax Returns'"/>
@@ -168,6 +200,10 @@
         <field name="view_mode" eval="'kanban,list,form'"/>
         <field name="domain" eval="[('return_type_category', '=', 'audit')]"/>
         <field name="context" eval="{'search_default_filter_active_audit': 1, 'default_category': 'audit'}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No pending working files!</p>
+            <p>Create a new working file to start your next period review.</p>
+        </field>
     </record>
     <record model="ir.actions.act_window" id="action_view_account_audit_checks">
         <field name="name" eval="'Cycles'"/>
@@ -179,6 +215,10 @@
         <field name="name" eval="'Balances'"/>
         <field name="res_model" eval="'account.account'"/>
         <field name="view_mode" eval="'list,form'"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Accounts not found</p>
+            <p>Change the period or post entries to see account balances.</p>
+        </field>
     </record>
     <record model="ir.actions.act_window" id="action_view_account_return_types">
         <field name="name" eval="'Return Types'"/>

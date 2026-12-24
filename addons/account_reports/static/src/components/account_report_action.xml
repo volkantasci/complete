@@ -875,6 +875,20 @@
 
             <div t-if="this.state.loading" class="o_ar_loading_bar"/>
 
+            <div
+                t-if="this.state.accrualInfo and this.state.accrualInfo.active_count"
+                class="o_ar_accrual_banner_wrapper"
+            >
+                <div class="o_ar_accrual_banner alert alert-info d-flex align-items-center gap-2">
+                    <span>Some accrual lines are hidden because an active accrual entry already exists at the selected date.</span>
+                    <button
+                        type="button"
+                        class="btn btn-link p-0"
+                        t-on-click="() => this.onSeeActiveAccrualEntries()"
+                    >See these entries</button>
+                </div>
+            </div>
+
             <div class="o_ar_banners" t-if="this.state.warnings.length">
                 <t t-foreach="this.state.warnings" t-as="warn" t-key="warn.id || warn_index">
                     <div t-attf-class="o_ar_banner #{warn.level === 'warning' ? 'is-warning' : ''}">
@@ -885,6 +899,13 @@
                                 type="button"
                                 class="o_ar_banner_link"
                                 t-on-click="() => this.actionService.doAction(warn.action)"
+                                t-out="warn.action_text"
+                            />
+                            <button
+                                t-if="warn.option_toggle and warn.action_text"
+                                type="button"
+                                class="o_ar_banner_link"
+                                t-on-click="() => this.onSetOption(warn.option_toggle.key, warn.option_toggle.value)"
                                 t-out="warn.action_text"
                             />
                         </div>
@@ -982,7 +1003,7 @@
         </div>
     </t>
     <t t-name="account_reports.DeferralWarningPopover">
-        <div class="o_ar_deferral_popover" t-on-click.stop="">
+        <div class="o_ar_deferral_popover" t-att-style="this.props.popup.style || ''" t-on-click.stop="">
             <div class="o_ar_deferral_popover_body">
                 <span>Journal items in this deferred account are not associated with a deferral entry.</span>
             </div>

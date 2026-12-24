@@ -90,6 +90,8 @@ export class AccountReportAction extends Component {
         this.notification = useService("notification");
         this.reloadKey = "account_reports_company_reload_action";
         this.loadSeq = 0;
+        this.dataSeq = 0;
+        this.lineReqSeq = new Map();
         this.state = proxy({
             loading: true,
             reportId: null,
@@ -98,6 +100,8 @@ export class AccountReportAction extends Component {
             columns: [],
             lines: [],
             warnings: [],
+            accrualInfo: null,
+            activeEntriesAction: null,
             buttons: [],
             cogButtons: [],
             isLegacyConsolidation: false,
@@ -127,6 +131,9 @@ export class AccountReportAction extends Component {
         this._onDocClick = (ev) => {
             if (this.state.openMenu && !ev.target.closest(".o_ar_dropdown")) {
                 this.state.openMenu = null;
+            }
+            if (this.state.deferralPopup && !ev.target.closest(".o_ar_deferral_popover")) {
+                this.state.deferralPopup = null;
             }
         };
         onMounted(() => {
@@ -232,11 +239,29 @@ export class AccountReportAction extends Component {
             return rows;
         }
         const byId = new Map(rows.map((r) => [r.id, r]));
+        const childrenByParent = new Map();
+        for (const r of rows) {
+            if (r.parent_id) {
+                if (!childrenByParent.has(r.parent_id)) {
+                    childrenByParent.set(r.parent_id, []);
+                }
+                childrenByParent.get(r.parent_id).push(r.id);
+            }
+        }
         const keep = new Set();
+        const addDescendants = (id) => {
+            for (const cid of childrenByParent.get(id) || []) {
+                if (!keep.has(cid)) {
+                    keep.add(cid);
+                    addDescendants(cid);
+                }
+            }
+        };
         for (const r of rows) {
             const hay = `${r.name || ""} ${(r.columns || []).map((c) => c.name || "").join(" ")}`.toLowerCase();
             if (hay.includes(q)) {
                 keep.add(r.id);
+                addDescendants(r.id);
                 let pid = r.parent_id;
                 while (pid && byId.has(pid)) {
                     keep.add(pid);
@@ -335,7 +360,8 @@ export class AccountReportAction extends Component {
             Array.isArray(reqCompanies) &&
             reqCompanies.length &&
             (reqCompanies.length !== activeCompanies.length ||
-                reqCompanies.some((cid) => !activeCompanies.includes(cid)))
+                reqCompanies.some((cid) => !activeCompanies.includes(cid)) ||
+                reqCompanies[0] !== activeCompanies[0])
         ) {
             try {
                 sessionStorage.setItem(
@@ -427,6 +453,8 @@ export class AccountReportAction extends Component {
             this.state.cogButtons = [];
         }
         this.state.warnings = payload.warnings || [];
+        this.state.accrualInfo = payload.accrual_info || null;
+        this.state.activeEntriesAction = payload.active_entries_action || null;
         this.state.hideZeroClient = opts.hide_0_lines === "always" || opts.hide_0_lines === true;
         this.state.splitHorizontally = Boolean(opts.split_horizontally);
         this.state.customDateFrom = opts.date?.date_from || "";
@@ -449,6 +477,7 @@ export class AccountReportAction extends Component {
             return;
         }
         const seq = ++this.loadSeq;
+        const dataSeq = ++this.dataSeq;
         this.state.loading = true;
         const optsToSend = {
             ...nextOptions,
@@ -461,6 +490,9 @@ export class AccountReportAction extends Component {
                 [[this.state.reportId], optsToSend]
             );
             if (seq !== this.loadSeq) {
+                return;
+            }
+            if (dataSeq !== this.dataSeq) {
                 return;
             }
             this._applyPayload(payload);
@@ -795,12 +827,31 @@ export class AccountReportAction extends Component {
         }
         const idx = line.columns.indexOf(cell);
         const pop = cell.deferral_warning_popup_data || {};
+        const width = Math.min(352, window.innerWidth - 24);
+        const style = [];
+        if (ev && ev.currentTarget) {
+            const rect = ev.currentTarget.getBoundingClientRect();
+            const isSmall = window.innerWidth < 768;
+            let left;
+            let top;
+            if (isSmall) {
+                left = Math.min(35, Math.max(8, window.innerWidth - width - 8));
+                top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - 150));
+            } else {
+                const rtl = document.documentElement.dir === "rtl";
+                const side = rtl ? rect.left - width - 8 : rect.right + 8;
+                left = Math.max(8, Math.min(side, window.innerWidth - width - 8));
+                top = Math.max(8, Math.min(rect.top, window.innerHeight - 150));
+            }
+            style.push("position:fixed", `left:${left}px`, `top:${top}px`, `width:${width}px`);
+        }
         this.state.deferralPopup = {
             lineId: line.id,
             cellIndex: idx,
             accountId: pop.account_id || line.res_id,
             columnGroupIndex: pop.column_group_index || 0,
             data: pop,
+            style: style.join(";"),
         };
     }
 
@@ -838,6 +889,23 @@ export class AccountReportAction extends Component {
         this._saveOptions(this.state.options);
     }
 
+    async onSeeActiveAccrualEntries() {
+        if (this.state.activeEntriesAction) {
+            await this.actionService.doAction(this.state.activeEntriesAction);
+            return;
+        }
+        const date = this.state.options?.date?.date_to || false;
+        const act = await this.orm.call(
+            "account.report",
+            "get_active_accrual_entries_action",
+            [],
+            { date }
+        );
+        if (act) {
+            await this.actionService.doAction(act);
+        }
+    }
+
     async onToggleLine(line) {
         if (this.state.isLegacyConsolidation) {
             const cur = new Set(this.state.options.unfolded_lines || []);
@@ -854,6 +922,7 @@ export class AccountReportAction extends Component {
             return;
         }
         if (line.unfolded) {
+            this.lineReqSeq.set(line.id, (this.lineReqSeq.get(line.id) || 0) + 1);
             const removed = new Set([line.id]);
             const kept = [];
             for (let i = 0; i < this.state.lines.length; i++) {
@@ -871,6 +940,9 @@ export class AccountReportAction extends Component {
             this._saveOptions(this.state.options);
             return;
         }
+        const requestSeq = this.dataSeq;
+        const token = (this.lineReqSeq.get(line.id) || 0) + 1;
+        this.lineReqSeq.set(line.id, token);
         const children = await this.orm.call(
             "account.report",
             "get_expanded_lines",
@@ -885,9 +957,12 @@ export class AccountReportAction extends Component {
                 line.horizontal_split_side || null,
             ]
         );
+        if (requestSeq !== this.dataSeq || this.lineReqSeq.get(line.id) !== token) {
+            return;
+        }
         const next = [...this.state.lines];
         const curIdx = next.findIndex((r) => r.id === line.id);
-        if (curIdx === -1) {
+        if (curIdx === -1 || next[curIdx].unfolded) {
             return;
         }
         next[curIdx] = { ...next[curIdx], unfolded: true };
@@ -904,6 +979,7 @@ export class AccountReportAction extends Component {
         if (idx === -1) {
             return;
         }
+        const requestSeq = this.dataSeq;
         const more = await this.orm.call(
             "account.report",
             "get_expanded_lines",
@@ -918,8 +994,15 @@ export class AccountReportAction extends Component {
                 null,
             ]
         );
+        if (requestSeq !== this.dataSeq) {
+            return;
+        }
+        const curIdx = this.state.lines.findIndex((r) => r.id === loadMoreRow.id);
+        if (curIdx === -1) {
+            return;
+        }
         const next = [...this.state.lines];
-        next.splice(idx, 1, ...more);
+        next.splice(curIdx, 1, ...more);
         this.state.lines = next;
     }
 

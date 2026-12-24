@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from datetime import timedelta
+from datetime import date, timedelta
 
 from odoo import Command, fields, models
 from odoo.exceptions import UserError
@@ -698,10 +698,8 @@ class DeferredReportBaseHandler(models.AbstractModel):
             "after_12m": after_12m,
         }
 
-    def _query_deferred_lines(self, report, options: dict) -> list[dict]:
-        cg = options["column_groups"][0]
-        p_from = fields.Date.to_date(cg["date"]["date_from"])
-        p_to = fields.Date.to_date(cg["date"]["date_to"])
+    def _cached_deferred_source_rows(self, options: dict):
+        """Return every deferred source line for the selected companies (unfiltered)."""
         acc_types = (
             ("income", "income_other")
             if self._deferred_kind == "revenue"
@@ -718,28 +716,40 @@ class DeferredReportBaseHandler(models.AbstractModel):
             "deferred_lines",
             self._deferred_kind,
             tuple(options["company_ids"]),
-            p_from,
-            p_to,
         )
         cached = self.env.cr.cache.get(cache_key)
         if cached is None:
-            amls = self.env["account.move.line"].search(dom)
-            cached = list(amls.ids)
+            cached = list(self.env["account.move.line"].search(dom).ids)
             self.env.cr.cache[cache_key] = cached
-        amls = self.env["account.move.line"].browse(cached)
+        return self.env["account.move.line"].browse(cached)
+
+    def _deferred_line_in_period(self, ln, p_from, p_to) -> bool:
+        """A deferred line belongs to a period when its own date (or its statement line
+        date) falls inside the period and its schedule is valid."""
+        if not ln.deferred_start_date or not ln.deferred_end_date:
+            return False
+        if ln.deferred_end_date < ln.deferred_start_date:
+            return False
+        line_date = ln.date
+        if ln.statement_line_id and ln.statement_line_id.date:
+            line_date = ln.statement_line_id.date
+        if line_date and (line_date < p_from or line_date > p_to):
+            return False
+        return True
+
+    def _query_deferred_lines(self, report, options: dict) -> list[dict]:
+        cg = options["column_groups"][0]
+        p_from = fields.Date.to_date(cg["date"]["date_from"])
+        p_to = fields.Date.to_date(cg["date"]["date_to"])
+        amls = self._cached_deferred_source_rows(options)
         sign = -1.0 if self._deferred_kind == "revenue" else 1.0
         entries = []
         for ln in amls:
-            if ln.deferred_end_date < ln.deferred_start_date:
+            if not self._deferred_line_in_period(ln, p_from, p_to):
                 continue
-            line_date = ln.date
-            if line_date and (line_date < p_from or line_date > p_to):
-                continue
-            deductible = getattr(ln, "deductible_percentage", 1.0)
-            if deductible is None:
-                deductible = 1.0
+            deductible_balance = ln._get_deferral_deductible_balance()
             b = self._prorate_buckets(
-                ln.balance * sign * deductible,
+                deductible_balance * sign,
                 ln.deferred_start_date,
                 ln.deferred_end_date,
                 p_from,
@@ -756,24 +766,80 @@ class DeferredReportBaseHandler(models.AbstractModel):
             )
         return entries
 
+    def _is_generated_deferral(self, aml, p_to) -> bool:
+        today = fields.Date.context_today(self)
+        return bool(
+            aml.deferral_move_ids.filtered(
+                lambda m: (
+                    m.state == "posted" and (m.date or today) <= p_to
+                )
+                or (
+                    m.state == "draft"
+                    and m.auto_post in ("at_date", "monthly", "quarterly", "yearly")
+                    and (not m.date or m.date <= p_to)
+                )
+            )
+        )
+
+    def _split_generated_deferrals(self, items, p_to):
+        kept, generated = [], []
+        for it in items:
+            if self._is_generated_deferral(it["aml"], p_to):
+                generated.append(it)
+            else:
+                kept.append(it)
+        return kept, generated
+
     def _get_lines(self, report, options: dict) -> list[dict]:
         items = self._query_deferred_lines(report, options)
         if options.get("show_generated_deferrals"):
             return items
-        return [it for it in items if not it["aml"].move_id.is_deferral_entry]
+        p_to = fields.Date.to_date(options["column_groups"][0]["date"]["date_to"])
+        kept, _generated = self._split_generated_deferrals(items, p_to)
+        return kept
 
     def _get_deferred_accounts(self, report, options: dict):
         comp = self.env["res.company"].browse(options["main_company_id"])
         if self._deferred_kind == "expense":
-            return comp.deferred_expense_account_id or self.env["account.account"].search(
+            acc = comp.deferred_expense_account_id
+            if acc:
+                return acc
+            return self.env["account.account"].search(
                 [("company_ids", "in", [comp.id]), ("account_type", "=", "asset_prepayments")],
                 limit=1,
             )
-        return comp.deferred_revenue_account_id or self.env["account.account"].search(
+        acc = comp.deferred_revenue_account_id
+        if acc:
+            return acc
+        return self.env["account.account"].search(
             [("company_ids", "in", [comp.id]), ("code", "=", "2120")], limit=1
         )
 
     def _customize_warnings(self, report, options: dict, warnings: list[dict]) -> None:
+        cg = (options.get("column_groups") or [{}])[0]
+        p_to = fields.Date.to_date((cg.get("date") or options["date"])["date_to"])
+        all_items = self._query_deferred_lines(report, options)
+        if options.get("show_generated_deferrals"):
+            hidden_generated = []
+        else:
+            _kept, hidden_generated = self._split_generated_deferrals(all_items, p_to)
+        if hidden_generated and not options.get("show_generated_deferrals"):
+            warnings.append(
+                {
+                    "id": "deferred_already_generated",
+                    "level": "info",
+                    "message": self.env._(
+                        "%s deferred line(s) are hidden because deferral entries "
+                        "were already generated.",
+                        len(hidden_generated),
+                    ),
+                    "action_text": self.env._("Show already generated deferrals"),
+                    "option_toggle": {
+                        "key": "show_generated_deferrals",
+                        "value": True,
+                    },
+                }
+            )
         if len(options.get("company_ids") or []) != 1:
             return
         acc = self._get_deferred_accounts(report, options)
@@ -910,73 +976,151 @@ class DeferredReportBaseHandler(models.AbstractModel):
                     "Configure a deferral balance-sheet account before generating deferral entries."
                 )
             )
-        move_lines = []
+        created_moves = self.env["account.move"]
         for it in items:
-            cur_amt = it["buckets"]["current"]
-            if comp.currency_id.is_zero(cur_amt):
-                continue
-            acc = it["aml"].account_id
+            aml = it["aml"]
+            total = aml._get_deferral_deductible_balance()
             if self._deferred_kind == "revenue":
-                move_lines.append(
-                    Command.create(
+                total = -total
+            if comp.currency_id.is_zero(total):
+                continue
+            item_moves = self.env["account.move"]
+            schedule = self._build_deferral_schedule(
+                total, aml.deferred_start_date, aml.deferred_end_date, comp
+            )
+            if not schedule:
+                continue
+            acc = aml.account_id
+            is_revenue = self._deferred_kind == "revenue"
+            deferred_move = (
+                self.env["account.move"]
+                .with_company(comp)
+                .create(
+                    {
+                        "move_type": "entry",
+                        "journal_id": journal.id,
+                        "date": aml.deferred_start_date,
+                        "deferral_type": "deferred",
+                        "is_deferral_entry": True,
+                        "deferral_origin_move_id": aml.move_id.id,
+                        "ref": self.env._(
+                            "Deferred %s (%s)",
+                            self._deferred_kind.title(),
+                            aml.label or aml.move_id.name,
+                        ),
+                        "line_ids": [
+                            Command.create(
+                                {
+                                    "name": it["label"],
+                                    "account_id": acc.id if is_revenue else def_acc.id,
+                                    "debit": total,
+                                    "credit": 0.0,
+                                }
+                            ),
+                            Command.create(
+                                {
+                                    "name": it["label"],
+                                    "account_id": def_acc.id if is_revenue else acc.id,
+                                    "debit": 0.0,
+                                    "credit": total,
+                                }
+                            ),
+                        ],
+                    }
+                )
+            )
+            deferred_move.action_post()
+            created_moves |= deferred_move
+            item_moves |= deferred_move
+            remaining = total
+            for p_date, p_amount in schedule:
+                if comp.currency_id.is_zero(remaining):
+                    break
+                amt = remaining if p_date == schedule[-1][0] else p_amount
+                amt = min(abs(remaining), abs(amt)) * (1 if remaining >= 0 else -1)
+                if comp.currency_id.is_zero(amt):
+                    continue
+                recognition_move = (
+                    self.env["account.move"]
+                    .with_company(comp)
+                    .create(
                         {
-                            "name": it["label"],
-                            "account_id": def_acc.id,
-                            "debit": cur_amt,
-                            "credit": 0.0,
+                            "move_type": "entry",
+                            "journal_id": journal.id,
+                            "date": p_date,
+                            "deferral_type": "recognition",
+                            "is_deferral_entry": True,
+                            "deferral_origin_move_id": aml.move_id.id,
+                            "ref": self.env._(
+                                "Deferred %s Recognition (%s)",
+                                self._deferred_kind.title(),
+                                p_date,
+                            ),
+                            "line_ids": [
+                                Command.create(
+                                    {
+                                        "name": it["label"],
+                                        "account_id": def_acc.id if is_revenue else acc.id,
+                                        "debit": amt,
+                                        "credit": 0.0,
+                                    }
+                                ),
+                                Command.create(
+                                    {
+                                        "name": it["label"],
+                                        "account_id": acc.id if is_revenue else def_acc.id,
+                                        "debit": 0.0,
+                                        "credit": amt,
+                                    }
+                                ),
+                            ],
                         }
                     )
                 )
-                move_lines.append(
-                    Command.create(
-                        {"name": it["label"], "account_id": acc.id, "debit": 0.0, "credit": cur_amt}
-                    )
-                )
-            else:
-                move_lines.append(
-                    Command.create(
-                        {"name": it["label"], "account_id": acc.id, "debit": cur_amt, "credit": 0.0}
-                    )
-                )
-                move_lines.append(
-                    Command.create(
-                        {
-                            "name": it["label"],
-                            "account_id": def_acc.id,
-                            "debit": 0.0,
-                            "credit": cur_amt,
-                        }
-                    )
-                )
-        if not move_lines:
+                recognition_move.action_post()
+                created_moves |= recognition_move
+                item_moves |= recognition_move
+                remaining -= amt
+            aml.sudo().write({"deferral_move_ids": [Command.link(m.id) for m in item_moves]})
+            aml.move_id.sudo().write({"deferral_type": "original", "is_deferral_entry": True})
+        if not created_moves:
             raise UserError(
                 self.env._("The current period recognition amount is zero; no entry was created.")
             )
-        mv = (
-            self.env["account.move"]
-            .with_company(comp)
-            .create(
-                {
-                    "move_type": "entry",
-                    "journal_id": journal.id,
-                    "date": fields.Date.to_date(options["date"]["date_to"]),
-                    "ref": self.env._(
-                        "Deferred %s Recognition (%s)",
-                        self._deferred_kind.title(),
-                        options["date"]["string"],
-                    ),
-                    "line_ids": move_lines,
-                }
-            )
-        )
-        mv.action_post()
+        first = created_moves.sorted("id")[:1]
         return {
             "type": "ir.actions.act_window",
             "res_model": "account.move",
-            "res_id": mv.id,
+            "res_id": first.id,
             "view_mode": "form",
             "views": [(False, "form")],
         }
+
+    def _build_deferral_schedule(self, total, start_date, end_date, comp) -> list:
+        import calendar
+        s_dt = fields.Date.to_date(start_date)
+        e_dt = fields.Date.to_date(end_date)
+        if not s_dt or not e_dt or e_dt < s_dt:
+            return []
+        span = max(1, (e_dt - s_dt).days + 1)
+        periods = []
+        cur = s_dt
+        while cur <= e_dt:
+            last_day = calendar.monthrange(cur.year, cur.month)[1]
+            p_end = min(date(cur.year, cur.month, last_day), e_dt)
+            days = max(1, (p_end - cur).days + 1)
+            periods.append((cur, p_end, days))
+            cur = p_end + timedelta(days=1)
+        schedule = []
+        allocated = 0.0
+        for idx, (_p_start, p_end, days) in enumerate(periods):
+            if idx == len(periods) - 1:
+                amt = total - allocated
+            else:
+                amt = total * (days / span)
+            allocated += amt
+            schedule.append((p_end, amt))
+        return schedule
 
 
 class DeferredExpenseHandler(models.AbstractModel):
@@ -1007,17 +1151,28 @@ class BankReconciliationReportHandler(models.AbstractModel):
             if j_ids
             else self.env["account.journal"]
         )
+        context = {
+            "create": False,
+            "default_journal_id": journal.id if journal else False,
+        }
+        if journal:
+            context["search_default_journal_id"] = journal.id
+        name = params.get("name") or self.env._("Bank Statements")
+        st_line = self.env["account.bank.statement.line"]
+        if hasattr(st_line, "_action_open_bank_reconciliation_widget"):
+            return st_line._action_open_bank_reconciliation_widget(
+                default_context=context,
+                extra_domain=[("id", "in", ids or [-1])],
+                name=name,
+            )
         return {
             "type": "ir.actions.act_window",
-            "name": params.get("name") or self.env._("Bank Statements"),
+            "name": name,
             "res_model": "account.bank.statement.line",
             "view_mode": "list,form",
             "views": [(False, "list"), (False, "form")],
             "domain": [("id", "in", ids or [-1])],
-            "context": {
-                "create": False,
-                "default_journal_id": journal.id if journal else False,
-            },
+            "context": context,
         }
 
     def _custom_options_initializer(self, report, options: dict, previous_options=None) -> None:
@@ -1243,3 +1398,193 @@ class IntercoComparisonHandler(models.AbstractModel):
             }
             for (a, b), vals in sorted(pairs.items())
         ]
+
+
+class AccrualReportHandler(models.AbstractModel):
+    _name = "account.accrual.report.handler"
+    _inherit = ["account.report.custom.handler"]
+    _description = "Accrual Entries List Handler"
+    _handles_growth_internally = True
+
+    # Order of the accrual buckets, shared with the purchase/sale bridges.
+    ACCRUAL_SECTIONS = (
+        ("bill_to_receive", "Bills to Receive"),
+        ("billed_not_received", "Billed Not Received"),
+        ("invoice_to_be_issued", "Invoices to Be Issued"),
+        ("invoiced_not_delivered", "Invoiced Not Delivered"),
+    )
+
+    def _custom_options_initializer(self, report, options: dict, previous_options=None) -> None:
+        options["column_headers"] = []
+        options["columns"] = [
+            {
+                "name": self.env._("Date"),
+                "expression_label": "date",
+                "figure_type": "string",
+                "shaded": False,
+            },
+            {
+                "name": self.env._("Entry"),
+                "expression_label": "move",
+                "figure_type": "string",
+                "shaded": True,
+            },
+            {
+                "name": self.env._("Account"),
+                "expression_label": "account",
+                "figure_type": "string",
+                "shaded": False,
+            },
+            {
+                "name": self.env._("Balance"),
+                "expression_label": "balance",
+                "figure_type": "monetary",
+                "shaded": True,
+            },
+        ]
+        options["accrual_mode"] = True
+
+    def _accrual_candidate_lines(self, comp, target_date):
+        getter = getattr(comp, "_get_accrual_candidate_lines", None)
+        if not getter:
+            return {}
+        try:
+            return getter(date=target_date) or {}
+        except TypeError:
+            return getter(target_date) or {}
+
+    def _accrual_line_account(self, order_line):
+        product = getattr(order_line, "product_id", False)
+        order = getattr(order_line, "order_id", False)
+        if not product:
+            return ""
+        try:
+            accounts = product.with_company(
+                getattr(order, "company_id", self.env.company)
+            ).product_tmpl_id.get_product_accounts(
+                fiscal_pos=getattr(order, "fiscal_position_id", False)
+            )
+            is_purchase = getattr(order, "_name", "") == "purchase.order"
+            acc = accounts.get("expense" if is_purchase else "income")
+            return f"{acc.code} {acc.name}".strip() if acc else ""
+        except Exception:
+            return ""
+
+    def _accrual_line_date(self, order_line):
+        order = getattr(order_line, "order_id", False)
+        if order:
+            order_date = getattr(order, "date_order", False) or getattr(
+                order, "date_approve", False
+            )
+            if order_date:
+                return fields.Date.to_date(order_date)
+        return fields.Date.context_today(self)
+
+    def _dynamic_lines_generator(self, report, options: dict) -> list[dict]:
+        cols = options["columns"]
+        comp = self.env["res.company"].browse(options["main_company_id"])
+        target_date = fields.Date.to_date(
+            (options.get("date") or {}).get("date_to")
+            or (options.get("date") or {}).get("date_from")
+        )
+        candidates = self._accrual_candidate_lines(comp, target_date)
+        if not candidates:
+            return []
+        lines = []
+        grand_total = 0.0
+        for mode, label in self.ACCRUAL_SECTIONS:
+            bucket = candidates.get(mode)
+            recs = bucket if bucket is not None and hasattr(bucket, "ids") else []
+            if not recs:
+                continue
+            section_total = 0.0
+            rows = []
+            for order_line in recs:
+                amount = float(getattr(order_line, "amount_to_invoice_at_date", 0.0) or 0.0)
+                if self.env.company.currency_id.is_zero(amount):
+                    continue
+                order = getattr(order_line, "order_id", False)
+                order_name = order.display_name if order else ""
+                line_name = getattr(order_line, "name", "") or getattr(
+                    order_line, "display_name", ""
+                )
+                rows.append(
+                    {
+                        "id": encode_line_id(
+                            [
+                                (
+                                    f"accrual_{mode}",
+                                    order_line._name,
+                                    order_line.id,
+                                )
+                            ]
+                        ),
+                        "name": f"{order_name} — {line_name}".strip(" —"),
+                        "level": 2,
+                        "model": order_line._name,
+                        "res_id": order_line.id,
+                        "caret_options": [
+                            {
+                                "label": self.env._("Open Order"),
+                                "action": "open_record",
+                                "model": "purchase.order" if (
+                                    order and order._name == "purchase.order"
+                                ) else "sale.order",
+                                "res_id": order.id if order else False,
+                            }
+                        ]
+                        if order
+                        else [],
+                        "columns": [
+                            report._make_cell(
+                                fields.Date.to_string(self._accrual_line_date(order_line)),
+                                cols[0],
+                                options,
+                            ),
+                            report._make_cell(
+                                order_name, cols[1], options
+                            ),
+                            report._make_cell(
+                                self._accrual_line_account(order_line), cols[2], options
+                            ),
+                            report._make_cell(amount, cols[3], options),
+                        ],
+                    }
+                )
+                section_total += amount
+            if not rows:
+                continue
+            grand_total += section_total
+            lines.append(
+                {
+                    "id": encode_line_id([(f"accrual_hdr_{mode}", None, None)]),
+                    "name": label,
+                    "level": 0,
+                    "is_section_bar": True,
+                    "unfoldable": False,
+                    "columns": [
+                        report._make_cell("", cols[i], options)
+                        if i < 3
+                        else report._make_cell(section_total, cols[3], options)
+                        for i in range(len(cols))
+                    ],
+                }
+            )
+            lines.extend(rows)
+        if not lines:
+            return []
+        lines.append(
+            {
+                "id": encode_line_id([("accrual_total", None, None)]),
+                "name": self.env._("Total"),
+                "level": 0,
+                "is_total": True,
+                "columns": [
+                    report._make_cell("", cols[i], options)
+                    if i < 3
+                    else report._make_cell(grand_total, cols[3], options)
+                    for i in range(len(cols))
+                ],
+            }
+        )
+        return lines

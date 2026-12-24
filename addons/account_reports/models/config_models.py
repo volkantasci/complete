@@ -313,34 +313,49 @@ class ReportSnapshot(models.Model):
 
     @api.model
     def _get_lock_date_for_all_users(self, company, soft_lock_date_field, at):
-        lock = company[soft_lock_date_field]
-        exceptions = self.env["account.lock_exception"].sudo().search(
-            [
-                ("company_id", "=", company.id),
-                ("lock_date_field", "=", soft_lock_date_field),
-                ("active", "=", True),
-            ]
-        )
-        for exc in exceptions:
-            if exc.end_datetime and at and exc.end_datetime < at:
+        """Latest effective lock date across the company and its ancestors, using the
+        lock exceptions active at the given moment (all users)."""
+        lock = None
+        exc_env = self.env["account.lock_exception"].sudo()
+        for comp in company.sudo().parent_ids:
+            comp_lock = comp[soft_lock_date_field] or False
+            if not comp_lock:
                 continue
-            if exc.lock_date and (not lock or exc.lock_date > lock):
-                lock = exc.lock_date
+            exc = exc_env.search(
+                [
+                    ("state", "=", "active"),
+                    (soft_lock_date_field, "<", comp_lock),
+                    ("company_id", "=", comp.id),
+                ],
+                order="lock_date asc NULLS FIRST, id asc",
+                limit=1,
+            )
+            if exc and (not exc.end_datetime or not at or exc.end_datetime >= at):
+                value = exc.lock_date or False
+                if value and (not lock or value > lock):
+                    lock = value
+            else:
+                if not lock or comp_lock > lock:
+                    lock = comp_lock
         return lock
 
     @api.model
     def _read_result_partitions(self, result):
         if not isinstance(result, dict):
             return result
+
+        def _as_tuple(val):
+            if isinstance(val, list):
+                return tuple(_as_tuple(item) for item in val)
+            return val
+
         out = {}
         for key, val in result.items():
             if key == "partitions":
                 parts = []
                 for part in val or []:
                     if isinstance(part, dict) and "key" in part:
-                        raw_key = part["key"]
-                        if isinstance(raw_key, list):
-                            part = {**part, "key": tuple(raw_key)}
+                        part = {**part, "key": _as_tuple(part["key"])}
                     parts.append(part)
                 out[key] = parts
             else:

@@ -39,9 +39,11 @@ export class AccrualListController extends ListController {
     }
 
     async onSeeActiveAccrualEntries() {
-        const act = await this.orm.call("account.report", "get_active_accrual_entries_action", [], {
-            date: this.accrualDate || false,
-        });
+        const act =
+            this.accrual.info?.active_entries_action ||
+            (await this.orm.call("account.report", "get_active_accrual_entries_action", [], {
+                date: this.accrualDate || false,
+            }));
         if (act) {
             await this.actionService.doAction(act);
         }

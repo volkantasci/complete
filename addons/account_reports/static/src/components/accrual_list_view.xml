@@ -2,11 +2,11 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
     <t t-name="account_reports.AccrualListView" t-inherit="web.ListView" t-inherit-mode="primary">
-        <xpath expr="//tbody" position="before">
+        <xpath expr="//t[@t-component='this.props.Renderer']" position="before">
             <t t-if="this.accrual.hasActive" class="o_ar_accrual_banner_wrapper">
                 <div class="o_ar_accrual_banner alert alert-info d-flex align-items-center gap-2">
                     <span>
-                        Some accrual lines are not listed because they already have an active accrual entry as of the chosen date.
+                        Some accrual lines are hidden because an active accrual entry already exists at the selected date.
                     </span>
                     <button type="button" class="btn btn-link p-0" t-on-click="() => this.onSeeActiveAccrualEntries()">
                         See these entries
