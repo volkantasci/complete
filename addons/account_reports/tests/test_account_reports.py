@@ -9,7 +9,7 @@ from odoo.tests import HttpCase, tagged
 
 
 @tagged("post_install", "-at_install")
-class TestAccountReportsCore(HttpCase):
+class AccountReportsTestBase(HttpCase):
     @classmethod
     def setUpClass(cls) -> None:
         super().setUpClass()
@@ -264,6 +264,9 @@ class TestAccountReportsCore(HttpCase):
             f"Line matching '{code_or_name}' not found in {[x.get('name') for x in info['lines']]}"
         )
 
+
+@tagged("post_install", "-at_install")
+class TestAccountReportsCore(AccountReportsTestBase):
     def test_01_seeded_reports_and_balance_equation(self) -> None:
         bs = self.co_env.ref("account_reports.balance_sheet")
         pl = self.co_env.ref("account_reports.profit_and_loss")
@@ -786,7 +789,7 @@ class TestAccountReportsCore(HttpCase):
         )
         self.assertEqual(audit_act["views"], [(False, "list"), (False, "form")])
 
-        # F4(a): Basic Accounting User opens Profit and Loss and Balance Sheet cleanly
+        # F4(a): Basic Accounting User can read partner reports only (Wave R1 D1)
         basic_grp = self.env.ref("account.group_account_basic")
         usr_basic = (
             self.env["res.users"]
@@ -803,8 +806,14 @@ class TestAccountReportsCore(HttpCase):
             )
         )
         pnl = self.co_env.ref("account_reports.profit_and_loss")
-        self.assertTrue(pnl.with_user(usr_basic).get_report_information()["lines"])
-        self.assertTrue(bs.with_user(usr_basic).get_report_information()["lines"])
+        with self.assertRaises(AccessError):
+            pnl.with_user(usr_basic).get_report_information()
+        with self.assertRaises(AccessError):
+            bs.with_user(usr_basic).get_report_information()
+        partner_rep = self.co_env.ref("account_reports.partner_ledger_report")
+        self.assertTrue(
+            partner_rep.with_user(usr_basic).get_report_information()["lines"]
+        )
 
         # F5 & F6: resolve_report_for_client returns sorted company_ids and skips empty skeletons
         us_country = self.env.ref("base.us")

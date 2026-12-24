@@ -78,8 +78,8 @@ class AccountReportCashBasis(models.Model):
 
     filter_cash_basis = fields.Boolean("Cash Basis", default=False)
 
-    def _init_options_extra(self, options: dict, prev: dict) -> None:
-        super()._init_options_extra(options, prev)
+    def _init_options_filters(self, options: dict, prev: dict) -> None:
+        super()._init_options_filters(options, prev)
         enabled = bool(self.filter_cash_basis or self.root_report_id.filter_cash_basis)
         options["filter_cash_basis"] = enabled
         options["cash_basis"] = bool(prev.get("cash_basis", False) and enabled)

@@ -234,3 +234,139 @@ class ReportSnapshot(models.Model):
     groupby = fields.Char("Group By")
     result = fields.Json("Cached Result")
     invalidated = fields.Boolean("Invalidated", default=False, index=True)
+
+    SUBENGINE_VERSIONS = {
+        "gl_initial_balance": 2,
+        "_report_engine_gl_initial_balance": 2,
+        "partner_ledger_initial_balance": 2,
+        "_report_engine_partner_ledger_initial_balance": 2,
+        "tax_tags": 2,
+        "_report_engine_tax_tags": 2,
+        "account_codes": 4,
+        "_report_engine_account_codes": 4,
+    }
+
+    @api.model
+    def _purge_outdated_engine_snapshots(self) -> int:
+        count = 0
+        for engine_func, min_version in self.SUBENGINE_VERSIONS.items():
+            old = self.sudo().search(
+                [("engine_func", "=", engine_func), ("engine_version", "<", min_version)]
+            )
+            count += len(old)
+            old.unlink()
+        return count
+
+    _snapshot_identity_uniq = models.UniqueIndex(
+        "(report_id, engine_func, engine_version, date_scope, company_id, date, "
+        "groupby, serialized_options, serialized_formulas_dict) NULLS NOT DISTINCT",
+        "Duplicate accounting report snapshot.",
+    )
+
+    def init(self):
+        self.env.cr.execute(
+            """
+            DELETE FROM account_report_snapshot
+             WHERE id NOT IN (
+                   SELECT MIN(id)
+                     FROM account_report_snapshot
+                    WHERE groupby IS NULL
+                    GROUP BY report_id, engine_func, engine_version, date_scope,
+                             company_id, date, serialized_options, serialized_formulas_dict
+             ) AND groupby IS NULL
+            """
+        )
+        super().init()
+
+    @api.model
+    def _register_hook(self):
+        res = super()._register_hook()
+        param = self.env["ir.config_parameter"].sudo().search(
+            [("key", "=", "account_reports.snapshot_lock")], limit=1
+        )
+        if not param:
+            self.env["ir.config_parameter"].sudo().set_str(
+                "account_reports.snapshot_lock", "1970-01-01 00:00:00"
+            )
+        return res
+
+    @api.model
+    def _acquire_snapshot_lock(self):
+        self.env.cr.execute(
+            """
+            UPDATE ir_config_parameter
+               SET value = %s
+             WHERE key = 'account_reports.snapshot_lock'
+            """,
+            (fields.Datetime.now().isoformat(sep=" "),),
+        )
+        if not self.env.cr.rowcount:
+            self.env["ir.config_parameter"].sudo().set_str(
+                "account_reports.snapshot_lock",
+                fields.Datetime.now().isoformat(sep=" "),
+            )
+        return True
+
+    @api.model
+    def _cron_garbage_collect_snapshots(self):
+        return True
+
+    @api.model
+    def _get_lock_date_for_all_users(self, company, soft_lock_date_field, at):
+        """Latest effective lock date across the company and its ancestors, using the
+        lock exceptions active at the given moment (all users)."""
+        lock = None
+        exc_env = self.env["account.lock_exception"].sudo()
+        for comp in company.sudo().parent_ids:
+            comp_lock = comp[soft_lock_date_field] or False
+            if not comp_lock:
+                continue
+            exc = exc_env.search(
+                [
+                    ("state", "=", "active"),
+                    (soft_lock_date_field, "<", comp_lock),
+                    ("company_id", "=", comp.id),
+                ],
+                order="lock_date asc NULLS FIRST, id asc",
+                limit=1,
+            )
+            if exc and (not exc.end_datetime or not at or exc.end_datetime >= at):
+                value = exc.lock_date or False
+                if value and (not lock or value > lock):
+                    lock = value
+            else:
+                if not lock or comp_lock > lock:
+                    lock = comp_lock
+        return lock
+
+    @api.model
+    def _read_result_partitions(self, result):
+        if not isinstance(result, dict):
+            return result
+
+        def _as_tuple(val):
+            if isinstance(val, list):
+                return tuple(_as_tuple(item) for item in val)
+            return val
+
+        out = {}
+        for key, val in result.items():
+            if key == "partitions":
+                parts = []
+                for part in val or []:
+                    if isinstance(part, dict) and "key" in part:
+                        part = {**part, "key": _as_tuple(part["key"])}
+                    parts.append(part)
+                out[key] = parts
+            else:
+                out[key] = val
+        return out
+
+    @api.model
+    def _get_option_keys_to_remove_for_snapshot(self):
+        return (
+            "hide_0_lines",
+            "growth_display",
+            "export_format",
+            "hide_growth_display_filter",
+        )

@@ -17,8 +17,8 @@
     --ar-primary-hover: #5e3d56;
     --ar-teal: #017e84;
     --ar-teal-soft: #e6f4f6;
-    --ar-info-bg: #d9eef3;
-    --ar-info-ink: #0f4c5c;
+    --ar-info-bg: #d1ecf1;
+    --ar-info-ink: #09414a;
     --ar-warn-bg: #fff4d6;
     --ar-warn-ink: #664d03;
     --ar-pos: #198754;
@@ -304,6 +304,18 @@
     flex-shrink: 0;
 }
 
+.o_ar_accrual_banner_wrapper {
+    flex-shrink: 0;
+    .o_ar_accrual_banner {
+        margin: 0;
+        border-radius: 0;
+        border: 0;
+        border-bottom: 1px solid rgba(1, 126, 132, 0.2);
+        font-size: 13px;
+        padding: 8px 16px;
+    }
+}
+
 .o_ar_banner {
     display: flex;
     align-items: center;
@@ -396,6 +408,7 @@
         }
     }
     td {
+        position: relative;
         padding: 3.5px 12px;
         border-bottom: 1px solid var(--ar-row-border);
         vertical-align: middle;
@@ -733,5 +746,55 @@
         border-left: 0;
         border-top: 1px solid var(--ar-border);
         box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.o_ar_cell_label {
+    font-size: 0.78em;
+    color: var(--ar-muted, #6c757d);
+}
+
+.o_ar_deferral_warning {
+    border: 0;
+    background: transparent;
+    color: #017e84;
+    padding: 0 2px;
+    margin-inline-end: 2px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.o_ar_deferral_popover {
+    position: absolute;
+    z-index: 40;
+    width: 352px;
+    max-width: calc(100vw - 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: #fff;
+    color: #212529;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    left: calc(100% + 8px);
+    top: 0;
+    text-align: start;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: break-word;
+    [dir="rtl"] & {
+        left: auto;
+        right: calc(100% + 8px);
+    }
+    .o_ar_deferral_popover_body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .o_ar_deferral_popover_footer {
+        display: flex;
+        justify-content: flex-end;
     }
 }

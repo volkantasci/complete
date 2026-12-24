@@ -8,7 +8,7 @@ import itertools
 import json
 import re
 from calendar import monthrange
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import xlsxwriter
 from odoo import Command, api, fields, models
@@ -31,13 +31,13 @@ ROUNDING_DIVISORS = {
 LAKH_CURRENCIES = {"INR", "PKR", "BDT", "NPR", "LKR"}
 
 SUBFORMULA_COND_RE = re.compile(
-    r"^(if_above|if_below)\(\s*(?:LOW|HIGH)\(\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*\)$"
+    r"^(if_above|if_below)\(\s*(?:(?:LOW|HIGH)|CUR)\(\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*\)$"
 )
 SUBFORMULA_BETWEEN_RE = re.compile(
-    r"^if_between\(\s*LOW\(\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*,\s*HIGH\(\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*\)$"
+    r"^if_between\(\s*(?:LOW|CUR)\(\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*,\s*(?:HIGH|CUR)\(\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*\)$"
 )
 SUBFORMULA_OTHER_RE = re.compile(
-    r"^(if_other_expr_above|if_other_expr_below)\(\s*([A-Za-z0-9_]+\.[A-Za-z0-9_]+)\s*,\s*(?:LOW|HIGH)\(\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*\)$"
+    r"^(if_other_expr_above|if_other_expr_below)\(\s*([A-Za-z0-9_]+\.[A-Za-z0-9_]+)\s*,\s*(?:(?:LOW|HIGH)|CUR)\(\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*\)$"
 )
 SUBFORMULA_CROSS_RE = re.compile(r"^cross_report\(\s*([A-Za-z0-9_.]+)(?:\s*,\s*([a-z_]+))?\s*\)$")
 SUBFORMULA_ROUND_RE = re.compile(r"rounding\s*=\s*(\d+)")
@@ -222,31 +222,55 @@ def _eval_safe_arithmetic(formula: str, namespace: dict, ndays: int) -> float:
     return float(_visit(tree))
 
 
+def _parse_aggregation_subformula(subformula: str) -> dict:
+    """Parse and fully validate an aggregation subformula."""
+    sub = (subformula or "").strip()
+    parsed = {"rounding": None, "cond": None, "between": None}
+    if not sub:
+        return parsed
+    for raw_piece in re.split(r"[;,]", sub):
+        piece = raw_piece.strip()
+        if not piece:
+            continue
+        if rm := re.fullmatch(r"rounding\s*=\s*(\d+)", piece):
+            parsed["rounding"] = int(rm.group(1))
+        elif cm := SUBFORMULA_COND_RE.match(piece):
+            parsed["cond"] = (cm.group(1), float(cm.group(2)))
+        elif bm := SUBFORMULA_BETWEEN_RE.match(piece):
+            parsed["between"] = (float(bm.group(1)), float(bm.group(2)))
+        elif om := SUBFORMULA_OTHER_RE.match(piece):
+            parsed["cond"] = (om.group(1), float(om.group(3)), om.group(2))
+        else:
+            raise ValueError(f"malformed subformula '{sub}'")
+    return parsed
+
+
 def _apply_aggregation_subformula(val: float, subformula: str, namespace: dict) -> float:
     sub = (subformula or "").strip()
     if not sub:
         return val
-    rnd_match = SUBFORMULA_ROUND_RE.search(sub)
-    cleaned = SUBFORMULA_ROUND_RE.sub("", sub).strip(" ;,")
-    if m := SUBFORMULA_COND_RE.match(cleaned):
-        kind, bound = m.group(1), float(m.group(2))
-        if kind == "if_above" and val <= bound:
+    if val is None:
+        return None
+    parsed = _parse_aggregation_subformula(sub)
+    if parsed["between"]:
+        low, high = parsed["between"]
+        if val < low or val > high:
+            val = 0.0
+    cond = parsed["cond"]
+    if cond:
+        kind, bound = cond[0], cond[1]
+        if len(cond) == 3:
+            other_val = float(namespace.get(cond[2], 0.0))
+            if kind == "if_other_expr_above" and other_val <= bound:
+                val = 0.0
+            elif kind == "if_other_expr_below" and other_val >= bound:
+                val = 0.0
+        elif kind == "if_above" and val <= bound:
             val = 0.0
         elif kind == "if_below" and val >= bound:
             val = 0.0
-    elif m := SUBFORMULA_BETWEEN_RE.match(cleaned):
-        low, high = float(m.group(1)), float(m.group(2))
-        if val < low or val > high:
-            val = 0.0
-    elif m := SUBFORMULA_OTHER_RE.match(cleaned):
-        kind, ref_key, bound = m.group(1), m.group(2), float(m.group(3))
-        other_val = float(namespace.get(ref_key, 0.0))
-        if kind == "if_other_expr_above" and other_val <= bound:
-            val = 0.0
-        elif kind == "if_other_expr_below" and other_val >= bound:
-            val = 0.0
-    if rnd_match:
-        val = round(val, int(rnd_match.group(1)))
+    if parsed["rounding"] is not None:
+        val = round(float(val), parsed["rounding"])
     return val
 
 
@@ -375,6 +399,33 @@ class AccountReportEngine(models.Model):
     send_and_print_values = fields.Json("Queued Send Values")
     allow_account_audit_status_on_lines = fields.Boolean("Show Inline Audit Status")
     filter_analytic_groupby = fields.Boolean("Analytic Group By", default=False)
+    is_basic_readable_report = fields.Boolean(
+        "Basic Readable Report",
+        compute="_compute_is_basic_readable_report",
+        store=True,
+    )
+
+    @api.depends("name", "custom_handler_model_id.model")
+    def _compute_is_basic_readable_report(self) -> None:
+        allowed_names = {
+            "Partner Ledger",
+            "Customer Statement",
+            "Aged Receivable",
+            "Aged Payable",
+            "Open Items",
+            "Followup",
+        }
+        allowed_handlers = {
+            "account.partner.ledger.report.handler",
+            "account.customer.statement.report.handler",
+            "account.followup.report.handler",
+            "account.aged.receivable.report.handler",
+            "account.aged.payable.report.handler",
+        }
+        for rep in self:
+            rep.is_basic_readable_report = bool(
+                rep.name in allowed_names or rep.custom_handler_model_name in allowed_handlers
+            )
 
     @api.depends("groupby", "user_groupby")
     def _compute_display_custom_groupby_warning(self) -> None:
@@ -439,15 +490,15 @@ class AccountReportEngine(models.Model):
 
     def _check_report_read_access(self) -> None:
         user = self.env.user
-        if user.has_group("account.group_account_readonly") or user.has_group(
-            "account.group_account_basic"
-        ):
+        if user.has_group("account.group_account_readonly"):
             return
         if user.has_group("account.group_account_invoice") and self.custom_handler_model_name in (
             "account.customer.statement.report.handler",
             "account.followup.report.handler",
             "account.partner.ledger.report.handler",
         ):
+            return
+        if user.has_group("account.group_account_basic") and self.is_basic_readable_report:
             return
         raise AccessError(
             self.env._("You do not have permission to open accounting report '%s'.", self.name)
@@ -510,6 +561,22 @@ class AccountReportEngine(models.Model):
         comp = self.env.company
         today = fields.Date.context_today(self)
         fy = comp.compute_fiscalyear_dates(today)
+        if flt in ("this_return_period", "previous_return_period"):
+            per = comp.account_return_periodicity or "monthly"
+            fallback_map = {
+                "monthly": ("this_month", "previous_month"),
+                "trimester": ("this_quarter", "previous_quarter"),
+                "year": ("this_year", "previous_year"),
+                "fiscalyear": ("this_year", "previous_year"),
+            }
+            fb = fallback_map.get(per)
+            if fb:
+                return self._compute_date_entry(
+                    fb[1] if flt == "previous_return_period" else fb[0],
+                    mode,
+                    prev_date,
+                    period_offset,
+                )
         if flt == "custom":
             d_to = fields.Date.to_date(prev_date.get("date_to")) or today
             d_from = (
@@ -577,6 +644,11 @@ class AccountReportEngine(models.Model):
             "this_year" if mode == "range" else "today"
         )
         flt = prev_date.get("filter") or default_flt
+        if flt in ("this_return_period", "previous_return_period") and (
+            self.default_opening_date_filter
+            not in ("this_return_period", "previous_return_period")
+        ):
+            flt = default_flt
         offset = int(prev_date.get("period") or 0)
         options["date"] = self._compute_date_entry(flt, mode, prev_date, offset)
 
@@ -685,6 +757,10 @@ class AccountReportEngine(models.Model):
         options["filter_period_comparison"] = bool(self.filter_period_comparison)
         options["filter_growth_comparison"] = bool(self.filter_growth_comparison)
         options["filter_line_comparison"] = bool(self.filter_line_comparison)
+        options["analytic_coverage_comparison"] = bool(
+            prev.get("analytic_coverage_comparison")
+            or pc.get("analytic_coverage_comparison")
+        )
         options["line_comparison_id"] = prev.get("line_comparison_id") or False
         options["line_comparison_candidates"] = [
             {
@@ -952,10 +1028,12 @@ class AccountReportEngine(models.Model):
         options["unfold_all"] = bool(prev.get("unfold_all", False))
         options["unfolded_lines"] = list(prev.get("unfolded_lines") or [])
         options["filter_hierarchy"] = self.filter_hierarchy or "never"
-        options["hierarchy"] = bool(
-            prev.get("hierarchy", self.filter_hierarchy == "by_default")
-            and self.filter_hierarchy in ("by_default", "optional")
-        )
+        if "hierarchy" in prev:
+            options["hierarchy"] = bool(
+                prev.get("hierarchy") and self.filter_hierarchy in ("by_default", "optional")
+            )
+        else:
+            options["hierarchy"] = bool(self.filter_hierarchy == "by_default")
         options["filter_hide_0_lines"] = self.filter_hide_0_lines or "optional"
         options["hide_0_lines"] = (
             "always"
@@ -967,8 +1045,7 @@ class AccountReportEngine(models.Model):
         options["allow_horizontal_split"] = bool(has_split)
         options["split_horizontally"] = bool(prev.get("split_horizontally", False) and has_split)
         options["integer_rounding_enabled"] = bool(prev.get("integer_rounding_enabled", False))
-        options["filter_cash_basis"] = False
-        options["cash_basis"] = False
+        self._init_options_filters(options, prev)
         options["consolidation"] = bool(prev.get("consolidation", len(options["company_ids"]) > 1))
         options["multi_company_names"] = (
             self.env["res.company"].browse(options["company_ids"]).mapped("name")
@@ -1093,6 +1170,7 @@ class AccountReportEngine(models.Model):
         # Horizontal group slices
         hg_slices = [{"label": None, "domain": [], "is_total": False, "key": ""}]
         hg_id = options.get("selected_horizontal_group_id")
+        hg_empty = False
         if hg_id:
             grp = self.env["account.report.horizontal.group"].browse(int(hg_id)).exists()
             if grp:
@@ -1101,7 +1179,7 @@ class AccountReportEngine(models.Model):
                     list(
                         itertools.product(*[[(fn, r) for r in recs] for fn, recs in levels if recs])
                     )
-                    if levels
+                    if levels and any(recs for _fn, recs in levels)
                     else []
                 )
                 if combos:
@@ -1133,6 +1211,12 @@ class AccountReportEngine(models.Model):
                             "key": "hg_total",
                         }
                     )
+                else:
+                    hg_slices = []
+                    hg_empty = True
+        if hg_empty:
+            options["has_growth_column"] = False
+            return [], [], []
 
         # Analytic groupby slices
         an_slices = [{"label": None, "analytic_account_id": False, "key": ""}]
@@ -1350,6 +1434,11 @@ class AccountReportEngine(models.Model):
         options["extra_options_label"] = self._compute_extra_options_summary(options)
         return options
 
+    def _init_options_filters(self, options: dict, prev: dict) -> None:
+        """Canonical hook for filter flags; cash-basis extension overrides it."""
+        options["filter_cash_basis"] = False
+        options["cash_basis"] = False
+
     # ------------------------------------------------------------------
     # Date scopes, query context, currency conversion & 8 engines
     # ------------------------------------------------------------------
@@ -1413,7 +1502,8 @@ class AccountReportEngine(models.Model):
         if options.get("partner_categories"):
             dom.append(("partner_id.category_id", "in", options["partner_categories"]))
         if options.get("unreconciled"):
-            dom.append(("reconciled", "=", False))
+            recon_limit = d_to or fields.Date.context_today(self)
+            dom.append(("id", "in", self._unreconciled_candidate_ids(options, recon_limit)))
         for flt in options.get("ir_filters") or []:
             if flt.get("selected") and flt.get("domain"):
                 try:
@@ -1425,6 +1515,39 @@ class AccountReportEngine(models.Model):
         if col_group.get("forced_domain"):
             dom.extend(col_group["forced_domain"])
         return dom
+
+    def _unreconciled_candidate_ids(self, options: dict, recon_limit) -> list[int]:
+        cids = list(options.get("company_ids") or self.env.companies.ids)
+        if not cids:
+            return []
+        self.env.cr.execute(
+            """
+            SELECT aml.id
+              FROM account_move_line aml
+             WHERE aml.company_id IN %s
+               AND (
+                     aml.reconciled IS NOT TRUE
+                  OR EXISTS (
+                        SELECT 1
+                          FROM account_partial_reconcile apr
+                         WHERE (apr.debit_move_id = aml.id OR apr.credit_move_id = aml.id)
+                           AND apr.max_date > %s
+                     )
+                  OR EXISTS (
+                        SELECT 1
+                          FROM account_partial_reconcile apr2
+                          JOIN account_move_line peer
+                            ON peer.id IN (apr2.debit_move_id, apr2.credit_move_id)
+                         WHERE apr2.full_reconcile_id = aml.full_reconcile_id
+                           AND peer.id != aml.id
+                           AND peer.date > %s
+                     )
+               )
+            """,
+            (tuple(cids), recon_limit, recon_limit),
+        )
+        ids = [row[0] for row in self.env.cr.fetchall()]
+        return ids or [-1]
 
     def _prepare_query_context(self, options: dict) -> dict:
         """Hook extended by account_reports_cash_basis to prepare temp tables."""
@@ -1730,6 +1853,34 @@ class AccountReportEngine(models.Model):
             return from_raw
         return "" if model_name and raw == model_name else raw
 
+    def _execute_account_code_action(self, options: dict, params: dict) -> dict:
+        self.ensure_one()
+        self._check_report_read_access()
+        resolved = self.get_options(options)
+        codes = params.get("account_codes") or params.get("codes") or []
+        if isinstance(codes, str):
+            codes = [codes]
+        domain = [("company_id", "in", resolved["company_ids"])]
+        if codes:
+            code_clauses = []
+            for code in codes:
+                code_clauses.append(("account_id.code", "=like", f"{code}%"))
+            if len(code_clauses) > 1:
+                domain.extend(["|"] * (len(code_clauses) - 1))
+            domain.extend(code_clauses)
+        if params.get("date_from"):
+            domain.append(("date", ">=", params["date_from"]))
+        if params.get("date_to"):
+            domain.append(("date", "<=", params["date_to"]))
+        return {
+            "type": "ir.actions.act_window",
+            "name": params.get("name") or self.env._("Journal Items"),
+            "res_model": "account.move.line",
+            "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
+            "domain": domain,
+        }
+
     def _aggregation_compute_formula_result(
         self, expr, options: dict, col_group: dict, namespace: dict, children_values: list[float]
     ) -> float:
@@ -1768,7 +1919,17 @@ class AccountReportEngine(models.Model):
             d_from, d_to = self._resolve_date_scope(col_group["date"], expr.date_scope)
             ndays = ((d_to - d_from).days + 1) if d_from and d_to else 1
             raw_val = _eval_safe_arithmetic(expr.formula, namespace, ndays)
-        return _apply_aggregation_subformula(raw_val, sub, namespace)
+        try:
+            return _apply_aggregation_subformula(raw_val, sub, namespace)
+        except ValueError as exc:
+            raise UserError(
+                self.env._(
+                    "Invalid subformula on line '%(line)s' (expression '%(lbl)s'): %(detail)s",
+                    line=expr.report_line_id.name or expr.report_line_id.code or "?",
+                    lbl=expr.label,
+                    detail=exc,
+                )
+            ) from exc
 
     def _compute_all_expression_values(
         self, options: dict, col_group: dict
@@ -1776,31 +1937,28 @@ class AccountReportEngine(models.Model):
         """Return (by_expr_id, namespace_code_label, carryover_by_expr_id)."""
         self.ensure_one()
         snap_env = self.env["account.report.snapshot"].sudo()
+        snap_env._purge_outdated_engine_snapshots()
         snap_sig = None
         if (
             self.enable_snapshots
             and not options.get("all_entries")
             and not options.get("cash_basis")
+            and not self._snapshot_forbidden()
         ):
             d_to = fields.Date.to_date(col_group["date"]["date_to"])
             if d_to < fields.Date.context_today(self):
+                cg_date = col_group["date"]
                 snap_sig = {
                     "cids": options["company_ids"],
-                    "date": col_group["date"],
+                    "date": {
+                        "mode": cg_date.get("mode"),
+                        "date_from": cg_date.get("date_from"),
+                        "date_to": cg_date.get("date_to"),
+                    },
                     "dom": col_group.get("forced_domain"),
                     "an": col_group.get("analytic_account_id"),
                 }
-                hit = snap_env.search(
-                    [
-                        ("report_id", "=", self.id),
-                        ("engine_func", "=", "all_expressions"),
-                        ("engine_version", "=", ENGINE_VERSION),
-                        ("company_id", "=", options["main_company_id"]),
-                        ("date", "=", d_to),
-                        ("invalidated", "=", False),
-                    ],
-                    limit=1,
-                )
+                hit = self._find_expression_snapshot(snap_env, options, d_to, snap_sig)
                 if hit and hit.serialized_options == snap_sig and isinstance(hit.result, dict):
                     res = hit.result
                     return (
@@ -1831,6 +1989,10 @@ class AccountReportEngine(models.Model):
                     val = fn(self, options, col_group, expr) if fn else 0.0
                 elif eng == "text":
                     val = self._report_engine_text(expr, options, col_group)
+                    if (expr.label or "").startswith("_cell_label_") and (
+                        options.get("export_mode") == "file"
+                    ):
+                        continue
                 elif eng == "reference":
                     val = self._report_engine_reference(expr, options, col_group)
                 elif eng == "aggregation":
@@ -1865,12 +2027,13 @@ class AccountReportEngine(models.Model):
                 break
 
         if snap_sig is not None:
-            snap_env.create(
+            snapshot = snap_env.create(
                 {
                     "report_id": self.id,
                     "engine_func": "all_expressions",
                     "engine_version": ENGINE_VERSION,
                     "serialized_options": snap_sig,
+                    "serialized_formulas_dict": self._get_snapshot_formulas_dict(),
                     "company_id": options["main_company_id"],
                     "date": fields.Date.to_date(col_group["date"]["date_to"]),
                     "result": {
@@ -1880,11 +2043,154 @@ class AccountReportEngine(models.Model):
                     },
                 }
             )
+            try:
+                with self.env.cr.savepoint():
+                    snap_env._acquire_snapshot_lock()
+            except Exception:
+                snapshot.unlink()
+                self.env["account.lock_exception"]._trigger_report_snapshot_creation(
+                    at=fields.Datetime.now() + timedelta(minutes=5)
+                )
+                return by_id, ns, carry
         return by_id, ns, carry
 
     def _compute_namespace(self, options: dict, col_group: dict) -> dict:
         _by_id, ns, _carry = self._compute_all_expression_values(options, col_group)
         return ns
+
+    def _find_expression_snapshot(self, snap_env, options: dict, d_to, snap_sig: dict):
+        formulas = self._get_snapshot_formulas_dict()
+        self.env.flush_all()
+        self.env.cr.execute(
+            """
+            SELECT id
+              FROM account_report_snapshot
+             WHERE report_id = %s
+               AND engine_func = 'all_expressions'
+               AND engine_version = %s
+               AND company_id = %s
+               AND date = %s
+               AND invalidated = FALSE
+               AND serialized_options = %s::jsonb
+               AND serialized_formulas_dict @> %s::jsonb
+             LIMIT 1
+            """,
+            (
+                self.id,
+                ENGINE_VERSION,
+                options["main_company_id"],
+                d_to,
+                json.dumps(snap_sig),
+                json.dumps(formulas),
+            ),
+        )
+        row = self.env.cr.fetchone()
+        return snap_env.browse(row[0]).exists() if row else snap_env
+
+    def _grouped_snapshot_partition_key(self, options: dict, line_id=None) -> tuple:
+        cols_by_cg: dict = {}
+        for col in options.get("columns") or []:
+            cols_by_cg.setdefault(col.get("column_group_key"), []).append(
+                col.get("expression_label")
+            )
+        key = tuple(
+            (
+                cg.get("key"),
+                (cg.get("date") or {}).get("date_from"),
+                (cg.get("date") or {}).get("date_to"),
+                tuple(cg.get("forced_domain") or ()),
+                cg.get("analytic_account_id"),
+                tuple(cols_by_cg.get(cg.get("key"), ())),
+            )
+            for cg in options.get("column_groups") or []
+            if not cg.get("is_budget")
+        )
+        if line_id is not None:
+            key += (("line", int(line_id)),)
+        return key
+
+    def _grouped_snapshot_candidates(self, snap_env, options: dict, d_to, groupby: str):
+        formulas = self._get_snapshot_formulas_dict()
+        self.env.flush_all()
+        self.env.cr.execute(
+            """
+            SELECT id
+              FROM account_report_snapshot
+             WHERE report_id = %s
+               AND engine_func = 'grouped'
+               AND engine_version = %s
+               AND company_id = %s
+               AND date = %s
+               AND groupby = %s
+               AND invalidated = FALSE
+               AND serialized_formulas_dict @> %s::jsonb
+             ORDER BY id DESC
+            """,
+            (
+                self.id,
+                ENGINE_VERSION,
+                options["main_company_id"],
+                d_to,
+                groupby,
+                json.dumps(formulas),
+            ),
+        )
+        ids = [row[0] for row in self.env.cr.fetchall()]
+        return snap_env.browse(ids).exists()
+
+    def _read_grouped_snapshot_rows(
+        self, snap_env, options: dict, d_to, groupby: str, partition_key, snap_key=None
+    ):
+        for snap in self._grouped_snapshot_candidates(snap_env, options, d_to, groupby):
+            result = snap_env._read_result_partitions(snap.result)
+            if not isinstance(result, dict):
+                continue
+            for part in result.get("partitions") or []:
+                if part.get("key") == partition_key and isinstance(part.get("rows"), list):
+                    return part["rows"]
+            if (
+                snap_key is not None
+                and snap.serialized_options == snap_key
+                and isinstance(result.get("rows"), list)
+            ):
+                return result["rows"]
+        return None
+
+    def _store_grouped_snapshot_rows(
+        self,
+        snap_env,
+        options: dict,
+        d_to,
+        groupby: str,
+        partition_key,
+        snap_key: dict,
+        rows: list[dict],
+    ) -> None:
+        candidates = self._grouped_snapshot_candidates(snap_env, options, d_to, groupby)
+        if candidates:
+            target = candidates[0]
+            result = snap_env._read_result_partitions(target.result or {})
+            partitions = [
+                p
+                for p in (result.get("partitions") or [])
+                if p.get("key") != partition_key
+            ]
+            partitions.append({"key": partition_key, "rows": rows})
+            target.write({"result": {"partitions": partitions}})
+            return
+        snap_env.create(
+            {
+                "report_id": self.id,
+                "engine_func": "grouped",
+                "engine_version": ENGINE_VERSION,
+                "serialized_options": snap_key,
+                "serialized_formulas_dict": self._get_snapshot_formulas_dict(),
+                "company_id": options["main_company_id"],
+                "date": d_to,
+                "groupby": groupby,
+                "result": {"partitions": [{"key": partition_key, "rows": rows}]},
+            }
+        )
 
     def _budget_map(self, budget_id: int, date_cfg: dict) -> dict[int, float]:
         d_from = fields.Date.to_date(date_cfg["date_from"])
@@ -1954,6 +2260,15 @@ class AccountReportEngine(models.Model):
         return cell
 
     def _append_growth_and_line_pct(self, lines: list[dict], options: dict) -> None:
+        if options.get("analytic_coverage_comparison"):
+            for ln in lines:
+                cols = ln.get("columns") or []
+                if len(cols) >= 2:
+                    ln["column_percent_comparison_data"] = (
+                        self._compute_analytic_coverage_comparison(
+                            cols[0].get("no_format"), cols[1].get("no_format")
+                        )
+                    )
         if options.get("has_growth_column"):
             disp_mode = options["comparison"].get("display_mode", "percentage")
             order = options["comparison"].get("period_order", "descending")
@@ -2055,6 +2370,28 @@ class AccountReportEngine(models.Model):
                         }
                     )
 
+    def _compute_analytic_coverage_comparison(self, cur_val, prev_val) -> dict | None:
+        if cur_val is None or prev_val is None:
+            return None
+        try:
+            cur_f = float(cur_val)
+            prev_f = float(prev_val)
+        except (TypeError, ValueError):
+            return None
+        base = abs(prev_f) if abs(prev_f) > 1e-9 else abs(cur_f)
+        if abs(base) < 1e-9:
+            pct = 0.0
+        else:
+            pct = (abs(cur_f) / base) * 100.0
+        return {
+            "name": f"{pct:.1f}%",
+            "no_format": pct,
+            "figure_type": "percentage",
+            "is_zero": abs(pct) < 1e-6,
+            "color_class": "",
+            "green_on_positive": False,
+        }
+
     def _build_static_lines(self, options: dict) -> list[dict]:
         """Compile lines for declarative expression-driven financial statements."""
         col_groups = options["column_groups"]
@@ -2138,11 +2475,16 @@ class AccountReportEngine(models.Model):
                 )
             ) and ln.foldability != "never_unfolded"
             is_unfolded = (
-                has_children
+                True
                 if ln.foldability == "always_unfolded"
                 else (unfold_all or line_id in unfolded_set)
             )
             expr_by_label = {e.label: e for e in ln.expression_ids}
+            cell_labels = {}
+            if options.get("export_mode") != "file":
+                for e in ln.expression_ids:
+                    if (e.label or "").startswith("_cell_label_") and e.engine == "text":
+                        cell_labels[e.label[len("_cell_label_") :]] = (e.formula or "").strip()
             first_expr = ln.expression_ids[:1]
             green_pos = bool(first_expr.green_on_positive) if first_expr else True
 
@@ -2208,6 +2550,7 @@ class AccountReportEngine(models.Model):
                     expr.auditable and expr.engine in ("domain", "account_codes", "tax_tags")
                 )
                 cinfo = all_carry.get(gkey, {}).get(expr.id) or []
+                cell_label = cell_labels.get(elbl)
                 cells.append(
                     self._make_cell(
                         raw_val,
@@ -2219,6 +2562,7 @@ class AccountReportEngine(models.Model):
                             "auditable": auditable,
                             "editable": editable,
                             "carryover_info": cinfo,
+                            **({"cell_label": cell_label} if cell_label else {}),
                         },
                     )
                 )
@@ -2319,6 +2663,36 @@ class AccountReportEngine(models.Model):
         expr = ln.expression_ids[:1]
         if not expr:
             return []
+        snap_env = self.env["account.report.snapshot"].sudo()
+        snap_key = None
+        snap_partition_key = None
+        if (
+            self.enable_snapshots
+            and offset == 0
+            and not options.get("all_entries")
+            and not options.get("cash_basis")
+            and not self._snapshot_forbidden()
+        ):
+            d_to = fields.Date.to_date(options["date"]["date_to"])
+            if d_to < fields.Date.context_today(self):
+                snap_key = {
+                    "line_id": ln.id,
+                    "groupby": groupby,
+                    "column_groups": [
+                        {
+                            k: cg.get(k)
+                            for k in ("key", "date", "forced_domain", "analytic_account_id")
+                        }
+                        for cg in options.get("column_groups") or []
+                    ],
+                    "columns": [c.get("expression_label") for c in options.get("columns") or []],
+                }
+                snap_partition_key = self._grouped_snapshot_partition_key(options, ln.id)
+                cached_rows = self._read_grouped_snapshot_rows(
+                    snap_env, options, d_to, groupby, snap_partition_key
+                )
+                if cached_rows is not None:
+                    return cached_rows
         col_groups = [cg for cg in options["column_groups"] if not cg.get("is_budget")]
         leaf_cols = [c for c in options["columns"] if not c.get("is_comparison")]
         budget_ids = options.get("selected_budget_ids") or []
@@ -2469,6 +2843,25 @@ class AccountReportEngine(models.Model):
                     else [],
                 }
             )
+            if options.get("analytic_coverage_comparison") or (
+                options.get("comparison") or {}
+            ).get("analytic_coverage_comparison"):
+                first_val = cells[0].get("no_format") if cells else None
+                cmp_val = None
+                if len(cells) > 1:
+                    cmp_val = cells[1].get("no_format")
+                pct_data = self._compute_analytic_coverage_comparison(first_val, cmp_val)
+                out[-1]["column_percent_comparison_data"] = pct_data
+        if snap_key is not None:
+            self._store_grouped_snapshot_rows(
+                snap_env,
+                options,
+                fields.Date.to_date(options["date"]["date_to"]),
+                groupby,
+                snap_partition_key,
+                snap_key,
+                out,
+            )
         if offset + limit < len(sorted_keys):
             out.append(
                 {
@@ -2604,7 +2997,34 @@ class AccountReportEngine(models.Model):
                     for c in (ln.get("columns") or [])
                 )
             ]
+        if (
+            options.get("show_deferred_account_warning")
+            and len(options.get("company_ids") or []) == 1
+        ):
+            self._attach_deferred_warning_popups(lines, options)
         return lines
+
+    def _attach_deferred_warning_popups(self, lines: list[dict], options: dict) -> None:
+        default_accounts = self.env["account.report"]._get_default_deferred_accounts("expense")
+        default_accounts |= self.env["account.report"]._get_default_deferred_accounts("revenue")
+        if not default_accounts:
+            return
+        for ln in lines:
+            if ln.get("model") != "account.account" or not ln.get("res_id"):
+                continue
+            acc = self.env["account.account"].browse(ln["res_id"])
+            if acc not in default_accounts:
+                continue
+            for cell in ln.get("columns") or []:
+                if cell.get("figure_type") not in ("monetary", "float", "percentage", "integer"):
+                    continue
+                dom = self._get_deferred_lines_without_deferral_entry_domain(options, acc, 0)
+                if self.env["account.move.line"].search_count(dom):
+                    cell["deferral_warning_popup_data"] = {
+                        "account_id": acc.id,
+                        "column_group_index": 0,
+                    }
+                break
 
     @api.model
     def action_set_account_audit_status(
@@ -2635,7 +3055,7 @@ class AccountReportEngine(models.Model):
                     ln["annotations"] = annotations[tkey]
                 if ln["model"] == "account.account" and resolved.get("allow_audit_status"):
                     ln["audit_status"] = acc_statuses.get(ln["res_id"], "todo")
-        return {
+        payload = {
             "options": resolved,
             "column_headers_render_data": {
                 "header_rows": resolved.get("column_headers") or [],
@@ -2658,6 +3078,12 @@ class AccountReportEngine(models.Model):
             "annotations": annotations,
             "account_statuses": acc_statuses,
         }
+        if resolved.get("accrual_mode"):
+            target_date = fields.Date.to_date(resolved["date"].get("date_to"))
+            info = self.get_accrual_list_info(target_date)
+            payload["accrual_info"] = info
+            payload["active_entries_action"] = info["active_entries_action"]
+        return payload
 
     def get_report_information_readonly(self, options=None) -> dict:
         return self.get_report_information(options)
@@ -2677,9 +3103,15 @@ class AccountReportEngine(models.Model):
         resolved = self.get_options(options)
         handler = self._get_custom_handler()
         if expand_function_name and handler is not None and hasattr(handler, expand_function_name):
-            return getattr(handler, expand_function_name)(
+            rows = getattr(handler, expand_function_name)(
                 self, resolved, line_dict_id, progress=progress, offset=offset
             )
+            if (
+                resolved.get("show_deferred_account_warning")
+                and len(resolved.get("company_ids") or []) == 1
+            ):
+                self._attach_deferred_warning_popups(rows, resolved)
+            return rows
         parts = parse_line_id(line_dict_id)
         rl_id = next(
             (rid for _mk, mn, rid in parts if mn == "account.report.line" and isinstance(rid, int)),
@@ -2707,6 +3139,11 @@ class AccountReportEngine(models.Model):
                         row["annotations"] = anns.get(f"{row['model']}:{row['res_id']}", [])
                         if row["model"] == "account.account" and resolved.get("allow_audit_status"):
                             row["audit_status"] = st_map.get(row["res_id"], "todo")
+                if (
+                    resolved.get("show_deferred_account_warning")
+                    and len(resolved.get("company_ids") or []) == 1
+                ):
+                    self._attach_deferred_warning_popups(rows, resolved)
                 return rows
         return []
 
@@ -2727,6 +3164,10 @@ class AccountReportEngine(models.Model):
         handler = self._get_custom_handler()
         if handler is not None and hasattr(handler, action):
             return getattr(handler, action)(self, options, action_param)
+        if action == "open_account_code_items" and isinstance(action_param, dict):
+            return self._execute_account_code_action(options, action_param)
+        if action == "open_record":
+            return self._dispatch_open_record(options, action_param)
         if hasattr(self, action):
             return getattr(self, action)(options)
         if action == "open_journal_items" and isinstance(action_param, dict):
@@ -2760,6 +3201,7 @@ class AccountReportEngine(models.Model):
         resolved = self.get_options(options)
         if isinstance(params.get("domain"), list):
             dom = list(params["domain"]) + self._get_cash_basis_audit_domain(resolved)
+            cell_ctx = self._audit_cell_context(params, resolved)
             return {
                 "type": "ir.actions.act_window",
                 "name": params.get("name") or self.env._("Journal Items"),
@@ -2767,6 +3209,7 @@ class AccountReportEngine(models.Model):
                 "view_mode": "list,form",
                 "views": [(False, "list"), (False, "form")],
                 "domain": dom,
+                "context": cell_ctx,
             }
         gkey = params.get("column_group_key")
         cg = next(
@@ -2793,6 +3236,7 @@ class AccountReportEngine(models.Model):
         if params.get("groupby_field") and params.get("groupby_id") is not None:
             dom.append((params["groupby_field"], "=", params["groupby_id"] or False))
         dom.extend(self._get_cash_basis_audit_domain(resolved))
+        cell_ctx = self._audit_cell_context(params, resolved)
         return {
             "type": "ir.actions.act_window",
             "name": params.get("name") or (expr.report_line_id.name if expr else self.name),
@@ -2800,6 +3244,87 @@ class AccountReportEngine(models.Model):
             "view_mode": "list,form",
             "views": [(False, "list"), (False, "form")],
             "domain": dom,
+            "context": cell_ctx,
+        }
+
+    def _audit_cell_context(self, params: dict, resolved: dict) -> dict:
+        ctx = {}
+        gkey = params.get("column_group_key")
+        cg = next(
+            (g for g in resolved.get("column_groups") or [] if g.get("key") == gkey), None
+        )
+        if cg and cg.get("date"):
+            ctx["date_from"] = cg["date"].get("date_from")
+            ctx["date_to"] = cg["date"].get("date_to")
+            ctx["cta_date_to"] = cg["date"].get("date_to")
+        for key in ("date_from", "date_to", "cta_date_to"):
+            if params.get(key):
+                ctx[key] = params[key]
+        return ctx
+
+    def _dispatch_open_record(self, options: dict, action_param) -> dict:
+        if not isinstance(action_param, dict):
+            return {"type": "ir.actions.act_window_close"}
+        marker = str(action_param.get("groupby") or action_param.get("markup") or "")
+        if "groupby account code" in marker.lower() or action_param.get("account_codes"):
+            return self._execute_account_code_action(options, action_param)
+        model = action_param.get("model")
+        res_id = action_param.get("res_id")
+        if not model or model not in self.env or not res_id:
+            return {"type": "ir.actions.act_window_close"}
+        rec = self.env[model].browse(int(res_id)).exists()
+        if not rec:
+            return {"type": "ir.actions.act_window_close"}
+        return {
+            "type": "ir.actions.act_window",
+            "name": rec.display_name,
+            "res_model": model,
+            "res_id": rec.id,
+            "view_mode": "form",
+            "views": [(False, "form")],
+        }
+
+    @api.model
+    def get_accrual_list_info(self, date=None) -> dict:
+        target_date = fields.Date.to_date(date) if date else fields.Date.context_today(self)
+        domain = self.env["account.move"]._get_active_accrual_domain(target_date)
+        active = self.env["account.move"].search(domain)
+        action = self.get_active_accrual_entries_action(target_date, moves=active)
+        return {
+            "date": fields.Date.to_string(target_date),
+            "active_count": len(active),
+            "active_ids": active.ids,
+            "active_entries_action": action,
+        }
+
+    @api.model
+    def get_active_accrual_entries_action(self, date=None, moves=None) -> dict:
+        target_date = fields.Date.to_date(date) if date else fields.Date.context_today(self)
+        if moves is None:
+            domain = self.env["account.move"]._get_active_accrual_domain(target_date)
+            moves = self.env["account.move"].search(domain)
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Active Accrual Entries"),
+            "res_model": "account.move",
+            "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
+            "domain": [("id", "in", moves.ids or [-1])],
+            "context": {"create": False, "accrual_date": fields.Date.to_string(target_date)},
+        }
+
+    def _accrual(self, options: dict) -> dict:
+        self.ensure_one()
+        self._check_report_read_access()
+        resolved = self.get_options(options)
+        target_date = fields.Date.to_date(resolved["date"].get("date_to"))
+        info = self.get_accrual_list_info(target_date)
+        return {
+            "options": resolved,
+            "lines": self._generate_lines(resolved),
+            "warnings": self._collect_warnings(resolved),
+            "accrual_info": info,
+            "active_entries_action": info["active_entries_action"],
         }
 
     def action_modify_manual_value(self, options: dict, params: dict) -> bool:
@@ -3058,25 +3583,78 @@ class AccountReportEngine(models.Model):
     def export_to_xlsx(self, options: dict) -> dict:
         self.ensure_one()
         self._check_report_read_access()
-        ctx_data = self._prepare_print_context(options)
+        ctx_data = self._prepare_print_context({**options, "export_mode": "file"})
         buf = io.BytesIO()
         wb = xlsxwriter.Workbook(buf, {"in_memory": True})
         sheet_name = re.sub(r"[\[\]:*?/\\]", "", self.name or "Report")[:31] or "Report"
         ws = wb.add_worksheet(sheet_name)
         neg_parens = ctx_data["options"].get("negative_format") == "parentheses"
-        num_fmt_str = "#,##0.00;(#,##0.00);0.00" if neg_parens else "#,##0.00;-#,##0.00;0.00"
+        currency = ctx_data.get("company").currency_id
+        decimals = currency.decimal_places if currency else 2
+
+        def _num_format(dec: int) -> str:
+            base = "#,##0" + ("." + "0" * dec if dec > 0 else "")
+            if neg_parens:
+                return f"{base};({base});{base}"
+            return f"{base};-{base};{base}"
+
+        fmt_cache = {}
+
+        def _get_num_format(dec: int, bold: bool = False, bg: str | None = None,
+                            top_bottom: bool = False):
+            key = (dec, bold, bg, top_bottom)
+            if key not in fmt_cache:
+                props = {"num_format": _num_format(dec)}
+                if bold:
+                    props["bold"] = True
+                if bg:
+                    props["bg_color"] = bg
+                if top_bottom:
+                    props.update({"top": 1, "bottom": 1, "border_color": "#000000"})
+                fmt_cache[key] = wb.add_format(props)
+            return fmt_cache[key]
+
         title_fmt = wb.add_format({"bold": True, "font_size": 14})
         meta_fmt = wb.add_format({"font_size": 9, "font_color": "#555555"})
         hdr_fmt = wb.add_format(
-            {"bold": True, "bg_color": "#E4E7EC", "border": 1, "align": "center"}
+            {
+                "bold": True,
+                "bg_color": "#E4E7EC",
+                "border": 1,
+                "border_color": "#000000",
+                "align": "center",
+            }
         )
         sec_fmt = wb.add_format({"bold": True, "bg_color": "#E4E7EC"})
-        sec_num = wb.add_format({"bold": True, "bg_color": "#E4E7EC", "num_format": num_fmt_str})
-        tot_fmt = wb.add_format({"bold": True, "top": 1, "bottom": 1})
-        tot_num = wb.add_format({"bold": True, "top": 1, "bottom": 1, "num_format": num_fmt_str})
+        sec_num = _get_num_format(decimals, bold=True, bg="#E4E7EC")
+        tot_fmt = wb.add_format(
+            {"bold": True, "top": 1, "bottom": 1, "border_color": "#000000"}
+        )
+        tot_num = _get_num_format(decimals, bold=True, top_bottom=True)
         pct_fmt = wb.add_format({"num_format": "0.0%"})
-        num_fmt = wb.add_format({"num_format": num_fmt_str})
+        num_fmt = _get_num_format(decimals)
         text_fmt = wb.add_format({})
+        date_fmt = wb.add_format({"num_format": "yyyy-mm-dd"})
+        datetime_fmt = wb.add_format({"num_format": "yyyy-mm-dd hh:mm:ss"})
+
+        def _parse_date_value(value, figure_type):
+            if figure_type not in ("date", "datetime") and not hasattr(
+                value, "year"
+            ):
+                return None
+            if isinstance(value, datetime):
+                return value
+            if isinstance(value, date):
+                return value
+            if isinstance(value, str):
+                raw_val = value.strip()
+                try:
+                    if figure_type == "datetime" or " " in raw_val:
+                        return datetime.fromisoformat(raw_val)
+                    return date.fromisoformat(raw_val)
+                except ValueError:
+                    return None
+            return None
 
         ws.write(0, 0, ctx_data["report_title"], title_fmt)
         meta_line = (
@@ -3085,29 +3663,60 @@ class AccountReportEngine(models.Model):
         )
         ws.write(1, 0, meta_line, meta_fmt)
         row_idx = 3
+        columns = ctx_data["columns"]
+        col_has_label = [False] * len(columns)
+        for ln in ctx_data["lines"]:
+            for c_i, cel in enumerate((ln.get("columns") or [])[: len(columns)]):
+                if cel.get("cell_label"):
+                    col_has_label[c_i] = True
+        # Build expanded column mapping (label column inserted left of labelled columns).
+        expanded_cols = []
+        for c_i, col in enumerate(columns):
+            if col_has_label[c_i]:
+                expanded_cols.append({"kind": "label", "col_index": c_i, "name": ""})
+            expanded_cols.append({"kind": "value", "col_index": c_i, "name": col.get("name") or ""})
         for hrow in ctx_data["header_rows"]:
             col_ptr = 1
             for hcell in hrow:
                 span = int(hcell.get("colspan") or 1)
-                if span > 1:
+                merged_span = span
+                base_idx = col_ptr - 1
+                if 0 <= base_idx < len(col_has_label) and col_has_label[base_idx]:
+                    merged_span += 1
+                hname = hcell.get("name") or ""
+                if hcell.get("is_growth") or options.get("analytic_coverage_comparison"):
+                    hname = "%"
+                if ctx_data["options"].get("has_growth_column") and hcell.get("is_growth"):
+                    hname = "%"
+                if merged_span > 1:
                     ws.merge_range(
                         row_idx,
                         col_ptr,
                         row_idx,
-                        col_ptr + span - 1,
-                        hcell.get("name") or "",
+                        col_ptr + merged_span - 1,
+                        hname,
                         hdr_fmt,
                     )
                 else:
-                    ws.write(row_idx, col_ptr, hcell.get("name") or "", hdr_fmt)
+                    ws.write(row_idx, col_ptr, hname, hdr_fmt)
                 col_ptr += span
             row_idx += 1
         ws.write(row_idx, 0, "", hdr_fmt)
         col_widths = [36]
-        for ci, col in enumerate(ctx_data["columns"], start=1):
+        e_i = 1
+        for c_i, col in enumerate(columns):
             lbl = col.get("name") or ""
-            ws.write(row_idx, ci, lbl, hdr_fmt)
-            col_widths.append(max(14, len(lbl) + 4))
+            if col_has_label[c_i]:
+                ws.write(row_idx, e_i, "", hdr_fmt)
+                col_widths.append(10)
+                e_i += 1
+                ws.write(row_idx, e_i, lbl, hdr_fmt)
+                col_widths.append(max(14, len(lbl) + 4))
+                e_i += 1
+            else:
+                ws.write(row_idx, e_i, lbl, hdr_fmt)
+                col_widths.append(max(14, len(lbl) + 4))
+                e_i += 1
         row_idx += 1
         ws.freeze_panes(row_idx, 1)
 
@@ -3120,24 +3729,73 @@ class AccountReportEngine(models.Model):
             is_tot = bool(ln.get("is_total"))
             ws.write(row_idx, 0, label, sec_fmt if is_sec else (tot_fmt if is_tot else text_fmt))
             col_widths[0] = min(68, max(col_widths[0], len(label) + 2))
-            for ci, cell in enumerate(ln.get("columns") or [], start=1):
+            for ci_raw, cell in enumerate(ln.get("columns") or []):
+                label_val = cell.get("cell_label")
+                out_ci = 1 + ci_raw + sum(
+                    1 for i in range(ci_raw) if i < len(col_has_label) and col_has_label[i]
+                )
+                if label_val:
+                    ws.write(
+                        row_idx,
+                        out_ci,
+                        label_val,
+                        sec_fmt if is_sec else (tot_fmt if is_tot else text_fmt),
+                    )
+                    out_ci += 1
+                ci = out_ci
                 if ci >= len(col_widths):
                     col_widths.append(14)
                 raw = cell.get("no_format")
                 fig = cell.get("figure_type")
-                if isinstance(raw, (int, float)) and fig in ("monetary", "float", "integer"):
-                    fmt = sec_num if is_sec else (tot_num if is_tot else num_fmt)
-                    ws.write_number(row_idx, ci, float(raw), fmt)
-                elif isinstance(raw, (int, float)) and fig == "percentage":
-                    ws.write_number(row_idx, ci, float(raw) / 100.0, pct_fmt)
+                if (
+                    isinstance(raw, (int, float))
+                    and not isinstance(raw, bool)
+                    and fig not in ("string", "text", "date", "datetime", "boolean")
+                ):
+                    if fig == "percentage":
+                        ws.write_number(row_idx, ci, float(raw) / 100.0, pct_fmt)
+                    elif fig == "integer":
+                        ws.write_number(
+                            row_idx,
+                            ci,
+                            float(raw),
+                            _get_num_format(
+                                0,
+                                bold=is_sec or is_tot,
+                                bg="#E4E7EC" if is_sec else None,
+                                top_bottom=is_tot,
+                            ),
+                        )
+                    else:
+                        ws.write_number(
+                            row_idx,
+                            ci,
+                            float(raw),
+                            sec_num
+                            if is_sec
+                            else (
+                                tot_num
+                                if is_tot
+                                else _get_num_format(decimals)
+                            ),
+                        )
                 else:
-                    ws.write(
-                        row_idx,
-                        ci,
-                        cell.get("name") or "",
-                        sec_fmt if is_sec else (tot_fmt if is_tot else text_fmt),
-                    )
-                col_widths[ci] = min(32, max(col_widths[ci], len(str(cell.get("name") or "")) + 3))
+                    parsed_date = _parse_date_value(raw, fig)
+                    if parsed_date is not None:
+                        if isinstance(parsed_date, datetime):
+                            ws.write_datetime(row_idx, ci, parsed_date, datetime_fmt)
+                        else:
+                            ws.write_datetime(row_idx, ci, parsed_date, date_fmt)
+                    else:
+                        ws.write(
+                            row_idx,
+                            ci,
+                            cell.get("name") or "",
+                            sec_fmt if is_sec else (tot_fmt if is_tot else text_fmt),
+                        )
+                col_widths[ci] = min(
+                    32, max(col_widths[ci], len(str(cell.get("name") or "")) + 3)
+                )
             row_idx += 1
 
         for sec in ctx_data["extra_sections"]:
@@ -3149,8 +3807,13 @@ class AccountReportEngine(models.Model):
             row_idx += 1
             for srow in sec["rows"]:
                 for ci, val in enumerate(srow):
-                    if isinstance(val, (int, float)):
+                    if isinstance(val, (int, float)) and not isinstance(val, bool):
                         ws.write_number(row_idx, ci, float(val), num_fmt)
+                    elif isinstance(val, (date, datetime)):
+                        if isinstance(val, datetime):
+                            ws.write_datetime(row_idx, ci, val, datetime_fmt)
+                        else:
+                            ws.write_datetime(row_idx, ci, val, date_fmt)
                     else:
                         ws.write(row_idx, ci, val or "", text_fmt)
                 row_idx += 1
@@ -3205,6 +3868,7 @@ class AccountReportEngine(models.Model):
         accounts = self.env["account.account"].search(
             [("company_ids", "in", [self.env.company.id])], order="code asc"
         )
+        errors = self._get_accounts_coverage_errors(accounts, covered)
         buf = io.BytesIO()
         wb = xlsxwriter.Workbook(buf, {"in_memory": True})
         ws = wb.add_worksheet("Coverage")
@@ -3215,7 +3879,12 @@ class AccountReportEngine(models.Model):
             ws.write(ri, 0, acc.code or "")
             ws.write(ri, 1, acc.name or "")
             ws.write(ri, 2, acc.account_type or "")
-            ws.write(ri, 3, ", ".join(dict.fromkeys(covered.get(acc.id, []))) or "UNMAPPED")
+            err = errors.get((acc.name or "", acc.id)) or errors.get(acc.id)
+            ws.write(
+                ri,
+                3,
+                ", ".join(dict.fromkeys(covered.get(acc.id, []))) or err or "UNMAPPED",
+            )
         ws.set_column(0, 0, 14)
         ws.set_column(1, 1, 36)
         ws.set_column(2, 2, 22)
@@ -3226,6 +3895,17 @@ class AccountReportEngine(models.Model):
             "file_content": buf.getvalue(),
             "file_type": "xlsx",
         }
+
+    def _get_accounts_coverage_errors(self, accounts, covered: dict[int, list[str]]) -> dict:
+        errors = {}
+        for acc in accounts:
+            if covered.get(acc.id):
+                continue
+            if not acc.code:
+                errors[(acc.name or "", acc.id)] = "NON_REPORTED"
+            else:
+                errors[(acc.code or "", acc.id)] = "NON_REPORTED"
+        return errors
 
     # ------------------------------------------------------------------
     # Scheduled jobs
@@ -3263,15 +3943,89 @@ class AccountReportEngine(models.Model):
             processed += 1
         return processed
 
+    def _get_snapshot_periods(self, comp):
+        # Completed fiscal years up to the effective lock date (lock exceptions included).
+        snap_env = self.env["account.report.snapshot"].sudo()
+        now = fields.Datetime.now()
+        soft_lock = snap_env._get_lock_date_for_all_users(
+            comp, "fiscalyear_lock_date", now
+        )
+        hard_lock = comp._get_user_lock_date("hard_lock_date")
+        locks = [d for d in (soft_lock, hard_lock) if d]
+        if not locks:
+            return []
+        lock = max(locks)
+        first_move = (
+            self.env["account.move"]
+            .sudo()
+            .search(
+                [("company_id", "=", comp.id), ("state", "=", "posted")],
+                order="date asc, id asc",
+                limit=1,
+            )
+        )
+        anchor = first_move.date if first_move and first_move.date else lock
+        fy = comp.compute_fiscalyear_dates(anchor)
+        anchor = min(fy.get('date_from') or anchor, lock)
+        periods = []
+        for _guard in range(50):
+            fy = comp.compute_fiscalyear_dates(anchor)
+            fy_end = fy.get('date_to')
+            if not fy_end or fy_end > lock:
+                break
+            periods.append((fy_end, fy.get('date_from') or anchor))
+            anchor = fy_end + timedelta(days=1)
+            if anchor > lock:
+                break
+        return periods
+
     @api.model
     def _cron_create_snapshots(self) -> int:
         reps = self.search([("enable_snapshots", "=", True)])
+        self.env["account.report.snapshot"].sudo()._purge_outdated_engine_snapshots()
+        created = 0
         for rep in reps:
-            opts = rep.get_options()
-            for cg in opts["column_groups"]:
-                if not cg.get("is_budget"):
-                    rep._compute_all_expression_values(opts, cg)
-        return len(reps)
+            cids = rep.env.companies.ids or [rep.env.company.id]
+            for cid in cids:
+                comp = self.env["res.company"].browse(cid)
+                with_comp = rep.with_company(comp).with_context(allowed_company_ids=[cid])
+                if with_comp._snapshot_forbidden():
+                    continue
+                periods = with_comp._get_snapshot_periods(comp)
+                if not periods:
+                    continue
+                mode = "range" if rep.filter_date_range else "single"
+                for snap_date, date_from in periods:
+                    previous = {
+                        "date": {
+                            "filter": "custom",
+                            "mode": mode,
+                            "date_from": fields.Date.to_string(date_from),
+                            "date_to": fields.Date.to_string(snap_date),
+                        }
+                    }
+                    opts = with_comp.with_company(comp).get_options(previous)
+                    for cg in opts['column_groups']:
+                        if not cg.get('is_budget'):
+                            with_comp.with_company(comp)._compute_all_expression_values(opts, cg)
+                            created += 1
+                    for ln in with_comp.line_ids.filtered(
+                        lambda line: line.foldability == 'always_unfolded'
+                        and (line.groupby or line.user_groupby)
+                    ):
+                        gb = (ln.user_groupby or ln.groupby or '').split(',')[0].strip()
+                        if not gb:
+                            continue
+                        with_comp.with_company(comp)._expand_declarative_line(
+                            ln,
+                            encode_line_id([(None, "account.report.line", ln.id)]),
+                            gb,
+                            opts,
+                            budget_maps={},
+                            offset=0,
+                        )
+                        created += 1
+        return created
 
     @api.model
     def _cron_gc_snapshots(self) -> int:
@@ -3279,6 +4033,98 @@ class AccountReportEngine(models.Model):
         count = len(stale)
         stale.unlink()
         return count
+
+    def _snapshot_forbidden(self) -> bool:
+        comps = self.env["res.company"].browse(self.env.companies.ids)
+        return len(comps.currency_id) > 1
+
+    def _get_snapshot_formulas_dict(self) -> dict:
+        return {str(e.id): e.formula or "" for e in self.line_ids.expression_ids}
+
+    def _get_snapshot_options_to_store(self, options: dict) -> dict:
+        removed = set(self.env["account.report.snapshot"]._get_option_keys_to_remove_for_snapshot())
+        return {k: v for k, v in (options or {}).items() if k not in removed}
+
+    def _get_default_deferred_accounts(self, kind: str):
+        comp = self.env.company
+        if kind == "expense":
+            acc = getattr(comp, "deferred_expense_account_id", False)
+            if acc:
+                return acc
+            return self.env["account.account"].search(
+                [("company_ids", "in", [comp.id]), ("account_type", "=", "asset_prepayments")],
+                limit=1,
+            )
+        acc = getattr(comp, "deferred_revenue_account_id", False)
+        if acc:
+            return acc
+        return self.env["account.account"].search(
+            [("company_ids", "in", [comp.id]), ("code", "=", "2120")], limit=1
+        )
+
+    def _get_deferred_lines_without_deferral_entry_domain(
+        self, options: dict, accounts, column_group_index: int | None = None
+    ) -> list:
+        if len(options.get("company_ids") or []) != 1:
+            return [("id", "=", 0)]
+        gidx = int(column_group_index or 0)
+        cgs = [cg for cg in options.get("column_groups") or [] if not cg.get("is_budget")]
+        cg = cgs[gidx] if gidx < len(cgs) else (cgs[0] if cgs else {})
+        d_from, d_to = self._resolve_date_scope(cg.get("date") or options["date"], "strict_range")
+        dom = [
+            ("company_id", "in", options["company_ids"]),
+            ("parent_state", "=", "posted"),
+            ("account_id", "in", [a.id for a in accounts]),
+            "|",
+            ("move_id.deferral_type", "not in", ["original", "deferred", "recognition"]),
+            ("move_id.deferral_type", "=", False),
+            ("balance", "!=", 0.0),
+        ]
+        if d_from:
+            dom.append(("date", ">=", d_from))
+        if d_to:
+            dom.append(("date", "<=", d_to))
+        return dom
+
+    def _has_deferred_lines_without_deferral_entry(
+        self, options: dict, accounts, column_group_index: int | None = None
+    ) -> bool:
+        dom = self._get_deferred_lines_without_deferral_entry_domain(
+            options, accounts, column_group_index
+        )
+        return bool(self.env["account.move.line"].search_count(dom))
+
+    def open_deferred_lines_without_deferral_entry(self, options: dict, params: dict) -> dict:
+        self.ensure_one()
+        self._check_report_read_access()
+        resolved = self.get_options(options)
+        accounts = self.env["account.account"].browse(
+            int(params.get("account_id") or 0)
+        ).exists()
+        if not accounts:
+            accounts = self._get_default_deferred_accounts(params.get("kind") or "expense")
+        dom = self._get_deferred_lines_without_deferral_entry_domain(
+            resolved, accounts, params.get("column_group_index")
+        )
+        lines = self.env["account.move.line"].search(dom)
+        moves = lines.mapped("move_id")
+        if len(moves) == 1:
+            return {
+                "type": "ir.actions.act_window",
+                "res_model": "account.move",
+                "res_id": moves.id,
+                "view_mode": "form",
+                "views": [(False, "form")],
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Journal Items without Deferral Entry"),
+            "res_model": "account.move.line",
+            "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
+            "domain": [("id", "in", lines.ids or [-1])],
+            "context": {"create": False},
+        }
 
 
 class AccountReportDownloadAction(models.AbstractModel):

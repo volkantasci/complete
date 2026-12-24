@@ -302,7 +302,7 @@
             <record model="account.report.expression" id="bs_eq_cap_expr">
                 <field name="label" eval="'balance'"/>
                 <field name="engine" eval="'domain'"/>
-                <field name="formula" eval="&quot;[('account_id.account_type', 'in', ('equity', 'equity_unaffected'))]&quot;"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'equity')]&quot;"/>
                 <field name="subformula" eval="'-sum'"/>
                 <field name="date_scope" eval="'from_beginning'"/>
             </record>
@@ -496,6 +496,24 @@
         <field name="hierarchy_level" eval="0"/>
         <field name="foldability" eval="'never_unfolded'"/>
         <field name="aggregation_formula" eval="'AR_PL_GP.balance - AR_PL_EXP.balance - AR_PL_DEP.balance + AR_PL_OINC.balance'"/>
+    </record>
+    <record model="account.report.line" id="pl_retained_earnings">
+        <field ref="profit_and_loss" name="report_id"/>
+        <field name="name" eval="'Retained Earnings Allocation'"/>
+        <field name="code" eval="'AR_PL_RETAIN'"/>
+        <field name="sequence" eval="95"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="hide_if_zero" eval="True"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="pl_retained_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'equity_retained')]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+                <field name="date_scope" eval="'strict_range'"/>
+            </record>
+        </field>
     </record>
 
     <!-- 3. INDIRECT CASH FLOW STATEMENT (DEFAULT) & 4. DIRECT CASH FLOW (VARIANT) -->
@@ -1302,6 +1320,15 @@
         <field name="sequence" eval="20"/>
         <field name="active_fallback" eval="False"/>
     </record>
+    <record model="account.report" id="accrual_entries_report">
+        <field name="name" eval="'Accrual Entries'"/>
+        <field name="sequence" eval="21"/>
+        <field ref="model_account_accrual_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter" eval="'today'"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+    </record>
 
     <!-- Bind handlers onto Community Generic Tax Report seeds -->
     <record model="account.report" id="account.generic_tax_report">
@@ -1395,7 +1422,7 @@
         <field ref="cycle_equity" name="cycle_id"/>
         <field name="description" eval="'Confirm prior fiscal-year net income has been transferred accurately to retained earnings or reserves.'"/>
         <field name="model" eval="'account.move.line'"/>
-        <field name="domain" eval="&quot;[('parent_state', '=', 'posted'), ('account_id.account_type', 'in', ('equity', 'equity_unaffected')), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
+        <field name="domain" eval="&quot;[('parent_state', '=', 'posted'), ('account_id.account_type', 'in', ('equity', 'equity_unaffected', 'equity_retained')), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
     </record>
     <record model="account.return.check.template" id="chk_tpl_audit_equity_docs">
         <field name="name" eval="'Capital movement documentation'"/>

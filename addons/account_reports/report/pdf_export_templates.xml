@@ -71,6 +71,9 @@
                         </td>
                         <td t-foreach="ln.get('columns', [])" t-as="cell"
                             t-attf-style="padding:3px 6px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; {{ 'color:#ADB5BD;' if cell.get('is_zero') else ('color:#DC3545;' if cell.get('color_class') == 'text-danger' else ('color:#198754;' if cell.get('color_class') == 'text-success' else 'color:#1F2937;')) }}">
+                            <span t-if="cell.get('cell_label')"
+                                t-attf-style="float:left; padding-right:8px; white-space:nowrap; color:#6B7280; font-size:8pt;"
+                                t-out="cell.get('cell_label')"/>
                             <t t-out="cell.get('name', '')"/>
                         </td>
                     </tr>

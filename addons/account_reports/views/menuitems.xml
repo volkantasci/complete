@@ -95,6 +95,14 @@
         sequence="30"
         groups="account.group_account_readonly,account.group_account_basic"
     />
+    <menuitem
+        id="menu_action_account_report_accrual"
+        name="Accrual Entries"
+        parent="menu_account_regularization_entries"
+        action="action_account_report_accrual"
+        sequence="40"
+        groups="account.group_account_readonly"
+    />
 
     <!-- EC Sales List (inactive by default until enabled by localization) -->
     <menuitem

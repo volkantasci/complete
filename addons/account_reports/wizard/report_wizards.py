@@ -15,7 +15,11 @@ class MulticurrencyRevaluationWizard(models.TransientModel):
         "res.company", "Company", required=True, default=lambda s: s.env.company
     )
     journal_id = fields.Many2one(
-        "account.journal", "Journal", required=True, domain=[("type", "=", "general")]
+        "account.journal",
+        "Journal",
+        required=True,
+        domain=[("type", "=", "general")],
+        default=lambda s: s._default_revaluation_journal(),
     )
     date = fields.Date("Date", required=True, default=fields.Date.context_today)
     reversal_date = fields.Date(
@@ -24,14 +28,37 @@ class MulticurrencyRevaluationWizard(models.TransientModel):
         default=lambda s: fields.Date.context_today(s) + timedelta(days=1),
     )
     expense_provision_account_id = fields.Many2one(
-        "account.account", "Expense Account", required=True
+        "account.account",
+        "Expense Account",
+        required=True,
+        domain=[
+            (
+                "account_type",
+                "in",
+                ("expense", "expense_direct_cost", "expense_depreciation", "expense_other"),
+            )
+        ],
     )
     income_provision_account_id = fields.Many2one(
-        "account.account", "Income Account", required=True
+        "account.account",
+        "Income Account",
+        required=True,
+        domain=[("account_type", "in", ("income", "income_other"))],
     )
     preview_data = fields.Json("Preview Data")
     preview_summary = fields.Text("Summary", compute="_compute_preview_summary")
     show_warning_move_id = fields.Many2one("account.move", "Existing Revaluation Entry")
+
+    @api.model
+    def _default_revaluation_journal(self):
+        comp = self.env.company
+        if comp.account_revaluation_journal_id:
+            return comp.account_revaluation_journal_id
+        return self.env["account.journal"].search(
+            [("company_id", "=", comp.id), ("type", "=", "general")],
+            order="sequence asc, id asc",
+            limit=1,
+        )
 
     @api.depends("preview_data")
     def _compute_preview_summary(self) -> None:
@@ -162,6 +189,7 @@ class MulticurrencyRevaluationWizard(models.TransientModel):
             }
         )
         reversal.action_post()
+        wiz._assign_unrealized_fx_tag()
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Revaluation Entries"),
@@ -170,6 +198,22 @@ class MulticurrencyRevaluationWizard(models.TransientModel):
             "views": [(False, "list"), (False, "form")],
             "domain": [("id", "in", [entry.id, reversal.id])],
         }
+
+    def _assign_unrealized_fx_tag(self) -> None:
+        tag = self.env["account.account.tag"].search(
+            [
+                ("name", "=", "Unrealized Foreign Exchange"),
+                ("applicability", "=", "accounts"),
+            ],
+            limit=1,
+        )
+        if not tag:
+            tag = self.env["account.account.tag"].sudo().create(
+                {"name": "Unrealized Foreign Exchange", "applicability": "accounts"}
+            )
+        accounts = self.income_provision_account_id | self.expense_provision_account_id
+        if accounts:
+            accounts.sudo().write({"tag_ids": [Command.link(tag.id)]})
 
 
 class ReportSendWizard(models.TransientModel):

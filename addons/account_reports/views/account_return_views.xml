@@ -29,7 +29,7 @@
         <field name="name">account.return.kanban.complete</field>
         <field name="model">account.return</field>
         <field name="arch" type="xml">
-            <kanban class="o_ar_return_kanban" default_group_by="date_to:month" records_draggable="0" create="1" on_create="account_reports.action_open_return_creation_wizard">
+            <kanban class="o_ar_return_kanban" default_group_by="date_to:month" records_draggable="0" create="1" on_create="account_reports.action_open_return_creation_wizard" sample="1">
                 <field name="name"/>
                 <field name="type_id"/>
                 <field name="date_from"/>
@@ -47,6 +47,9 @@
                 <field name="amount_to_pay_currency_id"/>
                 <field name="company_id"/>
                 <templates>
+                    <t groups="account.group_account_user" t-name="menu">
+                        <a role="menuitem" type="object" name="action_refresh_return" class="dropdown-item">Refresh</a>
+                    </t>
                     <t t-name="card" class="o_ar_return_card">
                         <div class="o_ar_return_row">
                             <div class="o_ar_return_identity">
@@ -94,7 +97,7 @@
         <field name="model">account.return</field>
         <field name="priority">30</field>
         <field name="arch" type="xml">
-            <kanban class="o_ar_audit_kanban" records_draggable="0" create="1" on_create="account_reports.action_open_return_creation_wizard">
+            <kanban class="o_ar_audit_kanban" records_draggable="0" create="1" on_create="account_reports.action_open_return_creation_wizard" sample="1">
                 <field name="name"/>
                 <field name="date_from"/>
                 <field name="date_to"/>
@@ -384,7 +387,8 @@
         <field name="model">account.account</field>
         <field name="priority">90</field>
         <field name="arch" type="xml">
-            <list string="Audit Balances" editable="bottom" create="0" delete="0">
+            <list string="Audit Balances" editable="bottom" create="0" delete="0" sample="1">
+                <field name="audit_has_entries" column_invisible="1"/>
                 <field name="code" readonly="1"/>
                 <field name="name" readonly="1"/>
                 <field name="account_type" readonly="1" optional="show"/>
@@ -414,6 +418,7 @@
                 <filter name="st_reviewed" string="Reviewed" domain="[('audit_status', '=', 'reviewed')]"/>
                 <filter name="st_supervised" string="Supervised" domain="[('audit_status', '=', 'supervised')]"/>
                 <filter name="st_anomaly" string="Anomaly" domain="[('audit_status', '=', 'anomaly')]"/>
+                <filter name="account_with_entries" string="With Entries" domain="[('audit_has_entries', '=', True)]"/>
                 <searchpanel>
                     <field name="account_type" string="Account Type" select="one"/>
                 </searchpanel>
@@ -474,7 +479,9 @@
                     <group string="Closing &amp; Payment Defaults">
                         <group>
                             <field name="tax_payable_account_id"/>
+                            <field name="company_tax_payable_account_id" domain="[('account_type', 'in', ('liability_current', 'liability_payable'))]" context="{'name_search_account_type': ['liability_current', 'liability_payable'], 'non_trade': True}"/>
                             <field name="tax_receivable_account_id"/>
+                            <field name="company_tax_receivable_account_id" domain="[('account_type', 'in', ('asset_current', 'asset_receivable'))]" context="{'name_search_account_type': ['asset_current', 'asset_receivable'], 'non_trade': True}"/>
                             <field name="tax_closing_rounding_profit_account_id"/>
                             <field name="tax_closing_rounding_loss_account_id"/>
                         </group>
