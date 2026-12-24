@@ -8,6 +8,7 @@ Clean-room Odoo 20.0 AGPL-3 dynamic financial reporting, Tax Returns, and Audit 
 - Cached report snapshots keyed by report, date scope, company and expression set, with per-company context, fiscal-year aligned timeline snapshots, synchronous invalidation on posted moves and lock-date changes, uniqueness/duplicate cleanup and scheduled creation.
 - Deferred revenue/expense reports show deductible-portion balances, generated/skipped deferrals and untracked journal-item warnings linked to the affected journal items; default deferred-account rows carry a dismissible warning cell with a compact item action popover.
 - Accrual Entries report and menu with a banner when active accrual entries already exist at the selected date and a link to those entries.
+- Partner Tax ID groups in the contact list show a primary **Set as main** action on duplicate parentless rows; the action requires a Tax ID and reparents the duplicate partners under the selected main partner.
 - Retained Earnings account type support across Balance Sheet/Profit and Loss/Rolled-up earnings, Trial Balance CTA audit context, intercompany comparison and statutory allocation checks.
 - All 8 expression evaluation engines (`domain`, `tax_tags`, `account_codes`, `aggregation` incl. conditional & cross-report subformulas, `external`, `custom`, `text`, `reference`) across all 6 fiscal-year-aware date scopes.
 - Period comparisons (Previous Period, Same Period Last Year, Custom Dates, Ascending/Descending order, Percentage/Amount growth display), common-size line comparison (`Percentage of`), Horizontal Groups, Financial Budgets, Tax Units, Rounding Units, Analytic groupby, and multi-company currency translation (`current` and `cta`).
@@ -44,6 +45,7 @@ Clean-room Odoo 20.0 AGPL-3 dynamic financial reporting, Tax Returns, and Audit 
 - ![Deferred Expense Warning Strip (Mobile)](../../docs/assets/account_reports/20-deferred-expense-warning-mobile.png)
 - ![Tax Returns Empty State (Mobile)](../../docs/assets/account_reports/21-tax-returns-empty-mobile.png)
 - ![Working Files Empty State (Mobile)](../../docs/assets/account_reports/22-working-files-empty-mobile.png)
+- ![Partner Set as Main](../../docs/assets/account_reports/23-partner-set-as-main.png)
 
 ## License
 

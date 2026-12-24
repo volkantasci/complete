@@ -5,7 +5,7 @@ import re
 from datetime import date
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 RETURN_PERIODICITY_CHOICES = [
     ("monthly", "Monthly"),
@@ -655,7 +655,7 @@ class CompanyReportsExtension(models.Model):
             branch_ids = self.env["res.company"].search([("id", "child_of", comp.id)]).ids
             fiscal_lock = max(
                 comp._get_user_lock_date("fiscalyear_lock_date") or min_date,
-                comp._get_user_lock_date("hard_lock_date") or min_date,
+                comp.sudo().user_hard_lock_date or min_date,
             )
             tax_lock = comp._get_user_lock_date("tax_lock_date") or min_date
             non_tax_dom = [("company_id", "in", branch_ids), ("date", ">", fiscal_lock)]
@@ -726,6 +726,25 @@ class PartnerReportsExtension(models.Model):
     account_represented_company_ids = fields.One2many(
         "res.company", "account_representative_id", "Represented Companies"
     )
+
+    def set_commercial_partner_main(self):
+        self.ensure_one()
+        if not self.has_vat:
+            raise UserError(
+                self.env._(
+                    "A partner must have a Tax ID before it can be set as main."
+                )
+            )
+        duplicates = self.search(
+            [
+                ("id", "!=", self.id),
+                ("vat", "=", self.vat),
+                ("parent_id", "=", False),
+            ]
+        )
+        if duplicates:
+            duplicates.write({"parent_id": self.id})
+        return duplicates
 
 
 class FinancialYearOpeningExtension(models.TransientModel):

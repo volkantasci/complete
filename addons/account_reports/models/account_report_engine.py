@@ -3950,7 +3950,7 @@ class AccountReportEngine(models.Model):
         soft_lock = snap_env._get_lock_date_for_all_users(
             comp, "fiscalyear_lock_date", now
         )
-        hard_lock = comp._get_user_lock_date("hard_lock_date")
+        hard_lock = comp.sudo().user_hard_lock_date
         locks = [d for d in (soft_lock, hard_lock) if d]
         if not locks:
             return []

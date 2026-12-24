@@ -1,0 +1,16 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_reports.SetAsMainPartnerField">
+        <span class="o_set_as_main_partner_cell">
+            <span class="o_set_as_main_partner_name" t-out="this.partnerName"/>
+            <button
+                t-if="this.showButton"
+                type="button"
+                class="btn btn-primary btn-sm o_set_as_main_partner_btn"
+                t-on-click="(ev) => this.onClick(ev)"
+                t-out="this.buttonLabel"
+            />
+        </span>
+    </t>
+</templates>
