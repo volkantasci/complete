@@ -223,7 +223,8 @@ class TestBatchPaymentDeltaUI(HttpCase):
             }
         ).id
         self.browser_js(
-            f"/odoo?cids={self.company.id}",
+            f"/odoo/action-account_batch_payment.action_batch_payment_in"
+            f"?cids={self.company.id}",
             f"""
             (async () => {{
                 {WAIT_HELPER}
@@ -231,6 +232,12 @@ class TestBatchPaymentDeltaUI(HttpCase):
                     () => odoo.__WOWL_DEBUG__ &&
                         odoo.__WOWL_DEBUG__.root,
                     'odoo debug root'
+                );
+                await waitFor(
+                    () => document.querySelector(
+                        '.o_bp_list .o_data_row, .o_list_view .o_data_row'
+                    ),
+                    'batch list row'
                 );
                 const env = odoo.__WOWL_DEBUG__.root.env;
                 await env.services.action.doAction({{
