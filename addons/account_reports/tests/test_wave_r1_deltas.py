@@ -3,11 +3,13 @@
 # ruff: noqa: E501
 import io
 from datetime import date, datetime, timedelta
+from unittest import mock
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from openpyxl import load_workbook
+from psycopg2.errors import UniqueViolation
 
 from .test_account_reports import AccountReportsTestBase
 
@@ -257,8 +259,43 @@ class TestWaveR1ReportsDeltas(AccountReportsTestBase):
         self.assertIn(("account_id.code", "=like", "400000%"), act["domain"])
 
     def test_d27_journal_audit_xlsx_numeric_cells(self) -> None:
+        tax = self.env["account.tax"].search(
+            [
+                ("company_id", "=", self.company.id),
+                ("type_tax_use", "=", "sale"),
+                ("active", "=", True),
+            ],
+            limit=1,
+        )
+        self.assertTrue(tax)
+        taxed_invoice = self.co_env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "company_id": self.company.id,
+                "journal_id": self.sale_j.id,
+                "partner_id": self.partner_cust.id,
+                "invoice_date": date(2026, 2, 15),
+                "date": date(2026, 2, 15),
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "name": "D27 Taxed License",
+                            "account_id": self.inc_acc.id,
+                            "price_unit": 100.0,
+                            "tax_ids": [Command.set([tax.id])],
+                        }
+                    )
+                ],
+            }
+        )
+        taxed_invoice.action_post()
+        self.assertTrue(taxed_invoice.invoice_line_ids.tax_ids)
+        self.assertTrue(taxed_invoice.line_ids.filtered(lambda line: line.tax_line_id))
         ja = self.co_env.ref("account_reports.journal_report")
         opts = ja.get_options({"date": self._rng(), "unfold_all": True})
+        audit_handler = ja._get_custom_handler()
+        audit_sections = audit_handler._get_export_extra_sections(ja, opts)
+        self.assertTrue(audit_sections[0]["rows"])
         out = ja.export_to_xlsx(opts)
         wb = load_workbook(io.BytesIO(out["file_content"]), data_only=False)
         ws = wb[wb.sheetnames[0]]
@@ -297,6 +334,38 @@ class TestWaveR1ReportsDeltas(AccountReportsTestBase):
         detail_row = titles["Journal Entries Detail"] + 2
         self.assertIsInstance(ws.cell(detail_row, 1).value, (date, datetime))
         self.assertIsInstance(ws.cell(detail_row, 6).value, (int, float))
+        # Tax-summary and grid-summary cells carry raw numeric values, never text.
+        section_titles = {
+            "Tax Summary by Journal",
+            "Grid Summary by Journal",
+            "Journal Entries Detail",
+        }
+        for title, numeric_cols in (
+            ("Tax Summary by Journal", (3, 4, 5, 6, 7)),
+            ("Grid Summary by Journal", (2, 3, 4, 5, 6, 7)),
+        ):
+            data_rows = []
+            row = titles[title] + 2
+            while (
+                row <= ws.max_row
+                and ws.cell(row, 1).value is not None
+                and ws.cell(row, 1).value not in section_titles
+            ):
+                data_rows.append(row)
+                row += 1
+            self.assertTrue(data_rows, f"No data rows for {title}")
+            for data_row in data_rows:
+                for col in numeric_cols:
+                    value = ws.cell(data_row, col).value
+                    self.assertIsInstance(value, (int, float))
+                    self.assertNotIsInstance(value, bool)
+                    self.assertNotIn("$", ws.cell(data_row, col).number_format or "")
+                if title == "Grid Summary by Journal":
+                    self.assertAlmostEqual(
+                        ws.cell(data_row, 6).value,
+                        ws.cell(data_row, 4).value - ws.cell(data_row, 5).value,
+                        places=2,
+                    )
         # Date columns and zero numeric cells stay written with valid number formats.
         detail_rows = [
             r for r in range(detail_row, ws.max_row + 1) if isinstance(ws.cell(r, 1).value, (date, datetime))
@@ -643,6 +712,7 @@ class TestWaveR1ReportsDeltas(AccountReportsTestBase):
             None,
         )
         self.assertTrue(warn)
+        self.assertEqual(warn.get("level"), "info")
         self.assertTrue(warn.get("action"))
         self.assertFalse(warn.get("action", {}).get("context", {}).get("create", True))
         # a second move switches the action to a journal-item list
@@ -671,44 +741,217 @@ class TestWaveR1ReportsDeltas(AccountReportsTestBase):
             [w.get("id") for w in rep.get_report_information({"date": rng})["warnings"]],
         )
 
-    def test_d36_d37_d54_d55_d56_snapshots(self) -> None:
-        snap_env = self.co_env["account.report.snapshot"]
-        self.assertIn("gl_initial_balance", snap_env.SUBENGINE_VERSIONS)
-        self.assertGreaterEqual(snap_env.SUBENGINE_VERSIONS["gl_initial_balance"], 2)
-        self.assertEqual(
-            snap_env._get_option_keys_to_remove_for_snapshot(),
-            ("hide_0_lines", "growth_display", "export_format", "hide_growth_display_filter"),
+    def test_d34_revaluation_defaults_rate_limit_and_tag(self) -> None:
+        reval = self.co_env.ref("account_reports.multicurrency_revaluation_report")
+        as_of = {"mode": "single", "filter": "custom", "date_to": "2026-03-01"}
+        company = self.company.sudo()
+        company.account_revaluation_journal_id = False
+        journals = self.env["account.journal"].search(
+            [("company_id", "=", self.company.id), ("type", "=", "general")],
+            order="sequence asc, id asc",
         )
-        bs = self.co_env.ref("account_reports.balance_sheet")
-        stored = bs._get_snapshot_options_to_store(
+        self.assertTrue(journals)
+        first_misc = journals[0]
+        wiz_model = self.env["account.multicurrency.revaluation.wizard"].with_company(
+            self.company
+        )
+        self.assertEqual(wiz_model._default_revaluation_journal(), first_misc)
+        exp_domain = wiz_model._fields["expense_provision_account_id"].domain
+        inc_domain = wiz_model._fields["income_provision_account_id"].domain
+        exp_accounts = self.env["account.account"].search(exp_domain)
+        inc_accounts = self.env["account.account"].search(inc_domain)
+        self.assertIn(self.exp_acc, exp_accounts)
+        self.assertNotIn(self.inc_acc, exp_accounts)
+        self.assertIn(self.inc_acc, inc_accounts)
+        self.assertNotIn(self.exp_acc, inc_accounts)
+        self.assertTrue(
+            all(
+                acc.account_type
+                in (
+                    "expense",
+                    "expense_direct_cost",
+                    "expense_depreciation",
+                    "expense_other",
+                )
+                for acc in exp_accounts
+            )
+        )
+        self.assertTrue(
+            all(acc.account_type in ("income", "income_other") for acc in inc_accounts)
+        )
+        # The rate in force on as_of + 1 day drives the report valuation.
+        opts = reval.get_options({"date": as_of})
+        expected_next = company.currency_id._get_conversion_rate(
+            company.currency_id, self.eur, company, date(2026, 3, 2)
+        )
+        expected_same_day = company.currency_id._get_conversion_rate(
+            company.currency_id, self.eur, company, date(2026, 3, 1)
+        )
+        reported_rate = opts["currency_rates"][str(self.eur.id)]["rate"]
+        self.assertAlmostEqual(reported_rate, expected_next, places=6)
+        self.assertNotAlmostEqual(expected_next, expected_same_day, places=6)
+        self.assertEqual(opts["load_more_limit"], 80)
+        info = reval.get_report_information({"date": as_of})
+        self.assertTrue(any(ln.get("model") == "account.account" for ln in info["lines"]))
+        adj_info = reval.get_report_information(
+            {"date": as_of, "revaluation_adjustment_mode": True}
+        )
+        self.assertEqual(adj_info["options"]["load_more_limit"], 5000)
+        self.assertFalse(any(ln.get("model") == "account.account" for ln in adj_info["lines"]))
+        # Wizard defaults, preview data and provision-account tag.
+        wiz_act = reval.dispatch_report_action(info["options"], "action_open_revaluation_wizard")
+        self.assertEqual(wiz_act["context"]["default_journal_id"], first_misc.id)
+        self.assertTrue(wiz_act["context"]["default_preview_data"])
+        wiz = (
+            self.co_env["account.multicurrency.revaluation.wizard"]
+            .with_context(wiz_act["context"])
+            .create(
+                {
+                    "expense_provision_account_id": self.exp_acc.id,
+                    "income_provision_account_id": self.inc_acc.id,
+                }
+            )
+        )
+        self.assertEqual(wiz.journal_id, first_misc)
+        self.assertTrue(wiz.preview_data)
+        wiz.with_user(self.usr_accountant).create_entries()
+        tag = self.env["account.account.tag"].search(
+            [("name", "=", "Unrealized Foreign Exchange"), ("applicability", "=", "accounts")],
+            limit=1,
+        )
+        self.assertTrue(tag)
+        self.assertIn(tag, self.exp_acc.with_company(self.company).tag_ids)
+        self.assertIn(tag, self.inc_acc.with_company(self.company).tag_ids)
+
+    def _make_d35_snapshot(self, report_xmlid, company, **vals):
+        report = self.co_env.ref(report_xmlid)
+        base = {
+            "report_id": report.id,
+            "engine_func": "grouped",
+            "engine_version": 1,
+            "company_id": company.id,
+            "date": date(2026, 3, 31),
+            "serialized_options": {"cids": [company.id]},
+            "serialized_formulas_dict": {},
+        }
+        base.update(vals)
+        return self.env["account.report.snapshot"].sudo().create(base)
+
+    def test_d35_partner_and_account_merge_snapshot_collection(self) -> None:
+        partner_snap1 = self._make_d35_snapshot(
+            "account_reports.partner_ledger_report", self.company, groupby="partner_id"
+        )
+        partner_snap2 = self._make_d35_snapshot(
+            "account_reports.customer_statement_report", self.company, groupby="res.partner"
+        )
+        other_snap = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="all_expressions",
+            groupby=False,
+        )
+        p1 = self.env["res.partner"].create({"name": "D35 Merge Source One"})
+        p2 = self.env["res.partner"].create({"name": "D35 Merge Source Two"})
+        wizard = self.env["base.partner.merge.automatic.wizard"].create({})
+        lock_trigger = self.env["account.lock_exception"]
+        with mock.patch.object(
+            type(lock_trigger), "_trigger_report_snapshot_creation", autospec=True
+        ) as trigger:
+            wizard._merge([p1.id, p2.id], dst_partner=p1, extra_checks=False)
+            self.assertTrue(trigger.called)
+        self.assertFalse(partner_snap1.exists())
+        self.assertFalse(partner_snap2.exists())
+        self.assertTrue(other_snap.exists())
+        # A failed lock acquisition aborts the merge and leaves snapshots intact.
+        p3 = self.env["res.partner"].create({"name": "D35 Lock Source One"})
+        p4 = self.env["res.partner"].create({"name": "D35 Lock Source Two"})
+        failing_snap = self._make_d35_snapshot(
+            "account_reports.partner_ledger_report",
+            self.company,
+            date=date(2026, 4, 30),
+            groupby="partner_id",
+        )
+        with mock.patch.object(
+            type(self.env["account.report.snapshot"]),
+            "_acquire_snapshot_lock",
+            autospec=True,
+            side_effect=RuntimeError("lock contention"),
+        ):
+            with self.assertRaises(RuntimeError):
+                wizard._merge([p3.id, p4.id], dst_partner=p3, extra_checks=False)
+        self.assertTrue(p3.exists())
+        self.assertTrue(p4.exists())
+        self.assertTrue(failing_snap.exists())
+        # Account merge across companies removes snapshots for both companies.
+        acc1 = self.co_env["account.account"].create(
             {
-                "export_format": "xlsx",
-                "hide_0_lines": "always",
-                "growth_display": "percent",
-                "hide_growth_display_filter": True,
-                "keep": 1,
+                "name": "D35 Merge Account One",
+                "code": "D3501",
+                "account_type": "asset_current",
+                "company_ids": [Command.set([self.company.id])],
             }
         )
-        self.assertEqual(stored, {"keep": 1})
-        converted = snap_env._read_result_partitions(
-            {"partitions": [{"key": ["cg", ["a"]], "rows": []}]}
+        acc2 = (
+            self.env["account.account"]
+            .with_company(self.company_b)
+            .create(
+                {
+                    "name": "D35 Merge Account Two",
+                    "code": "D3502",
+                    "account_type": "asset_current",
+                    "company_ids": [Command.set([self.company_b.id])],
+                }
+            )
         )
-        self.assertEqual(converted["partitions"][0]["key"], ("cg", ("a",)))
-        self.assertFalse(snap_env._cron_garbage_collect_snapshots() is False)
+        co_snap = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2026, 5, 31),
+            groupby=False,
+        )
+        co_b_snap = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company_b,
+            engine_func="all_expressions",
+            date=date(2026, 5, 31),
+            groupby=False,
+        )
+        with mock.patch.object(
+            type(lock_trigger), "_trigger_report_snapshot_creation", autospec=True
+        ) as trigger:
+            self.env["account.merge.wizard"]._action_merge(acc1 | acc2)
+            self.assertTrue(trigger.called)
+        self.assertFalse(co_snap.exists())
+        self.assertFalse(co_b_snap.exists())
+
+
+    def test_d36_snapshot_lock_gc_and_race(self) -> None:
+        snap_env = self.env["account.report.snapshot"].sudo()
+        gc_cron = self.env.ref("account_reports.cron_ar_gc_snapshots")
+        self.assertFalse(gc_cron.active)
+        invalidated = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2026, 1, 31),
+            groupby=False,
+            invalidated=True,
+        )
+        self.assertTrue(snap_env._cron_garbage_collect_snapshots())
+        self.assertTrue(invalidated.exists())
+        param = self.env["ir.config_parameter"].sudo().search(
+            [("key", "=", "account_reports.snapshot_lock")], limit=1
+        )
+        self.assertTrue(param)
+        before_lock = param.value
         self.assertTrue(snap_env._acquire_snapshot_lock())
-        self.assertTrue(
-            bs.with_context(allowed_company_ids=[self.company.id, self.company_b.id])._snapshot_forbidden()
-        )
-        # fiscal-year aligned snapshot periods and cron creation
-        company = self.company.sudo()
-        company.write({"fiscalyear_lock_date": date(2025, 12, 31)})
-        periods = bs._get_snapshot_periods(company)
-        self.assertIn((date(2025, 12, 31), date(2025, 1, 1)), periods)
+        param.invalidate_recordset(["value"])
+        self.assertNotEqual(param.value, before_lock)
         rep = self.co_env["account.report"].create(
             {
-                "name": "D37 Snapshot Report",
+                "name": "D36 Lock Race Report",
                 "enable_snapshots": True,
-                "filter_date_range": True,
                 "column_ids": [
                     Command.create(
                         {
@@ -722,9 +965,7 @@ class TestWaveR1ReportsDeltas(AccountReportsTestBase):
                     Command.create(
                         {
                             "name": "Income",
-                            "code": "D37_INC",
-                            "foldability": "always_unfolded",
-                            "groupby": "account_id",
+                            "code": "D36_INC",
                             "expression_ids": [
                                 Command.create(
                                     {
@@ -740,33 +981,554 @@ class TestWaveR1ReportsDeltas(AccountReportsTestBase):
                 ],
             }
         )
-        created = rep._cron_create_snapshots()
-        self.assertGreater(created, 0)
+        opts = rep.get_options({"date": self._rng()})
+        now = fields.Datetime.now()
+        with mock.patch.object(
+            type(snap_env), "_acquire_snapshot_lock", autospec=True, side_effect=RuntimeError("lock race")
+        ), mock.patch.object(
+            type(self.env["account.lock_exception"]), "_trigger_report_snapshot_creation", autospec=True
+        ) as retry_trigger:
+            rep._compute_all_expression_values(opts, opts["column_groups"][0])
+            self.assertTrue(retry_trigger.called)
+        self.assertFalse(snap_env.search([("report_id", "=", rep.id)]))
+        retry_at = retry_trigger.call_args.kwargs.get("at")
+        self.assertIsNotNone(retry_at)
+        self.assertGreaterEqual(retry_at, now + timedelta(minutes=4, seconds=50))
+        self.assertLessEqual(retry_at, fields.Datetime.now() + timedelta(minutes=5, seconds=10))
+        company = self.company.sudo()
+        company.write({"tax_lock_date": date(2025, 12, 31)})
+        non_tax = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2026, 3, 31),
+            groupby=False,
+        )
+        tax_snap = self._make_d35_snapshot(
+            "account.generic_tax_report",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2025, 12, 31),
+            groupby=False,
+        )
+        with mock.patch.object(
+            type(self.env["account.lock_exception"]), "_trigger_report_snapshot_creation", autospec=True
+        ) as gc_trigger:
+            company.write({"fiscalyear_lock_date": date(2025, 12, 31)})
+            self.assertTrue(gc_trigger.called)
+        self.assertFalse(non_tax.exists())
+        self.assertTrue(tax_snap.exists())
+        with mock.patch.object(
+            type(self.env["account.lock_exception"]), "_trigger_report_snapshot_creation", autospec=True
+        ) as gc_trigger:
+            company.write({"tax_lock_date": date(2025, 6, 30)})
+            self.assertTrue(gc_trigger.called)
+        self.assertFalse(tax_snap.exists())
+        exc_non_tax = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2025, 12, 31),
+            groupby=False,
+        )
+        exc_tax = self._make_d35_snapshot(
+            "account.generic_tax_report",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2025, 12, 31),
+            groupby=False,
+        )
+        with mock.patch.object(
+            type(self.env["account.lock_exception"]), "_trigger_report_snapshot_creation", autospec=True
+        ) as exc_trigger:
+            exception = self.env["account.lock_exception"].create(
+                {
+                    "company_id": self.company.id,
+                    "lock_date_field": "fiscalyear_lock_date",
+                    "lock_date": date(2025, 6, 30),
+                }
+            )
+            self.assertTrue(exc_trigger.called)
+        self.assertFalse(exc_non_tax.exists())
+        self.assertTrue(exc_tax.exists())
+        self.assertEqual(
+            snap_env._get_lock_date_for_all_users(
+                company, "fiscalyear_lock_date", fields.Datetime.now()
+            ),
+            date(2025, 6, 30),
+        )
+        # Write and delete of a fiscal-year lock exception collect their non-tax snapshots.
+        after_create = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2025, 12, 31),
+            groupby=False,
+        )
+        with mock.patch.object(
+            type(self.env["account.lock_exception"]), "_trigger_report_snapshot_creation", autospec=True
+        ) as exc_write_trigger:
+            exception.write({"lock_date": date(2025, 9, 30)})
+            self.assertTrue(exc_write_trigger.called)
+        self.assertFalse(after_create.exists())
+        self.assertTrue(exc_tax.exists())
+        self.assertEqual(
+            snap_env._get_lock_date_for_all_users(
+                company, "fiscalyear_lock_date", fields.Datetime.now()
+            ),
+            date(2025, 9, 30),
+        )
+        after_write = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2025, 12, 31),
+            groupby=False,
+        )
+        with mock.patch.object(
+            type(self.env["account.lock_exception"]), "_trigger_report_snapshot_creation", autospec=True
+        ) as exc_unlink_trigger:
+            exception.unlink()
+            self.assertTrue(exc_unlink_trigger.called)
+        self.assertFalse(after_write.exists())
+        self.assertTrue(exc_tax.exists())
+
+    def test_d37_d54_snapshot_uniqueness_lookup_versions_alignment(self) -> None:
+        snap_env = self.env["account.report.snapshot"].sudo()
+        self.assertIn(
+            "NULLS NOT DISTINCT",
+            str(type(snap_env)._snapshot_identity_uniq._index_definition).upper(),
+        )
+        self.env.cr.execute(
+            "SELECT indexdef FROM pg_indexes WHERE tablename = 'account_report_snapshot'"
+        )
         self.assertTrue(
-            self.co_env["account.report.snapshot"].search_count(
-                [("report_id", "=", rep.id), ("engine_func", "=", "grouped")]
+            any(
+                "NULLS NOT DISTINCT" in (row[0] or "").upper()
+                for row in self.env.cr.fetchall()
             )
         )
-        # Snapshot lookup reuses the stored result for the same period.
-        opts = rep.get_options(
+        self.assertEqual(
+            snap_env._get_option_keys_to_remove_for_snapshot(),
+            ("hide_0_lines", "growth_display", "export_format", "hide_growth_display_filter"),
+        )
+        bs = self.co_env.ref("account_reports.balance_sheet")
+        self.assertEqual(
+            bs._get_snapshot_options_to_store(
+                {
+                    "export_format": "xlsx",
+                    "hide_0_lines": "always",
+                    "growth_display": "percent",
+                    "hide_growth_display_filter": True,
+                    "keep": 1,
+                }
+            ),
+            {"keep": 1},
+        )
+        old = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="gl_initial_balance",
+            engine_version=1,
+            date=date(2026, 1, 31),
+            groupby=False,
+        )
+        old_tax_tags = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="tax_tags",
+            engine_version=1,
+            date=date(2026, 1, 31),
+            groupby=False,
+        )
+        old_account_codes = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="account_codes",
+            engine_version=3,
+            date=date(2026, 1, 31),
+            groupby=False,
+        )
+        self.assertGreaterEqual(snap_env._purge_outdated_engine_snapshots(), 1)
+        self.assertFalse(old.exists())
+        self.assertFalse(old_tax_tags.exists())
+        self.assertFalse(old_account_codes.exists())
+        report = self.co_env["account.report"].create(
             {
-                "date": {
-                    "mode": "range",
-                    "filter": "custom",
-                    "date_from": "2025-01-01",
-                    "date_to": "2025-12-31",
+                "name": "D37 Snapshot Report",
+                "enable_snapshots": True,
+                "column_ids": [
+                    Command.create(
+                        {
+                            "name": "Balance",
+                            "expression_label": "balance",
+                            "figure_type": "monetary",
+                        }
+                    )
+                ],
+                "line_ids": [
+                    Command.create(
+                        {
+                            "name": "Income",
+                            "code": "D37_INC",
+                            "expression_ids": [
+                                Command.create(
+                                    {
+                                        "label": "balance",
+                                        "engine": "domain",
+                                        "formula": "[('account_id.account_type', '=', 'income')]",
+                                        "subformula": "sum",
+                                    }
+                                )
+                            ],
+                        }
+                    )
+                ],
+            }
+        )
+        duplicate_vals = {
+            "report_id": report.id,
+            "engine_func": "d37_unique",
+            "engine_version": 1,
+            "company_id": self.company.id,
+            "date": date(2026, 2, 28),
+            "groupby": False,
+            "serialized_options": {"cids": [self.company.id]},
+            "serialized_formulas_dict": {"1": "[]"},
+        }
+        snap_env.create(duplicate_vals)
+        self.env.flush_all()
+        with self.assertRaises(UniqueViolation):
+            with self.env.cr.savepoint():
+                snap_env.create(duplicate_vals)
+                self.env.flush_all()
+        opts = report.get_options({"date": self._rng()})
+        report._compute_all_expression_values(opts, opts["column_groups"][0])
+        snap = snap_env.search(
+            [("report_id", "=", report.id), ("engine_func", "=", "all_expressions")], limit=1
+        )
+        self.assertTrue(snap)
+        snap.write(
+            {
+                "serialized_formulas_dict": {
+                    **(snap.serialized_formulas_dict or {}),
+                    "extra": "kept",
                 }
             }
         )
-        before = self.co_env["account.report.snapshot"].search_count(
+        hit = report._find_expression_snapshot(
+            snap_env, opts, date(2026, 3, 31), snap.serialized_options
+        )
+        self.assertEqual(hit, snap)
+        cron = self.env.ref("account_reports.cron_ar_create_snapshots")
+        line = report.line_ids[:1]
+        with mock.patch.object(type(cron), "_trigger", autospec=True) as trigger:
+            expr = self.env["account.report.expression"].create(
+                {
+                    "label": "balance2",
+                    "engine": "domain",
+                    "formula": "[]",
+                    "subformula": "sum",
+                    "report_line_id": line.id,
+                }
+            )
+            self.assertTrue(trigger.called)
+            trigger.reset_mock()
+            expr.write({"formula": "[('account_id.account_type', '=', 'income')]"})
+            self.assertTrue(trigger.called)
+        self.assertTrue(
+            bs.with_context(
+                allowed_company_ids=[self.company.id, self.company_b.id]
+            )._snapshot_forbidden()
+        )
+        company = self.company.sudo()
+        company.write(
+            {
+                "fiscalyear_last_month": "6",
+                "fiscalyear_last_day": 30,
+                "fiscalyear_lock_date": date(2025, 12, 31),
+            }
+        )
+        self.assertIn((date(2025, 6, 30), date(2024, 7, 1)), bs._get_snapshot_periods(company))
+        # Duplicate rows with a null groupby are deduplicated by the module init SQL.
+        self.env.cr.execute(
+            "SELECT indexname FROM pg_indexes WHERE tablename = 'account_report_snapshot' "
+            "AND indexdef ILIKE '%%NULLS NOT DISTINCT%%'"
+        )
+        index_name = self.env.cr.fetchone()[0]
+        self.env.cr.execute(f'DROP INDEX "{index_name}"')
+        cleanup_vals = {
+            "report_id": report.id,
+            "engine_func": "d37_cleanup",
+            "engine_version": 1,
+            "company_id": self.company.id,
+            "date": date(2026, 2, 28),
+            "groupby": False,
+            "serialized_options": {"cids": [self.company.id]},
+            "serialized_formulas_dict": {"1": "[]"},
+        }
+        snap_env.create(cleanup_vals)
+        snap_env.create(cleanup_vals)
+        self.env.flush_all()
+        snap_env.init()
+        self.env.cr.execute(
+            "SELECT COUNT(*) FROM account_report_snapshot WHERE engine_func = 'd37_cleanup'"
+        )
+        self.assertEqual(self.env.cr.fetchone()[0], 1)
+
+    def test_d55_d56_always_unfolded_snapshot_expansion(self) -> None:
+        company = self.company.sudo()
+        self._post_entry(
+            company,
+            self.misc_j,
+            date(2025, 3, 15),
+            [(self.exp_acc, 300.0, 0.0, None), (self.cash_acc, 0.0, 300.0, None)],
+        )
+        rep = self.co_env["account.report"].create(
+            {
+                "name": "D55 D56 Grouped Snapshot Report",
+                "enable_snapshots": True,
+                "filter_date_range": True,
+                "column_ids": [
+                    Command.create(
+                        {
+                            "name": "Balance",
+                            "expression_label": "balance",
+                            "figure_type": "monetary",
+                        }
+                    )
+                ],
+                "line_ids": [
+                    Command.create(
+                        {
+                            "name": "Always Income",
+                            "code": "D56_INC",
+                            "foldability": "always_unfolded",
+                            "groupby": "account_id",
+                            "expression_ids": [
+                                Command.create(
+                                    {
+                                        "label": "balance",
+                                        "engine": "domain",
+                                        "formula": "[('account_id.account_type', '=', 'income')]",
+                                        "subformula": "sum",
+                                    }
+                                )
+                            ],
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "name": "Always Expense",
+                            "code": "D56_EXP",
+                            "foldability": "always_unfolded",
+                            "groupby": "account_id",
+                            "expression_ids": [
+                                Command.create(
+                                    {
+                                        "label": "balance",
+                                        "engine": "domain",
+                                        "formula": "[('account_id.account_type', '=', 'expense')]",
+                                        "subformula": "sum",
+                                    }
+                                )
+                            ],
+                        }
+                    ),
+                ],
+            }
+        )
+        with mock.patch.object(
+            type(self.env["account.lock_exception"]), "_trigger_report_snapshot_creation", autospec=True
+        ):
+            company.write({"fiscalyear_lock_date": date(2025, 12, 31)})
+        rng = {
+            "mode": "range",
+            "filter": "custom",
+            "date_from": "2025-01-01",
+            "date_to": "2025-12-31",
+        }
+        engine_cls = type(rep)
+        orig_compute = engine_cls._compute_all_expression_values
+        orig_expand = engine_cls._expand_declarative_line
+        orig_part = engine_cls._grouped_snapshot_partition_key
+
+        def _partition_sizes(keys):
+            return [len([part for part in key if part[0] != "line"]) for key in keys]
+
+        calls = {"totals": 0, "grouping": 0, "partitions": []}
+
+        def count_compute(self, options, col_group):
+            calls["totals"] += 1
+            return orig_compute(self, options, col_group)
+
+        def count_expand(
+            self, ln, parent_line_id, groupby, options, budget_maps=None, offset=0
+        ):
+            calls["grouping"] += 1
+            calls["partitions"].append(orig_part(self, options, ln.id))
+            return orig_expand(
+                self, ln, parent_line_id, groupby, options, budget_maps=budget_maps, offset=offset
+            )
+
+        with mock.patch.object(engine_cls, "_compute_all_expression_values", count_compute), mock.patch.object(
+            engine_cls, "_expand_declarative_line", count_expand
+        ):
+            info = rep.get_report_information({"date": rng})
+        self.assertEqual(calls["totals"], 1)
+        self.assertEqual(calls["grouping"], 2)
+        self.assertEqual(_partition_sizes(calls["partitions"]), [1, 1])
+        snap_env = self.env["account.report.snapshot"].sudo()
+        snaps = snap_env.search([("report_id", "=", rep.id)])
+        totals_snaps = snaps.filtered(lambda s: s.engine_func == "all_expressions")
+        grouped_snaps = snaps.filtered(lambda s: s.engine_func == "grouped")
+        self.assertTrue(totals_snaps)
+        self.assertEqual(len(grouped_snaps), 1)
+        grouped_result = snap_env._read_result_partitions(grouped_snaps.result)
+        partitions = grouped_result.get("partitions") or []
+        self.assertEqual(len(partitions), 2)
+        self.assertEqual(
+            {part["key"][-1][1] for part in partitions}, set(rep.line_ids.ids)
+        )
+        # Inside the locked period, totals and expansions are served by snapshots.
+        first_lines = info["lines"]
+        with mock.patch.object(
+            engine_cls, "_fetch_aml_totals", side_effect=AssertionError("engine query")
+        ):
+            locked_info = rep.get_report_information({"date": rng})
+        self.assertEqual(locked_info["lines"], first_lines)
+        # A later rendering with a comparison period uses two partitions per grouping
+        # and recomputes only the unlocked partition of the comparison.
+        cmp_calls = {"totals": 0, "grouping": 0, "partitions": []}
+        fetch_count = {"value": 0}
+        orig_fetch = engine_cls._fetch_aml_totals
+
+        def count_cmp_compute(self, options, col_group):
+            cmp_calls["totals"] += 1
+            return orig_compute(self, options, col_group)
+
+        def count_cmp_expand(
+            self, ln, parent_line_id, groupby, options, budget_maps=None, offset=0
+        ):
+            cmp_calls["grouping"] += 1
+            cmp_calls["partitions"].append(orig_part(self, options, ln.id))
+            return orig_expand(
+                self, ln, parent_line_id, groupby, options, budget_maps=budget_maps, offset=offset
+            )
+
+        def counted_fetch(self, domain, options, col_group, date_scope="strict_range"):
+            fetch_count["value"] += 1
+            return orig_fetch(self, domain, options, col_group, date_scope)
+
+        with mock.patch.object(
+            engine_cls, "_compute_all_expression_values", count_cmp_compute
+        ), mock.patch.object(
+            engine_cls, "_expand_declarative_line", count_cmp_expand
+        ), mock.patch.object(
+            engine_cls, "_fetch_aml_totals", counted_fetch
+        ):
+            cmp_info = rep.get_report_information(
+                {
+                    "date": rng,
+                    "comparison": {"filter": "same_last_year", "number_period": 1},
+                }
+            )
+        self.assertEqual(cmp_calls["totals"], 2)
+        self.assertEqual(cmp_calls["grouping"], 2)
+        self.assertEqual(_partition_sizes(cmp_calls["partitions"]), [2, 2])
+        self.assertEqual(fetch_count["value"], 6)
+        merged_result = snap_env._read_result_partitions(grouped_snaps.result)
+        self.assertEqual(len(merged_result.get("partitions") or []), 4)
+        # Snapshot read-back matches a fresh rendering for both partition layouts.
+        with mock.patch.object(
+            engine_cls, "_fetch_aml_totals", side_effect=AssertionError("engine query")
+        ):
+            repeated = rep.get_report_information(
+                {
+                    "date": rng,
+                    "comparison": {"filter": "same_last_year", "number_period": 1},
+                }
+            )
+        self.assertEqual(repeated["lines"], cmp_info["lines"])
+
+    def test_d37_per_company_snapshot_context(self) -> None:
+        company_b = self.company_b.sudo()
+        journal_b = self._journal(self.company_b, "general")
+        income_b = self._account(self.company_b, "income")
+        cash_b = self._account(self.company_b, "asset_cash")
+        self.assertTrue(journal_b and income_b and cash_b)
+        self._post_entry(
+            self.company_b,
+            journal_b,
+            date(2025, 2, 10),
+            [(cash_b, 300.0, 0.0, None), (income_b, 0.0, 300.0, None)],
+        )
+        company_b.write(
+            {
+                "fiscalyear_last_month": "6",
+                "fiscalyear_last_day": 30,
+                "fiscalyear_lock_date": date(2025, 12, 31),
+            }
+        )
+        self.company.sudo().write({"fiscalyear_lock_date": date(2025, 12, 31)})
+        rep = self.co_env["account.report"].create(
+            {
+                "name": "D37 Per Company Snapshot",
+                "enable_snapshots": True,
+                "filter_date_range": True,
+                "column_ids": [
+                    Command.create(
+                        {
+                            "name": "Balance",
+                            "expression_label": "balance",
+                            "figure_type": "monetary",
+                        }
+                    )
+                ],
+                "line_ids": [
+                    Command.create(
+                        {
+                            "name": "Income",
+                            "code": "D37_CTX",
+                            "expression_ids": [
+                                Command.create(
+                                    {
+                                        "label": "balance",
+                                        "engine": "domain",
+                                        "formula": "[('account_id.account_type', '=', 'income')]",
+                                        "subformula": "sum",
+                                    }
+                                )
+                            ],
+                        }
+                    )
+                ],
+            }
+        )
+        env_both = rep.with_context(
+            allowed_company_ids=[self.company.id, self.company_b.id]
+        )
+        with mock.patch.object(
+            type(self.env["account.lock_exception"]), "_trigger_report_snapshot_creation", autospec=True
+        ):
+            env_both._cron_create_snapshots()
+        snap_env = self.env["account.report.snapshot"].sudo()
+        snaps = snap_env.search(
             [("report_id", "=", rep.id), ("engine_func", "=", "all_expressions")]
         )
-        rep._compute_all_expression_values(opts, opts["column_groups"][0])
-        after = self.co_env["account.report.snapshot"].search_count(
-            [("report_id", "=", rep.id), ("engine_func", "=", "all_expressions")]
+        self.assertEqual(set(snaps.mapped("company_id").ids), {self.company.id, self.company_b.id})
+        dates = {(snap.company_id.id, snap.date) for snap in snaps}
+        self.assertIn((self.company.id, date(2025, 12, 31)), dates)
+        self.assertIn((self.company_b.id, date(2025, 6, 30)), dates)
+        for snap in snaps:
+            self.assertEqual(snap.serialized_options["cids"], [snap.company_id.id])
+        usd_snap = snaps.filtered(lambda s: s.company_id == self.company)
+        eur_snap = snaps.filtered(lambda s: s.company_id == self.company_b)
+        expr = rep.line_ids[:1].expression_ids
+        self.assertNotEqual(
+            usd_snap.result["by_id"][str(expr.id)],
+            eur_snap.result["by_id"][str(expr.id)],
         )
-        self.assertEqual(before, after)
-        company.fiscalyear_lock_date = False
 
     def test_d40_returns_notifications_and_carryover(self) -> None:
         tax_type = self.co_env.ref("account_reports.tax_return_type_generic")

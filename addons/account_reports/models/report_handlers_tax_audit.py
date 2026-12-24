@@ -856,7 +856,7 @@ class DeferredReportBaseHandler(models.AbstractModel):
         warnings.append(
             {
                 "id": "deferred_account_without_deferral_entry",
-                "level": "warning",
+                "level": "info",
                 "message": self.env._(
                     "Journal items exist in the default deferred account (%s) "
                     "without a deferral entry.",

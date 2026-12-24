@@ -2087,13 +2087,13 @@ class AccountReportEngine(models.Model):
         row = self.env.cr.fetchone()
         return snap_env.browse(row[0]).exists() if row else snap_env
 
-    def _grouped_snapshot_partition_key(self, options: dict) -> tuple:
+    def _grouped_snapshot_partition_key(self, options: dict, line_id=None) -> tuple:
         cols_by_cg: dict = {}
         for col in options.get("columns") or []:
             cols_by_cg.setdefault(col.get("column_group_key"), []).append(
                 col.get("expression_label")
             )
-        return tuple(
+        key = tuple(
             (
                 cg.get("key"),
                 (cg.get("date") or {}).get("date_from"),
@@ -2105,6 +2105,9 @@ class AccountReportEngine(models.Model):
             for cg in options.get("column_groups") or []
             if not cg.get("is_budget")
         )
+        if line_id is not None:
+            key += (("line", int(line_id)),)
+        return key
 
     def _grouped_snapshot_candidates(self, snap_env, options: dict, d_to, groupby: str):
         formulas = self._get_snapshot_formulas_dict()
@@ -2472,7 +2475,7 @@ class AccountReportEngine(models.Model):
                 )
             ) and ln.foldability != "never_unfolded"
             is_unfolded = (
-                has_children
+                True
                 if ln.foldability == "always_unfolded"
                 else (unfold_all or line_id in unfolded_set)
             )
@@ -2684,7 +2687,7 @@ class AccountReportEngine(models.Model):
                     ],
                     "columns": [c.get("expression_label") for c in options.get("columns") or []],
                 }
-                snap_partition_key = self._grouped_snapshot_partition_key(options)
+                snap_partition_key = self._grouped_snapshot_partition_key(options, ln.id)
                 cached_rows = self._read_grouped_snapshot_rows(
                     snap_env, options, d_to, groupby, snap_partition_key
                 )
