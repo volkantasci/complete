@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_res_partner_filter_set_as_main" model="ir.ui.view">
+        <field name="name">res.partner.select.set.as.main</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='group_by_properties']" position="after">
+                <filter name="group_vat" string="Tax ID" domain="[]" context="{'group_by': 'vat'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_set_as_main" model="ir.ui.view">
+        <field name="name">res.partner.list.set.as.main</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='complete_name']" position="attributes">
+                <attribute name="widget">set_as_main_partner</attribute>
+                <attribute name="width">460px</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

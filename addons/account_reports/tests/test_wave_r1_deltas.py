@@ -1530,6 +1530,224 @@ class TestWaveR1ReportsDeltas(AccountReportsTestBase):
             eur_snap.result["by_id"][str(expr.id)],
         )
 
+    def test_d36_hard_lock_snapshot_gc_and_alignment(self) -> None:
+        company = self.company.sudo()
+        company.write({"tax_lock_date": date(2025, 12, 31)})
+        non_tax = self._make_d35_snapshot(
+            "account_reports.balance_sheet",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2026, 3, 31),
+            groupby=False,
+        )
+        tax_snap = self._make_d35_snapshot(
+            "account.generic_tax_report",
+            self.company,
+            engine_func="all_expressions",
+            date=date(2025, 12, 31),
+            groupby=False,
+        )
+        with mock.patch.object(
+            type(self.env["account.lock_exception"]),
+            "_trigger_report_snapshot_creation",
+            autospec=True,
+        ) as trigger:
+            company.write({"hard_lock_date": date(2025, 12, 31)})
+            self.assertTrue(trigger.called)
+        self.assertFalse(non_tax.exists())
+        self.assertTrue(tax_snap.exists())
+        bs = self.co_env.ref("account_reports.balance_sheet")
+        self.assertIn(
+            (date(2025, 12, 31), date(2025, 1, 1)),
+            bs._get_snapshot_periods(company),
+        )
+
+    def test_d57_partner_set_commercial_partner_main(self) -> None:
+        partner_model = self.co_env["res.partner"]
+        main = partner_model.create(
+            {"name": "D57 Gemini Furniture", "vat": "SM12345", "is_company": True}
+        )
+        dup1 = partner_model.create(
+            {"name": "D57 R1 Duplicate VAT", "vat": "SM12345", "is_company": True}
+        )
+        dup2 = partner_model.create(
+            {"name": "D57 R2 Duplicate VAT", "vat": "SM12345", "is_company": True}
+        )
+        child = partner_model.create(
+            {
+                "name": "D57 Gemini Furniture, Child",
+                "vat": "SM12345",
+                "is_company": False,
+                "parent_id": main.id,
+            }
+        )
+        unique = partner_model.create(
+            {"name": "D57 Unique VAT", "vat": "US12345672", "is_company": True}
+        )
+        no_vat = partner_model.create({"name": "D57 No VAT", "is_company": True})
+        slash_vat = partner_model.create(
+            {"name": "D57 Slash VAT", "vat": "/", "is_company": True}
+        )
+        with self.assertRaisesRegex(UserError, "Tax ID"):
+            no_vat.set_commercial_partner_main()
+        with self.assertRaisesRegex(UserError, "Tax ID"):
+            slash_vat.set_commercial_partner_main()
+        duplicates = main.set_commercial_partner_main()
+        self.assertEqual(set(duplicates.ids), {dup1.id, dup2.id})
+        self.assertEqual(dup1.parent_id, main)
+        self.assertEqual(dup2.parent_id, main)
+        self.assertEqual(child.parent_id, main)
+        self.assertFalse(unique.parent_id)
+        self.assertFalse(main.set_commercial_partner_main())
+        self.assertFalse(unique.set_commercial_partner_main())
+
+    def _seed_d57_partners(self):
+        partner_model = self.co_env["res.partner"]
+        main = partner_model.create(
+            {
+                "name": "D58 Gemini Furniture",
+                "vat": "SM12345",
+                "is_company": True,
+                "customer_rank": 1,
+            }
+        )
+        duplicate = partner_model.create(
+            {
+                "name": "D58 R1 Duplicate VAT",
+                "vat": "SM12345",
+                "is_company": True,
+                "customer_rank": 1,
+            }
+        )
+        children = partner_model.create(
+            [
+                {
+                    "name": "Edwin Hansen",
+                    "vat": "SM12345",
+                    "is_company": False,
+                    "parent_id": main.id,
+                    "customer_rank": 1,
+                },
+                {
+                    "name": "Jesse Brown",
+                    "vat": "SM12345",
+                    "is_company": False,
+                    "parent_id": main.id,
+                    "customer_rank": 1,
+                },
+            ]
+        )
+        unique = partner_model.create(
+            {
+                "name": "D58 Unique VAT",
+                "vat": "US12345672",
+                "is_company": True,
+                "customer_rank": 1,
+            }
+        )
+        no_vat = partner_model.create(
+            {"name": "D58 No VAT", "is_company": True, "customer_rank": 1}
+        )
+        return main, duplicate, children, unique, no_vat
+
+    def test_d58_partner_set_as_main_widget(self) -> None:
+        self._seed_d57_partners()
+        code = """
+            (async () => {
+                const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+                const waitFor = async (fn, what) => {
+                    for (let i = 0; i < 300; i++) {
+                        try { if (fn()) { return; } } catch { /* not ready */ }
+                        await sleep(100);
+                    }
+                    throw new Error("timeout waiting for " + what);
+                };
+                await waitFor(() => document.querySelector('.o_list_view .o_data_row'), 'rows');
+                if (document.querySelector('.o_set_as_main_partner_btn')) {
+                    throw new Error('Set as main button is visible in an ungrouped list');
+                }
+                const toggler = document.querySelector('.o_searchview_dropdown_toggler');
+                if (!toggler) throw new Error('search dropdown toggler missing');
+                toggler.click();
+                await waitFor(() => document.querySelector('.o_group_by_menu .o-dropdown-item'), 'group by menu');
+                const vatItem = [...document.querySelectorAll('.o_group_by_menu .o-dropdown-item')]
+                    .find((el) => /Tax ID|VAT/i.test(el.textContent || ''));
+                if (!vatItem) throw new Error('Tax ID group-by menu item missing');
+                vatItem.click();
+                const groupHeader = () => [...document.querySelectorAll('.o_group_header')]
+                    .find((el) => (el.textContent || '').includes('SM12345'));
+                await waitFor(() => groupHeader(), 'SM12345 group header');
+                let header = groupHeader();
+                if (!header.classList.contains('o_group_open')) {
+                    header.click();
+                }
+                const rowFor = (name) => [...document.querySelectorAll('.o_data_row')]
+                    .find((tr) => (tr.textContent || '').includes(name));
+                await waitFor(() => rowFor('D58 Gemini Furniture'), 'main row');
+                const mainRow = rowFor('D58 Gemini Furniture');
+                const dupRow = rowFor('D58 R1 Duplicate VAT');
+                const childRow = rowFor('D58 Gemini Furniture, Edwin Hansen');
+                const childRow2 = rowFor('D58 Gemini Furniture, Jesse Brown');
+                if (!mainRow || !dupRow || !childRow || !childRow2) {
+                    throw new Error('expected duplicate group rows missing');
+                }
+                for (const row of [mainRow, dupRow]) {
+                    if (!row.querySelector('.o_set_as_main_partner_btn')) {
+                        throw new Error('Set as main button missing from a duplicate parentless row');
+                    }
+                }
+                for (const row of [childRow, childRow2]) {
+                    if (row.querySelector('.o_set_as_main_partner_btn')) {
+                        throw new Error('Set as main button shown on a child contact');
+                    }
+                }
+                const uniqueHeader = [...document.querySelectorAll('.o_group_header')]
+                    .find((el) => (el.textContent || '').includes('US12345672'));
+                if (!uniqueHeader) throw new Error('unique VAT group header missing');
+                if (!uniqueHeader.classList.contains('o_group_open')) {
+                    uniqueHeader.click();
+                }
+                await waitFor(() => rowFor('D58 Unique VAT'), 'unique VAT row');
+                if (rowFor('D58 Unique VAT').querySelector('.o_set_as_main_partner_btn')) {
+                    throw new Error('Set as main button shown on a unique VAT row');
+                }
+                const noneHeader = [...document.querySelectorAll('.o_group_header')]
+                    .find((el) => (el.textContent || '').trim().startsWith('None'));
+                if (!noneHeader) throw new Error('no VAT group header missing');
+                if (!noneHeader.classList.contains('o_group_open')) {
+                    noneHeader.click();
+                }
+                await waitFor(() => rowFor('D58 No VAT'), 'no VAT row');
+                if (rowFor('D58 No VAT').querySelector('.o_set_as_main_partner_btn')) {
+                    throw new Error('Set as main button shown on a partner without VAT');
+                }
+                mainRow.querySelector('.o_set_as_main_partner_btn').click();
+                await sleep(1200);
+                await waitFor(() => groupHeader(), 'duplicate group after refresh');
+                header = groupHeader();
+                if (!header.classList.contains('o_group_open')) {
+                    header.click();
+                }
+                await waitFor(() => rowFor('D58 Gemini Furniture'), 'main row after refresh');
+                await sleep(400);
+                if (rowFor('D58 Gemini Furniture').querySelector('.o_set_as_main_partner_btn')) {
+                    throw new Error('Set as main button still shown on the main row after click');
+                }
+                if (rowFor('D58 R1 Duplicate VAT').querySelector('.o_set_as_main_partner_btn')) {
+                    throw new Error('Set as main button still shown on the reparented duplicate');
+                }
+                console.log('test successful');
+            })()
+        """
+        self.browser_js(
+            "/odoo/action-account.res_partner_action_customer?view_type=list",
+            code,
+            ready="!!document.querySelector('.o_list_view .o_data_row')",
+            login="admin",
+            cookies={"cids": str(self.company.id)},
+            timeout=120,
+        )
+
     def test_d40_returns_notifications_and_carryover(self) -> None:
         tax_type = self.co_env.ref("account_reports.tax_return_type_generic")
         ret = self.co_env["account.return"].create(

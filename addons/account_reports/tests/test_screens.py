@@ -67,6 +67,59 @@ class _AccountReportsScreensMixin:
             fields.Date.today(),
             [(prepay, 180.0, 0.0, None), (cls.exp_acc, 0.0, 180.0, None)],
         )
+        cls._seed_partner_set_main_data()
+
+    @classmethod
+    def _seed_partner_set_main_data(cls):
+        partner_model = cls.env["res.partner"]
+        if partner_model.search_count([("vat", "=", "SM12345")]):
+            return
+        main = partner_model.create(
+            {
+                "name": "Gemini Furniture",
+                "vat": "SM12345",
+                "is_company": True,
+                "customer_rank": 1,
+            }
+        )
+        partner_model.create(
+            {
+                "name": "R1 Duplicate VAT",
+                "vat": "SM12345",
+                "is_company": True,
+                "customer_rank": 1,
+            }
+        )
+        partner_model.create(
+            [
+                {
+                    "name": name,
+                    "vat": "SM12345",
+                    "is_company": False,
+                    "parent_id": main.id,
+                    "customer_rank": 1,
+                    "email": f"{name.lower().replace(' ', '.')}@example.com",
+                    "phone": "+378 0549 8855",
+                }
+                for name in (
+                    "Edwin Hansen",
+                    "Jesse Brown",
+                    "Oscar Morgan",
+                    "Soham Palmer",
+                )
+            ]
+        )
+        partner_model.create(
+            {
+                "name": "Unique VAT 72",
+                "vat": "US12345672",
+                "is_company": True,
+                "customer_rank": 1,
+            }
+        )
+        partner_model.create(
+            {"name": "No VAT Partner", "is_company": True, "customer_rank": 1}
+        )
 
     def _shoot(self, name, url, body, ready):
         folder = pathlib.Path(odoo.tools.config["screenshots"])
@@ -183,6 +236,49 @@ class _AccountReportsScreensMixin:
 class TestAccountReportsScreens(_AccountReportsScreensMixin, AccountReportsTestBase):
     browser_size = "1600x900"
     allow_inherited_tests_method = True
+
+    def test_23_partner_set_as_main(self):
+        body = """
+            await waitFor(
+                () => document.querySelector('.o_list_view .o_data_row'),
+                'customer rows'
+            );
+            const customerFacet = [...document.querySelectorAll('.o_searchview_facet')]
+                .find((el) => /Customer/i.test(el.textContent || ''));
+            if (customerFacet) {
+                const remove = customerFacet.querySelector('.o_facet_remove');
+                if (remove) remove.click();
+                await sleep(500);
+            }
+            const toggler = document.querySelector('.o_searchview_dropdown_toggler');
+            if (!toggler) throw new Error('search dropdown toggler missing');
+            toggler.click();
+            await waitFor(
+                () => document.querySelector('.o_group_by_menu .o-dropdown-item'),
+                'group by menu'
+            );
+            const vatItem = [...document.querySelectorAll('.o_group_by_menu .o-dropdown-item')]
+                .find((el) => /Tax ID|VAT/i.test(el.textContent || ''));
+            if (!vatItem) throw new Error('Tax ID group-by menu item missing');
+            vatItem.click();
+            const groupHeader = () => [...document.querySelectorAll('.o_group_header')]
+                .find((el) => (el.textContent || '').includes('SM12345'));
+            await waitFor(() => groupHeader(), 'SM12345 group header');
+            const header = groupHeader();
+            if (!header.classList.contains('o_group_open')) {
+                header.click();
+            }
+            await waitFor(
+                () => document.querySelectorAll('.o_set_as_main_partner_btn').length >= 2,
+                'Set as main buttons'
+            );
+        """
+        self._shoot(
+            "23-partner-set-as-main",
+            "/odoo/action-account.res_partner_action_customer?view_type=list",
+            body,
+            "!!document.querySelector('.o_list_view .o_data_row')",
+        )
 
 
 @tagged("-standard", "account_reports_screens", "post_install", "-at_install")

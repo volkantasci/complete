@@ -20,6 +20,7 @@
         "views/account_report_views.xml",
         "views/account_return_views.xml",
         "views/wizard_views.xml",
+        "views/partner_views.xml",
         "views/menuitems.xml",
     ],
     "assets": {
@@ -32,6 +33,9 @@
             "account_reports/static/src/components/account_report_action.js",
             "account_reports/static/src/components/accrual_list_controller.js",
             "account_reports/static/src/components/accrual_list_view.xml",
+            "account_reports/static/src/scss/partner_set_main.scss",
+            "account_reports/static/src/components/set_as_main_partner.xml",
+            "account_reports/static/src/components/set_as_main_partner.js",
         ],
         "web.assets_web_dark": [
             "account_reports/static/src/scss/account_report.dark.scss",
