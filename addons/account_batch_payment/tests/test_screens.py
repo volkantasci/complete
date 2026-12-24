@@ -28,11 +28,7 @@ class TestBatchPaymentScreens(HttpCase):
         cls.company = cls.env.company
         cls.admin = cls.env.ref("base.user_admin")
         cls.admin.write({"lang": "en_US"})
-        cls.has_theme = bool(
-            cls.env["ir.module.module"].search_count(
-                [("name", "=", "web_enterprise"), ("state", "=", "installed")]
-            )
-        )
+        cls.has_theme = "color_scheme" in cls.env["res.users.settings"]._fields
         cls._prepare_batches()
 
     @classmethod

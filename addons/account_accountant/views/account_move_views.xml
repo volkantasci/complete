@@ -41,13 +41,13 @@
                         data-hotkey="q"
                         invisible="is_suspense_line"
                     />
+                    <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
                     <button
                         name="action_delete_reconciled_line" type="object"
                         string="Delete" class="btn-secondary"
                         data-hotkey="d"
                         invisible="is_suspense_line"
                     />
-                    <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
                 </footer>
             </form>
         </field>
