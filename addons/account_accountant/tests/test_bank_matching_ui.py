@@ -130,12 +130,22 @@ class TestBankMatchingDeltaUI(HttpCase):
                 const visibleButtons = [...document.querySelectorAll(
                     '.modal button, .modal .o_form_button_save, .modal .o_form_button_cancel'
                 )].filter((b) => b.offsetParent !== null);
-                const labels = visibleButtons.map((b) => (b.textContent || '').trim());
-                const hasSave = labels.includes('Save');
-                const hasDelete = labels.includes('Delete');
-                const hasDiscard = labels.includes('Discard');
-                if (!(hasSave && hasDelete && hasDiscard)) {{
-                    throw new Error('Missing footer buttons: ' + JSON.stringify(labels));
+                const footerButtons = visibleButtons
+                    .filter((b) => ['Save', 'Discard', 'Delete'].includes(
+                        (b.textContent || '').trim()))
+                    .map((b) => (b.textContent || '').trim());
+                if (JSON.stringify(footerButtons) !==
+                    JSON.stringify(['Save', 'Discard', 'Delete'])) {{
+                    throw new Error(
+                        'Unexpected footer order: ' + JSON.stringify(footerButtons)
+                    );
+                }}
+                const hotkeys = visibleButtons
+                    .filter((b) => ['Save', 'Discard', 'Delete'].includes(
+                        (b.textContent || '').trim()))
+                    .map((b) => b.getAttribute('data-hotkey'));
+                if (JSON.stringify(hotkeys) !== JSON.stringify(['q', 'x', 'd'])) {{
+                    throw new Error('Unexpected footer hotkeys: ' + JSON.stringify(hotkeys));
                 }}
                 console.log('test successful');
             }})().catch((e) => {{ console.error(e); throw e; }});
