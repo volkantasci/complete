@@ -1,5 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+import re
+
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.misc import formatLang
@@ -110,6 +112,34 @@ class CompleteBankStatementLine(models.Model):
             )
             line.allowed_reconcile_model_ids = models_ok
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        for line in lines:
+            if not line.partner_id and line.account_number:
+                partner = line._retrieve_partner()
+                if partner:
+                    line.set_partner_bank_statement_line(partner.id)
+        return lines
+
+    def write(self, vals):
+        res = super().write(vals)
+        if vals.get("partner_id") or vals.get("account_number"):
+            self.invalidate_recordset(["sanitized_account_number"])
+            for line in self:
+                if not line.partner_id and line.account_number:
+                    partner = line._retrieve_partner()
+                    if partner:
+                        line.set_partner_bank_statement_line(partner.id)
+        return res
+
+    def unlink(self):
+        lines = self.exists()
+        bank_accounts = lines._collect_statement_bank_accounts()
+        res = super().unlink()
+        bank_accounts._unlink_bank_accounts_if_unused()
+        return res
+
     def _ensure_not_hashed(self):
         for line in self:
             if line.move_id.inalterable_hash:
@@ -119,6 +149,42 @@ class CompleteBankStatementLine(models.Model):
                         line.move_id.display_name,
                     )
                 )
+
+    def _retrieve_partner(self):
+        """Find an active partner from the statement line's account number, company-scoped."""
+        self.ensure_one()
+        if not self.sanitized_account_number:
+            return self.env["res.partner"]
+        banks = self.env["res.partner.bank"].search(
+            [
+                ("active", "=", True),
+                ("sanitized_account_number", "=", self.sanitized_account_number),
+            ]
+        )
+        partners = banks.mapped("partner_id")
+        company = self.company_id
+        partners = partners.filtered(
+            lambda p: p.active and (not p.company_id or p.company_id == company)
+        )
+        return partners[:1]
+
+    def _collect_statement_bank_accounts(self):
+        candidates = self.env["res.partner.bank"]
+        for line in self:
+            if not line.sanitized_account_number or not line.partner_id:
+                continue
+            for bank in line.partner_id.bank_ids:
+                if not bank.active:
+                    continue
+                if bank.sanitized_account_number == line.sanitized_account_number:
+                    candidates |= bank
+        return candidates
+
+    def _unlink_unused_bank_account(self, statement_lines=None):
+        """Delete partner bank accounts created for these statement lines when unused."""
+        lines = statement_lines if statement_lines is not None else self
+        lines = lines.exists()
+        lines._collect_statement_bank_accounts()._unlink_bank_accounts_if_unused()
 
     def _rebuild_suspense_and_post(self, extra_line_cmds=None, keep_other_lines=True):
         """Safely edit move_id lines, maintain exact balancing suspense line, and re-post."""
@@ -175,7 +241,29 @@ class CompleteBankStatementLine(models.Model):
         if was_posted:
             move.with_context(skip_account_move_synchronization=True).action_post()
         self.invalidate_recordset(["is_reconciled", "amount_residual", "reconciled_lines_name"])
+        if self.is_reconciled:
+            self._recompute_liquidity_line_partner()
         return True
+
+    def _recompute_liquidity_line_partner(self):
+        """Set liquidity-line partner from counterparts when line is fully reconciled."""
+        for line in self:
+            if not line.is_reconciled:
+                continue
+            liq, _susp, others = line._seek_for_lines()
+            if not liq or liq.partner_id:
+                continue
+            partners = others.mapped("partner_id")
+            if len(partners) != 1:
+                continue
+            partner = partners[0]
+            if partner.company_id and partner.company_id != line.company_id:
+                continue
+            if partner.company_id and partner.company_id not in line.env.companies:
+                continue
+            liq.with_context(
+                skip_account_move_synchronization=True, skip_readonly_check=True
+            ).write({"partner_id": partner.id})
 
     def set_partner_bank_statement_line(self, partner_id):
         """Assign or clear partner on statement line and its liquidity/suspense lines."""
@@ -228,6 +316,8 @@ class CompleteBankStatementLine(models.Model):
                 extra_line_cmds=[Command.create(line_vals)], keep_other_lines=True
             )
             line.move_id.message_post(body=_("Matching done"), subtype_xmlid="mail.mt_note")
+            if line.is_reconciled:
+                line._recompute_liquidity_line_partner()
         return True
 
     def set_line_bank_statement_line(self, aml_ids):
@@ -304,6 +394,8 @@ class CompleteBankStatementLine(models.Model):
 
         self.move_id.message_post(body=_("Matching done"), subtype_xmlid="mail.mt_note")
         self.invalidate_recordset(["is_reconciled", "amount_residual", "reconciled_lines_name"])
+        if self.is_reconciled:
+            self._recompute_liquidity_line_partner()
         return True
 
     def delete_reconciled_line(self, line_id):
@@ -330,12 +422,19 @@ class CompleteBankStatementLine(models.Model):
                 line.move_id.message_post(
                     body=_("Reconciliation undone"), subtype_xmlid="mail.mt_note"
                 )
+        self._unlink_unused_bank_account()
         return True
 
-    def edit_reconcile_line(self, line_id):
+    def edit_reconcile_line(self, line_id, focus_field=None):
         """Open the Edit Line modal for a counterpart journal item."""
         self.ensure_one()
         view = self.env.ref("account_accountant.view_bank_rec_edit_line")
+        ctx = {
+            "bank_rec_statement_line_id": self.id,
+            "bank_rec_edit_line": True,
+        }
+        if focus_field:
+            ctx["bank_rec_focus_field"] = focus_field
         return {
             "type": "ir.actions.act_window",
             "name": _("Edit Line"),
@@ -344,10 +443,7 @@ class CompleteBankStatementLine(models.Model):
             "view_mode": "form",
             "views": [(view.id, "form")],
             "target": "new",
-            "context": {
-                "bank_rec_statement_line_id": self.id,
-                "bank_rec_edit_line": True,
-            },
+            "context": ctx,
         }
 
     def delete_statement_line(self):
@@ -473,6 +569,7 @@ class CompleteBankStatementLine(models.Model):
         """Batch RPC returning rich reconciliation metadata for Kanban cards."""
         lines = self.browse(line_ids).exists()
         is_bookkeeper = self.env.user.has_group("account.group_account_user")
+        batch_info = self._get_batch_suggestion_info(lines)
         models_per_line = self.env[
             "account.reconcile.model"
         ].get_available_reconcile_model_per_statement_line(lines.ids)
@@ -483,7 +580,8 @@ class CompleteBankStatementLine(models.Model):
             comp_cur = line.company_id.currency_id
             suspense_bal = sum(susp.mapped("balance"))
             counterparts = []
-            for ol in others:
+            all_other_lines = others | susp
+            for ol in all_other_lines:
                 matched_moves = (
                     ol.matched_debit_ids.mapped("debit_move_id.move_id")
                     | ol.matched_credit_ids.mapped("credit_move_id.move_id")
@@ -513,6 +611,11 @@ class CompleteBankStatementLine(models.Model):
                         "reconciled_move_name": doc_label,
                         "reconciled_move_ref": doc_sub,
                         "is_partial": bool(m_move and not comp_cur.is_zero(m_move.amount_residual)),
+                        "is_suspense": bool(
+                            line.journal_id.suspense_account_id
+                            and ol.account_id == line.journal_id.suspense_account_id
+                        ),
+                        "analytic_distribution": ol.analytic_distribution or {},
                     }
                 )
 
@@ -559,6 +662,25 @@ class CompleteBankStatementLine(models.Model):
                 "currency_symbol": currency.symbol,
                 "is_reconciled": line.is_reconciled,
                 "suspense_balance": suspense_bal,
+                "suspense_balance_fmt": formatLang(
+                    self.env, suspense_bal, currency_obj=comp_cur
+                ),
+                "suspense_account_name": (
+                    susp[:1].account_id.display_name if susp else ""
+                ),
+                "suspense_line_id": susp[:1].id if susp else False,
+                "suspense_line": (
+                    {
+                        "id": susp[0].id,
+                        "account_name": susp[0].account_id.display_name,
+                        "balance_fmt": formatLang(
+                            self.env, abs(susp[0].balance), currency_obj=comp_cur
+                        ),
+                        "is_suspense": True,
+                    }
+                    if susp
+                    else False
+                ),
                 "review_state": line.move_id.review_state or "no_review",
                 "can_review": is_bookkeeper and line.move_id.review_state in ("todo", "anomaly"),
                 "is_hashed": bool(line.move_id.inalterable_hash),
@@ -585,7 +707,45 @@ class CompleteBankStatementLine(models.Model):
                 "statement_valid": stmt.is_valid if stmt else True,
                 "statement_complete": stmt.is_complete if stmt else True,
                 "statement_problem": stmt.problem_description if stmt else "",
+                "batch_count": batch_info.get(line.journal_id.id, {}).get("batch_count", 0),
+                "suggested_batch_ids": batch_info.get(line.journal_id.id, {})
+                .get("suggested", {})
+                .get(line.id, []),
+                "suggested_batch_count": len(
+                    batch_info.get(line.journal_id.id, {}).get("suggested", {}).get(line.id, [])
+                ),
             }
+        return result
+
+    @api.model
+    def _get_batch_suggestion_info(self, lines):
+        if "account.batch.payment" not in self.env:
+            return {}
+        batch_model = self.env["account.batch.payment"]
+        journals = lines.mapped("journal_id")
+        result = {}
+        for journal in journals:
+            open_count = batch_model.search_count(
+                [("journal_id", "=", journal.id), ("state", "in", ("draft", "sent"))]
+            )
+            sent_batches = batch_model.search(
+                [("journal_id", "=", journal.id), ("state", "=", "sent")],
+                limit=25,
+            )
+            suggested = {}
+            journal_lines = lines.filtered(lambda line, j=journal: line.journal_id == j)
+            for line in journal_lines:
+                line_currency = line.foreign_currency_id or line.currency_id
+                line_amount = line.amount_currency if line.foreign_currency_id else line.amount
+                matches = []
+                for batch in sent_batches:
+                    if batch.currency_id != line_currency:
+                        continue
+                    residual = batch.amount_residual_currency
+                    if line_currency.compare_amounts(residual, line_amount) == 0:
+                        matches.append(batch.id)
+                suggested[line.id] = matches
+            result[journal.id] = {"batch_count": open_count, "suggested": suggested}
         return result
 
     @api.model
@@ -678,25 +838,21 @@ class CompleteBankStatementLine(models.Model):
                         line.set_partner_bank_statement_line(mm.mapped_partner_id.id)
                         break
 
-            # Stage 2: Exact reference or amount open item match (when partner known or unique ref)
-            ref_txt = (line.payment_ref or "").strip()
-            candidates = line._find_open_items_for_line(
-                partner=line.partner_id or None, exact_amount_only=True
-            )
+            # Stage 2: Open items matching a reference word or unique partner item
             matched = False
-            if ref_txt:
-                by_ref = candidates.filtered(
-                    lambda a, ref=ref_txt: (
-                        (a.move_id.name and a.move_id.name in ref)
-                        or (a.move_id.ref and a.move_id.ref in ref)
+            by_ref = line._match_accounts_query(line)
+            if by_ref:
+                line.set_line_bank_statement_line(by_ref.ids)
+                matched = line.is_reconciled
+            if not matched and line.partner_id:
+                open_items = line._get_open_items_for_auto_match(partner=line.partner_id)
+                if len(open_items) == 1:
+                    amounts = line.company_id.currency_id.compare_amounts(
+                        open_items.amount_residual, line.amount
                     )
-                )
-                if len(by_ref) == 1:
-                    line.set_line_bank_statement_line(by_ref.ids)
-                    matched = True
-            if not matched and line.partner_id and len(candidates) == 1:
-                line.set_line_bank_statement_line(candidates.ids)
-                matched = True
+                    if amounts == 0:
+                        line.set_line_bank_statement_line(open_items.ids)
+                        matched = line.is_reconciled
 
             # Stage 3: Auto-reconcile models
             if not matched:
@@ -706,6 +862,116 @@ class CompleteBankStatementLine(models.Model):
             if matched:
                 reconciled_count += 1
         return reconciled_count
+
+    def _get_open_items_for_auto_match(self, partner=None):
+        self.ensure_one()
+        dom = [
+            ("company_id", "=", self.company_id.id),
+            ("parent_state", "=", "posted"),
+            ("reconciled", "=", False),
+            ("account_id.account_type", "in", ("asset_receivable", "liability_payable")),
+            ("amount_residual", "!=", 0.0),
+        ]
+        if partner:
+            dom.append(("partner_id", "=", partner.id))
+        if self.amount > 0:
+            dom.append(("amount_residual", ">", 0.0))
+        elif self.amount < 0:
+            dom.append(("amount_residual", "<", 0.0))
+        return self.env["account.move.line"].search(dom, limit=100)
+
+    @api.model
+    def _match_accounts_query(self, line):
+        """Return the open move lines that can auto-match this statement line."""
+        ref = (line.payment_ref or "").strip()
+        if not ref:
+            return line.env["account.move.line"]
+        words = {
+            w.strip(".,;:!?()[]{}'\"").lower()
+            for w in re.split(r"[\s,;/|]+", ref)
+        }
+        words = {w for w in words if len(w) >= 3 and not w.isdigit()}
+        if not words:
+            return line.env["account.move.line"]
+        # Exclude words containing or contained in another pending word.
+        overlapping = {
+            w
+            for w in words
+            if any(
+                other != w and (w in other or other in w)
+                for other in words
+            )
+        }
+        words = words - overlapping
+        if not words:
+            return line.env["account.move.line"]
+        candidates = line._get_open_items_for_auto_match()
+        matching = candidates.filtered(
+            lambda a: any(
+                w in (" ".join(filter(None, [a.name, a.move_id.name, a.move_id.ref])) or "").lower()
+                for w in words
+            )
+        )
+        if line.partner_id:
+            partner_items = matching.filtered(lambda a: a.partner_id == line.partner_id)
+            if len(partner_items) == 1:
+                return partner_items
+            if len(matching) == 1:
+                return matching
+            return line.env["account.move.line"]
+        return matching if len(matching) == 1 else line.env["account.move.line"]
+
+    def _match_reference_open_items(self, partner=None):
+        self.ensure_one()
+        ref = (self.payment_ref or "").strip()
+        if not ref:
+            return self.env["account.move.line"]
+        words = {
+            w.strip(".,;:!?()[]{}'\"").lower()
+            for w in re.split(r"[\s,;/|]+", ref)
+        }
+        words = {w for w in words if len(w) >= 3 and not w.isdigit()}
+        if not words:
+            return self.env["account.move.line"]
+        candidates = self._get_open_items_for_auto_match(partner=partner)
+        return candidates.filtered(
+            lambda a: any(
+                w in (" ".join(filter(None, [a.name, a.move_id.name, a.move_id.ref])) or "").lower()
+                for w in words
+            )
+        )
+
+    def _prepare_auto_reconcile_model(self, reconcile_model):
+        """Shorten the auto-created rule label only on single-account rules."""
+        self.ensure_one()
+        lines = reconcile_model.line_ids
+        if len(lines) != 1 or not lines.account_id:
+            return reconcile_model
+        _liq, _susp, others = self._seek_for_lines()
+        if lines.account_id not in others.account_id:
+            return reconcile_model
+        ref = (self.payment_ref or "").strip()
+        label = (lines.label or "").strip()
+        if ref and label:
+            best = ""
+            ref_low = ref.lower()
+            label_low = label.lower()
+            for start in range(len(label)):
+                for end in range(len(label), start, -1):
+                    candidate = label_low[start:end]
+                    if candidate in ref_low and len(candidate) > len(best):
+                        best = candidate
+            if best:
+                start = label_low.find(best)
+                lines.write({"label": label[start:start + len(best)]})
+        return reconcile_model
+
+    def _process_match_accounts_query_results(self, candidates):
+        self.ensure_one()
+        if not candidates:
+            return False
+        self.set_line_bank_statement_line(candidates.ids)
+        return self.is_reconciled
 
     @api.model
     def _cron_try_auto_reconcile_statement_lines(self, batch_size=100):

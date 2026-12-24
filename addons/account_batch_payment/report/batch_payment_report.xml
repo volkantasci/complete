@@ -9,7 +9,7 @@
                     <tbody>
                         <tr>
                             <td style="width: 50%;"><strong>Bank Journal:</strong> <span t-out="doc.journal_id.display_name"/></td>
-                            <td style="width: 50%;"><strong>Date:</strong> <span t-field="doc.date"/></td>
+                            <td style="width: 50%;"><strong>Date:</strong> <span t-field="doc.date" t-options='{"widget": "date"}'/></td>
                         </tr>
                         <tr>
                             <td><strong>Payment Method:</strong> <span t-out="doc.payment_method_id.name"/></td>
@@ -43,7 +43,7 @@
                     <tfoot>
                         <tr class="fw-bold">
                             <td colspan="4" class="text-end">Total</td>
-                            <td class="text-end"><span t-field="doc.amount_unsigned" t-options="{'display_currency': doc.currency_id, 'widget': 'monetary'}"/></td>
+                            <td class="text-end"><span t-field="doc.amount_unsigned" t-options='{"display_currency": doc.currency_id, "widget": "monetary"}'/></td>
                         </tr>
                     </tfoot>
                 </table>

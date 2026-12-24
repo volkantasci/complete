@@ -94,6 +94,10 @@ class CompleteAccountReconcileModel(models.Model):
             if self.created_automatically and self.trigger == "manual" and new_count >= 3:
                 vals["is_asking_for_autopost"] = True
             self.write(vals)
+            if self.created_automatically:
+                for line in lines:
+                    line._prepare_auto_reconcile_model(self)
+            lines._recompute_liquidity_line_partner()
         return applied
 
     @api.model
@@ -109,6 +113,44 @@ class CompleteAccountReconcileModel(models.Model):
         )
         for mod in auto_models:
             if mod._line_matches_conditions(st_line):
-                mod.trigger_reconciliation_model([st_line.id])
-                return True
+                if mod.rule_type == "matching_rule":
+                    if mod._apply_matching_rule(st_line):
+                        return True
+                else:
+                    mod.trigger_reconciliation_model([st_line.id])
+                    return True
         return False
+
+    def _apply_matching_rule(self, st_line):
+        self.ensure_one()
+        target = abs(st_line.amount)
+        tolerance = (
+            target * (self.payment_tolerance / 100.0)
+            if self.payment_tolerance_type == "percentage"
+            else self.payment_tolerance
+        )
+        candidates = st_line._match_reference_open_items(partner=st_line.partner_id or None)
+        if not candidates and st_line.partner_id:
+            candidates = st_line._get_open_items_for_auto_match(partner=st_line.partner_id)
+            candidates = candidates.filtered(
+                lambda aml: abs(abs(aml.amount_residual) - target) <= tolerance
+            )
+        if not candidates:
+            return False
+        if not st_line.partner_id and len(candidates) != 1:
+            return False
+        reverse = self.matching_order != "old_first"
+        candidates = candidates.sorted(lambda a: (a.date, a.id), reverse=reverse)
+        selected = self.env["account.move.line"]
+        covered = 0.0
+        for aml in candidates:
+            selected |= aml
+            covered += abs(aml.amount_residual)
+            if covered >= target - tolerance:
+                break
+        if not selected:
+            return False
+        st_line.set_line_bank_statement_line(selected.ids)
+        if st_line.is_reconciled:
+            st_line._recompute_liquidity_line_partner()
+        return True

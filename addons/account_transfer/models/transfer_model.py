@@ -193,13 +193,23 @@ class CompleteTransferRule(models.Model):
         never created or modified.
         """
         self.ensure_one()
-        candidates = [self.date_start]
         company = self.company_id
-        if company.fiscalyear_lock_date:
-            candidates.append(company.fiscalyear_lock_date.replace(day=1))
-        if company.hard_lock_date:
-            candidates.append(company.hard_lock_date.replace(day=1))
-        return max(candidates)
+        lock_dates = [
+            d for d in (company.fiscalyear_lock_date, company.hard_lock_date) if d
+        ]
+        if not lock_dates:
+            return self.date_start
+        lock_date = max(lock_dates)
+        if lock_date <= self.date_start:
+            return self.date_start
+        span = {"month": 1, "quarter": 3, "year": 12}.get(self.frequency, 1)
+        start = self.date_start
+        months = (lock_date.year - start.year) * 12 + (lock_date.month - start.month)
+        periods = months // span
+        if periods <= 0:
+            return start
+        total = start.year * 12 + (start.month - 1) + periods * span
+        return date(total // 12, total % 12 + 1, 1)
 
     def _get_next_move_date(self, start_date: date) -> date:
         self.ensure_one()

@@ -47,3 +47,19 @@ class AccountCreateBatchErrorWizard(models.TransientModel):
     _description = "Batch Creation Issue Notice"
 
     error_message = fields.Text("Details", readonly=True)
+    payment_ids = fields.Many2many("account.payment", string="Selected Payments")
+
+    def action_create_batch(self):
+        self.ensure_one()
+        payment_model = self.env["account.payment"]
+        valid_states = payment_model._valid_payment_states()
+        valid_payments = self.payment_ids.filtered(lambda p: p.state in valid_states)
+        if not valid_payments:
+            return {
+                "type": "ir.actions.act_window",
+                "res_model": self._name,
+                "res_id": self.id,
+                "view_mode": "form",
+                "target": "new",
+            }
+        return valid_payments.create_batch_payment()

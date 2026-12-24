@@ -7,4 +7,7 @@ protection, one-off auto-closing, scheduled 30-day deduplicated expiration remin
 Send & Print wizard with printable QWeb PDF attachments, invoice footer notices, and
 Register Payment availability alert banners.
 
+Confirming a direct-debit payment without a customer raises a clear user error requiring a customer
+before the payment can be confirmed.
+
 License: AGPL-3.0-only.

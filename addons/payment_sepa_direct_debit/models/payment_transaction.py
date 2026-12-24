@@ -43,7 +43,7 @@ class PaymentTransaction(models.Model):
         if self.provider_id.custom_mode == _SDD_CUSTOM_MODE:
             return {
                 **(payload or {}),
-                "access_token": payment_utils.generate_access_token(self.reference, env=self.env),
+                "access_token": payment_utils.generate_access_token(self.id, env=self.env),
             }
         return payload
 

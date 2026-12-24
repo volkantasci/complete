@@ -175,6 +175,14 @@ class AccountPayment(models.Model):
             and (not auth.end_date or auth.end_date >= when)
         )
         if not covered:
+            if not self.commercial_partner_id:
+                raise UserError(
+                    _(
+                        "A customer is required to confirm a %(label)s payment "
+                        "without an existing mandate.",
+                        label=("SEPA" if kind == "sepa" else _("Direct Debit")),
+                    )
+                )
             cust_label = self.partner_id.display_name
             err = _(
                 "No active direct debit mandate covers customer %(partner)s on %(date)s.",
