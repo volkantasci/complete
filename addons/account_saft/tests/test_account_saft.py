@@ -208,3 +208,56 @@ class TestAccountSaft(TransactionCase):
         self.assertTrue(formatted)
         self.assertIn("opening_balance", formatted[0])
         self.assertIn("closing_balance", formatted[0])
+
+    def test_A7_tax_base_description_omitted_for_unnamed_tax(self):
+        """A7: omit the tax description for an empty name and truncate long names to 70 chars."""
+        ns = "{urn:OECD:StandardAuditFile-Tax:2.0}"
+        long_name = "T" * 95
+        unnamed = self.env["account.tax"].create(
+            {
+                "name": "",
+                "amount": 5.0,
+                "type_tax_use": "sale",
+                "company_id": self.company.id,
+                "tax_group_id": self.tax.tax_group_id.id,
+            }
+        )
+        long_tax = self.env["account.tax"].create(
+            {
+                "name": long_name,
+                "amount": 7.01,
+                "type_tax_use": "sale",
+                "company_id": self.company.id,
+                "tax_group_id": self.tax.tax_group_id.id,
+            }
+        )
+        unnamed.amount = 5.01
+        values = self.handler._get_report_values(None, self.options)
+        rendered = self.env["ir.qweb"]._render("account_saft.saft_report", values)
+        root = etree.fromstring(str(rendered).encode("utf-8"))
+        tax_table = root.find(f".//{ns}TaxTable")
+        self.assertIsNotNone(tax_table)
+        tax_nodes = tax_table.findall(f"{ns}Tax")
+        unnamed_node = next(
+            node for node in tax_nodes if node.findtext(f"{ns}TaxCode") == str(unnamed.id)
+        )
+        self.assertIsNone(unnamed_node.find(f"{ns}TaxDescription"))
+        self.assertNotIn(
+            "TaxDescription", etree.tostring(unnamed_node, encoding="unicode")
+        )
+        self.assertEqual(unnamed_node.findtext(f"{ns}TaxPercentage"), "5.01")
+        long_node = next(
+            node for node in tax_nodes if node.findtext(f"{ns}TaxCode") == str(long_tax.id)
+        )
+        self.assertEqual(long_node.findtext(f"{ns}TaxDescription"), "T" * 70)
+        self.assertEqual(long_node.findtext(f"{ns}TaxPercentage"), "7.01")
+        normal_node = next(
+            node for node in tax_nodes if node.findtext(f"{ns}TaxCode") == str(self.tax.id)
+        )
+        self.assertEqual(normal_node.findtext(f"{ns}TaxDescription"), "SAF-T VAT 19")
+        # Other tax rows and extraction values are unchanged.
+        tax_values = {tax["id"]: tax for tax in values["taxes"]}
+        self.assertEqual(tax_values[unnamed.id]["name"], "")
+        self.assertEqual(tax_values[unnamed.id]["amount"], 5.01)
+        self.assertEqual(tax_values[long_tax.id]["name"], long_name)
+        self.assertEqual(values["totals"]["number_of_entries"], 1)

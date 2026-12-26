@@ -24,6 +24,10 @@
                                 <label class="col-lg-4 o_light_label" for="intrastat_region_id"/>
                                 <field name="intrastat_region_id" options="{}"/>
                             </div>
+                            <div class="row mt8">
+                                <label class="col-lg-4 o_light_label" for="intrastat_default_transport_mode_id"/>
+                                <field name="intrastat_default_transport_mode_id" options="{}"/>
+                            </div>
                         </div>
                     </setting>
                 </xpath>

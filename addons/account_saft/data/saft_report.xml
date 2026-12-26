@@ -60,7 +60,7 @@
                     <t t-foreach="taxes" t-as="tax">
                         <Tax>
                             <TaxCode t-out="tax['id']"/>
-                            <TaxDescription t-out="tax['name']"/>
+                            <TaxDescription t-if="tax['tax_base_description']" t-out="tax['tax_base_description']"/>
                             <TaxPercentage t-out="tax['amount']"/>
                         </Tax>
                     </t>

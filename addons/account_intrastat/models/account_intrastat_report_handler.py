@@ -16,6 +16,7 @@ DIRECTION_BY_MOVE_TYPE = {
 }
 DIRECTION_CODES = {"arrival": "29", "dispatch": "19"}
 DIRECTION_LABELS = {"arrival": "Arrival", "dispatch": "Dispatch"}
+UNKNOWN_VAT_PLACEHOLDER = "QV999999999999"
 
 
 class AccountIntrastatReportHandler(
@@ -82,6 +83,83 @@ class AccountIntrastatReportHandler(
         vat = (partner.vat or "").strip() if partner else ""
         return bool(vat and vat.upper() not in ("/", "NA", "N/A"))
 
+    def _display_vat(self, partner):
+        """Trim the stored VAT and use the unknown-VAT placeholder when nothing remains."""
+        trimmed = (partner.vat or "").strip() if partner else ""
+        return trimmed or UNKNOWN_VAT_PLACEHOLDER
+
+    def _has_transport(self, entry):
+        return bool(entry["transport"] or entry["company"].intrastat_default_transport_mode_id)
+
+    def _is_goods_entry(self, entry):
+        product = entry["product"]
+        return bool(product and product.type != "service")
+
+    def _missing_partner_ids(self, entries):
+        return sorted(
+            {e["partner"].id for e in entries if e["partner"] and e["stored_vat"] is False}
+        )
+
+    def _missing_origin_ids(self, entries):
+        return sorted(
+            {
+                e["line"].id
+                for e in entries
+                if self._is_goods_entry(e) and not e["origin_country"]
+            }
+        )
+
+    def _missing_transport_ids(self, entries):
+        return sorted(
+            {
+                e["move"].id
+                for e in entries
+                if self._is_goods_entry(e) and not self._has_transport(e)
+            }
+        )
+
+    def action_missing_partner(self, options, params=None):
+        options = options or {}
+        params = params or {}
+        entries = self._get_intrastat_entries(
+            options,
+            services=bool(params.get("services", options.get("intrastat_services"))),
+        )
+        return self._list_action(
+            "res.partner", self._missing_partner_ids(entries), self.env._("Partners")
+        )
+
+    def action_invalid_transport_mode(self, options, params=None):
+        options = options or {}
+        params = params or {}
+        entries = self._get_intrastat_entries(
+            options,
+            services=bool(params.get("services", options.get("intrastat_services"))),
+        )
+        return self._list_action(
+            "account.move",
+            self._missing_transport_ids(entries),
+            self.env._("Moves"),
+            view_xmlid="account_intrastat.view_move_intrastat_warning_list",
+            context={"intrastat_warning": "transport"},
+        )
+
+    def action_missing_origin_country(self, options, params=None):
+        options = options or {}
+        params = params or {}
+        entries = self._get_intrastat_entries(
+            options,
+            services=bool(params.get("services", options.get("intrastat_services"))),
+        )
+        return self._list_action(
+            "account.move.line",
+            self._missing_origin_ids(entries),
+            self.env._("Invoice Lines"),
+            view="list",
+            view_xmlid="account_intrastat.view_move_line_intrastat_warning_list",
+            context={"intrastat_warning": "origin"},
+        )
+
     def _weight_in_kg(self, product, quantity, line_uom=None):
         if not product:
             return 0.0
@@ -139,10 +217,15 @@ class AccountIntrastatReportHandler(
                     transaction = company.intrastat_default_invoice_transaction_code_id
             origin = line.intrastat_product_origin_country_id or product.intrastat_origin_country_id
             qty = line.quantity or 0.0
+            product_qty = qty
+            if product.uom_id and line.product_uom_id:
+                product_qty = line.product_uom_id._compute_quantity(qty, product.uom_id)
             weight = self._weight_in_kg(product, qty, line.product_uom_id)
             supplementary = 0.0
             if code and code.supplementary_unit:
-                supplementary = qty * (product.intrastat_supplementary_unit_amount or 0.0)
+                supplementary = product_qty * (
+                    product.intrastat_supplementary_unit_amount or 0.0
+                )
             if direction == "dispatch":
                 value = -(line.balance or 0.0)
                 value_currency = -(line.amount_currency or 0.0)
@@ -175,7 +258,9 @@ class AccountIntrastatReportHandler(
                     "transport": move.intrastat_transport_mode_id,
                     "incoterm": move.invoice_incoterm_id,
                     "partner_vat": (partner.vat or "").strip() if partner else "",
+                    "stored_vat": partner.vat if partner else False,
                     "has_vat": self._has_vat(partner),
+                    "display_vat": self._display_vat(partner),
                     "weight": weight,
                     "supplementary_units": supplementary,
                     "value": value,
@@ -315,9 +400,9 @@ class AccountIntrastatReportHandler(
     def _customize_warnings(self, report, options, warnings):
         services = self._is_services_report(report)
         entries = self._get_intrastat_entries(options, services=services)
-        missing_vat = sorted(
-            {e["partner"].id for e in entries if e["partner"] and not e["has_vat"]}
-        )
+        missing_vat = self._missing_partner_ids(entries)
+        missing_origin = self._missing_origin_ids(entries)
+        missing_transport = self._missing_transport_ids(entries)
         missing_weight = sorted(
             {
                 e["product"].product_tmpl_id.id
@@ -332,16 +417,36 @@ class AccountIntrastatReportHandler(
                 if e["product"] and not e["code_matches"]
             }
         )
+        if missing_origin:
+            warnings.append(
+                {
+                    "id": "intrastat_missing_origin",
+                    "level": "warning",
+                    "message": self.env._("Some goods lines have no country of origin."),
+                    "action_text": self.env._("Open invoice lines"),
+                    "action": self.action_missing_origin_country(options, {"services": services}),
+                }
+            )
+        if missing_transport:
+            warnings.append(
+                {
+                    "id": "intrastat_missing_transport",
+                    "level": "warning",
+                    "message": self.env._("Some goods moves have no transport mode."),
+                    "action_text": self.env._("Open moves"),
+                    "action": self.action_invalid_transport_mode(
+                        options, {"services": services}
+                    ),
+                }
+            )
         if missing_vat:
             warnings.append(
                 {
-                    "id": "intrastat_missing_vat",
+                    "id": "intrastat_partners_without_vat",
                     "level": "warning",
-                    "message": self.env._(
-                        "Some intra-EU partners on this report have no VAT number."
-                    ),
-                    "action_text": self.env._("Review partners"),
-                    "action": self._list_action("res.partner", missing_vat, self.env._("Partners")),
+                    "message": self.env._("Some partners have no VAT number recorded."),
+                    "action_text": self.env._("Open partners"),
+                    "action": self.action_missing_partner(options, {"services": services}),
                 }
             )
         if missing_weight:
@@ -374,10 +479,15 @@ class AccountIntrastatReportHandler(
                     ),
                 }
             )
+        # Keep the baseline unposted-entries strip below the Intrastat warnings.
+        info_warnings = [w for w in warnings if w.get("id") == "unposted_entries"]
+        if info_warnings and warnings[-1] is not info_warnings[-1]:
+            warnings[:] = [w for w in warnings if w.get("id") != "unposted_entries"]
+            warnings.extend(info_warnings)
         return warnings
 
-    def _list_action(self, model, ids, name):
-        return {
+    def _list_action(self, model, ids, name, view=None, view_xmlid=None, context=None):
+        action = {
             "type": "ir.actions.act_window",
             "name": name,
             "res_model": model,
@@ -385,6 +495,17 @@ class AccountIntrastatReportHandler(
             "views": [(False, "list"), (False, "form")],
             "domain": [("id", "in", ids)],
         }
+        if view:
+            action["view_mode"] = view
+            action["views"] = [(False, view)]
+        if view_xmlid:
+            view_record = self.env.ref(view_xmlid, raise_if_not_found=False)
+            if view_record:
+                action["views"] = [(view_record.id, "list"), (False, "form")]
+                action["view_mode"] = "list,form"
+        if context:
+            action["context"] = context
+        return action
 
     def _blank_cells(self, report, options, columns):
         return [report._make_cell(None, col, options) for col in columns]
@@ -419,7 +540,7 @@ class AccountIntrastatReportHandler(
             "commodity": entry["code"].code or "",
             "service": entry["code"].code or "",
             "origin_country": entry["origin_country"].code if entry["origin_country"] else "",
-            "partner_vat": entry["partner_vat"] or "",
+            "partner_vat": entry["display_vat"] or "",
             "transport": entry["transport"].code if entry["transport"] else "",
             "incoterm": entry["incoterm"].code if entry["incoterm"] else "",
             "weight": groups["weight"],
@@ -458,7 +579,7 @@ class AccountIntrastatReportHandler(
                 continue
             if entry["direction"] not in selected:
                 continue
-            if with_vat and not entry["has_vat"]:
+            if with_vat and not self._has_vat(entry["partner"]):
                 continue
             usable.append(entry)
         groups = {}
@@ -480,6 +601,8 @@ class AccountIntrastatReportHandler(
             slot["value"] += entry["value"]
             slot["value_currency"] += entry["value_currency"]
             slot["entries"].append(entry)
+        for slot in groups.values():
+            slot["supplementary_units"] = round(slot["supplementary_units"], 2)
         lines = []
         lines.append(
             {
@@ -569,9 +692,14 @@ class AccountIntrastatReportHandler(
         services = self._is_services_report(report)
         columns = options.get("columns") or self._option_columns(options)
         entries = self._get_intrastat_entries(options, services=services)
+        with_vat = bool(options.get("intrastat_with_vat"))
         rows = []
         for entry in entries:
-            if not entry["code_matches"] or self._group_key(entry, options) != key:
+            if (
+                not entry["code_matches"]
+                or (with_vat and not self._has_vat(entry["partner"]))
+                or self._group_key(entry, options) != key
+            ):
                 continue
             if offset and len(rows) < offset:
                 rows.append(None)

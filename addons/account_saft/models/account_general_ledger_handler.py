@@ -13,6 +13,14 @@ PNL_TYPES = (
     "expense_direct_cost",
     "expense_other",
 )
+TAX_DESCRIPTION_MAX_LENGTH = 70
+
+
+def _tax_base_description(name):
+    name = name or ""
+    if not name.strip():
+        return ""
+    return name[:TAX_DESCRIPTION_MAX_LENGTH]
 
 
 class AccountGeneralLedgerSaftHandler(models.AbstractModel):
@@ -223,6 +231,7 @@ class AccountGeneralLedgerSaftHandler(models.AbstractModel):
             {
                 "id": tax.id,
                 "name": tax.name or "",
+                "tax_base_description": _tax_base_description(tax.name),
                 "amount": tax.amount or 0.0,
                 "amount_type": tax.amount_type or "",
                 "type_tax_use": tax.type_tax_use or "",
@@ -335,7 +344,14 @@ class AccountGeneralLedgerSaftHandler(models.AbstractModel):
             "accounts": accounts,
             "customers": data.get("customers") or [],
             "suppliers": data.get("suppliers") or [],
-            "taxes": data.get("taxes") or [],
+            "taxes": [
+                {
+                    **tax,
+                    "tax_base_description": tax.get("tax_base_description")
+                    or _tax_base_description(tax.get("name")),
+                }
+                for tax in (data.get("taxes") or [])
+            ],
             "journals": data.get("journals") or [],
             "moves": data.get("moves") or [],
             "totals": data.get("totals")

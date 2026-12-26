@@ -48,11 +48,23 @@ class AccountReturn(
             }
             entries = handler._get_intrastat_entries(options, services=False)
             missing = {
-                "intrastat_missing_vat": (
-                    sorted({e["partner"].id for e in entries if e["partner"] and not e["has_vat"]}),
+                "intrastat_partners_without_vat": (
+                    handler._missing_partner_ids(entries),
                     "res.partner",
-                    self.env._("Some intra-EU partners have no VAT number."),
-                    self.env._("Review partner VAT numbers"),
+                    self.env._("Some partners have no VAT number recorded."),
+                    self.env._("Open affected partners"),
+                ),
+                "intrastat_missing_origin": (
+                    handler._missing_origin_ids(entries),
+                    "account.move.line",
+                    self.env._("Some goods lines have no country of origin."),
+                    self.env._("Open affected invoice lines"),
+                ),
+                "intrastat_missing_transport": (
+                    handler._missing_transport_ids(entries),
+                    "account.move",
+                    self.env._("Some goods moves have no transport mode."),
+                    self.env._("Open affected moves"),
                 ),
                 "intrastat_missing_weight": (
                     sorted(

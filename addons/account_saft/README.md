@@ -10,6 +10,9 @@ Reports (`account_reports`) and its General Ledger custom handler.
 - Structured account, partner, tax, journal and journal-entry extraction
   helpers plus clean-room SAF-T XML QWeb report templates ready for
   country-specific extensions.
+- Tax table descriptions are omitted when a tax has no name and truncated to
+  70 characters when a name exists, so the exported XML carries no empty
+  description tags and no over-long labels.
 - Automated tests for readiness warnings, extraction and XML rendering.
 
 ## Dependencies
@@ -23,4 +26,6 @@ Reports (`account_reports`) and its General Ledger custom handler.
 ## Provenance
 
 Clean-room implementation for slice 038-wave-d10-compliance-imports-saas
-from the locked slice specification.
+and the batch-042 delta of slice
+042-wave-r1-accounting-interfaces-compliance-platform from the locked slice
+specifications.

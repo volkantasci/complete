@@ -292,10 +292,10 @@ class TestAccountIntrastat(TransactionCase):
         invoice.action_post()
         info = self.report.get_report_information(self._period_options())
         ids = {warning["id"] for warning in info["warnings"]}
-        self.assertIn("intrastat_missing_vat", ids)
+        self.assertIn("intrastat_partners_without_vat", ids)
         self.assertIn("intrastat_missing_weight", ids)
         self.assertIn("intrastat_missing_commodity", ids)
-        warning = next(w for w in info["warnings"] if w["id"] == "intrastat_missing_vat")
+        warning = next(w for w in info["warnings"] if w["id"] == "intrastat_partners_without_vat")
         self.assertEqual(warning["action"]["res_model"], "res.partner")
         self.assertEqual(warning["action"]["domain"][0][0], "id")
 
@@ -370,7 +370,7 @@ class TestAccountIntrastat(TransactionCase):
         self.assertTrue(return_rec.is_intrastat_return)
         return_rec._check_suite_common_intrastat_goods()
         self.assertTrue(return_rec.check_ids)
-        self.assertIn("intrastat_missing_vat", return_rec.check_ids.mapped("code"))
+        self.assertIn("intrastat_partners_without_vat", return_rec.check_ids.mapped("code"))
         self.assertTrue(return_rec.action_reset_2_states())
 
     def test_07_region_setting_flag(self):
@@ -397,3 +397,362 @@ class TestAccountIntrastat(TransactionCase):
         )
         settings._compute_has_country_regions()
         self.assertTrue(settings.has_country_regions)
+
+    def test_A1_supplementary_units_round_once_after_grouping(self):
+        """A1: convert to product UoM, sum per grouping, then round to two decimals."""
+        unit = self.env.ref("uom.product_uom_unit")
+        dozen = self.env.ref("uom.product_uom_dozen")
+        combo = self.env["account.intrastat.code"].create(
+            {
+                "code": "99013100",
+                "name": "Rounding test motor",
+                "type": "commodity",
+                "supplementary_unit": "p/st",
+            }
+        )
+        product = self.env["product.product"].with_company(self.company).create(
+            {
+                "name": "Fractional supplementary motor",
+                "company_id": self.company.id,
+                "list_price": 25.0,
+                "intrastat_code_id": combo.id,
+                "intrastat_supplementary_unit_amount": 1.0288,
+                "intrastat_origin_country_id": self.country_de.id,
+                "uom_id": unit.id,
+                "weight": 2.0,
+            }
+        )
+        # 0.5 dozen converts to 6 product units; at 1.0288 supplementary units per product
+        # unit each line contributes 6.1728. Two lines sum to 12.3456, which rounds to 12.35
+        # after the sum (per-line rounding would give 6.17 + 6.17 = 12.34).
+        qty = 0.5
+        invoice = (
+            self.env["account.move"]
+            .with_company(self.company)
+            .create(
+                {
+                    "company_id": self.company.id,
+                    "move_type": "out_invoice",
+                    "journal_id": self.sale_journal.id,
+                    "partner_id": self.partner_be.id,
+                    "partner_shipping_id": self.partner_be.id,
+                    "invoice_date": date(2026, 9, 10),
+                    "date": date(2026, 9, 10),
+                    "invoice_line_ids": [
+                        Command.create(
+                            {
+                                "product_id": product.id,
+                                "name": "First fractional line",
+                                "quantity": qty,
+                                "product_uom_id": dozen.id,
+                                "price_unit": 25.0,
+                                "account_id": self.income_account.id,
+                                "tax_ids": [Command.clear()],
+                            }
+                        ),
+                        Command.create(
+                            {
+                                "product_id": product.id,
+                                "name": "Second fractional line",
+                                "quantity": qty,
+                                "product_uom_id": dozen.id,
+                                "price_unit": 25.0,
+                                "account_id": self.income_account.id,
+                                "tax_ids": [Command.clear()],
+                            }
+                        ),
+                    ],
+                }
+            )
+        )
+        invoice.action_post()
+        entries = self.env["account.intrastat.report.handler"]._get_intrastat_entries(
+            self._period_options(), services=False
+        )
+        grouped = [
+            e for e in entries if e["move"].id == invoice.id and e["line"].product_id == product
+        ]
+        self.assertEqual(len(grouped), 2)
+        self.assertAlmostEqual(grouped[0]["supplementary_units"], 6.1728, places=4)
+        self.assertAlmostEqual(
+            sum(e["supplementary_units"] for e in grouped), 12.3456, places=4
+        )
+        info = self.report.get_report_information(self._period_options())
+        rows = [
+            row
+            for row in info["lines"]
+            if "99013100" in row["name"]
+            and row["name"].startswith("Dispatch - BE0477472701")
+        ]
+        self.assertTrue(rows)
+        self.assertAlmostEqual(
+            self._cell(rows[0], "supplementary_units")["no_format"], 12.35, places=2
+        )
+        # Weight and value aggregates keep their baseline (unrounded) behaviour.
+        self.assertAlmostEqual(
+            self._cell(rows[0], "weight")["no_format"], 12.0 * 2, places=4
+        )
+        self.assertAlmostEqual(
+            self._cell(rows[0], "value")["no_format"], 25.0, places=2
+        )
+        # The services report has no goods supplementary-unit column or value.
+        services_info = self.report_services.get_report_information(self._period_options())
+        self.assertFalse(
+            any(
+                col.get("expression_label") == "supplementary_units"
+                for col in services_info["options"]["columns"]
+            )
+        )
+
+    def _range_options(self, date_from, date_to, **extra):
+        return {
+            "date": {"filter": "custom", "date_from": date_from, "date_to": date_to},
+            **extra,
+        }
+
+    def _post_customer_invoice(self, partner, product, invoice_date, quantity=1.0, price=100.0):
+        invoice = (
+            self.env["account.move"]
+            .with_company(self.company)
+            .create(
+                {
+                    "company_id": self.company.id,
+                    "move_type": "out_invoice",
+                    "journal_id": self.sale_journal.id,
+                    "partner_id": partner.id,
+                    "partner_shipping_id": partner.id,
+                    "invoice_date": invoice_date,
+                    "date": invoice_date,
+                    "invoice_line_ids": [
+                        Command.create(
+                            {
+                                "product_id": product.id,
+                                "name": product.name,
+                                "quantity": quantity,
+                                "price_unit": price,
+                                "account_id": self.income_account.id,
+                                "tax_ids": [Command.clear()],
+                            }
+                        )
+                    ],
+                }
+            )
+        )
+        invoice.action_post()
+        return invoice
+
+    def _report_vat_values(self, info):
+        return {
+            self._cell(row, "partner_vat")["name"]
+            for row in info["lines"]
+            if str(row.get("id", "")).startswith("intrastat_group_")
+            and row.get("columns")
+            and any(c.get("expression_label") == "partner_vat" for c in row["columns"])
+        }
+
+    def _warning_ids(self, info):
+        return {warning["id"]: warning for warning in info["warnings"]}
+
+    def _warned_partner_ids(self, info):
+        warning = next(
+            (w for w in info["warnings"] if w["id"] == "intrastat_partners_without_vat"),
+            None,
+        )
+        if not warning:
+            return set()
+        return set(warning["action"]["domain"][0][2])
+
+    def test_A2_empty_and_whitespace_vat_is_missing(self):
+        """A2: trimmed VAT display, placeholder and VAT filter for empty or whitespace VAT."""
+        empty_vat = self.env["res.partner"].create(
+            {
+                "name": "Empty VAT Buyer",
+                "vat": "",
+                "country_id": self.country_be.id,
+                "company_id": self.company.id,
+            }
+        )
+        null_vat = self.env["res.partner"].create(
+            {
+                "name": "Null VAT Buyer",
+                "country_id": self.country_be.id,
+                "company_id": self.company.id,
+            }
+        )
+        padded_vat = self.env["res.partner"].create(
+            {
+                "name": "Padded VAT Buyer",
+                "vat": "FR40303265045",
+                "country_id": self.env.ref("base.fr").id,
+                "company_id": self.company.id,
+            }
+        )
+        self.env.cr.execute(
+            "UPDATE res_partner SET vat = %s WHERE id = %s",
+            ("  FR40303265045  ", padded_vat.id),
+        )
+        padded_vat.invalidate_recordset(["vat"])
+        for partner in (empty_vat, null_vat, padded_vat):
+            self._post_customer_invoice(partner, self.goods_product, date(2026, 10, 1))
+        options = self._range_options("2026-10-01", "2026-10-31")
+        info = self.report.get_report_information(options)
+        vat_values = self._report_vat_values(info)
+        self.assertIn("QV999999999999", vat_values)
+        self.assertIn("FR40303265045", vat_values)
+        self.assertNotIn("  FR40303265045  ", vat_values)
+        self.assertNotIn("", vat_values - {""})
+        self.assertEqual(empty_vat.vat, "")
+        self.assertEqual(null_vat.vat, False)
+        self.assertEqual(padded_vat.vat, "  FR40303265045  ")
+        # Stored values are not rewritten by generating the report.
+        self.env.cr.execute(
+            "SELECT vat FROM res_partner WHERE id = %s", (empty_vat.id,)
+        )
+        self.assertEqual(self.env.cr.fetchone()[0], "")
+        filtered = self.report.get_report_information(
+            self._range_options("2026-10-01", "2026-10-31", intrastat_with_vat=True)
+        )
+        self.assertEqual(self._report_vat_values(filtered), {"FR40303265045"})
+        # R4: the partners-without-VAT warning counts stored NULL VAT only.
+        self.assertEqual(self._warned_partner_ids(info), {null_vat.id})
+        # Posting additional invoices for these partners keeps the behaviour.
+        self._post_customer_invoice(empty_vat, self.goods_product, date(2026, 10, 5))
+        self._post_customer_invoice(padded_vat, self.goods_product, date(2026, 10, 5))
+        info2 = self.report.get_report_information(options)
+        self.assertIn("QV999999999999", self._report_vat_values(info2))
+        self.assertIn("FR40303265045", self._report_vat_values(info2))
+        filtered2 = self.report.get_report_information(
+            self._range_options("2026-10-01", "2026-10-31", intrastat_with_vat=True)
+        )
+        self.assertEqual(self._report_vat_values(filtered2), {"FR40303265045"})
+        self.assertEqual(self._warned_partner_ids(info2), {null_vat.id})
+
+    def test_A3_refreshed_vat_warning_and_new_banners(self):
+        """A3: one refreshed VAT warning plus origin and transport banners with list links."""
+        partner = self.env["res.partner"].create(
+            {"name": "No VAT Buyer", "country_id": self.country_nl.id}
+        )
+        product = self.env["product.product"].with_company(self.company).create(
+            {
+                "name": "No Origin Motor",
+                "company_id": self.company.id,
+                "list_price": 10.0,
+                "intrastat_code_id": self.commodity.id,
+                "weight": 1.0,
+            }
+        )
+        invoice = self._post_customer_invoice(partner, product, date(2026, 11, 1), 1.0, 10.0)
+        options = self._range_options("2026-11-01", "2026-11-30")
+        info = self.report.get_report_information(options)
+        warnings = self._warning_ids(info)
+        self.assertIn("intrastat_partners_without_vat", warnings)
+        self.assertNotIn("intrastat_missing_vat", warnings)
+        self.assertIn("intrastat_missing_origin", warnings)
+        self.assertIn("intrastat_missing_transport", warnings)
+        self.assertEqual(
+            sum(1 for key in warnings if "vat" in key),
+            1,
+            "exactly one VAT warning must be shown",
+        )
+        for key in (
+            "intrastat_partners_without_vat",
+            "intrastat_missing_origin",
+            "intrastat_missing_transport",
+        ):
+            self.assertTrue(warnings[key]["action_text"])
+            self.assertEqual(warnings[key]["level"], "warning")
+        vat_action = warnings["intrastat_partners_without_vat"]["action"]
+        self.assertEqual(vat_action["res_model"], "res.partner")
+        self.assertEqual(vat_action["domain"], [("id", "in", [partner.id])])
+        origin_action = warnings["intrastat_missing_origin"]["action"]
+        self.assertEqual(origin_action["res_model"], "account.move.line")
+        self.assertEqual(
+            origin_action["domain"], [("id", "in", invoice.invoice_line_ids.ids)]
+        )
+        self.assertEqual(origin_action["view_mode"], "list,form")
+        origin_view = self.env["ir.ui.view"].browse(origin_action["views"][0][0])
+        self.assertIn("intrastat_product_origin_country_id", origin_view.arch_db)
+        transport_action = warnings["intrastat_missing_transport"]["action"]
+        self.assertEqual(transport_action["res_model"], "account.move")
+        self.assertEqual(transport_action["domain"], [("id", "in", [invoice.id])])
+        transport_view = self.env["ir.ui.view"].browse(transport_action["views"][0][0])
+        self.assertIn("intrastat_transport_mode_id", transport_view.arch_db)
+        handler = self.env["account.intrastat.report.handler"]
+        self.assertEqual(
+            handler.action_missing_partner(options)["domain"], vat_action["domain"]
+        )
+        self.assertEqual(
+            handler.action_missing_origin_country(options)["domain"],
+            origin_action["domain"],
+        )
+        self.assertEqual(
+            handler.action_invalid_transport_mode(options)["domain"],
+            transport_action["domain"],
+        )
+        # Correcting origin removes only the origin banner.
+        product.intrastat_origin_country_id = self.country_de
+        info2 = self.report.get_report_information(options)
+        ids2 = set(self._warning_ids(info2))
+        self.assertNotIn("intrastat_missing_origin", ids2)
+        self.assertIn("intrastat_missing_transport", ids2)
+        self.assertIn("intrastat_partners_without_vat", ids2)
+        # Correcting transport removes the transport banner; the VAT banner remains.
+        invoice.intrastat_transport_mode_id = self.transport_code
+        info3 = self.report.get_report_information(options)
+        ids3 = set(self._warning_ids(info3))
+        self.assertNotIn("intrastat_missing_transport", ids3)
+        self.assertIn("intrastat_partners_without_vat", ids3)
+        # Setting the company default transport also clears the goods transport warning.
+        invoice.intrastat_transport_mode_id = False
+        self.company.intrastat_default_transport_mode_id = self.transport_code
+        info4 = self.report.get_report_information(options)
+        self.assertNotIn("intrastat_missing_transport", self._warning_ids(info4))
+        self.company.intrastat_default_transport_mode_id = False
+
+    def test_A4_warning_scope_and_empty_string_vat_boundary(self):
+        """A4: services never raise origin/transport; empty VAT stays out of the VAT warning."""
+        null_service_partner = self.env["res.partner"].create(
+            {"name": "Null VAT Service Buyer", "country_id": self.country_nl.id}
+        )
+        empty_service_partner = self.env["res.partner"].create(
+            {
+                "name": "Empty VAT Service Buyer",
+                "vat": "",
+                "country_id": self.country_nl.id,
+            }
+        )
+        whitespace_service_partner = self.env["res.partner"].create(
+            {
+                "name": "Whitespace VAT Service Buyer",
+                "country_id": self.country_nl.id,
+            }
+        )
+        self.env.cr.execute(
+            "UPDATE res_partner SET vat = %s WHERE id = %s",
+            ("   ", whitespace_service_partner.id),
+        )
+        whitespace_service_partner.invalidate_recordset(["vat"])
+        for partner in (null_service_partner, empty_service_partner, whitespace_service_partner):
+            self._post_customer_invoice(
+                partner, self.service_product, date(2026, 12, 1), 1.0, 200.0
+            )
+        options = self._range_options("2026-12-01", "2026-12-31")
+        service_info = self.report_services.get_report_information(options)
+        service_warnings = self._warning_ids(service_info)
+        self.assertIn("intrastat_partners_without_vat", service_warnings)
+        self.assertNotIn("intrastat_missing_origin", service_warnings)
+        self.assertNotIn("intrastat_missing_transport", service_warnings)
+        self.assertEqual(self._warned_partner_ids(service_info), {null_service_partner.id})
+        self.assertNotIn(empty_service_partner.id, self._warned_partner_ids(service_info))
+        self.assertNotIn(whitespace_service_partner.id, self._warned_partner_ids(service_info))
+        vat_values = self._report_vat_values(service_info)
+        self.assertEqual(vat_values, {"QV999999999999"})
+        filtered = self.report_services.get_report_information(
+            self._range_options("2026-12-01", "2026-12-31", intrastat_with_vat=True)
+        )
+        self.assertEqual(self._report_vat_values(filtered), set())
+        # A goods report over the same period never flags the service lines for origin/transport.
+        goods_info = self.report.get_report_information(options)
+        goods_warnings = self._warning_ids(goods_info)
+        self.assertNotIn("intrastat_missing_origin", goods_warnings)
+        self.assertNotIn("intrastat_missing_transport", goods_warnings)

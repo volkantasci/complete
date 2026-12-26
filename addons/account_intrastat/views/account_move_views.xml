@@ -18,4 +18,32 @@
             </data>
         </field>
     </record>
+
+    <record id="view_move_line_intrastat_warning_list" model="ir.ui.view">
+        <field name="name">account.move.line.list.intrastat.warning</field>
+        <field name="model">account.move.line</field>
+        <field name="arch" type="xml">
+            <list string="Intrastat Invoice Lines">
+                <field name="move_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="intrastat_transaction_id"/>
+                <field name="intrastat_product_origin_country_id" optional="show" string="Origin Country"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_move_intrastat_warning_list" model="ir.ui.view">
+        <field name="name">account.move.list.intrastat.warning</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <list string="Intrastat Moves">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="invoice_date"/>
+                <field name="intrastat_country_id"/>
+                <field name="intrastat_transport_mode_id" optional="show" string="Transport Mode"/>
+            </list>
+        </field>
+    </record>
 </odoo>

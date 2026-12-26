@@ -26,6 +26,11 @@ class ResConfigSettings(models.TransientModel):
         readonly=False,
         domain=[("type", "=", "region")],
     )
+    intrastat_default_transport_mode_id = odoo_fields.Many2one(
+        related="company_id.intrastat_default_transport_mode_id",
+        readonly=False,
+        domain=[("type", "=", "transport")],
+    )
     has_country_regions = odoo_fields.Boolean(compute="_compute_has_country_regions")
 
     @api.depends("company_country_id")

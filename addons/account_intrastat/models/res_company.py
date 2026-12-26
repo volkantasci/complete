@@ -22,3 +22,8 @@ class ResCompany(models.Model):
         "Default Refund Transaction Code",
         domain=[("type", "=", "transaction")],
     )
+    intrastat_default_transport_mode_id = odoo_fields.Many2one(
+        "account.intrastat.code",
+        "Default Intrastat Transport Mode",
+        domain=[("type", "=", "transport")],
+    )

@@ -73,3 +73,33 @@
     }
 }
 
+.o_ar_root:has(.o_intrastat_mode_chip) .o_ar_banner {
+    --ar-warn-bg: #fdecce;
+    --ar-warn-ink: #212529;
+    justify-content: center;
+    text-align: center;
+    font-size: 12.5px;
+    padding: 16px 44px;
+    min-height: 53px;
+    position: relative;
+    border-bottom: 0;
+
+    > div {
+        display: inline;
+    }
+
+    .o_ar_step_btn {
+        position: absolute;
+        inset-inline-end: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_ar_root:has(.o_intrastat_mode_chip) .o_ar_banner {
+        padding: 14px 42px;
+        min-height: 56px;
+        line-height: 1.45;
+    }
+}
