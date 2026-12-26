@@ -420,33 +420,48 @@ class TestStockBarcodeR1Delta(HttpCase):
         next_serial = product_serial.with_context(complete_next_serial=True).next_serial
         self.assertTrue(next_serial)
         # Batch cancel: a barcode-only user without the batch group cancels the batch.
-        user_group = self.env.ref("base.group_user")
-        barcode_group = self.env.ref("stock_barcode.group_barcode_user")
-        barcode_only = self.env["res.users"].create({
-            "name": "Barcode Cancel User",
-            "login": "barcode_cancel_r1",
-            "password": "barcode_cancel_r1",
-            "group_ids": [Command.set([user_group.id, barcode_group.id])],
-        })
-        self.assertFalse(barcode_only.has_group("stock.group_stock_picking_batch"))
-        p1 = self._make_picking(
-            self.out_type, None, self.product, 1.0, self.stock_loc, customer
-        )
-        p2 = self._make_picking(
-            self.out_type, None, self.product, 1.0, self.stock_loc, customer
-        )
-        batch = self.env["stock.picking.batch"].create({
-            "picking_type_id": self.out_type.id,
-            "picking_ids": [Command.link(p1.id), Command.link(p2.id)],
-        })
-        batch.action_confirm()
-        wizard = self.env["stock_barcode.cancel.operation"].with_user(barcode_only).create({
-            "batch_id": batch.id,
-        })
-        res = wizard.action_cancel_operation()
-        self.assertTrue(res["infos"]["cancelled"])
-        batch.invalidate_recordset()
-        self.assertEqual(batch.state, "cancel")
+        batch_group = self.env.ref("stock.group_stock_picking_batch")
+        # Another installed module can leave the batch group implied globally
+        # (CE stock_fleet enables it through res.config.settings on install), so
+        # pin the scenario: drop the ambient implication before creating the
+        # user and restore it afterwards.
+        ambient_groups = self.env["res.groups"].search([("implied_ids", "in", batch_group.ids)])
+        ambient_implied = {group.id: group.implied_ids.ids for group in ambient_groups}
+        try:
+            if ambient_groups:
+                ambient_groups.write({"implied_ids": [Command.unlink(batch_group.id)]})
+            user_group = self.env.ref("base.group_user")
+            barcode_group = self.env.ref("stock_barcode.group_barcode_user")
+            barcode_only = self.env["res.users"].create({
+                "name": "Barcode Cancel User",
+                "login": "barcode_cancel_r1",
+                "password": "barcode_cancel_r1",
+                "group_ids": [Command.set([user_group.id, barcode_group.id])],
+            })
+            self.assertFalse(barcode_only.has_group("stock.group_stock_picking_batch"))
+            p1 = self._make_picking(
+                self.out_type, None, self.product, 1.0, self.stock_loc, customer
+            )
+            p2 = self._make_picking(
+                self.out_type, None, self.product, 1.0, self.stock_loc, customer
+            )
+            batch = self.env["stock.picking.batch"].create({
+                "picking_type_id": self.out_type.id,
+                "picking_ids": [Command.link(p1.id), Command.link(p2.id)],
+            })
+            batch.action_confirm()
+            wizard = self.env["stock_barcode.cancel.operation"].with_user(barcode_only).create({
+                "batch_id": batch.id,
+            })
+            res = wizard.action_cancel_operation()
+            self.assertTrue(res["infos"]["cancelled"])
+            batch.invalidate_recordset()
+            self.assertEqual(batch.state, "cancel")
+        finally:
+            for group_id, implied_ids in ambient_implied.items():
+                self.env["res.groups"].browse(group_id).write({
+                    "implied_ids": [Command.set(implied_ids)]
+                })
 
         # Single transfer cancel still cancels the picking.
         draft = self._make_picking(
