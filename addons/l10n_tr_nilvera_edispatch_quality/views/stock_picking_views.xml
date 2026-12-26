@@ -10,19 +10,24 @@
                 <button name="action_l10n_tr_send_dispatch_response" type="object" class="btn-primary"
                     string="Send Dispatch Response" invisible="not l10n_tr_nilvera_response_ready"/>
             </xpath>
-            <xpath position="after" expr="//div[@name='nilvera_div']">
+            <xpath position="after" expr="//field[@name='picking_type_id']">
                 <field invisible="1" name="l10n_tr_nilvera_response_ready"/>
                 <label
-                    invisible="country_code != 'TR' or (picking_type_code == 'incoming' and l10n_tr_nilvera_response_status == 'not_sent') or (picking_type_code != 'incoming' and l10n_tr_nilvera_send_status != 'succeed')"
+                    invisible="country_code != 'TR' or (picking_type_code == 'incoming' and l10n_tr_nilvera_response_status == 'not_sent' and not l10n_tr_nilvera_response_ready) or (picking_type_code != 'incoming' and l10n_tr_nilvera_send_status != 'succeed')"
                     for="l10n_tr_nilvera_response_status"
                 />
                 <div
-                    invisible="country_code != 'TR' or (picking_type_code == 'incoming' and l10n_tr_nilvera_response_status == 'not_sent') or (picking_type_code != 'incoming' and l10n_tr_nilvera_send_status != 'succeed')"
+                    invisible="country_code != 'TR' or (picking_type_code == 'incoming' and l10n_tr_nilvera_response_status == 'not_sent' and not l10n_tr_nilvera_response_ready) or (picking_type_code != 'incoming' and l10n_tr_nilvera_send_status != 'succeed')"
                     class="o_row o_align_center"
                     name="nilvera_response_div"
                 >
                     <div class="d-flex align-items-center gap-2">
-                        <field class="w-auto" name="l10n_tr_nilvera_response_status"/>
+                        <field class="w-auto" name="l10n_tr_nilvera_response_status" widget="badge"
+                            decoration-muted="l10n_tr_nilvera_response_status == 'not_sent'"
+                            decoration-info="l10n_tr_nilvera_response_status == 'sent'"
+                            decoration-warning="l10n_tr_nilvera_response_status in ('waiting', 'unknown')"
+                            decoration-success="l10n_tr_nilvera_response_status in ('accepted', 'accepted_automatically')"
+                            decoration-danger="l10n_tr_nilvera_response_status in ('error', 'rejected')"/>
                         <button name="action_l10n_tr_nilvera_get_response_status" type="object"
                             class="o_icon_button text-primary" icon="refresh" title="Synchronize with Nilvera"
                             invisible="l10n_tr_nilvera_response_status in ('accepted', 'accepted_automatically', 'rejected')"/>
@@ -36,6 +41,24 @@
                     name="l10n_tr_nilvera_response_serial"
                 />
             </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_picking_list_tr_edispatch_response">
+        <field name="name" eval="'complete.tr.edispatch.stock.picking.list.response'"/>
+        <field name="model" eval="'stock.picking'"/>
+        <field ref="stock.vpicktree" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field name="state" position="after">
+                <field name="l10n_tr_nilvera_send_status" widget="badge" optional="hide"
+                    invisible="country_code != 'TR'"/>
+                <field name="l10n_tr_nilvera_response_status" widget="badge" optional="hide"
+                    invisible="country_code != 'TR'" readonly="1"
+                    decoration-success="l10n_tr_nilvera_response_status in ('accepted', 'accepted_automatically')"
+                    decoration-danger="l10n_tr_nilvera_response_status in ('rejected', 'error')"
+                    decoration-warning="l10n_tr_nilvera_response_status in ('sent', 'waiting', 'unknown')"
+                    decoration-muted="l10n_tr_nilvera_response_status == 'not_sent'"/>
+            </field>
         </field>
     </record>
 </odoo>

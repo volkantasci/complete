@@ -8,9 +8,12 @@ from datetime import UTC
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
+from lxml import etree
 from odoo import api, fields, models, modules
+from odoo.addons.account_edi_ubl_cii.models.account_edi_xml_ubl_20 import UBL_NAMESPACES
 from odoo.addons.l10n_tr_nilvera.lib.nilvera_client import _get_nilvera_client as open_nilvera
 from odoo.exceptions import UserError
+from odoo.tools import float_compare
 
 from .quality_extensions import TR_ISO_CODE, UNIT_COUNT_CODE
 
@@ -28,14 +31,13 @@ RESPONSE_STATE_CHOICES = [
     ("accepted_automatically", "Response Accepted Automatically"),
     ("rejected", "Response Rejected"),
 ]
-RESEND_STATES = frozenset({"not_sent", "unknown", "error"})
+RESEND_STATES = frozenset({"not_sent", "unknown", "error", "waiting"})
 SETTLED_STATES = frozenset({"accepted", "accepted_automatically", "rejected"})
 POLL_INCOMING_STATES = ("sent", "waiting", "unknown", "error")
 ANSWER_CODE_MAP = {
     "unknown": "unknown",
     "waitingForApproval": "waiting",
     "acceptAll": "accepted",
-    "documentAnswered": "accepted",
     "documentAnsweredAutomatically": "accepted_automatically",
     "rejectAll": "rejected",
 }
@@ -95,6 +97,47 @@ def _extract_answer_code(status_payload):
 
 def _safe_filename_stem(raw_name):
     return (raw_name or "picking").replace("/", "_")
+
+
+def _parse_xml_document(raw_document):
+    if raw_document is None:
+        return None
+    if isinstance(raw_document, (bytes, bytearray)):
+        payload = bytes(raw_document)
+    elif isinstance(raw_document, str):
+        payload = raw_document.encode("utf-8")
+    else:
+        try:
+            payload = bytes(raw_document)
+        except (TypeError, ValueError):
+            return None
+    if not payload.strip():
+        return None
+    try:
+        return etree.fromstring(payload)
+    except etree.XMLSyntaxError:
+        _logger.warning("Could not parse Nilvera e-Dispatch XML document.")
+        return None
+
+
+def _xml_number(node, path):
+    found = node.find(path, namespaces=UBL_NAMESPACES)
+    if found is None or found.text is None:
+        return None
+    try:
+        return float(found.text.strip())
+    except ValueError:
+        return None
+
+
+def _xml_text(node, path):
+    found = node.find(path, namespaces=UBL_NAMESPACES)
+    return (found.text or "").strip() if found is not None else ""
+
+
+def _xml_unit_code(node, path):
+    found = node.find(path, namespaces=UBL_NAMESPACES)
+    return (found.get("unitCode") or "").strip() if found is not None else ""
 
 
 class TrEdispatchResponsePicking(models.Model):
@@ -418,6 +461,70 @@ class TrEdispatchResponsePicking(models.Model):
             )
         return created
 
+    def _l10n_tr_nilvera_get_answer_xml(self, client):
+        """Download the answer XML used to settle a document-answered response."""
+        pick = self.ensure_one() or self
+        raw_bytes = pick._l10n_tr_nilvera_request_response_document(client, "xml")
+        return _parse_xml_document(raw_bytes)
+
+    def _l10n_tr_nilvera_get_line_answer_status(self, client=None, answer_tree=None):
+        """Compare shipped despatch lines against refused receipt lines.
+
+        Returns 'rejected', 'accepted', or None when the documents needed for the
+        comparison are unavailable (so the next poll can retry settlement).
+        """
+        pick = self.ensure_one() or self
+        dispatch_att = pick.l10n_tr_nilvera_edispatch_xml_id.sudo()
+        if not dispatch_att:
+            return None
+        dispatch_bytes = dispatch_att.raw
+        dispatch_tree = _parse_xml_document(dispatch_bytes)
+        if dispatch_tree is None:
+            return None
+        if answer_tree is None:
+            if client is None:
+                with open_nilvera(pick.env._, pick.company_id) as scoped_client:
+                    answer_tree = pick._l10n_tr_nilvera_get_answer_xml(scoped_client)
+            else:
+                answer_tree = pick._l10n_tr_nilvera_get_answer_xml(client)
+        if answer_tree is None:
+            return None
+
+        shipped = {}
+        for line in dispatch_tree.findall(".//cac:DespatchLine", namespaces=UBL_NAMESPACES):
+            line_id = _xml_text(line, "./cbc:ID")
+            qty = _xml_number(line, "./cbc:DeliveredQuantity")
+            unit = _xml_unit_code(line, "./cbc:DeliveredQuantity")
+            if line_id and qty is not None:
+                shipped[line_id] = {"qty": qty, "unit": unit}
+        if not shipped:
+            return "accepted"
+
+        refused = {}
+        for line in answer_tree.findall(".//cac:ReceiptLine", namespaces=UBL_NAMESPACES):
+            reference = _xml_text(line, "./cac:DespatchLineReference/cbc:LineID")
+            if not reference or reference not in shipped:
+                return "accepted"
+            rejected_qty = _xml_number(line, "./cbc:RejectedQuantity") or 0.0
+            short_qty = _xml_number(line, "./cbc:ShortQuantity") or 0.0
+            rejected_unit = _xml_unit_code(line, "./cbc:RejectedQuantity")
+            short_unit = _xml_unit_code(line, "./cbc:ShortQuantity")
+            shipped_unit = shipped[reference]["unit"]
+            if (rejected_qty and rejected_unit != shipped_unit) or (
+                short_qty and short_unit != shipped_unit
+            ):
+                return "accepted"
+            entry = refused.setdefault(reference, {"qty": 0.0, "unit": shipped_unit})
+            entry["qty"] += rejected_qty + short_qty
+
+        if set(refused) != set(shipped):
+            return "accepted"
+        precision = pick.env["decimal.precision"].precision_get("Product Unit")
+        for line_id, info in shipped.items():
+            if float_compare(refused[line_id]["qty"], info["qty"], precision_digits=precision) < 0:
+                return "accepted"
+        return "rejected"
+
     def _l10n_tr_nilvera_sync_response_status(self, client=None, raise_on_failure=True):
         for company, batch in self.grouped("company_id").items():
             if client is not None:
@@ -442,6 +549,13 @@ class TrEdispatchResponsePicking(models.Model):
             raw_code = _extract_answer_code(data)
             if not raw_code:
                 pick.l10n_tr_nilvera_response_status = "waiting"
+                continue
+            if raw_code == "documentAnswered":
+                decision = pick._l10n_tr_nilvera_get_line_answer_status(client)
+                if not decision:
+                    continue
+                pick.l10n_tr_nilvera_response_status = decision
+                pick._l10n_tr_nilvera_fetch_response_documents(client)
                 continue
             mapped = ANSWER_CODE_MAP.get(raw_code)
             if not mapped:
