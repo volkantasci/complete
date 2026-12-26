@@ -155,6 +155,7 @@ class TestWorkorderEmployeeCost(TransactionCase):  # labor
         )
 
     def _report_row(self, mo, limit=1):
+        self.env['mrp.report'].invalidate_model()
         return (
             self.env['mrp.report'].search(
                 [('production_id', '=', mo.id)],
@@ -235,20 +236,21 @@ class TestWorkorderEmployeeCost(TransactionCase):  # labor
         self.assertAlmostEqual(
             row.expected_component_cost_unit, 20.0, places=2
         )
-        # Setup 5 + cleanup 5 + ceil(2/1)*30 = 70 min => 35 min/unit
-        # wc 35/60*60=35; employee 35/60*40*1.5=35
+        # No capacity: BoM quantity 2 is the cycle base -> ceil(2/2)*30 = 30
+        # Setup 5 + cleanup 5 + 30 = 40 min => 20 min/unit
+        # wc 20/60*60=20; employee 20/60*40*1.5=20
         self.assertAlmostEqual(
-            row.expected_workcenter_cost_unit, 35.0, places=2
+            row.expected_workcenter_cost_unit, 20.0, places=2
         )
         self.assertAlmostEqual(
-            row.expected_employee_cost_unit, 35.0, places=2
+            row.expected_employee_cost_unit, 20.0, places=2
         )
         self.assertAlmostEqual(
-            row.expected_operation_cost_unit, 70.0, places=2
+            row.expected_operation_cost_unit, 40.0, places=2
         )
-        # Total expected: 20 + 35 + 35 + 3 = 93
+        # Total expected: 20 + 20 + 20 + 3 = 63
         self.assertAlmostEqual(
-            row.expected_total_cost_unit, 93.0, places=2
+            row.expected_total_cost_unit, 63.0, places=2
         )
         groups = (
             self.env['mrp.report']._read_group(
@@ -334,3 +336,235 @@ class TestWorkorderEmployeeCost(TransactionCase):  # labor
         pivot_view = self.env.ref(module + 'mrp_report_pivot_view')
         self.assertEqual(form_view.model, 'mrp.report')
         self.assertEqual(pivot_view.model, 'mrp.report')
+
+    def test_a5_employee_cost_uses_workorder_duration(self):  # A5
+        """A5: work-center cost follows the stored duration; employee cost sums the intervals."""
+        workcenter = self.env['mrp.workcenter'].create({
+            'name': 'A5 Labor Workcenter',
+            'costs_hour': 100.0,
+            'employee_costs_hour': 40.0,
+            'time_efficiency': 100.0,
+            'time_start': 0.0,
+            'time_stop': 0.0,
+        })
+        product = self.env['product.product'].create({
+            'name': 'A5 Labor Finished',
+            'is_storable': True,
+            'standard_price': 0.0,
+            'categ_id': self.categ.id,
+        })
+        bom = self.env['mrp.bom'].create({
+            'product_tmpl_id': product.product_tmpl_id.id,
+            'product_id': product.id,
+            'product_qty': 2.0,
+            'bom_line_ids': [
+                Command.create({
+                    'product_id': self.component.id,
+                    'product_qty': 4.0,
+                }),
+            ],
+        })
+        self.env['mrp.routing.workcenter'].create({
+            'name': 'A5 Labor Operation',
+            'bom_id': bom.id,
+            'workcenter_id': workcenter.id,
+            'time_cycle_manual': 30.0,
+        })
+        employee_c = self.env['hr.employee'].create({
+            'name': 'Employee Charlie',
+            'company_id': self.company.id,
+            'hourly_cost': 25.0,
+        })
+        employee_d = self.env['hr.employee'].create({
+            'name': 'Employee Delta',
+            'company_id': self.company.id,
+            'hourly_cost': 25.0,
+        })
+        quant = (
+            self.env['stock.quant']
+            .with_context(inventory_mode=True)
+            .create([{
+                'product_id': self.component.id,
+                'inventory_quantity': 100.0,
+                'location_id': self.stock_location.id,
+            }])
+        )
+        quant.action_apply_inventory()
+        mo = self.env['mrp.production'].create({
+            'product_id': product.id,
+            'bom_id': bom.id,
+            'product_qty': 2.0,
+        })
+        mo.action_confirm()
+        workorder = mo.workorder_ids
+        workorder.time_ids.unlink()
+        timestamp = fields.Datetime.now().replace(microsecond=0)
+        for employee in (employee_c, employee_d):
+            self.env['mrp.workcenter.productivity'].create({
+                'workorder_id': workorder.id,
+                'workcenter_id': workcenter.id,
+                'employee_id': employee.id,
+                'loss_id': self.loss.id,
+                'date_start': timestamp - timedelta(hours=1),
+                'date_end': timestamp,
+                'company_id': self.company.id,
+            })
+        self.assertAlmostEqual(60.0, workorder.duration, places=2)
+        self.assertAlmostEqual(
+            120.0, sum(workorder.time_ids.mapped('duration')), places=2
+        )
+        mo.qty_producing = 2.0
+        mo.button_mark_done()
+        row = self._report_row(mo)
+        self.assertEqual(1, len(row))
+        self._assert_cost_pairs(row, (
+            ('duration', 60.0),
+            ('unit_duration', 30.0),
+            ('workcenter_cost', 100.0),
+            ('unit_workcenter_cost', 50.0),
+            ('employee_cost', 50.0),
+            ('unit_employee_cost', 25.0),
+            ('operation_cost', 150.0),
+            ('unit_operation_cost', 75.0),
+            ('component_cost', 40.0),
+            ('total_cost', 190.0),
+            ('unit_cost', 95.0),
+        ))
+        # Estimated mode: expected duration and the work order employee rate apply.
+        workorder.write({
+            'cost_mode': 'estimated',
+            'duration_expected': 45.0,
+            'employee_costs_hour': 50.0,
+            'costs_hour': 0.0,
+        })
+        row = self._report_row(mo)
+        self._assert_cost_pairs(row, (
+            ('duration', 45.0),
+            ('unit_duration', 22.5),
+            ('workcenter_cost', 75.0),
+            ('employee_cost', 37.5),
+            ('operation_cost', 112.5),
+            ('total_cost', 152.5),
+            ('unit_cost', 76.25),
+        ))
+
+    def test_a6_expected_operation_cycle_capacity_fallback(self):  # A6
+        """A6: expected cycle base falls back to the BoM quantity, then 1."""
+        workcenter = self.env['mrp.workcenter'].create({
+            'name': 'A6 Capacity Workcenter',
+            'costs_hour': 60.0,
+            'employee_costs_hour': 40.0,
+            'time_efficiency': 100.0,
+            'time_start': 5.0,
+            'time_stop': 5.0,
+        })
+        product = self.env['product.product'].create({
+            'name': 'A6 Capacity Finished',
+            'is_storable': True,
+            'standard_price': 0.0,
+            'categ_id': self.categ.id,
+        })
+        bom = self.env['mrp.bom'].create({
+            'product_tmpl_id': product.product_tmpl_id.id,
+            'product_id': product.id,
+            'product_qty': 2.0,
+            'bom_line_ids': [
+                Command.create({
+                    'product_id': self.component.id,
+                    'product_qty': 4.0,
+                }),
+            ],
+        })
+        self.env['mrp.routing.workcenter'].create({
+            'name': 'A6 Capacity Operation',
+            'bom_id': bom.id,
+            'workcenter_id': workcenter.id,
+            'time_mode': 'auto',
+            'time_mode_batch': 10,
+            'time_cycle_manual': 0.0,
+        })
+        quant = (
+            self.env['stock.quant']
+            .with_context(inventory_mode=True)
+            .create([{
+                'product_id': self.component.id,
+                'inventory_quantity': 100.0,
+                'location_id': self.stock_location.id,
+            }])
+        )
+        quant.action_apply_inventory()
+        mo = self.env['mrp.production'].create({
+            'product_id': product.id,
+            'bom_id': bom.id,
+            'product_qty': 4.0,
+        })
+        mo.action_confirm()
+        workorder = mo.workorder_ids
+        workorder.time_ids.unlink()
+        timestamp = fields.Datetime.now().replace(microsecond=0)
+        self.env['mrp.workcenter.productivity'].create({
+            'workorder_id': workorder.id,
+            'workcenter_id': workcenter.id,
+            'loss_id': self.loss.id,
+            'date_start': timestamp - timedelta(minutes=30),
+            'date_end': timestamp,
+            'company_id': self.company.id,
+        })
+        mo.qty_producing = 4.0
+        mo.button_mark_done()
+        self.assertAlmostEqual(30.0, workorder.duration, places=2)
+        row = self._report_row(mo)
+        # No capacity: cycle base is BoM quantity 2 -> 4 / 2 = 2 cycles of 30 min
+        # Setup 5 + cleanup 5 + ceil(2/2) * 15 = 25 min -> 12.5 min/unit
+        self.assertAlmostEqual(
+            row.expected_workcenter_cost_unit, 12.5, places=2
+        )
+        # A non-zero product capacity keeps priority: capacity 4 -> 4 / 4 = 1 cycle
+        product_capacity = self.env['mrp.workcenter.capacity'].create({
+            'workcenter_id': workcenter.id,
+            'product_id': product.id,
+            'capacity': 4.0,
+            'time_start': 5.0,
+            'time_stop': 5.0,
+        })
+        row = self._report_row(mo)
+        self.assertAlmostEqual(
+            row.expected_workcenter_cost_unit, 20.0, places=2
+        )
+        # With a generic capacity present, the product-specific capacity still wins.
+        generic_capacity = self.env['mrp.workcenter.capacity'].create({
+            'workcenter_id': workcenter.id,
+            'capacity': 2.0,
+            'time_start': 5.0,
+            'time_stop': 5.0,
+        })
+        row = self._report_row(mo)
+        self.assertAlmostEqual(
+            row.expected_workcenter_cost_unit, 20.0, places=2
+        )
+        # Zero quantity capacity: falls back to the BoM quantity.
+        product_capacity.write({'capacity': 0.0})
+        generic_capacity.write({'capacity': 0.0})
+        row = self._report_row(mo)
+        self.assertAlmostEqual(
+            row.expected_workcenter_cost_unit, 12.5, places=2
+        )
+        # A zero BoM quantity is rejected by the mrp_bom_qty_positive constraint;
+        # the report query still guards it and falls back to 1 as the cycle base
+        # (no division by zero).
+        self.env.cr.execute(
+            'ALTER TABLE mrp_bom DROP CONSTRAINT IF EXISTS mrp_bom_qty_positive'
+        )
+        try:
+            bom.write({'product_qty': 0.0})
+            row = self._report_row(mo)
+            self.assertAlmostEqual(
+                row.expected_workcenter_cost_unit, 17.5, places=2
+            )
+        finally:
+            bom.write({'product_qty': 2.0})
+            self.env.flush_all()
+            self.env.cr.execute(
+                'ALTER TABLE mrp_bom ADD CONSTRAINT mrp_bom_qty_positive '
+                'CHECK (product_qty > 0)'
+            )

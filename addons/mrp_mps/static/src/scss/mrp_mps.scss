@@ -21,6 +21,7 @@ $mps-period-width: 140px;
     --mps-manual-bg: #cfe2ff;
     --mps-launched-bg: #e9ecef; /* mps-clean */
     --mps-link: #017e84;
+    --mps-zero: #ced4da; /* mps-clean */
 
     flex: 1 1 auto;
     display: flex !important;
@@ -265,6 +266,10 @@ $mps-period-width: 140px;
     .o_mps_input::-webkit-inner-spin-button {
         -webkit-appearance: none;
         margin: 0;
+    }
+
+    .o_mps_zero:not(:focus) {
+        color: var(--mps-zero); /* mps-clean */
     }
 
     .o_mps_forecast_input {

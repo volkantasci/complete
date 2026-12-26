@@ -16,6 +16,7 @@
     --mps-manual-bg: #4d82b8;
     --mps-launched-bg: #3a3f4a; /* mps-clean */
     --mps-link: #4dd2e2;
+    --mps-zero: #65656c; /* mps-clean */
 
     background: var(--mps-surface); /* mps-clean */
     color: var(--mps-text);
@@ -40,6 +41,11 @@
         background-color: #1f2127; /* mps-clean */
         color: var(--mps-text);
         border: 1px solid #4a4f5c; /* mps-clean */
+    }
+
+    .o_mps_zero:not(:focus),
+    input.o_mps_input.o_mps_zero:not(:focus) {
+        color: var(--mps-zero) !important; /* mps-clean */
     }
 
     input.o_mps_input.o_mps_forecast_input {

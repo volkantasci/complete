@@ -35,6 +35,14 @@ export class MpsLineComponent extends Component {  // mps-clean
         return this.numberFormat.format(Number(value || 0));  // mps-clean
     }
 
+    isZero(value) {
+        return Number(value || 0) === 0;  // mps-clean
+    }
+
+    zeroClass(value) {
+        return this.isZero(value) ? "o_mps_zero" : "";  // mps-clean
+    }
+
     get rows() {
         return this.props.schedule?.rows || [];  // mps-clean
     }
@@ -91,34 +99,43 @@ export class MpsLineComponent extends Component {  // mps-clean
     }
 
     replenishClass(row) {
+        const classes = [];  // mps-clean
         if (row.replenish_qty_updated) {  // mps-clean
-            return "o_mps_cell_manual o_mps_manual_override";  // mps-clean
+            classes.push("o_mps_cell_manual", "o_mps_manual_override");  // mps-clean
+        } else if (row.to_correct) {
+            classes.push("o_mps_cell_excessive", "o_mps_to_correct");  // mps-clean
+        } else if (row.to_relaunch) {
+            classes.push("o_mps_cell_under", "o_mps_to_relaunch");  // mps-clean
+        } else if (row.to_replenish || row.to_launch) {  // mps-clean
+            classes.push("o_mps_cell_ready", "o_mps_to_launch");  // mps-clean
+        } else if (row.launched) {
+            classes.push("o_mps_cell_launched", "o_mps_launched");  // mps-clean
         }
-        if (row.to_correct) {
-            return "o_mps_cell_excessive o_mps_to_correct";  // mps-clean
+        if (this.isZero(row.replenish_qty)) {
+            classes.push("o_mps_zero");  // mps-clean
         }
-        if (row.to_relaunch) {
-            return "o_mps_cell_under o_mps_to_relaunch";  // mps-clean
-        }
-        if (row.to_replenish || row.to_launch) {  // mps-clean
-            return "o_mps_cell_ready o_mps_to_launch";  // mps-clean
-        }
-        if (row.launched) {
-            return "o_mps_cell_launched o_mps_launched";  // mps-clean
-        }
-        return "";
+        return classes.join(" ");  // mps-clean
     }
 
     demandClass(row) {
         const actual = Number(row.outgoing_qty || 0);  // mps-clean
         const forecast = Number(row.forecast_qty || 0);  // mps-clean
-        return actual > forecast ? "text-danger" : "";  // mps-clean
+        const classes = [];  // mps-clean
+        if (actual > forecast) {
+            classes.push("text-danger");  // mps-clean
+        }
+        if (this.isZero(actual)) {
+            classes.push("o_mps_zero");  // mps-clean
+        }
+        return classes.join(" ");  // mps-clean
     }
 
     stockClass(row) {
-        return Number(row.safety_stock_qty || 0) < 0  // mps-clean
-            ? "text-danger fw-bold o_mps_negative_stock"  // mps-clean
-            : "";
+        const stock = Number(row.safety_stock_qty || 0);  // mps-clean
+        if (stock < 0) {
+            return "text-danger fw-bold o_mps_negative_stock";  // mps-clean
+        }
+        return this.zeroClass(stock);  // mps-clean
     }
 
     onForecastInput(row, ev) {  // mps-clean

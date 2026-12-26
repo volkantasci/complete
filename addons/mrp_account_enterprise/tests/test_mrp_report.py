@@ -316,3 +316,117 @@ class TestMrpAccountEnterprise(TransactionCase):  # costing
         self.assertIn('analytic_distribution', view['arch'])
         list_view = model.get_view(view_type='list')
         self.assertIn('analytic_distribution', list_view['arch'])
+
+    def test_a5_operation_duration_from_workorder(self):  # A5
+        """A5: duration and work-center cost use the work order stored duration."""
+        workcenter = self.env['mrp.workcenter'].create({
+            'name': 'A5 Costing Workcenter',
+            'costs_hour': 100.0,
+            'time_efficiency': 100.0,
+            'time_start': 0.0,
+            'time_stop': 0.0,
+        })
+        product = self.env['product.product'].create({
+            'name': 'A5 Costed Finished',
+            'is_storable': True,
+            'standard_price': 0.0,
+            'categ_id': self.categ.id,
+        })
+        bom = self.env['mrp.bom'].create({
+            'product_tmpl_id': product.product_tmpl_id.id,
+            'product_id': product.id,
+            'product_qty': 2.0,
+            'bom_line_ids': [
+                Command.create({
+                    'product_id': self.component.id,
+                    'product_qty': 4.0,
+                }),
+            ],
+        })
+        self.env['mrp.routing.workcenter'].create({
+            'name': 'A5 Costing Operation',
+            'bom_id': bom.id,
+            'workcenter_id': workcenter.id,
+            'time_cycle_manual': 30.0,
+        })
+        quant = (
+            self.env['stock.quant']
+            .with_context(inventory_mode=True)
+            .create([{
+                'product_id': self.component.id,
+                'inventory_quantity': 100.0,
+                'location_id': self.stock_location.id,
+            }])
+        )
+        quant.action_apply_inventory()
+        mo = self.env['mrp.production'].create({
+            'product_id': product.id,
+            'bom_id': bom.id,
+            'product_qty': 2.0,
+        })
+        mo.action_confirm()
+        workorder = mo.workorder_ids
+        self.assertEqual(1, len(workorder))
+        workorder.time_ids.unlink()
+        loss = (
+            self.env['mrp.workcenter.productivity.loss']
+            .search([('loss_type', '=', 'productive')], limit=1)
+        )
+        timestamp = fields.Datetime.now().replace(microsecond=0)
+        Productivity = self.env['mrp.workcenter.productivity']
+        # Two operators logging one hour in parallel: the stored duration is 60.
+        for _operator in range(2):
+            Productivity.create({
+                'workorder_id': workorder.id,
+                'workcenter_id': workcenter.id,
+                'loss_id': loss.id,
+                'date_start': timestamp - timedelta(hours=1),
+                'date_end': timestamp,
+                'company_id': self.company.id,
+            })
+        self.assertAlmostEqual(60.0, workorder.duration, places=2)
+        self.assertAlmostEqual(
+            120.0, sum(workorder.time_ids.mapped('duration')), places=2
+        )
+        mo.qty_producing = 2.0
+        mo.button_mark_done()
+        self.assertEqual('done', mo.state)
+        row = self.env['mrp.report'].search(
+            [('production_id', '=', mo.id)], limit=1
+        )
+        self.assertEqual(1, len(row))
+        self.assertAlmostEqual(60.0, row.duration, places=2)
+        self.assertAlmostEqual(30.0, row.unit_duration, places=2)
+        self.assertAlmostEqual(100.0, row.workcenter_cost, places=2)
+        self.assertAlmostEqual(50.0, row.unit_workcenter_cost, places=2)
+        self.assertAlmostEqual(40.0, row.component_cost, places=2)
+        self.assertAlmostEqual(140.0, row.total_cost, places=2)
+        self.assertAlmostEqual(70.0, row.unit_cost, places=2)
+        # The work order's own rate wins over the work center rate when set.
+        workorder.write({'costs_hour': 200.0})
+        self.env['mrp.report'].invalidate_model()
+        row = self.env['mrp.report'].search(
+            [('production_id', '=', mo.id)], limit=1
+        )
+        self.assertAlmostEqual(200.0, row.workcenter_cost, places=2)
+        # Estimated mode: a non-zero expected duration replaces the stored one.
+        workorder.write({
+            'cost_mode': 'estimated',
+            'duration_expected': 45.0,
+            'costs_hour': 0.0,
+        })
+        self.env['mrp.report'].invalidate_model()
+        row = self.env['mrp.report'].search(
+            [('production_id', '=', mo.id)], limit=1
+        )
+        self.assertAlmostEqual(45.0, row.duration, places=2)
+        self.assertAlmostEqual(22.5, row.unit_duration, places=2)
+        self.assertAlmostEqual(75.0, row.workcenter_cost, places=2)
+        # A zero expected duration falls back to the stored duration.
+        workorder.write({'duration_expected': 0.0})
+        self.env['mrp.report'].invalidate_model()
+        row = self.env['mrp.report'].search(
+            [('production_id', '=', mo.id)], limit=1
+        )
+        self.assertAlmostEqual(60.0, row.duration, places=2)
+        self.assertAlmostEqual(100.0, row.workcenter_cost, places=2)

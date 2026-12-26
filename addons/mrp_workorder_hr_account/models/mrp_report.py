@@ -244,18 +244,22 @@ class LaborCostReport(models.Model):
                 SELECT
                     CASE
                         WHEN (
-                            COALESCE(k.capacity, 0.0) = 0.0
-                        ) THEN 1.0
-                        ELSE k.capacity
+                            COALESCE(k.capacity, 0.0) <> 0.0
+                        ) THEN k.capacity
                              * COALESCE(ku.factor, 1.0)
                              / NULLIF(
                                  COALESCE(bu.factor, 1.0),
                                  0.0
                              )
+                        ELSE COALESCE(
+                            NULLIF(b.product_qty, 0.0),
+                            1.0
+                        )
                     END AS cap_qty,
                     k.time_start AS setup,
                     k.time_stop AS cleanup
-                FROM (
+                FROM (SELECT 1) AS anchor
+                LEFT JOIN (
                     SELECT cap.*
                     FROM mrp_workcenter_capacity AS cap
                     WHERE (cap.workcenter_id = wc.id)
@@ -277,6 +281,9 @@ class LaborCostReport(models.Model):
                       )
                     ORDER BY
                        (
+                           COALESCE(cap.capacity, 0.0) <> 0.0
+                       ) DESC,
+                       (
                            cap.product_id IS NOT NULL
                        ) DESC,
                        (
@@ -288,7 +295,7 @@ class LaborCostReport(models.Model):
                            AND cap.uom_id = pt.uom_id
                        ) DESC
                     LIMIT 1
-                ) k
+                ) k ON TRUE
                 LEFT JOIN uom_uom ku
                     ON (
                         ku.id = k.uom_id
