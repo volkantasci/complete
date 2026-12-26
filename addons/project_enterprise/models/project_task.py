@@ -9,6 +9,7 @@ from odoo import Command, _, api, fields, models
 from odoo.addons.web_gantt.models.timeline_reschedule import LOOP_ERROR, PAST_ERROR
 from odoo.exceptions import UserError
 from odoo.tools import LazyTranslate
+from odoo.tools.safe_eval import safe_eval
 
 from .action_context import action_context_values
 
@@ -155,13 +156,32 @@ class ProjectTask(models.Model):
             return 0.0
         assignees = self.user_ids.filtered(lambda user: not user.share and user.active)
         if len(assignees) == 1:
-            intervals = assignees._get_valid_work_intervals(start, stop)
+            intervals = self._get_elevated_work_intervals(assignees, start, stop)
         else:
             intervals = self._get_company_work_intervals(start, stop)
         total = timedelta(0)
         for interval_start, interval_stop in intervals:
             total += interval_stop - interval_start
         return total.total_seconds() / 3600.0
+
+    @staticmethod
+    def _get_elevated_work_intervals(users, start, stop):
+        """Valid work intervals of ``users``, the lookup itself elevated.
+
+        Reading the employee contract and calendar records behind the lookup
+        needs HR rights a planner may not hold: only that lookup runs with
+        elevated access while the task and user reads around it keep the
+        current user's rights. One user answers its own intervals; several
+        users keep the instants every one of them can work.
+        """
+        users = users.sudo()
+        if len(users) == 1:
+            return users._get_valid_work_intervals(start, stop)
+        shared = None
+        for user in users:
+            own = user._get_valid_work_intervals(start, stop)
+            shared = own if shared is None else ProjectTask._intersect_intervals(shared, own)
+        return shared or []
 
     def _get_company_work_intervals(self, start, stop):
         """Working intervals of the company schedule over the window."""
@@ -542,15 +562,11 @@ class ProjectTask(models.Model):
         self.ensure_one()
         assignees = self.user_ids.filtered(lambda user: not user.share and user.active)
         if len(assignees) == 1:
-            return assignees._get_valid_work_intervals(begin, horizon)
+            return self._get_elevated_work_intervals(assignees, begin, horizon)
         if not assignees:
             return self._get_company_work_intervals(begin, horizon)
         # several assignees: keep the instants every one of them can work
-        shared = None
-        for user in assignees:
-            own = user._get_valid_work_intervals(begin, horizon)
-            shared = own if shared is None else self._intersect_intervals(shared, own)
-        return shared or []
+        return self._get_elevated_work_intervals(assignees, begin, horizon)
 
     @staticmethod
     def _intersect_intervals(left, right):
@@ -1036,9 +1052,42 @@ class ProjectTask(models.Model):
     # ------------------------------------------------------ header & printing
 
     @api.model
+    def _get_gantt_task_domain(self):
+        """Task domain the Gantt context asks the deadline markers to follow.
+
+        The timeline passes the domain it shows under the ``task_domain``
+        context key (a bare ``domain`` or ``active_domain`` key is accepted as
+        well); the value may be a Python list or its literal string form.
+        """
+        context = self.env.context
+        raw = None
+        for key in ('task_domain', 'domain', 'active_domain'):
+            if context.get(key) is not None:
+                raw = context[key]
+                break
+        if not raw:
+            return []
+        if isinstance(raw, str):
+            raw = safe_eval(raw)
+        return list(raw)
+
+    @api.model
     def get_all_deadlines(self):
-        """Project spans and milestone deadlines backing the timeline header markers."""
-        projects = self.env['project.project'].search([('active', '=', True)])
+        """Project spans and milestone deadlines backing the timeline header markers.
+
+        When the view context carries a task domain, the projects are the ones
+        of the matching tasks: the domain is run through the ORM query and the
+        task project column is read off that query's own table, so a domain
+        joining another table that also carries a ``project_id`` column (a
+        parent-task condition, for instance) cannot make the column ambiguous.
+        """
+        domain = self._get_gantt_task_domain()
+        project_domain = [('active', '=', True)]
+        if domain:
+            task_query = self._search(domain)
+            project_domain.append(
+                ('id', 'in', task_query.subselect(task_query.table['project_id'])))
+        projects = self.env['project.project'].search(project_domain)
         milestones = self.env['project.milestone'].search([
             ('deadline', '!=', False),
             ('project_id', 'in', projects.ids),

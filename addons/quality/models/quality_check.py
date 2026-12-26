@@ -361,15 +361,39 @@ class CompleteQualityCheck(models.Model):
             return self._open_alert_action(single_id=self.alert_ids.id)
         return self._open_alert_action()
 
-    def action_open_quality_check_wizard(self):
+    @staticmethod
+    def _quality_wizard_order_key(checks):
+        """Deterministic wizard order: control-point sequence, then creation order."""
+        return checks.sorted(key=lambda chk: (chk.point_id.sequence or 0, chk.id or 0))
+
+    def _get_quality_wizard_checks(self):
+        """Checks the multi-check wizard walks through, in sequence order."""
         checks = self.filtered(lambda c: c.quality_state == "none") or self
-        if not checks or "quality.check.wizard" not in self.env:
+        return self._quality_wizard_order_key(checks)
+
+    def _get_quality_wizard_current(self, ordered):
+        """Check the wizard opens on: the given current check, else the first."""
+        context = self.env.context
+        candidates = [context.get("current_check_id"), context.get("default_current_check_id")]
+        if context.get("active_model") == "quality.check":
+            candidates.insert(0, context.get("active_id"))
+        for candidate in candidates:
+            current = ordered.filtered(lambda chk, target=candidate: chk.id == target)
+            if current:
+                return current[:1]
+        return ordered[:1]
+
+    def action_open_quality_check_wizard(self):
+        ordered = self._get_quality_wizard_checks()
+        if not ordered or "quality.check.wizard" not in self.env:
             return False
+        current = self._get_quality_wizard_current(ordered)
+        position = ordered.ids.index(current.id) + 1
         wiz = self.env["quality.check.wizard"].create(
             {
-                "check_ids": [(6, 0, checks.ids)],
-                "current_check_id": checks[0].id,
-                "position_current_check": 1,
+                "check_ids": [(6, 0, ordered.ids)],
+                "current_check_id": current.id,
+                "position_current_check": position,
             }
         )
         return wiz._open_step_popup()

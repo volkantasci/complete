@@ -9,6 +9,7 @@ Clean-room Odoo 20.0 AGPL-3 module extending Quality Control Points, Quality Che
 - Inherits the configured worksheet template automatically on `quality.check` and auto-passes or auto-fails on **Validate** based on the success condition domain.
 - Integrates multi-step modal validation (**Validate**, **Previous**, **Next**, **Discard**) via the `worksheet_validation` form controller.
 - Appends the shared formatted worksheet summary to `quality_control.report_quality_check_document`.
+- **Wave R1:** the multi-check wizard opens its checks in deterministic sequence order (control-point sequence, then creation order) — the extension's `action_open_quality_check_wizard` override uses the sorted check order and the given current check, and the step navigation keeps the worksheet-opening branch for worksheet-type checks.
 
 ## Screenshots
 

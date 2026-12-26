@@ -70,14 +70,26 @@ class QualityMrpCheck(models.Model):
             return active_moves.mapped("product_id")
         return self.production_id.product_id
 
+    def _production_checked_products(self) -> Any:
+        """Products the order's quality checks may inspect: outputs and components."""
+        self.ensure_one()
+        order = self.production_id
+        components = order.move_raw_ids.filtered(lambda m: m.state != "cancel")
+        return (self._production_finished_products() | components.mapped("product_id")).filtered(
+            bool
+        )
+
     @api.depends(
-        "production_id", "production_id.move_finished_ids.product_id", "production_id.product_id"
+        "production_id",
+        "production_id.move_finished_ids.product_id",
+        "production_id.move_raw_ids.product_id",
+        "production_id.product_id",
     )
     def _compute_allowed_product_ids(self) -> None:
         super()._compute_allowed_product_ids()
         for chk in self:
             if chk.production_id:
-                chk.allowed_product_ids = chk._production_finished_products()
+                chk.allowed_product_ids = chk._production_checked_products()
 
     @api.constrains("product_id", "production_id", "measure_on")
     def _check_allowed_product_ids_with_production(self) -> None:
@@ -86,7 +98,7 @@ class QualityMrpCheck(models.Model):
                 continue
             if chk.measure_on == "operation" or getattr(chk, "workorder_id", False):
                 continue
-            permitted = chk._production_finished_products()
+            permitted = chk._production_checked_products()
             if permitted and chk.product_id not in permitted:
                 raise ValidationError(
                     _(

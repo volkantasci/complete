@@ -11,12 +11,28 @@ class StockMove(models.Model):
         moves._create_quality_checks()
         return moves
 
+    def _is_scrap_quality_move(self):
+        """Whether this move is a scrap: its scrap flag or an inventory-location end."""
+        self.ensure_one()
+        if getattr(self, "is_scrap", False):
+            return True
+        return any(
+            location.usage == "inventory"
+            for location in (self.location_id, self.location_dest_id)
+        )
+
     def _create_quality_checks(self):
         point_model = self.env["quality.point"]
         check_model = self.env["quality.check"]
         by_picking = {}
         for mv in self:
-            if mv.picking_id and mv.picking_type_id and mv.product_id:
+            # Scrap moves never collect checks; group the rest by their own transfer.
+            if (
+                mv.picking_id
+                and mv.picking_type_id
+                and mv.product_id
+                and not mv._is_scrap_quality_move()
+            ):
                 by_picking.setdefault(mv.picking_id, self.env["stock.move"])
                 by_picking[mv.picking_id] |= mv
 

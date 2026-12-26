@@ -43,14 +43,26 @@ export class ProjectTaskGanttModel extends TimelineModel {
         this._loadHeaderDeadlines();
     }
 
-    async _loadHeaderDeadlines() {
+    async _loadHeaderDeadlines(domain = []) {
         try {
-            const answer = await this.orm.call("project.task", "get_all_deadlines", []);
+            const options = domain?.length ? { context: { task_domain: domain } } : {};
+            const answer = await this.orm.call(
+                "project.task",
+                "get_all_deadlines",
+                [],
+                options
+            );
             this._headerDeadlines.milestones = answer?.milestones || [];
             this._headerDeadlines.projects = answer?.projects || [];
         } catch {
             // The header markers are decorative: never hold up the timeline for them.
         }
+    }
+
+    async load(searchParams = {}) {
+        // The header spans follow the task domain the timeline shows.
+        await this._loadHeaderDeadlines(searchParams.domain || []);
+        return super.load(searchParams);
     }
 
     _publish() {
