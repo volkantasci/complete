@@ -50,14 +50,15 @@ class ProjectTimesheetForecastPlanningSlot(models.Model):
     def _get_timesheet_domain(self) -> list:
         """Timesheet lines counted against this shift.
 
-        Matches the shift project, its assigned employees and its date window;
-        when a task is linked, the task and all its sub-tasks are included,
-        otherwise only task-less project lines count.
+        Matches the shift project, its assigned public employees and its date
+        window; when a task is linked, the task and all its sub-tasks are
+        included, otherwise only task-less project lines count. Public
+        employees keep the domain buildable without HR read rights.
         """
         self.ensure_one()
         domain = [
             ("project_id", "=", self.project_id.id),
-            ("employee_id", "in", self.employee_ids.ids),
+            ("employee_id", "in", self.employee_public_ids.ids),
         ]
         start_dt, end_dt = self.start_datetime, self.end_datetime
         if start_dt and end_dt:
@@ -75,10 +76,10 @@ class ProjectTimesheetForecastPlanningSlot(models.Model):
             domain += [("task_id", "=", False)]
         return domain
 
-    @api.depends("project_id", "task_id", "employee_ids", "start_datetime", "end_datetime")
+    @api.depends("project_id", "task_id", "employee_public_ids", "start_datetime", "end_datetime")
     def _compute_timesheet_ids(self) -> None:
         for slot in self:
-            if not slot.project_id or not slot.employee_ids:
+            if not slot.project_id or not slot.employee_public_ids:
                 slot.timesheet_ids = self.env["account.analytic.line"]
                 continue
             slot.timesheet_ids = self.env["account.analytic.line"].search(
@@ -162,9 +163,9 @@ class ProjectTimesheetForecastPlanningSlot(models.Model):
             context["default_project_id"] = self.project_id.id
         if self.task_id:
             context["default_task_id"] = self.task_id.id
-        employees = self.employee_ids
-        if len(employees) == 1:
-            context["default_employee_id"] = employees.id
+        employees = self.employee_public_ids
+        if employees:
+            context["default_employee_id"] = employees[:1].id
         if self.start_datetime:
             context["default_date"] = fields.Date.to_string(self.start_datetime)
         action["context"] = context

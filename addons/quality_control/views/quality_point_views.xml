@@ -27,6 +27,7 @@
         <field name="arch" type="xml">
             <form string="Quality Control Point">
                 <sheet>
+                    <field invisible="True" name="sequence"/>
                     <field invisible="True" name="active"/>
                     <field invisible="True" name="test_type"/>
                     <field invisible="True" name="check_count"/>

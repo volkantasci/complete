@@ -28,8 +28,16 @@ class QualityMrpStockMove(models.Model):
         grouped: dict[Any, Any] = {}
         empty_moves = self.env[_MODEL_MOVE]
         for mv in self:
-            order = mv.production_id
-            if order and order.picking_type_id and mv.product_id and mv.state != "cancel":
+            # Finished moves carry production_id, component moves
+            # raw_material_production_id; both group under the same order.
+            order = mv.production_id or mv.raw_material_production_id
+            if (
+                order
+                and order.picking_type_id
+                and mv.product_id
+                and mv.state != "cancel"
+                and not mv._is_scrap_quality_move()
+            ):
                 grouped[order] = grouped.get(order, empty_moves) | mv
 
         if not grouped:

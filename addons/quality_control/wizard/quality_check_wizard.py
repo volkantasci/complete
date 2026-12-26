@@ -117,9 +117,15 @@ class CompleteQualityCheckWizard(models.TransientModel):
         self.current_check_id.write({"quality_state": "none", "measure_success": "none"})
         return self._open_step_popup()
 
+    def _ordered_checks(self):
+        """Checks of the wizard in deterministic sequence order (point sequence, id)."""
+        return self.check_ids.sorted(
+            key=lambda chk: (chk.point_id.sequence or 0, chk.id or 0)
+        )
+
     def action_generate_next_window(self):
         self.ensure_one()
-        ordered = self.check_ids
+        ordered = self._ordered_checks()
         if self.position_current_check >= len(ordered):
             return {"type": "ir.actions.act_window_close"}
         nxt = self.position_current_check + 1
@@ -128,7 +134,7 @@ class CompleteQualityCheckWizard(models.TransientModel):
 
     def action_generate_previous_window(self):
         self.ensure_one()
-        ordered = self.check_ids
+        ordered = self._ordered_checks()
         if self.position_current_check <= 1:
             return self._open_step_popup()
         prev = self.position_current_check - 1

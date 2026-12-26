@@ -38,9 +38,14 @@ class StockPicking(models.Model):
             if pick.quality_check_todo and pick.validate_button_style == "primary":
                 pick.validate_button_style = "secondary"
 
+    def _get_quality_checks_to_do(self):
+        """Pending checks of this transfer only (its own checkable products)."""
+        self.ensure_one()
+        return self.quality_check_ids.filtered(lambda c: c.quality_state == "none")
+
     def check_quality(self):
         self.ensure_one()
-        pending = self.quality_check_ids.filtered(lambda c: c.quality_state == "none")
+        pending = self._get_quality_checks_to_do()
         if pending:
             return pending.action_open_quality_check_wizard()
         if self.env.context.get("barcode_view"):
@@ -158,11 +163,17 @@ class StockPickingBatch(models.Model):
         for batch in self:
             batch.quality_check_todo = any(batch.picking_ids.mapped("quality_check_todo"))
 
+    def _get_quality_checks_to_do(self):
+        """Pending checks of the batch, each picking evaluated for itself only."""
+        self.ensure_one()
+        checks = self.env["quality.check"]
+        for picking in self.picking_ids:
+            checks |= picking._get_quality_checks_to_do()
+        return checks
+
     def action_open_quality_check_wizard(self):
         self.ensure_one()
-        pending = self.picking_ids.mapped("quality_check_ids").filtered(
-            lambda c: c.quality_state == "none"
-        )
+        pending = self._get_quality_checks_to_do()
         if pending:
             return pending.action_open_quality_check_wizard()
         return True

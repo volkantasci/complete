@@ -126,14 +126,16 @@ class QcWsQualityCheck(models.Model):
         return chk.with_context(ctx).action_quality_worksheet()
 
     def action_open_quality_check_wizard(self):
-        queue = self.filtered(lambda row: row.quality_state == "none") or self
+        queue = self._get_quality_wizard_checks()
         if queue and WIZARD_MODEL in self.env and queue[0].test_type == "worksheet":
-            first = queue[0]
+            first = self._get_quality_wizard_current(queue)
+            if first.test_type != "worksheet":
+                first = queue[0]
             wiz = self.env[WIZARD_MODEL].create(
                 {
                     "check_ids": [(6, 0, queue.ids)],
                     "current_check_id": first.id,
-                    "position_current_check": 1,
+                    "position_current_check": queue.ids.index(first.id) + 1,
                 }
             )
             return first._open_worksheet_with_wizard(
