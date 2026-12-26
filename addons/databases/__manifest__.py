@@ -37,6 +37,9 @@
         "web.assets_web_dark": [
             "databases/static/src/scss/databases.dark.scss",
         ],
+        "web.assets_tests": [
+            "databases/static/tests/tours/databases.js",
+        ],
     },
     "application": True,
     "installable": True,

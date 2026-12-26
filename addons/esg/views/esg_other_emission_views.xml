@@ -14,8 +14,8 @@
                             <field name="compute_method" readonly="1"/>
                         </group>
                         <group>
-                            <field name="date"/>
-                            <field name="date_end"/>
+                            <field name="date" widget="esg_daterange" options="{'end_field': 'date_end'}"/>
+                            <field name="date_end" invisible="1"/>
                             <field name="uom_id" invisible="compute_method != 'physically'"/>
                             <field name="currency_id" invisible="compute_method != 'monetary'"/>
                             <field name="esg_emissions_value" readonly="1"/>
@@ -31,8 +31,8 @@
         <field name="name">esg.other.emission.list</field>
         <field name="model">esg.other.emission</field><field name="arch" type="xml">
             <list string="Other Emissions">
-                <field name="date"/>
-                <field name="date_end"/>
+                <field name="date" widget="esg_list_daterange" options="{'end_field': 'date_end'}"/>
+                <field name="date_end" column_invisible="True"/>
                 <field name="name"/>
                 <field name="esg_emission_factor_id"/><field name="quantity"/>
                 <field name="esg_emissions_value"/><field name="company_id" groups="base.group_multi_company"/>

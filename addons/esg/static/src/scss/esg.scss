@@ -207,6 +207,17 @@
     font-variant-numeric: tabular-nums;
 }
 
+.o_esg_daterange {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.o_esg_daterange_arrow {
+    margin: 0 0.4rem;
+    color: var(--body-color, #212529);
+}
+
 .o_esg_download_dialog {
     max-width: 520px;
     margin: 48px auto;
