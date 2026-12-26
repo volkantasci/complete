@@ -17,6 +17,12 @@ class StockQuantBarcode(models.Model):
     product_reference_code = fields.Char(related="product_id.default_code", readonly=True)
 
     @api.model
+    def _get_inventory_user_groups(self):
+        """Barcode users count inventory and can be assigned counts like Inventory users."""
+        groups = super()._get_inventory_user_groups()
+        return groups | self.env.ref("stock_barcode.group_barcode_user")
+
+    @api.model
     def _cb_due_inventory_domain(self):
         today = fields.Date.context_today(self)
         return [

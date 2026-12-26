@@ -248,19 +248,32 @@ class StockBarcodeController(http.Controller):
         return {"warning": msg}
 
     def _dispatch_get_barcode_data(self, model, res_id=False, context=None):
+        tz = (context or {}).get("tz") if isinstance(context, dict) else None
+        ctx = {"tz": tz} if tz else {}
         if model == "stock.picking" and res_id:
-            return request.env["stock.picking"].browse(int(res_id))._get_stock_barcode_data()
+            return (
+                request.env["stock.picking"]
+                .with_context(**ctx)
+                .browse(int(res_id))
+                ._get_stock_barcode_data()
+            )
         if model == "stock.picking.batch" and res_id:
             return (
-                request.env["stock.picking.batch"].browse(int(res_id))._get_stock_barcode_data()
+                request.env["stock.picking.batch"]
+                .with_context(**ctx)
+                .browse(int(res_id))
+                ._get_stock_barcode_data()
             )
         if model == "stock.quant":
-            return request.env["stock.quant"]._get_stock_barcode_data()
+            return request.env["stock.quant"].with_context(**ctx)._get_stock_barcode_data()
         return None
 
-    def _dispatch_save_barcode_data(self, model, res_id=False, write_field=None, write_vals=None):
+    def _dispatch_save_barcode_data(
+        self, model, res_id=False, write_field=None, write_vals=None, tz=None
+    ):
+        ctx = {"tz": tz} if tz else {}
         if model == "stock.quant":
-            return request.env["stock.quant"].barcode_write(write_vals or [])
+            return request.env["stock.quant"].with_context(**ctx).barcode_write(write_vals or [])
         if model == "stock.picking" and res_id:
             picking = request.env["stock.picking"].browse(int(res_id))
             if isinstance(write_vals, dict):
@@ -311,10 +324,10 @@ class StockBarcodeController(http.Controller):
         raise NotFound()
 
     @http.route("/stock_barcode/save_barcode_data", type="jsonrpc", auth="user")
-    def save_barcode_data(self, model, res_id=False, write_field=None, write_vals=None):
+    def save_barcode_data(self, model, res_id=False, write_field=None, write_vals=None, tz=None):
         self._require_barcode_user()
         payload = self._dispatch_save_barcode_data(
-            model, res_id=res_id, write_field=write_field, write_vals=write_vals
+            model, res_id=res_id, write_field=write_field, write_vals=write_vals, tz=tz
         )
         if payload is not None:
             return payload

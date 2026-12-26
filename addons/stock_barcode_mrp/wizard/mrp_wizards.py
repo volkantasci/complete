@@ -55,9 +55,13 @@ class ProductionBackorderBarcode(models.TransientModel):
 
     def action_backorder(self) -> Any:
         result = super().action_backorder()
-        if self.env.context.get("barcode_view"):
-            return True
-        return result
+        if not self.env.context.get("barcode_view"):
+            return result
+        if isinstance(result, dict) and result.get("tag") == "do_multi_print":
+            params = dict(result.get("params") or {})
+            params["anotherAction"] = {"type": "ir.actions.act_window_close"}
+            return {**result, "params": params}
+        return True
 
 
 class CancelBarcodeProductionWizard(models.TransientModel):

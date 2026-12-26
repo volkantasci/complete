@@ -14,10 +14,10 @@ class CancelBarcodeOperation(models.TransientModel):
 
     def action_cancel_operation(self):
         self.ensure_one()
-        if self.picking_id and self.picking_id.state not in ("done", "cancel"):
-            self.picking_id.action_cancel()
-        elif self.batch_id and self.batch_id.state not in ("done", "cancel"):
+        if self.batch_id and self.batch_id.state not in ("done", "cancel"):
             self.batch_id.action_cancel()
+        elif self.picking_id and self.picking_id.state not in ("done", "cancel"):
+            self.picking_id.action_cancel()
         return {
             "type": "ir.actions.act_window_close",
             "infos": {"cancelled": True},

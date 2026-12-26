@@ -100,6 +100,7 @@ class MrpBarcodeHttpController(StockBarcodeController):
         res_id: Any = False,
         write_field: str | None = None,
         write_vals: Any = None,
+        tz: Any = None,
     ) -> dict[str, Any] | None:
         if model == "mrp.production" and res_id:
             order = request.env["mrp.production"].browse(int(res_id))
@@ -111,7 +112,7 @@ class MrpBarcodeHttpController(StockBarcodeController):
                         order.cb_save_mo_line(entry)
             return order._get_stock_barcode_data()
         return super()._dispatch_save_barcode_data(
-            model, res_id=res_id, write_field=write_field, write_vals=write_vals
+            model, res_id=res_id, write_field=write_field, write_vals=write_vals, tz=tz
         )
 
     @http.route("/stock_barcode_mrp/save_barcode_data", type="jsonrpc", auth="user")

@@ -526,6 +526,41 @@ class ManufacturingOrderBarcode(models.Model):
                 ml.unlink()
         return self._get_stock_barcode_data()
 
+    def _cb_get_scrap_context(self) -> dict[str, Any]:
+        """Scrap form defaults: a done order is scrapped from its destination location
+        (where finished products were produced), otherwise from the working location."""
+        self.ensure_one()
+        source_location = self.location_dest_id if self.state == "done" else self.location_src_id
+        return {
+            "default_location_id": source_location.id,
+            "default_location_dest_id": self.company_id.scrap_location_id.id,
+            "default_quantity": 1.0,
+            "default_is_scrap": True,
+        }
+
+    def _cb_package_labels(self) -> list[dict[str, Any]]:
+        """Deduplicated destination-package labels derived from the finished move lines.
+
+        Each distinct destination package name and the No Package label appear once, in
+        first-seen order, when at least one finished line has a destination package.
+        """
+        labels: list[dict[str, Any]] = []
+        seen_ids: set[int] = set()
+        no_package_seen = False
+        packed_lines = self.finished_move_line_ids.filtered(lambda ml: ml.result_package_id)
+        if not packed_lines:
+            return labels
+        for line in self.finished_move_line_ids:
+            pkg = line.result_package_id
+            if pkg:
+                if pkg.id not in seen_ids:
+                    seen_ids.add(pkg.id)
+                    labels.append({"id": pkg.id, "name": pkg.name})
+            elif not no_package_seen:
+                no_package_seen = True
+                labels.append({"id": False, "name": _("No Package"), "no_package": True})
+        return labels
+
     def cb_scrap_mo_product(self, product_id: int, quantity: float) -> dict[str, Any]:
         self.ensure_one()
         prod = self.env["product.product"].browse(int(product_id))
@@ -538,12 +573,13 @@ class ManufacturingOrderBarcode(models.Model):
         )
         if not scrap_loc:
             raise UserError(_("No scrap location is configured for this company."))
+        source_location = self.location_dest_id if self.state == "done" else self.location_src_id
         scrap_move = self.env["stock.move"].create(
             {
                 "company_id": self.company_id.id,
                 "is_scrap": True,
                 "location_dest_id": scrap_loc.id,
-                "location_id": self.location_src_id.id,
+                "location_id": source_location.id,
                 "origin": self.name,
                 "product_id": prod.id,
                 "product_uom_qty": qty,
@@ -762,6 +798,8 @@ class ManufacturingOrderBarcode(models.Model):
                 "qty_produced": 0.0,
                 "qty_producing": 0.0,
                 "result_packages": [],
+                "scrap_context": {"default_location_id": False, "default_quantity": 1.0},
+                "can_scrap": False,
                 "show_allocation": False,
                 "state": "draft",
                 "uom_id": False,
@@ -775,7 +813,6 @@ class ManufacturingOrderBarcode(models.Model):
         self.ensure_one()
         prod = self.product_id
         ptype = self.picking_type_id
-        pkgs = self.finished_move_line_ids.mapped("result_package_id")
         return {
             "backorder_ids": (self.backorder_ids - self).ids,
             "company_id": self.company_id.id,
@@ -806,7 +843,9 @@ class ManufacturingOrderBarcode(models.Model):
             "production_location_id": self.production_location_id.id,
             "qty_produced": round(self.qty_produced, 4),
             "qty_producing": round(self.qty_producing, 4),
-            "result_packages": [{"id": pkg.id, "name": pkg.name} for pkg in pkgs],
+            "result_packages": self._cb_package_labels(),
+            "scrap_context": self._cb_get_scrap_context(),
+            "can_scrap": bool(self.state and self.state not in ("draft", "cancel")),
             "show_allocation": bool(self.product_qty > 0.0),
             "state": self.state,
             "uom_id": self.uom_id.id,

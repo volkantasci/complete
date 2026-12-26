@@ -1,0 +1,47 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_cb_genlots_dialog_medium {
+    max-width: 560px;
+}
+
+.o_cb_genlots_dialog_small {
+    max-width: 100%;
+}
+
+.o_cb_genlots_modes {
+    flex-wrap: wrap;
+}
+
+.o_cb_genlots_row {
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.o_cb_genlots_label,
+.o_stock_barcode_input_label {
+    flex: 0 0 150px;
+    width: 150px;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    color: var(--o-cb-muted, #6c757d);
+    text-align: start;
+}
+
+.o_cb_genlots_field,
+.o_stock_barcode_input_field {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 180px;
+}
+
+.o_cb_genlots_dialog_small .o_cb_genlots_label,
+.o_cb_genlots_dialog_small .o_stock_barcode_input_label {
+    flex-basis: 120px;
+    width: 120px;
+}
+
+.o_cb_genlots_dialog_small .o_cb_genlots_field,
+.o_cb_genlots_dialog_small .o_stock_barcode_input_field {
+    max-width: none;
+}

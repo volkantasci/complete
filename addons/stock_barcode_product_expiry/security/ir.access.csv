@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_expiry_picking_confirmation_barcode_user,Expiry Picking Confirmation for barcode users,expiry.picking.confirmation,stock_barcode.group_barcode_user,cr,

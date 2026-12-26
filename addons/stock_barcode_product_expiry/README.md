@@ -11,6 +11,8 @@ Auto-installed bridge (`auto_install: True`) linking **Barcode** (`stock_barcode
 - Renders muted italic formatted expiration dates inline beside tracked lot names on Barcode line cards in light mode, dark mode, and mobile viewports.
 - Adds the **Expiration Date** section directly beneath **Serial/Lot Number** on the line edit form—read-only with formatted datetime for persisted lots and editable (`datetime-local`) when entering new lots—paired with a clearly separated warning icon and non-clipped **This lot is expired** message.
 - Decodes GS1 AI `17` (expiration date) and AI `15` (best-before date, offset by `use_time` days when AI `17` is absent) normalized to local noon, persisting expiration updates onto move lines and newly created `stock.lot` records.
+- **Expiry confirmation dialog access (R32):** users holding the Barcode privilege receive create/read access to `expiry.picking.confirmation` through a module security rule, so a barcode-only user can open the expiry confirmation dialog when confirming expired lots during a barcode receipt; the dialog fields, messages and buttons are unchanged.
+- The expiry surfaces have no new visual state in Wave R1; the baseline captures below stay the reference.
 
 ## Screenshots
 
