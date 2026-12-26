@@ -212,12 +212,10 @@ class AccountIntrastatReportHandler(
                 continue
             product = line.product_id
             code = product.intrastat_code_id
+            # The report reflects the line's own stored transaction code; it never
+            # falls back to the company default, so a blank line code stays blank and
+            # raises the missing-transaction warning even when a default is configured.
             transaction = line.intrastat_transaction_id
-            if not transaction:
-                if move.move_type in ("out_refund", "in_refund"):
-                    transaction = company.intrastat_default_refund_transaction_code_id
-                else:
-                    transaction = company.intrastat_default_invoice_transaction_code_id
             origin = line.intrastat_product_origin_country_id or product.intrastat_origin_country_id
             qty = line.quantity or 0.0
             product_qty = qty

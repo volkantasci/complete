@@ -689,24 +689,42 @@ class TestAccountIntrastat(TransactionCase):
             handler.action_invalid_transport_mode(options)["domain"],
             transport_action["domain"],
         )
-        # Undefined transaction codes: a qualifying line without a resolved code adds the
-        # first warning row; no automatic fix is offered. The company default stays clear
-        # so the report's fallback resolution also leaves the code undefined.
+        # Undefined transaction codes: a qualifying line whose own stored code is blank
+        # adds the first warning row; no automatic fix is offered. The line is computed
+        # while the company default is clear, then the default is restored before the
+        # report is generated and must not mask the blank line.
+        self.env.flush_all()
         self.company.intrastat_default_invoice_transaction_code_id = False
         missing_tx_invoice = self._post_customer_invoice(
             self.partner_be, self.goods_product, date(2026, 11, 2)
         )
         missing_tx_invoice.intrastat_transport_mode_id = self.transport_code
+        self.env.flush_all()
+        self.company.intrastat_default_invoice_transaction_code_id = self.tx_code
+        self.assertFalse(missing_tx_invoice.invoice_line_ids.intrastat_transaction_id)
         info_tx = self.report.get_report_information(options)
         tx_warnings = info_tx["warnings"]
         self.assertEqual(tx_warnings[0]["id"], "intrastat_missing_transaction")
         self.assertEqual(tx_warnings[0]["level"], "warning")
         self.assertNotIn("action", tx_warnings[0])
         self.assertTrue(tx_warnings[0]["message"])
+        tx_entries = handler._get_intrastat_entries(options)
         self.assertEqual(
-            handler._missing_transaction_ids(handler._get_intrastat_entries(options)),
+            handler._missing_transaction_ids(tx_entries),
             missing_tx_invoice.invoice_line_ids.ids,
         )
+        missing_tx_entry = next(
+            entry
+            for entry in tx_entries
+            if entry["line"] in missing_tx_invoice.invoice_line_ids
+        )
+        self.assertFalse(missing_tx_entry["transaction"])
+        tx_group = next(
+            row
+            for row in info_tx["lines"]
+            if row["name"].startswith("Dispatch - BE0477472701")
+        )
+        self.assertEqual(self._cell(tx_group, "transaction")["name"], "")
         # Correcting origin removes only the origin banner.
         product.intrastat_origin_country_id = self.country_de
         info2 = self.report.get_report_information(options)
@@ -769,11 +787,16 @@ class TestAccountIntrastat(TransactionCase):
             self._range_options("2026-12-01", "2026-12-31", intrastat_with_vat=True)
         )
         self.assertEqual(self._report_vat_values(filtered), set())
-        # The undefined-transaction warning also fires for qualifying service lines.
+        # The undefined-transaction warning also fires for qualifying service lines,
+        # even with the company default transaction code set again before the report.
+        self.env.flush_all()
         self.company.intrastat_default_invoice_transaction_code_id = False
         missing_tx_service = self._post_customer_invoice(
             self.partner_be, self.service_product, date(2026, 12, 3), 1.0, 200.0
         )
+        self.env.flush_all()
+        self.company.intrastat_default_invoice_transaction_code_id = self.tx_code
+        self.assertFalse(missing_tx_service.invoice_line_ids.intrastat_transaction_id)
         tx_service_info = self.report_services.get_report_information(options)
         tx_service_warnings = tx_service_info["warnings"]
         self.assertEqual(tx_service_warnings[0]["id"], "intrastat_missing_transaction")
@@ -786,7 +809,6 @@ class TestAccountIntrastat(TransactionCase):
             ),
             missing_tx_service.invoice_line_ids.ids,
         )
-        self.company.intrastat_default_invoice_transaction_code_id = self.tx_code
         # A goods report over the same period never flags the service lines for origin/transport.
         goods_info = self.report.get_report_information(options)
         goods_warnings = self._warning_ids(goods_info)
