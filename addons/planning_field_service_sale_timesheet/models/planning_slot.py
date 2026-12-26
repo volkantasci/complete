@@ -394,10 +394,14 @@ class FieldServiceBillingSlot(models.Model):
 
     def action_open_timesheets(self):
         self.ensure_one()
+        # The shift timesheets field is restricted to timesheet users, while a
+        # planning manager opening the shift may not hold that group: only the
+        # existence of recorded timesheets is needed here, so read it with sudo
+        # instead of raising an AccessError before delegating to super.
         if (
             hasattr(super(), "action_open_timesheets")
             and not self.partner_id
-            and not self.intervention_timesheet_ids
+            and not self.sudo().intervention_timesheet_ids
         ):
             return super().action_open_timesheets()
         action = self.env["ir.actions.actions"]._for_xml_id("hr_timesheet.act_hr_timesheet_line")
