@@ -90,7 +90,7 @@
                         Quality Check
                     </button>
                     <button
-                        t-if="this.state.picking.state and !['draft', 'cancel'].includes(this.state.picking.state)"
+                        t-if="this.state.picking.can_scrap"
                         type="button"
                         class="btn btn-danger o_cb_action_sheet_btn"
                         t-on-click="() => this.openScrapView()"

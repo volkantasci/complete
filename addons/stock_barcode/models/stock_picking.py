@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import re
 
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import html2plaintext
 
@@ -250,6 +250,18 @@ class StockPickingBarcode(models.Model):
                 and getattr(self, "show_allocation", False)
             ),
             "print_actions": self._cb_get_print_actions(),
+            "can_scrap": bool(
+                (ptype.code != "incoming" or self.state == "done")
+                and self.state != "cancel"
+            ),
+            "scrap_context": self._cb_get_scrap_context(),
+            "candidate_pickings": [
+                {"id": picking.id, "name": picking.name}
+                for picking in self._cb_get_candidate_pickings()
+            ],
+            "batchable_product_ids": self._cb_batchable_product_ids(
+                self._cb_get_candidate_pickings()
+            ),
         }
 
     def _cb_serialize_move_line(self, ml, demand):
@@ -381,6 +393,134 @@ class StockPickingBarcode(models.Model):
     def _cb_extend_barcode_payload(self, payload):
         return payload
 
+    def _cb_get_tracked_packages(self):
+        """Packages shown to the barcode client: usable packages plus, with package
+        tracking enabled, the source packages, destination packages, their containers and
+        the destination packages of destination packages of this transfer's lines."""
+        Package = self.env["stock.package"]
+        companies = [False, *self.env.companies.ids]
+        packages = Package.search([("company_id", "in", companies)], limit=200)
+        if not self.env.user.has_group("stock.group_tracking_lot"):
+            return packages
+        move_lines = self.move_line_ids
+        source_packages = move_lines.package_id
+        result_packages = move_lines.result_package_id
+        tracked = source_packages | result_packages
+        if not tracked:
+            return packages
+        tracked |= tracked.filtered("parent_package_id").parent_package_id
+        tracked |= tracked.parent_package_id
+        tracked |= tracked.filtered("package_dest_id").package_dest_id
+        tracked = tracked.exists().filtered(lambda p: p.company_id.id in companies)
+        return packages | tracked
+
+    def _cb_get_candidate_pickings(self):
+        """Waiting receipts of the same partner side (and same operation type) that may be
+        batched with this receipt when a scanned product is not expected on it."""
+        self.ensure_one()
+        domain = [
+            ("id", "!=", self.id),
+            ("state", "in", ("assigned", "confirmed", "waiting")),
+            ("picking_type_id", "=", self.picking_type_id.id),
+            ("company_id", "=", self.company_id.id),
+        ]
+        if self.partner_id:
+            domain.append(("partner_id", "child_of", self.partner_id.commercial_partner_id.id))
+        else:
+            domain.append(("partner_id", "=", False))
+        return self.search(domain)
+
+    def _cb_batchable_product_ids(self, candidate_pickings):
+        """Products waiting (unpicked move lines) on the given candidate pickings."""
+        return candidate_pickings.mapped(
+            lambda p: p.move_line_ids.filtered(lambda ml: not ml.picked).product_id
+        ).ids
+
+    def _cb_get_scrap_context(self):
+        """Context defaults for the barcode scrap form: the destination location once the
+        transfer is done, otherwise its source location."""
+        self.ensure_one()
+        source_location = self.location_dest_id if self.state == "done" else self.location_id
+        return {
+            "default_location_id": source_location.id,
+            "default_location_dest_id": self.company_id.scrap_location_id.id,
+            "default_quantity": 1.0,
+            "default_is_scrap": True,
+        }
+
+    def action_batch_pickings_from_barcode(self, product_id=None, quantity=None, uom_id=None):
+        """Batch the waiting receipts that expect the scanned product with this receipt.
+
+        The scanned quantity is split from the first unpicked move line of the product on
+        the joined receipt: the remainder keeps its reservation on the source line, the
+        split part carries the scanned quantity and is marked picked.
+        """
+        self.ensure_one()
+        batch = self.batch_id
+        target_line = self
+        product = (
+            self.env["product.product"].browse(int(product_id))
+            if product_id
+            else self.env["product.product"]
+        )
+        if product:
+            candidate_pickings = self._cb_get_candidate_pickings()
+            if batch:
+                candidate_pickings -= batch.picking_ids
+            for other_picking in candidate_pickings:
+                candidate = other_picking.move_line_ids.filtered(
+                    lambda ml: ml.product_id == product and not ml.picked and ml.quantity > 0.0
+                )[:1]
+                if not candidate:
+                    continue
+                if not batch:
+                    batch = self.env["stock.picking.batch"].create({
+                        "company_id": self.company_id.id,
+                        "picking_type_id": self.picking_type_id.id,
+                        "picking_ids": [
+                            Command.link(self.id),
+                            Command.link(other_picking.id),
+                        ],
+                    })
+                else:
+                    batch.picking_ids |= other_picking
+                qty = float(quantity) if quantity else candidate.quantity
+                if uom_id:
+                    qty = self.env["uom.uom"].browse(int(uom_id))._compute_quantity(
+                        qty, candidate.uom_id
+                    )
+                remainder = candidate.quantity - qty
+                if remainder > 0.0:
+                    candidate.write({"quantity": remainder})
+                else:
+                    candidate.write({"quantity": 0.0, "picked": False})
+                split_line = self.env["stock.move.line"].create({
+                    "picking_id": other_picking.id,
+                    "move_id": candidate.move_id.id,
+                    "product_id": candidate.product_id.id,
+                    "uom_id": candidate.uom_id.id,
+                    "location_id": candidate.location_id.id,
+                    "location_dest_id": candidate.location_dest_id.id,
+                    "lot_id": candidate.lot_id.id or False,
+                    "package_id": candidate.package_id.id or False,
+                    "result_package_id": candidate.result_package_id.id or False,
+                    "quantity": qty,
+                    "picked": True,
+                })
+                target_line = split_line
+                break
+        if not batch:
+            batch = self.env["stock.picking.batch"].create({
+                "company_id": self.company_id.id,
+                "picking_type_id": self.picking_type_id.id,
+                "picking_ids": [Command.link(self.id)],
+            })
+        if batch.state == "draft":
+            batch.action_confirm()
+        action = batch.action_open_picking_batch_client_action()
+        action.setdefault("params", {})["initial_line_id"] = target_line.id
+        return action
+
     def _get_stock_barcode_data(self):
         self.ensure_one()
         ptype = self.picking_type_id
@@ -414,6 +554,10 @@ class StockPickingBarcode(models.Model):
                         demand = ml.quantity + extra
                     else:
                         demand = ml.quantity
+            elif move:
+                # A move without demand (for example an extra line scanned in barcode mode)
+                # has no expected quantity: the line shows as discrepant / faulty.
+                demand = 0.0
             else:
                 demand = ml.quantity
             lines.append(self._cb_serialize_move_line(ml, demand))
@@ -433,9 +577,7 @@ class StockPickingBarcode(models.Model):
             ("company_id", "in", [False] + self.env.companies.ids),
         ])
         uoms = self.env["uom.uom"].search([], limit=200)
-        packages = self.env["stock.package"].search(
-            [("company_id", "in", [False] + self.env.companies.ids)], limit=200
-        )
+        packages = self._cb_get_tracked_packages()
         owners = (
             self.env["res.partner"].search([("active", "=", True)], limit=100)
             if groups["group_tracking_owner"]
@@ -661,9 +803,20 @@ class StockPickingBarcode(models.Model):
             raise UserError(_("Choose a product before saving the line."))
         product = self.env["product.product"].browse(product_id)
         if not move:
-            move = self.move_ids.filtered(
+            # Reuse an existing move only while its demand is not already covered by the
+            # current lines; otherwise the new line is an extra (demand-less) line.
+            for candidate_move in self.move_ids.filtered(
                 lambda m: m.product_id == product and m.state != "cancel"
-            )[:1]
+            ):
+                if candidate_move.product_uom_qty <= 0.0:
+                    continue
+                covered = sum(
+                    ml.uom_id._compute_quantity(ml.quantity, candidate_move.uom_id)
+                    for ml in candidate_move.move_line_ids
+                )
+                if candidate_move.uom_id.compare(covered, candidate_move.product_uom_qty) < 0:
+                    move = candidate_move
+                    break
         if not move:
             move = self.env["stock.move"].create({
                 "picking_id": self.id,
@@ -692,7 +845,17 @@ class StockPickingBarcode(models.Model):
         if isinstance(line_id, int):
             ml = self.env["stock.move.line"].browse(line_id).exists()
             if ml and ml.picking_id == self:
+                move = ml.move_id
                 ml.unlink()
+                # Drop a leftover demand-less move (extra line) once its lines are gone.
+                if (
+                    move
+                    and move.picking_id == self
+                    and move.product_uom_qty <= 0.0
+                    and not move.move_line_ids
+                    and move.state not in ("done", "cancel")
+                ):
+                    move.unlink()
         return self._get_stock_barcode_data()
 
     def cb_put_in_pack(self, package_id=None, package_type_id=None):
@@ -913,7 +1076,7 @@ class StockPickingBarcode(models.Model):
                     wiz.with_context(ctx).process()
             else:
                 return {"status": "action", "action": res, "data": self._get_stock_barcode_data()}
-        return {"status": "done", "state": self.state}
+        return {"status": "done", "state": self.state, "data": self._get_stock_barcode_data()}
 
     # ------------------------------------------------------------------
     # Backwards-compatible server-side scan method (kept for API tests)
@@ -1094,6 +1257,43 @@ class StockPickingBatchBarcode(models.Model):
             },
         }
 
+    def _default_location(self):
+        """Source location of the batch's reference (first) picking."""
+        self.ensure_one()
+        return self.picking_ids[0].location_id if self.picking_ids else self.env["stock.location"]
+
+    def _default_dest_location(self, line_picking=None):
+        """Destination location of the selected line's picking, falling back to the batch's
+        reference (first) picking."""
+        self.ensure_one()
+        if line_picking:
+            return line_picking.location_dest_id
+        if self.picking_ids:
+            return self.picking_ids[0].location_dest_id
+        return self.env["stock.location"]
+
+    def _cb_get_scrap_context(self, line_picking=None):
+        self.ensure_one()
+        source_location = (
+            self._default_dest_location(line_picking)
+            if self.state == "done"
+            else self._default_location()
+        )
+        return {
+            "default_location_id": source_location.id,
+            "default_location_dest_id": self.company_id.scrap_location_id.id,
+            "default_quantity": 1.0,
+            "default_is_scrap": True,
+        }
+
+    def canScrap(self):
+        self.ensure_one()
+        ptype = self.picking_type_id or self.picking_ids[:1].picking_type_id
+        base_rule = self.state not in ("draft", "cancel") and (
+            ptype.code != "incoming" or self.state == "done"
+        )
+        return bool(self.picking_ids) and bool(base_rule)
+
     def _cb_get_batch_print_actions(self):
         self.ensure_one()
         return [
@@ -1146,6 +1346,19 @@ class StockPickingBatchBarcode(models.Model):
             "has_signature": False,
             "show_allocation": False,
             "print_actions": self._cb_get_batch_print_actions(),
+            "can_scrap": self.canScrap(),
+            "scrap_context": self._cb_get_scrap_context(),
+            "candidate_pickings": [
+                {"id": picking.id, "name": picking.name}
+                for picking in first._cb_get_candidate_pickings()
+            ]
+            if first
+            else [],
+            "batchable_product_ids": first._cb_batchable_product_ids(
+                first._cb_get_candidate_pickings()
+            )
+            if first
+            else [],
         }
 
     def _get_stock_barcode_data(self):

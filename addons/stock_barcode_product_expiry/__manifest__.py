@@ -9,6 +9,9 @@
     "website": "https://github.com/volkantasci/complete",
     "license": "AGPL-3",
     "depends": ["stock_barcode", "product_expiry"],
+    "data": [
+        "security/ir.access.csv",
+    ],
     "assets": {
         "web.assets_backend": [
             "stock_barcode_product_expiry/static/src/expiry_patch.xml",

@@ -29,6 +29,7 @@
     "assets": {
         "web.assets_backend": [
             "stock_barcode/static/src/scss/stock_barcode.scss",
+            "stock_barcode/static/src/scss/generate_lots_dialog.scss",
             "stock_barcode/static/src/js/barcode_sound.js",
             "stock_barcode/static/src/xml/main_menu.xml",
             "stock_barcode/static/src/js/main_menu.js",

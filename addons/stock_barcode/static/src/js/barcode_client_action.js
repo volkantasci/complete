@@ -44,6 +44,7 @@ export class StockBarcodeClientAction extends Component {
 
         this.modelName = model;
         this.resId = resId;
+        this.initialLineId = params.initial_line_id || null;
         this.actionContext = { ...ctx, ...(params.context || {}) };
 
         this.state = proxy({
@@ -107,6 +108,8 @@ export class StockBarcodeClientAction extends Component {
             siblingWarningDialog: null,
             zeroUncountedSiblings: false,
             extraProductsDialog: [],
+            batchSuggestionDialog: null,
+            putInPackPrompt: null,
             generateLotsModal: null,
             imageModal: null,
         });
@@ -120,6 +123,12 @@ export class StockBarcodeClientAction extends Component {
 
         onWillStart(async () => {
             await this.reloadData();
+            if (this.initialLineId) {
+                const line = this.state.lines.find((l) => l.id === this.initialLineId);
+                if (line) {
+                    this.state.selectedLineId = line.id;
+                }
+            }
         });
 
         onMounted(() => {
@@ -468,6 +477,16 @@ export class StockBarcodeClientAction extends Component {
         );
     }
 
+    isTransferLineFaulty(line) {
+        if (!line) {
+            return false;
+        }
+        if ((line.demand || 0) <= 0 && (line.qty_done || 0) > 0) {
+            return true;
+        }
+        return (line.qty_done || 0) > (line.demand || 0);
+    }
+
     isInventoryLineFaulty(line) {
         return (
             line.inventory_quantity_set &&
@@ -518,6 +537,8 @@ export class StockBarcodeClientAction extends Component {
         } else {
             if (this.isTransferLineComplete(line)) {
                 cls.push("o_cb_line_done");
+            } else if (this.isTransferLineFaulty(line)) {
+                cls.push("o_cb_line_faulty");
             }
             if (this.isLineLocked(line)) {
                 cls.push("o_cb_line_locked");
@@ -554,12 +575,78 @@ export class StockBarcodeClientAction extends Component {
     // ------------------------------------------------------------------
 
     async reloadData() {
-        const res = await rpc("/stock_barcode/get_barcode_data", {
-            model: this.modelName,
-            res_id: this.resId || false,
-            context: this.actionContext || {},
+        await this._withSaveLock(async () => {
+            const res = await rpc("/stock_barcode/get_barcode_data", {
+                model: this.modelName,
+                res_id: this.resId || false,
+                context: { ...(this.actionContext || {}), tz: this.userTz },
+            });
+            this.applyPayload(res);
         });
-        this.applyPayload(res);
+    }
+
+    get userTz() {
+        try {
+            return Intl.DateTimeFormat().resolvedOptions().timeZone || false;
+        } catch {
+            return false;
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Serialised save queue (R27)
+    // ------------------------------------------------------------------
+
+    get savePending() {
+        if (!this._saveQueue) {
+            this._saveQueue = Promise.resolve();
+            this._pendingSaves = 0;
+        }
+        return this._pendingSaves > 0;
+    }
+
+    async _withSaveLock(task) {
+        if (!this._saveQueue) {
+            this._saveQueue = Promise.resolve();
+            this._pendingSaves = 0;
+        }
+        this._pendingSaves += 1;
+        const previous = this._saveQueue;
+        let release;
+        this._saveQueue = new Promise((resolve) => {
+            release = resolve;
+        });
+        try {
+            await previous;
+            return await task();
+        } finally {
+            this._pendingSaves -= 1;
+            release();
+        }
+    }
+
+    async saveBarcodeData(model, resId, writeVals) {
+        return await this._withSaveLock(async () => {
+            const params = {
+                model,
+                res_id: resId || false,
+                write_vals: writeVals,
+            };
+            if (this.userTz) {
+                params.tz = this.userTz;
+            }
+            const res = await rpc("/stock_barcode/save_barcode_data", params);
+            this.applyPayload(res);
+            return res;
+        });
+    }
+
+    async callSave(method, args, kwargs) {
+        return await this._withSaveLock(async () => {
+            const res = await this.orm.call(method, args, kwargs);
+            this.applyPayload(res);
+            return res;
+        });
     }
 
     applyPayload(res) {
@@ -608,9 +695,9 @@ export class StockBarcodeClientAction extends Component {
         }
         try {
             if (btn.method) {
-                const act = await this.orm.call(this.modelName, btn.method, [[this.resId]]);
-                if (act && typeof act === "object") {
-                    await this.action.doAction(act);
+                const result = await this.orm.call(this.modelName, btn.method, [[this.resId]]);
+                if (result && result.type) {
+                    await this.action.doAction(result);
                 }
             } else if (btn.report) {
                 await this.printReport(btn.report);
@@ -841,6 +928,40 @@ export class StockBarcodeClientAction extends Component {
         }
     }
 
+    _putInPackGuardActive() {
+        if (this.isInventory || this.isManufacturing || this.isClosedTransfer) {
+            return false;
+        }
+        if (!this.state.groups.group_tracking_lot) {
+            return false;
+        }
+        if (this.state.config.restrict_put_in_pack !== "mandatory") {
+            return false;
+        }
+        const sel = this.selectedLine;
+        if (!sel) {
+            return false;
+        }
+        return (sel.qty_done || 0) > 0 && !sel.result_package_id;
+    }
+
+    _openPutInPackPrompt() {
+        this.state.putInPackPrompt = {
+            line_id: this.selectedLine ? this.selectedLine.id : null,
+            product_name: this.selectedLine ? this.selectedLine.product_name : "",
+        };
+        playBarcodeSound("notice", this.state.config.mute_sound);
+    }
+
+    closePutInPackPrompt() {
+        this.state.putInPackPrompt = null;
+    }
+
+    async packFromPutInPackPrompt() {
+        this.state.putInPackPrompt = null;
+        await this.putInPack();
+    }
+
     async handleLocationScan(loc) {
         if (this.isInventory) {
             this.state.activeLocationId = loc.id;
@@ -860,6 +981,12 @@ export class StockBarcodeClientAction extends Component {
             this.notifySuccess();
             return;
         }
+        // Put in Pack guard (R38): block a source/destination location scan while the
+        // selected line still has a done quantity waiting to be packed.
+        if (this._putInPackGuardActive()) {
+            this._openPutInPackPrompt();
+            return;
+        }
         // Destination location scan on incoming/internal when picked lines exist
         const pcode = this.state.picking.picking_type_code;
         if (
@@ -873,17 +1000,12 @@ export class StockBarcodeClientAction extends Component {
                     ? [this.selectedLine]
                     : this.state.lines.filter((l) => l.qty_done > 0 && !l.location_processed);
             for (const ln of targets) {
-                const res = await rpc("/stock_barcode/save_barcode_data", {
-                    model: "stock.picking",
-                    res_id: this.resId,
-                    write_vals: {
-                        line_id: ln.id,
-                        qty_done: ln.qty_done,
-                        location_dest_id: loc.id,
-                        location_processed: true,
-                    },
+                await this.saveBarcodeData("stock.picking", this.resId, {
+                    line_id: ln.id,
+                    qty_done: ln.qty_done,
+                    location_dest_id: loc.id,
+                    location_processed: true,
                 });
-                this.applyPayload(res);
             }
             this.notifySuccess();
             return;
@@ -905,20 +1027,17 @@ export class StockBarcodeClientAction extends Component {
                 return;
             }
             for (const ln of matching) {
-                const res = await rpc("/stock_barcode/save_barcode_data", {
-                    model: "stock.quant",
-                    write_vals: [{ id: ln.id, inventory_quantity: ln.expected_qty, inventory_quantity_set: true }],
-                });
-                this.applyPayload(res);
+                await this.saveBarcodeData("stock.quant", false, [
+                    { id: ln.id, inventory_quantity: ln.expected_qty, inventory_quantity_set: true },
+                ]);
             }
             this.notifySuccess();
             return;
         }
         try {
-            const payload = await this.orm.call("stock.picking", "cb_put_in_pack", [[this.resId]], {
+            await this.callSave("stock.picking", "cb_put_in_pack", [[this.resId]], {
                 package_id: pkg.id,
             });
-            this.applyPayload(payload);
             this.notifySuccess();
         } catch (err) {
             this.notifyError((err && err.data && err.data.message) || "Could not pack items.");
@@ -961,31 +1080,21 @@ export class StockBarcodeClientAction extends Component {
         }
 
         // Transfer product scan
+        if (this._putInPackGuardActive()) {
+            this._openPutInPackPrompt();
+            return;
+        }
         if (!this.state.scannedProductIds.includes(prod.id)) {
             this.state.scannedProductIds.push(prod.id);
         }
-        const inActiveLoc = this.state.lines.find(
-            (l) =>
-                l.product_id === prod.id &&
-                (!this.state.activeLocationId || l.location_id === this.state.activeLocationId) &&
-                !this.isTransferLineComplete(l)
-        );
-        const anyMatch =
-            inActiveLoc ||
-            this.state.lines.find(
-                (l) =>
-                    l.product_id === prod.id &&
-                    (!this.state.activeLocationId || l.location_id === this.state.activeLocationId)
-            );
-        if (anyMatch) {
-            const nextQty = (anyMatch.qty_done || 0) + 1;
-            const res = await rpc("/stock_barcode/save_barcode_data", {
-                model: "stock.picking",
-                res_id: this.resId,
-                write_vals: { line_id: anyMatch.id, qty_done: nextQty },
+        const demandLine = this._findAbsorbingLine(prod.id);
+        if (demandLine) {
+            const nextQty = (demandLine.qty_done || 0) + 1;
+            await this.saveBarcodeData("stock.picking", this.resId, {
+                line_id: demandLine.id,
+                qty_done: nextQty,
             });
-            this.applyPayload(res);
-            this.state.selectedLineId = anyMatch.id;
+            this.state.selectedLineId = demandLine.id;
             this.notifySuccess();
             return;
         }
@@ -1007,34 +1116,22 @@ export class StockBarcodeClientAction extends Component {
             return;
         }
 
-        if (this.state.lines.length > 0 && !otherLocLine) {
-            // Open Extra Product confirmation checklist
-            const existingExtra = this.state.extraProductsDialog.find((e) => e.product_id === prod.id);
-            if (existingExtra) {
-                existingExtra.qty += 1;
-            } else {
-                this.state.extraProductsDialog.push({
-                    product_id: prod.id,
-                    product_name: prod.name,
-                    qty: 1,
-                    checked: true,
-                });
+        // R28: the confirmation path (suggestion to batch or extra product dialog).
+        const shouldConfirm =
+            this.state.lines.length > 0 && this._askBeforeNewLinesCreation(prod);
+        if (shouldConfirm) {
+            if (!this._suggestToBatch(prod)) {
+                this._addInConfirmationQueue(prod);
             }
-            playBarcodeSound("notice", this.state.config.mute_sound);
             return;
         }
 
         // Empty transfer or confirmed alternate location -> create line directly
-        const res = await rpc("/stock_barcode/save_barcode_data", {
-            model: "stock.picking",
-            res_id: this.resId,
-            write_vals: {
-                product_id: prod.id,
-                qty_done: 1,
-                location_id: this.state.activeLocationId || this.state.picking.location_id,
-            },
+        await this.saveBarcodeData("stock.picking", this.resId, {
+            product_id: prod.id,
+            qty_done: 1,
+            location_id: this.state.activeLocationId || this.state.picking.location_id,
         });
-        this.applyPayload(res);
         const created = this.state.lines.find((l) => l.product_id === prod.id);
         if (created) {
             this.state.selectedLineId = created.id;
@@ -1042,16 +1139,147 @@ export class StockBarcodeClientAction extends Component {
         this.notifySuccess();
     }
 
+    _findLineWithRemainingDemand(productId) {
+        return this.state.lines.find(
+            (l) =>
+                l.product_id === productId &&
+                (!this.state.activeLocationId || l.location_id === this.state.activeLocationId) &&
+                (l.demand || 0) > (l.qty_done || 0)
+        );
+    }
+
+    _findAbsorbingLine(productId) {
+        return this.state.lines.find(
+            (l) =>
+                l.product_id === productId &&
+                (!this.state.activeLocationId || l.location_id === this.state.activeLocationId) &&
+                ((l.demand || 0) > (l.qty_done || 0) || (l.demand || 0) === 0)
+        );
+    }
+
+    _hasReservations() {
+        return this.state.lines.some(
+            (l) => (l.demand || 0) > 0 && (l.demand || 0) > (l.qty_done || 0)
+        );
+    }
+
+    _askBeforeNewLinesCreation(prod) {
+        if (!this._hasReservations() && this.state.lines.length === 0) {
+            return false;
+        }
+        // One predicate: true when the scanned product has no line on the operation
+        // that is still incomplete or still has demand (a new product or a fully
+        // picked line); an extra line on this receipt absorbs further scans.
+        return !this.state.lines.some(
+            (l) =>
+                l.product_id === prod.id &&
+                ((l.demand || 0) > (l.qty_done || 0) || (l.demand || 0) === 0)
+        );
+    }
+
+    _addInConfirmationQueue(prod) {
+        const existingExtra = this.state.extraProductsDialog.find((e) => e.product_id === prod.id);
+        if (existingExtra) {
+            existingExtra.qty += 1;
+        } else {
+            this.state.extraProductsDialog.push({
+                product_id: prod.id,
+                product_name: prod.name,
+                qty: 1,
+                checked: true,
+                faulty: true,
+            });
+        }
+        playBarcodeSound("notice", this.state.config.mute_sound);
+    }
+
+    _suggestToBatch(prod) {
+        const picking = this.state.picking || {};
+        const batchable = picking.batchable_product_ids || [];
+        if (!batchable.includes(prod.id)) {
+            return false;
+        }
+        const candidates = (picking.candidate_pickings || []).filter((p) => p.id !== this.resId);
+        if (!candidates.length) {
+            return false;
+        }
+        // Keep the scanned quantity in the extra-product queue so Add Product adds it.
+        const existingExtra = this.state.extraProductsDialog.find((e) => e.product_id === prod.id);
+        if (existingExtra) {
+            existingExtra.qty += 1;
+        } else {
+            this.state.extraProductsDialog.push({
+                product_id: prod.id,
+                product_name: prod.name,
+                qty: 1,
+                checked: true,
+                faulty: true,
+            });
+        }
+        this.state.batchSuggestionDialog = {
+            product_id: prod.id,
+            product_name: prod.name,
+            candidates,
+        };
+        playBarcodeSound("notice", this.state.config.mute_sound);
+        return true;
+    }
+
+    async confirmBatchSuggestion() {
+        const dlg = this.state.batchSuggestionDialog;
+        if (!dlg) {
+            return;
+        }
+        const extra = this.state.extraProductsDialog.find((e) => e.product_id === dlg.product_id);
+        const qty = extra ? extra.qty : 1;
+        this.state.batchSuggestionDialog = null;
+        this.state.extraProductsDialog = this.state.extraProductsDialog.filter(
+            (e) => e.product_id !== dlg.product_id
+        );
+        try {
+            const action = await this.orm.call(
+                "stock.picking",
+                "action_batch_pickings_from_barcode",
+                [[this.resId]],
+                { product_id: dlg.product_id, quantity: qty }
+            );
+            if (action && action.type) {
+                await this.action.doAction(action);
+            }
+        } catch (err) {
+            this.notifyError((err && err.data && err.data.message) || "Unable to batch receipts.");
+        }
+    }
+
+    async chooseAddProductFromSuggestion() {
+        const dlg = this.state.batchSuggestionDialog;
+        this.state.batchSuggestionDialog = null;
+        if (!dlg) {
+            return;
+        }
+        // Apply the extra product(s) queued for confirmation to the current receipt.
+        await this.confirmExtraProducts();
+    }
+
+    dismissBatchSuggestion() {
+        const dlg = this.state.batchSuggestionDialog;
+        this.state.batchSuggestionDialog = null;
+        if (!dlg) {
+            return;
+        }
+        this.state.extraProductsDialog = this.state.extraProductsDialog.filter(
+            (e) => e.product_id !== dlg.product_id
+        );
+    }
+
     async handleLotScan(lotName, productId) {
         if (this.isInventory) {
             const match = this.state.lines.find((l) => l.lot_name === lotName);
             if (match) {
                 const nextQty = match.inventory_quantity_set ? match.counted_qty + 1 : 1;
-                const res = await rpc("/stock_barcode/save_barcode_data", {
-                    model: "stock.quant",
-                    write_vals: [{ id: match.id, inventory_quantity: nextQty, inventory_quantity_set: true }],
-                });
-                this.applyPayload(res);
+                await this.saveBarcodeData("stock.quant", false, [
+                    { id: match.id, inventory_quantity: nextQty, inventory_quantity_set: true },
+                ]);
                 this.state.selectedLineId = match.id;
                 this.notifySuccess();
             } else {
@@ -1076,17 +1304,12 @@ export class StockBarcodeClientAction extends Component {
             return;
         }
         const nextQty = target.product_tracking === "serial" ? 1 : Math.max(1, target.qty_done || 1);
-        const res = await rpc("/stock_barcode/save_barcode_data", {
-            model: "stock.picking",
-            res_id: this.resId,
-            write_vals: {
-                line_id: target.id,
-                product_id: target.product_id,
-                lot_name: lotName,
-                qty_done: nextQty,
-            },
+        await this.saveBarcodeData("stock.picking", this.resId, {
+            line_id: target.id,
+            product_id: target.product_id,
+            lot_name: lotName,
+            qty_done: nextQty,
         });
-        this.applyPayload(res);
         this.state.selectedLineId = target.id;
         this.notifySuccess();
     }
@@ -1107,12 +1330,11 @@ export class StockBarcodeClientAction extends Component {
             return;
         }
         const nextQty = Math.max(0, (line.qty_done || 0) + delta);
-        const res = await rpc("/stock_barcode/save_barcode_data", {
-            model: this.modelName,
-            res_id: this.resId,
-            write_vals: { line_id: line.id, picking_id: line.picking_id || false, qty_done: nextQty },
+        await this.saveBarcodeData(this.modelName, this.resId, {
+            line_id: line.id,
+            picking_id: line.picking_id || false,
+            qty_done: nextQty,
         });
-        this.applyPayload(res);
         this.state.selectedLineId = line.id;
     }
 
@@ -1120,22 +1342,21 @@ export class StockBarcodeClientAction extends Component {
         if (this.isLineLocked(line)) {
             return;
         }
-        const res = await rpc("/stock_barcode/save_barcode_data", {
-            model: this.modelName,
-            res_id: this.resId,
-            write_vals: { line_id: line.id, picking_id: line.picking_id || false, qty_done: line.demand },
+        await this.saveBarcodeData(this.modelName, this.resId, {
+            line_id: line.id,
+            picking_id: line.picking_id || false,
+            qty_done: line.demand,
         });
-        this.applyPayload(res);
         this.state.selectedLineId = line.id;
     }
 
     async deleteTransferLine(line) {
         const targetId = this.isBatch ? line.picking_id : this.resId;
-        const res = await this.orm.call("stock.picking", "cb_delete_line", [[targetId], line.id]);
         if (this.isBatch) {
+            await this.callSave("stock.picking", "cb_delete_line", [[targetId], line.id]);
             await this.reloadData();
         } else {
-            this.applyPayload(res);
+            await this.callSave("stock.picking", "cb_delete_line", [[targetId], line.id]);
         }
         if (this.state.selectedLineId === line.id) {
             this.state.selectedLineId = null;
@@ -1145,38 +1366,30 @@ export class StockBarcodeClientAction extends Component {
     async adjustInventoryLine(line, delta) {
         const cur = line.inventory_quantity_set ? Number(line.counted_qty || 0) : 0;
         const nextQty = Math.max(0, cur + delta);
-        const res = await rpc("/stock_barcode/save_barcode_data", {
-            model: "stock.quant",
-            write_vals: [{ id: line.id, inventory_quantity: nextQty, inventory_quantity_set: true }],
-        });
-        this.applyPayload(res);
+        await this.saveBarcodeData("stock.quant", false, [
+            { id: line.id, inventory_quantity: nextQty, inventory_quantity_set: true },
+        ]);
         this.state.selectedLineId = line.id;
     }
 
     async fulfillInventoryLine(line) {
-        const res = await rpc("/stock_barcode/save_barcode_data", {
-            model: "stock.quant",
-            write_vals: [{ id: line.id, inventory_quantity: line.expected_qty, inventory_quantity_set: true }],
-        });
-        this.applyPayload(res);
+        await this.saveBarcodeData("stock.quant", false, [
+            { id: line.id, inventory_quantity: line.expected_qty, inventory_quantity_set: true },
+        ]);
         this.state.selectedLineId = line.id;
     }
 
     async setInventoryZero(line) {
-        const res = await rpc("/stock_barcode/save_barcode_data", {
-            model: "stock.quant",
-            write_vals: [{ id: line.id, inventory_quantity: 0, inventory_quantity_set: true }],
-        });
-        this.applyPayload(res);
+        await this.saveBarcodeData("stock.quant", false, [
+            { id: line.id, inventory_quantity: 0, inventory_quantity_set: true },
+        ]);
         this.state.selectedLineId = line.id;
     }
 
     async unsetInventoryLine(line) {
-        const res = await rpc("/stock_barcode/save_barcode_data", {
-            model: "stock.quant",
-            write_vals: [{ id: line.id, inventory_quantity: 0, inventory_quantity_set: false }],
-        });
-        this.applyPayload(res);
+        await this.saveBarcodeData("stock.quant", false, [
+            { id: line.id, inventory_quantity: 0, inventory_quantity_set: false },
+        ]);
         this.state.selectedLineId = line.id;
     }
 
@@ -1391,29 +1604,20 @@ export class StockBarcodeClientAction extends Component {
             return;
         }
         if (this.isInventory) {
-            const res = await rpc("/stock_barcode/save_barcode_data", {
-                model: "stock.quant",
-                write_vals: [
-                    {
-                        id: f.isNew ? false : f.line_id,
-                        product_id: f.product_id,
-                        location_id: f.location_id,
-                        lot_name: f.lot_name,
-                        package_id: f.package_id || false,
-                        owner_id: f.owner_id || false,
-                        inventory_quantity: Number(f.qty_done || 0),
-                        inventory_quantity_set: true,
-                    },
-                ],
-            });
-            this.applyPayload(res);
+            await this.saveBarcodeData("stock.quant", false, [
+                {
+                    id: f.isNew ? false : f.line_id,
+                    product_id: f.product_id,
+                    location_id: f.location_id,
+                    lot_name: f.lot_name,
+                    package_id: f.package_id || false,
+                    owner_id: f.owner_id || false,
+                    inventory_quantity: Number(f.qty_done || 0),
+                    inventory_quantity_set: true,
+                },
+            ]);
         } else {
-            const res = await rpc("/stock_barcode/save_barcode_data", {
-                model: this.modelName,
-                res_id: this.resId,
-                write_vals: this.buildSaveLineVals(f),
-            });
-            this.applyPayload(res);
+            await this.saveBarcodeData(this.modelName, this.resId, this.buildSaveLineVals(f));
         }
         this.closeSubView();
     }
@@ -1423,14 +1627,12 @@ export class StockBarcodeClientAction extends Component {
             return;
         }
         const targetId = this.isBatch ? this.state.editForm.picking_id : this.resId;
-        const res = await this.orm.call("stock.picking", "cb_delete_line", [
+        await this.callSave("stock.picking", "cb_delete_line", [
             [targetId],
             this.state.editForm.line_id,
         ]);
         if (this.isBatch) {
             await this.reloadData();
-        } else {
-            this.applyPayload(res);
         }
         this.closeSubView();
     }
@@ -1439,19 +1641,44 @@ export class StockBarcodeClientAction extends Component {
     // Footer Actions: Put In Pack, Validate, Backorder, Inventory Confirm
     // ------------------------------------------------------------------
 
+    _hasPackableLine() {
+        if (this.isManufacturing) {
+            return true;
+        }
+        return this.state.lines.some((ln) => (ln.qty_done || 0) > 0 && !ln.result_package_id);
+    }
+
     async putInPack() {
+        const fromActionsSheet = this.state.viewMode === "actions";
+        if (!this._hasPackableLine()) {
+            // R39: packing an empty/tracked-unlot line must not crash; ignore any
+            // non-object result and return the operator to the menu on sheet close.
+            if (fromActionsSheet) {
+                this.state.viewMode = "lines";
+                await this.action.doAction("stock_barcode.stock_barcode_action_main_menu");
+            }
+            return;
+        }
         try {
-            const res = await this.orm.call(this.modelName, "cb_put_in_pack", [[this.resId]]);
-            this.applyPayload(res);
-            this.notifySuccess();
+            const result = await this.callSave(this.modelName, "cb_put_in_pack", [[this.resId]]);
+            if (result && typeof result === "object") {
+                this.notifySuccess();
+            }
         } catch (err) {
             this.notifyError((err && err.data && err.data.message) || "Unable to pack items.");
         }
     }
 
+    _shouldRefreshData(res) {
+        return Boolean(res && res.status === "done" && this.state.picking && this.state.picking.state === "draft");
+    }
+
     async validateTransfer() {
         try {
             const res = await this.orm.call(this.modelName, "cb_validate_transfer", [[this.resId]]);
+            if (this._shouldRefreshData(res)) {
+                await this.reloadData();
+            }
             if (res && res.status === "kit_exploded") {
                 this.applyPayload(res.data);
                 this.notifyError(
@@ -1478,8 +1705,15 @@ export class StockBarcodeClientAction extends Component {
                 };
                 return;
             }
+            const wasDraft = this.state.picking && this.state.picking.state === "draft";
+            if (wasDraft) {
+                await this.reloadData();
+            }
             this.notifySuccess("Transfer validated.");
-            await this.onBack();
+            const isDone = this.state.picking && this.state.picking.state === "done";
+            if (isDone || !wasDraft) {
+                await this.onBack();
+            }
         } catch (err) {
             this.notifyError((err && err.data && err.data.message) || "Validation failed.");
             if (this.state.picking.state === "draft" || this.state.picking.quality_check_todo) {
@@ -1495,9 +1729,23 @@ export class StockBarcodeClientAction extends Component {
     async confirmBackorder(choice) {
         this.state.backorderDialog = null;
         try {
-            await this.orm.call("stock.picking", "cb_validate_transfer", [[this.resId]], {
+            const res = await this.orm.call("stock.picking", "cb_validate_transfer", [[this.resId]], {
                 create_backorder: choice,
             });
+            if (res && res.status === "action" && res.action) {
+                if (res.data) {
+                    this.applyPayload(res.data);
+                }
+                await this.action.doAction(res.action, {
+                    onClose: async () => {
+                        await this.onActionWizardClosed();
+                    },
+                });
+                return;
+            }
+            if (this.state.picking && this.state.picking.state === "draft") {
+                await this.reloadData();
+            }
             this.notifySuccess("Transfer validated.");
             await this.onBack();
         } catch (err) {
@@ -1582,17 +1830,17 @@ export class StockBarcodeClientAction extends Component {
 
     async openLabelWizard() {
         if (this.isBatch) {
-            const act = await this.orm.call("stock.picking.batch", "cb_open_batch_label_wizard", [
+            const result = await this.orm.call("stock.picking.batch", "cb_open_batch_label_wizard", [
                 [this.resId],
             ]);
-            if (act) {
-                await this.action.doAction(act);
+            if (result && result.type) {
+                await this.action.doAction(result);
             }
             return;
         }
-        const act = await this.orm.call("stock.picking", "action_open_label_type", [[this.resId]]);
-        if (act) {
-            await this.action.doAction(act);
+        const result = await this.orm.call("stock.picking", "action_open_label_type", [[this.resId]]);
+        if (result && result.type) {
+            await this.action.doAction(result);
         }
     }
 
@@ -1602,9 +1850,37 @@ export class StockBarcodeClientAction extends Component {
         });
     }
 
+    get scrapSourceLocationId() {
+        if (this.isManufacturing && this.state.picking) {
+            return this.state.picking.scrap_context
+                ? this.state.picking.scrap_context.default_location_id || false
+                : false;
+        }
+        if (this.isBatch) {
+            const ctx = this.state.picking.scrap_context || {};
+            if (this.state.picking.state === "done" && this.selectedLine && this.selectedLine.location_dest_id) {
+                return this.selectedLine.location_dest_id;
+            }
+            return ctx.default_location_id || false;
+        }
+        const ctx = (this.state.picking && this.state.picking.scrap_context) || {};
+        if (ctx.default_location_id) {
+            return ctx.default_location_id;
+        }
+        return this.state.picking && this.state.picking.state === "done"
+            ? this.state.picking.location_dest_id
+            : this.state.picking.location_id;
+    }
+
     openScrapView() {
         const firstProd = this.scrapProductOptions[0] ? this.scrapProductOptions[0].id : "";
-        this.state.scrapForm = { product_id: firstProd, quantity: 1 };
+        const ctx = (this.state.picking && this.state.picking.scrap_context) || {};
+        this.state.scrapForm = {
+            product_id: firstProd,
+            quantity: ctx.default_quantity || 1,
+            location_id: this.scrapSourceLocationId,
+            location_dest_id: ctx.default_location_dest_id || false,
+        };
         this.state.viewMode = "scrap";
     }
 
@@ -1625,6 +1901,7 @@ export class StockBarcodeClientAction extends Component {
                 [targetPickId],
                 this.state.scrapForm.product_id,
                 this.state.scrapForm.quantity,
+                this.state.scrapForm.location_id || false,
             ]);
             if (this.isBatch) {
                 await this.reloadData();
@@ -1652,9 +1929,9 @@ export class StockBarcodeClientAction extends Component {
     }
 
     async createReturnTransfer() {
-        const act = await this.orm.call("stock.picking", "action_create_return_picking", [[this.resId]]);
-        if (act) {
-            await this.action.doAction(act);
+        const result = await this.orm.call("stock.picking", "action_create_return_picking", [[this.resId]]);
+        if (result && result.type) {
+            await this.action.doAction(result);
         }
     }
 
@@ -1671,30 +1948,57 @@ export class StockBarcodeClientAction extends Component {
 
     async confirmExtraProducts() {
         const chosen = this.state.extraProductsDialog.filter((e) => e.checked);
+        const productIds = chosen.map((e) => e.product_id);
         this.state.extraProductsDialog = [];
         for (const item of chosen) {
-            const res = await rpc("/stock_barcode/save_barcode_data", {
-                model: "stock.picking",
-                res_id: this.resId,
-                write_vals: {
-                    product_id: item.product_id,
-                    qty_done: item.qty,
-                    location_id: this.state.activeLocationId || this.state.picking.location_id,
-                },
+            await this.saveBarcodeData("stock.picking", this.resId, {
+                product_id: item.product_id,
+                qty_done: item.qty,
+                location_id: this.state.activeLocationId || this.state.picking.location_id,
             });
-            this.applyPayload(res);
+        }
+        const added = this.state.lines.find(
+            (l) => productIds.includes(l.product_id) && (l.demand || 0) === 0 && l.qty_done > 0
+        );
+        if (added) {
+            this.state.selectedLineId = added.id;
         }
         if (chosen.length) {
             this.notifySuccess();
         }
     }
 
-    openGenerateLotsModal(line) {
-        this.state.generateLotsModal = {
+    async openGenerateLotsModal(line) {
+        const tracking = line.product_tracking === "serial" ? "serial" : "lot";
+        const modal = {
             lineId: line.id,
+            product_id: line.product_id,
+            tracking,
+            mode: "only_one",
             firstLot: line.lot_name || "",
             count: Math.max(1, Math.round(line.demand || 1)),
+            quantity: Math.max(1, Math.round(line.demand || 1)),
+            quantityPerLot: 1,
+            isSmall: typeof window !== "undefined" && window.innerWidth < 768,
         };
+        this.state.generateLotsModal = modal;
+        if (!modal.firstLot && line.product_id) {
+            try {
+                const nextSerial = await this.orm.call(
+                    "product.product",
+                    "read",
+                    [[line.product_id], ["next_serial"]],
+                    { context: { complete_next_serial: true } }
+                );
+                if (nextSerial && nextSerial[0] && nextSerial[0].next_serial) {
+                    if (this.state.generateLotsModal === modal) {
+                        modal.firstLot = nextSerial[0].next_serial;
+                    }
+                }
+            } catch {
+                // Keep the empty default when the next serial cannot be read.
+            }
+        }
     }
 
     onGenLotInput(field, val) {
@@ -1705,17 +2009,53 @@ export class StockBarcodeClientAction extends Component {
         this.state.generateLotsModal = null;
     }
 
+    get genLotModeOptions() {
+        return [
+            { value: "only_one", label: "Only One" },
+            { value: "all", label: "All" },
+        ];
+    }
+
+    get genLotTrackingLabel() {
+        const m = this.state.generateLotsModal;
+        if (!m) {
+            return "Lot Number";
+        }
+        const isSerial = m.tracking === "serial";
+        const single = m.mode !== "all";
+        if (isSerial) {
+            return single ? "Serial Number" : "First Serial Number";
+        }
+        return single ? "Lot Number" : "First Lot Number";
+    }
+
+    get genLotCountLabel() {
+        const m = this.state.generateLotsModal;
+        if (!m) {
+            return "Quantity";
+        }
+        if (m.tracking === "serial") {
+            return m.mode === "all" ? "Number of serial numbers" : "Quantity";
+        }
+        return m.mode === "all" ? "Quantity received" : "Quantity";
+    }
+
+    get genLotMode() {
+        return this.state.generateLotsModal ? this.state.generateLotsModal.mode : "only_one";
+    }
+
     async confirmGenerateLots() {
         const m = this.state.generateLotsModal;
         if (!m || !m.firstLot) {
             this.notifyError("Enter a starting lot or serial number.");
             return;
         }
+        const count = m.mode === "all" ? Math.max(1, Number(m.count || m.quantity || 1)) : 1;
         const res = await this.orm.call("stock.picking", "cb_generate_lots", [
             [this.resId],
             m.lineId,
             m.firstLot,
-            m.count,
+            count,
         ]);
         this.applyPayload(res);
         this.state.generateLotsModal = null;
