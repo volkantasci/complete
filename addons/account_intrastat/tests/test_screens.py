@@ -119,6 +119,34 @@ CHECK_WARNINGS_JS = """
             throw new Error('dismiss control missing on: ' + needle);
         }
     }
+    // The report reads each line's own stored transaction code, never the company
+    // default: the blank-line group row shows an empty Transaction cell while the
+    // other Belgian line keeps its stored 11.
+    const table = document.querySelector('.o_ar_table');
+    if (!table) throw new Error('report table missing');
+    const headCells = [...table.querySelectorAll('thead th')]
+        .map((th) => (th.textContent || '').trim());
+    const txCol = headCells.indexOf('Transaction');
+    if (txCol < 0) throw new Error('Transaction column missing: ' + headCells.join(','));
+    const cellText = (row, idx) => {
+        const cells = [...row.querySelectorAll('td')];
+        return cells[idx] ? (cells[idx].textContent || '').replace(/\s+/g, ' ').trim() : '';
+    };
+    const groupRows = [...table.querySelectorAll('tbody tr[data-line-id^="intrastat_group_"]')];
+    if (!groupRows.length) throw new Error('no report group rows');
+    const beRows = groupRows.filter((row) =>
+        cellText(row, 0).startsWith('Dispatch - BE0477472701'));
+    if (beRows.length !== 2) {
+        throw new Error('expected two Belgian group rows, got ' + beRows.length);
+    }
+    const beTransactions = beRows.map((row) => cellText(row, txCol)).sort();
+    if (JSON.stringify(beTransactions) !== JSON.stringify(['', '11'])) {
+        throw new Error('unexpected Belgian Transaction cells: ' + JSON.stringify(beTransactions));
+    }
+    const otherRows = groupRows.filter((row) => !beRows.includes(row));
+    if (otherRows.length !== 2) {
+        throw new Error('expected two other group rows, got ' + otherRows.length);
+    }
     console.log('test successful');
 })().catch((e) => { console.error(e); throw e; });
 """
@@ -295,15 +323,20 @@ class TestAccountIntrastatScreens(HttpCase):
             [(cls.goods_no_origin, 2.0, 80.0), (cls.goods_no_weight, 1.0, 60.0)],
         )
         post_invoice(cls.buyer_ok, [(cls.goods_no_code, 1.0, 40.0)])
-        # A qualifying line without a resolved transaction code: clear the company
-        # default and keep it clear, so the report's fallback resolution also leaves
-        # this line's code undefined.
+        # Flush the invoices above so their stored transaction code is the configured default.
+        env.flush_all()
+        # A qualifying line whose own stored transaction code is blank: post it while the
+        # company default is clear, flush so the stored line code stays blank, then restore
+        # the default so the report is generated with a company default configured; the
+        # blank line must stay blank and still raise the undefined-transaction warning.
         cls.company.intrastat_default_invoice_transaction_code_id = False
         cls.missing_transaction_invoice = post_invoice(
             cls.buyer_ok,
             [(cls.goods_ok, 1.0, 100.0)],
             transport_mode=transport,
         )
+        env.flush_all()
+        cls.company.intrastat_default_invoice_transaction_code_id = tx_code.id
         draft = (
             env["account.move"]
             .with_company(cls.company)
