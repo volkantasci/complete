@@ -11,4 +11,5 @@ from . import (
     res_groups,
     stock_move,
     stock_picking_type,
+    update,
 )

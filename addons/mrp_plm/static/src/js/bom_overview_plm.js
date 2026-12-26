@@ -7,8 +7,15 @@ import { BomOverviewTable as BaseTable } from "@mrp/components/bom_overview_tabl
 import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
 
+function toBooleanFlag(value) {
+    if (Array.isArray(value)) {
+        return value.length > 0;
+    }
+    return Boolean(value);
+}
+
 function hasVisibleEcoColumns(component) {
-    return Boolean(component.props.showOptions?.ecos) && !component.forecastMode;
+    return toBooleanFlag(component.props.showOptions?.ecos) && !component.forecastMode;
 }
 
 function buildOpenEcosWindowAction(productTemplateId) {
@@ -38,7 +45,9 @@ const overviewPlmPatch = {
     },
     async getBomData() {
         const payload = await super.getBomData(...arguments);
-        this.state.showOptions.ecos = Boolean(payload && payload.has_ecos);
+        // Normalise the server flag (boolean, count or list) to a real boolean before
+        // showing the BoM Version and ECOs columns.
+        this.state.showOptions.ecos = Boolean(payload && toBooleanFlag(payload.has_ecos));
         return payload;
     },
 };

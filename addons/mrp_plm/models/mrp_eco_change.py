@@ -216,10 +216,11 @@ class MrpEcoRoutingChange(models.Model):
             if row.change_type == "add":
                 diff = row.operation_id.cost if row.operation_id else 0.0
             elif row.change_type == "remove":
-                diff = -(row.operation_id.cost if row.operation_id else 0.0)
-            else:
+                diff = -row.operation_id.cost if row.operation_id else 0.0
+            elif row.change_type == "update" and row.old_operation_id:
                 after = row.operation_id.cost if row.operation_id else 0.0
-                before = row.old_operation_id.cost if row.old_operation_id else 0.0
-                diff = after - before
+                diff = after - row.old_operation_id.cost
+            else:
+                diff = 0.0
             curr = row.currency_id
             row.cost_computed = curr.round(diff) if curr else diff

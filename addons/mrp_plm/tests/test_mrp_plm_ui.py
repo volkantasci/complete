@@ -125,3 +125,86 @@ class TestMrpPlmUiAndReports(HttpCase):
             ]
         )
         self.assertEqual(len(uploaded), 1)
+
+    def _make_bom_with_overview_product(self, name):
+        comp = self.env["product.product"].create(
+            {"name": name + " Bolt", "is_storable": True, "standard_price": 5.0}
+        )
+        tmpl = self.env["product.template"].create({"name": name, "is_storable": True})
+        bom = self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": tmpl.id,
+                "bom_line_ids": [Command.create({"product_id": comp.id, "product_qty": 2.0})],
+            }
+        )
+        return tmpl, bom
+
+    def test_a11_bom_overview_eco_columns_and_boolean_flag(self):
+        """A11: BoM Overview ECO columns follow the boolean of the active-ECO flag."""
+        Report = self.env["report.mrp.report_bom_structure"]
+        tmpl_with, bom_with = self._make_bom_with_overview_product("A11 With ECO")
+        _tmpl_without, bom_without = self._make_bom_with_overview_product("A11 No ECO")
+
+        # Without any active ECO: the flag is a real boolean False.
+        before = Report.get_html(bom_id=bom_without.id)
+        self.assertIs(before.get("has_ecos"), False)
+        self.assertFalse(before["lines"].get("ecos"))
+
+        eco = self.env["mrp.eco"].create(
+            {
+                "name": "A11 Overview ECO",
+                "product_tmpl_id": tmpl_with.id,
+                "bom_id": bom_with.id,
+            }
+        )
+        eco.action_new_revision()
+
+        with_eco = Report.get_html(bom_id=bom_with.id)
+        self.assertIs(with_eco.get("has_ecos"), True)
+        self.assertGreaterEqual(with_eco["lines"].get("ecos"), 1)
+        self.assertEqual(with_eco["lines"].get("version"), 1)
+
+        # PDF version keeps the same ECO columns whenever the hierarchy has active ECOs.
+        pdf_report = self.env["ir.actions.report"]._render_qweb_html(
+            "mrp.report_bom_structure", [bom_with.id]
+        )
+        self.assertIn("BoM Version", pdf_report[0].decode("utf-8"))
+
+        # Browser check: columns appear only when the flag is true.
+        self.browser_js(
+            f"/odoo/boms/{bom_with.id}",
+            """
+            (async () => {
+                const waitFor = async (pred, ms = 30000) => {
+                    const end = Date.now() + ms;
+                    while (Date.now() < end) {
+                        try { if (pred()) return; } catch (e) {}
+                        await new Promise((r) => setTimeout(r, 100));
+                    }
+                    throw new Error('timeout waiting for overview');
+                };
+                await waitFor(() => document.querySelector('.o_form_view'));
+                await waitFor(() =>
+                    [...document.querySelectorAll('button')].some(
+                        (b) => (b.textContent || '').includes('BoM Overview')
+                    )
+                );
+                const overviewBtn = [...document.querySelectorAll('button')].find(
+                    (b) => (b.textContent || '').includes('BoM Overview')
+                );
+                if (!overviewBtn) throw new Error('BoM Overview button missing');
+                overviewBtn.click();
+                await waitFor(() =>
+                    document.querySelector('.o_mrp_overview table, .o_mrp_overview th')
+                );
+                await waitFor(() =>
+                    [...document.querySelectorAll('.o_mrp_overview th')].some((th) =>
+                        (th.textContent || '').includes('ECOs')
+                    )
+                );
+                console.log('test successful');
+            })().catch((e) => { console.error(e); throw e; });
+            """,
+            login="admin",
+            timeout=120,
+        )

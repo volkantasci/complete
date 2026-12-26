@@ -195,6 +195,7 @@ class ShopFloorController(http.Controller):
         )
         return {
             "id": mv.id,
+            "check_id": mv.check_id[:1].id or False,
             "product_id": mv.product_id.id,
             "product_name": mv.product_id.display_name,
             "product_barcode": mv.product_id.barcode or "",
@@ -403,6 +404,7 @@ class ShopFloorController(http.Controller):
             if has_uom
             else ("Unit" if (mo.product_qty or 1) == 1 else "Units"),
             "auto_close": bool(mo.picking_type_auto_close),
+            "show_produce": bool(mo.picking_type_auto_close and not wo_rows),
             "produce_primary": bool(
                 mo.state == "to_close" and (prod_tracking == "none" or has_finished_lot)
             ),

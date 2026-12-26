@@ -592,7 +592,7 @@
                 </div>
 
                 <!-- WO Filters -->
-                <div t-if="this.state.config.has_workorders">
+                <div t-if="this.state.config.has_workorders" class="o_sf_wo_filters">
                     <div class="o_sf_dropdown_col_title">WO Filters</div>
                     <button
                         type="button"
@@ -792,7 +792,7 @@
                     Quality Checks
                 </button>
                 <button
-                    t-elif="mo.auto_close"
+                    t-elif="mo.show_produce"
                     type="button"
                     t-attf-class="o_sf_btn_produce {{ mo.produce_primary ? 'o_sf_btn_primary_solid' : '' }}"
                     t-on-click="() => this.onProduceMo(mo)"

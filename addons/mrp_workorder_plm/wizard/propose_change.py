@@ -43,9 +43,15 @@ class PlmProposeChange(models.TransientModel):
         if src_sudo.operation_id == draft_op:
             return src_sudo
         target_key = src_sudo._get_sync_values()
-        return draft_op.quality_point_ids.sudo().filtered(
-            lambda pt: pt._get_sync_values() == target_key
-        )[:1]
+        candidates = draft_op.quality_point_ids.sudo()
+        exact = candidates.filtered(lambda pt: pt._get_sync_values() == target_key)[:1]
+        if exact:
+            return exact
+        # Draft points are resequenced to the work-order chain order (10, 20, ...), so the
+        # sequence part of the sync key can differ from the baseline point being proposed;
+        # fall back to the remaining key columns.
+        base_key = target_key[:-1]
+        return candidates.filtered(lambda pt: pt._get_sync_values()[:-1] == base_key)[:1]
 
     def _schedule_missing_step_activity(
         self, eco: Any, summary: str, detail: str, attachments: list[Any] | None = None

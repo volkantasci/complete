@@ -10,8 +10,8 @@ from odoo.addons.mrp_plm.models.mrp_eco import _pair_sequences_fifo
 _MODEL_ECO = "mrp.eco"
 
 
-def _step_identity(point: Any) -> tuple[str, str]:
-    return (point.title or "", str(point.note or "").strip())
+def _step_identity(point: Any) -> tuple[str, str, int]:
+    return (point.title or "", str(point.note or "").strip(), point.sequence or 0)
 
 
 class PlmWorkorderEco(models.Model):
@@ -22,10 +22,12 @@ class PlmWorkorderEco(models.Model):
         "bom_id.operation_ids.quality_point_ids.test_type_id",
         "bom_id.operation_ids.quality_point_ids.title",
         "bom_id.operation_ids.quality_point_ids.note",
+        "bom_id.operation_ids.quality_point_ids.sequence",
         "new_bom_id.operation_ids.quality_point_ids",
         "new_bom_id.operation_ids.quality_point_ids.test_type_id",
         "new_bom_id.operation_ids.quality_point_ids.title",
         "new_bom_id.operation_ids.quality_point_ids.note",
+        "new_bom_id.operation_ids.quality_point_ids.sequence",
     )
     def _compute_routing_change_ids(self) -> None:
         super()._compute_routing_change_ids()
