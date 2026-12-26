@@ -179,7 +179,7 @@
                 </div>
                 <div class='o_mps_product_values' t-if='this.showStartingInventory'>
                     <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
-                        <div class='o_mps_value_cell' t-out='this.formatNumber(row.starting_inventory_qty)'/>
+                        <div class='o_mps_value_cell' t-att-class='this.zeroClass(row.starting_inventory_qty)' t-out='this.formatNumber(row.starting_inventory_qty)'/>
                     </t>
                 </div>
             </div>
@@ -202,6 +202,7 @@
                                 <span class='o_mps_slash'>/</span>
                             </t>
                             <input type='number' class='o_mps_input o_mps_forecast_input'
+                                   t-att-class='this.zeroClass(row.forecast_qty)'
                                    t-att-value='row.forecast_qty'
                                    t-att-disabled='!this.props.editable'
                                    t-on-change='(ev) => this.onForecastInput(row, ev)'/>
@@ -214,7 +215,7 @@
                 <div class='o_mps_row_label o_mps_sticky_left'>Actual Demand Y-1</div>
                 <div class='o_mps_row_values'>
                     <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
-                        <div class='o_mps_cell' t-out='this.formatNumber(row.outgoing_qty_year_minus_1)'/>
+                        <div class='o_mps_cell' t-att-class='this.zeroClass(row.outgoing_qty_year_minus_1)' t-out='this.formatNumber(row.outgoing_qty_year_minus_1)'/>
                     </t>
                 </div>
             </div>
@@ -223,7 +224,7 @@
                 <div class='o_mps_row_label o_mps_sticky_left'>Actual Demand Y-2</div>
                 <div class='o_mps_row_values'>
                     <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
-                        <div class='o_mps_cell' t-out='this.formatNumber(row.outgoing_qty_year_minus_2)'/>
+                        <div class='o_mps_cell' t-att-class='this.zeroClass(row.outgoing_qty_year_minus_2)' t-out='this.formatNumber(row.outgoing_qty_year_minus_2)'/>
                     </t>
                 </div>
             </div>
@@ -236,10 +237,10 @@
                     <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
                         <div class='o_mps_cell'>
                             <t t-if='this.showIndirectActual'>
-                                <span t-out='this.formatNumber(row.indirect_outgoing_qty)' class='o_mps_actual_text'/>
+                                <span t-out='this.formatNumber(row.indirect_outgoing_qty)' class='o_mps_actual_text' t-att-class='this.zeroClass(row.indirect_outgoing_qty)'/>
                                 <span class='o_mps_slash'>/</span>
                             </t>
-                            <span class='o_mps_indirect_value' t-out='this.formatNumber(row.indirect_demand_qty)'/>
+                            <span class='o_mps_indirect_value' t-att-class='this.zeroClass(row.indirect_demand_qty)' t-out='this.formatNumber(row.indirect_demand_qty)'/>
                         </div>
                     </t>
                 </div>
@@ -255,7 +256,7 @@
                         <div class='o_mps_cell o_mps_cell_replenish'>
                             <t t-if='this.showActualReplenishment'>
                                 <a href='#' class='o_mps_replenish_link' t-on-click='(ev) => this.onReplenishLinkClick(row, ev)'>
-                                    <span t-out='this.formatNumber(row.incoming_qty)'/>
+                                    <span t-att-class='this.zeroClass(row.incoming_qty)' t-out='this.formatNumber(row.incoming_qty)'/>
                                 </a>
                                 <span class='o_mps_slash'>/</span>
                             </t>
@@ -280,7 +281,7 @@
                     <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
                         <div class='o_mps_cell'>
                             <t t-if='this.showAvailableToPromise'>
-                                <span t-out='this.formatNumber(row.available_to_promise_qty)'/>
+                                <span t-att-class='this.zeroClass(row.available_to_promise_qty)' t-out='this.formatNumber(row.available_to_promise_qty)'/>
                                 <span class='o_mps_slash'>/</span>
                             </t>
                             <span t-att-class='this.stockClass(row)' t-out='this.formatNumber(row.safety_stock_qty)'/>

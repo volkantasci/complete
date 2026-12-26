@@ -312,19 +312,31 @@ class ProductionCostReport(models.Model):  # costing SQL source
             table.id,
         )
 
+    def _operation_duration_sql(self):
+        return SQL(
+            """CASE
+                WHEN (
+                    wo.cost_mode = 'estimated'
+                    AND COALESCE(wo.duration_expected, 0.0) <> 0.0
+                ) THEN wo.duration_expected
+                ELSE COALESCE(wo.duration, 0.0)
+            END"""
+        )
+
     def _workcenter_duration_raw(
         self, table: TableSQL
     ) -> SQL:
         return SQL(
             """(
                 SELECT COALESCE(
-                    SUM(wo.duration),
+                    SUM(%s),
                     0.0
                 )
                 FROM mrp_workorder wo
                 WHERE wo.production_id = %s
                   AND wo.state != 'cancel'
             )""",
+            self._operation_duration_sql(),
             table.id,
         )
 
@@ -335,23 +347,7 @@ class ProductionCostReport(models.Model):  # costing SQL source
             """(
                 SELECT COALESCE(
                     SUM(
-                        (
-                            CASE
-                                WHEN (wo.cost_mode = 'estimated')
-                                THEN COALESCE(
-                                    wo.duration_expected, 0.0
-                                )
-                                ELSE (
-                                    SELECT COALESCE(
-                                        SUM(t.duration),
-                                        0.0
-                                    )
-                                    FROM
-                                        mrp_workcenter_productivity t
-                                    WHERE t.workorder_id = wo.id
-                                )
-                            END
-                        )
+                        (%s)
                         * COALESCE(
                             NULLIF(wo.costs_hour, 0.0),
                             wc.costs_hour,
@@ -369,6 +365,7 @@ class ProductionCostReport(models.Model):  # costing SQL source
                 WHERE wo.production_id = %s
                   AND wo.state != 'cancel'
             )""",
+            self._operation_duration_sql(),
             table.id,
         )
 

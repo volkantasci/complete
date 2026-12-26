@@ -1140,16 +1140,50 @@ class MpsProductionSchedule(models.Model):  # mps-clean
             values['supplierinfo_id'] = self.supplier_id  # mps-clean
         return values
 
+    def _phantom_component_lines(self, bom, product, qty):  # mps-clean
+        """Expand a phantom BoM into component lines without rounding."""
+        self.ensure_one()
+        bom_qty = bom.uom_id._compute_quantity(  # mps-clean
+            bom.product_qty, product.uom_id, round=False  # mps-clean
+        )
+        if not bom_qty:
+            return []
+        batches = qty / bom_qty  # mps-clean
+        phantom_boms = self.env['mrp.bom']._bom_find(  # mps-clean
+            bom.bom_line_ids.product_id.filtered(  # mps-clean
+                lambda line_product: line_product  # mps-clean
+            ),
+            company_id=self.company_id.id,  # mps-clean
+            bom_type='phantom',  # mps-clean
+        )
+        lines = []
+        for bom_line in bom.bom_line_ids:  # mps-clean
+            if bom_line._skip_bom_line(product):  # mps-clean
+                continue
+            component = bom_line.product_id  # mps-clean
+            if not component:
+                continue
+            line_qty = bom_line.uom_id._compute_quantity(  # mps-clean
+                bom_line.product_qty, component.uom_id, round=False  # mps-clean
+            ) * batches
+            child_bom = phantom_boms.get(component)  # mps-clean
+            if child_bom:
+                lines.extend(  # mps-clean
+                    self._phantom_component_lines(child_bom, component, line_qty)
+                )
+            else:
+                lines.append((bom_line, line_qty))  # mps-clean
+        return lines
+
     def _kit_component_procurements(self, kit_bom, qty, period_start):  # mps-clean
         """Build procurements for kit components not scheduled in MPS."""
         self.ensure_one()
         procurements = []
-        explode_qty = self.uom_id._compute_quantity(  # mps-clean
-            qty, kit_bom.uom_id, round=False  # mps-clean
+        lines = self._phantom_component_lines(  # mps-clean
+            kit_bom, self.product_id, qty  # mps-clean
         )
-        _boms, lines = kit_bom.explode(self.product_id, explode_qty)  # mps-clean
         location = self._get_procurement_location()  # mps-clean
-        for bom_line, data in lines:  # mps-clean
+        for bom_line, qty_need in lines:  # mps-clean
             component = bom_line.product_id  # mps-clean
             if not component.is_storable:  # mps-clean
                 continue
@@ -1160,7 +1194,6 @@ class MpsProductionSchedule(models.Model):  # mps-clean
             ], limit=1)
             if existing:
                 continue
-            qty_need = data['qty']
             values = {
                 'warehouse_id': self.warehouse_id,  # mps-clean
                 'date_planned': datetime.combine(period_start, time.min),  # mps-clean

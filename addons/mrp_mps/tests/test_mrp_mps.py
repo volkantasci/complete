@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from datetime import date, timedelta  # mps-clean
+from datetime import date, datetime, timedelta  # mps-clean
+from unittest import mock  # mps-clean
 
 from odoo import fields
 from odoo.exceptions import AccessError, ValidationError  # mps-clean
@@ -562,3 +563,170 @@ class TestMpsReplenishment(TestMpsCommon):  # mps-clean
         )
         self.assertTrue(mos)
         self.assertIn('MPS', mos[0].origin or '')  # mps-clean
+
+
+@tagged('post_install', '-at_install')
+class TestMpsR1Delta(TestMpsCommon):  # mps-clean
+    def test_a7_bom_unit_conversion_without_rounding(self):  # A7
+        """A7: BoM quantities convert to the schedule unit without rounding."""
+        units = self.env.ref('uom.product_uom_unit')  # mps-clean
+        box_uom = self.env['uom.uom'].create({
+            'name': 'A7 Box (12 Units)',  # mps-clean
+            'relative_uom_id': units.id,
+            'relative_factor': 12.0,  # mps-clean
+        })
+        kit_product = self.env['product.product'].create({
+            'name': 'A7 Phantom Kit',
+            'default_code': 'RS-A7-KIT',  # mps-clean
+            'type': 'consu',
+            'is_storable': True,
+            'standard_price': 1.0,
+            'uom_id': box_uom.id,  # mps-clean
+        })
+        component = self.make_product('RS-A7-PCS', 'A7 Kit Screws', 1.0, 'buy')
+        self.env['product.supplierinfo'].create({
+            'partner_id': self.vendor.id,  # mps-clean
+            'product_tmpl_id': component.product_tmpl_id.id,  # mps-clean
+            'price': 1.0,
+            'min_qty': 0.0,
+            'delay': 0,
+            'company_id': self.company.id,  # mps-clean
+        })
+        kit_bom = self.env['mrp.bom'].create({
+            'product_tmpl_id': kit_product.product_tmpl_id.id,  # mps-clean
+            'product_qty': 18.0,  # 18 pcs = 1.5 boxes of 12 pcs
+            'uom_id': units.id,  # mps-clean
+            'type': 'phantom',  # mps-clean
+            'bom_line_ids': [
+                (0, 0, {'product_id': component.id, 'product_qty': 2.0}),
+            ],
+        })
+        schedule = self._schedule_model().create({
+            'product_id': kit_product.id,  # mps-clean
+            'warehouse_id': self.warehouse.id,  # mps-clean
+            'company_id': self.company.id,  # mps-clean
+            'bom_id': kit_bom.id,  # mps-clean
+            'forecast_target_qty': 0.0,  # mps-clean
+            'replenish_trigger': 'manual',  # mps-clean
+        })
+        bom_line = kit_bom.bom_line_ids[:1]  # mps-clean
+        # 18 pcs converted to Box is 1.5 Box: ratio 2 pcs / 1.5 Box = 4/3.
+        self.assertAlmostEqual(
+            schedule._get_indirect_demand_ratio_mps(kit_bom, bom_line),
+            4.0 / 3.0,
+            places=5,
+        )
+        schedule.set_forecast_qty(0, 10.0)  # mps-clean
+        schedule.action_replenish(based_on_lead_time=False)  # mps-clean
+        rfq_lines = self.env['purchase.order.line'].search([
+            ('product_id', '=', component.id),  # mps-clean
+            ('order_id.origin', 'like', 'MPS'),  # mps-clean
+        ])
+        self.assertEqual(1, len(rfq_lines))
+        self.assertAlmostEqual(rfq_lines[0].product_uom_qty, 13.33, places=2)
+        # A non-terminating conversion keeps the unrounded ratio: 10 pcs -> 0.8333
+        # Box gives 2 / (10/12) = 2.4, not 2 / 0.84 = 2.381.
+        kit_bom.write({'product_qty': 10.0})  # mps-clean
+        self.assertAlmostEqual(
+            schedule._get_indirect_demand_ratio_mps(kit_bom, bom_line),
+            2.4,
+            places=6,
+        )
+        schedule.set_forecast_qty(1, 10.0)  # mps-clean
+        schedule.action_replenish(based_on_lead_time=False)  # mps-clean
+        rfq_lines = self.env['purchase.order.line'].search([
+            ('product_id', '=', component.id),  # mps-clean
+            ('order_id.origin', 'like', 'MPS'),  # mps-clean
+        ])
+        self.assertAlmostEqual(
+            sum(rfq_lines.mapped('product_uom_qty')) - 13.33,
+            10.0 * 2.4,
+            places=2,
+        )
+        # The indirect-demand tree ratio and the daily grid values keep rounding.
+        kit_bom.write({'product_qty': 18.0})  # mps-clean
+        component_schedule = self._schedule_model().with_context(  # mps-clean
+            mps_no_explode=True
+        ).create({
+            'product_id': component.id,  # mps-clean
+            'warehouse_id': self.warehouse.id,  # mps-clean
+            'company_id': self.company.id,  # mps-clean
+        })
+        state = (  # mps-clean
+            schedule | component_schedule
+        ).get_production_schedule_view_state()
+        kit_rows = state[schedule.id]['rows']  # mps-clean
+        component_rows = state[component_schedule.id]['rows']  # mps-clean
+        self.assertAlmostEqual(10.0, kit_rows[0]['replenish_qty'], places=2)
+        self.assertAlmostEqual(13.33, component_rows[0]['indirect_demand_qty'], places=2)
+
+    def test_a8_forecast_and_indirect_demand_use_user_date(self):  # A8
+        """A8: MPS dates follow the user's local date instead of the UTC date."""
+        class FrozenDatetime(datetime):  # mps-clean
+            @classmethod
+            def now(cls, tz=None):  # mps-clean
+                return cls(2026, 12, 27, 2, 0, 0)  # mps-clean
+
+        user_tz = 'America/New_York'  # UTC-5: local date is 2026-12-26
+        self.company.write({
+            'manufacturing_period': 'day',  # mps-clean
+            'manufacturing_period_to_display_day': 5,  # mps-clean
+        })
+        top = self._make_schedule(forecast_target_qty=10.0)  # mps-clean
+        mid = self._schedule_model().search([
+            ('product_id', '=', self.mid_product.id),  # mps-clean
+            ('warehouse_id', '=', self.warehouse.id),  # mps-clean
+            ('company_id', '=', self.company.id),  # mps-clean
+        ], limit=1)
+        self.assertTrue(mid)  # mps-clean
+        with mock.patch('odoo.orm.fields_temporal.datetime', FrozenDatetime):  # mps-clean
+            top_tz = top.with_context(tz=user_tz)  # mps-clean
+            top_tz.set_forecast_qty(0, 40.0)  # mps-clean
+            self.assertEqual([date(2026, 12, 26)], top.forecast_ids.mapped('date'))
+            state = (  # mps-clean
+                top_tz | mid.with_context(tz=user_tz)
+            ).get_production_schedule_view_state()
+            top_rows = state[top.id]['rows']  # mps-clean
+            mid_rows = state[mid.id]['rows']  # mps-clean
+            self.assertEqual('2026-12-26', top_rows[0]['date_start'])
+            self.assertEqual('2026-12-27', top_rows[1]['date_start'])
+            self.assertEqual(40.0, top_rows[0]['forecast_qty'])
+            self.assertEqual(0.0, top_rows[1]['forecast_qty'])
+            # The indirect-demand floor date is the user's today: the parent
+            # replenishment shifted earlier lands on 2026-12-26, not 2026-12-27.
+            self.assertGreater(top_rows[0]['replenish_qty'], 0.0)  # mps-clean
+            self.assertAlmostEqual(
+                top_rows[0]['replenish_qty'],
+                mid_rows[0]['indirect_demand_qty'],
+                places=2,
+            )
+            self.assertEqual(0.0, mid_rows[1]['indirect_demand_qty'])
+        # With a zero lead time the procurement deadline is the user's today,
+        # so a period starting 2026-12-27 is not eligible to launch yet.
+        lead_product = self.make_product(  # mps-clean
+            'RS-A8-BUY', 'A8 Buy Part', 5.0, 'buy'  # mps-clean
+        )
+        self.env['product.supplierinfo'].create({
+            'partner_id': self.vendor.id,  # mps-clean
+            'product_tmpl_id': lead_product.product_tmpl_id.id,  # mps-clean
+            'price': 5.0,
+            'min_qty': 0.0,
+            'delay': 0,
+            'company_id': self.company.id,  # mps-clean
+        })
+        lead_schedule = self._schedule_model().create({
+            'product_id': lead_product.id,  # mps-clean
+            'warehouse_id': self.warehouse.id,  # mps-clean
+            'company_id': self.company.id,  # mps-clean
+            'forecast_target_qty': 0.0,  # mps-clean
+        })
+        with mock.patch('odoo.orm.fields_temporal.datetime', FrozenDatetime):  # mps-clean
+            lead_tz = lead_schedule.with_context(tz=user_tz)  # mps-clean
+            lead_tz.set_forecast_qty(1, 10.0)  # mps-clean
+            lead_rows = lead_tz.get_production_schedule_view_state()[  # mps-clean
+                lead_schedule.id
+            ]['rows']
+            self.assertEqual('2026-12-27', lead_rows[1]['date_start'])
+            self.assertFalse(lead_rows[1]['to_launch'])
+            self.assertFalse(lead_rows[1]['to_replenish'])
+            self.assertTrue(lead_rows[1]['forced_replenish'])
