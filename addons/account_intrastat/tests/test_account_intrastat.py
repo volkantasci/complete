@@ -600,7 +600,7 @@ class TestAccountIntrastat(TransactionCase):
         self.assertIn("QV999999999999", vat_values)
         self.assertIn("FR40303265045", vat_values)
         self.assertNotIn("  FR40303265045  ", vat_values)
-        self.assertNotIn("", vat_values - {""})
+        self.assertEqual(vat_values, {"QV999999999999", "FR40303265045"})
         self.assertEqual(empty_vat.vat, "")
         self.assertEqual(null_vat.vat, False)
         self.assertEqual(padded_vat.vat, "  FR40303265045  ")
@@ -689,6 +689,24 @@ class TestAccountIntrastat(TransactionCase):
             handler.action_invalid_transport_mode(options)["domain"],
             transport_action["domain"],
         )
+        # Undefined transaction codes: a qualifying line without a resolved code adds the
+        # first warning row; no automatic fix is offered. The company default stays clear
+        # so the report's fallback resolution also leaves the code undefined.
+        self.company.intrastat_default_invoice_transaction_code_id = False
+        missing_tx_invoice = self._post_customer_invoice(
+            self.partner_be, self.goods_product, date(2026, 11, 2)
+        )
+        missing_tx_invoice.intrastat_transport_mode_id = self.transport_code
+        info_tx = self.report.get_report_information(options)
+        tx_warnings = info_tx["warnings"]
+        self.assertEqual(tx_warnings[0]["id"], "intrastat_missing_transaction")
+        self.assertEqual(tx_warnings[0]["level"], "warning")
+        self.assertNotIn("action", tx_warnings[0])
+        self.assertTrue(tx_warnings[0]["message"])
+        self.assertEqual(
+            handler._missing_transaction_ids(handler._get_intrastat_entries(options)),
+            missing_tx_invoice.invoice_line_ids.ids,
+        )
         # Correcting origin removes only the origin banner.
         product.intrastat_origin_country_id = self.country_de
         info2 = self.report.get_report_information(options)
@@ -751,6 +769,24 @@ class TestAccountIntrastat(TransactionCase):
             self._range_options("2026-12-01", "2026-12-31", intrastat_with_vat=True)
         )
         self.assertEqual(self._report_vat_values(filtered), set())
+        # The undefined-transaction warning also fires for qualifying service lines.
+        self.company.intrastat_default_invoice_transaction_code_id = False
+        missing_tx_service = self._post_customer_invoice(
+            self.partner_be, self.service_product, date(2026, 12, 3), 1.0, 200.0
+        )
+        tx_service_info = self.report_services.get_report_information(options)
+        tx_service_warnings = tx_service_info["warnings"]
+        self.assertEqual(tx_service_warnings[0]["id"], "intrastat_missing_transaction")
+        self.assertNotIn("intrastat_missing_origin", tx_service_warnings)
+        self.assertNotIn("intrastat_missing_transport", tx_service_warnings)
+        handler = self.env["account.intrastat.report.handler"]
+        self.assertEqual(
+            handler._missing_transaction_ids(
+                handler._get_intrastat_entries(options, services=True)
+            ),
+            missing_tx_service.invoice_line_ids.ids,
+        )
+        self.company.intrastat_default_invoice_transaction_code_id = self.tx_code
         # A goods report over the same period never flags the service lines for origin/transport.
         goods_info = self.report.get_report_information(options)
         goods_warnings = self._warning_ids(goods_info)

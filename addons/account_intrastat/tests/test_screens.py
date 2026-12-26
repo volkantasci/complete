@@ -59,9 +59,10 @@ SHOT_JS = """
 CHECK_WARNINGS_JS = """
 (async () => {
     __WAIT_FOR__
-    await until(() => banners().length >= 6, 'warning and info banners');
+    await until(() => banners().length >= 7, 'warning and info banners');
     const rows = banners().map(bannerText);
     const expected = [
+        'no transaction code',
         'no country of origin',
         'no transport mode',
         'no VAT number recorded',
@@ -74,10 +75,11 @@ CHECK_WARNINGS_JS = """
         }
     }
     const warningBanners = [...document.querySelectorAll('.o_ar_banners .o_ar_banner.is-warning')];
-    if (warningBanners.length !== 5) {
-        throw new Error('expected five warning rows, got ' + warningBanners.length);
+    if (warningBanners.length !== 6) {
+        throw new Error('expected six warning rows, got ' + warningBanners.length);
     }
     const order = [
+        'no transaction code',
         'no country of origin',
         'no transport mode',
         'no VAT number recorded',
@@ -95,6 +97,14 @@ CHECK_WARNINGS_JS = """
     }
     if (infoBanner.classList.contains('is-warning')) {
         throw new Error('info strip marked as warning');
+    }
+    for (const banner of warningBanners) {
+        if (!banner.querySelector('.o_ar_step_btn')) {
+            throw new Error('dismiss control missing on: ' + bannerText(banner));
+        }
+    }
+    if (findBanner('no transaction code').querySelector('.o_ar_banner_link')) {
+        throw new Error('undefined transaction row must not offer an automatic fix');
     }
     for (const needle of [
         'no country of origin',
@@ -285,6 +295,15 @@ class TestAccountIntrastatScreens(HttpCase):
             [(cls.goods_no_origin, 2.0, 80.0), (cls.goods_no_weight, 1.0, 60.0)],
         )
         post_invoice(cls.buyer_ok, [(cls.goods_no_code, 1.0, 40.0)])
+        # A qualifying line without a resolved transaction code: clear the company
+        # default and keep it clear, so the report's fallback resolution also leaves
+        # this line's code undefined.
+        cls.company.intrastat_default_invoice_transaction_code_id = False
+        cls.missing_transaction_invoice = post_invoice(
+            cls.buyer_ok,
+            [(cls.goods_ok, 1.0, 100.0)],
+            transport_mode=transport,
+        )
         draft = (
             env["account.move"]
             .with_company(cls.company)
@@ -365,7 +384,7 @@ class TestAccountIntrastatScreens(HttpCase):
         )
         # Origin drill-down: affected invoice lines with the origin-country column.
         click_setup = "(async () => {\n" + WAIT_FOR + """
-await until(() => banners().length >= 6, 'banners');
+await until(() => banners().length >= 7, 'banners');
 const origin = findBanner('no country of origin');
 origin.querySelector('.o_ar_banner_link').click();
 await until(() => document.querySelector('.o_list_view .o_data_row'), 'origin list view');
@@ -391,7 +410,7 @@ console.log('test successful');
         )
         # Transport drill-down: affected moves with the transport-mode column.
         transport_js = "(async () => {\n" + WAIT_FOR + """
-await until(() => banners().length >= 6, 'banners');
+await until(() => banners().length >= 7, 'banners');
 const transport = findBanner('no transport mode');
 transport.querySelector('.o_ar_banner_link').click();
 await until(() => document.querySelector('.o_list_view .o_data_row'), 'transport list view');
@@ -414,7 +433,7 @@ console.log('test successful');
         )
         # VAT drill-down: affected partner list only.
         vat_js = "(async () => {\n" + WAIT_FOR + """
-await until(() => banners().length >= 6, 'banners');
+await until(() => banners().length >= 7, 'banners');
 const vat = findBanner('no VAT number recorded');
 vat.querySelector('.o_ar_banner_link').click();
 await until(() => document.querySelector('.o_list_view .o_data_row'), 'partner list view');
@@ -436,9 +455,25 @@ console.log('test successful');
 
     def test_S1_warning_stack_screenshots(self):
         ready = """
-await until(() => banners().length >= 6, 'warning stack');
-const warningBanners = document.querySelectorAll('.o_ar_banners .o_ar_banner.is-warning');
-if (warningBanners.length !== 5) throw new Error('expected five warning rows');
+await until(() => banners().length >= 7, 'warning stack');
+const warningRows = [...document.querySelectorAll('.o_ar_banners .o_ar_banner.is-warning')]
+    .map(bannerText);
+if (warningRows.length !== 6) throw new Error('expected six warning rows');
+const order = [
+    'no transaction code',
+    'no country of origin',
+    'no transport mode',
+    'no VAT number recorded',
+    'no weight configured',
+    'no matching Intrastat code',
+].map((needle) => warningRows.findIndex((text) => text.includes(needle)));
+if (order.some((idx) => idx < 0) || order.some((idx, i) => i && idx <= order[i - 1])) {
+    throw new Error('warning rows out of order: ' + JSON.stringify(order));
+}
+const infoBanner = banners()[banners().length - 1];
+if (!bannerText(infoBanner).includes('Unposted journal entries')) {
+    throw new Error('unposted entries strip is not last');
+}
 """
         self._shoot("intrastat_warnings.png", ready, scheme="light", viewport="desktop")
         self._shoot("intrastat_warnings.mobile.png", ready, scheme="light", viewport="mobile")

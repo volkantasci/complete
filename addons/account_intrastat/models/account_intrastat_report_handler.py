@@ -100,6 +100,9 @@ class AccountIntrastatReportHandler(
             {e["partner"].id for e in entries if e["partner"] and e["stored_vat"] is False}
         )
 
+    def _missing_transaction_ids(self, entries):
+        return sorted({e["line"].id for e in entries if not e["transaction"]})
+
     def _missing_origin_ids(self, entries):
         return sorted(
             {
@@ -400,6 +403,7 @@ class AccountIntrastatReportHandler(
     def _customize_warnings(self, report, options, warnings):
         services = self._is_services_report(report)
         entries = self._get_intrastat_entries(options, services=services)
+        missing_transaction = self._missing_transaction_ids(entries)
         missing_vat = self._missing_partner_ids(entries)
         missing_origin = self._missing_origin_ids(entries)
         missing_transport = self._missing_transport_ids(entries)
@@ -417,6 +421,16 @@ class AccountIntrastatReportHandler(
                 if e["product"] and not e["code_matches"]
             }
         )
+        if missing_transaction:
+            warnings.append(
+                {
+                    "id": "intrastat_missing_transaction",
+                    "level": "warning",
+                    "message": self.env._(
+                        "Some lines on this report have no transaction code."
+                    ),
+                }
+            )
         if missing_origin:
             warnings.append(
                 {

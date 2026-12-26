@@ -18,12 +18,17 @@ atop Complete's Accounting Reports (`account_reports`).
 - Partner VAT values are trimmed for display, and an empty or whitespace-only
   VAT is shown with the unknown-VAT placeholder and excluded by the
   **Partners with VAT numbers** filter without rewriting the stored value.
-- Dismissible warning stack for goods and services reports: missing product
-  origin (goods lines only), missing transport mode (goods lines only) and a
-  single partners-without-VAT warning, each with an inline link that opens
-  the affected invoice lines, moves or partners in a filtered list view.
-  Origin and transport warnings never fire on services lines, and the
-  partners-without-VAT warning lists stored null VAT partners only.
+- Dismissible warning stack for goods and services reports, in report order:
+  lines without a resolved transaction code (goods and services lines, no
+  automatic fix link), missing product origin (goods lines only), missing
+  transport mode (goods lines only), a single partners-without-VAT warning,
+  products without a configured weight and products without a matching
+  Intrastat code. Every row except the transaction-code row carries an inline
+  link that opens the affected invoice lines, moves, partners or products in a
+  filtered list view. Origin and transport warnings never fire on services
+  lines, the transaction-code warning lists lines whose resolved code is
+  empty, and the partners-without-VAT warning lists stored null VAT partners
+  only.
 - Clean-room OWL report filter and invoice-line extra-field widgets,
   dark-mode report styles and tests.
 
