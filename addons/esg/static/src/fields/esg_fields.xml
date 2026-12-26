@@ -1,17 +1,17 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
-    <t t-name="esg.EsgDateRange">
+    <t t-name="esg.EsgDateTimeField">
         <span class="o_esg_daterange">
             <t t-out="this.startDate"/>
-            <t t-if="this.hasRange"> -&gt; <t t-out="this.endDate"/></t>
+            <t t-if="this.endDate"><span class="o_esg_daterange_arrow">→</span> <t t-out="this.endDate"/></t>
         </span>
     </t>
 
-    <t t-name="esg.EsgListDateRange">
+    <t t-name="esg.EsgListDateTimeField">
         <span class="o_esg_daterange o_esg_list_daterange">
             <t t-out="this.startDate"/>
-            <t t-if="this.hasRange"> -&gt; <t t-out="this.endDate"/></t>
+            <t t-if="this.endDate"><span class="o_esg_daterange_arrow">→</span> <t t-out="this.endDate"/></t>
         </span>
     </t>
 

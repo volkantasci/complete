@@ -66,7 +66,9 @@ action = projects.action_database_remove_users()
                 <field name="database_nb_users" string="Users" optional="show"/>
                 <field name="database_hosting" optional="hide"/>
                 <button name="action_database_connect" string="Connect" type="object" icon="login" class="btn-link o_databases_connect_btn"/>
-                <button name="action_open_self" string="Settings" type="object" icon="settings" class="btn-link o_databases_settings_btn"/>
+                <!-- The client handles this Settings button and opens the form with the list-aware pager;
+                     the server action remains for compatibility. -->
+                <button name="action_open_self" string="Settings" type="object" icon="settings" class="btn-link o_databases_settings_btn" groups="databases.group_databases_manager"/>
             </list>
         </field>
     </record>

@@ -18,8 +18,8 @@ function displayDate(value) {
     }
 }
 
-export class EsgDateRangeField extends Component {
-    static template = "esg.EsgDateRange";
+export class EsgDateTimeField extends Component {
+    static template = "esg.EsgDateTimeField";
     props = useProps({
         ...standardFieldProps,
         options: t.object().optional({}),
@@ -35,13 +35,17 @@ export class EsgDateRangeField extends Component {
     }
 
     get hasRange() {
-        return Boolean(this.endDate) && this.endDate !== this.startDate;
+        return Boolean(this.endDate);
     }
 }
 
-export class EsgListDateRangeField extends EsgDateRangeField {
-    static template = "esg.EsgListDateRange";
+export class EsgListDateTimeField extends EsgDateTimeField {
+    static template = "esg.EsgListDateTimeField";
 }
+
+// Baseline aliases kept so existing imports keep resolving.
+export const EsgDateRangeField = EsgDateTimeField;
+export const EsgListDateRangeField = EsgListDateTimeField;
 
 export class ReportTypeSelectionField extends Component {
     static template = "esg.ReportTypeSelection";
@@ -97,13 +101,13 @@ export class EsgValueField extends Component {
 }
 
 registry.category("fields").add("esg_daterange", {
-    component: EsgDateRangeField,
+    component: EsgDateTimeField,
     supportedTypes: ["date"],
     extractProps: ({ options }) => ({ options: options || {} }),
 });
 
 registry.category("fields").add("esg_list_daterange", {
-    component: EsgListDateRangeField,
+    component: EsgListDateTimeField,
     supportedTypes: ["date"],
     extractProps: ({ options }) => ({ options: options || {} }),
 });

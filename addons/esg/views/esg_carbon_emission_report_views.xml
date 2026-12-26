@@ -16,8 +16,8 @@
                             <field name="product_id" readonly="1"/>
                         </group>
                         <group>
-                            <field name="date"/>
-                            <field name="date_end"/>
+                            <field name="date" widget="esg_daterange" options="{'end_field': 'date_end'}"/>
+                            <field name="date_end" invisible="1"/>
                             <field name="quantity"/>
                             <field name="price_subtotal"/>
                             <field name="esg_emissions_value" readonly="1"/>
