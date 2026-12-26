@@ -19,6 +19,29 @@ def _merge_origin_tokens(existing_origin: str | bool, new_token: str) -> str:
     return ", ".join(tokens)
 
 
+def _rfq_line_name(row, vendor_lang: str | bool, creator_lang: str | bool) -> str | bool:
+    """Resolve the RFQ line description from the approval line and languages.
+
+    A description left at the requester's default purchase text is treated
+    as untouched and replaced with the vendor-language purchase text.
+    """
+    product = row.product_id
+    creator_product = (
+        product.with_context(lang=creator_lang) if creator_lang else product
+    )
+    creator_description = (
+        creator_product.description_purchase or creator_product.display_name
+    )
+    vendor_product = (
+        product.with_context(lang=vendor_lang) if vendor_lang else product
+    )
+    vendor_description = vendor_product.description_purchase
+    current = row.description or ""
+    if not current or current == creator_description:
+        return vendor_description or False
+    return current
+
+
 def _format_po_bullet_summary(heading: str, grouped_entries: dict) -> Markup:
     rows = []
     for order, line_items in grouped_entries.items():
@@ -271,6 +294,9 @@ class PurchaseApprovalRequest(models.Model):
                 continue
             seller = row._get_seller_info()
             vendor = seller.partner_id
+            vendor_lang = vendor.lang or self.env.lang or "en_US"
+            creator_lang = row.create_uid.lang or self.env.lang or "en_US"
+            line_name = _rfq_line_name(row, vendor_lang, creator_lang)
             company = row.company_id or self.company_id or self.env.company
             po_env = PoModel.with_company(company)
             pol_env = PolModel.with_company(company)
@@ -290,8 +316,11 @@ class PurchaseApprovalRequest(models.Model):
                 row.quantity, target_uom, rounding_method="HALF-UP"
             )
             existing_pol = target_po.order_line.filtered(
-                lambda line, p=row.product_id, u=target_uom: (
-                    not line.display_type and line.product_id == p and line.uom_id == u
+                lambda line, p=row.product_id, u=target_uom, n=line_name: (
+                    not line.display_type
+                    and line.product_id == p
+                    and line.uom_id == u
+                    and (line.name or "") == (n or "")
                 )
             )[:1]
 
@@ -314,6 +343,7 @@ class PurchaseApprovalRequest(models.Model):
                 )
                 if seller.price and not pol_vals.get("price_unit"):
                     pol_vals["price_unit"] = seller.price
+                pol_vals["name"] = line_name or ""
                 linked_pol = pol_env.create(pol_vals)
 
             row.sudo().write({"purchase_order_line_id": linked_pol.id, "seller_id": seller.id})

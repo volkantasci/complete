@@ -5,7 +5,7 @@ from datetime import datetime
 
 from dateutil.relativedelta import relativedelta
 from odoo import Command, _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import SQL, str2bool
 from odoo.tools.safe_eval import safe_eval
 
@@ -241,19 +241,33 @@ class DmModel(models.Model):
         join_sql = SQL()
         if field.type == "many2one":
             comodel = self.env[field.comodel_name]
-            rec_name = comodel._rec_name or "id"
-            rel_field = comodel._fields.get(rec_name)
-            if not rel_field or not rel_field.store:
-                return []
-            rel_alias = f"__dm_rel_{rule.id}"
-            join_sql = SQL(
-                "INNER JOIN %(rel_tbl)s AS %(rel_alias)s ON %(rel_alias)s.id = %(base)s.%(col)s",
-                rel_tbl=SQL.identifier(comodel._table),
-                rel_alias=SQL.identifier(rel_alias),
-                base=SQL.identifier(alias),
-                col=SQL.identifier(fname),
-            )
-            val_sql = comodel._field_to_sql(rel_alias, rec_name)
+            rel_field = comodel._fields.get(comodel._rec_name)
+            if rel_field and rel_field.store:
+                try:
+                    rel_alias = f"__dm_rel_{rule.id}"
+                    rel_sql = comodel._field_to_sql(rel_alias, rel_field.name)
+                except (
+                    AccessError,
+                    AttributeError,
+                    KeyError,
+                    TypeError,
+                    ValueError,
+                ):
+                    rel_sql = None
+            else:
+                rel_sql = None
+            if rel_sql is not None:
+                join_sql = SQL(
+                    "INNER JOIN %(rel_tbl)s AS %(rel_alias)s "
+                    "ON %(rel_alias)s.id = %(base)s.%(col)s",
+                    rel_tbl=SQL.identifier(comodel._table),
+                    rel_alias=SQL.identifier(rel_alias),
+                    base=SQL.identifier(alias),
+                    col=SQL.identifier(fname),
+                )
+                val_sql = rel_sql
+            else:
+                val_sql = target._field_to_sql(alias, fname, query)
         else:
             val_sql = target._field_to_sql(alias, fname, query)
 
