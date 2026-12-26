@@ -220,10 +220,15 @@ class DmGroup(models.Model):
         master_row._merge_additional_models(destination, sources)
         master_row._merge_mail_followers(destination, sources)
         _merge_company_dependent_jsonb(self.env, destination, sources)
+        self._recompute_stored_computed_fields(destination)
+
+    @api.model
+    def _recompute_stored_computed_fields(self, destination):
+        """Invalidate cache and queue every stored computed field for recompute."""
         self.env.invalidate_all()
-        stored_computed = [f for f in destination._fields.values() if f.store and f.compute]
-        for fld in stored_computed:
-            self.env.add_to_compute(fld, destination)
+        for fld in destination._fields.values():
+            if fld.store and fld.compute:
+                self.env.add_to_compute(fld, destination)
         self.env.flush_all()
 
     def merge_records(self, records=None):

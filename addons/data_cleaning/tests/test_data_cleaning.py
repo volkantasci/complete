@@ -682,3 +682,155 @@ class TestDataCleaningSuite(TransactionCase):
                     self.env["maintenance.request"]._fields["worksheet_template_id"].comodel_name,
                     "worksheet.template",
                 )
+    def test_a14_many2one_rule_without_usable_display_name(self):
+        """A14: M2O dedup falls back to related identity with no display name."""
+        Partner = self.env["res.partner"]
+        IndustryClass = type(self.env["res.partner.industry"])
+        orig_industry_rec_name = IndustryClass._rec_name
+        ind_a = self.env["res.partner.industry"].create({"name": "DN-Industry"})
+        ind_b = self.env["res.partner.industry"].create({"name": "DN-Other"})
+        p1 = Partner.create({"name": "DN-Alpha", "industry_id": ind_a.id})
+        p2 = Partner.create({"name": "DN-Beta", "industry_id": ind_a.id})
+        p3 = Partner.create({"name": "DN-Gamma", "industry_id": ind_b.id})
+        p4 = Partner.create({"name": "DN-Empty"})
+        try:
+            # A related model whose display-name field is not a stored SQL column.
+            IndustryClass._rec_name = "display_name"
+            cfg = self.env["data_merge.model"].create(
+                {
+                    "name": "Test M2O Non-Stored Display Name",
+                    "res_model_id": self.im_partner.id,
+                    "domain": f"[('id', 'in', {[p1.id, p2.id, p3.id, p4.id]})]",
+                    "similarity_threshold": 0,
+                    "rule_ids": [
+                        Command.create(
+                            {
+                                "field_id": self._field("res.partner", "industry_id").id,
+                                "match_mode": "exact",
+                            }
+                        )
+                    ],
+                }
+            )
+            cfg.find_duplicates()
+            groups = self.env["data_merge.group"].search([("model_id", "=", cfg.id)])
+            self.assertEqual(len(groups), 1)
+            self.assertEqual(set(groups.record_ids.mapped("res_id")), {p1.id, p2.id})
+            self.assertNotIn(p3.id, groups.record_ids.mapped("res_id"))
+            self.assertNotIn(p4.id, groups.record_ids.mapped("res_id"))
+
+            # A related model with no display-name field at all.
+            IndustryClass._rec_name = None
+            cfg2 = self.env["data_merge.model"].create(
+                {
+                    "name": "Test M2O Missing Display Name",
+                    "res_model_id": self.im_partner.id,
+                    "domain": f"[('id', 'in', {[p1.id, p2.id, p3.id, p4.id]})]",
+                    "similarity_threshold": 0,
+                    "rule_ids": [
+                        Command.create(
+                            {
+                                "field_id": self._field("res.partner", "industry_id").id,
+                                "match_mode": "exact",
+                            }
+                        )
+                    ],
+                }
+            )
+            cfg2.find_duplicates()
+            groups2 = self.env["data_merge.group"].search([("model_id", "=", cfg2.id)])
+            self.assertEqual(len(groups2), 1)
+            self.assertEqual(set(groups2.record_ids.mapped("res_id")), {p1.id, p2.id})
+
+            # A stored display-name column keeps matching by display name.
+            IndustryClass._rec_name = orig_industry_rec_name
+            ind_c1 = self.env["res.partner.industry"].create({"name": "DN-Same Label"})
+            ind_c2 = self.env["res.partner.industry"].create({"name": "DN-Same Label"})
+            q1 = Partner.create({"name": "DN-Q1", "industry_id": ind_c1.id})
+            q2 = Partner.create({"name": "DN-Q2", "industry_id": ind_c2.id})
+            cfg3 = self.env["data_merge.model"].create(
+                {
+                    "name": "Test M2O Stored Display Name",
+                    "res_model_id": self.im_partner.id,
+                    "domain": f"[('id', 'in', {[q1.id, q2.id]})]",
+                    "similarity_threshold": 0,
+                    "rule_ids": [
+                        Command.create(
+                            {
+                                "field_id": self._field("res.partner", "industry_id").id,
+                                "match_mode": "exact",
+                            }
+                        )
+                    ],
+                }
+            )
+            cfg3.find_duplicates()
+            groups3 = self.env["data_merge.group"].search([("model_id", "=", cfg3.id)])
+            self.assertEqual(len(groups3), 1)
+            self.assertEqual(set(groups3.record_ids.mapped("res_id")), {q1.id, q2.id})
+        finally:
+            IndustryClass._rec_name = orig_industry_rec_name
+
+    def test_a15_merge_recomputes_stored_computed_master_field(self):
+        """A15: stored computed master totals reflect re-pointed one2many rows."""
+        if "purchase.order" not in self.env:
+            self.skipTest(
+                "purchase.order provides a stored computed one2many total; "
+                "it is available through the approvals_purchase module."
+            )
+        vendor = self.env["res.partner"].create({"name": "Merge Vendor A15"})
+        product = self.env["product.product"].create({
+            "name": "Merge Widget A15",
+            "purchase_ok": True,
+        })
+        po_master = self.env["purchase.order"].create({
+            "partner_id": vendor.id,
+            "company_id": self.company_a.id,
+        })
+        po_source = self.env["purchase.order"].create({
+            "partner_id": vendor.id,
+            "company_id": self.company_a.id,
+        })
+        line_master = self.env["purchase.order.line"].create({
+            "order_id": po_master.id,
+            "product_id": product.id,
+            "product_qty": 1.0,
+            "price_unit": 100.0,
+        })
+        line_source = self.env["purchase.order.line"].create({
+            "order_id": po_source.id,
+            "product_id": product.id,
+            "product_qty": 2.0,
+            "price_unit": 100.0,
+        })
+        self.assertEqual(po_master.amount_untaxed, 100.0)
+        self.assertEqual(po_source.amount_untaxed, 200.0)
+        po_source.button_cancel()
+        self.env.flush_all()
+        po_master.invalidate_recordset()
+        self.assertEqual(po_master.amount_untaxed, 100.0)
+        cfg = self.env["data_merge.model"].create({
+            "name": "Test Generic Recompute A15",
+            "res_model_id": self.env["ir.model"]._get("purchase.order").id,
+            "removal_mode": "delete",
+        })
+        grp = self.env["data_merge.group"].create({"model_id": cfg.id})
+        self.env["data_merge.record"].create([
+            {"group_id": grp.id, "res_id": po_master.id, "is_master": True},
+            {"group_id": grp.id, "res_id": po_source.id},
+        ])
+        outcome = grp.merge_records()
+        self.assertEqual(outcome["records_merged"], 1)
+        self.assertFalse(po_source.exists())
+        self.assertEqual(line_master.order_id, po_master)
+        self.assertEqual(line_source.order_id, po_master)
+        self.assertEqual(len(po_master.order_line), 2)
+        # The stored computed total includes the re-pointed source line at once.
+        self.assertEqual(po_master.amount_untaxed, 300.0)
+        self.env.flush_all()
+        po_master.invalidate_recordset()
+        self.assertEqual(po_master.amount_untaxed, 300.0)
+        self.env.cr.execute(
+            "SELECT amount_untaxed FROM purchase_order WHERE id = %s", (po_master.id,)
+        )
+        self.assertEqual(self.env.cr.fetchone()[0], 300.0)

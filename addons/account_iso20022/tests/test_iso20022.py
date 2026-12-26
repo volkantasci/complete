@@ -36,7 +36,14 @@ class TestIso20022(TransactionCase):
             "iso20022_orgid_issr": "BCE-KBO",
         })
         cls.partner = cls.company.partner_id
-        cls.partner.write({"name": "Test Debtor Partner"})
+        cls.partner.write({
+            "name": "Test Debtor Partner",
+            "street": "Kerkstraat 12",
+            "street2": "Bus 3",
+            "zip": "1000",
+            "city": "Brussels",
+            "country_id": cls.env.ref("base.be").id,
+        })
         eur = cls.env.ref("base.EUR")
         eur.active = True
         cls.journal = cls.env["account.journal"].create({
@@ -70,6 +77,7 @@ class TestIso20022(TransactionCase):
             "city": "Brussels",
             "country_id": cls.env.ref("base.be").id,
             "street": "Rue de la Loi 1",
+            "street2": "Box 2",
             "zip": "1000",
         })
         cls.creditor_bank = cls.env["res.partner.bank"].create({
@@ -230,16 +238,23 @@ class TestIso20022(TransactionCase):
         self.assertEqual(cdtr_agt.text, "AGFRFRRF")
         cdtr_iban = root.find(".//d:CdtTrfTxInf/d:CdtrAcct/d:Id/d:IBAN", ns)
         self.assertEqual(cdtr_iban.text, "FR7630006000011234567890189")
-        # Structured postal address: StrtNm/BldgNb/PstCd/TwnNm/Ctry and
-        # ZERO AdrLine anywhere in the document.
+        # The generic iso20022 method uses the shared address builder:
+        # PstCd, TwnNm, Ctry and one AdrLine joining street and street2.
         pstl = root.find(".//d:CdtTrfTxInf/d:Cdtr/d:PstlAdr", ns)
         self.assertIsNotNone(pstl)
-        self.assertEqual(pstl.find("d:StrtNm", ns).text, "Rue de la Loi")
-        self.assertEqual(pstl.find("d:BldgNb", ns).text, "1")
+        self.assertEqual([c.tag.split("}")[-1] for c in pstl],
+                         ["PstCd", "TwnNm", "Ctry", "AdrLine"])
         self.assertEqual(pstl.find("d:PstCd", ns).text, "1000")
         self.assertEqual(pstl.find("d:TwnNm", ns).text, "Brussels")
         self.assertEqual(pstl.find("d:Ctry", ns).text, "BE")
-        self.assertFalse(root.findall(".//d:AdrLine", ns))
+        self.assertEqual(
+            pstl.find("d:AdrLine", ns).text, "Rue de la Loi 1, Box 2"
+        )
+        dbtr_pstl = root.find(".//d:PmtInf/d:Dbtr/d:PstlAdr", ns)
+        self.assertEqual([c.tag.split("}")[-1] for c in dbtr_pstl],
+                         ["PstCd", "TwnNm", "Ctry", "AdrLine"])
+        self.assertEqual(dbtr_pstl.find("d:TwnNm", ns).text, "Brussels")
+        self.assertFalse(root.findall(".//d:StrtNm", ns))
         # UUID4 UETR for the generic iso20022 method.
         uetr = root.findall(".//d:UETR", ns)
         self.assertTrue(uetr)
@@ -275,11 +290,22 @@ class TestIso20022(TransactionCase):
         reqd = root.find(".//d:PmtInf/d:ReqdExctnDt", ns)
         self.assertTrue(reqd.text and reqd.text.count("-") == 2)
         self.assertFalse(reqd.findall("d:Dt", ns))
-        # Unstructured AdrLine only (NO StrtNm) for the .03 flavour.
+        # Generic address builder: PstCd, TwnNm, Ctry and one AdrLine
+        # joining street and street2 (NO StrtNm, NO postal-code/town line).
         pstl = root.find(".//d:CdtTrfTxInf/d:Cdtr/d:PstlAdr", ns)
         self.assertIsNotNone(pstl)
-        self.assertTrue(pstl.findall("d:AdrLine", ns))
+        self.assertEqual([child.tag.split("}")[-1] for child in pstl],
+                         ["PstCd", "TwnNm", "Ctry", "AdrLine"])
+        self.assertEqual(pstl.find("d:PstCd", ns).text, "1000")
+        self.assertEqual(pstl.find("d:TwnNm", ns).text, "Brussels")
+        self.assertEqual(pstl.find("d:Ctry", ns).text, "BE")
+        self.assertEqual(pstl.find("d:AdrLine", ns).text, "Rue de la Loi 1, Box 2")
         self.assertFalse(pstl.findall("d:StrtNm", ns))
+        dbtr_pstl = root.find(".//d:PmtInf/d:Dbtr/d:PstlAdr", ns)
+        self.assertIsNotNone(dbtr_pstl)
+        self.assertEqual(
+            dbtr_pstl.find("d:AdrLine", ns).text, "Kerkstraat 12, Bus 3"
+        )
         self.journal.validate_iso20022_xml(
             xml_bytes, "sepa_ct", "pain.001.001.03.de")
         # German NOTPROVIDED fallback when the creditor BIC is absent.
@@ -372,11 +398,12 @@ class TestIso20022(TransactionCase):
         self.assertEqual(cdtr.find("d:Nm", ns).text, "Benediction")
         pstl = cdtr.find("d:PstlAdr", ns)
         self.assertIsNotNone(pstl)
-        self.assertEqual(pstl.find("d:StrtNm", ns).text, "Meir")
-        self.assertEqual(pstl.find("d:BldgNb", ns).text, "66")
+        self.assertEqual([c.tag.split("}")[-1] for c in pstl],
+                         ["PstCd", "TwnNm", "Ctry", "AdrLine"])
         self.assertEqual(pstl.find("d:PstCd", ns).text, "2000")
         self.assertEqual(pstl.find("d:TwnNm", ns).text, "Antwerp")
         self.assertEqual(pstl.find("d:Ctry", ns).text, "BE")
+        self.assertEqual(pstl.find("d:AdrLine", ns).text, "Meir 66")
         # The payment is still credited on the bank account IBAN.
         iban = root.find(".//d:CdtTrfTxInf/d:CdtrAcct/d:Id/d:IBAN", ns)
         self.assertEqual(iban.text, "FR7630006000011234567890189")
@@ -795,3 +822,267 @@ class TestIso20022(TransactionCase):
         self.assertEqual(sepa_payment.available_iso20022_priority,
                          ["NORM", "HIGH"])
         self.assertEqual(sepa_payment.iso20022_charge_bearer, "SLEV")
+
+    # ------------------------------------------------------------------
+    # A5 / A6 — shared postal address builder and Swedish city rule
+    # ------------------------------------------------------------------
+    def test_a5_generic_address_elements_limits_and_sanitization(self):
+        # Generic ISO 20022 (pain version 09) uses the shared address builder.
+        xml_generic = self.journal.create_iso20022_credit_transfer(
+            self._create_payment(self.generic_method_line), "iso20022",
+        )
+        root_generic = etree.fromstring(xml_generic)
+        ns09 = {"d": NS_09}
+        cdtr_generic = root_generic.find(
+            ".//d:CdtTrfTxInf/d:Cdtr/d:PstlAdr", ns09)
+        self.assertEqual([c.tag.split("}")[-1] for c in cdtr_generic],
+                         ["PstCd", "TwnNm", "Ctry", "AdrLine"])
+        self.assertEqual(cdtr_generic.find("d:PstCd", ns09).text, "1000")
+        self.assertEqual(cdtr_generic.find("d:TwnNm", ns09).text, "Brussels")
+        self.assertEqual(cdtr_generic.find("d:Ctry", ns09).text, "BE")
+        self.assertEqual(
+            cdtr_generic.find("d:AdrLine", ns09).text,
+            "Rue de la Loi 1, Box 2",
+        )
+        dbtr_generic = root_generic.find(
+            ".//d:PmtInf/d:Dbtr/d:PstlAdr", ns09)
+        self.assertEqual([c.tag.split("}")[-1] for c in dbtr_generic],
+                         ["PstCd", "TwnNm", "Ctry", "AdrLine"])
+        self.assertEqual(dbtr_generic.find("d:TwnNm", ns09).text, "Brussels")
+        self.assertEqual(
+            dbtr_generic.find("d:AdrLine", ns09).text,
+            "Kerkstraat 12, Bus 3",
+        )
+        self.assertFalse(root_generic.findall(".//d:StrtNm", ns09))
+        self.journal.validate_iso20022_xml(
+            xml_generic, "iso20022", "pain.001.001.09")
+
+        # SEPA CT pain version 09 keeps its dedicated structured elements.
+        xml_sepa09 = self.journal.create_iso20022_credit_transfer(
+            self._create_payment(self.sepa_ct_method_line), "sepa_ct",
+        )
+        root_sepa09 = etree.fromstring(xml_sepa09)
+        pstl_sepa09 = root_sepa09.find(
+            ".//d:CdtTrfTxInf/d:Cdtr/d:PstlAdr", ns09)
+        self.assertEqual([c.tag.split("}")[-1] for c in pstl_sepa09],
+                         ["StrtNm", "BldgNb", "PstCd", "TwnNm", "Ctry"])
+        self.assertEqual(pstl_sepa09.find("d:StrtNm", ns09).text, "Rue de la Loi")
+        self.assertEqual(pstl_sepa09.find("d:BldgNb", ns09).text, "1")
+        self.assertEqual(pstl_sepa09.find("d:PstCd", ns09).text, "1000")
+        self.assertEqual(pstl_sepa09.find("d:TwnNm", ns09).text, "Brussels")
+        self.assertEqual(pstl_sepa09.find("d:Ctry", ns09).text, "BE")
+        self.assertFalse(root_sepa09.findall(".//d:AdrLine", ns09))
+        self.journal.validate_iso20022_xml(xml_sepa09, "sepa_ct")
+
+        # Pain version 03 shared builder: limits apply before sanitisation.
+        self.creditor.write({
+            "zip": "12345678901234567890",
+            "city": "Ä" * 40,
+            "street": "Å" * 40,
+            "street2": "ß",
+        })
+        self.partner.write({"zip": False})
+        line_03 = self.env["account.payment.method.line"].create({
+            "payment_method_id": self.env.ref(
+                "account_iso20022.account_payment_method_sepa_ct").id,
+            "journal_id": self.journal.id,
+        })
+        line_03.sepa_pain_version = "pain.001.001.03"
+        xml_bytes = self.journal.create_iso20022_credit_transfer(
+            self._create_payment(line_03), "sepa_ct",
+        )
+        root = etree.fromstring(xml_bytes)
+        ns = {"d": NS_03}
+        pstl = root.find(".//d:CdtTrfTxInf/d:Cdtr/d:PstlAdr", ns)
+        self.assertEqual([c.tag.split("}")[-1] for c in pstl],
+                         ["PstCd", "TwnNm", "Ctry", "AdrLine"])
+        # First 16 source zip characters, then EPC sanitisation.
+        self.assertEqual(pstl.find("d:PstCd", ns).text, "1234567890123456")
+        # 35 source city characters, transliterated: 35 "Ae" pairs = 70.
+        self.assertEqual(pstl.find("d:TwnNm", ns).text, "Ae" * 35)
+        self.assertGreater(len(pstl.find("d:TwnNm", ns).text), 35)
+        self.assertEqual(pstl.find("d:Ctry", ns).text, "BE")
+        # 70 joined source chars, then transliteration (expands beyond 70).
+        street_line = pstl.find("d:AdrLine", ns).text
+        self.assertEqual(street_line, "Aa" * 40 + ", ss")
+        self.assertGreater(len(street_line), 70)
+        # The sources were capped before sanitisation; the expanded result is
+        # emitted as-is (so it can exceed the schema limit for that value).
+        # An empty postal code omits only PstCd on the debtor block.
+        dbtr_pstl = root.find(".//d:PmtInf/d:Dbtr/d:PstlAdr", ns)
+        self.assertEqual([c.tag.split("}")[-1] for c in dbtr_pstl],
+                         ["TwnNm", "Ctry", "AdrLine"])
+        self.assertEqual(dbtr_pstl.find("d:TwnNm", ns).text, "Brussels")
+
+    def test_a6_swedish_city_requirement_and_graceful_skip(self):
+        sek = self.env.ref("base.SEK")
+        sek.active = True
+        se_journal = self.env["account.journal"].create({
+            "name": "SE Bank Journal",
+            "type": "bank",
+            "code": "SEBNK",
+            "currency_id": sek.id,
+            "bank_account_id": self.env["res.partner.bank"].create({
+                "account_number": "SE4550000000058398257466",
+                "partner_id": self.partner.id,
+                "bank_bic": "SEBDBEBB",
+                "company_id": self.company.id,
+            }).id,
+        })
+        se_pm = self.env.ref("account_iso20022.account_payment_method_iso20022_se")
+        se_line = self.env["account.payment.method.line"].create({
+            "payment_method_id": se_pm.id,
+            "journal_id": se_journal.id,
+        })
+        se_creditor_bank = self.env["res.partner.bank"].create({
+            "account_number": "SE3550000000054910000003",
+            "partner_id": self.creditor.id,
+            "bank_bic": "NDEASESS",
+            "company_id": self.company.id,
+        })
+        se_creditor = self.env["res.partner"].create({
+            "name": "Nordic Supplier AB",
+            "street": "Kungsgatan 5",
+            "street2": "Plan 2",
+            "zip": "111 22",
+            "city": "Stockholm",
+            "country_id": self.env.ref("base.se").id,
+        })
+        se_creditor_bank.partner_id = se_creditor
+
+        def _se_payment(creditor, bank):
+            return self.env["account.payment"].create({
+                "payment_type": "outbound",
+                "partner_type": "supplier",
+                "partner_id": creditor.id,
+                "partner_bank_id": bank.id,
+                "amount": 75.0,
+                "currency_id": sek.id,
+                "journal_id": se_journal.id,
+                "payment_method_line_id": se_line.id,
+                "date": date.today(),
+            })
+
+        ns = {"d": NS_09}
+        # Qualifying creditor and debtor both carry the structured A5 form.
+        self.partner.write({"country_id": self.env.ref("base.se").id, "city": " Göteborg "})
+        xml_ok = se_journal.create_iso20022_credit_transfer(
+            _se_payment(se_creditor, se_creditor_bank), "iso20022_se")
+        root_ok = etree.fromstring(xml_ok)
+        cdtr_pstl = root_ok.find(".//d:CdtTrfTxInf/d:Cdtr/d:PstlAdr", ns)
+        self.assertEqual([c.tag.split("}")[-1] for c in cdtr_pstl],
+                         ["PstCd", "TwnNm", "Ctry", "AdrLine"])
+        self.assertEqual(cdtr_pstl.find("d:PstCd", ns).text, "111 22")
+        self.assertEqual(cdtr_pstl.find("d:TwnNm", ns).text, "Stockholm")
+        self.assertEqual(cdtr_pstl.find("d:AdrLine", ns).text, "Kungsgatan 5, Plan 2")
+        dbtr_pstl = root_ok.find(".//d:PmtInf/d:Dbtr/d:PstlAdr", ns)
+        self.assertEqual(dbtr_pstl.find("d:TwnNm", ns).text, "Goeteborg")
+        se_journal.validate_iso20022_xml(xml_ok, "iso20022_se")
+
+        # Country without city: omit the party's address block, keep the file.
+        se_creditor.city = False
+        self.partner.city = "Goeteborg"
+        xml_no_city = se_journal.create_iso20022_credit_transfer(
+            _se_payment(se_creditor, se_creditor_bank), "iso20022_se")
+        root_no_city = etree.fromstring(xml_no_city)
+        self.assertIsNone(root_no_city.find(".//d:CdtTrfTxInf/d:Cdtr/d:PstlAdr", ns))
+        self.assertIsNotNone(root_no_city.find(".//d:PmtInf/d:Dbtr/d:PstlAdr", ns))
+        se_journal.validate_iso20022_xml(xml_no_city, "iso20022_se")
+
+        # Same graceful skip for a debtor country without a city.
+        self.partner.city = False
+        se_creditor.city = "Stockholm"
+        xml_no_dbtr_city = se_journal.create_iso20022_credit_transfer(
+            _se_payment(se_creditor, se_creditor_bank), "iso20022_se")
+        root_no_dbtr = etree.fromstring(xml_no_dbtr_city)
+        self.assertIsNone(root_no_dbtr.find(".//d:PmtInf/d:Dbtr/d:PstlAdr", ns))
+        self.assertIsNotNone(
+            root_no_dbtr.find(".//d:CdtTrfTxInf/d:Cdtr/d:PstlAdr", ns))
+        se_journal.validate_iso20022_xml(xml_no_dbtr_city, "iso20022_se")
+
+        # A party with no country keeps the shared missing-country error.
+        se_creditor.country_id = False
+        with self.assertRaisesRegex(UserError, "no country"):
+            se_journal.create_iso20022_credit_transfer(
+                _se_payment(se_creditor, se_creditor_bank), "iso20022_se")
+        se_creditor.country_id = self.env.ref("base.se").id
+        self.partner.country_id = False
+        with self.assertRaisesRegex(UserError, "no country"):
+            se_journal.create_iso20022_credit_transfer(
+                _se_payment(se_creditor, se_creditor_bank), "iso20022_se")
+        self.partner.country_id = self.env.ref("base.se").id
+
+    def test_a6_swedish_employee_address_precedence(self):
+        """A6: an employee address wins over the partner's own when qualifying."""
+        sek = self.env.ref("base.SEK")
+        sek.active = True
+        se_journal = self.env["account.journal"].create({
+            "name": "SE Employee Journal",
+            "type": "bank",
+            "code": "SEEMP",
+            "currency_id": sek.id,
+            "bank_account_id": self.env["res.partner.bank"].create({
+                "account_number": "SE4550000000058398257466",
+                "partner_id": self.partner.id,
+                "bank_bic": "SEBDBEBB",
+                "company_id": self.company.id,
+            }).id,
+        })
+        se_line = self.env["account.payment.method.line"].create({
+            "payment_method_id": self.env.ref(
+                "account_iso20022.account_payment_method_iso20022_se").id,
+            "journal_id": se_journal.id,
+        })
+        employee_contact = self.env["res.partner"].create({
+            "name": "Swedish Employee Supplier",
+            "street": "Office Road 1",
+            "zip": "111 11",
+            "city": "Stockholm",
+            "country_id": self.env.ref("base.se").id,
+        })
+        contact_bank = self.env["res.partner.bank"].create({
+            "account_number": "SE3550000000054910000003",
+            "partner_id": employee_contact.id,
+            "bank_bic": "NDEASESS",
+            "company_id": self.company.id,
+        })
+        PartnerModel = type(self.env["res.partner"])
+        original_get_all_addr = PartnerModel._get_all_addr
+
+        def _with_employee_home(partner):
+            if partner.id == employee_contact.id:
+                return [{
+                    "contact_type": "employee",
+                    "street": "Home Lane 9",
+                    "street2": False,
+                    "zip": "999 99",
+                    "city": "Umeå",
+                    "country": "SE",
+                }] + original_get_all_addr(partner)
+            return original_get_all_addr(partner)
+
+        PartnerModel._get_all_addr = _with_employee_home
+        try:
+            payment = self.env["account.payment"].create({
+                "payment_type": "outbound",
+                "partner_type": "supplier",
+                "partner_id": employee_contact.id,
+                "partner_bank_id": contact_bank.id,
+                "amount": 25.0,
+                "currency_id": sek.id,
+                "journal_id": se_journal.id,
+                "payment_method_line_id": se_line.id,
+                "date": date.today(),
+            })
+            xml_bytes = se_journal.create_iso20022_credit_transfer(
+                payment, "iso20022_se")
+        finally:
+            PartnerModel._get_all_addr = original_get_all_addr
+        root = etree.fromstring(xml_bytes)
+        ns = {"d": NS_09}
+        cdtr_pstl = root.find(".//d:CdtTrfTxInf/d:Cdtr/d:PstlAdr", ns)
+        self.assertIsNotNone(cdtr_pstl)
+        self.assertEqual(cdtr_pstl.find("d:PstCd", ns).text, "999 99")
+        self.assertEqual(cdtr_pstl.find("d:TwnNm", ns).text, "Umeaa")
+        self.assertEqual(cdtr_pstl.find("d:AdrLine", ns).text, "Home Lane 9")
+        se_journal.validate_iso20022_xml(xml_bytes, "iso20022_se")

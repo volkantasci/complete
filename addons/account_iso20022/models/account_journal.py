@@ -378,7 +378,7 @@ class CompleteIso20022Journal(models.Model):
             partner.name or company.name, 70
         )
         # XSD order inside PartyIdentification: Nm, PstlAdr, Id.
-        self._get_PstlAdr(Dbtr, partner, pain09)
+        self._get_PstlAdr(Dbtr, partner, pain09, code)
         if code == "iso20022_ch":
             # Swiss profile: the debtor is identified by its account only.
             return Dbtr
@@ -501,7 +501,7 @@ class CompleteIso20022Journal(models.Model):
         etree.SubElement(Cdtr, "Nm").text = epc_sanitize_text(
             creditor_partner.name or "", 70
         )
-        self._get_PstlAdr(Cdtr, creditor_partner, pain09)
+        self._get_PstlAdr(Cdtr, creditor_partner, pain09, code)
         CdtrAcct = etree.SubElement(tx_inf, "CdtrAcct")
         self._get_CdtrAcct(CdtrAcct, bank_account, pain09)
         self._get_RmtInf(tx_inf, payment, code)
@@ -683,47 +683,164 @@ class CompleteIso20022Journal(models.Model):
         return code if len(code) == 2 else ""
 
     @api.model
-    def _get_PstlAdr(self, parent, partner, pain09: bool = True):
+    def _normalise_country_code(self, code) -> str:
+        code = (code or "").upper()
+        if code == "XI":
+            # Northern Ireland is reported as GB in ISO 20022.
+            return "GB"
+        return code if len(code) == 2 else ""
+
+    @api.model
+    def _get_address_candidates(self, partner) -> list:
+        """Return address dictionaries for a partner, employee address first."""
+        partner.ensure_one()
+        get_all_addr = getattr(partner, "_get_all_addr", None)
+        if callable(get_all_addr):
+            candidates = get_all_addr()
+            if isinstance(candidates, list) and candidates:
+                return candidates
+        return [{
+            "street": partner.street,
+            "street2": partner.street2,
+            "zip": partner.zip,
+            "city": partner.city,
+            "country": partner.country_id.code,
+        }]
+
+    @api.model
+    def _raise_missing_country_error(self, partner) -> None:
+        label = partner.display_name or partner.name or ""
+        if partner.is_company:
+            message = _(
+                "The company partner '%(partner)s' has no country configured. "
+                "Set a country on the company address before generating "
+                "ISO 20022 files.",
+                partner=label,
+            )
+        else:
+            message = _(
+                "The individual employee contact '%(partner)s' has no country "
+                "configured. Set a country on the contact or employee address "
+                "before generating ISO 20022 files.",
+                partner=label,
+            )
+        raise UserError(message)
+
+    @api.model
+    def _resolve_postal_address(self, partner, payment_method_code):
+        """Return the address dictionary that qualifies for the method.
+
+        Swedish payments require both country and city; when no address
+        qualifies, None is returned and the caller omits the block. A Swedish
+        party with no country configured raises the missing-country error,
+        while the other payment methods keep the baseline lookup behaviour.
+        """
+        candidates = self._get_address_candidates(partner)
+        with_country = [
+            address
+            for address in candidates
+            if self._normalise_country_code(address.get("country"))
+        ]
+        if payment_method_code == "iso20022_se":
+            for address in with_country:
+                if address.get("city"):
+                    return address
+            if not with_country:
+                self._raise_missing_country_error(partner)
+            return None
+        # Other methods keep the baseline lookup behaviour: prefer an address
+        # with both country and city, then a country-bearing address, then any
+        # address with a city, then the first available address.
+        for address in with_country:
+            if address.get("city"):
+                return address
+        if with_country:
+            return with_country[0]
+        for address in candidates:
+            if address.get("city"):
+                return address
+        return candidates[0]
+
+    @api.model
+    def _get_PstlAdr(
+        self, parent, partner, pain09: bool = True,
+        payment_method_code: str | None = None,
+    ):
+        chosen = self._resolve_postal_address(partner, payment_method_code)
+        if chosen is None:
+            return None
         PstlAdr = etree.SubElement(parent, "PstlAdr")
-        self.get_postal_address(PstlAdr, partner, pain09)
+        if pain09 and payment_method_code == "sepa_ct":
+            self._fill_structured_postal_address(PstlAdr, chosen)
+        else:
+            self._fill_generic_postal_address(PstlAdr, chosen)
         if not len(PstlAdr):
             parent.remove(PstlAdr)
             return None
         return PstlAdr
 
     @api.model
-    def get_postal_address(self, PstlAdr, partner, pain09: bool = True):
-        if pain09:
-            # Structured address only: StrtNm, BldgNb, PstCd, TwnNm, Ctry.
-            street, number = split_street_and_number(partner.street or "")
-            if street:
-                etree.SubElement(PstlAdr, "StrtNm").text = street
-            if number:
-                etree.SubElement(PstlAdr, "BldgNb").text = number
-            if partner.zip:
-                etree.SubElement(PstlAdr, "PstCd").text = partner.zip[:16]
-            if partner.city:
-                etree.SubElement(PstlAdr, "TwnNm").text = epc_sanitize_text(
-                    partner.city, 35
-                )
-            country = self._get_country_code(partner)
-            if country:
-                etree.SubElement(PstlAdr, "Ctry").text = country
-            return
-        # Unstructured address: Ctry then 1 or 2 free address lines.
-        country = self._get_country_code(partner)
+    def get_postal_address(
+        self, PstlAdr, partner, pain09: bool = True,
+        payment_method_code: str | None = None,
+    ):
+        """Write the resolved postal address elements into an existing block."""
+        chosen = self._resolve_postal_address(partner, payment_method_code)
+        if chosen is None:
+            return None
+        if pain09 and payment_method_code == "sepa_ct":
+            self._fill_structured_postal_address(PstlAdr, chosen)
+        else:
+            self._fill_generic_postal_address(PstlAdr, chosen)
+        return PstlAdr if len(PstlAdr) else None
+
+    @api.model
+    def _fill_generic_postal_address(self, PstlAdr, address: dict) -> None:
+        """Emit the shared postal-address elements in ISO 20022 order.
+
+        Source lengths are capped before the EPC sanitiser runs, so the
+        emitted string can be longer when transliteration expands letters.
+        """
+        zip_code = (address.get("zip") or "")[:16]
+        if zip_code:
+            sanitized = epc_sanitize_text(zip_code)
+            if sanitized:
+                etree.SubElement(PstlAdr, "PstCd").text = sanitized
+        town = (address.get("city") or "")[:35]
+        if town:
+            sanitized = epc_sanitize_text(town)
+            if sanitized:
+                etree.SubElement(PstlAdr, "TwnNm").text = sanitized
+        country = self._normalise_country_code(address.get("country"))
         if country:
             etree.SubElement(PstlAdr, "Ctry").text = country
-        lines = []
-        street = epc_sanitize_text(partner.street or "", 70)
+        street_parts = [
+            part
+            for part in (address.get("street"), address.get("street2"))
+            if part
+        ]
+        if street_parts:
+            line = epc_sanitize_text(", ".join(street_parts)[:70])
+            if line:
+                etree.SubElement(PstlAdr, "AdrLine").text = line
+
+    @api.model
+    def _fill_structured_postal_address(self, PstlAdr, address: dict) -> None:
+        """Emit the dedicated pain version 09 structured address elements."""
+        street, number = split_street_and_number(address.get("street") or "")
         if street:
-            lines.append(street)
-        city_line = " ".join(part for part in (partner.zip, partner.city) if part)
-        if city_line:
-            lines.append(epc_sanitize_text(city_line, 70))
-        for line in lines[:2]:
-            if line.strip():
-                etree.SubElement(PstlAdr, "AdrLine").text = line.strip()[:70]
+            etree.SubElement(PstlAdr, "StrtNm").text = street
+        if number:
+            etree.SubElement(PstlAdr, "BldgNb").text = number
+        zip_code = (address.get("zip") or "")[:16]
+        if zip_code:
+            etree.SubElement(PstlAdr, "PstCd").text = zip_code
+        town = (address.get("city") or "")[:35]
+        if town:
+            etree.SubElement(PstlAdr, "TwnNm").text = epc_sanitize_text(town)
+        country = self._normalise_country_code(address.get("country"))
+        if country:
+            etree.SubElement(PstlAdr, "Ctry").text = country
 
     @api.model
     def _get_cleaned_bic_code(self, bic: str | bool) -> str:

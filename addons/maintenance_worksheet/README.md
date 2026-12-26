@@ -6,7 +6,7 @@ Clean-room Odoo 20.0 AGPL-3 module adding property-based worksheet templates, a 
 
 - Adds **Maintenance -> Configuration -> Worksheet Templates** for Equipment Managers.
 - Adds `worksheet_template_id` and `worksheet_properties` to `maintenance.request`, showing the **Worksheet** tab first whenever a template is selected.
-- Provides `maintenance_worksheet.maintenance_request_report` backed by `report.maintenance_worksheet.maintenance_worksheet` reusing `worksheet.worksheet_template_properties_display`.
+- Provides `maintenance_worksheet.maintenance_request_report` backed by `report.maintenance_worksheet.maintenance_worksheet` reusing `worksheet.worksheet_template_properties_display`. The report checks read access on the current user before rendering (raising the standard access error for users such as portal users), then continues with elevated access for related worksheet data.
 
 ## Screenshots
 

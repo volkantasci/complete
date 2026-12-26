@@ -9,7 +9,10 @@ class MaintWsReport(models.AbstractModel):
 
     @api.model
     def _get_report_values(self, docids, data=None):
-        requests = self.env["maintenance.request"].browse(docids)
+        Requests = self.env["maintenance.request"]
+        requests = Requests.browse(docids)
+        requests.check_access("read")
+        requests = Requests.sudo().browse(docids)
         return {
             "doc_ids": docids,
             "doc_model": "maintenance.request",

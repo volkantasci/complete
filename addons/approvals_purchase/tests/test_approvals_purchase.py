@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import Command
+from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -163,7 +163,7 @@ class TestApprovalsPurchase(TransactionCase):
             [
                 {
                     "product_id": self.prod_unit.id,
-                    "description": "More Keyboards",
+                    "description": "Keyboards",
                     "quantity": 3.0,
                     "product_uom_id": self.uom_unit.id,
                 }
@@ -199,3 +199,173 @@ class TestApprovalsPurchase(TransactionCase):
             .with_context(unset_res_partner_category_id=True)
             ._default_category()
         )
+
+    # ------------------------------------------------------------------
+    # A16 / A17 — RFQ line descriptions and name-aware consolidation
+    # ------------------------------------------------------------------
+    def _setup_language_product(self):
+        self.env["res.lang"]._activate_lang("fr_FR")
+        product = self.env["product.product"].create({
+            "name": "Bilingual Desk Lamp A16",
+            "purchase_ok": True,
+            "uom_id": self.uom_unit.id,
+        })
+        product.with_context(lang="en_US").description_purchase = "English purchase text"
+        product.with_context(lang="fr_FR").description_purchase = "Texte achat francais"
+        self.env["product.supplierinfo"].create({
+            "partner_id": self.vendor_a.id,
+            "product_tmpl_id": product.product_tmpl_id.id,
+            "min_qty": 1.0,
+            "price": 42.0,
+            "company_id": self.company.id,
+        })
+        requester = self.env["res.users"].create({
+            "name": "English Requester A16",
+            "login": "approvals_requester_en_a16",
+            "email": "requester_a16@example.com",
+            "lang": "en_US",
+            "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+        })
+        french_buyer = self.env["res.users"].create({
+            "name": "French Buyer A16",
+            "login": "approvals_buyer_fr_a16",
+            "email": "buyer_a16@example.com",
+            "lang": "fr_FR",
+            "group_ids": [
+                Command.set([
+                    self.env.ref("base.group_user").id,
+                    self.env.ref("purchase.group_purchase_user").id,
+                    self.env.ref("approvals.group_approval_user").id,
+                ])
+            ],
+        })
+        self.vendor_a.lang = "fr_FR"
+        return product, requester, french_buyer
+
+    def _approved_request_as(self, lines, requester):
+        req = self.env["approval.request"].with_user(requester).create({
+            "name": "Lang Request A16",
+            "category_id": self.category.id,
+            "request_owner_id": requester.id,
+            "product_line_ids": [Command.create(vals) for vals in lines],
+        })
+        req.action_confirm()
+        req.with_user(self.approver).action_approve()
+        return req
+
+    def test_a16_rfq_line_description_languages_and_empty_vendor_text(self):
+        product, requester, french_buyer = self._setup_language_product()
+        req = self._approved_request_as(
+            [
+                {
+                    "product_id": product.id,
+                    "description": "English purchase text",
+                    "quantity": 2.0,
+                    "product_uom_id": self.uom_unit.id,
+                },
+                {
+                    "product_id": product.id,
+                    "description": "Custom engraving note",
+                    "quantity": 3.0,
+                    "product_uom_id": self.uom_unit.id,
+                },
+            ],
+            requester,
+        )
+        req.with_user(french_buyer).action_create_purchase_orders()
+        buyer_req = req.with_user(french_buyer)
+        names = sorted(buyer_req.product_line_ids.mapped("purchase_order_line_id.name"))
+        self.assertEqual(names, ["Custom engraving note", "Texte achat francais"])
+        pos = buyer_req.product_line_ids.mapped("purchase_order_line_id.order_id")
+        self.assertEqual(len(pos), 1)
+        self.assertEqual(pos.partner_id, self.vendor_a)
+        self.assertEqual(sorted(pos.order_line.mapped("product_qty")), [2.0, 3.0])
+
+        # Empty vendor-language purchase text leaves an untouched line unnamed.
+        product_blank = self.env["product.product"].create({
+            "name": "Unnamed Purchase Item A16",
+            "purchase_ok": True,
+            "uom_id": self.uom_unit.id,
+        })
+        self.env["product.supplierinfo"].create({
+            "partner_id": self.vendor_a.id,
+            "product_tmpl_id": product_blank.product_tmpl_id.id,
+            "min_qty": 1.0,
+            "price": 12.0,
+            "company_id": self.company.id,
+        })
+        req2 = self._approved_request_as(
+            [{
+                "product_id": product_blank.id,
+                "description": product_blank.display_name,
+                "quantity": 1.0,
+                "product_uom_id": self.uom_unit.id,
+            }],
+            requester,
+        )
+        req2.with_user(french_buyer).action_create_purchase_orders()
+        self.assertFalse(
+            req2.with_user(french_buyer).product_line_ids.purchase_order_line_id.name
+        )
+
+        # A vendor with no language falls back to the environment language.
+        self.vendor_a.lang = False
+        env_lang = self.env.lang or "en_US"
+        env_description = product.with_context(lang=env_lang).description_purchase
+        req3 = self._approved_request_as(
+            [{
+                "product_id": product.id,
+                "description": "English purchase text",
+                "quantity": 1.0,
+                "product_uom_id": self.uom_unit.id,
+            }],
+            requester,
+        )
+        req3.with_user(french_buyer).action_create_purchase_orders()
+        self.assertEqual(
+            req3.with_user(french_buyer).product_line_ids.purchase_order_line_id.name,
+            env_description,
+        )
+
+    def test_a17_description_splits_rfq_lines_during_consolidation(self):
+        product, requester, french_buyer = self._setup_language_product()
+        # Existing draft RFQ with a French-named line for the same product/UoM.
+        existing_po = self.env["purchase.order"].with_user(french_buyer).create({
+            "partner_id": self.vendor_a.id,
+            "company_id": self.company.id,
+        })
+        existing_line = self.env["purchase.order.line"].with_user(french_buyer).create({
+            "order_id": existing_po.id,
+            "product_id": product.id,
+            "name": "Texte achat francais",
+            "product_qty": 4.0,
+            "price_unit": 42.0,
+            "uom_id": self.uom_unit.id,
+            "date_planned": fields.Datetime.now(),
+        })
+        req = self._approved_request_as(
+            [
+                {
+                    "product_id": product.id,
+                    "description": "English purchase text",
+                    "quantity": 2.0,
+                    "product_uom_id": self.uom_unit.id,
+                },
+                {
+                    "product_id": product.id,
+                    "description": "Custom engraving note",
+                    "quantity": 3.0,
+                    "product_uom_id": self.uom_unit.id,
+                },
+            ],
+            requester,
+        )
+        req.with_user(french_buyer).action_create_purchase_orders()
+        lines = existing_po.order_line.filtered(lambda ln: not ln.display_type)
+        self.assertEqual(len(lines), 2)
+        french_line = lines.filtered(lambda ln: ln.name == "Texte achat francais")
+        custom_line = lines.filtered(lambda ln: ln.name == "Custom engraving note")
+        self.assertEqual(french_line, existing_line)
+        self.assertEqual(french_line.product_qty, 6.0)
+        self.assertEqual(custom_line.product_qty, 3.0)
+        self.assertIn(req.name, existing_po.origin)
