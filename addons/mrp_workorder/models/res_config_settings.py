@@ -23,6 +23,21 @@ class ResConfigSettings(models.TransientModel):
         default=40,
         help="Cap how many manufacturing orders load per Shop Floor page.",
     )
+    show_shopfloor_demo_sheet = fields.Boolean(
+        string="Show Shop Floor Demo Sheet Link",
+        compute="_compute_show_shopfloor_demo_sheet",
+        help="The demo sheet link is shown when work orders are enabled and demo data exists.",
+    )
+
+    @api.depends("group_mrp_routings")
+    def _compute_show_shopfloor_demo_sheet(self):
+        has_demo = bool(
+            self.env["ir.module.module"]
+            .sudo()
+            .search_count([("demo", "=", True), ("state", "=", "installed")])
+        )
+        for cfg in self:
+            cfg.show_shopfloor_demo_sheet = bool(cfg.group_mrp_routings and has_demo)
 
     _positive_shop_floor_card_limit = models.Constraint(
         "CHECK (wo_shop_floor_maximum_card_count > 0)",

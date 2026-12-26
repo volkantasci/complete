@@ -547,6 +547,233 @@ class TestMrpWorkorderBackend(TransactionCase):
         bo_cut = backorder.workorder_ids.filtered(lambda w: w.name == "Step 1 Cut")[:1]
         self.assertTrue(bo_cut.check_ids)
 
+    def test_a13_gantt_undo_and_rollback_exact_dates(self):
+        """A13: Gantt undo/rollback drop only sub-second date diffs and keep exact dates."""
+        from odoo import fields  # noqa: PLC0415
+
+        mo = self._create_confirmed_mo()
+        wo = mo.workorder_ids[0]
+        wo.write(
+            {
+                "date_start": "2030-06-11 08:00:00",
+                "date_finished": "2030-06-11 09:00:00",
+            }
+        )
+        orig_start, orig_finish = wo.date_start, wo.date_finished
+        self.assertEqual(orig_start, fields.Datetime.to_datetime("2030-06-11 08:00:00"))
+        self.assertEqual(orig_finish, fields.Datetime.to_datetime("2030-06-11 09:00:00"))
+
+        # Shorten the end manually (resize), then undo with the original dates carrying
+        # fractional seconds that differ from the stored value by less than one second.
+        wo.write({"date_finished": "2030-06-11 08:30:00"})
+        undo_dates = {
+            "date_start": "2030-06-11 08:00:00",
+            "date_finished": "2030-06-11 09:00:00",
+        }
+        wo.gantt_undo_drag_drop("reschedule", undo_dates)
+        wo.invalidate_recordset(["date_start", "date_finished"])
+        self.assertEqual(wo.date_start, orig_start)
+        self.assertEqual(wo.date_finished, orig_finish)
+
+        # Sub-second differences (fractional payload) are dropped within the one-second tolerance.
+        payload_frac = wo._web_gantt_get_undo_vals(
+            {
+                "date_start": "2030-06-11 08:00:00.400",
+                "date_finished": "2030-06-11 09:00:00.600",
+            }
+        )
+        self.assertEqual(
+            payload_frac,
+            {
+                "date_start": "2030-06-11 08:00:00.400",
+                "date_finished": "2030-06-11 09:00:00.600",
+            },
+        )
+
+        # A move that changes dates by more than one second keeps both date keys.
+        wo.write({"date_start": "2030-06-12 08:00:00", "date_finished": "2030-06-12 09:00:00"})
+        wo.gantt_undo_drag_drop("reschedule", undo_dates)
+        wo.invalidate_recordset(["date_start", "date_finished"])
+        self.assertEqual(wo.date_start, orig_start)
+        self.assertEqual(wo.date_finished, orig_finish)
+
+        # Only the date key within one second is dropped; the other date is still written.
+        wo.write({"date_finished": "2030-06-11 10:00:00"})
+        payload = wo._web_gantt_get_undo_vals(
+            {"date_start": "2030-06-11 08:00:00.200", "date_finished": "2030-06-11 09:00:00"}
+        )
+        self.assertNotIn("date_start", payload)
+        self.assertIn("date_finished", payload)
+
+        # Non-date keys are always kept; nothing-left -> original value set unchanged.
+        wo.write({"date_finished": "2030-06-11 09:00:00"})
+        payload = wo._web_gantt_get_undo_vals(
+            {
+                "date_start": "2030-06-11 08:00:00",
+                "date_finished": "2030-06-11 09:00:00",
+                "sequence": 77,
+                "name": "Renamed",
+            }
+        )
+        self.assertEqual(payload, {"sequence": 77, "name": "Renamed"})
+        untouched = {"date_start": "2030-06-11 08:00:00", "date_finished": "2030-06-11 09:00:00"}
+        self.assertEqual(wo._web_gantt_get_undo_vals(untouched), untouched)
+        non_date = {"sequence": 42, "name": "Only non-date"}
+        self.assertEqual(wo._web_gantt_get_undo_vals(non_date), non_date)
+
+        # Rollback of a reschedule uses the same helper per work order (string or int keys).
+        wo.write({"date_start": "2030-06-13 08:00:00", "date_finished": "2030-06-13 09:00:00"})
+        wo.action_rollback_scheduling(
+            {
+                str(wo.id): {
+                    "date_start": "2030-06-11 08:00:00",
+                    "date_finished": "2030-06-11 09:00:00",
+                }
+            }
+        )
+        wo.invalidate_recordset(["date_start", "date_finished"])
+        self.assertEqual(wo.date_start, orig_start)
+        self.assertEqual(wo.date_finished, orig_finish)
+        wo.write({"date_start": "2030-06-14 08:00:00", "date_finished": "2030-06-14 09:00:00"})
+        wo.action_rollback_scheduling(
+            {
+                wo.id: {
+                    "date_start": "2030-06-11 08:00:00",
+                    "date_finished": "2030-06-11 09:00:00",
+                }
+            }
+        )
+        wo.invalidate_recordset(["date_start", "date_finished"])
+        self.assertEqual(wo.date_start, orig_start)
+        self.assertEqual(wo.date_finished, orig_finish)
+        self.assertAlmostEqual(
+            fields.Datetime.to_datetime(wo.date_finished)
+            - fields.Datetime.to_datetime(wo.date_start),
+            orig_finish - orig_start,
+        )
+
+    def test_a14_copied_work_order_check_joins_chain(self):
+        """A14: copying a work-order check inserts the copy after the original in the chain."""
+        mo = self._create_confirmed_mo()
+        wo = mo.workorder_ids[0]
+        self.assertEqual(len(wo.check_ids), 6)
+        # Copying the last check (no next neighbour) places the copy right after it.
+        original = wo.check_ids.ordered_checks()[-1]
+
+        copy = original.copy()
+        self.assertEqual(original.next_check_id, copy)
+        self.assertEqual(copy.previous_check_id, original)
+        self.assertFalse(copy.next_check_id)
+
+        # Copying a check in the middle of a chain places it directly after the original and
+        # deleting the copy repairs the chain.
+        middle = wo.check_ids.ordered_checks()[2]
+        middle_next = middle.next_check_id
+        middle_copy = middle.copy()
+        self.assertEqual(middle.next_check_id, middle_copy)
+        self.assertEqual(middle_copy.previous_check_id, middle)
+        self.assertEqual(middle_copy.next_check_id, middle_next)
+        self.assertEqual(middle_next.previous_check_id, middle_copy)
+        middle_copy.unlink()
+        self.assertEqual(middle.next_check_id, middle_next)
+        self.assertEqual(middle_next.previous_check_id, middle)
+
+        # A check with no work order and no chain neighbour stays unchained on copy.
+        standalone = self.env["quality.check"].create(
+            {
+                "title": "A14 Standalone",
+                "test_type_id": self.env.ref("quality.test_type_passfail").id,
+            }
+        )
+        standalone.previous_check_id = False
+        standalone.next_check_id = False
+        standalone_copy = standalone.copy()
+        self.assertFalse(standalone_copy.workorder_id)
+        self.assertFalse(standalone_copy.previous_check_id)
+        self.assertFalse(standalone_copy.next_check_id)
+        self.assertFalse(standalone.next_check_id)
+
+    def test_a15_new_operation_step_sequence_and_chain(self):
+        """A15: a new operation step takes the next operation sequence and chains after current."""
+        op = self.op_asm
+        # Existing operation point at sequence 20 -> next new sequence is 30.
+        self.env["quality.point"].create(
+            {
+                "title": "A15 Existing 20",
+                "sequence": 20,
+                "operation_id": op.id,
+                "test_type_id": self.env.ref("mrp_workorder.test_type_instructions").id,
+            }
+        )
+        defaults = self.env["quality.point"].with_context(default_operation_id=op.id).default_get(
+            ["sequence", "operation_id", "title"]
+        )
+        self.assertEqual(defaults.get("sequence"), 70)  # highest in fixture is 60 -> 70
+
+        # A separate BoM whose operation has no quality point -> next sequence is 10.
+        empty_prod = self.env["product.product"].create(
+            {"name": "A15 Empty Op Product", "is_storable": True}
+        )
+        empty_bom = self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": empty_prod.product_tmpl_id.id,
+                "product_qty": 1.0,
+                "company_id": self.company.id,
+            }
+        )
+        op_empty = self.env["mrp.routing.workcenter"].create(
+            {
+                "name": "A15 Empty Op",
+                "bom_id": empty_bom.id,
+                "workcenter_id": self.wc_drill.id,
+                "time_cycle_manual": 10.0,
+            }
+        )
+        defaults_empty = self.env["quality.point"].with_context(
+            default_operation_id=op_empty.id
+        ).default_get(["sequence", "operation_id", "title"])
+        self.assertEqual(defaults_empty.get("sequence"), 10)
+
+        # Add a Step flow: new check inserted after the current check.
+        mo = self._create_confirmed_mo()
+        wo = mo.workorder_ids[0]
+        current = wo.current_quality_check_id
+        self.assertTrue(current)
+        new_chk = self.env["quality.check"].create(
+            {
+                "workorder_id": wo.id,
+                "title": "A15 Add Step",
+                "test_type_id": self.env.ref("quality.test_type_passfail").id,
+            }
+        )
+        new_chk.add_check_in_chain()
+        self.assertEqual(current.next_check_id, new_chk)
+        self.assertEqual(new_chk.previous_check_id, current)
+
+    def test_show_shopfloor_demo_sheet_flag(self):
+        """R20: demo-sheet flag is computed from routings and demo data existence."""
+        cfg_on = self.env["res.config.settings"].create({"group_mrp_routings": True})
+        cfg_off = self.env["res.config.settings"].create({"group_mrp_routings": False})
+        demo_modules = self.env["ir.module.module"].sudo().search_count(
+            [("demo", "=", True), ("state", "=", "installed")]
+        )
+        self.assertEqual(cfg_on.show_shopfloor_demo_sheet, bool(demo_modules))
+        self.assertFalse(cfg_off.show_shopfloor_demo_sheet)
+        view = self.env.ref("mrp_workorder.view_sf_res_config_settings_form")
+        self.assertIn("show_shopfloor_demo_sheet", view.arch_db)
+
+    def test_publisher_activity_filters_include_assigned_employees(self):
+        """R21: publisher activity filters count work-order assigned employees."""
+        from odoo.tools import SQL  # noqa: PLC0415
+
+        contract = self.env["publisher_warranty.contract"]
+        filters = contract._get_activity_filters()
+        self.assertTrue(filters)
+        joined = " ".join(str(f) for f in filters)
+        self.assertIn("mrp_workorder_assigned_employee_rel", joined)
+        self.assertIsInstance(filters[-1], SQL)
+        self.assertIn("employee", joined)
+
 
 @tagged("post_install", "-at_install")
 class TestMrpWorkorderUI(HttpCase):
@@ -941,3 +1168,216 @@ class TestMrpWorkorderUI(HttpCase):
             login="admin",
             timeout=90,
         )
+
+    def test_a16_overview_produce_footer_and_menu_focus(self):
+        """A16: Produce footer only on orders without work orders; menu closes before its action."""
+        mo, wc1, _wc2, _wc3 = self._setup_ui_data()
+        # Force auto-close on the MO's operation type so the footer rule is exercised.
+        mo.picking_type_id.auto_close_production = True
+        company = self.env.company
+        # A second confirmed order with no work orders (auto-closing operation type).
+        prod_no_wo = self.env["product.product"].create(
+            {"name": "A16 No-WO Product", "is_storable": True}
+        )
+        bom_no_wo = self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": prod_no_wo.product_tmpl_id.id,
+                "product_id": prod_no_wo.id,
+                "product_qty": 1.0,
+                "company_id": company.id,
+            }
+        )
+        mo_no_wo = self.env["mrp.production"].create(
+            {
+                "product_id": prod_no_wo.id,
+                "product_qty": 1.0,
+                "bom_id": bom_no_wo.id,
+                "company_id": company.id,
+            }
+        )
+        mo_no_wo.action_confirm()
+        self.assertFalse(mo_no_wo.workorder_ids)
+        self.assertTrue(mo.workorder_ids)
+
+        self.browser_js(
+            "/odoo/shop-floor",
+            """
+            (async () => {
+                const waitFor = async (pred, ms = 20000) => {
+                    const end = Date.now() + ms;
+                    while (Date.now() < end) {
+                        try { if (pred()) return; } catch (e) {}
+                        await new Promise((r) => setTimeout(r, 100));
+                    }
+                    throw new Error("timeout");
+                };
+                await waitFor(() => document.querySelector(".o_sf_root"));
+                const onboardBtn = document.querySelector(".o_sf_onboarding_cta_bar button");
+                if (onboardBtn) {
+                    onboardBtn.click();
+                    await waitFor(() => document.querySelector(".o_sf_wc_tile"));
+                    document.querySelectorAll(".o_sf_wc_tile").forEach((t) => {
+                        if (t.textContent.includes("SF ")) t.click();
+                    });
+                    document.querySelector(".o_sf_modal_footer .o_sf_btn_primary").click();
+                    await waitFor(() => !document.querySelector(".o_sf_modal"));
+                }
+                await waitFor(() => document.querySelectorAll(".o_sf_grid .o_sf_card").length >= 2);
+                const cards = [...document.querySelectorAll(".o_sf_grid .o_sf_card")];
+                // The order with a work order (Table) has no Produce footer; the order
+                // without work orders shows Produce.
+                const noWoCard = cards.find((c) =>
+                    (c.textContent || "").includes("A16 No-WO Product")
+                );
+                if (!noWoCard) throw new Error("no-work-order card missing");
+                const noWoFooter = noWoCard.querySelector(".o_sf_card_footer");
+                if (!noWoFooter || !noWoFooter.textContent.includes("Produce")) {
+                    throw new Error("no-work-order card should show Produce");
+                }
+                const woCard = cards.find((c) =>
+                    (c.textContent || "").includes("Table") && c.querySelector(".o_sf_mo_wo_row")
+                );
+                if (!woCard) throw new Error("work-order card missing");
+                const woFooter = woCard.querySelector(".o_sf_card_footer");
+                if (woFooter && woFooter.textContent.includes("Produce")) {
+                    throw new Error("order with work orders must not show Produce footer");
+                }
+                // Menu closes before its backend action: open the Options modal of the WO
+                // card, open the Manufacturing Order, and check the modal is gone and the
+                // form opened.
+                const asmTab = [...document.querySelectorAll(".o_sf_tab_btn")].find(
+                    (b) => (b.textContent || "").includes("SF Assembly 1")
+                );
+                if (!asmTab) throw new Error("assembly tab missing");
+                asmTab.click();
+                await waitFor(() => document.querySelector(
+                    ".o_sf_wo_grid .o_sf_card, .o_sf_grid .o_sf_wo_card, .o_sf_btn_start"
+                ));
+                const optBtn = document.querySelector(".o_sf_card_footer button[title='Options']");
+                if (!optBtn) throw new Error("options button missing");
+                optBtn.click();
+                await waitFor(() => document.querySelector(".o_sf_options_grid"));
+                const openMo = [...document.querySelectorAll(".o_sf_option_tile")].find(
+                    (b) => (b.textContent || "").includes("Open Manufacturing Order")
+                );
+                if (!openMo) throw new Error("Open Manufacturing Order tile missing");
+                openMo.click();
+                await waitFor(() => !document.querySelector(".o_sf_modal"));
+                await waitFor(() => document.querySelector(".o_form_view .o_form_sheet"));
+                console.log("test successful");
+            })().catch((e) => { console.error(e); throw e; });
+            """,
+            login="admin",
+            timeout=120,
+        )
+
+    def test_a17_quality_step_record_search_dropdown_and_demo_sheet_link(self):
+        """A17: check record getters, search dropdown anchor and demo-sheet link visibility."""
+        self._setup_ui_data()
+        # Settings flag reflects routings + demo data (backend check).
+        cfg = self.env["res.config.settings"].create({"group_mrp_routings": True})
+        demo_modules = self.env["ir.module.module"].sudo().search_count(
+            [("demo", "=", True), ("state", "=", "installed")]
+        )
+        self.assertEqual(cfg.show_shopfloor_demo_sheet, bool(demo_modules))
+
+        self.browser_js(
+            "/odoo/shop-floor",
+            """
+            (async () => {
+                const waitFor = async (pred, ms = 20000) => {
+                    const end = Date.now() + ms;
+                    while (Date.now() < end) {
+                        try { if (pred()) return; } catch (e) {}
+                        await new Promise((r) => setTimeout(r, 100));
+                    }
+                    throw new Error("timeout");
+                };
+                await waitFor(() => document.querySelector(".o_sf_root"));
+                const onboardBtn = document.querySelector(".o_sf_onboarding_cta_bar button");
+                if (onboardBtn) {
+                    onboardBtn.click();
+                    await waitFor(() => document.querySelector(".o_sf_wc_tile"));
+                    document.querySelectorAll(".o_sf_wc_tile").forEach((t) => {
+                        if (t.textContent.includes("SF ")) t.click();
+                    });
+                    document.querySelector(".o_sf_modal_footer .o_sf_btn_primary").click();
+                    await waitFor(() => !document.querySelector(".o_sf_modal"));
+                }
+                await waitFor(() => document.querySelector(".o_sf_grid .o_sf_card"));
+                // Open the search dropdown from the search box.
+                document.querySelector(".o_sf_search_box").click();
+                await waitFor(() => document.querySelector(".o_sf_search_dropdown"));
+                const wrapRect = document
+                    .querySelector(".o_sf_search_wrap")
+                    .getBoundingClientRect();
+                const ddRect = document
+                    .querySelector(".o_sf_search_dropdown")
+                    .getBoundingClientRect();
+                if (Math.abs(ddRect.right - wrapRect.right) > 6) {
+                    throw new Error(
+                        "search dropdown not anchored under its toggle: " +
+                            JSON.stringify({ddRect, wrapRect})
+                    );
+                }
+                console.log("test successful");
+            })().catch((e) => { console.error(e); throw e; });
+            """,
+            login="admin",
+            timeout=120,
+        )
+        # Mobile: the WO filters container takes the full row.
+        old_size = self.browser_size
+        self.browser_size = "390x844"
+        try:
+            self.browser_js(
+                "/odoo/shop-floor",
+                """
+                (async () => {
+                    const waitFor = async (pred, ms = 20000) => {
+                        const end = Date.now() + ms;
+                        while (Date.now() < end) {
+                            try { if (pred()) return; } catch (e) {}
+                            await new Promise((r) => setTimeout(r, 100));
+                        }
+                        throw new Error("timeout");
+                    };
+                    await waitFor(() => document.querySelector(".o_sf_root"));
+                    const onboardBtn = document.querySelector(".o_sf_onboarding_cta_bar button");
+                    if (onboardBtn) {
+                        onboardBtn.click();
+                        await waitFor(() => document.querySelector(".o_sf_wc_tile"));
+                        document.querySelectorAll(".o_sf_wc_tile").forEach((t) => {
+                            if (t.textContent.includes("SF ")) t.click();
+                        });
+                        document.querySelector(".o_sf_modal_footer .o_sf_btn_primary").click();
+                        await waitFor(() => !document.querySelector(".o_sf_modal"));
+                    }
+                    await waitFor(() =>
+                        document.querySelector(".o_sf_mobile_header .o_sf_search_box")
+                    );
+                    document.querySelector(".o_sf_mobile_header .o_sf_search_box").click();
+                    await waitFor(() =>
+                        document.querySelector(".o_sf_mobile_header .o_sf_search_dropdown")
+                    );
+                    const dd = document.querySelector(
+                        ".o_sf_mobile_header .o_sf_search_dropdown"
+                    );
+                    const woFilters = dd.querySelector(".o_sf_wo_filters");
+                    if (!woFilters) throw new Error("WO filters container missing");
+                    const ddRect = dd.getBoundingClientRect();
+                    const woRect = woFilters.getBoundingClientRect();
+                    if (Math.abs(woRect.width - (ddRect.width - 24)) > 8) {
+                        throw new Error(
+                            "WO filters should take the full row on small screens: " +
+                                JSON.stringify({ddRect, woRect})
+                        );
+                    }
+                    console.log("test successful");
+                })().catch((e) => { console.error(e); throw e; });
+                """,
+                login="admin",
+                timeout=120,
+            )
+        finally:
+            self.browser_size = old_size

@@ -11,6 +11,7 @@
                     <button
                         class="btn-link d-block px-0"
                         icon="print"
+                        invisible="not show_shopfloor_demo_sheet"
                         name="action_print_shop_floor_demo_sheet"
                         string="Print Shop Floor demo sheet"
                         type="object"

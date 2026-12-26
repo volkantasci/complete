@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import RedirectWarning, UserError
@@ -645,3 +645,67 @@ class MrpWorkorder(models.Model):
             .get_int("mrp_workorder.wo_shop_floor_maximum_card_count", 40)
         )
         return val if val and val > 0 else 40
+
+    # ------------------------------------------------------------------
+    # Gantt undo / reschedule rollback on exact planned dates (R13)
+    # ------------------------------------------------------------------
+
+    _GANTT_DATE_KEYS = ("date_start", "date_finished")
+
+    def _web_gantt_get_undo_vals(self, vals):
+        """Drop unchanged planned dates (one-second tolerance) from an undo value set.
+
+        When the restore set carries both planned dates, a date whose stored value is
+        within one second of the supplied value is left out of the payload and every
+        non-date key is kept. When nothing is left to write, the original value set is
+        returned unchanged so the complete dates are restored exactly.
+        """
+        self.ensure_one()
+        values = dict(vals or {})
+        if not all(key in values for key in self._GANTT_DATE_KEYS):
+            return values
+        filtered = {}
+        for key, value in values.items():
+            if key in self._GANTT_DATE_KEYS:
+                stored = self[key]
+                incoming = self._parse_gantt_datetime(value)
+                if stored and incoming and abs(stored - incoming) <= timedelta(seconds=1):
+                    continue
+            filtered[key] = value
+        return filtered or values
+
+    @staticmethod
+    def _parse_gantt_datetime(value):
+        """Parse a Gantt datetime payload (with or without fractional seconds)."""
+        if not value:
+            return False
+        if isinstance(value, datetime):
+            return value
+        text = str(value).strip()
+        if text.endswith("Z"):
+            text = text[:-1]
+        text = text.replace("T", " ")
+        try:
+            return fields.Datetime.to_datetime(text)
+        except (TypeError, ValueError):
+            try:
+                return datetime.fromisoformat(text)
+            except ValueError:
+                return False
+
+    def gantt_undo_drag_drop(self, drag_kind, values=None):
+        if drag_kind == "reschedule" and values:
+            values = self._web_gantt_get_undo_vals(values)
+        return super().gantt_undo_drag_drop(drag_kind, values=values)
+
+    def action_rollback_scheduling(self, old_vals_per_pill_id):
+        clean_vals = {}
+        for key, old_values in (old_vals_per_pill_id or {}).items():
+            if not old_values:
+                clean_vals[key] = old_values
+                continue
+            record = self.browse(int(key)).exists()
+            clean_vals[key] = (
+                record._web_gantt_get_undo_vals(old_values) if record else old_values
+            )
+        return super().action_rollback_scheduling(clean_vals)

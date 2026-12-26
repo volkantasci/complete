@@ -72,7 +72,10 @@ def locate_unique_draft_operation(draft_bom: Any, source_op: Any, env: Any) -> A
     return matches[0]
 
 
-def _resequence_draft_points(workorder: Any, draft_op: Any) -> None:
+def _resequence_draft_points(
+    workorder: Any, draft_op: Any, keep_ids: set[int] | None = None
+) -> None:
+    keep_ids = keep_ids or set()
     remaining = list(draft_op.quality_point_ids.sudo().sorted(key=lambda p: (p.sequence, p.id)))
     ordered_draft: list[Any] = []
     claimed_ids: set[int] = set()
@@ -89,6 +92,15 @@ def _resequence_draft_points(workorder: Any, draft_op: Any) -> None:
                 if candidate.id not in claimed_ids and candidate._get_sync_values() == key:
                     chosen = candidate
                     break
+            if not chosen:
+                base_key = key[:-1]
+                for candidate in remaining:
+                    if (
+                        candidate.id not in claimed_ids
+                        and candidate._get_sync_values()[:-1] == base_key
+                    ):
+                        chosen = candidate
+                        break
         if chosen:
             ordered_draft.append(chosen)
             claimed_ids.add(chosen.id)
@@ -96,6 +108,8 @@ def _resequence_draft_points(workorder: Any, draft_op: Any) -> None:
         if leftover.id not in claimed_ids:
             ordered_draft.append(leftover)
     for idx, pt in enumerate(ordered_draft, start=1):
+        if pt.id in keep_ids:
+            continue
         target_seq = idx * 10
         if pt.sequence != target_seq:
             pt.write({"sequence": target_seq})
@@ -104,13 +118,14 @@ def _resequence_draft_points(workorder: Any, draft_op: Any) -> None:
 class PlmWorkorderQualityPoint(models.Model):
     _inherit = _MODEL_POINT
 
-    def _get_sync_values(self) -> tuple[int, str, int, int]:
+    def _get_sync_values(self) -> tuple[int, str, int, int, int]:
         self.ensure_one()
         return (
             self.test_type_id.id or 0,
             self.title or "",
             self.bom_line_id.product_id.id or 0,
             self.byproduct_id.product_id.id or 0,
+            self.sequence or 0,
         )
 
 
@@ -148,9 +163,14 @@ class PlmWorkorderQualityCheck(models.Model):
             )[:1]
             if matching_line:
                 vals["bom_line_id"] = matching_line.id
-        suggested_pt = self.env[_MODEL_POINT].sudo().create(vals)
+        suggested_pt = (
+            self.env[_MODEL_POINT]
+            .with_context(default_operation_id=draft_op.id)
+            .sudo()
+            .create(vals)
+        )
         self.sudo().write({"point_id": suggested_pt.id})
-        _resequence_draft_points(wo, draft_op)
+        _resequence_draft_points(wo, draft_op, keep_ids={suggested_pt.id})
         eco.message_post(
             body=Markup(
                 "<p><strong>Shop Floor addition</strong> (%s / %s): drafted step <em>%s</em>.</p>"

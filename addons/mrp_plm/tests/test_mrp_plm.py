@@ -940,3 +940,92 @@ class TestMrpPlmWorkflows(TransactionCase):
             .search([("id", "=", eco_other.id)])
         )
         self.assertFalse(visible_for_user)
+
+    def test_a10_routing_change_operation_cost(self):
+        """A10: routing-change cost add/remove/update-with-previous/unchanged."""
+        tmpl = self.env["product.template"].create(
+            {"name": "A10 Routing Bounds", "is_storable": True}
+        )
+        bom = self.env["mrp.bom"].create({"product_tmpl_id": tmpl.id, "product_qty": 1.0})
+        # Workcenter costs_hour = 60 so an operation of N minutes costs N.
+        self.env["mrp.routing.workcenter"].create(
+            {
+                "name": "Mill",
+                "bom_id": bom.id,
+                "workcenter_id": self.wc_a.id,
+                "time_cycle_manual": 20.0,
+            }
+        )
+        op_fast = self.env["mrp.routing.workcenter"].create(
+            {
+                "name": "Fasten",
+                "bom_id": bom.id,
+                "workcenter_id": self.wc_a.id,
+                "time_cycle_manual": 30.0,
+            }
+        )
+        self.env["mrp.routing.workcenter"].create(
+            {
+                "name": "Keep",
+                "bom_id": bom.id,
+                "workcenter_id": self.wc_a.id,
+                "time_cycle_manual": 10.0,
+            }
+        )
+        eco = self.env["mrp.eco"].create(
+            {
+                "name": "Routing Cost Bounds",
+                "type_id": self.eco_type.id,
+                "product_tmpl_id": tmpl.id,
+                "bom_id": bom.id,
+            }
+        )
+        eco.action_new_revision()
+        draft = eco.new_bom_id
+        draft.operation_ids.filtered(lambda o: o.name == "Mill").write(
+            {"time_cycle_manual": 45.0}
+        )  # previous 20, new 45 -> +25
+        draft.operation_ids.filtered(lambda o: o.name == "Fasten").unlink()  # -30
+        self.env["mrp.routing.workcenter"].create(
+            {
+                "name": "QA Check",
+                "bom_id": draft.id,
+                "workcenter_id": self.wc_a.id,
+                "time_cycle_manual": 50.0,
+            }
+        )  # +50
+        add_line = eco.routing_change_ids.filtered(lambda line: line.change_type == "add")[:1]
+        update_line = eco.routing_change_ids.filtered(
+            lambda line: line.change_type == "update" and line.operation_id.name == "Mill"
+        )[:1]
+        remove_line = eco.routing_change_ids.filtered(
+            lambda line: line.change_type == "remove"
+        )[:1]
+        self.assertAlmostEqual(add_line.cost_computed, 50.0, places=2)
+        self.assertAlmostEqual(update_line.cost_computed, 25.0, places=2)
+        self.assertAlmostEqual(remove_line.cost_computed, -30.0, places=2)
+        self.assertAlmostEqual(eco.total_cost, 45.0, places=2)
+
+        # An updated line without a previous operation computes zero.
+        unchanged_row = self.env["mrp.eco.routing.change"].new(
+            {
+                "eco_id": eco.id,
+                "change_type": "update",
+                "operation_id": op_fast.id,
+                "old_operation_id": False,
+            }
+        )
+        unchanged_row._compute_op_cost_delta()
+        self.assertAlmostEqual(unchanged_row.cost_computed, 0.0, places=2)
+
+        # A done ECO keeps its stored (frozen) cost instead of recomputing.
+        eco.sudo().write({"state": "done"})
+        add_line.write({"cost": 7.0})
+        update_line.write({"cost": 9.0})
+        remove_line.write({"cost": 8.0})
+        add_line.invalidate_recordset(["cost_computed"])
+        update_line.invalidate_recordset(["cost_computed"])
+        remove_line.invalidate_recordset(["cost_computed"])
+        self.assertAlmostEqual(add_line.cost_computed, 7.0, places=2)
+        self.assertAlmostEqual(update_line.cost_computed, 9.0, places=2)
+        self.assertAlmostEqual(remove_line.cost_computed, 8.0, places=2)

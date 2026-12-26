@@ -73,6 +73,28 @@ class QualityPoint(models.Model):
             else:
                 pt.is_workorder_step = False
 
+    @api.model
+    def default_get(self, fields_list):
+        defaults = super().default_get(fields_list)
+        operation_id = defaults.get("operation_id") or self.env.context.get(
+            "default_operation_id"
+        )
+        if "sequence" in fields_list and operation_id:
+            user_defaults = self.env["ir.default"]._get_model_defaults("quality.point")
+            explicit_sequence = "default_sequence" in self.env.context or (
+                "sequence" in user_defaults
+            )
+            if not explicit_sequence:
+                if isinstance(operation_id, (list, tuple)):
+                    operation_id = operation_id[0] if operation_id else False
+                highest = self.search(
+                    [("operation_id", "=", operation_id)], order="sequence desc", limit=1
+                )
+                defaults["sequence"] = (
+                    (highest.sequence + 10) if highest and highest.sequence else 10
+                )
+        return defaults
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
@@ -226,6 +248,30 @@ class QualityCheck(models.Model):
                     tt = self.env["quality.point.test_type"].browse(vals["test_type_id"])
                     vals["title"] = tt.name or "Step"
         return super().create(vals_list)
+
+    def copy(self, default=None):
+        """Insert a copied step right after its original in the work-order chain (R14).
+
+        A check linked to a work order is chained after the original even when the
+        original is the only step of that work order. A check with a chain neighbour is
+        chained too; an unchained check without a work order is copied without a chain.
+        """
+        self.ensure_one()
+        chained = bool(self.workorder_id or self.previous_check_id or self.next_check_id)
+        old_next = self.next_check_id if chained else False
+        default = dict(default or {})
+        if chained:
+            default.setdefault("previous_check_id", self.id)
+            default.setdefault("next_check_id", old_next.id if old_next else False)
+        else:
+            default.setdefault("previous_check_id", False)
+            default.setdefault("next_check_id", False)
+        new_check = super().copy(default)
+        if chained:
+            self.next_check_id = new_check.id
+            if old_next:
+                old_next.previous_check_id = new_check.id
+        return new_check
 
     def unlink(self):
         affected_wos = self.mapped("workorder_id")

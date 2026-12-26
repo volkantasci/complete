@@ -39,6 +39,21 @@ Clean-room AGPL-3 implementation of Product Lifecycle Management (PLM) for Odoo
   ratio-scaled draft BoM lines) and outdated BoM **Update BoM**, plus RBAC and
   multi-company isolation.
 
+## Wave R1 (046) deltas
+
+- **Routing-change operation cost:** for an in-progress ECO, an added operation's
+  routing line costs the new operation's cost, a removed operation costs the
+  negative removed operation's cost, an updated line with a previous operation
+  costs the difference between new and previous operation costs, and any other
+  line (unchanged or without a previous operation) computes zero. A done ECO line
+  keeps its stored frozen cost; the ECO total stays the sum of component and
+  routing change costs.
+- **BoM Overview ECO columns:** the interactive BoM Overview (and Manufacturing
+  Order overview) converts the server's active-ECO flag to a real boolean before
+  showing the **BoM Version** and **ECOs** columns, so a count/list payload no
+  longer leaves the columns in an unexpected state. Layout, column positions and
+  the PDF version stay unchanged.
+
 ## Screenshots
 
 Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile

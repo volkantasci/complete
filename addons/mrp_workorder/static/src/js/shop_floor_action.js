@@ -709,6 +709,14 @@ export class CompleteShopFloorAction extends Component {
         this.state.searchDropdownOpen = false;
     }
 
+    /** Close any open menu/dropdown before the selected item opens a backend action (R17). */
+    _closeMenuBeforeAction() {
+        this.state.burgerOpen = false;
+        this.state.overflowMenuOpen = false;
+        this.state.mobileTabMenuOpen = false;
+        this.state.searchDropdownOpen = false;
+    }
+
     toggleOverflowMenu() {
         this.state.overflowMenuOpen = !this.state.overflowMenuOpen;
         this.state.burgerOpen = false;
@@ -760,7 +768,7 @@ export class CompleteShopFloorAction extends Component {
     }
 
     onCloseShopFloor() {
-        this.state.burgerOpen = false;
+        this._closeMenuBeforeAction();
         this.action.doAction("menu");
     }
 
@@ -944,6 +952,7 @@ export class CompleteShopFloorAction extends Component {
     }
 
     openCreateEmployee() {
+        this._closeMenuBeforeAction();
         this.closeModal();
         this.action.doAction(
             {
@@ -1075,6 +1084,57 @@ export class CompleteShopFloorAction extends Component {
         }
     }
 
+    /** Check record of a work-order step row: the row's own check record (R18). */
+    stepCheckRecord(step) {
+        return step && step.id ? step : null;
+    }
+
+    /** Check record attached to a stock-move row: the move's own check record, else null. */
+    moveCheckRecord(mv, woId = null) {
+        if (!mv) {
+            return null;
+        }
+        if (mv.check_id) {
+            for (const wo of this.state.woCards || []) {
+                if (woId && wo.id !== woId) {
+                    continue;
+                }
+                const hit = (wo.steps || []).find((step) => step.id === mv.check_id);
+                if (hit) {
+                    return hit;
+                }
+            }
+            for (const mo of this.state.moCards || []) {
+                const step = (mo.steps || []).find((s) => s.id === mv.check_id);
+                if (step) {
+                    return step;
+                }
+            }
+            return { id: mv.check_id };
+        }
+        for (const wo of this.state.woCards || []) {
+            if (woId && wo.id !== woId) {
+                continue;
+            }
+            const hit = (wo.steps || []).find((step) => step.move && step.move.id === mv.id);
+            if (hit) {
+                return hit;
+            }
+        }
+        return null;
+    }
+
+    /** Resolve the check record for any step row: work-order row or move row (R18). */
+    getStepCheckRecord(row, woId = null) {
+        if (!row) {
+            return null;
+        }
+        if (row.test_type || row.quality_state !== undefined) {
+            return this.stepCheckRecord(row);
+        }
+        return this.moveCheckRecord(row, woId);
+    }
+
     async onStepAction(wo, step) {
         try {
             if (step.test_type === "register_production") {
@@ -1108,7 +1168,7 @@ export class CompleteShopFloorAction extends Component {
                 await this.onMoveAction(step.move, wo.id, step);
                 return;
             }
-            if (await this.onCustomStepAction(wo, step)) {
+            if (await this.onCustomStepAction(wo, step, this.getStepCheckRecord(step))) {
                 return;
             }
             // Instructions step: pass or undo
@@ -1153,6 +1213,12 @@ export class CompleteShopFloorAction extends Component {
 
     async onMoveAction(mv, woId, step = null) {
         try {
+            const checkRecord = step
+                ? this.stepCheckRecord(step)
+                : this.moveCheckRecord(mv, woId);
+            if (await this.onCustomMoveAction(mv, woId, checkRecord)) {
+                return;
+            }
             if (mv.is_tracked) {
                 if (mv.has_reserved_unpicked) {
                     await rpc("/mrp_workorder/shop_floor/action", {
@@ -1607,6 +1673,7 @@ export class CompleteShopFloorAction extends Component {
 
     async onOptOpenMo() {
         const prodId = this._optProductionId();
+        this._closeMenuBeforeAction();
         this.closeModal();
         await this.action.doAction({
             type: "ir.actions.act_window",
@@ -1861,7 +1928,11 @@ export class CompleteShopFloorAction extends Component {
         }
     }
 
-    async onCustomStepAction(_wo, _step) {
+    async onCustomStepAction(_wo, _step, _checkRecord = null) {
+        return false;
+    }
+
+    async onCustomMoveAction(_mv, _woId, _checkRecord = null) {
         return false;
     }
 
