@@ -1,0 +1,13 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_ar_root:has(.o_intrastat_mode_chip) {
+    --ar-info-bg: #4f79a4;
+    --ar-info-ink: #f4f9ff;
+}
+
+.o_ar_root:has(.o_intrastat_mode_chip) .o_ar_banner {
+    --ar-warn-bg: #9f6d38;
+    --ar-warn-ink: #ffffff;
+    border-bottom-color: rgba(0, 0, 0, 0.25);
+}

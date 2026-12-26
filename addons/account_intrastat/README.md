@@ -11,6 +11,24 @@ atop Complete's Accounting Reports (`account_reports`).
   invoice print details, and dynamic **Intrastat (Goods)** / **Intrastat
   (Services)** reports with direction, extended-mode and VAT filters, XLSX
   export and accounting-return completeness checks.
+- Grouped supplementary-unit totals convert each line quantity to the
+  product unit of measure, sum per report grouping and round the group sum
+  to two decimals once; weight and value aggregates keep their baseline
+  rounding.
+- Partner VAT values are trimmed for display, and an empty or whitespace-only
+  VAT is shown with the unknown-VAT placeholder and excluded by the
+  **Partners with VAT numbers** filter without rewriting the stored value.
+- Dismissible warning stack for goods and services reports, in report order:
+  lines without a resolved transaction code (goods and services lines, no
+  automatic fix link), missing product origin (goods lines only), missing
+  transport mode (goods lines only), a single partners-without-VAT warning,
+  products without a configured weight and products without a matching
+  Intrastat code. Every row except the transaction-code row carries an inline
+  link that opens the affected invoice lines, moves, partners or products in a
+  filtered list view. Origin and transport warnings never fire on services
+  lines, the transaction-code warning lists lines whose resolved code is
+  empty, and the partners-without-VAT warning lists stored null VAT partners
+  only.
 - Clean-room OWL report filter and invoice-line extra-field widgets,
   dark-mode report styles and tests.
 
@@ -26,8 +44,13 @@ atop Complete's Accounting Reports (`account_reports`).
 - [Product Intrastat & UNSPSC](../../docs/assets/account_intrastat/product_intrastat_unspsc.png)
 - [Accounting Settings](../../docs/assets/account_intrastat/accounting_settings.png)
 - [Intrastat Report Dark](../../docs/assets/account_intrastat/intrastat_report_dark.png)
+- [Intrastat Warning Stack](../../docs/assets/account_intrastat/intrastat_warnings.png)
+- [Intrastat Warning Stack Mobile](../../docs/assets/account_intrastat/intrastat_warnings.mobile.png)
+- [Intrastat Warning Stack Dark](../../docs/assets/account_intrastat/intrastat_warnings.dark.png)
 
 ## Provenance
 
 Clean-room implementation for slice 038-wave-d10-compliance-imports-saas
-from the locked slice specification.
+and the batch-042 delta of slice
+042-wave-r1-accounting-interfaces-compliance-platform from the locked slice
+specifications.

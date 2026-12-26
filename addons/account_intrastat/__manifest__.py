@@ -31,6 +31,7 @@
         ],
         "web.assets_web_dark": [
             "account_intrastat/static/src/scss/account_intrastat_report.scss",
+            "account_intrastat/static/src/scss/account_intrastat_report.dark.scss",
         ],
     },
     "installable": True,
