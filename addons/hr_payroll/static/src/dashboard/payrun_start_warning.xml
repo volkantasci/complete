@@ -15,6 +15,9 @@
                 <button class="btn btn-link" t-on-click="() =&gt; this.openWarning(warning)" type="button">
                     See details
                 </button>
+                <button class="btn btn-secondary" t-if="this.hasRecordTime(warning)" t-on-click="() =&gt; this.openRecordTime(warning)" type="button">
+                    <t t-out="warning.button_name || 'Record Time'" />
+                </button>
             </div>
             <button class="btn btn-primary" t-on-click="() =&gt; this.continuePayrun()" type="button">
                 Open Pay Run

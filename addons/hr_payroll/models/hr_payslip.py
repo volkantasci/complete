@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models  #
+from odoo import api, fields, models  #
 
 
 class HrPayslip(models.Model):  #
@@ -63,6 +63,11 @@ class HrPayslip(models.Model):  #
         compute="_compute_org_dimensions",  #
         store=True,
         readonly=False,
+    )
+    is_company_executive = fields.Boolean(  #
+        compute="_compute_is_company_executive",  #
+        store=True,
+        string="Business Leader",  #
     )
     company_id = fields.Many2one(
         "res.company",
@@ -192,7 +197,7 @@ class HrPayslip(models.Model):  #
     warning_count = fields.Integer(compute="_compute_issue_counts", store=True)  #
     error_count = fields.Integer(compute="_compute_issue_counts", store=True)  #
     is_wrong_version = fields.Boolean(  #
-        compute="_compute_wrong_data_flags", store=True  #
+        compute="_compute_is_wrong_version", store=True  #
     )
     has_wrong_data = fields.Boolean(compute="_compute_wrong_data_flags", store=True)  #
     has_wrong_leaves = fields.Boolean(  #
@@ -230,3 +235,119 @@ class HrPayslip(models.Model):  #
     related_payslip_count = fields.Integer(  #
         compute="_compute_related_payslip_count", string="Related Count"  #
     )
+
+    _issues_dependencies = [  #
+        "salary_attachment_ids.state",  #
+        "salary_attachment_ids.date_start",  #
+        "salary_attachment_ids.date_estimated_end",  #
+        "salary_attachment_ids.date_end",  #
+        "salary_attachment_ids.salary_rule_id",  #
+        "salary_attachment_ids.amount",  #
+        "salary_attachment_ids.paid_amount",  #
+    ]
+
+    _AutoComputeFields = (  #
+        "employee_id", "version_id", "struct_id", "date_from", "date_to",  #
+    )
+
+    def _get_company_executive_type(self):  #
+        return self.env.ref(
+            "hr.contract_type_company_executive", raise_if_not_found=False  #
+        )
+
+    @api.depends("employee_type_id")  #
+    def _compute_is_company_executive(self):  #
+        executive_type = self._get_company_executive_type()  #
+        for slip in self:  #
+            slip.is_company_executive = bool(
+                executive_type and slip.employee_type_id == executive_type  #
+            )
+
+    def _get_auto_compute_payload(self):  #
+        """Return whether the form requested auto-compute and the touch fields."""
+        self.ensure_one()
+        return bool(self.env.context.get("payslip_form_auto_compute"))  #
+
+    def write(self, vals):  #
+        log_inputs = bool(self.env.context.get("payslip_log_input_changes"))  #
+        auto_compute = bool(self.env.context.get("payslip_form_auto_compute"))  #
+        skip_compute = bool(self.env.context.get("payslip_skip_auto_compute"))  #
+        touch_fields = set(self._AutoComputeFields)  #
+        key_fields = {"employee_id", "version_id", "struct_id", "date_from", "date_to"}  #
+        logs = []  #
+        if log_inputs and not (key_fields & set(vals)):  #
+            for slip in self:  #
+                logs.append((slip, slip._get_input_changes_log(vals)))  #
+        result = super().write(vals)  #
+        for slip, changes in logs:  #
+            if changes:  #
+                slip.message_post(body=changes)  #
+        if auto_compute and not skip_compute and (touch_fields & set(vals)):  #
+            self.compute_sheet()  #
+        return result
+
+    def _get_input_changes_log(self, vals):  #
+        """Build the chatter body describing form input edits."""
+        self.ensure_one()
+        commands = vals.get("input_line_ids") or []  #
+        if not commands:  #
+            return False
+        changes = []  #
+        old_lines = {line.id: line for line in self.input_line_ids}  #
+        for command in commands:  #
+            if not isinstance(command, (list, tuple)) or len(command) < 3:  #
+                continue
+            code, line_id, values = command[0], command[1], command[2]  #
+            if code == 1 and line_id in old_lines:  #
+                old = old_lines[line_id]  #
+                if "amount" in values and values.get("amount") != old.amount:  #
+                    changes.append(self.env._(
+                        "Changed %(rule)s (%(name)s) from %(old)s to %(new)s",  #
+                        rule=old.salary_rule_id.display_name,  #
+                        name=old.name or "",  #
+                        old=old.amount,
+                        new=values.get("amount"),  #
+                    ))
+                if (  #
+                    "custom_name" in values  #
+                    and values.get("custom_name") != old.custom_name  #
+                ):
+                    changes.append(self.env._(
+                        "Changed description for %(rule)s from %(old)s to %(new)s",  #
+                        rule=old.salary_rule_id.display_name,  #
+                        old=old.custom_name or "",  #
+                        new=values.get("custom_name") or "",  #
+                    ))
+            elif code == 4 and isinstance(values, dict):  #
+                rule = self.env["hr.salary.rule"].browse(values.get("salary_rule_id"))  #
+                changes.append(self.env._(
+                    "Added %(rule)s: %(amount)s (%(name)s)",  #
+                    rule=rule.display_name,  #
+                    amount=values.get("amount", 0.0),  #
+                    name=values.get("custom_name") or "",  #
+                ))
+            elif code == 2 and line_id in old_lines:  #
+                old = old_lines[line_id]  #
+                changes.append(self.env._(
+                    "Removed %(rule)s (%(name)s)",  #
+                    rule=old.salary_rule_id.display_name,  #
+                    name=old.name or "",  #
+                ))
+        if not changes:  #
+            return False
+        return self.env._("Inputs updated:\n- %(lines)s", lines="\n- ".join(changes))  #
+
+    def action_adjust_payslip(self):  #
+        """Open the correction wizard without the paid-payslip option."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",  #
+            "name": self.env._("Adjust Payslip"),  #
+            "res_model": "hr.payslip.correction.wizard",  #
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_payslip_ids": [(6, 0, self.ids)],  #
+                "default_correct_paid_payslips": False,  #
+            },
+        }

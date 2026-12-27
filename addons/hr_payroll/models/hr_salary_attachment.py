@@ -1,7 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import Command, api, fields, models  #
-from odoo.exceptions import ValidationError  #
+from odoo.exceptions import UserError, ValidationError  #
 
 
 class HrSalaryAttachment(models.Model):  #
@@ -34,7 +34,13 @@ class HrSalaryAttachment(models.Model):  #
         domain="[('input_usage_payslip', '=', True)]",  #
     )
     user_instructions = fields.Html(related="salary_rule_id.user_instructions")  #
+    allowed_rule_ids = fields.Many2many(
+        "hr.salary.rule", compute="_compute_allowed_rule_ids"  #
+    )  #
     salary_rule_warning = fields.Char(compute="_compute_salary_rule_warning")  #
+    similar_attachment_warning = fields.Text(
+        compute="_compute_similar_attachment_warning"  #
+    )
     is_recurring = fields.Boolean(string="Repeat", default=False, tracking=True)  #
     amount = fields.Float(
         required=True, digits="Payroll Rate", tracking=True  #
@@ -64,6 +70,9 @@ class HrSalaryAttachment(models.Model):  #
         "payslip_id",
         string="Payslips",
     )
+    payment_ids = fields.One2many(  #
+        "hr.payslip.attachment.payment", "attachment_id", string="Payments"  #
+    )
     payslip_count = fields.Integer(compute="_compute_payslip_count")  #
     has_done_payslip = fields.Boolean(compute="_compute_payslip_count")  #
     attachment = fields.Binary(string="Attachment", attachment=True)  #
@@ -91,13 +100,26 @@ class HrSalaryAttachment(models.Model):  #
         "The adjustment start date must be earlier than or equal to its end date.",  #
     )
 
+    _REBUILD_TRIGGER_FIELDS = (  #
+        "amount", "description", "date_start", "date_end", "date_estimated_end",  #
+        "employee_id", "salary_rule_id", "state", "is_recurring",  #
+    )
+
+    def _get_currency(self):  #
+        self.ensure_one()
+        return self.company_id.currency_id or self.env.company.currency_id  #
+
     @api.depends("amount", "paid_amount")  #
     def _compute_remaining_amount(self):  #
-        for attachment in self:
-            attachment.remaining_amount = attachment.amount - attachment.paid_amount  #
+        for attachment in self:  #
+            currency = attachment._get_currency()  #
+            remaining = (attachment.amount or 0.0) - (attachment.paid_amount or 0.0)  #
+            if currency:  #
+                remaining = currency.round(remaining)  #
+            attachment.remaining_amount = max(remaining, 0.0)  #
 
     def _compute_remaining_time(self):  #
-        for attachment in self:
+        for attachment in self:  #
             if attachment.state == "2_close":  #
                 attachment.remaining_time = self.env._("Done")  #
             else:
@@ -107,7 +129,7 @@ class HrSalaryAttachment(models.Model):  #
 
     @api.depends("payslip_ids", "payslip_ids.state")  #
     def _compute_payslip_count(self):  #
-        for attachment in self:
+        for attachment in self:  #
             attachment.payslip_count = len(attachment.payslip_ids)  #
             attachment.has_done_payslip = bool(  #
                 attachment.payslip_ids.filtered(  #
@@ -116,7 +138,7 @@ class HrSalaryAttachment(models.Model):  #
             )
 
     def _compute_salary_rule_warning(self):  #
-        for attachment in self:
+        for attachment in self:  #
             if attachment.salary_rule_id and not attachment.salary_rule_id.input_usage_payslip:  #
                 attachment.salary_rule_warning = self.env._(  #
                     "The salary rule is not configured as a payslip input."  #
@@ -124,26 +146,68 @@ class HrSalaryAttachment(models.Model):  #
             else:
                 attachment.salary_rule_warning = False  #
 
+    @api.depends("employee_id", "employee_id.version_id.structure_type_id")  #
+    def _compute_allowed_rule_ids(self):  #
+        context_types = self.env.context.get("allowed_structure_type_ids")  #
+        default_type = self.env.context.get("default_structure_type_id")  #
+        for attachment in self:  #
+            stype = (  #
+                attachment.employee_id.version_id.structure_type_id  #
+                if attachment.employee_id  #
+                else self.env["hr.payroll.structure.type"].browse(default_type)  #
+            )  #
+            if not stype and context_types:  #
+                stype = self.env["hr.payroll.structure.type"].browse(context_types)  #
+            rules = self.env["hr.salary.rule"].search([("input_usage_payslip", "=", True)])  #
+            if stype:  #
+                rules = rules.filtered(  #
+                    lambda r, s=stype: not r.struct_ids or bool(r.struct_ids & s.struct_ids)  #
+                )  #
+            attachment.allowed_rule_ids = rules  #
+
+    @api.depends("employee_id", "salary_rule_id", "state")  #
+    def _compute_similar_attachment_warning(self):  #
+        for attachment in self:  #
+            if not attachment.employee_id or not attachment.salary_rule_id:  #
+                attachment.similar_attachment_warning = False  #
+                continue
+            similar = self.search_count([  #
+                ("id", "!=", attachment.id),  #
+                ("employee_id", "=", attachment.employee_id.id),  #
+                ("salary_rule_id", "=", attachment.salary_rule_id.id),  #
+                ("state", "=", "1_open"),  #
+            ])
+            if similar:  #
+                attachment.similar_attachment_warning = self.env._(
+                    "Warning: the payslip line for %(rule)s on %(employee)s may "  #
+                    "disappear. Another running adjustment already uses this rule; "  #
+                    "consider a one-time adjustment instead.",  #
+                    rule=attachment.salary_rule_id.display_name,  #
+                    employee=attachment.employee_id.display_name,  #
+                )
+            else:  #
+                attachment.similar_attachment_warning = False  #
+
     def _compute_has_similar_attachment(self):  #
-        for attachment in self:
+        for attachment in self:  #
             if not attachment.employee_id or not attachment.salary_rule_id:  #
                 attachment.has_similar_attachment = False  #
                 continue
             attachment.has_similar_attachment = bool(self.search_count([  #
-                ("id", "!=", attachment.id),
+                ("id", "!=", attachment.id),  #
                 ("employee_id", "=", attachment.employee_id.id),  #
                 ("salary_rule_id", "=", attachment.salary_rule_id.id),  #
-                ("state", "=", "1_open"),
+                ("state", "=", "1_open"),  #
             ]))
 
-    def _compute_is_seized(self):
+    def _compute_is_seized(self):  #
         seized_codes = {"CHILD_SUPPORT", "ATTACH_SALARY", "ASSIG_SALARY"}  #
-        for attachment in self:
+        for attachment in self:  #
             attachment.is_seized = attachment.salary_rule_id.code in seized_codes  #
 
     @api.constrains("date_start", "date_end")  #
-    def _check_dates(self):
-        for attachment in self:
+    def _check_dates(self):  #
+        for attachment in self:  #
             if attachment.date_start and attachment.date_end and (  #
                 attachment.date_start > attachment.date_end  #
             ):
@@ -151,13 +215,87 @@ class HrSalaryAttachment(models.Model):  #
                     self.env._("The adjustment end date cannot precede its start date.")  #
                 )
 
-    def action_close(self):
+    def _check_typed_salary_inputs(self, employees, rules, exclude=None):  #
+        """Refuse adjustment when typed non-zero payslip inputs exist on the rule."""
+        if not employees or not rules:  #
+            return True
+        domain = [
+            ("employee_id", "in", employees.ids),  #
+            ("salary_rule_id", "in", rules.ids),  #
+            ("payslip_id.state", "in", ("draft", "validated")),  #
+            ("salary_attachment_id", "=", False),  #
+            ("amount", "!=", 0.0),  #
+        ]
+        inputs = self.env["hr.payslip.input"].sudo().search(domain)  #
+        payslips = inputs.mapped("payslip_id")  #
+        if payslips:  #
+            raise UserError(
+                self.env._(
+                    "The rule '%(rule)s' already has a typed amount on these payslips: "  #
+                    "%(payslips)s. Use a one-time adjustment on those payslips instead, "  #
+                    "or wait until they are paid.",  #
+                    rule=", ".join(rules.mapped("display_name")),  #
+                    payslips=", ".join(payslips.mapped("display_name")),  #
+                )
+            )
+        return True
+
+    @api.model_create_multi
+    def create(self, vals_list):  #
+        attachments = super().create(vals_list)  #
+        for attachment in attachments:  #
+            attachment._check_typed_salary_inputs(
+                attachment.employee_id, attachment.salary_rule_id  #
+            )
+        return attachments
+
+    def write(self, vals):  #
+        if "employee_id" in vals or "salary_rule_id" in vals:  #
+            for attachment in self:  #
+                employee = (  #
+                    self.env["hr.employee"].browse(vals["employee_id"])  #
+                    if "employee_id" in vals  #
+                    else attachment.employee_id  #
+                )
+                rule = (  #
+                    self.env["hr.salary.rule"].browse(vals["salary_rule_id"])  #
+                    if "salary_rule_id" in vals  #
+                    else attachment.salary_rule_id  #
+                )
+                attachment._check_typed_salary_inputs(employee, rule)  #
+        trigger = any(key in vals for key in self._REBUILD_TRIGGER_FIELDS)  #
+        employees_before = self.mapped("employee_id")  #
+        result = super().write(vals)  #
+        if trigger:  #
+            employees = employees_before | self.mapped("employee_id")  #
+            draft_slips = self.env["hr.payslip"].sudo().search([  #
+                ("employee_id", "in", employees.ids),  #
+                ("state", "=", "draft"),  #
+            ])
+            for slip in draft_slips:  #
+                slip._sync_salary_attachments()  #
+            if draft_slips:  #
+                draft_slips.compute_sheet()  #
+        return result
+
+    def action_close(self):  #
         self.write({"state": "2_close"})  #
         return True
 
-    def action_open(self):
+    def action_open(self):  #
         self.write({"state": "1_open"})  #
         return True
+
+    def action_close_and_unlink(self):  #
+        """Close running adjustments (end date today) and delete them."""
+        today = fields.Date.context_today(self)  #
+        for attachment in self:  #
+            if attachment.state == "1_open":  #
+                vals = {"state": "2_close", "date_end": today}  #
+                if attachment.date_start and attachment.date_start > today:  #
+                    vals["date_end"] = attachment.date_start  #
+                attachment.write(vals)  #
+        return self.unlink()  #
 
     def action_open_payslips(self):  #
         self.ensure_one()
@@ -169,9 +307,9 @@ class HrSalaryAttachment(models.Model):  #
             "domain": [("salary_attachment_ids", "in", self.ids)],  #
         }
 
-    def _get_active_amount(self):
+    def _get_active_amount(self):  #
         self.ensure_one()
-        if self.state != "1_open":
+        if self.state != "1_open":  #
             return 0.0
         return max(self.remaining_amount, 0.0)  #
 
@@ -179,15 +317,135 @@ class HrSalaryAttachment(models.Model):  #
         self.ensure_one()
         return min(max(total_amount or 0.0, 0.0), self._get_active_amount())  #
 
+    def _is_rounding_residue_zero(self, total_amount):  #
+        """True when the difference is only a currency-rounding residue."""
+        self.ensure_one()
+        currency = self._get_currency()  #
+        difference = (total_amount or 0.0) - self._get_active_amount()  #
+        if currency:  #
+            return currency.round(difference) <= 0.0  #
+        return round(difference, 2) <= 0.0  #
+
+    def _check_overpayment(self, total_amount):  #
+        self.ensure_one()
+        if (  #
+            total_amount and total_amount > 0  #
+            and not self._is_rounding_residue_zero(total_amount)  #
+        ):
+            raise UserError(
+                self.env._(
+                    "The payment of %(payment)s for adjustment '%(description)s' exceeds "  #
+                    "the remaining amount %(remaining)s (overpayment).",  #
+                    payment=total_amount,  #
+                    description=self.description or self.salary_rule_id.display_name,  #
+                    remaining=self.remaining_amount,  #
+                )
+            )
+        return True
+
     def record_payment(self, payslip, total_amount):  #
-        """Record the amount withheld by a validated payslip on this adjustment."""  #
-        for attachment in self:
+        """Record the amount withheld by a validated payslip on this adjustment."""
+        for attachment in self:  #
+            attachment._check_overpayment(total_amount)  #
             payment = attachment._get_payment_amount(total_amount)  #
-            if payment <= 0:
+            if payment <= 0:  #
                 continue
-            attachment.paid_amount += payment  #
-            if payslip:
+            attachment.paid_amount = round(attachment.paid_amount + payment, 4)  #
+            if payslip:  #
                 attachment.write({"payslip_ids": [Command.link(payslip.id)]})  #
+                self.env["hr.payslip.attachment.payment"].create({  #
+                    "attachment_id": attachment.id,  #
+                    "payslip_id": payslip.id,  #
+                    "amount": payment,  #
+                })
             if not attachment.is_recurring and attachment.remaining_amount <= 0:  #
                 attachment.write({"state": "2_close"})  #
         return True
+
+    def _reverse_payment(self, payment):  #
+        """Give a previously recorded payment back and reopen when due."""
+        for attachment in self:  #
+            paid = round(attachment.paid_amount - (payment.amount or 0.0), 4)  #
+            attachment.paid_amount = max(paid, 0.0)  #
+            currency = attachment._get_currency()  #
+            remaining = (attachment.amount or 0.0) - attachment.paid_amount  #
+            due = currency.round(remaining) > 0 if currency else remaining > 0  #
+            if attachment.state == "2_close" and due:  #
+                attachment.write({"state": "1_open"})  #
+        return True
+
+    @api.model
+    def action_open_generate_wizard(self):  #
+        """R43: New on the adjustment list opens the multi-employee wizard."""
+        return {
+            "type": "ir.actions.act_window",  #
+            "name": self.env._("Generate Payslip Adjustments"),  #
+            "res_model": "hr.salary.attachment.generate.multi.wizard",  #
+            "view_mode": "form",  #
+            "views": [[False, "form"]],  #
+            "target": "new",  #
+        }
+
+    @api.model
+    def get_import_templates(self):  #
+        return [{
+            "value": self.env._("Import Payslip Adjustments"),  #
+            "template": "/hr_payroll/static/xls/hr_salary_attachment.xlsx",  #
+        }]
+
+    def _resolve_import_rule(self, employee_name, rule_name):  #
+        """Resolve a unique usable salary rule for the employee's structure type."""
+        if not employee_name or not rule_name:  #
+            return None
+        employees = self.env["hr.employee"].with_context(active_test=False).search([  #
+            ("name", "=", employee_name),  #
+        ], limit=2)  #
+        if len(employees) != 1:  #
+            return None
+        employee = employees  #
+        version = employee.version_id  #
+        stype = version.structure_type_id if version else False  #
+        rules = self.env["hr.salary.rule"].search([  #
+            ("input_usage_payslip", "=", True),  #
+            ("name", "=", rule_name),  #
+        ])
+        usable = rules.filtered(  #
+            lambda rule, stype=stype: not rule.struct_ids  #
+            or bool(stype and rule.struct_ids & stype.struct_ids)  #
+        )
+        if len(usable) == 1:  #
+            return usable  #
+        return None
+
+    def load(self, fields, data):  #
+        """Resolve (employee, rule name) rows to the unique usable rule id."""
+        field_names = [  #
+            f if isinstance(f, str) else "/".join(str(x) for x in f) for f in fields  #
+        ]
+        employee_index = next(  #
+            (  #
+                i for i, name in enumerate(field_names)  #
+                if name in ("employee_id", "employee_id/id")  #
+            ),
+            None,
+        )
+        rule_index = next(  #
+            (i for i, name in enumerate(field_names) if name == "salary_rule_id"),  #
+            None,
+        )
+        if employee_index is None or rule_index is None:  #
+            return super().load(fields, data)  #
+        id_fields = list(fields) + ["salary_rule_id/.id"]  #
+        id_rows = []  #
+        for row in data:  #
+            row = list(row)  #
+            employee_name = row[employee_index] if employee_index < len(row) else ""  #
+            rule_name = row[rule_index] if rule_index < len(row) else ""  #
+            rule = self._resolve_import_rule(employee_name, rule_name)  #
+            if rule:  #
+                row[rule_index] = ""  #
+                id_rows.append(row + [str(rule.id)])  #
+            else:  #
+                id_rows.append(row + [""])  #
+        return super().load(id_fields, id_rows)  #
+

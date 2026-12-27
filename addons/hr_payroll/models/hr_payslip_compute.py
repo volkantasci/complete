@@ -217,11 +217,88 @@ class HrPayslipCompute(models.Model):  #
             slip.error_count = sum(1 for issue in issues if issue.get("severity") == "error")  #
             slip.warning_count = sum(1 for issue in issues if issue.get("severity") != "error")  #
 
-    @api.depends("version_id", "employee_id", "date_from", "date_to", "payslip_run_id")  #
+    @api.depends("version_id", "date_from", "date_to", "done_date", "worked_days_line_ids",  #
+                 "version_id.contract_date_start", "version_id.contract_date_end",  #
+                 "version_id.date_version", "version_id.active",  #
+                 "employee_id.version_ids.date_version",  #
+                 "employee_id.version_ids.contract_date_start",  #
+                 "employee_id.version_ids.contract_date_end")  #
+    def _compute_is_wrong_version(self):  #
+        for slip in self:
+            slip.is_wrong_version = slip._get_is_wrong_version()  #
+
+    def _get_expected_version(self):  #
+        """Version in effect at the payslip start date."""
+        self.ensure_one()
+        if not self.employee_id or not self.date_from:  #
+            return self.env["hr.version"]  #
+        versions = self.employee_id.version_ids.filtered(  #
+            lambda v: not v.date_version or v.date_version <= self.date_from  #
+        )
+        if not versions:  #
+            versions = self.employee_id.version_ids  #
+        return versions.sorted("date_version", reverse=True)[:1]  #
+
+    def _get_is_wrong_version(self):  #
+        self.ensure_one()
+        version = self.version_id  #
+        if not version:  #
+            return False
+        expected = self._get_expected_version()  #
+        if expected and expected != version:  #
+            return True
+        if version.active is False:  #
+            return True
+        if self.state == "draft" and self.edited:  #
+            return False
+        worked = self.worked_days_line_ids  #
+        built_on = min(worked.mapped("create_date")) if worked else self.done_date  #
+        if not built_on:  #
+            built_on = self.create_date  #
+        for candidate in self.employee_id.version_ids:  #
+            if candidate == version:  #
+                continue
+            date_version = candidate.date_version  #
+            if not date_version or not (self.date_from < date_version <= self.date_to):  #
+                continue
+            created = candidate.create_date  #
+            if not created or created <= built_on:  #
+                continue
+            same_contract = bool(  #
+                candidate.contract_date_start  #
+                and candidate.contract_date_start == version.contract_date_start  #
+            )
+            if same_contract:  #
+                return True
+            next_contract = bool(  #
+                version.contract_date_end  #
+                and candidate.contract_date_start  #
+                and candidate.contract_date_start  #
+                == version.contract_date_end + timedelta(days=1)  #
+            )
+            if not next_contract:  #
+                continue
+            has_out_of_contract = any(  #
+                line.code == "000.00" for line in worked  #
+            )
+            departure_written = bool(  #
+                getattr(candidate, "departure_id", False)  #
+                and candidate.write_date  #
+                and candidate.write_date > built_on  #
+            )
+            if (  #
+                not has_out_of_contract  #
+                and departure_written  #
+                and (worked or getattr(candidate, "departure_id", False))  #
+            ):  #
+                return True
+        return False
+
+    @api.depends("version_id", "employee_id", "date_from", "date_to", "payslip_run_id",  #
+                 "is_wrong_version")  #
     def _compute_wrong_data_flags(self):  #
         for slip in self:
             version = slip.version_id
-            slip.is_wrong_version = bool(version and version.active is False)  #
             slip.is_wrong_company_version = bool(  #
                 version and slip.company_id and version.company_id  #
                 and version.company_id != slip.company_id  #
@@ -252,6 +329,8 @@ class HrPayslipCompute(models.Model):  #
         """Compute salary rules for the given payslips in chronological order."""  #
         for slip in self.sorted(key=lambda s: (s.employee_id.id, s.date_from)):  #
             slip._compute_sheet_single()
+        if self:  #
+            self.write({"compute_date": fields.Date.context_today(self)})  #
         return True
 
     def _compute_sheet_single(self):  #
@@ -290,10 +369,6 @@ class HrPayslipCompute(models.Model):  #
                     rule, amount, localdict,
                     explanation=self._get_rule_explanation(rule, amount),  #
                 )
-        if self.id:
-            self.write({"compute_date": fields.Date.context_today(self)})  #
-        else:
-            self.compute_date = fields.Date.context_today(self)  #
 
     def _get_localdict(self, work_entries=None):  #
         """Evaluation context shared by every rule of the payslip."""  #
@@ -445,6 +520,11 @@ class HrPayslipCompute(models.Model):  #
             work_entry_type = getattr(entry, "work_entry_type_id", False)  #
             if not work_entry_type:
                 continue
+            if (  #
+                self.is_company_executive  #
+                and getattr(work_entry_type, "count_as", False) == "absence"  #
+            ):  #
+                work_entry_type = self._get_regular_work_entry_type()  #
             hours = getattr(entry, "duration", 0.0) or 0.0  #
             if not hours:
                 date_start = getattr(entry, "date_start", False)  #
@@ -496,6 +576,8 @@ class HrPayslipCompute(models.Model):  #
             work_entry_type = getattr(leave, "work_entry_type_id", False)  #
             if not work_entry_type:
                 continue
+            if self.is_company_executive:  #
+                work_entry_type = self._get_regular_work_entry_type()  #
             entry = grouped.setdefault(work_entry_type.id, {  #
                 "work_entry_type_id": work_entry_type.id,  #
                 "number_of_days": 0.0,
@@ -579,6 +661,8 @@ class HrPayslipCompute(models.Model):  #
         if not self.version_id:
             return True
         leave_values = self._get_leave_worked_day_values()  #
+        if self.is_company_executive:  #
+            leave_values = []  #
         leave_days = sum(values["number_of_days"] for values in leave_values)  #
         leave_hours = sum(values["number_of_hours"] for values in leave_values)  #
         scheduled_days, scheduled_hours = self._get_scheduled_period_totals()  #
@@ -624,6 +708,12 @@ class HrPayslipCompute(models.Model):  #
         if self.company_id:
             domain.append(("company_id", "=", self.company_id.id))  #
         attachments = self.env["hr.salary.attachment"].search(domain)  #
+        stale = self.input_line_ids.filtered(  #
+            lambda line: line.salary_attachment_id  #
+            and line.salary_attachment_id not in attachments  #
+        )  #
+        if stale:  #
+            stale.unlink()  #
         if not attachments:
             return attachments
         self.salary_attachment_ids = [Command.link(a.id) for a in attachments]  #

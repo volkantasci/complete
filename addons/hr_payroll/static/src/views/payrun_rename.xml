@@ -1,0 +1,37 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- R42/A57: pay-run breadcrumb rename control. This extension renders the
+         pencil and the inline input inside the breadcrumb row only while the
+         hr.payslip.run workspace controller has registered a rename host
+         (env.config.hrPayrollPayrunRename, see payrun_rename.js and
+         hr_payroll_batch_form.js). -->
+    <t t-inherit="web.Breadcrumbs" t-inherit-mode="extension" t-name="hr_payroll.BreadcrumbsRename">
+        <xpath expr="//div[hasclass('o_last_breadcrumb_item')]" position="inside">
+            <t t-if="this.isPayrunRename">
+                <t t-if="this.payrunRenameEditing">
+                    <input
+                        class="o_hr_payroll_payrun_rename_input form-control form-control-sm"
+                        type="text"
+                        t-att-value="this.payrunRenameValue"
+                        t-att-placeholder="this.payrunRenamePlaceholder"
+                        t-on-focus="(ev) =&gt; ev.target.select()"
+                        t-on-input="(ev) =&gt; this.onPayrunRenameInput(ev)"
+                        t-on-keydown="(ev) =&gt; this.onPayrunRenameKeydown(ev)"
+                        t-on-blur="() =&gt; this.onPayrunRenameBlur()"
+                    />
+                </t>
+                <t t-else="">
+                    <button
+                        class="o_hr_payroll_payrun_rename btn btn-sm btn-link p-0 ms-1 d-none d-lg-inline"
+                        data-tooltip="Rename pay run"
+                        t-on-click="() =&gt; this.onPayrunRenameClick()"
+                        type="button"
+                    >
+                        <i class="oi" data-icon="edit" />
+                    </button>
+                </t>
+            </t>
+        </xpath>
+    </t>
+</templates>

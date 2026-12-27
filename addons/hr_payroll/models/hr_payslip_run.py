@@ -190,8 +190,44 @@ class HrPayslipRun(models.Model):  #
     # ------------------------------------------------------------------  #
 
     def action_draft(self):
+        """Reset pay runs to draft with officer guard and cancel-then-draft route."""
         for run in self:
-            run.slip_ids.action_payslip_draft()  #
+            if run.slip_ids.filtered(
+                lambda s: s.state in ("validated", "paid")
+            ) and not self.env.user.has_group("hr_payroll.group_hr_payroll_officer"):
+                raise UserError(
+                    self.env._(
+                        "Only users with Payroll Officer rights can reset validated "
+                        "or paid pay runs to draft."
+                    )
+                )
+        for run in self:
+            paid_slips = run.slip_ids.filtered(lambda s: s.state == "paid")
+            if paid_slips:
+                run.slip_ids._raise_paid_slips_error(paid_slips)
+            run.slip_ids.action_payslip_draft()
+            run.write(
+                {
+                    "payment_report": False,
+                    "payment_report_filename": False,
+                    "payment_report_format": False,
+                    "payment_report_date": False,
+                }
+            )
+        return True
+
+    def _recompute_version_from_employee(self, employees):
+        """Recompute this run's version list from the given employees' payslips."""
+        runs = self
+        if not runs:
+            runs = self.search([])
+        employee_ids = employees.ids if employees else []
+        for run in runs:
+            slips = run.slip_ids
+            if employee_ids and slips:
+                slips = slips.filtered(lambda s: s.employee_id.id in employee_ids)
+            versions = slips.mapped("version_id")
+            run.write({"version_ids": [Command.set(versions.ids)]})
         return True
 
     def action_confirm(self):
@@ -217,7 +253,12 @@ class HrPayslipRun(models.Model):  #
                     "Only users with Payroll Officer rights can validate pay runs."  #
                 )
             )
-        self.slip_ids.action_payslip_done()  #
+        clean_ctx = {
+            key: value
+            for key, value in self.env.context.items()
+            if key not in ("default_state", "default_slip_ids", "default_payslip_run_id")
+        }
+        self.with_context(**clean_ctx).slip_ids.action_payslip_done()  #
         return True
 
     def action_paid(self):
@@ -249,7 +290,9 @@ class HrPayslipRun(models.Model):  #
             "target": "new",
             "context": {
                 "default_payslip_run_id": self.id,  #
-                "default_payslip_ids": [(6, 0, self.slip_ids.ids)],  #
+                "default_payslip_ids": [
+                    (6, 0, self.slip_ids.filtered(lambda s: s.state == "validated").ids)
+                ],  #
                 "default_export_format": export_format,  #
                 "default_effective_date": fields.Date.context_today(self),  #
             },

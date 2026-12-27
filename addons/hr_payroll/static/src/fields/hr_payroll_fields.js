@@ -212,7 +212,7 @@ export class PayslipTiles extends Component {  // payroll
             this.orm.searchRead(
                 "hr.payslip.input",
                 [["payslip_id", "=", slipId]],
-                ["name", "code", "salary_rule_id", "custom_name", "amount"]
+                ["name", "code", "salary_rule_id", "custom_name", "amount", "user_instructions"]
             ).catch(() => []),
         ]);
         this.state.workedDays = wdRows || [];
@@ -258,6 +258,20 @@ export class PayslipTiles extends Component {  // payroll
 
     get canAddInputs() {
         return Boolean(this.props.record.resId) && this.data.state === "draft";  // payroll
+    }
+
+    get isCompanyExecutive() {
+        return Boolean(this.data.is_company_executive);  // payroll
+    }
+
+    get showWorkedDays() {
+        return !this.isCompanyExecutive;  // payroll
+    }
+
+    get instructionTooltip() {
+        const rows = this.state.inputs || [];  // payroll
+        const text = rows.map((row) => row.user_instructions || "").join(" ").replace(/<[^>]*>/g, " ").trim();
+        return text || "";  // payroll
     }
 
     badgeFor(name) {

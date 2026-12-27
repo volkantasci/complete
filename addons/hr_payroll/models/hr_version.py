@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import api, fields, models  #
+from odoo.exceptions import UserError, ValidationError  #
 
 
 class HrVersion(models.Model):  #
@@ -161,3 +162,148 @@ class HrVersion(models.Model):  #
                 ("date_version", "<=", target_date),  #
             ], order="date_version desc", limit=1)  #
             version.payroll_config_id = config  #
+    _RECOMPUTE_PAYSLIP_FIELDS = (  #
+        "holidays", "resource_calendar_id", "contract_date_start",  #
+        "contract_date_end", "date_version", "active",  #
+    )
+
+    @api.model
+    def _get_contract_in_effect_today_domain(self):  #
+        today = fields.Date.context_today(self)  #
+        return [  #
+            ("contract_date_start", "<=", today),  #
+            "|",
+            ("contract_date_end", "=", False),  #
+            ("contract_date_end", ">=", today),  #
+        ]
+
+    def _get_fields_that_recompute_payslip(self):  #
+        """Hook: fields whose change recomputes unedited draft payslips."""
+        return list(self._RECOMPUTE_PAYSLIP_FIELDS)  #
+
+    def has_attendance_worked_time(self):  #
+        """R22: true when worked time is driven by recorded attendance."""
+        self.ensure_one()
+        return bool(getattr(self, "attendance_based", False))  #
+
+    def _covers_period(self, date_from, date_to):  #
+        self.ensure_one()
+        if self.contract_date_start and date_from and self.contract_date_start > date_from:  #
+            return False
+        if self.contract_date_end and date_to and self.contract_date_end < date_to:  #
+            return False
+        if self.date_version and date_from and self.date_version > date_from:  #
+            return False
+        return True
+
+    def _get_covering_version(self, date_from, date_to):  #
+        self.ensure_one()
+        if not self.employee_id:  #
+            return self.env["hr.version"]  #
+        versions = self.employee_id.version_ids.filtered(  #
+            lambda v: v.active and v._covers_period(date_from, date_to)  #
+        )
+        if not versions:  #
+            versions = self.employee_id.version_ids.filtered(  #
+                lambda v: v.active and not v.contract_date_start  #
+                and (not v.date_version or not date_from or v.date_version <= date_from)  #
+            )
+        return versions.sorted("date_version", reverse=True)[:1]  #
+
+    def _check_validated_payslips_archive(self):  #
+        self.ensure_one()
+        if self.active:  #
+            return True
+        validated = self.env["hr.payslip"].sudo().search_count([  #
+            ("version_id", "=", self.id),  #
+            ("state", "in", ("validated", "paid")),  #
+        ])
+        if validated:  #
+            raise ValidationError(
+                self.env._(
+                    "Contract version '%(name)s' cannot be archived because validated "  #
+                    "payslips exist for it.",  #
+                    name=self.display_name,  #
+                )
+            )
+        return True
+
+    @api.model_create_multi
+    def create(self, vals_list):  #
+        versions = super().create(vals_list)  #
+        if not self.env.context.get("skip_draft_payslip_version_update"):  #
+            versions.mapped("employee_id")._update_draft_payslips_version()  #
+        return versions
+
+    def write(self, vals):  #
+        recompute_fields = set(self._get_fields_that_recompute_payslip())  #
+        touches_dates = bool(recompute_fields & set(vals))  #
+        if vals.get("active") is False:  #
+            self._check_validated_payslips_archive()  #
+        result = super().write(vals)  #
+        if touches_dates and not self.env.context.get("skip_draft_payslip_version_update"):  #
+            self.mapped("employee_id")._update_draft_payslips_version()  #
+            self.env["hr.payslip.run"]._recompute_version_from_employee(  #
+                self.mapped("employee_id")  #
+            )
+        return result
+
+    def action_create_version_from_update(self, date_version=None, mode=None, values=None):  #
+        """R45: create or correct a version from an update flow."""
+        self.ensure_one()
+        if not date_version:  #
+            raise UserError(
+                self.env._(
+                    "An effective date is required to create or update the contract version."  #
+                )
+            )
+        date_version = fields.Date.to_date(date_version)  #
+        employee = self.employee_id  #
+        if not employee:  #
+            raise UserError(
+                self.env._("The contract version is not linked to an employee.")  #
+            )
+        existing = employee.version_ids.filtered(  #
+            lambda v: v.active and v.date_version == date_version  #
+        )[:1]
+        write_values = dict(values or {})  #
+        if mode == "current":  #
+            target = self  #
+            target.write(write_values)  #
+        elif existing:  #
+            target = existing  #
+            existing.write(write_values)  #
+        else:  #
+            create_values = {"date_version": date_version}  #
+            create_values.update(write_values)  #
+            target = employee.create_version(create_values)  #
+        return {
+            "type": "ir.actions.act_window",  #
+            "name": self.env._("Contract Version"),  #
+            "res_model": "hr.version",
+            "res_id": target.id,  #
+            "view_mode": "form",
+            "target": "current",  #
+        }
+
+    def _get_version_change_payslip_count(self, date_version=None):  #
+        self.ensure_one()
+        employee = self.employee_id  #
+        if not employee:  #
+            return 0
+        return self.env["hr.payslip"].search_count([  #
+            ("employee_id", "=", employee.id),  #
+            ("state", "=", "draft"),  #
+        ])
+
+    def action_open_version_change_dialog(self):  #
+        self.ensure_one()  #
+        return {  #
+            "type": "ir.actions.act_window",  #
+            "name": self.env._("Change Contract Version"),  #
+            "res_model": "hr.payroll.version.change.wizard",  #
+            "view_mode": "form",  #
+            "target": "new",  #
+            "context": {"default_version_id": self.id},  #
+        }  #
+

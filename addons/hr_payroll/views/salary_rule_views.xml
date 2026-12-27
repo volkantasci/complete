@@ -7,6 +7,10 @@
         <field type="xml" name="arch">
             <form js_class="salary_rule_form" string="Salary Rule">
                 <sheet>
+                    <div class="alert alert-warning o_hr_payroll_reset_banner" groups="hr_payroll.group_hr_payroll_manager" invisible="not modified_by_user" role="alert">
+                        <span>This record was modified from its shipped payroll data.</span>
+                        <button class="btn btn-sm btn-secondary" name="action_reset_rule" string="Reset" type="object" />
+                    </div>
                     <div class="oe_title">
                         <h1>
                             <field placeholder="e.g. Net Salary" name="name" />
@@ -134,8 +138,9 @@
                         <group string="Premium Pay">
                             <field name="is_premium_pay" />
                             <field name="parent_is_premium_pay" />
-                            <field name="premium_amount_per_hour" />
-                            <field name="premium_amount_per_day" />
+                            <field invisible="1" name="premium_currency_id" />
+                            <field options="{'currency_field': 'premium_currency_id'}" widget="monetary" name="premium_amount_per_hour" />
+                            <field options="{'currency_field': 'premium_currency_id'}" widget="monetary" name="premium_amount_per_day" />
                             <field name="premium_percentage_hourly_rate" />
                         </group>
                     </group>
@@ -193,6 +198,10 @@
         <field type="xml" name="arch">
             <form string="Rule Parameter">
                 <sheet>
+                    <div class="alert alert-warning o_hr_payroll_reset_banner" groups="hr_payroll.group_hr_payroll_manager" invisible="not modified_by_user" role="alert">
+                        <span>This record was modified from its shipped payroll data.</span>
+                        <button class="btn btn-sm btn-secondary" name="action_reset_rule_parameter" string="Reset" type="object" />
+                    </div>
                     <div class="oe_title">
                         <h1><field name="name" /></h1>
                     </div>
@@ -378,6 +387,10 @@
         <field type="xml" name="arch">
             <form string="Work Entry Type">
                 <sheet>
+                    <div class="alert alert-warning o_hr_payroll_reset_banner" groups="hr_payroll.group_hr_payroll_manager" invisible="not modified_by_user" role="alert">
+                        <span>This record was modified from its shipped payroll data.</span>
+                        <button class="btn btn-sm btn-secondary" name="action_reset_work_entry_type" string="Reset" type="object" />
+                    </div>
                     <group>
                         <group string="Identification">
                             <field name="name" />

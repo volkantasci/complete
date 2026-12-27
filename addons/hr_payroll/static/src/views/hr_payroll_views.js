@@ -10,7 +10,6 @@ const PAYROLL_VIEWS = {
     hr_payroll_payslip_list: listView,  // payroll
     payslip_run_list: listView,
     payslip_run_kanban: kanbanView,  // payroll
-    hr_payslip_batch_form: formView,  // payroll
     pay_run_calendar: calendarView,  // payroll
     hr_version_payrun_list: listView,  // payroll
     salary_rule_form: formView,

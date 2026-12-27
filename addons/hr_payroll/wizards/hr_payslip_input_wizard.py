@@ -20,6 +20,7 @@ class HrPayslipInputWizard(models.TransientModel):  #
     description = fields.Char(string="Description")  #
     amount = fields.Float(string="Value", digits="Payroll Rate")  #
     currency_id = fields.Many2one(related="payslip_id.currency_id")  #
+    user_instructions = fields.Html(related="salary_rule_id.user_instructions")  #
 
     def _add_payslip_input(self):
         self.ensure_one()

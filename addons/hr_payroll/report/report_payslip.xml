@@ -60,11 +60,11 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr t-as="worked_day" t-foreach="doc._get_report_worked_days()">
-                                        <td t-out="worked_day.name" />
-                                        <td class="text-end" t-out="worked_day.number_of_days" />
-                                        <td class="text-end" t-out="worked_day.number_of_hours" />
-                                        <td class="text-end" t-out="worked_day.amount" />
+                                    <tr t-as="worked_day" t-foreach="doc._get_report_worked_days_rows()">
+                                        <td t-out="worked_day['name']" />
+                                        <td class="text-end" t-out="worked_day['number_of_days']" />
+                                        <td class="text-end" t-out="worked_day['number_of_hours']" />
+                                        <td class="text-end" t-out="worked_day['amount']" />
                                     </tr>
                                 </tbody>
                             </table>
@@ -94,19 +94,19 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr t-as="line" t-foreach="doc._get_report_lines()">
+                                    <tr t-as="line" t-foreach="doc._get_report_line_rows()">
                                         <td>
-                                            <span style="font-weight:bold" t-if="line.bold">
-                                                <span t-out="line.name" />
+                                            <span style="font-weight:bold" t-if="line['bold']">
+                                                <span t-out="line['name']" />
                                             </span>
-                                            <span t-else="" t-out="line.name" />
-                                            <div class="text-muted small" t-if="line.explanation" t-out="line.explanation" />
+                                            <span t-else="" t-out="line['name']" />
+                                            <div class="text-muted small" t-if="line['explanation']" t-out="line['explanation']" />
                                         </td>
-                                        <td class="text-end" t-out="line.quantity" />
-                                        <td class="text-end" t-out="line.rate" />
-                                        <td class="text-end" t-out="line.amount" />
-                                        <td class="text-end" t-out="line.total" />
-                                        <td class="text-end" t-out="line.ytd" />
+                                        <td class="text-end" t-out="line['quantity']" />
+                                        <td class="text-end" t-out="line['rate']" />
+                                        <td class="text-end" t-out="line['amount']" />
+                                        <td class="text-end" t-out="line['total']" />
+                                        <td class="text-end" t-out="line['ytd']" />
                                     </tr>
                                 </tbody>
                             </table>

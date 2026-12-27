@@ -35,10 +35,9 @@
         <field eval="'hr.payslip.form'" name="name" />
         <field eval="'hr.payslip'" name="model" />
         <field type="xml" name="arch">
-            <form class="o_hr_payroll_payslip_form" string="Payslip">
+            <form class="o_hr_payroll_payslip_form" js_class="hr_payroll_payslip_form" string="Payslip">
                 <header>
                     <button class="btn-primary" invisible="state != 'draft'" name="action_payslip_done" string="Validate" type="object" />
-                    <button class="btn-secondary" invisible="state != 'draft'" name="compute_sheet" string="Compute" type="object" />
                     <button class="btn-secondary" invisible="state != 'draft'" name="action_print_payslip" string="Print" type="object" />
                     <button class="btn-secondary" invisible="state != 'draft'" name="action_payslip_cancel" string="Cancel" type="object" />
                     <button class="btn-primary" invisible="state not in ('validated', 'paid')" name="action_send_by_email" string="Send By Email" type="object" />
@@ -64,7 +63,9 @@
                     <field invisible="1" name="sum_worked_days" />
                     <field invisible="1" name="sum_worked_hours" />
                     <field invisible="1" name="pdf_preview" />
+                    <field invisible="1" name="is_company_executive" />
                     <field invisible="1" name="warning_count" />
+                    <field invisible="1" name="edited" />
                     <field invisible="1" name="error_count" />
                     <field invisible="1" widget="actionable_warnings" name="issues" />
                     <widget name="payslip_header" />
@@ -81,7 +82,7 @@
                     <field invisible="1" name="input_line_ids">
                         <list>
                             <field name="name" />
-                            <field name="salary_rule_id" />
+                            <field widget="salary_rule_picker" name="salary_rule_id" />
                             <field name="custom_name" />
                             <field name="amount" />
                         </list>
@@ -94,6 +95,7 @@
                             <field widget="payslip_lines_2many" name="line_ids">
                                 <list editable="bottom" decoration-muted="appears_on_payslip == 'never' or (appears_on_payslip == 'non_zero' and total == 0)">
                                     <field column_invisible="True" name="appears_on_payslip" />
+                                    <field column_invisible="True" name="manually_modified" />
                                     <field widget="handle" name="sequence" />
                                     <field name="salary_rule_id" />
                                     <field string="Name" name="name" />

@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models  #
+from odoo import api, fields, models  #
 
 
 class HrPayrollDeclarationMixin(models.AbstractModel):  #
@@ -33,13 +33,76 @@ class HrPayrollDeclarationMixin(models.AbstractModel):  #
     def action_generate_declarations(self):  #
         for record in self:
             errors = []
+            flagged = False
             for line in record.line_ids:
+                if not record._sheet_has_pdf_report(line):
+                    continue
                 try:
                     line.action_generate_pdf()
+                    flagged = True
                 except Exception as err:  # noqa: BLE001 - report per-line generation errors  #
                     errors.append(f"{line.display_name}: {err}")  #
             record.pdf_error = "\n".join(errors) if errors else False  #
+            if flagged:
+                record._trigger_declaration_pdf_cron()
         return True
+
+    def _get_pdf_report_for_sheet(self, sheet_model):  #
+        """Return the first PDF report declared by the sheet's model, if any."""
+        if not sheet_model:  #
+            return self.env["ir.actions.report"]  #
+        try:  #
+            model = self.env[sheet_model]  #
+        except KeyError:  #
+            return self.env["ir.actions.report"]  #
+        reports = self.env["ir.actions.report"].sudo().search([  #
+            ("model", "=", sheet_model),  #
+            ("report_type", "=", "qweb-pdf"),  #
+        ])
+        if reports:  #
+            return reports  #
+        report = getattr(model, "report_id", False)  #
+        if report and report.report_type == "qweb-pdf":  #
+            return report  #
+        return self.env["ir.actions.report"]  #
+
+    def _sheet_has_pdf_report(self, declaration):  #
+        """True when the declaration's source sheet declares a PDF report."""
+        return bool(self._get_pdf_report_for_sheet(declaration.res_model))  #
+
+    def _trigger_declaration_pdf_cron(self):  #
+        cron = self.env.ref(  #
+            "hr_payroll.ir_cron_generate_payslip_pdfs", raise_if_not_found=False  #
+        )  #
+        if cron and cron.active:  #
+            cron._trigger()  #
+            return True
+        return False
+
+    def _cleanup_orphan_declarations(self):  #
+        """Delete declarations whose sheet model or record no longer exists."""
+        Declaration = self.env["hr.payroll.employee.declaration"].sudo()  #
+        removed = Declaration  #
+        for declaration in Declaration.search([]):  #
+            model_name = declaration.res_model  #
+            if not model_name:  #
+                continue
+            try:  #
+                model = self.env[model_name]  #
+            except KeyError:  #
+                removed |= declaration  #
+                continue
+            if not model.browse(declaration.res_id).exists():  #
+                removed |= declaration  #
+        if removed:  #
+            removed.unlink()  #
+        return len(removed)  #
+
+    def action_cleanup_orphan_declarations(self):  #
+        self.ensure_one()
+        self._cleanup_orphan_declarations()  #
+        return True
+
 
     def action_open_declarations(self):  #
         self.ensure_one()
@@ -93,11 +156,74 @@ class HrPayrollEmployeeDeclaration(models.Model):  #
         "An employee declaration must be unique per employee and source record.",  #
     )
 
+    @api.model
+    def _get_pdf_report_for_sheet(self, sheet_model):  #
+        if not sheet_model:  #
+            return self.env["ir.actions.report"]  #
+        try:  #
+            model = self.env[sheet_model]  #
+        except KeyError:  #
+            return self.env["ir.actions.report"]  #
+        reports = self.env["ir.actions.report"].sudo().search([  #
+            ("model", "=", sheet_model),  #
+            ("report_type", "=", "qweb-pdf"),  #
+        ])
+        if reports:  #
+            return reports  #
+        report = getattr(model, "report_id", False)  #
+        if report and report.report_type == "qweb-pdf":  #
+            return report  #
+        return self.env["ir.actions.report"]  #
+
+    def _sheet_has_pdf_report(self, declaration):  #
+        return bool(self._get_pdf_report_for_sheet(declaration.res_model))  #
+
+    @api.model
+    def _trigger_declaration_pdf_cron(self):  #
+        cron = self.env.ref(  #
+            "hr_payroll.ir_cron_generate_payslip_pdfs", raise_if_not_found=False  #
+        )  #
+        if cron and cron.active:  #
+            cron._trigger()  #
+            return True
+        return False
+
+    @api.model
+    def _cleanup_orphan_declarations(self):  #
+        removed = self  #
+        for declaration in self.search([]):  #
+            model_name = declaration.res_model  #
+            if not model_name:  #
+                continue
+            try:  #
+                model = self.env[model_name]  #
+            except KeyError:  #
+                removed |= declaration  #
+                continue
+            if not model.browse(declaration.res_id).exists():  #
+                removed |= declaration  #
+        if removed:  #
+            removed.unlink()  #
+        return len(removed)  #
+
+    def _cleanup_records(self):  #
+        return self._cleanup_orphan_declarations()  #
+
+    def action_cleanup_orphan_declarations(self):  #
+        self._cleanup_orphan_declarations()  #
+        return True
+
     def action_generate_pdf(self):  #
         for declaration in self:
+            has_report = bool(
+                declaration._get_pdf_report_for_sheet(declaration.res_model)  #
+            )
+            if not has_report:  #
+                continue
             declaration.write({
                 "state": "pdf_to_generate",
                 "pdf_to_generate": True,
                 "declaration_error": False,
             })
+            declaration._trigger_declaration_pdf_cron()  #
         return True

@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import api, fields, models  #
+from odoo.exceptions import UserError  #
 
 _PAYROLL_GROUP = "hr_payroll.group_hr_payroll_user"  #
 
@@ -101,6 +102,12 @@ class HrEmployee(models.Model):  #
         currency_field="payroll_currency_id",  #
         groups=_PAYROLL_GROUP,
     )
+    payroll_employee_search = fields.Char(  #
+        compute="_compute_payroll_employee_search",  #
+        search="_search_payroll_employee_search",  #
+        string="Employee (Payroll)",  #
+        groups=_PAYROLL_GROUP,  #
+    )
     issues = fields.Json(
         related="version_id.issues", string="Payroll Issues", groups=_PAYROLL_GROUP  #
     )
@@ -135,6 +142,22 @@ class HrEmployee(models.Model):  #
             version = employee.version_id
             employee.payroll_properties = version.payroll_properties if version else {}  #
 
+    def _compute_payroll_employee_search(self):  #
+        for employee in self:  #
+            employee.payroll_employee_search = " ".join(  #
+                filter(None, [employee.name, employee.registration_number,  #
+                              employee.external_code, employee.work_email])  #
+            )  #
+
+    @api.model
+    def _search_payroll_employee_search(self, operator, value):  #
+        if operator not in ("ilike", "like", "=like", "=ilike"):  #
+            operator = "ilike"  #
+        return ["|", "|", "|", ("name", operator, value),  #
+                ("registration_number", operator, value),  #
+                ("external_code", operator, value),  #
+                ("work_email", operator, value)]  #
+
     def action_open_payslips(self):  #
         self.ensure_one()
         return {
@@ -148,11 +171,119 @@ class HrEmployee(models.Model):  #
 
     def action_open_salary_attachments(self):  #
         self.ensure_one()
+        context = {"default_employee_id": self.id}  #
+        if self.structure_type_id:  #
+            context["default_structure_type_id"] = self.structure_type_id.id  #
+            context["allowed_structure_type_ids"] = [self.structure_type_id.id]  #
         return {
             "type": "ir.actions.act_window",  #
             "name": self.env._("Payslip Adjustments"),  #
             "res_model": "hr.salary.attachment",  #
             "view_mode": "list,form",
             "domain": [("employee_id", "=", self.id)],  #
-            "context": {"default_employee_id": self.id},  #
+            "context": context,
         }
+
+    def _get_version_data_for_contracts(self):  #
+        """Active versions with contract dates for draft payslip version moves."""  #
+        self.ensure_one()
+        return self.version_ids.filtered(lambda v: v.active)  #
+
+    def _update_draft_payslips_version(self):  #
+        """R-W3: move and refresh unedited draft payslips whose version no longer fits."""
+        for employee in self:  #
+            versions = employee._get_version_data_for_contracts()  #
+            if not versions:  #
+                continue
+            drafts = self.env["hr.payslip"].sudo().search([  #
+                ("employee_id", "=", employee.id),  #
+                ("state", "=", "draft"),  #
+                ("edited", "=", False),  #
+            ])
+            to_compute = self.env["hr.payslip"]  #
+            for slip in drafts:  #
+                current = slip.version_id  #
+                if current and current._covers_period(slip.date_from, slip.date_to):  #
+                    continue
+                covering = versions.filtered(  #
+                    lambda v, d_from=slip.date_from, d_to=slip.date_to:  #
+                    v._covers_period(d_from, d_to)  #
+                ).sorted("date_version", reverse=True)[:1]
+                if covering and covering != current:  #
+                    slip.write({"version_id": covering.id})  #
+                    to_compute |= slip  #
+                elif not covering and current:  #
+                    to_compute |= slip  #
+            for slip in to_compute:  #
+                if slip.version_id:  #
+                    slip._sync_worked_days()  #
+                    slip.compute_sheet()  #
+            if to_compute:  #
+                self.env["hr.payslip.run"]._recompute_version_from_employee(employee)  #
+        return True
+
+    def create_version(self, values):  #
+        """W3: create a version then join overlapping previous-contract pay runs."""
+        self.ensure_one()
+        version = super().create_version(values)  #
+        self._join_pay_runs_for_new_version(version)  #
+        self._update_draft_payslips_version()  #
+        return version
+
+    def _join_pay_runs_for_new_version(self, version):  #
+        """Join previous-contract pay runs overlapping the new contract."""
+        self.ensure_one()
+        if not version or not version.date_version:  #
+            return True
+        previous_versions = self.version_ids.filtered(  #
+            lambda v: v != version and v.active  #
+            and v.structure_type_id == version.structure_type_id  #
+        )
+        if not previous_versions:  #
+            return True
+        end_date = version.contract_date_end  #
+        new_start = version.contract_date_start or version.date_version  #
+        runs = self.env["hr.payslip.run"].search([  #
+            ("structure_id", "in", version.structure_type_id.struct_ids.ids),  #
+        ])
+        for run in runs:  #
+            if run.date_end and run.date_end < new_start:  #
+                continue
+            if end_date and run.date_start and run.date_start > end_date:  #
+                continue
+            slips = run.slip_ids.filtered(lambda s: s.employee_id == self)  #
+            if not slips:  #
+                continue
+            if slips.filtered(lambda s: s.origin_payslip_id or s.is_correction_payslip):  #
+                continue
+            run_versions = {s.version_id.id for s in slips}  #
+            if run_versions & set(previous_versions.ids):  #
+                run.write({"version_ids": [models.Command.link(version.id)]})  #
+            starts_at_run = (  #
+                version.date_version  #
+                and run.date_start  #
+                and version.date_version <= run.date_start  #
+                and (not end_date or run.date_start <= end_date)  #
+            )
+            if starts_at_run:  #
+                old_slips = slips.filtered(  #
+                    lambda s: s.version_id in previous_versions  #
+                )  #
+                if old_slips and all(  #
+                    s.state == "draft" and not s.edited for s in old_slips  #
+                ):  #
+                    old_slips.write({"version_id": version.id})  #
+                    for slip in old_slips:  #
+                        slip._sync_worked_days()  #
+                    old_slips.compute_sheet()  #
+        return True
+
+    def action_open_version_change_dialog(self):  #
+        """R45: open the version-change dialog for the current contract version."""
+        self.ensure_one()  #
+        version = self.version_id or self.version_ids.filtered("active")[:1]  #
+        if not version:  #
+            raise UserError(  #
+                self.env._("This employee has no contract version to update.")  #
+            )  #
+        return version.action_open_version_change_dialog()  #

@@ -40,10 +40,10 @@
                         </div>
                         <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
                             <tbody>
-                                <tr t-as="line" t-foreach="doc._get_report_lines()">
-                                    <td style="padding: 3px 0;" t-out="line.name" />
-                                    <td style="padding: 3px 0; text-align: right;" t-out="line.quantity" />
-                                    <td style="padding: 3px 0; text-align: right;" t-out="line.total" />
+                                <tr t-as="line" t-foreach="doc._get_report_line_rows()">
+                                    <td style="padding: 3px 0;" t-out="line['name']" />
+                                    <td style="padding: 3px 0; text-align: right;" t-out="line['quantity']" />
+                                    <td style="padding: 3px 0; text-align: right;" t-out="line['total']" />
                                 </tr>
                             </tbody>
                         </table>

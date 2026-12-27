@@ -20,6 +20,8 @@ access_hr_payroll_payment_report_wizard_user,Payment report wizard payroll user,
 access_hr_payslip_correction_wizard_user,Correction wizard payroll user,hr.payslip.correction.wizard,group_hr_payroll_user,cru,
 access_hr_payroll_salary_increase_wizard_user,Salary increase wizard payroll user,hr.payroll.salary.increase,group_hr_payroll_user,cru,
 access_hr_payroll_set_schedule_wizard_user,Set schedule wizard payroll user,hr.payroll.set.schedule.wizard,group_hr_payroll_user,cru,
+access_hr_payroll_version_change_wizard_user,Version change dialog payroll user,hr.payroll.version.change.wizard,group_hr_payroll_user,cru,
+access_hr_payroll_version_change_wizard_hr_user,Version change dialog HR user,hr.payroll.version.change.wizard,hr.group_hr_user,cru,
 access_hr_salary_attachment_generate_multi_wizard_user,Generate adjustments wizard payroll user,hr.salary.attachment.generate.multi.wizard,group_hr_payroll_user,cru,
 access_hr_salary_rule_user_read,Salary rule payroll user read,hr.salary.rule,group_hr_payroll_user,read,
 access_hr_salary_rule_manager,Salary rule payroll manager access,hr.salary.rule,group_hr_payroll_manager,crud,
@@ -36,6 +38,9 @@ access_hr_rule_parameter_hr_user_read,Rule parameter HR user read,hr.rule.parame
 access_hr_rule_parameter_value_hr_user_read,Rule parameter value HR user read,hr.rule.parameter.value,hr.group_hr_user,read,
 hr_payslip_comp_rule,Payslip multi-company rule,hr.payslip,,crud,"[('company_id', 'in', company_ids)]"
 hr_payslip_line_comp_rule,Payslip line multi-company rule,hr.payslip.line,,crud,"[('company_id', 'in', company_ids)]"
+access_hr_payslip_attachment_payment_user,Payslip adjustment payment payroll user access,hr.payslip.attachment.payment,group_hr_payroll_user,crud,
+hr_payslip_input_comp_rule,Payslip input multi-company rule,hr.payslip.input,,crud,"[('payslip_id.company_id', 'in', company_ids)]"
+hr_payslip_worked_days_comp_rule,Payslip worked days multi-company rule,hr.payslip.worked_days,,crud,"[('payslip_id.company_id', 'in', company_ids)]"
 hr_payslip_run_comp_rule,Pay run multi-company rule,hr.payslip.run,,crud,"[('company_id', 'in', company_ids)]"
 hr_salary_attachment_comp_rule,Payslip adjustment multi-company rule,hr.salary.attachment,,crud,"[('company_id', 'in', company_ids)]"
 hr_payroll_headcount_comp_rule,Headcount multi-company rule,hr.payroll.headcount,,crud,"[('company_id', 'in', company_ids)]"

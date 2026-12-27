@@ -755,3 +755,69 @@ $o-hr-payroll-teal: #017E84;
         }
     }
 }
+
+// R42: salary-rule picker, warning reset banner, pay-run rename, cog menu.
+.o_hr_payroll_salary_rule_picker { /* payroll */
+    display: block;
+    width: 100%;
+}
+
+.o_hr_payroll_salary_rule_option { /* payroll */
+    display: flex;
+    flex-direction: column;
+    min-width: 8rem;
+    max-width: 24rem;
+    white-space: normal;
+    line-height: 1.25;
+}
+
+.o_hr_payroll_salary_rule_option .o_hr_payroll_salary_rule_name { /* payroll */
+    font-weight: 600;
+}
+
+.o_hr_payroll_rule_instructions_lines { /* payroll */
+    max-width: 24rem;
+    white-space: normal;
+    line-height: 1.25;
+    font-size: 0.85em;
+}
+
+.o-autocomplete--dropdown-menu .o_hr_payroll_rule_instructions_lines,
+.o-autocomplete--dropdown-menu .o_hr_payroll_salary_rule_option { /* payroll */
+    max-width: 24rem;
+    white-space: normal;
+}
+
+.o_hr_payroll_reset_banner { /* payroll */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.o_hr_payroll_payrun_rename { /* payroll */
+    opacity: 0;
+    transition: opacity 0.12s ease-in-out;
+}
+
+.o_last_breadcrumb_item:hover .o_hr_payroll_payrun_rename,
+.o_last_breadcrumb_item:focus-within .o_hr_payroll_payrun_rename { /* payroll */
+    opacity: 1;
+}
+
+.o_hr_payroll_payrun_rename_input { /* payroll */
+    min-width: 12rem;
+    width: 12rem;
+    font-size: inherit;
+    font-weight: inherit;
+    background: transparent;
+    border: 1px solid var(--o-brand-primary, #714B67);
+    border-radius: 4px;
+    padding: 1px 6px;
+}
+
+@media (max-width: 390px) { /* payroll */
+    .o_hr_payroll_payrun_rename { /* payroll */
+        display: none !important;
+    }
+}

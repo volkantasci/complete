@@ -105,6 +105,9 @@
                                         </strong>
                                         <span class="o_hr_payroll_warning_description" t-out="warning.description" />
                                     </div>
+                                    <button class="btn btn-secondary" t-if="this.canResetWarning(warning)" t-on-click="() =&gt; this.resetRecords(warning)" type="button">
+                                        Reset
+                                    </button>
                                     <button class="btn btn-primary o_hr_payroll_see_details" t-on-click="() =&gt; this.openWarning(warning)" type="button">
                                         See details
                                     </button>

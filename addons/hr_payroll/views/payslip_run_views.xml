@@ -84,7 +84,7 @@
         <field eval="'hr.payslip.run'" name="model" />
         <field eval="5" name="priority" />
         <field type="xml" name="arch">
-            <form class="o_hr_payroll_payrun_workspace" string="Pay Run">
+            <form class="o_hr_payroll_payrun_workspace" js_class="hr_payslip_batch_form" string="Pay Run">
                 <header>
                     <button class="btn-primary" name="action_open_add_payslip" string="New ▾" type="object" />
                     <button class="btn-primary" invisible="state not in ['00_draft', '01_ready']" name="action_validate" string="Validate" type="object" />

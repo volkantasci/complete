@@ -52,8 +52,8 @@
         </div>
     </t>
     <t t-name="hr_payroll.PayslipTiles">
-        <div class="o_hr_payroll_tiles_grid">
-            <div class="o_hr_payroll_tile o_hr_payroll_worked_day_tile" t-as="tile" t-foreach="this.workedDays" t-key="tile.id">
+        <div class="o_hr_payroll_tiles_grid" t-att-class="{ 'o_hr_payroll_tiles_no_worked_days': !this.showWorkedDays }">
+            <div class="o_hr_payroll_tile o_hr_payroll_worked_day_tile" t-if="this.showWorkedDays" t-as="tile" t-foreach="this.workedDays" t-key="tile.id">
                 <span class="o_hr_payroll_tile_badge" t-out="tile.badge" />
                 <div class="o_hr_payroll_tile_body">
                     <div class="o_hr_payroll_tile_title" t-out="tile.name" />
@@ -63,7 +63,7 @@
                 </div>
                 <span class="o_hr_payroll_tile_amount" t-out="tile.amount" />
             </div>
-            <div class="o_hr_payroll_tile o_hr_payroll_input_tile" t-as="tile" t-foreach="this.inputs" t-key="tile.id">
+            <div class="o_hr_payroll_tile o_hr_payroll_input_tile" t-att-data-tooltip="this.instructionTooltip || None" t-as="tile" t-foreach="this.inputs" t-key="tile.id">
                 <span class="o_hr_payroll_tile_badge o_hr_payroll_tile_input_badge">
                     <i class="oi" data-icon="receipt_long" />
                 </span>
@@ -89,5 +89,20 @@
             </div>
             <iframe class="o_hr_payroll_pdf_iframe" t-att-src="this.pdfUrl" t-if="!this.state.collapsed" title="Payslip preview" />
         </div>
+    </t>
+    <t t-name="hr_payroll.SalaryRulePicker">
+        <div class="o_hr_payroll_salary_rule_picker o_field_many2one">
+            <Many2One t-props="this.m2oProps">
+                <t t-set-slot="autoCompleteItem" t-slot-scope="autoCompleteItemScope">
+                    <div class="o_hr_payroll_salary_rule_option">
+                        <span class="o_hr_payroll_salary_rule_name fw-bold" t-out="autoCompleteItemScope.record?.name || autoCompleteItemScope.label" />
+                        <div class="o_hr_payroll_rule_instructions_lines text-muted" t-if="autoCompleteItemScope.record?.user_instructions" t-out="this.instructionsFor(autoCompleteItemScope.record)" />
+                    </div>
+                </t>
+            </Many2One>
+        </div>
+    </t>
+    <t t-name="hr_payroll.SalaryRuleInstructions">
+        <span class="o_hr_payroll_rule_instructions" t-if="this.plainText" t-att-data-tooltip="this.plainText" t-out="this.plainText" />
     </t>
 </templates>

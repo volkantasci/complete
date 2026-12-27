@@ -34,7 +34,7 @@
             <list string="Payslip Lines">
                 <field name="employee_id" />
                 <field name="date_from" />
-                <field name="salary_rule_id" />
+                <field widget="salary_rule_picker" name="salary_rule_id" />
                 <field name="code" />
                 <field name="quantity" />
                 <field name="rate" />
@@ -124,7 +124,7 @@
             <list string="Other Inputs">
                 <field name="employee_id" />
                 <field name="date_from" />
-                <field name="salary_rule_id" />
+                <field widget="salary_rule_picker" name="salary_rule_id" />
                 <field name="code" />
                 <field name="name" />
                 <field name="amount" />

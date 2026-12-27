@@ -80,6 +80,7 @@ def _post_init_hook(env) -> None:  #
         )
         payroll_manager = env.ref("hr_payroll.group_hr_payroll_manager")  #
         action.write({"group_ids": [Command.set([payroll_manager.id])]})  #
+    env["hr.payslip"]._record_initial_data_hashes()  #
     _logger.info("hr_payroll: post-install configuration completed.")  #
 
 

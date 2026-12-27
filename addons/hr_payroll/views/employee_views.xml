@@ -8,6 +8,9 @@
         <field eval="'primary'" name="mode" />
         <field eval="20" name="priority" />
         <field type="xml" name="arch">
+            <xpath position="inside" expr="//header">
+                <button class="btn-secondary" groups="hr.group_hr_user" invisible="not id or not version_id" name="action_open_version_change_dialog" string="New Version" type="object" />
+            </xpath>
             <xpath position="inside" expr="//div[@name='button_box']">
                 <button class="oe_stat_button" groups="hr_payroll.group_hr_payroll_user" invisible="payslip_count == 0" name="action_open_payslips" type="object">
                     <field string="Payslips" widget="statinfo" name="payslip_count" />
@@ -65,14 +68,24 @@
         <field eval="'hr.employee'" name="model" />
         <field type="xml" name="arch">
             <search string="Employees">
-                <field name="name" />
+                <field name="name" filter_domain="['|', ('work_email', 'ilike', self), ('name', 'ilike', self)]" />
+                <field groups="hr_payroll.group_hr_payroll_user" name="payroll_employee_search" string="Employee" />
+                <field groups="hr_payroll.group_hr_payroll_user" name="registration_number" string="Reference" />
+                <field groups="hr_payroll.group_hr_payroll_user" name="external_code" string="External Code" />
+                <field name="work_email" />
                 <field name="job_id" />
                 <field name="department_id" />
                 <filter domain="[('active', '=', True)]" name="filter_active" string="Active" />
                 <filter domain="[('active', '=', False)]" name="filter_archived" string="Archived" />
+                <filter groups="hr_payroll.group_hr_payroll_user" domain="[('review_state', '=', '2_to_review')]" name="filter_to_review" string="To Review" />
+                <filter groups="hr_payroll.group_hr_payroll_user" domain="[('review_state', '=', '3_anomaly')]" name="filter_anomalies" string="Anomalies" />
+                <filter groups="hr_payroll.group_hr_payroll_user" domain="[('version_id.contract_date_end', '!=', False)]" name="filter_fixed_term" string="Fixed-term contract" />
+                <filter groups="hr_payroll.group_hr_payroll_user" domain="[('departure_reason_id', '!=', False)]" name="filter_departure_reason" string="Departure reason" />
                 <group>
                     <filter context="{'group_by': 'department_id'}" name="group_department" string="Department" />
                     <filter context="{'group_by': 'job_id'}" name="group_job" string="Job Position" />
+                    <filter groups="hr_payroll.group_hr_payroll_user" context="{'group_by': 'structure_type_id'}" name="group_structure" string="Structure" />
+                    <filter context="{'group_by': 'employee_type_id'}" groups="hr_payroll.group_hr_payroll_user,hr.group_hr_manager" name="group_employee_type" string="Employee Type" />
                 </group>
             </search>
         </field>
@@ -83,6 +96,9 @@
         <field eval="'hr.version'" name="model" />
         <field type="xml" name="arch">
             <form string="Contract Template">
+                <header>
+                    <button class="btn-primary" invisible="not employee_id" name="action_open_version_change_dialog" string="New Version" type="object" />
+                </header>
                 <sheet>
                     <div class="oe_title">
                         <h1>
@@ -160,6 +176,8 @@
                 <field name="structure_type_id" />
                 <filter domain="[('active', '=', True)]" name="filter_active" string="Active" />
                 <filter domain="[('active', '=', False)]" name="filter_archived" string="Archived" />
+                <filter groups="hr_payroll.group_hr_payroll_user" domain="[('employee_id.review_state', '=', '2_to_review')]" name="filter_to_review" string="To Review" />
+                <filter groups="hr_payroll.group_hr_payroll_user" domain="[('structure_type_id', '!=', False)]" name="filter_structure" string="Structure" />
                 <group>
                     <filter context="{'group_by': 'employee_id'}" name="group_employee" string="Employee" />
                     <filter context="{'group_by': 'structure_type_id'}" name="group_structure_type" string="Structure Type" />

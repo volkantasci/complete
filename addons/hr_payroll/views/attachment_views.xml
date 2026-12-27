@@ -28,8 +28,10 @@
                             <field groups="base.group_multi_company" name="company_id" />
                             <field invisible="1" name="currency_id" />
                             <field readonly="1" name="structure_type_id" />
-                            <field name="salary_rule_id" />
+                            <field invisible="1" name="allowed_rule_ids" />
+                            <field domain="[('input_usage_payslip', '=', True), ('id', 'in', allowed_rule_ids)]" widget="salary_rule_picker" name="salary_rule_id" />
                             <field invisible="not salary_rule_warning" name="salary_rule_warning" />
+                            <field invisible="not similar_attachment_warning" readonly="1" name="similar_attachment_warning" />
                             <field readonly="1" name="is_seized" />
                             <field name="user_instructions" />
                         </group>
@@ -75,13 +77,13 @@
         <field eval="'hr.salary.attachment.list'" name="name" />
         <field eval="'hr.salary.attachment'" name="model" />
         <field type="xml" name="arch">
-            <list multi_edit="1" string="Payslip Adjustments">
+            <list js_class="hr_salary_attachment_list" multi_edit="1" string="Payslip Adjustments">
                 <field widget="handle" name="sequence" />
                 <field widget="many2one_avatar_employee_payroll" name="employee_id" />
                 <field name="is_recurring" />
                 <field name="date_start" />
                 <field name="description" />
-                <field name="salary_rule_id" />
+                <field widget="salary_rule_picker" name="salary_rule_id" />
                 <field name="amount" />
                 <field name="remaining_amount" />
                 <field widget="dropdown_selection_badge" name="state" />
