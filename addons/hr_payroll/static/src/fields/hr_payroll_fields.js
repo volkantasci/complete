@@ -1,7 +1,9 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 import { Component, onWillStart, onWillUpdateProps, proxy, t, useProps } from "@odoo/owl";  // payroll
+import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";  // payroll
 import { registry } from "@web/core/registry";  // payroll
+import { _t } from "@web/core/l10n/translation";  // payroll
 import { formatDate } from "@web/core/l10n/dates";  // payroll
 import { useService } from "@web/core/utils/hooks";  // payroll
 import { formatMonetary } from "@web/views/fields/formatters";  // payroll
@@ -180,6 +182,7 @@ export class PayslipTiles extends Component {  // payroll
 
     setup() {
         this.action = useService("action");  // payroll
+        this.dialog = useService("dialog");  // payroll
         this.orm = useService("orm");  // payroll
         this.state = proxy({ workedDays: [], inputs: [] });  // payroll
         this._loadedKey = null;  // payroll
@@ -294,10 +297,38 @@ export class PayslipTiles extends Component {  // payroll
         return Number.isInteger(number) ? String(number) : number.toFixed(2);  // payroll
     }
 
+    get hasManualLineEdits() {
+        const list = this.props.record.data.line_ids;  // payroll
+        const records = list?.records || [];  // payroll
+        return records.some(  // payroll
+            (line) => line.data?.manually_modified || line.dirty  // payroll
+        );  // payroll
+    }
+
     async openAddInputs() {
         if (!this.props.record.resId) {  // payroll
             return;
         }
+        if (this.hasManualLineEdits) {  // payroll
+            // R20/W2: adding an input triggers a recompute server-side, which  // payroll
+            // discards hand edits; ask before opening the input wizard.  // payroll
+            this.dialog.add(ConfirmationDialog, {  // payroll
+                title: _t("Recompute Payslip"),  // payroll
+                body: _t(  // payroll
+                    "Manual line edits will be discarded when this payslip is recomputed. Continue?"  // payroll
+                ),  // payroll
+                confirmLabel: _t("Recompute"),  // payroll
+                cancelLabel: _t("Discard"),  // payroll
+                confirm: () => this._openAddInputsDialog(),  // payroll
+                cancel: () => {},  // payroll
+                dismiss: () => {},  // payroll
+            });  // payroll
+            return;
+        }
+        await this._openAddInputsDialog();
+    }
+
+    async _openAddInputsDialog() {
         await this.action.doAction(
             {
                 type: "ir.actions.act_window",

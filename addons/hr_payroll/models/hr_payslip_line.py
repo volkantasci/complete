@@ -68,15 +68,58 @@ class HrPayslipLine(models.Model):  #
 
     _slip_code_idx = models.Index("(slip_id, code)")  #
 
+    # Fields a hand edit may change on a computation line (R19/W2).
+    _MANUAL_EDIT_FIELDS = (  #
+        "amount", "quantity", "rate", "custom_name", "name",  #
+    )
+
+    def _mark_manual_edit(self):  #
+        """Flag edited lines and their draft payslips as hand modified."""
+        lines = self.filtered(lambda line: not line.manually_modified)  #
+        if lines:  #
+            lines.write({"manually_modified": True})  #
+        slips = self.mapped("slip_id").filtered(  #
+            lambda slip: slip.state == "draft" and not slip.edited  #
+        )  #
+        if slips:  #
+            slips.write({"edited": True})  #
+        return True  #
+
     @api.depends("custom_name", "salary_rule_id", "salary_rule_id.name")  #
     def _compute_name(self):
         for line in self:
             line.name = line.custom_name or line.salary_rule_id.name  #
 
     def _inverse_name(self):
+        if self.env.context.get("payslip_line_from_compute"):  #
+            return
         for line in self:
-            if line.custom_name and line.custom_name != line.salary_rule_id.name:  #
-                line.manually_modified = True
+            rule_name = line.salary_rule_id.name  #
+            if line.name and line.name != rule_name:  #
+                line.custom_name = line.name
+                line.manually_modified = True  #
+                if line.slip_id.state == "draft":  #
+                    line.slip_id.edited = True  #
+            elif line.custom_name and line.name == rule_name:  #
+                line.custom_name = False  #
+
+    @api.model_create_multi
+    def create(self, vals_list):  #
+        lines = super().create(vals_list)  #
+        if not self.env.context.get("payslip_line_from_compute"):  #
+            lines._mark_manual_edit()  #
+        return lines  #
+
+    def write(self, vals):  #
+        result = super().write(vals)  #
+        if (  #
+            not self.env.context.get("payslip_line_from_compute")  #
+            and set(vals) & set(self._MANUAL_EDIT_FIELDS)  #
+            and "manually_modified" not in vals  #
+        ):  #
+            self._mark_manual_edit()  #
+        return result  #
+
 
     @api.depends("amount", "quantity", "rate")  #
     def _compute_total(self):

@@ -41,6 +41,10 @@ class HrPayslipReport(models.Model):  #
     def _get_report_worked_days_rows(self):  #
         """R18: worked-days rows skipping 000.00, deltas for correction payslips."""
         self.ensure_one()
+        # R5/A21: Business Leader (company executive) payslips render no  #
+        # worked-days table, matching the hidden form tiles.  #
+        if self.is_company_executive:  #
+            return []  #
         lines = self.worked_days_line_ids.filtered(  #
             lambda line: line.code != self._OUT_OF_CONTRACT_CODE  #
         )

@@ -42,6 +42,20 @@
                         <field groups="hr_payroll.group_hr_payroll_user" name="payroll_properties" />
                     </group>
                 </group>
+                <group groups="hr_payroll.group_hr_payroll_user" name="payroll_adjustments_group" string="Payslip Adjustments">
+                    <field name="salary_attachment_ids" nolabel="1" colspan="2">
+                        <list editable="bottom" create="0">
+                            <field widget="handle" name="sequence" />
+                            <field name="is_recurring" />
+                            <field name="date_start" />
+                            <field name="description" />
+                            <field widget="salary_rule_picker" name="salary_rule_id" />
+                            <field name="amount" />
+                            <field name="remaining_amount" />
+                            <field widget="dropdown_selection_badge" name="state" />
+                        </list>
+                    </field>
+                </group>
             </xpath>
         </field>
     </record>

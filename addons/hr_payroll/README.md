@@ -37,17 +37,28 @@ module.
   banners with Reset buttons on salary rule, rule parameter and work-entry-type
   forms.
 - Salary adjustment protections: typed-input check, draft-input rebuild on
-  adjustment write, give-back of adjustment payments when leaving the paid state,
-  `action_close_and_unlink`, import rule-by-name and the multi-employee
-  generation wizard opened from the adjustment list **New** button.
-- **Payslip form controller (R20/W2):** a draft, non-credit-note payslip with an
-  employee auto-computes when the employee, contract version, structure or
-  period changes, when an input changes and when a worked-days line changes
+  adjustment write, give-back of adjustment payments when leaving the paid state
+  and re-record on a direct re-pay, `action_close_and_unlink` (used by the
+  employee form adjustment list and by the plain delete path for running rows),
+  import rule-by-name through the real `load()` (resolved rows by id, ambiguous
+  rows through the standard name import) and the multi-employee generation
+  wizard opened from the adjustment list **New** button.
+- **Payslip form controller (R20/W2):** opening a new payslip with an employee
+  pre-filled saves and computes it at once; a draft, non-credit-note payslip
+  with an employee auto-computes when the employee, contract version, structure
+  or period changes, when an input changes and when a worked-days line changes
   (worked-days recompute silently). A confirmation dialog appears before a
   recompute would discard manually modified computation lines — declining it
   restores the values last saved on the server. The cog menu carries the
-  **Compute** item, and the server logs input edits from the form in the
-  chatter (`payslip_form_auto_compute` / `payslip_log_input_changes`).
+  **Compute** item, and the server logs input edits (form adds, changes and
+  removals and the input wizard) in the chatter (`payslip_form_auto_compute` /
+  `payslip_log_input_changes`). Hand edits on computation lines set the
+  `manually_modified` line flag and the payslip `edited` flag, which protects an
+  edited draft from version/rule/wage draft refreshes; the same flags feed the
+  W2 confirmation dialog. The payslip report omits the worked-days table for
+  Business Leader (company-executive) payslips, and the auto-post pay-run cron
+  iterates the allowed companies using each structure type's default structure,
+  skipping companies without one.
 - **Salary-rule picker (R42/A20):** an editable dropdown showing the rule name
   in bold and the rule instructions underneath in muted text (max 24 rem). It is
   used by payslip inputs, the input wizard, adjustment lines and payroll
@@ -60,9 +71,10 @@ module.
 - **Version-change dialog (R45/A28-A29):** a **New Version** button on the
   employee form header and on the contract-version form opens a dialog with
   Next Period / Current Version / Specific Date choices, the affected-payslip
-  count and **Apply** / **Discard**; **Apply** is only offered once a date is
-  chosen for a specific-date change. The `action_create_version_from_update`
-  server action refuses a missing effective date with a user error.
+  count and **Apply** / **Discard**; **Apply** stays visible but is disabled when
+  Specific Date is selected without a date. The
+  `action_create_version_from_update` server action refuses a missing effective
+  date with a user error.
 - **Payslip adjustments** move under Payslips; the adjustment list **New**
   opens the multi-employee generation wizard and the employee form adjustment
   creation passes the structure type context.

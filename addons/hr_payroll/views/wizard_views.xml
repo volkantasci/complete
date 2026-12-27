@@ -164,6 +164,7 @@
                 </group>
                 <footer>
                     <button class="btn-primary" invisible="date_mode == 'specific' and not date_version" name="action_apply" string="Apply" type="object" />
+                    <button class="btn-primary" disabled="disabled" invisible="not (date_mode == 'specific' and not date_version)" name="action_apply" string="Apply" type="object" />
                     <button class="btn-secondary" name="action_discard" string="Discard" type="object" />
                 </footer>
             </form>
