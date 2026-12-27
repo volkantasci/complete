@@ -130,6 +130,7 @@ class HrPayslipCompute(models.Model):  #
     @api.model
     def _get_period_end_for(self, date_from, schedule_pay):  #
         """Return the period end for a start date and schedule."""  #
+        date_from = fields.Date.to_date(date_from)  #
         if schedule_pay == "weekly":
             return date_from + timedelta(days=6)  #
         if schedule_pay == "bi-weekly":  #

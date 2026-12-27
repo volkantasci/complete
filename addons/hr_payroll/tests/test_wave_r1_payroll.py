@@ -978,3 +978,20 @@ class TestWaveR1Payroll(TransactionCase):  #
         )  #
         self.assertAlmostEqual(slip.net_wage, 3400.0, places=2)  #
         self.assertIn(new_version, run.version_ids)  #
+
+    def test_a15_create_with_web_save_string_date_from(self):  #
+        slip = self.env["hr.payslip"].with_context(  #
+            payslip_form_auto_compute=True,  #
+            payslip_log_input_changes=True,  #
+        ).create({  #
+            "employee_id": self.employee.id,  #
+            "version_id": self.version.id,  #
+            "struct_id": self.structure.id,  #
+            "company_id": self.company.id,  #
+            "date_from": "2026-02-01",  #
+        })  #
+        self.assertEqual(slip.date_from, date(2026, 2, 1))  #
+        self.assertEqual(slip.date_to, date(2026, 2, 28))  #
+        self.assertTrue(slip.worked_days_line_ids)  #
+        self.assertTrue(slip.line_ids)  #
+        self.assertGreater(slip.net_wage, 0.0)  #
