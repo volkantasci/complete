@@ -350,8 +350,17 @@ class TestWaveR1Payroll(TransactionCase):  #
             declaration_without._sheet_has_pdf_report(declaration_without)  #
         )  #
         declaration_with.action_generate_pdf()  #
+        # res.partner is not a reliable "no PDF report" sheet in a full
+        # install (OCA partner_statement adds qweb-pdf reports there), so
+        # use a country sheet, which declares no report in Complete/OCA/CE.
+        sheet_country = self.env.ref("base.us")  #
+        self.assertFalse(  #
+            self.env["ir.actions.report"].sudo().search_count([  #
+                ("model", "=", "res.country"), ("report_type", "=", "qweb-pdf")  #
+            ])  #
+        )  #
         declaration_withouter = self.env["hr.payroll.employee.declaration"].create({  #
-            "res_model": "res.partner", "res_id": self.company.partner_id.id,  #
+            "res_model": "res.country", "res_id": sheet_country.id,  #
             "employee_id": self.employee.id, "company_id": self.company.id,  #
         })  #
         declaration_withouter.action_generate_pdf()  #
@@ -372,6 +381,7 @@ class TestWaveR1Payroll(TransactionCase):  #
         self.assertFalse(uninstalled.exists())  #
         self.assertTrue(declaration_with.exists())  #
         self.assertTrue(slip.exists())  #
+        self.assertTrue(sheet_country.exists())  #
 
     def test_a26_a27_a28_version_hooks(self):  #
         employee = self._make_employee("R1 Version Employee", 2500.0)  #
