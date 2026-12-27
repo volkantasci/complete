@@ -168,3 +168,224 @@ class TestPayrollExpense(TransactionCase):
             self.product.salary_rule_ids = [
                 Command.set([rule_not_input.id])
             ]
+
+    def _draft_payslip(self, date_from=date(2025, 1, 1), date_to=date(2025, 1, 31), employee=None):
+        return self.env["hr.payslip"].create(
+            {
+                "employee_id": (employee or self.employee).id,
+                "date_from": date_from,
+                "date_to": date_to,
+                "company_id": self.company.id,
+            }
+        )
+
+    def _expense_input(self, slip, expense):
+        return slip.input_line_ids.filtered(
+            lambda line, expense_id=expense.id: line.expense_id.id == expense_id
+        )
+
+    def test_a44_reporting_links_existing_draft_or_stays_pending(self):
+        expense = self._approve_expense(self._make_expense(345.0))
+        self.assertFalse(expense.payslip_id)
+        slip = self._draft_payslip()
+        self.assertEqual(expense.payslip_id, slip)
+        line = self._expense_input(slip, expense)
+        self.assertTrue(line)
+        self.assertAlmostEqual(line.amount, 345.0, places=2)
+
+    def test_a45_earliest_matching_draft_gets_expense(self):
+        later = self._draft_payslip(date(2025, 2, 1), date(2025, 2, 28))
+        earlier = self._draft_payslip(date(2025, 1, 1), date(2025, 1, 31))
+        expense = self._approve_expense(self._make_expense(345.0))
+        self.assertEqual(expense.state, "approved")
+        self.assertTrue(expense.refund_in_payslip)
+        self.assertEqual(expense.payment_mode, "payslip_account")
+        self.assertTrue(earlier.struct_id)
+        self.assertTrue(
+            expense._get_correct_salary_rule_per_expense(earlier.struct_id)
+        )
+        self.assertEqual(expense._get_matching_draft_payslip(), earlier)
+        self.assertEqual(expense.payslip_id, earlier)
+        self.assertFalse(self._expense_input(later, expense))
+        # refreshing the already linked draft updates its input amount
+        expense.write({"total_amount_currency": 400.0, "total_amount": 400.0})
+        self.assertEqual(expense.payslip_id, earlier)
+        self.assertAlmostEqual(
+            self._expense_input(earlier, expense).amount, 400.0, places=2
+        )
+
+    def test_a46_write_resyncs_draft_payslips_only(self):
+        first_slip = self._draft_payslip()
+        expense = self._approve_expense(self._make_expense(345.0))
+        self.assertEqual(expense.payslip_id, first_slip)
+        expense.write({"total_amount_currency": 500.0, "total_amount": 500.0})
+        self.assertAlmostEqual(
+            self._expense_input(first_slip, expense).amount, 500.0, places=2
+        )
+        other_employee = self.env["hr.employee"].create(
+            {"name": "Other Expense Employee", "company_id": self.company.id}
+        )
+        other_slip = self._draft_payslip(employee=other_employee)
+        expense.write({"employee_id": other_employee.id})
+        self.assertFalse(self._expense_input(first_slip, expense))
+        self.assertEqual(expense.payslip_id, other_slip)
+        self.assertTrue(self._expense_input(other_slip, expense))
+        expense.write({"refund_in_payslip": False})
+        self.assertFalse(expense.payslip_id)
+        self.assertFalse(self._expense_input(other_slip, expense))
+        # writing the state back to a non-payable state releases the draft
+        expense.write({"refund_in_payslip": True})
+        self.assertEqual(expense.payslip_id, other_slip)
+        expense.write({"state": "draft"})
+        self.assertFalse(expense.payslip_id)
+        self.assertFalse(self._expense_input(other_slip, expense))
+        expense.write({"state": "approved"})
+        self.assertEqual(expense.payslip_id, other_slip)
+        self.assertTrue(self._expense_input(other_slip, expense))
+        # a validated payslip keeps its expense through later writes
+        first_slip.action_payslip_done()
+        other_slip.action_payslip_done()
+        validated_slip = self._draft_payslip()
+        validated_expense = self._approve_expense(self._make_expense(200.0))
+        self.assertEqual(validated_expense.payslip_id, validated_slip)
+        validated_slip.action_payslip_done()
+        validated_expense.write({"total_amount_currency": 250.0, "total_amount": 250.0})
+        self.assertEqual(validated_expense.payslip_id, validated_slip)
+        self.assertTrue(self._expense_input(validated_slip, validated_expense))
+
+    def test_a47_compute_links_pending_expenses_before_computing(self):
+        slip = self._draft_payslip()
+        expense = self._approve_expense(self._make_expense(345.0))
+        expense.with_context(skip_expense_payslip_sync=True).write(
+            {"payslip_id": False}
+        )
+        slip._update_expense_input_line_ids()
+        self.assertFalse(self._expense_input(slip, expense))
+        slip.compute_sheet()
+        self.assertEqual(expense.payslip_id, slip)
+        self.assertTrue(self._expense_input(slip, expense))
+        self.assertTrue(
+            slip.line_ids.filtered(lambda line: line.salary_rule_id == self.rule)
+        )
+
+    def test_a48_remove_clears_link_and_refund_flag(self):
+        slip = self._draft_payslip()
+        expense = self._approve_expense(self._make_expense(345.0))
+        self.assertEqual(expense.payslip_id, slip)
+        expense.action_remove_from_payslip()
+        self.assertFalse(expense.payslip_id)
+        self.assertFalse(expense.refund_in_payslip)
+        self.assertFalse(self._expense_input(slip, expense))
+        slip.compute_sheet()
+        self.assertFalse(expense.payslip_id)
+        self.assertFalse(self._expense_input(slip, expense))
+        expense.action_report_in_next_payslip()
+        self.assertEqual(expense.payslip_id, slip)
+        self.assertTrue(self._expense_input(slip, expense))
+
+    def test_a49_refuse_releases_only_draft_payslips(self):
+        validated_slip = self._draft_payslip()
+        validated_expense = self._approve_expense(self._make_expense(200.0))
+        self.assertEqual(validated_expense.payslip_id, validated_slip)
+        validated_slip.action_payslip_done()
+        draft_slip = self._draft_payslip(date(2025, 2, 1), date(2025, 2, 28))
+        draft_expense = self._approve_expense(self._make_expense(345.0))
+        self.assertEqual(draft_expense.payslip_id, draft_slip)
+        draft_expense._do_refuse("Draft refusal")
+        validated_expense._do_refuse("Validated refusal")
+        self.assertFalse(draft_expense.payslip_id)
+        self.assertFalse(draft_expense.refund_in_payslip)
+        self.assertFalse(self._expense_input(draft_slip, draft_expense))
+        self.assertEqual(validated_expense.payslip_id, validated_slip)
+        self.assertFalse(validated_expense.refund_in_payslip)
+        self.assertTrue(self._expense_input(validated_slip, validated_expense))
+
+    def test_a49_refuse_wizard_accepts_validated_link(self):
+        validated_slip = self._draft_payslip()
+        validated_expense = self._approve_expense(self._make_expense(200.0))
+        validated_slip.action_payslip_done()
+        draft_slip = self._draft_payslip(date(2025, 2, 1), date(2025, 2, 28))
+        draft_expense = self._approve_expense(self._make_expense(345.0))
+        self.assertEqual(draft_expense.payslip_id, draft_slip)
+        action = (draft_expense | validated_expense).action_refuse()
+        self.assertEqual(action["res_model"], "hr.expense.refuse.wizard")
+        wizard = self.env["hr.expense.refuse.wizard"].with_context(
+            **action["context"]
+        ).create({"reason": "Refused via wizard"})
+        wizard.action_refuse()
+        self.assertFalse(draft_expense.payslip_id)
+        self.assertFalse(draft_expense.refund_in_payslip)
+        self.assertFalse(self._expense_input(draft_slip, draft_expense))
+        self.assertEqual(validated_expense.payslip_id, validated_slip)
+        self.assertFalse(validated_expense.refund_in_payslip)
+        self.assertTrue(self._expense_input(validated_slip, validated_expense))
+
+    def test_a49_action_refuse_releases_draft_link_immediately(self):
+        validated_slip = self._draft_payslip()
+        validated_expense = self._approve_expense(self._make_expense(200.0))
+        validated_slip.action_payslip_done()
+        draft_slip = self._draft_payslip(date(2025, 2, 1), date(2025, 2, 28))
+        draft_expense = self._approve_expense(self._make_expense(345.0))
+        action = (draft_expense | validated_expense).action_refuse()
+        self.assertEqual(
+            action["res_model"], "hr.expense.refuse.wizard"
+        )
+        self.assertFalse(draft_expense.payslip_id)
+        self.assertFalse(draft_expense.refund_in_payslip)
+        self.assertFalse(self._expense_input(draft_slip, draft_expense))
+        self.assertEqual(validated_expense.payslip_id, validated_slip)
+        self.assertFalse(validated_expense.refund_in_payslip)
+        self.assertTrue(self._expense_input(validated_slip, validated_expense))
+
+    def test_a49_write_then_refuse_unlinks_fresh_draft(self):
+        slip = self._draft_payslip()
+        expense = self._approve_expense(self._make_expense(345.0))
+        self.assertEqual(expense.payslip_id, slip)
+        expense.write({"total_amount_currency": 360.0, "total_amount": 360.0})
+        self.assertEqual(expense.payslip_id, slip)
+        expense._do_refuse("Refused after write")
+        self.assertFalse(expense.payslip_id)
+        self.assertFalse(expense.refund_in_payslip)
+        self.assertFalse(self._expense_input(slip, expense))
+
+    def test_a49_pending_write_then_refuse_unlinks_fresh_draft(self):
+        expense = self._approve_expense(self._make_expense(345.0))
+        self.assertFalse(expense.payslip_id)
+        slip = self._draft_payslip()
+        expense.with_context(skip_expense_payslip_sync=True).write(
+            {"payslip_id": False}
+        )
+        slip._update_expense_input_line_ids()
+        self.assertFalse(self._expense_input(slip, expense))
+        expense.write({"total_amount_currency": 370.0, "total_amount": 370.0})
+        self.assertEqual(expense.payslip_id, slip)
+        self.assertTrue(self._expense_input(slip, expense))
+        expense._do_refuse("Refused after write")
+        self.assertFalse(expense.payslip_id)
+        self.assertFalse(expense.refund_in_payslip)
+        self.assertFalse(self._expense_input(slip, expense))
+
+    def test_a50_reset_to_draft_relinks_pending_expenses(self):
+        slip = self._draft_payslip()
+        first = self._approve_expense(self._make_expense(345.0))
+        self.assertEqual(first.payslip_id, slip)
+        slip.action_payslip_done()
+        second = self._approve_expense(self._make_expense(100.0))
+        self.assertFalse(second.payslip_id)
+        slip.action_payslip_draft()
+        self.assertEqual(second.payslip_id, slip)
+        self.assertEqual(slip.expense_ids, first | second)
+        self.assertTrue(self._expense_input(slip, first))
+        self.assertAlmostEqual(
+            self._expense_input(slip, second).amount, 100.0, places=2
+        )
+
+    def test_a51_split_buttons_hide_when_refunded_in_payslip(self):
+        from lxml import etree
+
+        view = self.env.ref("hr_expense.hr_expense_view_form")
+        root = etree.fromstring(view.get_combined_arch())
+        split_buttons = root.xpath("//button[@name='action_split_wizard']")
+        self.assertEqual(len(split_buttons), 2)
+        for button in split_buttons:
+            self.assertIn("refund_in_payslip", button.get("invisible") or "")

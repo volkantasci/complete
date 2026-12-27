@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import date_utils
 
 
 def _account_type(account):
@@ -51,11 +52,52 @@ class HrPayslipAccount(models.Model):
         )
     )
 
-    @api.depends("date_to")
+    @api.depends(
+        "date_to",
+        "origin_payslip_id",
+        "is_refund_payslip",
+        "is_correction_payslip",
+        "done_date",
+    )
     def _compute_accounting_date(self):
         for slip in self:
             if not slip.date:
-                slip.date = slip.date_to or fields.Date.context_today(self)
+                slip.date = slip._get_default_accounting_date()
+
+    def _get_default_accounting_date(self):
+        """Fallback accounting date used when the user did not set one.
+
+        Refund payslips default to their creation day, correction payslips
+        to the validation day, and regular payslips to the end of the month
+        of their period end.
+        """
+        self.ensure_one()
+        if self.is_refund_payslip:
+            created = self.create_date
+            if created:
+                return fields.Date.to_date(created)
+            return fields.Date.context_today(self)
+        if self.is_correction_payslip:
+            done = self.done_date
+            if done:
+                return fields.Date.to_date(done)
+            # A correction payslip takes its accounting date from the done
+            # date; until it is validated the fallback stays empty so a later
+            # done_date change fills it.
+            return False
+        if self.date_to:
+            return date_utils.end_of(self.date_to, "month")
+        return fields.Date.context_today(self)
+
+    def _get_accounting_date(self):
+        """Return the accounting date of this payslip.
+
+        A user-set accounting date always wins; an empty one falls back to
+        the default rule of the accounting-date field.
+        """
+        self.ensure_one()
+        accounting_date = self.date or self._get_default_accounting_date()
+        return accounting_date or fields.Date.context_today(self)
 
     def action_payslip_done(
         self,
@@ -124,7 +166,7 @@ class HrPayslipAccount(models.Model):
                     slip=first.display_name,
                 )
             )
-        date = date or first.date or fields.Date.context_today(self)
+        date = date or first._get_accounting_date()
         if len(self) > 1:
             lines = self._get_batch_move_line_values(date=date)
         else:
@@ -183,8 +225,10 @@ class HrPayslipAccount(models.Model):
                 if not amount or not (rule.account_debit or rule.account_credit):
                     continue
                 label = line.name or rule.name
+                employee = slip.employee_id
                 partner = (
-                    slip.employee_id.address_home_id
+                    getattr(employee, "address_home_id", False)
+                    or getattr(employee, "work_contact_id", False)
                     if rule.employee_move_line
                     else False
                 )

@@ -254,3 +254,38 @@ class TestHrPayrollIso20022(TransactionCase):
         self.assertEqual(set(exported.mapped("export_format")), {"sepa"})
         _hr_payroll_account_iso20022_uninstall_hook(self.env)
         self.assertEqual(set(exported.mapped("export_format")), {"csv"})
+
+    def test_a9_sepa_latest_payslip_date_uses_accounting_date(self):
+        from odoo import fields
+
+        employee = self._make_employee(
+            "Latest Date Employee", "FR7630006000011234567890189"
+        )
+        run, slip = self._make_version_and_payslip(employee)
+        self.assertIn("date", slip._fields)
+        slip.write({"date": date(2025, 1, 10)})
+        slip.write({"date_from": date(2025, 2, 1)})
+        self.assertEqual(slip.date_to, date(2025, 2, 28))
+        self.assertEqual(slip.date, date(2025, 1, 10))
+        self.assertEqual(slip._get_accounting_date(), date(2025, 1, 10))
+        wizard = self._make_sepa_wizard(run, slip)
+        self.assertEqual(wizard._get_latest_payslip_date(), date(2025, 1, 10))
+        slip.write({"date": date(2025, 3, 1)})
+        self.assertEqual(slip.date, date(2025, 3, 1))
+        self.assertEqual(
+            wizard._get_latest_payslip_date(), date(2025, 3, 1)
+        )
+        wizard.write({"effective_date": fields.Date.context_today(wizard)})
+        self.assertEqual(wizard._get_payment_date(), date(2025, 3, 1))
+        # An empty stored date still resolves through the accounting-date rule
+        # (month end of date_to), so the latest date is not the stored field.
+        slip.write({"date": False})
+        self.assertEqual(slip._get_accounting_date(), date(2025, 2, 28))
+        self.assertEqual(wizard._get_latest_payslip_date(), date(2025, 2, 28))
+        self.assertEqual(wizard._get_payment_date(), date(2025, 2, 28))
+        xml_bytes = wizard._create_sepa_binary()
+        root = etree.fromstring(xml_bytes)
+        namespace = {"d": root.nsmap[None]}
+        requested = root.find(".//d:ReqdExctnDt/d:Dt", namespace)
+        self.assertIsNotNone(requested)
+        self.assertEqual(requested.text, "2025-02-28")

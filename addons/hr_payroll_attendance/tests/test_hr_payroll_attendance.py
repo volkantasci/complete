@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from datetime import datetime, time  # att-bridge
+from datetime import datetime, time, timedelta  # att-bridge
 
 from odoo import fields as odoo_fields  # att-bridge
 from odoo.exceptions import UserError  # att-bridge
@@ -69,3 +69,116 @@ class AttendancePayrollCase(TransactionCase):  # att-bridge
         )
         self.assertTrue(warning)
         self.assertEqual(warning.name, "Attendance Discrepancies")  # att-bridge
+
+    def test_a42_start_payrun_warning_uses_attendance_helper(self):  # att-bridge
+        scheduled_employee = self.env["hr.employee"].create(  # att-bridge
+            {"name": "Scheduled Employee", "attendance_based": False}
+        )
+        attendance_employee = self.env["hr.employee"].create(  # att-bridge
+            {"name": "Tracked Employee", "attendance_based": True}
+        )
+        scheduled_version = self.env["hr.version"].create(  # att-bridge
+            {
+                "name": "Scheduled Version",
+                "employee_id": scheduled_employee.id,
+                "date_version": self.today + timedelta(days=1),
+            }
+        )
+        tracked_version = self.env["hr.version"].create(  # att-bridge
+            {
+                "name": "Tracked Version",
+                "employee_id": attendance_employee.id,
+                "date_version": self.today + timedelta(days=1),
+                "attendance_based": True,
+            }
+        )
+        self.assertFalse(scheduled_version.has_attendance_worked_time())  # att-bridge
+        self.assertTrue(tracked_version.has_attendance_worked_time())  # att-bridge
+        draft_scheduled = self.env["hr.attendance"].create(  # att-bridge
+            {
+                "employee_id": scheduled_employee.id,
+                "check_in": datetime.combine(self.today, time(9, 0)),
+                "state": "draft",
+            }
+        )
+        draft_scheduled.write({"state": "draft"})  # att-bridge
+        self.env["hr.attendance"].create(  # att-bridge
+            {
+                "employee_id": attendance_employee.id,
+                "check_in": datetime.combine(self.today, time(9, 0)),
+                "state": "draft",
+            }
+        ).write({"state": "draft"})
+        run = self.env["hr.payslip.run"].new(  # att-bridge
+            {
+                "date_start": self.today,
+                "date_end": self.today,
+                "company_id": self.env.company.id,
+            }
+        )
+        warnings = run._get_unapproved_attendance_warnings(  # att-bridge
+            versions=scheduled_version | tracked_version
+        )
+        self.assertEqual(len(warnings), 1)  # att-bridge
+        self.assertEqual(warnings[0]["name"], "Attendances to Review")  # att-bridge
+        self.assertEqual(warnings[0]["res_ids"], draft_scheduled.ids)  # att-bridge
+        self.assertEqual(warnings[0]["button_name"], "Record Time")  # att-bridge
+
+    def test_a43_attendance_count_groups_multiple_payslips(self):  # att-bridge
+        second_employee = self.env["hr.employee"].create(  # att-bridge
+            {"name": "Attendance Bridge Employee 2", "attendance_based": True}  # att-bridge
+        )
+        day_one = self.today.replace(day=1)  # att-bridge
+        day_two = day_one + timedelta(days=1)  # att-bridge
+        day_three = day_one + timedelta(days=2)  # att-bridge
+        day_four = day_one + timedelta(days=3)  # att-bridge
+        for employee, days in (  # att-bridge
+            (self.employee, (day_one, day_three, day_four)),
+            (second_employee, (day_two,)),
+        ):
+            for day in days:
+                self.env["hr.attendance"].create(  # att-bridge
+                    {
+                        "employee_id": employee.id,  # att-bridge
+                        "check_in": datetime.combine(day, time(9, 0)),  # att-bridge
+                        "check_out": datetime.combine(day, time(17, 0)),  # att-bridge
+                    }
+                )
+        first_period = self.env["hr.payslip"].new(  # att-bridge
+            {
+                "employee_id": self.employee.id,  # att-bridge
+                "date_from": day_one,
+                "date_to": day_two,
+            }
+        )
+        second_period = self.env["hr.payslip"].new(  # att-bridge
+            {
+                "employee_id": self.employee.id,  # att-bridge
+                "date_from": day_three,
+                "date_to": day_four,
+            }
+        )
+        other_employee_slip = self.env["hr.payslip"].new(  # att-bridge
+            {
+                "employee_id": second_employee.id,  # att-bridge
+                "date_from": day_one,
+                "date_to": day_two,
+            }
+        )
+        slips = first_period | second_period | other_employee_slip
+        slips._compute_attendance_count()  # att-bridge
+        linked = slips._get_attendance_by_payslip()  # att-bridge
+        self.assertEqual(first_period.attendance_count, 1)  # att-bridge
+        self.assertEqual(second_period.attendance_count, 2)  # att-bridge
+        self.assertEqual(other_employee_slip.attendance_count, 1)  # att-bridge
+        self.assertEqual(  # att-bridge
+            [check_in.date() for check_in in linked[first_period].mapped("check_in")],
+            [day_one],
+        )
+        self.assertEqual(  # att-bridge
+            sorted(
+                check_in.date()
+                for check_in in linked[second_period].mapped("check_in")
+            ),
+            [day_three, day_four],
+        )

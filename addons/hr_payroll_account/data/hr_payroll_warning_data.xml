@@ -9,7 +9,9 @@
             name="description">The pay structure of these payslips has no salary journal. Set a salary journal on the pay structure before validating the payslips, otherwise no journal entry can be posted.</field>
         <field ref="hr_payroll.model_hr_payslip" name="model_id"/>
         <field
-            name="warning_domain">[('struct_id.journal_id', '=', False)]</field>
+            name="warning_type">python</field>
+        <field
+            name="evaluation_code">not record.struct_id.with_company(record.company_id).journal_id</field>
         <field
             name="sequence">10</field>
     </record>
