@@ -33,6 +33,9 @@ class HrPayslipInputWizard(models.TransientModel):  #
             values["custom_name"] = self.description  #
         line = self.env["hr.payslip.input"].create(values)  #
         self.payslip_id.compute_sheet()  #
+        self.payslip_id._log_added_input(  #
+            self.salary_rule_id, self.amount, values.get("custom_name")  #
+        )  #
         return line
 
     def action_save_close(self):

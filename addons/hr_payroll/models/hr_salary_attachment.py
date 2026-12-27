@@ -286,6 +286,25 @@ class HrSalaryAttachment(models.Model):  #
         self.write({"state": "1_open"})  #
         return True
 
+    def unlink(self):  #
+        """R13/A32: deleting a running adjustment closes it first (end date today).
+
+        Running adjustments are closed through :meth:`action_close_and_unlink`
+        in one call; adjustments in other states are unlinked directly.
+        """
+        if self.env.context.get("payslip_skip_close_and_unlink"):  #
+            return super().unlink()  #
+        running = self.filtered(lambda attachment: attachment.state == "1_open")  #
+        if running:  #
+            running.action_close_and_unlink()  #
+            remaining = self - running  #
+            if remaining:  #
+                return remaining.with_context(  #
+                    payslip_skip_close_and_unlink=True  #
+                ).unlink()  #
+            return True  #
+        return super().unlink()  #
+
     def action_close_and_unlink(self):  #
         """Close running adjustments (end date today) and delete them."""
         today = fields.Date.context_today(self)  #
@@ -295,7 +314,7 @@ class HrSalaryAttachment(models.Model):  #
                 if attachment.date_start and attachment.date_start > today:  #
                     vals["date_end"] = attachment.date_start  #
                 attachment.write(vals)  #
-        return self.unlink()  #
+        return self.with_context(payslip_skip_close_and_unlink=True).unlink()  #
 
     def action_open_payslips(self):  #
         self.ensure_one()
@@ -418,7 +437,13 @@ class HrSalaryAttachment(models.Model):  #
         return None
 
     def load(self, fields, data):  #
-        """Resolve (employee, rule name) rows to the unique usable rule id."""
+        """Resolve (employee, rule name) rows to the unique usable rule id.
+
+        Rows whose employee and rule names resolve to exactly one usable rule
+        are imported through ``salary_rule_id/.id``; the original name column is
+        replaced so the ORM never sees both a name and an id for the same field.
+        Unresolved (ambiguous or unknown) rows keep the standard name import.
+        """
         field_names = [  #
             f if isinstance(f, str) else "/".join(str(x) for x in f) for f in fields  #
         ]
@@ -435,17 +460,42 @@ class HrSalaryAttachment(models.Model):  #
         )
         if employee_index is None or rule_index is None:  #
             return super().load(fields, data)  #
-        id_fields = list(fields) + ["salary_rule_id/.id"]  #
-        id_rows = []  #
-        for row in data:  #
+        if not data:  #
+            return super().load(fields, data)  #
+        id_fields = [  #
+            "salary_rule_id/.id" if name == "salary_rule_id" else name  #
+            for name in field_names  #
+        ]
+        resolved = []  #
+        unresolved = []  #
+        for index, row in enumerate(data):  #
             row = list(row)  #
             employee_name = row[employee_index] if employee_index < len(row) else ""  #
             rule_name = row[rule_index] if rule_index < len(row) else ""  #
             rule = self._resolve_import_rule(employee_name, rule_name)  #
             if rule:  #
-                row[rule_index] = ""  #
-                id_rows.append(row + [str(rule.id)])  #
+                row[rule_index] = str(rule.id)  #
+                resolved.append((index, row))  #
             else:  #
-                id_rows.append(row + [""])  #
-        return super().load(id_fields, id_rows)  #
+                # Fall back to the standard name import for unresolved rows.
+                unresolved.append((index, row))  #
+        results = []  #
+        if resolved:  #
+            raw = super().load(id_fields, [row for _i, row in resolved])  #
+            results.extend(zip([i for i, _row in resolved], raw.get("ids") or [], strict=False))  #
+            results_messages = raw.get("messages") or []  #
+        else:  #
+            results_messages = []  #
+        if unresolved:  #
+            raw = super().load(fields, [row for _i, row in unresolved])  #
+            unresolved_ids = raw.get("ids") or []  #
+            results.extend(  #
+                zip([i for i, _row in unresolved], unresolved_ids, strict=False)  #
+            )  #
+            results_messages.extend(raw.get("messages") or [])  #
+        if not resolved and not unresolved:  #
+            return super().load(fields, data)  #
+        results.sort(key=lambda pair: pair[0])  #
+        ids = [record_id for _i, record_id in results]  #
+        return {"ids": ids, "messages": results_messages, "nextrow": 0}  #
 

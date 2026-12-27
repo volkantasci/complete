@@ -50,7 +50,7 @@
                                     <div t-out="doc.struct_id.payslip_name or doc.struct_id.name" />
                                 </div>
                             </div>
-                            <table class="table table-sm">
+                            <table class="table table-sm" t-if="not doc.is_company_executive">
                                 <thead>
                                     <tr>
                                         <th>Worked Days</th>

@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models  #
+from odoo import Command, api, fields, models  #
 from odoo.exceptions import UserError  #
 
 _PAYROLL_GROUP = "hr_payroll.group_hr_payroll_user"  #
@@ -189,11 +189,19 @@ class HrEmployee(models.Model):  #
         self.ensure_one()
         return self.version_ids.filtered(lambda v: v.active)  #
 
-    def _update_draft_payslips_version(self):  #
-        """R-W3: move and refresh unedited draft payslips whose version no longer fits."""
+    def _update_draft_payslips_version(self, refresh_versions=None):  #
+        """R-W3: move and refresh unedited draft payslips.
+
+        Unedited drafts whose version no longer covers their period move to the
+        covering version and are refreshed. Drafts already on a version whose
+        recompute-relevant fields were just written (calendar, holidays, wage,
+        contract dates, ...) are refreshed in place. Hand-edited drafts
+        (edited flag) are left alone.
+        """
+        refresh_ids = set(refresh_versions.ids) if refresh_versions else set()  #
         for employee in self:  #
             versions = employee._get_version_data_for_contracts()  #
-            if not versions:  #
+            if not versions and not refresh_ids:  #
                 continue
             drafts = self.env["hr.payslip"].sudo().search([  #
                 ("employee_id", "=", employee.id),  #
@@ -203,8 +211,6 @@ class HrEmployee(models.Model):  #
             to_compute = self.env["hr.payslip"]  #
             for slip in drafts:  #
                 current = slip.version_id  #
-                if current and current._covers_period(slip.date_from, slip.date_to):  #
-                    continue
                 covering = versions.filtered(  #
                     lambda v, d_from=slip.date_from, d_to=slip.date_to:  #
                     v._covers_period(d_from, d_to)  #
@@ -214,6 +220,12 @@ class HrEmployee(models.Model):  #
                     to_compute |= slip  #
                 elif not covering and current:  #
                     to_compute |= slip  #
+                elif current and current.id in refresh_ids:  #
+                    to_compute |= slip  #
+            if to_compute:  #
+                self.env.flush_all()  #
+                versions.invalidate_recordset()  #
+                to_compute.invalidate_recordset()  #
             for slip in to_compute:  #
                 if slip.version_id:  #
                     slip._sync_worked_days()  #
@@ -258,7 +270,7 @@ class HrEmployee(models.Model):  #
                 continue
             run_versions = {s.version_id.id for s in slips}  #
             if run_versions & set(previous_versions.ids):  #
-                run.write({"version_ids": [models.Command.link(version.id)]})  #
+                run.write({"version_ids": [Command.link(version.id)]})  #
             starts_at_run = (  #
                 version.date_version  #
                 and run.date_start  #
@@ -273,6 +285,11 @@ class HrEmployee(models.Model):  #
                     s.state == "draft" and not s.edited for s in old_slips  #
                 ):  #
                     old_slips.write({"version_id": version.id})  #
+                    # R-W3: flush the new version and moved drafts so the  #
+                    # recomputation reads the new wage, then refresh lines.  #
+                    self.env.flush_all()  #
+                    version.invalidate_recordset()  #
+                    old_slips.invalidate_recordset()  #
                     for slip in old_slips:  #
                         slip._sync_worked_days()  #
                     old_slips.compute_sheet()  #

@@ -11,6 +11,7 @@ import { registry } from "@web/core/registry";  // payroll
 import { _t } from "@web/core/l10n/translation";  // payroll
 import { FormController } from "@web/views/form/form_controller";  // payroll
 import { formView } from "@web/views/form/form_view";  // payroll
+import { useService } from "@web/core/utils/hooks";  // payroll
 
 const KEY_FIELDS = ["employee_id", "version_id", "struct_id", "date_from", "date_to"];  // payroll
 const INPUT_FIELDS = ["input_line_ids"];  // payroll
@@ -19,6 +20,7 @@ const WORKED_DAYS_FIELDS = ["worked_days_line_ids"];  // payroll
 export class HrPayrollPayslipFormController extends FormController {  // payroll
     setup() {  // payroll
         super.setup();  // payroll
+        this.orm = useService("orm");  // payroll
         this._confirmOpen = false;  // payroll
         this._autoComputing = false;  // payroll
         this._restoreInProgress = false;  // payroll
@@ -50,7 +52,7 @@ export class HrPayrollPayslipFormController extends FormController {  // payroll
         return Boolean(  // payroll
             (this.rootData.line_ids?.records || []).some(  // payroll
                 (line) => line.data?.manually_modified  // payroll
-            )  // payroll
+            ) || this._x2manyDirty(this.rootData.line_ids)  // payroll
         );  // payroll
     }
 
@@ -64,11 +66,12 @@ export class HrPayrollPayslipFormController extends FormController {  // payroll
         ]);  // payroll
     }
 
-    _contextWithFlags({ logInputs = false } = {}) {  // payroll
+    _contextWithFlags({ logInputs = false, skipCompute = false } = {}) {  // payroll
         return {  // payroll
             ...(this.model.config.context || {}),  // payroll
             payslip_form_auto_compute: true,  // payroll
             payslip_log_input_changes: Boolean(logInputs),  // payroll
+            payslip_skip_auto_compute: Boolean(skipCompute),  // payroll
         };  // payroll
     }
 
@@ -79,18 +82,30 @@ export class HrPayrollPayslipFormController extends FormController {  // payroll
         }  // payroll
     }
 
-    /** Save the current record and let the server auto-compute it. */
+    /** Save the current record and run the server compute action. */
     async _saveAndCompute({ logInputs = false } = {}) {  // payroll
         if (this._autoComputing || !this.model.root) {  // payroll
             return false;  // payroll
         }  // payroll
         this._autoComputing = true;  // payroll
         try {  // payroll
-            this._setModelContext(this._contextWithFlags({ logInputs }));  // payroll
+            // R20/W2: the explicit compute action below performs the compute, so  // payroll
+            // the save itself must not compute a second time.  // payroll
+            this._setModelContext(  // payroll
+                this._contextWithFlags({ logInputs, skipCompute: true })  // payroll
+            );  // payroll
             const saved = await this.model.root.save({  // payroll
                 reload: true,  // payroll
                 onError: (error, options) => this.onSaveError(error, options, false),  // payroll
             });  // payroll
+            if (saved && this.model.root.resId) {  // payroll
+                await this.orm.call(  // payroll
+                    "hr.payslip",  // payroll
+                    "action_compute_payslip",  // payroll
+                    [[this.model.root.resId]]  // payroll
+                );  // payroll
+                await this.model.root.load();  // payroll
+            }  // payroll
             if (saved) {  // payroll
                 this.env.config.setDisplayName(this.displayName());  // payroll
             }  // payroll

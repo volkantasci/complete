@@ -244,7 +244,9 @@ class HrPayslipActions(models.Model):  #
         }
         refund = self.create(refund_vals)  #
         for line in self.line_ids:
-            self.env["hr.payslip.line"].create({  #
+            self.env["hr.payslip.line"].with_context(  #
+                payslip_line_from_compute=True  #
+            ).create({  #
                 "slip_id": refund.id,
                 "salary_rule_id": line.salary_rule_id.id,  #
                 "version_id": line.version_id.id,  #
@@ -457,10 +459,9 @@ class HrPayslipActions(models.Model):  #
             for payment in payments:  #
                 payment.attachment_id._reverse_payment(payment)  #
             payments.unlink()  #
-            for attachment in slip.salary_attachment_ids:  #
-                other = attachment.payslip_ids.filtered(lambda s, sid=slip.id: s.id != sid)  #
-                if not other:  #
-                    attachment.write({"payslip_ids": [(3, slip.id)]})  #
+        # R14/F5: keep the payslip/attachment link so a direct re-pay after  #
+        # "Mark Unpaid" records the payment again; the link is only a tracking  #
+        # relation and does not prevent the adjustment from reopening.  #
         return True
 
     def _has_newer_reversal_payslip(self):  #

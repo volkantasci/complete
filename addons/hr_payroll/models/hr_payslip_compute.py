@@ -127,8 +127,9 @@ class HrPayslipCompute(models.Model):  #
                 continue
             slip.date_to = slip._get_period_end(slip.date_from, slip.schedule_pay)  #
 
-    def _get_period_end(self, date_from, schedule_pay):  #
-        self.ensure_one()
+    @api.model
+    def _get_period_end_for(self, date_from, schedule_pay):  #
+        """Return the period end for a start date and schedule."""  #
         if schedule_pay == "weekly":
             return date_from + timedelta(days=6)  #
         if schedule_pay == "bi-weekly":  #
@@ -145,6 +146,10 @@ class HrPayslipCompute(models.Model):  #
         # monthly and other schedules default to the calendar month  #
         last_day = calendar.monthrange(date_from.year, date_from.month)[1]  #
         return date_from.replace(day=last_day)  #
+
+    def _get_period_end(self, date_from, schedule_pay):  #
+        self.ensure_one()
+        return self._get_period_end_for(date_from, schedule_pay)  #
 
     @api.depends("state", "error_count", "warning_count", "credit_note")  #
     def _compute_state_display(self):  #
@@ -331,13 +336,23 @@ class HrPayslipCompute(models.Model):  #
             slip._compute_sheet_single()
         if self:  #
             self.write({"compute_date": fields.Date.context_today(self)})  #
+            # R20/W2: a recompute discards hand edits; clear the flag.  #
+            edited = self.filtered(lambda slip: slip.state == "draft" and slip.edited)  #
+            if edited:  #
+                edited.with_context(payslip_skip_auto_compute=True).write(  #
+                    {"edited": False}  #
+                )  #
         return True
 
     def _compute_sheet_single(self):  #
         self.ensure_one()
         if self.struct_id:
             if self.id:
-                self._sync_worked_days()
+                # R20/W2: a directly edited worked-days write computes with the  #
+                # edited rows; every other recompute refreshes worked days from  #
+                # work entries/schedule (baseline behaviour).  #
+                if not self.env.context.get("payslip_skip_worked_days_sync"):  #
+                    self._sync_worked_days()
                 self._sync_salary_attachments()  #
         if self.id:
             self.line_ids.unlink()
@@ -452,7 +467,9 @@ class HrPayslipCompute(models.Model):  #
             line = self.env["hr.payslip.line"].new(values)  #
             self.line_ids |= line
             return line
-        return self.env["hr.payslip.line"].create(values)  #
+        return self.env["hr.payslip.line"].with_context(  #
+            payslip_line_from_compute=True  #
+        ).create(values)  #
 
     def _get_rule_explanation(self, rule, amount):  #
         self.ensure_one()

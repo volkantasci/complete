@@ -69,6 +69,7 @@ class HrVersion(models.Model):  #
         "version_id",
         "payslip_run_id",
         string="Pay Runs",
+        copy=False,  #
     )
     payroll_config_id = fields.Many2one(  #
         "payroll.config.settings",
@@ -165,6 +166,7 @@ class HrVersion(models.Model):  #
     _RECOMPUTE_PAYSLIP_FIELDS = (  #
         "holidays", "resource_calendar_id", "contract_date_start",  #
         "contract_date_end", "date_version", "active",  #
+        "wage", "hourly_wage", "wage_type", "structure_type_id",  #
     )
 
     @api.model
@@ -232,7 +234,9 @@ class HrVersion(models.Model):  #
     def create(self, vals_list):  #
         versions = super().create(vals_list)  #
         if not self.env.context.get("skip_draft_payslip_version_update"):  #
-            versions.mapped("employee_id")._update_draft_payslips_version()  #
+            versions.mapped("employee_id")._update_draft_payslips_version(  #
+                refresh_versions=versions  #
+            )  #
         return versions
 
     def write(self, vals):  #
@@ -242,7 +246,9 @@ class HrVersion(models.Model):  #
             self._check_validated_payslips_archive()  #
         result = super().write(vals)  #
         if touches_dates and not self.env.context.get("skip_draft_payslip_version_update"):  #
-            self.mapped("employee_id")._update_draft_payslips_version()  #
+            self.mapped("employee_id")._update_draft_payslips_version(  #
+                refresh_versions=self  #
+            )  #
             self.env["hr.payslip.run"]._recompute_version_from_employee(  #
                 self.mapped("employee_id")  #
             )

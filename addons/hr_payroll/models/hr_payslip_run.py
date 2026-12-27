@@ -258,7 +258,7 @@ class HrPayslipRun(models.Model):  #
             for key, value in self.env.context.items()
             if key not in ("default_state", "default_slip_ids", "default_payslip_run_id")
         }
-        self.with_context(**clean_ctx).slip_ids.action_payslip_done()  #
+        self.with_context(clean_ctx).slip_ids.action_payslip_done()  #
         return True
 
     def action_paid(self):
@@ -368,50 +368,81 @@ class HrPayslipRun(models.Model):  #
 
     @api.model
     def _cron_auto_post_payruns(self):  #
-        """Create and validate monthly pay runs for auto-post employee types."""  #
+        """Create monthly pay runs for auto-post employee types, per company.
+
+        R44/A58: iterate the allowed companies; resolve the default structure
+        through the structure type (``default_struct_id``); skip companies or
+        employee types without a default structure without raising, while the
+        other companies still get their runs.
+        """
         today = fields.Date.context_today(self)  #
         period_start = today.replace(day=1)  #
         period_end = period_start + relativedelta(months=1) - timedelta(days=1)  #
         types = self.env["hr.employee.type"].search([("payroll_auto_post", "=", True)])  #
-        for employee_type in types:
-            company = self.env.company
-            existing = self.search_count([  #
-                ("employee_type_ids", "in", [employee_type.id]),  #
-                ("date_start", "=", period_start),  #
-                ("date_end", "=", period_end),  #
-            ])
-            if existing:
-                continue
-            versions = self.env["hr.version"].search([  #
-                ("company_id", "=", company.id),  #
-                ("employee_type_id", "=", employee_type.id),  #
-            ])
-            structure = versions.mapped("structure_id")[:1]  #
-            if not structure:
-                structure = self.env["hr.payroll.structure"].search([], limit=1)  #
-            if not structure:
-                continue
-            run = self.create({
-                "company_id": company.id,
-                "structure_id": structure.id,
-                "date_start": period_start,
-                "date_end": period_end,
-                "employee_type_ids": [(6, 0, [employee_type.id])],  #
-            })
-            slips = self.env["hr.payslip"]  #
-            for version in versions:
-                slips |= slips.create({
-                    "employee_id": version.employee_id.id,  #
-                    "version_id": version.id,
-                    "struct_id": (version.structure_id or structure).id,  #
-                    "date_from": period_start,
-                    "date_to": period_end,
-                    "company_id": company.id,
-                    "payslip_run_id": run.id,
-                })
-            if slips:
-                slips.compute_sheet()
-        return True
+        if not types:  #
+            return True  #
+        companies = self.env.companies or self.env.company  #
+        for employee_type in types:  #
+            for company in companies:  #
+                run_vals = self._prepare_auto_post_payrun_vals(  #
+                    employee_type, company, period_start, period_end  #
+                )  #
+                if not run_vals:  #
+                    continue  #
+                existing = self.search_count([  #
+                    ("company_id", "=", company.id),  #
+                    ("employee_type_ids", "in", [employee_type.id]),  #
+                    ("date_start", "=", period_start),  #
+                    ("date_end", "=", period_end),  #
+                ])  #
+                if existing:  #
+                    continue  #
+                structure = run_vals["structure_id"]  #
+                versions = run_vals.pop("_versions")  #
+                run = self.create(run_vals)  #
+                slips = self.env["hr.payslip"]  #
+                for version in versions:  #
+                    slips |= slips.create({  #
+                        "employee_id": version.employee_id.id,  #
+                        "version_id": version.id,  #
+                        "struct_id": (version.structure_id or structure).id,  #
+                        "date_from": period_start,  #
+                        "date_to": period_end,  #
+                        "company_id": company.id,  #
+                        "payslip_run_id": run.id,  #
+                    })  #
+                if slips:  #
+                    slips.compute_sheet()  #
+        return True  #
+
+    @api.model
+    def _prepare_auto_post_payrun_vals(  #
+        self, employee_type, company, period_start, period_end  #
+    ):  #
+        """Return run values for a type/company, or False when it is skipped."""
+        versions = self.env["hr.version"].search([  #
+            ("company_id", "=", company.id),  #
+            ("employee_type_id", "=", employee_type.id),  #
+            ("active", "=", True),  #
+        ])  #
+        structure_types = versions.mapped("structure_type_id")  #
+        default_structure = structure_types.mapped("default_struct_id")[:1]  #
+        if not versions or not default_structure:  #
+            # Never fall back to an arbitrary structure: a company without a  #
+            # default structure for the employee type is skipped cleanly.  #
+            _logger.info(  #
+                "Skipping auto-post pay run for %s / %s: no default structure.",  #
+                employee_type.display_name, company.display_name,  #
+            )  #
+            return False  #
+        return {  #
+            "company_id": company.id,  #
+            "structure_id": default_structure.id,  #
+            "date_start": period_start,  #
+            "date_end": period_end,  #
+            "employee_type_ids": [(6, 0, [employee_type.id])],  #
+            "_versions": versions,  #
+        }  #
 
     def action_open_payslips(self):  #
         self.ensure_one()

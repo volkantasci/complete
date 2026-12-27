@@ -100,7 +100,11 @@ class HrPayslip(models.Model):  #
     )
 
     date_from = fields.Date(
-        required=True, index=True, tracking=True, string="Start Date"  #
+        required=True,
+        index=True,
+        tracking=True,
+        string="Start Date",  #
+        default=lambda self: fields.Date.context_today(self).replace(day=1),  #
     )
     date_to = fields.Date(
         required=True,
@@ -248,6 +252,10 @@ class HrPayslip(models.Model):  #
 
     _AutoComputeFields = (  #
         "employee_id", "version_id", "struct_id", "date_from", "date_to",  #
+        "input_line_ids", "worked_days_line_ids",  #
+    )
+    _AutoComputeKeyFields = (  #
+        "employee_id", "version_id", "struct_id", "date_from", "date_to",  #
     )
 
     def _get_company_executive_type(self):  #
@@ -268,12 +276,39 @@ class HrPayslip(models.Model):  #
         self.ensure_one()
         return bool(self.env.context.get("payslip_form_auto_compute"))  #
 
+    @api.model_create_multi
+    def create(self, vals_list):  #
+        """R20/W2/A15: default the period and auto-compute form-created payslips."""
+        prepared = []  #
+        for vals in vals_list:  #
+            vals = dict(vals)  #
+            if not vals.get("date_from"):  #
+                vals["date_from"] = fields.Date.context_today(self).replace(day=1)  #
+            if not vals.get("date_to"):  #
+                version = self.env["hr.version"]  #
+                if vals.get("version_id"):  #
+                    version = self.env["hr.version"].browse(vals["version_id"])  #
+                elif vals.get("employee_id"):  #
+                    employee = self.env["hr.employee"].browse(vals["employee_id"])  #
+                    version = employee.version_id  #
+                schedule = version.schedule_pay if version else "monthly"  #
+                vals["date_to"] = self._get_period_end_for(vals["date_from"], schedule)  #
+            prepared.append(vals)  #
+        slips = super().create(prepared)  #
+        auto_compute = bool(self.env.context.get("payslip_form_auto_compute"))  #
+        skip_compute = bool(self.env.context.get("payslip_skip_auto_compute"))  #
+        if auto_compute and not skip_compute:  #
+            to_compute = slips.filtered(lambda slip: slip.employee_id)  #
+            if to_compute:  #
+                to_compute.compute_sheet()  #
+        return slips  #
+
     def write(self, vals):  #
         log_inputs = bool(self.env.context.get("payslip_log_input_changes"))  #
         auto_compute = bool(self.env.context.get("payslip_form_auto_compute"))  #
         skip_compute = bool(self.env.context.get("payslip_skip_auto_compute"))  #
         touch_fields = set(self._AutoComputeFields)  #
-        key_fields = {"employee_id", "version_id", "struct_id", "date_from", "date_to"}  #
+        key_fields = set(self._AutoComputeKeyFields)  #
         logs = []  #
         if log_inputs and not (key_fields & set(vals)):  #
             for slip in self:  #
@@ -283,11 +318,38 @@ class HrPayslip(models.Model):  #
             if changes:  #
                 slip.message_post(body=changes)  #
         if auto_compute and not skip_compute and (touch_fields & set(vals)):  #
-            self.compute_sheet()  #
+            compute_ctx = {}  #
+            if "worked_days_line_ids" in vals:  #
+                compute_ctx["payslip_skip_worked_days_sync"] = True  #
+            self.with_context(**compute_ctx).compute_sheet()  #
         return result
 
+    def _format_input_change_amount(self, amount):  #
+        """Format an input amount with the application payroll digits."""
+        return f"{amount:.2f}"  #
+
+    def _log_added_input(self, salary_rule, amount, custom_name=False):  #
+        """Post the inputs-updated chatter entry for a programmatic addition."""
+        self.ensure_one()
+        rule_label = salary_rule.display_name if salary_rule else ""  #
+        change = self.env._(
+            "Added %(rule)s: %(amount)s (%(name)s)",  #
+            rule=rule_label,  #
+            amount=self._format_input_change_amount(amount or 0.0),  #
+            name=custom_name or "",  #
+        )
+        self.message_post(body=self.env._(
+            "Inputs updated:\n- %(lines)s", lines=change  #
+        ))
+        return True  #
+
     def _get_input_changes_log(self, vals):  #
-        """Build the chatter body describing form input edits."""
+        """Build the chatter body describing form input edits.
+
+        Handles added (CREATE command 0 and LINK 4), changed (UPDATE 1) and
+        removed (DELETE 2) inputs. Rows whose amount/description did not change
+        are skipped so a pure form catch-all sync stays silent.
+        """
         self.ensure_one()
         commands = vals.get("input_line_ids") or []  #
         if not commands:  #
@@ -305,8 +367,8 @@ class HrPayslip(models.Model):  #
                         "Changed %(rule)s (%(name)s) from %(old)s to %(new)s",  #
                         rule=old.salary_rule_id.display_name,  #
                         name=old.name or "",  #
-                        old=old.amount,
-                        new=values.get("amount"),  #
+                        old=self._format_input_change_amount(old.amount),
+                        new=self._format_input_change_amount(values.get("amount") or 0.0),  #
                     ))
                 if (  #
                     "custom_name" in values  #
@@ -318,12 +380,12 @@ class HrPayslip(models.Model):  #
                         old=old.custom_name or "",  #
                         new=values.get("custom_name") or "",  #
                     ))
-            elif code == 4 and isinstance(values, dict):  #
+            elif code in (0, 4) and isinstance(values, dict):  #
                 rule = self.env["hr.salary.rule"].browse(values.get("salary_rule_id"))  #
                 changes.append(self.env._(
                     "Added %(rule)s: %(amount)s (%(name)s)",  #
                     rule=rule.display_name,  #
-                    amount=values.get("amount", 0.0),  #
+                    amount=self._format_input_change_amount(values.get("amount") or 0.0),  #
                     name=values.get("custom_name") or "",  #
                 ))
             elif code == 2 and line_id in old_lines:  #
@@ -336,6 +398,14 @@ class HrPayslip(models.Model):  #
         if not changes:  #
             return False
         return self.env._("Inputs updated:\n- %(lines)s", lines="\n- ".join(changes))  #
+
+    def action_compute_payslip(self):  #
+        """R20/W2/A18: recompute draft payslips (cog Compute / save-and-compute)."""
+        self.ensure_one()
+        if self.state != "draft" or self.credit_note:  #
+            return True  #
+        self.with_context(payslip_skip_auto_compute=True).compute_sheet()  #
+        return True  #
 
     def action_adjust_payslip(self):  #
         """Open the correction wizard without the paid-payslip option."""
