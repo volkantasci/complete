@@ -17,3 +17,4 @@ access_planning_analysis_company,planning.analysis.company,planning.analysis.rep
 access_planning_analysis_user,planning.analysis.user,planning.analysis.report,group_planning_user,r,"[('user_ids', 'in', [user.id]), ('state', '!=', '1_draft')]"
 access_planning_analysis_manager,planning.analysis.manager,planning.analysis.report,group_planning_manager,r,
 access_planning_calendar_resource_user,planning.calendar.resource.user,planning.calendar.resource,group_planning_user,crud,
+access_resource_resource_planning_manager,resource.resource.planning.manager,resource.resource,group_planning_manager,ru,"[('company_id', 'in', company_ids + [False])]"

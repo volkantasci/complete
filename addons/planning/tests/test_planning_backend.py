@@ -501,10 +501,12 @@ class TestPlanningBackend(HttpCase):
         self.assertEqual(sub_action["type"], "ir.actions.act_window")
         self.assertEqual(sub_action["res_model"], "planning.send")
 
-        # Complete publishing via action_send skips email gracefully
+        # R10: a shift whose only assigned employee has no work email is not published
+        # by the wizard; it stays draft and the wizard reports no qualifying shift.
         res = wiz.action_send()
         self.assertEqual(res["type"], "ir.actions.client")
-        self.assertEqual(slot.state, "2_published")
+        self.assertEqual(res["params"]["type"], "danger")
+        self.assertEqual(slot.state, "1_draft")
 
         # Settings transient sync with res.company
         cfg = self.env["res.config.settings"].create(
@@ -599,4 +601,3 @@ class TestPlanningBackend(HttpCase):
         )
         self.assertTrue(filters)
         self.assertFalse(filters[0]["resource_id"])
-

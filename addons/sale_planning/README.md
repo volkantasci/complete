@@ -21,3 +21,9 @@ Clean-room sales-to-planning engine generating unscheduled shifts from confirmed
 ![Planning Schedule by Sales Order Gantt](../../docs/assets/sale_planning/17-planning-by-sales-order-gantt.png)
 
 ![Shift Form Cancelled Sales Order Warning](../../docs/assets/sale_planning/18-planning-shift-cancelled-so-warning.png)
+
+## Wave R1 batch 045 delta
+
+- Auto Plan candidate lookups work for planning managers without HR rights: previous shift uses the resource's public employee, closest order-line shift uses public employees, role candidates search through the employee resource's roles, and company-eligible candidates come from the shift company.
+- The single shift search inheritance gains the Sales Order `filter_domain` (order name or line description), keeps the My Customers filter and Sales Order grouping, and hides the Sales Order Item grouping (`invisible=1`) for every shift search; there is no separate service-request search view on Complete.
+- Schedule by Sales Order is aligned to the planning manager group (menu stays visible to planning users); `filter_domain` and manager-group alignment are Complete-side parity work, while the 20261223 reference diff on the view is the hidden Sale Order Item grouping. Complete has no sale_planning demo data or tour files; demo/tour reference changes are not applicable.

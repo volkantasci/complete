@@ -113,7 +113,7 @@
                                 </span>
                             </div>
 
-                            <field groups="planning.group_planning_manager" placeholder="e.g. Bartender" readonly="not can_edit" name="role_id"/>
+                            <field context="{'search_default_resource_ids': resource_ids.ids if resource_ids and resource_roles else False}" groups="planning.group_planning_manager" placeholder="e.g. Bartender" readonly="not can_edit" name="role_id"/>
                         </group>
                     </group>
 
@@ -280,7 +280,7 @@
                 <field column_invisible="True" name="user_ids"/>
                 <field options="{'end_date_field': 'end_datetime'}" string="Planned Date" widget="planned_date_range_with_allocated_hours" name="start_datetime"/>
                 <field context="{'add_materials_assigned_to_employees': True}" placeholder="Open Shift" string="Resources" widget="planning_many2many_avatar_resource" name="resource_ids"/>
-                <field string="Role" name="role_id"/>
+                <field string="Role" context="{'search_default_resource_ids': resource_ids.ids if resource_ids and resource_roles else False}" name="role_id"/>
                 <field groups="base.group_multi_company" optional="hide" name="company_id"/>
                 <field optional="hide" string="Note" name="name"/>
                 <field decoration-muted="state == '1_draft'" decoration-success="state == '2_published'" optional="hide" string="Status" widget="badge" name="state"/>
@@ -297,7 +297,7 @@
         <field name="name">complete.planning.slot.kanban</field>
         <field name="model">planning.slot</field>
         <field type="xml" name="arch">
-            <kanban class="o_planning_slot_kanban" default_group_by="start_datetime:day" highlight_color="color" js_class="planning_kanban" sample="1">
+            <kanban class="o_planning_slot_kanban" default_group_by="start_datetime:day" highlight_color="color" js_class="planning_kanban" quick_create="false" sample="1">
                 <field invisible="True" name="id"/>
                 <field invisible="True" name="color"/>
                 <field invisible="True" name="state"/>
@@ -433,7 +433,7 @@
     <record id="planning_action_open_shift" model="ir.actions.act_window">
         <field name="context">{'search_default_group_by_resource': 1, 'search_default_open_shifts': 1, 'search_default_my_shifts': 1, 'search_default_replacement_requests': 1, 'my_planning_action': 1}</field>
         <field name="res_model">planning.slot</field>
-        <field name="view_mode">gantt,calendar,list,form</field>
+        <field name="view_mode">gantt,calendar,list,kanban,form</field>
         <field name="name">My Planning</field>
         <field type="html" name="help">
             <p class="o_view_nocontent_smiling_face">No shifts in this window</p>

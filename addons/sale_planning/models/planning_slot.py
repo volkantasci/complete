@@ -268,13 +268,24 @@ class SalePlanningSlot(models.Model):
 
     def _get_employee_per_priority(self, priority, slot, all_resources):
         """Candidate resources for one priority key; hook for downstream modules."""
+        # R33: candidates resolve to resources of the shift's company; employee reads go
+        # through elevated access or public employees so planning managers without HR
+        # rights can run Auto Plan.
+        company_resources = all_resources.filtered(
+            lambda r: r.company_id == slot.company_id or not r.company_id
+        )
         if priority == "previous_slot":
             previous = self.search([
                 ("sale_line_id", "=", slot.sale_line_id.id),
                 ("id", "!=", slot.id),
                 ("resource_ids", "!=", False),
             ], order="start_datetime desc, id desc", limit=1)
-            return previous.resource_ids if previous else self.env["resource.resource"]
+            if not previous:
+                return self.env["resource.resource"]
+            # Read the previous shift's resource employees with elevated access.
+            employees = previous.sudo().resource_ids.sudo().mapped("employee_id")
+            candidates = employees.sudo().mapped("resource_id") | previous.resource_ids
+            return candidates & company_resources
         if priority == "closest_so_line_slot":
             line = slot.sale_line_id
             other_lines = self.env["sale.order.line"].search([
@@ -286,15 +297,21 @@ class SalePlanningSlot(models.Model):
                 ("sale_line_id", "in", other_lines.ids),
                 ("resource_ids", "!=", False),
             ], order="start_datetime desc, id desc", limit=5)
-            return recent.mapped("resource_ids")
+            # Return the public employees of the closest shifts as resources.
+            public_emps = recent.sudo().mapped("employee_public_ids")
+            return public_emps.sudo().mapped("resource_id") & company_resources
         if priority == "default_role":
-            return all_resources.filtered(
+            return company_resources.filtered(
                 lambda resource: slot.role_id
                 and resource.default_role_id == slot.role_id
             )
         if priority == "roles":
-            return all_resources.filtered(
-                lambda resource: slot.role_id and slot.role_id in resource.role_ids
+            if slot.role_id and slot.role_id.resource_ids:
+                return company_resources.filtered(
+                    lambda resource: slot.role_id in resource.role_ids
+                )
+            return company_resources.filtered(
+                lambda resource: resource.resource_type == "user" and bool(resource.role_ids)
             )
         return self.env["resource.resource"]
 
@@ -317,6 +334,7 @@ class SalePlanningSlot(models.Model):
                         slot.end_datetime,
                         slot.allocated_percentage or 100.0,
                         exclude_slot_id=slot.id,
+                        allocated_hours=slot.allocated_hours or None,
                     ):
                         chosen = candidate
                         break

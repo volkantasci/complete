@@ -99,7 +99,7 @@
         <field ref="planning.complete_planning_slot_search" name="inherit_id"/>
         <field name="arch" type="xml">
             <field position="after" name="role_id">
-                <field name="sale_order_id" string="Sales Order"/>
+                <field name="sale_order_id" string="Sales Order" filter_domain="['|', ('sale_order_id.name', 'ilike', self), ('sale_line_id.name', 'ilike', self)]"/>
                 <field name="sale_line_id" string="Sales Order Item"/>
                 <field name="partner_id" string="Customer"/>
             </field>
@@ -111,7 +111,7 @@
             <filter name="group_by_role" position="after">
                 <filter name="group_by_sale_order_id" string="Sales Order"
                     context="{'group_by': 'sale_order_id'}"/>
-                <filter name="group_by_sale_line_id" string="Sales Order Item"
+                <filter name="group_by_sale_line_id" string="Sales Order Item" invisible="1"
                     context="{'group_by': 'sale_line_id'}"/>
             </filter>
         </field>
@@ -127,7 +127,7 @@
         <field name="view_mode" type="char">gantt,calendar,list,kanban,pivot,graph,form</field>
         <field name="mobile_view_mode" type="char">calendar</field>
         <field name="context">{'search_default_group_by_sale_line_id': 1, 'planning_expand_sale_line_id': 1, 'sale_show_commercial_partner': 1}</field>
-        <field eval="[(4, ref('planning.group_planning_user'))]" name="group_ids"/>
+        <field eval="[(4, ref('planning.group_planning_manager'))]" name="group_ids"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Plan the services you sell</p>
             <p>Track sold hours per sales order item, schedule shifts, and spot cancelled orders.</p>
