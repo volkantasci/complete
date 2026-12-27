@@ -82,7 +82,7 @@
                     <field invisible="1" name="input_line_ids">
                         <list>
                             <field name="name" />
-                            <field name="salary_rule_id" />
+                            <field widget="salary_rule_picker" name="salary_rule_id" />
                             <field name="custom_name" />
                             <field name="amount" />
                         </list>
@@ -95,6 +95,7 @@
                             <field widget="payslip_lines_2many" name="line_ids">
                                 <list editable="bottom" decoration-muted="appears_on_payslip == 'never' or (appears_on_payslip == 'non_zero' and total == 0)">
                                     <field column_invisible="True" name="appears_on_payslip" />
+                                    <field column_invisible="True" name="manually_modified" />
                                     <field widget="handle" name="sequence" />
                                     <field name="salary_rule_id" />
                                     <field string="Name" name="name" />

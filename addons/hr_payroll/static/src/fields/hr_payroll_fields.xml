@@ -91,12 +91,15 @@
         </div>
     </t>
     <t t-name="hr_payroll.SalaryRulePicker">
-        <div class="o_hr_payroll_salary_rule_picker">
-            <span class="o_hr_payroll_salary_rule_name" t-out="this.displayValue" />
-            <div class="o_hr_payroll_rule_instructions_lines" t-if="this.hasInstructions">
-                <span class="text-muted" t-out="this.plainInstructions" />
-            </div>
-            <i class="oi oi-fw oi-down" data-icon="expand_more" data-tooltip="Choose a salary rule" title="Choose a salary rule" />
+        <div class="o_hr_payroll_salary_rule_picker o_field_many2one">
+            <Many2One t-props="this.m2oProps">
+                <t t-set-slot="autoCompleteItem" t-slot-scope="autoCompleteItemScope">
+                    <div class="o_hr_payroll_salary_rule_option">
+                        <span class="o_hr_payroll_salary_rule_name fw-bold" t-out="autoCompleteItemScope.record?.name || autoCompleteItemScope.label" />
+                        <div class="o_hr_payroll_rule_instructions_lines text-muted" t-if="autoCompleteItemScope.record?.user_instructions" t-out="this.instructionsFor(autoCompleteItemScope.record)" />
+                    </div>
+                </t>
+            </Many2One>
         </div>
     </t>
     <t t-name="hr_payroll.SalaryRuleInstructions">

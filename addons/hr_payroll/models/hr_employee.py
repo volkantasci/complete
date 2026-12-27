@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import api, fields, models  #
+from odoo.exceptions import UserError  #
 
 _PAYROLL_GROUP = "hr_payroll.group_hr_payroll_user"  #
 
@@ -276,3 +277,13 @@ class HrEmployee(models.Model):  #
                         slip._sync_worked_days()  #
                     old_slips.compute_sheet()  #
         return True
+
+    def action_open_version_change_dialog(self):  #
+        """R45: open the version-change dialog for the current contract version."""
+        self.ensure_one()  #
+        version = self.version_id or self.version_ids.filtered("active")[:1]  #
+        if not version:  #
+            raise UserError(  #
+                self.env._("This employee has no contract version to update.")  #
+            )  #
+        return version.action_open_version_change_dialog()  #

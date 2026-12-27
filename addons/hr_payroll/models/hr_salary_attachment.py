@@ -382,6 +382,7 @@ class HrSalaryAttachment(models.Model):  #
             "name": self.env._("Generate Payslip Adjustments"),  #
             "res_model": "hr.salary.attachment.generate.multi.wizard",  #
             "view_mode": "form",  #
+            "views": [[False, "form"]],  #
             "target": "new",  #
         }
 

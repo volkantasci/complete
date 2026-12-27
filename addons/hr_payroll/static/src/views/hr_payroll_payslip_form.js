@@ -1,27 +1,29 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
-// R20/W2, R42: payslip form controller (auto-compute on employee/version/period/
-// input/worked-days changes, confirmation before discarding manual line edits,
-// cog-menu Compute item).
+// R20/W2, R42: payslip form controller. A draft, non-credit-note payslip with an
+// employee auto-computes when the employee, contract version, structure or period
+// changes, when an input changes and when a worked-days line changes. A
+// confirmation dialog is shown only when the recompute would discard manually
+// modified computation lines; refusing it restores the previous field values.
+// The cog menu offers the Compute action.
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";  // payroll
 import { registry } from "@web/core/registry";  // payroll
+import { _t } from "@web/core/l10n/translation";  // payroll
 import { FormController } from "@web/views/form/form_controller";  // payroll
 import { formView } from "@web/views/form/form_view";  // payroll
 
 const KEY_FIELDS = ["employee_id", "version_id", "struct_id", "date_from", "date_to"];  // payroll
-const PERIOD_FIELDS = ["date_from", "date_to"];  // payroll
 const INPUT_FIELDS = ["input_line_ids"];  // payroll
 const WORKED_DAYS_FIELDS = ["worked_days_line_ids"];  // payroll
-const LINE_FIELDS = ["line_ids"];  // payroll
 
 export class HrPayrollPayslipFormController extends FormController {  // payroll
     setup() {  // payroll
         super.setup();  // payroll
-        this._lastKey = null;  // payroll
-        this._savedKey = null;  // payroll
         this._confirmOpen = false;  // payroll
-        this._pendingSave = Promise.resolve();  // payroll
         this._autoComputing = false;  // payroll
+        this._restoreInProgress = false;  // payroll
+        this._pendingCompute = null;  // payroll
+        this._pendingChanges = null;  // payroll
     }
 
     get rootData() {  // payroll
@@ -45,15 +47,11 @@ export class HrPayrollPayslipFormController extends FormController {  // payroll
     }
 
     get hasManualLineEdits() {  // payroll
-        const lines = this.rootData.line_ids || [];  // payroll
         return Boolean(  // payroll
-            (lines.records || lines).some((line) => line.data?.manually_modified)  // payroll
+            (this.rootData.line_ids?.records || []).some(  // payroll
+                (line) => line.data?.manually_modified  // payroll
+            )  // payroll
         );  // payroll
-    }
-
-    get hasSavedLines() {  // payroll
-        const lines = this.rootData.line_ids || [];  // payroll
-        return Boolean((lines.records || lines).length);  // payroll
     }
 
     _fieldValueKey(data) {  // payroll
@@ -83,20 +81,17 @@ export class HrPayrollPayslipFormController extends FormController {  // payroll
 
     /** Save the current record and let the server auto-compute it. */
     async _saveAndCompute({ logInputs = false } = {}) {  // payroll
-        if (this._autoComputing) {  // payroll
+        if (this._autoComputing || !this.model.root) {  // payroll
             return false;  // payroll
         }  // payroll
         this._autoComputing = true;  // payroll
         try {  // payroll
-            const context = this._contextWithFlags({ logInputs });  // payroll
-            this._setModelContext(context);  // payroll
+            this._setModelContext(this._contextWithFlags({ logInputs }));  // payroll
             const saved = await this.model.root.save({  // payroll
                 reload: true,  // payroll
                 onError: (error, options) => this.onSaveError(error, options, false),  // payroll
             });  // payroll
             if (saved) {  // payroll
-                this._lastKey = this._fieldValueKey(this.rootData);  // payroll
-                this._savedKey = this._lastKey;  // payroll
                 this.env.config.setDisplayName(this.displayName());  // payroll
             }  // payroll
             return saved;  // payroll
@@ -114,150 +109,153 @@ export class HrPayrollPayslipFormController extends FormController {  // payroll
             return;  // payroll
         }  // payroll
         this._confirmOpen = true;  // payroll
+        let answered = false;  // payroll
+        const answer = async (accepted) => {  // payroll
+            if (answered) {  // payroll
+                return;  // payroll
+            }  // payroll
+            answered = true;  // payroll
+            this._confirmOpen = false;  // payroll
+            if (accepted) {  // payroll
+                await onConfirm?.();  // payroll
+            } else {  // payroll
+                await onCancel?.();  // payroll
+            }  // payroll
+        };  // payroll
         this.dialogService.add(ConfirmationDialog, {  // payroll
-            title: this.env._t("Recompute Payslip"),  // payroll
-            body: this.env._t(  // payroll
+            title: _t("Recompute Payslip"),  // payroll
+            body: _t(  // payroll
                 "Manual line edits will be discarded when this payslip is recomputed. Continue?"  // payroll
             ),  // payroll
-            confirmLabel: this.env._t("Recompute"),  // payroll
-            cancelLabel: this.env._t("Discard"),  // payroll
-            confirm: async () => {  // payroll
-                this._confirmOpen = false;  // payroll
-                await onConfirm?.();  // payroll
-            },  // payroll
-            cancel: async () => {  // payroll
-                this._confirmOpen = false;  // payroll
-                await onCancel?.();  // payroll
-            },  // payroll
-            dismiss: async () => {  // payroll
-                this._confirmOpen = false;  // payroll
-                await onCancel?.();  // payroll
-            },  // payroll
+            confirmLabel: _t("Recompute"),  // payroll
+            cancelLabel: _t("Discard"),  // payroll
+            confirm: () => answer(true),  // payroll
+            cancel: () => answer(false),  // payroll
+            dismiss: () => answer(false),  // payroll
         });  // payroll
     }
 
-    /** R20: recompute a draft non-credit-note payslip on the watched changes. */
-    async _handleAutoCompute(changes = {}) {  // payroll
-        if (!this.model.root || !this.isDraftPayslip || this.rootData.credit_note) {  // payroll
+    async _restorePreviousValues() {  // payroll
+        // R20: refusing the confirmation restores the values last saved on the server.
+        if (!this.model.root || this._restoreInProgress) {  // payroll
             return;  // payroll
         }  // payroll
-        const changed = Object.keys(changes || {});  // payroll
-        if (!changed.length) {  // payroll
-            return;  // payroll
+        this._restoreInProgress = true;  // payroll
+        try {  // payroll
+            await this.model.root.load();  // payroll
+            this.env.config.setDisplayName(this.displayName());  // payroll
+        } finally {  // payroll
+            this._restoreInProgress = false;  // payroll
         }  // payroll
-        const hasKeyChange = KEY_FIELDS.some((field) => changed.includes(field));  // payroll
-        const hasInputChange = INPUT_FIELDS.some((field) => changed.includes(field));  // payroll
-        const hasWorkedDaysChange = WORKED_DAYS_FIELDS.some((field) => changed.includes(field));  // payroll
-        // The nested input/worked-day/line changes come through as dirty x2many records
-        // without always being listed in the root changes object.
-        const inputDirty = this._x2manyDirty("input_line_ids");  // payroll
-        const workedDirty = this._x2manyDirty("worked_days_line_ids");  // payroll
-        if (!hasKeyChange && !hasInputChange && !hasWorkedDaysChange && !inputDirty && !workedDirty) {  // payroll
-            return;  // payroll
-        }  // payroll
-        if (!this.hasEmployee) {  // payroll
-            return;  // payroll
-        }  // payroll
-        const currentKey = this._fieldValueKey(this.rootData);  // payroll
-        const periodChanged = PERIOD_FIELDS.some((field) => changed.includes(field));  // payroll
-        // R20: worked-days changes recompute silently; employee/version/period/input go
-        // through the manual-edit confirmation (no dialog when the lines are unmodified).
-        if (hasWorkedDaysChange || workedDirty) {  // payroll
-            if (!this._confirmOpen) {  // payroll
-                await this._saveAndCompute({ logInputs: false });  // payroll
-            }  // payroll
-            return;  // payroll
-        }  // payroll
-        const needsConfirmation = this.hasManualLineEdits && (  // payroll
-            hasKeyChange || periodChanged || hasInputChange || inputDirty  // payroll
-        );  // payroll
-        if (!needsConfirmation) {  // payroll
-            await this._saveAndCompute({ logInputs: hasInputChange || inputDirty });  // payroll
-            return;  // payroll
-        }  // payroll
-        const previousData = this._savedSnapshot || null;  // payroll
-        const previousKey = this._savedKey || this._lastKey || currentKey;  // payroll
-        await this._withManualEditConfirmation({  // payroll
-            onConfirm: async () => {  // payroll
-                await this._saveAndCompute({ logInputs: hasInputChange || inputDirty });  // payroll
-            },  // payroll
-            onCancel: async () => {  // payroll
-                await this._restoreSnapshot(previousData, previousKey);  // payroll
-            },  // payroll
-        });  // payroll
+        return true;  // payroll
     }
 
-    _x2manyDirty(fieldName) {  // payroll
-        const list = this.rootData[fieldName];  // payroll
+    _x2manyDirty(list) {  // payroll
         if (!list || !list.records) {  // payroll
             return false;  // payroll
         }  // payroll
         return Boolean(  // payroll
-            list.records.some((rec) => rec.isDirty?.() || rec._changes) ||  // payroll
-            (list._commands && list._commands.length)  // payroll
+            (list._commands && list._commands.length) ||  // payroll
+            list.records.some((rec) => rec.isNew || rec.dirty)  // payroll
         );  // payroll
     }
 
-    _snapshot() {  // payroll
+    _watchedChange(changes = {}) {  // payroll
+        const changed = Object.keys(changes || {});  // payroll
+        const hasKeyChange = changed.some((field) => KEY_FIELDS.includes(field));  // payroll
+        const hasInputChange = INPUT_FIELDS.some((field) => changed.includes(field));  // payroll
+        const hasWorkedDaysChange = WORKED_DAYS_FIELDS.some((field) => changed.includes(field));  // payroll
+        const inputDirty = this._x2manyDirty(this.rootData.input_line_ids);  // payroll
+        const workedDirty = this._x2manyDirty(this.rootData.worked_days_line_ids);  // payroll
         return {  // payroll
-            key: this._fieldValueKey(this.rootData),  // payroll
-            values: {  // payroll
-                employee_id: this.rootData.employee_id,  // payroll
-                version_id: this.rootData.version_id,  // payroll
-                struct_id: this.rootData.struct_id,  // payroll
-                date_from: this.rootData.date_from,  // payroll
-                date_to: this.rootData.date_to,  // payroll
-            },  // payroll
+            hasKeyChange,  // payroll
+            hasInputChange,  // payroll
+            hasWorkedDaysChange,  // payroll
+            inputDirty,  // payroll
+            workedDirty,  // payroll
+            watched: hasKeyChange || hasInputChange || hasWorkedDaysChange || inputDirty || workedDirty,  // payroll
         };  // payroll
     }
 
-    async _restoreSnapshot(snapshot, previousKey) {  // payroll
-        // R20: refusing the dialog restores the previous field values.
-        const target = snapshot?.values || {};  // payroll
-        const patch = {};  // payroll
-        for (const field of KEY_FIELDS) {  // payroll
-            if (field in target) {  // payroll
-                patch[field] = target[field];  // payroll
-            }  // payroll
-        }  // payroll
-        this.model.root.update(patch);  // payroll
-        this._lastKey = previousKey || this._fieldValueKey(this.rootData);  // payroll
-        return true;  // payroll
-    }
-
-    _captureDirtySnapshot() {  // payroll
-        if (!this.rootData || this._autoComputing) {  // payroll
+    /** R20: recompute a draft non-credit-note payslip on the watched changes. */
+    async _handleAutoCompute(flags) {  // payroll
+        if (this._restoreInProgress || !this.model.root) {  // payroll
             return;  // payroll
         }  // payroll
-        if (!this._snapshotTaken) {  // payroll
-            this._snapshotTaken = true;  // payroll
+        if (!this.isDraftPayslip || this.rootData.credit_note || !this.hasEmployee) {  // payroll
+            return;  // payroll
         }  // payroll
+        // R20: a worked-days change recomputes silently; employee/version/structure/
+        // period/input changes go through the manual-edit confirmation (no dialog
+        // when the computation lines were not modified by hand).
+        const inputRelated = flags.hasInputChange || flags.inputDirty;  // payroll
+        if ((flags.hasWorkedDaysChange || flags.workedDirty) && !flags.hasKeyChange && !inputRelated) {  // payroll
+            await this._saveAndCompute({ logInputs: false });  // payroll
+            return;  // payroll
+        }  // payroll
+        await this._withManualEditConfirmation({  // payroll
+            onConfirm: async () => {  // payroll
+                await this._saveAndCompute({ logInputs: inputRelated });  // payroll
+            },  // payroll
+            onCancel: async () => {  // payroll
+                await this._restorePreviousValues();  // payroll
+            },  // payroll
+        });  // payroll
+    }
+
+    _scheduleAutoCompute(flags) {  // payroll
+        // The relational model calls onRecordChanged while holding its mutex, so the
+        // save is scheduled on a later task: the mutex queues it after the current
+        // update completes instead of deadlocking.
+        if (this._pendingCompute) {  // payroll
+            this._pendingChanges = {  // payroll
+                hasKeyChange: this._pendingChanges.hasKeyChange || flags.hasKeyChange,  // payroll
+                hasInputChange: this._pendingChanges.hasInputChange || flags.hasInputChange,  // payroll
+                hasWorkedDaysChange:  // payroll
+                    this._pendingChanges.hasWorkedDaysChange || flags.hasWorkedDaysChange,  // payroll
+                inputDirty: flags.inputDirty,  // payroll
+                workedDirty: flags.workedDirty,  // payroll
+            };  // payroll
+            return;  // payroll
+        }  // payroll
+        this._pendingChanges = { ...flags };  // payroll
+        this._pendingCompute = new Promise((resolve) => setTimeout(resolve, 0))  // payroll
+            .then(async () => {  // payroll
+                const pending = this._pendingChanges || flags;  // payroll
+                this._pendingChanges = null;  // payroll
+                try {  // payroll
+                    await this._handleAutoCompute(pending);  // payroll
+                } finally {  // payroll
+                    this._pendingCompute = null;  // payroll
+                    if (this._pendingChanges) {  // payroll
+                        this._scheduleAutoCompute(this._pendingChanges);  // payroll
+                    }  // payroll
+                }  // payroll
+            });  // payroll
     }
 
     async onRecordChanged(record, changes = {}) {  // payroll
         await super.onRecordChanged(record, changes);  // payroll
-        if (!record?.isRoot) {  // payroll
+        if (!record || record !== this.model.root) {  // payroll
             return;  // payroll
         }  // payroll
-        if (this._autoComputing || this._confirmOpen) {  // payroll
+        if (this._autoComputing || this._confirmOpen || this._restoreInProgress) {  // payroll
             return;  // payroll
         }  // payroll
         if (!this.isDraftPayslip || this.rootData.credit_note) {  // payroll
             return;  // payroll
         }  // payroll
-        const changed = Object.keys(changes || {});  // payroll
-        if (!changed.length) {  // payroll
+        const flags = this._watchedChange(changes);  // payroll
+        if (!flags.watched) {  // payroll
             return;  // payroll
         }  // payroll
-        await this._handleAutoCompute(changes);  // payroll
+        this._scheduleAutoCompute(flags);  // payroll
     }
 
     async onRecordSaved(record, changes) {  // payroll
         await super.onRecordSaved(record, changes);  // payroll
-        if (record?.isRoot) {  // payroll
-            this._lastKey = this._fieldValueKey(this.rootData);  // payroll
-            this._savedKey = this._lastKey;  // payroll
-            this._savedSnapshot = null;  // payroll
+        if (record && record === this.model.root) {  // payroll
+            this._setModelContext(this._contextWithFlags({ logInputs: false }));  // payroll
         }  // payroll
     }
 
@@ -267,7 +265,6 @@ export class HrPayrollPayslipFormController extends FormController {  // payroll
         if (!root) {  // payroll
             return;  // payroll
         }  // payroll
-        this._lastKey = this._fieldValueKey(this.rootData);  // payroll
         // R20/W2: a brand-new draft payslip with an employee is saved and computed
         // immediately; without an employee it is computed once one is chosen.
         if (root.isNew && this.canComputePayslip) {  // payroll
@@ -279,10 +276,10 @@ export class HrPayrollPayslipFormController extends FormController {  // payroll
         const items = super.getStaticActionMenuItems();  // payroll
         const payrollItems = {  // payroll
             computePayslip: {  // payroll
-                isAvailable: () => this.canComputePayslip,  // payroll
+                isAvailable: () => this.canComputePayslip && !this._confirmOpen,  // payroll
                 sequence: 5,  // payroll
                 icon: "refresh",  // payroll
-                description: this.env._t("Compute"),  // payroll
+                description: _t("Compute"),  // payroll
                 callback: () => this.computePayslip(),  // payroll
             },  // payroll
         };  // payroll

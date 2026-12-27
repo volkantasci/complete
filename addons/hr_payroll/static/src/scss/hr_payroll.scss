@@ -758,9 +758,21 @@ $o-hr-payroll-teal: #017E84;
 
 // R42: salary-rule picker, warning reset banner, pay-run rename, cog menu.
 .o_hr_payroll_salary_rule_picker { /* payroll */
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    display: block;
+    width: 100%;
+}
+
+.o_hr_payroll_salary_rule_option { /* payroll */
+    display: flex;
+    flex-direction: column;
+    min-width: 8rem;
+    max-width: 24rem;
+    white-space: normal;
+    line-height: 1.25;
+}
+
+.o_hr_payroll_salary_rule_option .o_hr_payroll_salary_rule_name { /* payroll */
+    font-weight: 600;
 }
 
 .o_hr_payroll_rule_instructions_lines { /* payroll */
@@ -770,7 +782,8 @@ $o-hr-payroll-teal: #017E84;
     font-size: 0.85em;
 }
 
-.o-autocomplete--dropdown-menu .o_hr_payroll_rule_instructions_lines { /* payroll */
+.o-autocomplete--dropdown-menu .o_hr_payroll_rule_instructions_lines,
+.o-autocomplete--dropdown-menu .o_hr_payroll_salary_rule_option { /* payroll */
     max-width: 24rem;
     white-space: normal;
 }
@@ -793,6 +806,7 @@ $o-hr-payroll-teal: #017E84;
 }
 
 .o_hr_payroll_payrun_rename_input { /* payroll */
+    min-width: 12rem;
     width: 12rem;
     font-size: inherit;
     font-weight: inherit;

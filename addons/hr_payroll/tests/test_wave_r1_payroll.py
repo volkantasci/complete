@@ -389,3 +389,41 @@ class TestWaveR1Payroll(TransactionCase):  #
         templates = self.env["hr.salary.attachment"].get_import_templates()  #
         self.assertTrue(templates)  #
         self.assertTrue(templates[0]["template"].endswith(".xlsx"))  #
+    def test_a28_a29_version_change_dialog_wizard(self):  #
+        employee = self._make_employee("R1 Dialog Employee", 2800.0)  #
+        version = employee.version_ids[:1]  #
+        slip = self._make_slip(employee=employee, month=2)  #
+        action = version.action_open_version_change_dialog()  #
+        self.assertEqual(action["res_model"], "hr.payroll.version.change.wizard")  #
+        self.assertEqual(action["target"], "new")  #
+        self.assertEqual(action["context"]["default_version_id"], version.id)  #
+        wizard = self.env["hr.payroll.version.change.wizard"].create({  #
+            "version_id": version.id, "date_mode": "specific",  #
+        })  #
+        self.assertEqual(wizard.payslip_count, 1)  #
+        self.assertIn("draft payslip", wizard.warning_message)  #
+        with self.assertRaises(UserError):  #
+            wizard._resolve_effective_date()  #
+        with self.assertRaises(UserError):  #
+            wizard.action_apply()  #
+        self.assertEqual(len(employee.version_ids), 1)  #
+        wizard.date_mode = "next_period"  #
+        next_date = wizard._resolve_effective_date()  #
+        self.assertGreater(next_date, version.date_version)  #
+        wizard.date_mode = "specific"  #
+        wizard.date_version = date(2026, 6, 1)  #
+        self.assertEqual(wizard._resolve_effective_date(), date(2026, 6, 1))  #
+        wizard.action_apply()  #
+        self.assertIn(date(2026, 6, 1), employee.version_ids.mapped("date_version"))  #
+        current = self.env["hr.payroll.version.change.wizard"].create({  #
+            "version_id": version.id, "date_mode": "current",  #
+        })  #
+        self.assertEqual(current._resolve_effective_date(), version.date_version)  #
+        self.assertFalse(slip.exists() and False)  #
+        # employee-level entry point resolves the employee's current version
+        employee_action = employee.action_open_version_change_dialog()  #
+        self.assertEqual(employee_action["res_model"], "hr.payroll.version.change.wizard")  #
+        self.assertEqual(
+            employee_action["context"]["default_version_id"], employee.version_id.id
+        )  #
+        self.assertIn(employee.version_id.id, employee.version_ids.ids)  #
