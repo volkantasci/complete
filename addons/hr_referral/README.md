@@ -22,6 +22,14 @@ analysis. Depends on `hr_recruitment_reports`, `website_hr_recruitment`,
   application attribution through the visitor session.
 - Referral Analysis and Reward reports (graph, pivot, list, form) built on
   the composable recruitment report query layer.
+- **Batch 044 delta:** the Settings **Referrals** app tile is visible to the
+  recruitment-user group and the Referral Administrator group
+  (`hr_referral.group_hr_referral_manager`); the job kanban **Share** menu's
+  **Copy Link** row reads the job's `direct_clicks` counter and shows it next
+  to the label; the dashboard and jobs kanban keep the normal web-client navbar
+  and clip the background image below it; with debug mode on the dashboard
+  shows the new icon-only **Restart Onboarding** control (tooltip and 180°
+  hover rotation) that relaunches the onboarding flow.
 
 ## Dependencies
 
@@ -33,6 +41,9 @@ analysis. Depends on `hr_recruitment_reports`, `website_hr_recruitment`,
 - [Referral Dashboard](../../docs/assets/hr_referral/referral_dashboard.png)
 - [Referral Onboarding](../../docs/assets/hr_referral/referral_onboarding.png)
 - [Referral Job Positions](../../docs/assets/hr_referral/referral_jobs_kanban.png)
+- [Referral Job Positions Share Menu](../../docs/assets/hr_referral/referral_jobs_share_menu.png)
+- [Mobile Referral Job Positions](../../docs/assets/hr_referral/referral_jobs_kanban.mobile.png)
+- [Referral Settings](../../docs/assets/hr_referral/referral_settings.png)
 - [My Referrals](../../docs/assets/hr_referral/referral_my_referrals.png)
 - [Rewards Shop](../../docs/assets/hr_referral/referral_rewards_shop.png)
 - [Referral Analysis](../../docs/assets/hr_referral/referral_analysis.png)

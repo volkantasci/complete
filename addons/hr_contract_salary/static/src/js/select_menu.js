@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module **/
 
-import { SelectMenu } from "@web/core/select_menu/select_menu";
-
 /**
  * Enhances a native select element used by the public salary configurator.
  * It keeps the native semantics while exposing a consistent class and a
@@ -39,8 +37,4 @@ export class HrContractSalarySelectMenu {
             this.select.removeEventListener('change', this._listener);
         }
     }
-}
-
-export class HrContractSalarySelectMenuComponent extends SelectMenu {
-    static template = "hr_contract_salary.SelectMenu";
 }

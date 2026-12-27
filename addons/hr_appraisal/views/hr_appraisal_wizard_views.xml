@@ -17,7 +17,6 @@
                 <field invisible="1" name="author_id"/>
                 <field class="o_appraisal_mail_note" nolabel="1" name="body"/>
                 <field invisible="1" name="template_id"/>
-                <field widget="many2many_binary" name="attachment_ids" string="Attachments"/>
                 <footer>
                     <button class="btn-primary" string="Send" type="object" name="action_invite"/>
                     <button class="btn-secondary" special="cancel" string="Discard"/>

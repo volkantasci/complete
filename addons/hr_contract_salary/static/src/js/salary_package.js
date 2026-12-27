@@ -41,9 +41,7 @@ export class SalaryPackage {
                 if (!checkbox) {
                     return;
                 }
-                const serverValue = Boolean(
-                    benefit.checked ?? benefit.is_checked ?? benefit.value ?? false
-                );
+                const serverValue = Boolean(benefit.checked);
                 if (checkbox.checked !== serverValue) {
                     checkbox.checked = serverValue;
                     this.values.benefits[benefit.id] = serverValue;

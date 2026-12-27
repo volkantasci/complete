@@ -78,6 +78,7 @@ class CompleteAskFeedbackWizard(models.TransientModel):
     allowed_survey_template_ids = fields.Many2many(
         comodel_name="survey.survey",
         compute="_compute_allowed_survey_template_ids",
+        compute_sudo=True,
         string="Allowed Surveys",
     )
     survey_template_id = fields.Many2one(
@@ -85,6 +86,7 @@ class CompleteAskFeedbackWizard(models.TransientModel):
         string="Survey Template",
         required=True,
         compute="_compute_survey_template_id",
+        compute_sudo=True,
         store=True,
         readonly=False,
         domain="[('id', 'in', allowed_survey_template_ids)]",
@@ -109,6 +111,9 @@ class CompleteAskFeedbackWizard(models.TransientModel):
 
     @api.depends("appraisal_id", "appraisal_id.appraisal_template_id.survey_template_ids")
     def _compute_allowed_survey_template_ids(self) -> None:
+        # Allowed surveys are read with elevated access so the selector works
+        # for managers without survey rights; the field value is returned
+        # with the caller's normal access.
         for wiz in self:
             if wiz.appraisal_id:
                 wiz.allowed_survey_template_ids = _resolve_allowed_appraisal_surveys(

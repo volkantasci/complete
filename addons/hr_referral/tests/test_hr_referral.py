@@ -947,3 +947,127 @@ class TestHrReferral(TransactionCase):
                 [("name", "=", "hr.recruitment.stage.list.referral")]
             )
         )
+
+    # --- Wave R1 (batch 044) scenarios A87-A90: settings visibility, Copy Link, dashboard ---
+
+    def test_a87_referral_settings_tile_groups(self):
+        """A87/R40: the Referrals settings tile is visible to recruitment and referral managers."""
+        view = self.env.ref("hr_referral.res_config_settings_view_form_referral")
+        self.assertIn("hr_referral.group_hr_referral_manager", view.arch_db)
+        self.assertIn("hr_recruitment.group_hr_recruitment_user", view.arch_db)
+        app_node = view.with_context(lang="en_US").arch_db
+        self.assertIn('name="hr_referral"', app_node)
+        # The combined settings view exposes the Referrals app tile
+        settings = self.env["res.config.settings"].create({})
+        arch = settings.get_view(view_type="form")["arch"]
+        self.assertIn('data-string="Referrals"', arch)
+        # The tile's group split is carried by the view record (groups get
+        # stripped from the combined arch by the client view compiler)
+        node = settings.env["ir.ui.view"].sudo().search(
+            [("name", "=", "res.config.settings.view.form.inherit.hr.referral")], limit=1
+        )
+        self.assertTrue(node)
+        self.assertIn("hr_referral.group_hr_referral_manager", node.arch_db)
+        self.assertIn("hr_recruitment.group_hr_recruitment_user", node.arch_db)
+        # A Referral Administrator holds the referral manager group
+        admin = self.env["res.users"].create({
+            "name": "Referral Administrator R1",
+            "login": "referral_administrator_r1",
+            "email": "referral.admin.r1@example.com",
+            "group_ids": [Command.set([
+                self.env.ref("base.group_user").id,
+                self.env.ref("hr_referral.group_hr_referral_manager").id,
+            ])],
+        })
+        self.assertTrue(admin.has_group("hr_referral.group_hr_referral_manager"))
+        # An HR manager without recruitment rights sees no Referrals tile
+        hr_mgr = self.env["res.users"].create({
+            "name": "HR Manager No Recruit R1",
+            "login": "hr_mgr_no_recruit_r1",
+            "email": "hr.mgr.no.recruit.r1@example.com",
+            "group_ids": [Command.set([
+                self.env.ref("base.group_user").id,
+                self.env.ref("hr.group_hr_manager").id,
+            ])],
+        })
+        self.assertTrue(hr_mgr.has_group("hr.group_hr_manager"))
+        self.assertFalse(hr_mgr.has_group("hr_recruitment.group_hr_recruitment_user"))
+        # A recruitment user sees the tile
+        self.assertTrue(self.officer.has_group("hr_recruitment.group_hr_recruitment_user"))
+        # Settings content itself is unchanged (no new field on the block)
+        content = view.arch_db.split("hr_referral_dashboard_block", 1)[1]
+        self.assertIn("hr_referral_background", content)
+
+    def test_a88_copy_link_counter_and_related_field(self):
+        """A88/R40: Copy Link reads direct_clicks and the template renders the counter."""
+        self.assertIn("direct_clicks", self.env["hr.job"]._fields)
+        js_path = (
+            __file__.rsplit("tests/", 1)[0]
+            + "static/src/js/hr_referral_widgets.js"
+        )
+        with open(js_path, encoding="utf-8") as js_file:
+            js = js_file.read()
+        self.assertIn('relatedFields: [{ name: "direct_clicks", type: "integer" }]', js)
+        xml_path = (
+            __file__.rsplit("tests/", 1)[0]
+            + "static/src/xml/hr_referral_widgets.xml"
+        )
+        with open(xml_path, encoding="utf-8") as xml_file:
+            xml = xml_file.read()
+        self.assertIn("this.props.record.data.direct_clicks", xml)
+        self.assertIn("o_hr_referral_copy_clicks", xml)
+        self.assertIn("t-if=\"this.props.record.data.direct_clicks\"", xml)
+        job = self._create_job("A88 Copy Link Job")
+        link = job.sudo().get_referral_link("direct")
+        self.assertTrue(link)
+        self.assertTrue(link.startswith("http"))
+        self.assertTrue(
+            self.env["link.tracker"].sudo().search(
+                [("short_url", "=", link)], limit=1
+            )
+        )
+
+    def test_a89_dashboard_styles_and_navbar(self):
+        """A89/R41: navbar keeps normal background; background image clipped below navbar."""
+        scss_path = (
+            __file__.rsplit("tests/", 1)[0]
+            + "static/src/scss/hr_referral.scss"
+        )
+        with open(scss_path, encoding="utf-8") as scss_file:
+            scss = scss_file.read()
+        self.assertNotIn("o_main_navbar", scss)
+        self.assertIn("clip-path: inset(0)", scss)
+        self.assertIn("background-clip: padding-box", scss)
+        self.assertIn(".o_hr_referral_wrapper .o_search_panel", scss)
+
+    def test_a90_restart_onboarding_debug_only(self):
+        """A90/R41: the new Restart Onboarding control is debug-only with tooltip and rotation."""
+        xml_path = (
+            __file__.rsplit("tests/", 1)[0]
+            + "static/src/xml/hr_referral_welcome.xml"
+        )
+        with open(xml_path, encoding="utf-8") as xml_file:
+            xml = xml_file.read()
+        self.assertIn('t-if="this.isDebugMode"', xml)
+        self.assertIn("o_hr_referral_restart_btn", xml)
+        self.assertIn('title="Restart Onboarding"', xml)
+        self.assertIn('data-icon="refresh"', xml)
+        self.assertIn("restartOnboarding()", xml)
+        js_path = (
+            __file__.rsplit("tests/", 1)[0]
+            + "static/src/js/hr_referral_welcome.js"
+        )
+        with open(js_path, encoding="utf-8") as js_file:
+            js = js_file.read()
+        self.assertIn("get isDebugMode", js)
+        self.assertIn("window.odoo.debug", js)
+        self.assertIn("action_relaunch_onboarding", js)
+        scss_path = (
+            __file__.rsplit("tests/", 1)[0]
+            + "static/src/scss/hr_referral.scss"
+        )
+        with open(scss_path, encoding="utf-8") as scss_file:
+            scss = scss_file.read()
+        self.assertIn("rotate(180deg)", scss)
+        # The onboarding relaunch action resets the user's onboarding flag
+        self.assertTrue(self.env["hr.referral.onboarding"].action_relaunch_onboarding())

@@ -1,7 +1,9 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from dateutil.relativedelta import relativedelta
 from datetime import datetime, time
+from zoneinfo import ZoneInfo
+
+from dateutil.relativedelta import relativedelta
 from odoo import fields as odoo_fields
 from odoo import models as odoo_models
 
@@ -175,17 +177,13 @@ class OfferContractVersion(odoo_models.Model):
             ).replace(month=1, day=1)
         if not end:
             end = start + relativedelta(years=1, days=-1)
-        hours = calendar.get_work_hours_count(
-            start, end, compute_leaves=False
-        ) or 0.0
-        hours_per_day = calendar.hours_per_day or 0.0
-        if not hours_per_day:
-            hours_per_day = (calendar.hours_per_week or 0.0) / (
-                calendar.days_per_week or 5.0
-            )
-        if not hours_per_day:
-            hours_per_day = 8.0
-        working_days = hours / hours_per_day
+        tz = ZoneInfo(self.env.company.tz or self.env.user.tz or "UTC")
+        start_dt = datetime.combine(start, time.min, tzinfo=tz)
+        end_dt = datetime.combine(end, time.max, tzinfo=tz)
+        attendance_days = calendar._get_attendance_intervals_days_data(
+            calendar._attendance_intervals_batch(start_dt, end_dt)[False]
+        ).get("days", 0.0) or 0.0
+        working_days = attendance_days
         if not working_days:
             return 1.0
         return 1.0 - (holidays / working_days)
@@ -199,3 +197,4 @@ class OfferContractVersion(odoo_models.Model):
             else yearly_cost
         ) or 0.0
         return base * self._get_yearly_cost_sacrifice_ratio()
+

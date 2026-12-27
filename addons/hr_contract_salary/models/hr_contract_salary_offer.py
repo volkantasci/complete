@@ -1,10 +1,8 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+import re
 import uuid
 from datetime import timedelta
-import re
-
-from dateutil.relativedelta import relativedelta
 
 from markupsafe import Markup
 from odoo import (
@@ -942,7 +940,7 @@ class SalaryOfferRecord(odoo_models.Model):
             if not requests:
                 continue
             if all(request.state == "signed" for request in requests):
-                offer.write({"state": "full_signed"})
+                offer.sudo().write({"state": "full_signed"})
                 version = offer.employee_version_id
                 if version:
                     version.sudo().with_context(
@@ -951,18 +949,18 @@ class SalaryOfferRecord(odoo_models.Model):
                     employee = version.employee_id or offer.employee_id
                     if employee:
                         employee.sudo()._track_set_version_log_message(
-                            version.sudo()
+                            version.sudo(), version.sudo()
                         )
             elif any(
                 item.state == "completed"
                 for request in requests
                 for item in request.request_item_ids
             ):
-                offer.write({"state": "half_signed"})
+                offer.sudo().write({"state": "half_signed"})
             elif any(
                 request.state == "canceled" for request in requests
             ):
-                offer.write({"state": "refused"})
+                offer.sudo().write({"state": "refused"})
 
     def _get_sign_request_partner(self, signatory, employee):
         if signatory.signatory == "partner":
@@ -1280,17 +1278,18 @@ class SalaryOfferRecord(odoo_models.Model):
         if len(compact) < 2 or not compact[:2].isalpha():
             return True
         Bank = self.env["res.partner.bank"]
+        retrieve_account_type = getattr(Bank, "retrieve_account_type", None)
+        if not callable(retrieve_account_type):
+            return True
         account_type_field = Bank._fields.get("account_type")
-        selection = (
-            account_type_field.selection
-            if account_type_field is not None
-            else []
-        )
+        if account_type_field is None:
+            return True
+        selection = account_type_field.selection
         if callable(selection):
             selection = selection(Bank)
         if not any(key == "iban" for key, _label in selection or []):
             return True
-        account_type = Bank.retrieve_account_type(account_number)
+        account_type = retrieve_account_type(compact)
         if account_type != "iban":
             raise ValidationError(
                 self.env._(
