@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from datetime import date
 
-from odoo import Command
+from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -304,3 +304,214 @@ class TestPayrollAccount(TransactionCase):
         self.assertIn("arch", form_view)
         self.assertIn("account_debit", form_view["arch"])
         self.assertIn("analytic_distribution", form_view["arch"])
+
+    # ------------------------------------------------------------------ #
+    # Wave R1 A1: accounting view Validate button is officer-only
+    # ------------------------------------------------------------------ #
+    def test_a1_validate_button_officer_group_in_accounting_view(self):
+        from lxml import etree
+
+        view = self.env.ref("hr_payroll.view_hr_payslip_form")
+        root = etree.fromstring(view.get_combined_arch())
+        buttons = root.xpath("//button[@name='action_payslip_done']")
+        self.assertTrue(buttons)
+        groups = buttons[0].get("groups") or ""
+        self.assertIn("hr_payroll.group_hr_payroll_officer", groups)
+
+    # ------------------------------------------------------------------ #
+    # Wave R1 A7/A8: accounting date rule and journal grouping
+    # ------------------------------------------------------------------ #
+    def test_a7_accounting_date_defaults_and_user_date(self):
+        slip = self._create_payslip(date(2025, 1, 1), date(2025, 1, 15))
+        self.assertEqual(slip.date, date(2025, 1, 31))
+        slip.write({"date": date(2025, 2, 15)})
+        slip.write({"date_from": date(2025, 3, 1)})
+        self.assertEqual(slip.date_to, date(2025, 3, 31))
+        self.assertEqual(slip.date, date(2025, 2, 15))
+        slip.write({"date": False})
+        slip.write({"date_from": date(2025, 2, 1)})
+        self.assertEqual(slip.date_to, date(2025, 2, 28))
+        self.assertEqual(slip.date, date(2025, 2, 28))
+
+    def test_a7_refund_and_correction_defaults(self):
+        refund = self.env["hr.payslip"].create(
+            {
+                "employee_id": self.employee.id,
+                "date_from": date(2025, 1, 1),
+                "date_to": date(2025, 1, 31),
+                "company_id": self.company.id,
+                "is_refund_payslip": True,
+            }
+        )
+        self.assertEqual(
+            refund.date, fields.Date.to_date(refund.create_date)
+        )
+        correction = self.env["hr.payslip"].create(
+            {
+                "employee_id": self.employee.id,
+                "date_from": date(2025, 1, 1),
+                "date_to": date(2025, 1, 31),
+                "company_id": self.company.id,
+                "is_correction_payslip": True,
+                "done_date": fields.Datetime.to_datetime("2025-02-03 10:00:00"),
+            }
+        )
+        self.assertEqual(correction.date, date(2025, 2, 3))
+        empty_correction = self.env["hr.payslip"].create(
+            {
+                "employee_id": self.employee.id,
+                "date_from": date(2025, 1, 1),
+                "date_to": date(2025, 1, 31),
+                "company_id": self.company.id,
+                "is_correction_payslip": True,
+            }
+        )
+        self.assertFalse(empty_correction.date)
+        empty_correction.write(
+            {"done_date": fields.Datetime.to_datetime("2025-02-04 10:00:00")}
+        )
+        self.assertEqual(empty_correction.date, date(2025, 2, 4))
+
+    def test_a8_batch_grouping_by_accounting_date(self):
+        self.company.write({"batch_payroll_move_lines": True})
+        self._make_version()
+        run = self.env["hr.payslip.run"].create(
+            {
+                "name": "A8 Batch Pay Run",
+                "date_start": date(2025, 2, 1),
+                "date_end": date(2025, 2, 28),
+                "structure_id": self.pay_structure.id,
+                "company_id": self.company.id,
+            }
+        )
+        first = self.env["hr.payslip"].create(
+            {
+                "employee_id": self.employee.id,
+                "date_from": date(2025, 2, 1),
+                "date_to": date(2025, 2, 15),
+                "company_id": self.company.id,
+                "payslip_run_id": run.id,
+            }
+        )
+        second = self.env["hr.payslip"].create(
+            {
+                "employee_id": self.employee.id,
+                "date_from": date(2025, 2, 1),
+                "date_to": date(2025, 2, 28),
+                "company_id": self.company.id,
+                "payslip_run_id": run.id,
+            }
+        )
+        third = self.env["hr.payslip"].create(
+            {
+                "employee_id": self.employee.id,
+                "date_from": date(2025, 3, 1),
+                "date_to": date(2025, 3, 31),
+                "company_id": self.company.id,
+                "payslip_run_id": run.id,
+            }
+        )
+        (first | second | third).compute_sheet()
+        run.action_validate()
+        self.assertEqual(first.move_id, second.move_id)
+        self.assertEqual(second.date, date(2025, 2, 28))
+        self.assertEqual(third.date, date(2025, 3, 31))
+        self.assertNotEqual(first.move_id, third.move_id)
+        self.assertEqual(first.move_id.date, date(2025, 2, 28))
+        self.assertEqual(third.move_id.date, date(2025, 3, 31))
+
+    # ------------------------------------------------------------------ #
+    # Wave R1 A10: No Journal warning uses the payslip's own company
+    # ------------------------------------------------------------------ #
+    def test_a10_no_journal_warning_uses_payslip_company(self):
+        warning = self.env.ref(
+            "hr_payroll_account.hr_payroll_warning_no_journal"
+        )
+        self.assertEqual(warning.warning_type, "python")
+        company_b = self.env["res.company"].create(
+            {"name": "Warning Session Company B"}
+        )
+        self.env.user.company_ids |= company_b
+        slip_a = self._create_payslip(date(2025, 4, 1), date(2025, 4, 30))
+        env_b = self.env(
+            context={
+                **self.env.context,
+                "allowed_company_ids": [company_b.id, self.company.id],
+            }
+        )
+        slip_b = env_b["hr.payslip"].browse(slip_a.id)
+        self.assertFalse(warning._matches_record(slip_b))
+        self.pay_structure.with_company(self.company).journal_id = False
+        self.assertTrue(warning._matches_record(slip_b))
+
+    # ------------------------------------------------------------------ #
+    # Wave R1 A11: chart template sets archived structures too
+    # ------------------------------------------------------------------ #
+    def test_a11_chart_template_archived_payroll_structure(self):
+        country = self.env.ref("base.us")
+        company = self.env["res.company"].create(
+            {
+                "name": "Chart Payroll Company",
+                "country_id": country.id,
+            }
+        )
+        self.env.user.company_ids |= company
+        self.env = self.env(context={**self.env.context, "allowed_company_ids": [company.id]})
+        structure_type = self.env["hr.payroll.structure.type"].create(
+            {"name": "Chart Payroll Type"}
+        )
+        net_category = self.env.ref("hr_payroll.NET", raise_if_not_found=False)
+        if not net_category:
+            net_category = self.env["hr.salary.rule.category"].create(
+                {"name": "Net", "code": "NET"}
+            )
+        active_structure = self.env["hr.payroll.structure"].create(
+            {
+                "name": "Chart Active Structure",
+                "type_id": structure_type.id,
+                "country_id": country.id,
+            }
+        )
+        archived_structure = self.env["hr.payroll.structure"].create(
+            {
+                "name": "Chart Archived Structure",
+                "type_id": structure_type.id,
+                "country_id": country.id,
+            }
+        )
+        active_rule = self.env["hr.salary.rule"].create(
+            {
+                "name": "Chart Active Net",
+                "code": "CHART_ACTIVE_NET",
+                "struct_ids": [Command.set([active_structure.id])],
+                "category_ids": [Command.set([net_category.id])],
+                "amount_select": "fix",
+                "amount_fix": 1000.0,
+            }
+        )
+        archived_rule = self.env["hr.salary.rule"].create(
+            {
+                "name": "Chart Archived Net",
+                "code": "CHART_ARCHIVED_NET",
+                "struct_ids": [Command.set([archived_structure.id])],
+                "category_ids": [Command.set([net_category.id])],
+                "amount_select": "fix",
+                "amount_fix": 1000.0,
+            }
+        )
+        archived_structure.active = False
+        self.env["account.chart.template"].try_loading(
+            "generic_coa", company=company, install_demo=False
+        )
+        self.assertTrue(active_structure.journal_id)
+        self.assertTrue(archived_structure.with_company(company).journal_id)
+        self.assertEqual(
+            active_structure.journal_id.code,
+            archived_structure.with_company(company).journal_id.code,
+        )
+        for rule in (active_rule, archived_rule):
+            self.assertTrue(rule.with_company(company).account_credit)
+        self.assertEqual(
+            active_rule.with_company(company).account_credit,
+            archived_rule.with_company(company).account_credit,
+        )

@@ -18,6 +18,14 @@
                         confirm="Remove this expense from the payslip? It goes back to the reimbursable pool."
                         class="btn-secondary" invisible="not payslip_id"/>
             </xpath>
+            <xpath expr="//button[@name='action_split_wizard' and hasclass('o_expense_split_user')]"
+                   position="attributes">
+                <attribute name="invisible">state != 'draft' or product_has_cost or refund_in_payslip</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_split_wizard' and hasclass('o_expense_split_manager')]"
+                   position="attributes">
+                <attribute name="invisible">state in ('in_payment', 'paid', 'refused', 'posted') or account_move_state == 'posted' or product_has_cost or not is_editable or refund_in_payslip</attribute>
+            </xpath>
             <xpath position="inside" expr="//sheet">
                 <group name="payslip_reimbursement" string="Payslip Reimbursement">
                     <group>

@@ -24,3 +24,14 @@ class AttendanceBasedVersion(odoo_models.Model):  # att-bridge
         groups=_ATTENDANCE_BASED_GROUPS,  # att-bridge
         help='Compute this contract version salary from recorded attendances.',  # att-bridge
     )
+
+    def has_attendance_worked_time(self):
+        """Tell whether this version's worked time comes from recorded attendances."""
+        self.ensure_one()
+        version = self.sudo()
+        if "attendance_based" in version._fields:
+            return bool(version.attendance_based)
+        employee = version.employee_id.sudo()
+        if "attendance_based" in employee._fields:
+            return bool(employee.attendance_based)
+        return False

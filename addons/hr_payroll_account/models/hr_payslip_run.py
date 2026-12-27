@@ -30,7 +30,9 @@ class HrPayslipRunAccount(models.Model):
 
     def action_validate(self):
         outcome = super().action_validate()
-        # Batch mode creates one consolidated entry for the whole run.
+        # Batch mode creates one consolidated entry per journal and
+        # accounting date, so payslips dated alike share an entry while
+        # payslips with different accounting dates stay separate.
         for run in self:
             if run.move_id or not run.company_id.batch_payroll_move_lines:
                 continue
@@ -39,12 +41,20 @@ class HrPayslipRunAccount(models.Model):
             )
             if not done_slips:
                 continue
-            move_values = done_slips._get_account_move_vals(
-                name=run.name or None
-            )
-            move = self.env["account.move"].create(move_values)
-            run.move_id = move.id
-            done_slips.write({"move_id": move.id})
+            groups = {}
+            for slip in done_slips:
+                key = (slip.journal_id.id, slip._get_accounting_date())
+                groups.setdefault(key, done_slips.browse())
+                groups[key] |= slip
+            first_move = self.env["account.move"]
+            for slips in groups.values():
+                move_values = slips._get_account_move_vals(
+                    name=run.name or None
+                )
+                move = self.env["account.move"].create(move_values)
+                slips.write({"move_id": move.id})
+                first_move = first_move or move
+            run.move_id = first_move.id
         return outcome
 
     def action_open_move(self):

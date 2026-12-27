@@ -27,6 +27,15 @@ class HrPayslipExpense(models.Model):
         for slip in self:
             slip.expenses_count = len(slip.expense_ids)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        slips = super().create(vals_list)
+        for slip in slips:
+            if slip.state == "draft" and slip.employee_id:
+                slip._link_expenses_to_payslip()
+                slip._update_expense_input_line_ids()
+        return slips
+
     def compute_sheet(self):
         # Link expenses and rebuild input lines before computing, so the
         # reimbursement lands in this computation.
@@ -46,33 +55,39 @@ class HrPayslipExpense(models.Model):
     def action_payslip_draft(
         self,
     ):
-        self._detach_expenses()
         parent_result = super().action_payslip_draft()
+        for slip in self:
+            slip._link_expenses_to_payslip()
+            slip._update_expense_input_line_ids()
         return parent_result
 
     def _detach_expenses(self):
         for slip in self:
             linked = slip.expense_ids
             if linked:
-                linked.write(
+                linked.with_context(
+                    skip_expense_payslip_sync=True
+                ).sudo().write(
                     {"payslip_id": False, "refund_in_payslip": True}
                 )
 
     def _link_expenses_to_payslip(self):
         expense_model = self.env["hr.expense"]
         for slip in self:
-            pending = expense_model.search(
+            if slip.state != "draft":
+                continue
+            pending = expense_model.sudo().search(
                 [
                     ("employee_id", "=", slip.employee_id.id),
                     ("company_id", "=", slip.company_id.id),
                     ("payment_mode", "=", "payslip_account"),
                     ("refund_in_payslip", "=", True),
                     ("payslip_id", "=", False),
-                    ("state", "=", "approved"),
+                    ("state", "in", ("approved", "posted")),
                 ]
             )
-            if pending:
-                pending.write({"payslip_id": slip.id})
+            for expense in pending:
+                expense._sync_with_draft_payslip()
 
     def _update_expense_input_line_ids(self):
         for slip in self:

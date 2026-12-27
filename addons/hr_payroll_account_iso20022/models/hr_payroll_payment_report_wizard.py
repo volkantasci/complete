@@ -113,6 +113,41 @@ class HrPayrollPaymentReportWizardIso20022(models.TransientModel):
             and (slip.net_wage or 0.0) > 0.0
         )
 
+    def _get_latest_payslip_date(self, payslips=None):
+        """Return the latest accounting date among the wizard payslips.
+
+        Each payslip's accounting date is its stored date when set, or the
+        default accounting-date rule otherwise. Falls back to the wizard's
+        payment date or today when there is no dated payslip.
+        """
+        self.ensure_one()
+        if payslips is None:
+            payslips = self._get_iso20022_payslips()
+        dates = [slip._get_accounting_date() for slip in payslips if slip]
+        dates = [value for value in dates if value]
+        if dates:
+            return max(dates)
+        if "effective_date" in self._fields and self.effective_date:
+            return self.effective_date
+        return fields.Date.context_today(self)
+
+    def _get_payment_date(self):
+        """Payment date written into the SEPA file.
+
+        The wizard always receives a default payment date from the Pay Run
+        action, so a date left at that default follows the latest payslip
+        accounting date; an explicitly chosen different date is kept.
+        """
+        today = fields.Date.context_today(self)
+        selected = self.effective_date if "effective_date" in self._fields else False
+        if selected and selected != today:
+            return selected
+        return self._get_latest_payslip_date()
+
+    def _get_sepa_payment_date(self):
+        """Backward-compatible alias for the SEPA payment date."""
+        return self._get_payment_date()
+
     def _get_sepa_payment_partner(self, slip, bank_account):
         employee = slip.employee_id
         counterparty = False
@@ -193,10 +228,7 @@ class HrPayrollPaymentReportWizardIso20022(models.TransientModel):
                     employees=", ".join(invalid_employees.mapped("name")),
                 )
             )
-        if "effective_date" in self._fields and self.effective_date:
-            effective_date = self.effective_date
-        else:
-            effective_date = fields.Date.context_today(self)
+        effective_date = self._get_payment_date()
         payments = self.env["account.payment"]
         uetr_by_slip = {}
         for slip in payslips:
@@ -245,7 +277,7 @@ class HrPayrollPaymentReportWizardIso20022(models.TransientModel):
         if self.payslip_run_id and self.payslip_run_id.name:
             raw_reference = self.payslip_run_id.name
         else:
-            raw_reference = self.effective_date or fields.Date.context_today(self)
+            raw_reference = self._get_payment_date()
         cleaned = "".join(
             char if char.isalnum() or char in ("-", "_") else "_"
             for char in str(raw_reference)

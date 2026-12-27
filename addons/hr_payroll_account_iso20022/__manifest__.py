@@ -10,6 +10,7 @@
     'category': 'Human Resources/Payroll',  # payroll apps shelf
     'depends': [
         'hr_payroll',
+        'hr_payroll_account',
         'account_iso20022',
     ],
     'data': [
