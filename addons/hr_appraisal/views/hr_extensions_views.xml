@@ -27,8 +27,8 @@
                     </div>
                 </button>
                 <button groups="hr.group_hr_user" icon="flag" class="oe_stat_button" type="object" name="action_open_employee_goals"
-                        invisible="goals_count == 0 and not can_request_appraisal">
-                    <field string="Goals" widget="statinfo" name="goals_count"/>
+                        invisible="goals_count == 0 and uncomplete_goals_count == 0 and not can_request_appraisal">
+                    <field string="Goals" widget="statinfo" name="uncomplete_goals_count"/>
                 </button>
             </xpath>
             <xpath position="after" expr="//page[@name='work_information']//field[@name='parent_id']">

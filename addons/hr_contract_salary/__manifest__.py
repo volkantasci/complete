@@ -35,6 +35,7 @@
             "hr_contract_salary/static/src/scss/salary_package.scss",
             "hr_contract_salary/static/src/xml/resume_sidebar.xml",
             "hr_contract_salary/static/src/xml/brut2net_modal.xml",
+            "hr_contract_salary/static/src/xml/select_menu_wrapper_template.xml",
         ],
         "web.assets_backend": [
             "hr_contract_salary/static/src/backend/**/*",

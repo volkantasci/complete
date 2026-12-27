@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dateutil.relativedelta import relativedelta
 from odoo import Command, api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 APPRAISAL_STAGES: list[tuple[str, str]] = [
     ("1_new", "Draft"),
@@ -284,6 +284,31 @@ class CompleteAppraisalRecord(models.Model):
                 target = max(rec.next_appraisal_date, today) if rec.next_appraisal_date else False
                 rec.employee_id.sudo().write({"next_appraisal_date": target})
 
+    def _check_employee_hierarchy(self, employee: models.Model) -> None:
+        """Non-officers may only target themselves or their reporting subtree."""
+        if self.env.su:
+            return
+        if self.env.user.has_group("hr_appraisal.group_hr_appraisal_user"):
+            return
+        if not employee:
+            return
+        uid = self.env.uid
+        employee_su = employee.sudo()
+        user_emps = self.env.user.employee_ids.sudo()
+        own_ids = set(user_emps.ids)
+        if employee_su.user_id.id == uid or employee_su.id in own_ids:
+            return
+        if own_ids and self.env["hr.employee"].sudo().search_count([
+            ("id", "=", employee_su.id),
+            ("id", "child_of", list(own_ids)),
+        ]):
+            return
+        raise AccessError(
+            self.env._(
+                "You can only create or move appraisals for yourself or your team."
+            )
+        )
+
     @api.depends_context("uid")
     @api.depends(
         "employee_id",
@@ -309,7 +334,9 @@ class CompleteAppraisalRecord(models.Model):
             is_self = bool(emp_uid and emp_uid == uid)
             is_appraiser = uid in mgr_uids
             in_subtree = bool(rec.employee_id and rec.employee_id.id in subtree_ids and not is_self)
-            rec.is_manager = is_officer or is_appraiser or in_subtree
+            rec.is_manager = bool(
+                not is_self and (is_officer or is_appraiser or in_subtree)
+            )
             is_third_party_officer = (
                 is_officer and rec.state != "1_new" and not is_self and not is_appraiser
             )
@@ -370,16 +397,17 @@ class CompleteAppraisalRecord(models.Model):
     @api.depends("employee_id", "manager_ids", "state")
     def _detect_duplicate_draft(self) -> None:
         for rec in self:
-            if rec._origin.id or not rec.employee_id or rec.state != "1_new":
+            if not rec.employee_id or rec.state != "1_new":
                 rec.duplicate_appraisal_id = False
                 continue
+            self_id = rec._origin.id or 0
             target_mgrs = set(rec.manager_ids.ids)
             matches = self.sudo().search([
                 ("employee_id", "=", rec.employee_id.id),
                 ("state", "in", ["1_new", "2_pending"]),
             ])
             found = matches.filtered(
-                lambda a, tm=target_mgrs: set(a.manager_ids.ids) == tm
+                lambda a, tm=target_mgrs, sid=self_id: a.id != sid and set(a.manager_ids.ids) == tm
             )[:1]
             rec.duplicate_appraisal_id = found
 
@@ -473,6 +501,13 @@ class CompleteAppraisalRecord(models.Model):
     @api.model_create_multi
     def create(self, vals_list: list[dict]) -> CompleteAppraisalRecord:
         if not self.env.su:
+            employee_model = self.env["hr.employee"].sudo()
+            for vals in vals_list:
+                if vals.get("employee_id"):
+                    self._check_employee_hierarchy(
+                        employee_model.browse(vals["employee_id"]).exists()
+                    )
+        if not self.env.su:
             uid = self.env.uid
             is_officer = self.env.user.has_group("hr_appraisal.group_hr_appraisal_user")
             user_emps = self.env.user.employee_ids.sudo()
@@ -553,9 +588,50 @@ class CompleteAppraisalRecord(models.Model):
                 rec_su.write(updates)
         records._subscribe_participants()
         records._refresh_employee_pointers(records.mapped("employee_id"))
+        if not self.env.su:
+            for rec in records.filtered(lambda r: r._is_self_appraisal()):
+                emp_su = rec.employee_id.sudo()
+                latest = self.sudo().search(
+                    [
+                        ("employee_id", "=", emp_su.id),
+                        ("active", "=", True),
+                        ("id", "!=", rec.id),
+                    ],
+                    order="date_close desc, id desc",
+                    limit=1,
+                )
+                emp_su.write(
+                    {"last_appraisal_id": latest.id if latest else False}
+                )
         return records
 
     def write(self, vals: dict) -> bool:
+        if "manager_ids" in vals and not self.env.context.get(
+            "skip_manager_ids_state_check"
+        ):
+            locked = self.filtered(lambda r: r.state != "1_new")
+            if locked:
+                raise ValidationError(
+                    self.env._(
+                        "Appraisers can only be changed on Draft appraisals: %s.",
+                        ", ".join(locked.mapped("display_name")),
+                    )
+                )
+        if "employee_id" in vals and vals.get("employee_id"):
+            new_emp = self.env["hr.employee"].sudo().browse(
+                vals["employee_id"]
+            ).exists()
+            if new_emp:
+                self._check_employee_hierarchy(new_emp)
+            for rec in self:
+                old_emp = rec.employee_id
+                if old_emp and old_emp.id != new_emp.id:
+                    self._check_employee_hierarchy(old_emp)
+        if vals.get("state") == "3_done" and not vals.get("date_close"):
+            vals = {
+                **vals,
+                "date_close": fields.Date.context_today(self),
+            }
         if not self.env.su:
             reopening_only = vals.get("state") == "2_pending" and set(vals).issubset(
                 {"state", "employee_feedback_published", "manager_feedback_published"}
@@ -709,6 +785,10 @@ class CompleteAppraisalRecord(models.Model):
     def action_done(self) -> bool:
         self._assert_manager_action()
         ongoing = self.filtered(lambda r: r.state == "2_pending")
+        if ongoing:
+            ongoing.sudo().write(
+                {"date_close": fields.Date.context_today(self)}
+            )
         for rec in ongoing:
             rec_su = rec.sudo()
             rec_su.activity_ids.action_feedback(feedback=self.env._("Appraisal completed."))

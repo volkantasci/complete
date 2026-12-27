@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 import json
+from urllib.parse import quote
 
 from odoo import http as odoo_http
 from odoo.exceptions import ValidationError
@@ -48,6 +49,16 @@ class OfferPortalController(odoo_http.Controller):
     )
     def salary_package_offer(self, offer_id, token=None, **kwargs):
         offer = self._get_offer(offer_id, token)
+        employee = offer.sudo().employee_id
+        if (
+            employee
+            and employee.user_id
+            and request.env.user._is_public()
+        ):
+            original_path = request.httprequest.full_path or request.httprequest.path
+            return request.redirect(
+                f"/web/login?redirect={quote(original_path, safe='/')}"
+            )
         return self._render_portal(offer)
 
     @odoo_http.route(

@@ -10,13 +10,18 @@ from odoo.exceptions import UserError
 
 
 def _resolve_allowed_appraisal_surveys(env, appraisal):
-    configured = appraisal.sudo().appraisal_template_id.survey_template_ids.filtered("active")
+    configured = (
+        appraisal.sudo()
+        .appraisal_template_id.survey_template_ids.filtered("active")
+        .filtered(lambda survey: bool(survey.question_ids))
+    )
     if configured:
         return configured
     return (
         env["survey.survey"]
         .sudo()
         .search([("survey_type", "=", "appraisal"), ("active", "=", True)], order="id asc")
+        .filtered(lambda survey: bool(survey.question_ids))
     )
 
 
@@ -114,6 +119,7 @@ class CompleteAskFeedbackWizard(models.TransientModel):
                     self.env["survey.survey"]
                     .sudo()
                     .search([("survey_type", "=", "appraisal"), ("active", "=", True)])
+                    .filtered(lambda survey: bool(survey.question_ids))
                 )
 
     @api.depends("allowed_survey_template_ids")
@@ -146,6 +152,7 @@ class CompleteAskFeedbackWizard(models.TransientModel):
 
     def _prepare_survey_answers(self, partners) -> object:
         self.ensure_one()
+        self.survey_template_id.sudo().check_validity()
         today = fields.Date.context_today(self)
         if not self.deadline or self.deadline < today:
             raise UserError(self.env._("Choose an answer deadline on or after today."))
@@ -242,10 +249,15 @@ class CompleteAskFeedbackWizard(models.TransientModel):
         appraisal_su = self.appraisal_id.sudo()
         summary = self.env._("Provide 360 feedback for %s", appraisal_su.employee_id.name)
         for ans in answers.sudo():
-            internal_officers = ans.partner_id.user_ids.filtered(
-                lambda u: not u.share and u.has_group("hr_appraisal.group_hr_appraisal_user")
-            )
-            for officer in internal_officers[:1]:
+            employees = ans.partner_id.sudo().employee_ids
+            for employee in employees[:1]:
+                officer = employee.user_id
+                if (
+                    not officer
+                    or officer.share
+                    or not officer.has_group("hr_appraisal.group_hr_appraisal_user")
+                ):
+                    continue
                 already = appraisal_su.activity_ids.filtered(
                     lambda act, uid=officer.id, s=summary: (
                         act.user_id.id == uid and act.summary == s

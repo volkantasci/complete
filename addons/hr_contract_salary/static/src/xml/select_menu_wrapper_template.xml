@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- Salary configurator select menu: primary inheritance from web.SelectMenu. -->
+    <t t-name="hr_contract_salary.SelectMenu" t-inherit="web.SelectMenu" t-inherit-mode="primary">
+        <xpath expr="//t[@t-call='web.SelectMenu.search']" position="attributes">
+            <attribute name="t-call">hr_contract_salary.SelectMenu.search</attribute>
+        </xpath>
+        <xpath expr="//button[hasclass('o_select_menu_toggler')]" position="attributes">
+            <attribute name="style">background-color: #ffffff;</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="hr_contract_salary.SelectMenu.search" t-inherit="web.SelectMenu.search" t-inherit-mode="primary">
+        <xpath expr="//input" position="attributes">
+            <attribute name="required">required</attribute>
+        </xpath>
+        <xpath expr="//input" position="after">
+            <span class="o_hr_contract_salary_select_marker" aria-hidden="true"/>
+        </xpath>
+    </t>
+</templates>

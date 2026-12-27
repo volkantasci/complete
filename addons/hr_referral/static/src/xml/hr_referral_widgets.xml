@@ -16,13 +16,14 @@
     </t>
 
     <t t-name="hr_referral.CopyClipboardReferralButton">
-        <button
-            type="button"
-            class="dropdown-item o_hr_referral_copy_link"
-            t-on-click="() => this.copyReferralLink()"
-        >
+        <span class="dropdown-item o_hr_referral_copy_link d-flex align-items-center gap-2"
+              role="menuitem"
+              t-on-click="() => this.copyReferralLink()">
             <i class="oi me-1" data-icon="content_copy"/>
-            Copy Link
-        </button>
+            <span class="flex-grow-1">Copy Link</span>
+            <span t-if="this.props.record.data.direct_clicks"
+                  class="badge text-bg-light ms-auto o_hr_referral_copy_clicks"
+                  t-out="this.props.record.data.direct_clicks"/>
+        </span>
     </t>
 </templates>

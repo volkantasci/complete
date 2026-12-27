@@ -29,6 +29,11 @@
                         <group name='offer_left'>
                             <field name='contract_template_id'/>
                             <field name='sign_template_id'/>
+                            <field name='has_any_template' invisible='1'/>
+                            <field name='has_sign_template' invisible='1'/>
+                            <div class='text-muted small' colspan='2' invisible='has_sign_template or has_any_template'>
+                                Upload a sign template in the Sign app to send this offer for signature.
+                            </div>
                             <field name='applicant_id' invisible='not applicant_id'/>
                             <field name='employee_id' invisible='not employee_id'/>
                             <field name='job_title'/>

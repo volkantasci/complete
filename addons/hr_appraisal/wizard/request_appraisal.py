@@ -30,7 +30,13 @@ class CompleteAppraisalMailWizard(models.TransientModel):
         store=True,
         readonly=False,
     )
-    user_body = fields.Html("Optional comment")
+    attachment_ids = fields.Many2many(
+        "ir.attachment",
+        "request_appraisal_attachment_rel",
+        "wizard_id",
+        "attachment_id",
+        string="Attachments",
+    )
 
     def _expected_template_xmlid(self) -> str:
         self.ensure_one()
@@ -104,26 +110,12 @@ class CompleteAppraisalMailWizard(models.TransientModel):
         expected = self.env.ref(self._expected_template_xmlid(), raise_if_not_found=False)
         if not self.env.su and expected and self.template_id and self.template_id != expected:
             raise AccessError(self.env._("Unexpected appraisal email template selected."))
-        tpl = expected or self.template_id
-        body_html = ""
-        if tpl:
-            body_html = (
-                tpl.sudo()._render_field(
-                    "body_html", [self.appraisal_id.id], compute_lang=True
-                ).get(self.appraisal_id.id)
-                or ""
-            )
-        extra = (
-            Markup("<div class='mb-2'>%s</div>") % Markup(self.user_body)
-            if self.user_body
-            else Markup("")
-        )
-        full_body = extra + Markup(body_html)
         self.appraisal_id.message_post(
             subject=self.subject or self.env._("Appraisal Reminder"),
-            body=full_body,
+            body=Markup(self.body or ""),
             author_id=self.author_id.id if self.author_id else False,
             partner_ids=self.recipient_ids.ids,
+            attachment_ids=self.attachment_ids.ids,
             subtype_xmlid="mail.mt_comment",
             email_layout_xmlid="mail.mail_notification_light",
         )

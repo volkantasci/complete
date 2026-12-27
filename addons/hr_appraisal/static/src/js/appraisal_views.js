@@ -105,6 +105,29 @@ registry.category("views").add("appraisal_gantt", {
 });
 
 export class GoalKanbanController extends KanbanController {
+    setup() {
+        super.setup();
+        this.isAppraisalOfficer = signal(false);
+        onWillStart(async () => {
+            this.isAppraisalOfficer.set(
+                await user.hasGroup("hr_appraisal.group_hr_appraisal_user")
+            );
+        });
+    }
+
+    get actionMenuItems() {
+        const items = super.actionMenuItems;
+        if (this.props.resModel !== "hr.appraisal.goal" || this.isAppraisalOfficer()) {
+            return items;
+        }
+        return {
+            ...items,
+            action: (items.action || []).filter(
+                (item) => item.description !== _t("Save as template")
+            ),
+        };
+    }
+
     async onClickOpenLibrary() {
         await this.actionService.doAction("hr_appraisal.action_hr_appraisal_goal_library_modal");
     }
@@ -117,6 +140,29 @@ registry.category("views").add("goal_kanban_view", {
 });
 
 export class GoalListController extends ListController {
+    setup() {
+        super.setup();
+        this.isAppraisalOfficer = signal(false);
+        onWillStart(async () => {
+            this.isAppraisalOfficer.set(
+                await user.hasGroup("hr_appraisal.group_hr_appraisal_user")
+            );
+        });
+    }
+
+    get actionMenuItems() {
+        const items = super.actionMenuItems;
+        if (this.props.resModel !== "hr.appraisal.goal" || this.isAppraisalOfficer()) {
+            return items;
+        }
+        return {
+            ...items,
+            action: (items.action || []).filter(
+                (item) => item.description !== _t("Save as template")
+            ),
+        };
+    }
+
     async onClickOpenLibrary() {
         await this.actionService.doAction("hr_appraisal.action_hr_appraisal_goal_library_modal");
     }

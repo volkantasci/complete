@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import uuid
 from datetime import timedelta
+import re
+
+from dateutil.relativedelta import relativedelta
 
 from markupsafe import Markup
 from odoo import (
@@ -167,6 +170,15 @@ class SalaryOfferRecord(odoo_models.Model):
     is_simulation_offer = odoo_fields.Boolean(
         string='Simulation Offer',
         default=False,
+    )
+    has_sign_template = odoo_fields.Boolean(
+        string='Sign Template Available',
+        compute="_compute_has_sign_template",
+        compute_sudo=True,
+    )
+    has_any_template = odoo_fields.Boolean(
+        string='Any Sign Template Available',
+        compute="_compute_has_any_template",
     )
     salary_amount = odoo_fields.Monetary(
         string='Salary',
@@ -375,8 +387,10 @@ class SalaryOfferRecord(odoo_models.Model):
                     if field_name not in vals and value:
                         vals[field_name] = value
             if vals.get("applicant_id"):
-                applicant = self.env["hr.applicant"].browse(
-                    vals["applicant_id"]
+                applicant = (
+                    self.env["hr.applicant"]
+                    .sudo()
+                    .browse(vals["applicant_id"])
                 )
                 if (
                     not vals.get("employee_job_id")
@@ -421,6 +435,75 @@ class SalaryOfferRecord(odoo_models.Model):
                         {"sign_template_signatories_ids": commands}
                     )
         return offers
+
+    @odoo_api.model
+    def _get_default_struct_id(self):
+        default_type = self.env["hr.payroll.structure.type"].search(
+            [("default_struct_id", "!=", False)], limit=1
+        )
+        if default_type:
+            return default_type.default_struct_id
+        return self.env["hr.payroll.structure"].search(
+            [("active", "=", True)], order="sequence, id", limit=1
+        )
+
+    @odoo_api.model
+    def _get_default_resource_calendar_id(self):
+        return self.env.company.resource_calendar_id
+
+    @odoo_api.depends("sign_template_id")
+    def _compute_has_sign_template(self):
+        for offer in self:
+            offer.has_sign_template = bool(
+                offer.sudo().sign_template_id
+            )
+
+    @odoo_api.depends_context("uid")
+    def _compute_has_any_template(self):
+        SignTemplate = self.env["sign.template"]
+        can_create = SignTemplate.has_access("create")
+        for offer in self:
+            if not can_create:
+                offer.has_any_template = True
+            else:
+                offer.has_any_template = bool(
+                    SignTemplate.search_count([])
+                )
+
+    def write(self, vals):
+        if "employee_id" in vals and not vals.get("employee_id"):
+            vals = dict(vals)
+            vals.setdefault("employee_version_id", False)
+            if not vals.get("contract_template_id"):
+                vals.setdefault(
+                    "structure_id", self._get_default_struct_id().id or False
+                )
+                company = (
+                    self.env["res.company"].browse(vals["company_id"])
+                    if vals.get("company_id")
+                    else (self[:1].company_id or self.env.company)
+                )
+                vals.setdefault(
+                    "resource_calendar_id",
+                    company.resource_calendar_id.id or False,
+                )
+        elif "employee_id" in vals:
+            employee = self.env["hr.employee"].browse(vals["employee_id"])
+            vals = dict(vals)
+            if (
+                "resource_calendar_id" not in vals
+                and employee.resource_calendar_id
+            ):
+                vals["resource_calendar_id"] = (
+                    employee.resource_calendar_id.id
+                )
+            if "structure_id" not in vals and employee.structure_type_id:
+                struct_id = (
+                    employee.structure_type_id.default_struct_id.id
+                )
+                if struct_id:
+                    vals["structure_id"] = struct_id
+        return super().write(vals)
 
     def _get_offer_form_action(self):
         self.ensure_one()
@@ -487,6 +570,9 @@ class SalaryOfferRecord(odoo_models.Model):
             "show_name": benefit.show_name,
             "folded": benefit.folded,
             "fold_label": benefit.fold_label or "",
+            "checked": bool(
+                self._get_benefit_server_state(benefit)
+            ),
             "always_show_description": benefit.always_show_description,
             "value_type": benefit.value_type,
             "values": [
@@ -499,6 +585,23 @@ class SalaryOfferRecord(odoo_models.Model):
             ],
             "child_ids": benefit.benefit_ids.ids,
         }
+
+    def _get_benefit_server_state(self, benefit):
+        """Current checked state of a benefit on the offer's employee/version."""
+        self.ensure_one()
+        fold_field = benefit.fold_res_field_id
+        if not fold_field or not fold_field.name:
+            return False
+        records = {
+            "hr.version": self.employee_version_id
+            or self.contract_template_id
+            or self._get_simulation_version(),
+            "hr.employee": self.employee_id,
+        }
+        record = records.get(fold_field.model)
+        if record and fold_field.name in record._fields:
+            return bool(record[fold_field.name])
+        return False
 
     def _get_radio_choice_options(self, info):
         """Radio options from explicit values, else the linked model Selection field."""
@@ -734,17 +837,22 @@ class SalaryOfferRecord(odoo_models.Model):
         rows = Resume.search([("active", "=", True)])
         result = {}
         mapping = {
+            "basic": gross,
+            "salary": gross,
             "gross": gross,
+            "grossip": gross,
             "net": net,
             "benefits": benefits,
             "employer_cost": employer_cost,
             "monthly_total": gross + benefits,
+            "taxable_salary_total": gross,
         }
         for row in rows:
+            code = (row.code or "").strip().lower()
             if row.value_type == "fixed":
                 value = row.fixed_value
-            elif row.code in mapping:
-                value = mapping[row.code]
+            elif code in mapping:
+                value = mapping[code]
             else:
                 value = 0.0
             result[row.id] = value
@@ -837,7 +945,14 @@ class SalaryOfferRecord(odoo_models.Model):
                 offer.write({"state": "full_signed"})
                 version = offer.employee_version_id
                 if version:
-                    version.sudo().write({"active": True})
+                    version.sudo().with_context(
+                        skip_employee_tracking=True
+                    ).write({"active": True})
+                    employee = version.employee_id or offer.employee_id
+                    if employee:
+                        employee.sudo()._track_set_version_log_message(
+                            version.sudo()
+                        )
             elif any(
                 item.state == "completed"
                 for request in requests
@@ -855,6 +970,39 @@ class SalaryOfferRecord(odoo_models.Model):
         if signatory.signatory == "hr":
             return self.env.user.partner_id
         return employee.work_contact_id or employee.user_id.partner_id
+
+    def _get_mail_partner(self):
+        """Partner used for the offer email, read with elevated access."""
+        self.ensure_one()
+        offer = self.sudo()
+        if offer.applicant_id:
+            return offer.applicant_id.partner_id
+        if offer.employee_id:
+            return (
+                offer.employee_id.work_contact_id
+                or offer.employee_id.user_id.partner_id
+            )
+        return self.env["res.partner"]
+
+    def _get_offer_primary_email(self):
+        """Primary e-mail address of the offer recipient (elevated lookup)."""
+        self.ensure_one()
+        offer = self.sudo()
+        if offer.applicant_id:
+            applicant = offer.applicant_id
+            return (
+                applicant.email_from
+                or applicant.partner_id.email
+                or ""
+            )
+        if offer.employee_id:
+            employee = offer.employee_id
+            return (
+                employee.work_email
+                or employee.private_email
+                or ""
+            )
+        return ""
 
     def _create_sign_request(self, version):
         self.ensure_one()
@@ -937,6 +1085,7 @@ class SalaryOfferRecord(odoo_models.Model):
         self.ensure_one()
         self._check_required_personal_info(payload)
         values = payload.get("personal_infos") or {}
+        self._validate_bank_account_number(values)
         employee = self.employee_id or (
             self.applicant_id.employee_id
             if self.applicant_id
@@ -1014,13 +1163,16 @@ class SalaryOfferRecord(odoo_models.Model):
                 for key, value in version_values.items()
                 if key not in ("employee_id", "date_version")
             }
-            version.write(update_values)
+            version.with_context(skip_employee_tracking=True).write(
+                update_values
+            )
         else:
             version = Version.create(version_values)
         self._apply_personal_info_to_employee(
             employee, version, values
         )
         self.sudo().write({"employee_version_id": version.id})
+        employee.sudo()._track_set_version_log_message(version.sudo())
         request = self._create_sign_request(version)
         if request:
             self.sudo().write({"state": "open"})
@@ -1059,9 +1211,94 @@ class SalaryOfferRecord(odoo_models.Model):
                 and info.res_field_id.model == "hr.version"
             ):
                 target, value = version, raw_value
+            elif (
+                info.applies_on == "bank_account"
+                and info.res_field_id.model == "res.partner.bank"
+            ):
+                self._write_bank_account_personal_info(
+                    employee, field_name, raw_value
+                )
+                continue
             else:
                 continue
             target.sudo().write({field_name: value})
+
+    def _write_bank_account_personal_info(
+        self, employee, field_name, raw_value
+    ):
+        partner = employee.work_contact_id
+        if not partner:
+            return
+        Bank = self.env["res.partner.bank"].sudo()
+        bank_account = employee.bank_account_ids[:1]
+        if not bank_account:
+            bank_account = Bank.search(
+                [("partner_id", "=", partner.id)], limit=1
+            )
+        if not bank_account:
+            bank_account = Bank.create(
+                {
+                    "partner_id": partner.id,
+                    "account_number": raw_value,
+                    "company_id": employee.company_id.id or False,
+                }
+            )
+            if "bank_account_ids" in employee._fields:
+                employee.sudo().write(
+                    {"bank_account_ids": [Command.link(bank_account.id)]}
+                )
+        else:
+            bank_account.write({field_name: raw_value})
+
+    def _get_personal_info_bank_account_number(self, values):
+        """Account number entered in the personal-info bank-account field."""
+        PersonalInfo = self.env[
+            "hr.contract.salary.personal.info"
+        ].sudo()
+        for info in PersonalInfo.search(
+            [("active", "=", True), ("applies_on", "=", "bank_account")],
+            order="sequence, id",
+        ):
+            field_ref = info.res_field_id
+            if (
+                field_ref.model != "res.partner.bank"
+                or field_ref.name != "account_number"
+            ):
+                continue
+            raw_value = (values or {}).get(str(info.id))
+            if raw_value in (None, "", False):
+                continue
+            return str(raw_value)
+        return False
+
+    def _validate_bank_account_number(self, values):
+        """Validate an IBAN-shaped personal-info bank account (R35)."""
+        account_number = self._get_personal_info_bank_account_number(values)
+        if not account_number:
+            return True
+        compact = re.sub(r"\W", "", account_number).upper()
+        if len(compact) < 2 or not compact[:2].isalpha():
+            return True
+        Bank = self.env["res.partner.bank"]
+        account_type_field = Bank._fields.get("account_type")
+        selection = (
+            account_type_field.selection
+            if account_type_field is not None
+            else []
+        )
+        if callable(selection):
+            selection = selection(Bank)
+        if not any(key == "iban" for key, _label in selection or []):
+            return True
+        account_type = Bank.retrieve_account_type(account_number)
+        if account_type != "iban":
+            raise ValidationError(
+                self.env._(
+                    "The bank account number %s is not a valid IBAN.",
+                    account_number,
+                )
+            )
+        return True
 
     def _post_feedback(self, payload):
         self.ensure_one()
@@ -1242,7 +1479,13 @@ class SalaryOfferRecord(odoo_models.Model):
                 raise_if_not_found=False,
             )
             if template:
-                template.sudo().send_mail(offer.id, force_send=False)
+                template.sudo().send_mail(
+                    offer.id,
+                    force_send=False,
+                    email_values={
+                        "email_to": offer._get_offer_primary_email(),
+                    },
+                )
             else:
                 offer.message_post(
                     body=self.env._(

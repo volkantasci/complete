@@ -71,6 +71,9 @@ class TestHrAppraisalSurvey(HttpCase):
                 "work_contact_id": distinct_work_contact.id,
             }
         )
+        self.env["hr.employee"].create(
+            {"name": "Officer Peer E4", "user_id": officer_user.id}
+        )
 
         app_tpl = self.env["hr.appraisal.template"].create(
             {
@@ -183,6 +186,22 @@ class TestHrAppraisalSurvey(HttpCase):
         appraisal.invalidate_recordset(["completed_survey_count"])
         self.assertEqual(appraisal.completed_survey_count, 1)
         self.assertTrue(appraisal.message_ids.filtered(lambda m: m.subtype_id == subtype))
+
+        # A83/R33: survey answer/line privacy for the appraisee vs officers/appraisers
+        user_input_model = self.env["survey.user_input"].with_user(emp_user)
+        line_model = self.env["survey.user_input.line"].with_user(emp_user)
+        self.assertFalse(user_input_model.search([("appraisal_id", "=", appraisal.id)]))
+        self.assertFalse(line_model.search([("user_input_id.appraisal_id", "=", appraisal.id)]))
+        self.assertTrue(
+            self.env["survey.user_input"]
+            .with_user(officer_user)
+            .search([("appraisal_id", "=", appraisal.id)])
+        )
+        self.assertTrue(
+            self.env["survey.user_input.line"]
+            .with_user(mgr_user)
+            .search([("user_input_id.appraisal_id", "=", appraisal.id)])
+        )
 
         # Appraisee self-access denied via ORM and HTTP /appraisal/<id>/results -> 403
         with self.assertRaises(AccessError):

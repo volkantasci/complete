@@ -92,6 +92,7 @@ export const copyClipboardReferralButton =
         displayName: _t("Copy Referral Link"),
         supportedTypes: ["char"],
         component: CopyClipboardReferralButton,
+        relatedFields: [{ name: "direct_clicks", type: "integer" }],
     };
 
 registry

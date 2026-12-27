@@ -85,6 +85,280 @@ class TestHrAppraisalCleanRoom(TransactionCase):
             "appraisal_manager_feedback_template": "<p>Engineering manager prompt</p>",
         })
 
+    # --- Wave R1 (batch 044) scenarios A70-A81: lifecycle, appraisers, composer ---
+
+    def test_a70_appraiser_outside_hierarchy_manages_appraisal(self) -> None:
+        """A70/R24: an explicitly listed appraiser outside the hierarchy is a manager."""
+        outsider = self.env["hr.employee"].create({"name": "Outside Appraiser"})
+        appraisal = self.env["hr.appraisal"].with_user(self.user_mgr).create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([self.emp_mgr.id, outsider.id])],
+            "date_close": fields.Date.today() + timedelta(days=10),
+        })
+        app = appraisal.sudo()
+        app.write({"state": "2_pending"})
+        self.assertTrue(app.with_user(self.user_officer).is_manager)  # officer
+        outsider_emp = self.env["hr.employee"].create({"name": "Unrelated Person"})
+        app.with_user(self.user_mgr).action_done()
+        self.assertEqual(app.state, "3_done")
+        # An unrelated internal user is refused and state stays Done
+        with self.assertRaises(AccessError):
+            app.with_user(self.user_emp).action_reopen()
+        unrelated = self.env["res.users"].create({
+            "name": "Unrelated R1 User",
+            "login": "unrelated.r1.appraisal",
+            "email": "unrelated.r1@example.test",
+            "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+        })
+        self.env["hr.employee"].create({"name": "Unrelated R1", "user_id": unrelated.id})
+        with self.assertRaises(AccessError):
+            app.with_user(unrelated).action_reopen()
+        self.assertEqual(app.state, "3_done")
+        self.assertFalse(outsider_emp.user_id)
+        self.assertFalse(app.with_user(self.user_emp).is_manager)
+
+    def test_a71_appraisee_is_not_manager_officer_is(self) -> None:
+        """A71/R24: the appraisee is never manager; an officer is manager for all."""
+        appraisal = self.env["hr.appraisal"].create({
+            "employee_id": self.emp_officer.id,
+            "manager_ids": [Command.set([self.emp_mgr.id])],
+            "date_close": fields.Date.today() + timedelta(days=10),
+        })
+        self.assertFalse(appraisal.with_user(self.user_officer).is_manager)
+        self.assertTrue(appraisal.with_user(self.user_admin).is_manager)
+        with self.assertRaises(AccessError):
+            appraisal.with_user(self.user_officer).action_confirm()
+        self.assertEqual(appraisal.state, "1_new")
+        appraisal.with_user(self.user_admin).action_confirm()
+        self.assertEqual(appraisal.state, "2_pending")
+        with self.assertRaises(AccessError):
+            appraisal.with_user(self.user_officer).action_done()
+        self.assertEqual(appraisal.state, "2_pending")
+
+    def test_a72_hierarchy_on_create_and_self_pointer(self) -> None:
+        """A72/R25: non-officers create only for self/subordinates; self draft keeps pointer."""
+        outsider_user = self.env["res.users"].create({
+            "name": "Hierarchy Outsider",
+            "login": "hier.outsider.r1",
+            "email": "hier.outsider.r1@example.test",
+            "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+        })
+        outsider_emp = self.env["hr.employee"].create({
+            "name": "Hierarchy Outsider",
+            "user_id": outsider_user.id,
+        })
+        with self.assertRaises(AccessError):
+            self.env["hr.appraisal"].with_user(self.user_emp).create({
+                "employee_id": outsider_emp.id,
+                "date_close": fields.Date.today() + timedelta(days=10),
+            })
+        own = self.env["hr.appraisal"].with_user(self.user_emp).create({
+            "employee_id": self.emp_sub.id,
+            "date_close": fields.Date.today() + timedelta(days=10),
+        })
+        self.assertTrue(own.exists())
+        # Moving the appraisal to an outside employee is refused
+        with self.assertRaises(AccessError):
+            own.with_user(self.user_mgr).write({"employee_id": outsider_emp.id})
+        # Copying for an outside employee is refused for a non-officer
+        subordinate = self.env["hr.employee"].create({
+            "name": "Hierarchy Subordinate",
+            "parent_id": self.emp_sub.id,
+        })
+        sub_appraisal = self.env["hr.appraisal"].with_user(self.user_emp).create({
+            "employee_id": subordinate.id,
+            "date_close": fields.Date.today() + timedelta(days=10),
+        })
+        self.assertTrue(sub_appraisal.exists())
+        with self.assertRaises(AccessError):
+            sub_appraisal.with_user(self.user_emp).copy({"employee_id": outsider_emp.id})
+
+    def test_a73_appraiser_lock_and_bypass(self) -> None:
+        """A73/R26: appraisers editable only in Draft; departure cleanup bypasses."""
+        rec = self.env["hr.appraisal"].with_user(self.user_mgr).create({
+            "employee_id": self.emp_sub.id,
+            "date_close": fields.Date.today() + timedelta(days=10),
+        })
+        rec.with_user(self.user_mgr).write({"manager_ids": [Command.set([self.emp_mgr.id, self.emp_officer.id])]})
+        self.assertEqual(len(rec.manager_ids), 2)
+        rec.with_user(self.user_mgr).action_confirm()
+        with self.assertRaises(ValidationError) as ctx:
+            rec.with_user(self.user_mgr).write({"manager_ids": [Command.set([self.emp_mgr.id])]})
+        self.assertIn(rec.display_name, str(ctx.exception))
+        with self.assertRaises(ValidationError):
+            rec.with_user(self.user_officer).write({"manager_ids": [Command.set([self.emp_officer.id])]})
+        # Bypass context accepts the write
+        rec.with_context(skip_manager_ids_state_check=True).write({"manager_ids": [Command.set([self.emp_mgr.id])]})
+        self.assertEqual(rec.manager_ids, self.emp_mgr)
+        # Form expression is Draft-only
+        form_view = self.env.ref("hr_appraisal.view_hr_appraisal_form")
+        self.assertIn("readonly=\"state != '1_new'\"", form_view.arch_db)
+
+    def test_a74_done_close_dates(self) -> None:
+        """A74/R27: Mark as Done stamps today only on ongoing records; explicit date kept."""
+        today = fields.Date.today()
+        next_month = today + relativedelta(months=1)
+        ongoing = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([self.emp_mgr.id])],
+            "date_close": next_month,
+            "state": "2_pending",
+        })
+        done = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_officer.id,
+            "manager_ids": [Command.set([self.emp_mgr.id])],
+            "date_close": today - timedelta(days=20),
+            "state": "3_done",
+        })
+        done_date = done.date_close
+        (ongoing | done).with_user(self.user_admin).action_done()
+        self.assertEqual(ongoing.date_close, today)
+        self.assertEqual(done.date_close, done_date)
+        explicit = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([self.emp_mgr.id])],
+            "date_close": next_month,
+            "state": "2_pending",
+        })
+        explicit.write({"state": "3_done", "date_close": next_month})
+        self.assertEqual(explicit.date_close, next_month)
+
+    def test_a75_duplicate_exact_appraiser_set(self) -> None:
+        """A75/R28: duplicate warning compares exact appraiser sets only."""
+        m, n = self.emp_mgr, self.emp_officer
+        base = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([m.id])],
+            "date_close": fields.Date.today() + timedelta(days=8),
+            "state": "2_pending",
+        })
+        other = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([n.id])],
+            "date_close": fields.Date.today() + timedelta(days=9),
+            "state": "2_pending",
+        })
+        exact = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([m.id])],
+            "date_close": fields.Date.today() + timedelta(days=10),
+        })
+        self.assertEqual(exact.duplicate_appraisal_id, base)
+        pair = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([m.id, n.id])],
+            "date_close": fields.Date.today() + timedelta(days=11),
+        })
+        self.assertFalse(pair.duplicate_appraisal_id)
+        pair.unlink()
+        both = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([m.id, n.id])],
+            "date_close": fields.Date.today() + timedelta(days=12),
+            "state": "2_pending",
+        })
+        pair2 = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([m.id, n.id])],
+            "date_close": fields.Date.today() + timedelta(days=13),
+        })
+        self.assertEqual(pair2.duplicate_appraisal_id, both)
+        other.unlink() if other.state == "1_new" else None
+        self.assertFalse(self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_officer.id,
+            "manager_ids": [Command.set([m.id, n.id])],
+            "date_close": fields.Date.today() + timedelta(days=14),
+        }).duplicate_appraisal_id)
+
+    def test_a76_archive_ongoing_frees_next_date(self) -> None:
+        """A76/R29: archiving an ongoing appraisal frees the next-appraisal schedule."""
+        self.company.write({"appraisal_plan": True, "duration_next_appraisal": 12})
+        today = fields.Date.today()
+        rec = self.env["hr.appraisal"].sudo().create({
+            "employee_id": self.emp_sub.id,
+            "manager_ids": [Command.set([self.emp_mgr.id])],
+            "date_close": today + timedelta(days=5),
+            "state": "2_pending",
+        })
+        self.emp_sub.invalidate_recordset(["ongoing_appraisal_count"])
+        self.assertGreaterEqual(self.emp_sub.ongoing_appraisal_count, 1)
+        rec.action_archive()
+        self.emp_sub.invalidate_recordset(["ongoing_appraisal_count"])
+        self.assertEqual(self.emp_sub.ongoing_appraisal_count, 0)
+        self.assertTrue(self.emp_sub.next_appraisal_date)
+        rec.action_unarchive()
+        self.emp_sub.invalidate_recordset(["ongoing_appraisal_count"])
+        self.assertGreaterEqual(self.emp_sub.ongoing_appraisal_count, 1)
+        self.assertFalse(self.emp_sub.next_appraisal_date)
+
+    def test_a77_goal_smart_button_counts_uncompleted_leaves(self) -> None:
+        """A77/R31: Goals smart button shows incomplete leaf goals."""
+        parent = self.env["hr.appraisal.goal"].create({
+            "name": "A77 Parent Goal",
+            "employee_ids": [Command.set([self.emp_sub.id])],
+        })
+        self.env["hr.appraisal.goal"].create({
+            "name": "A77 Child Open",
+            "employee_ids": [Command.set([self.emp_sub.id])],
+            "parent_id": parent.id,
+            "progression": "050",
+        })
+        self.env["hr.appraisal.goal"].create({
+            "name": "A77 Child Done",
+            "employee_ids": [Command.set([self.emp_sub.id])],
+            "parent_id": parent.id,
+            "progression": "100",
+        })
+        self.emp_sub.invalidate_recordset(["goals_count", "uncomplete_goals_count"])
+        self.assertEqual(self.emp_sub.goals_count, 2)
+        self.assertEqual(self.emp_sub.uncomplete_goals_count, 1)
+        view = self.env.ref("hr_appraisal.view_employee_form_inherit_appraisal")
+        self.assertIn("name=\"uncomplete_goals_count\"", view.arch_db)
+        self.assertIn("goals_count == 0 and uncomplete_goals_count == 0", view.arch_db)
+
+    def test_a78_goal_save_template_gate(self) -> None:
+        """A78/R31: Save as template server action keeps officer group; JS gates client menu."""
+        server_action = self.env.ref("hr_appraisal.action_server_goal_save_template")
+        self.assertEqual(server_action.group_ids, self.env.ref("hr_appraisal.group_hr_appraisal_user"))
+        self.assertIn("action_server_goal_save_template", server_action.get_external_id()[server_action.id])
+        js_path = (
+            __file__.rsplit("tests/", 1)[0]
+            + "static/src/js/appraisal_views.js"
+        )
+        with open(js_path, encoding="utf-8") as js_file:
+            js = js_file.read()
+        self.assertIn("group_hr_appraisal_user", js)
+        self.assertIn("Save as template", js)
+        self.assertIn("actionMenuItems", js)
+
+    def test_a79_a80_campaign_and_plan_snapshot_job_department(self) -> None:
+        """A79/A80/R30: campaign and plan snapshot department and job."""
+        today = fields.Date.today()
+        emp = self.env["hr.employee"].create({
+            "name": "A79 Snapshot Employee",
+            "department_id": self.dept_eng.id,
+            "job_id": self.job_dev.id,
+            "parent_id": self.emp_mgr.id,
+        })
+        wiz = self.env["hr.appraisal.campaign.wizard"].with_user(self.user_mgr).create({
+            "employee_ids": [Command.set([emp.id])],
+            "appraisal_date": today + timedelta(days=30),
+            "manager": "employee_manager",
+        })
+        wiz.action_generate_appraisals()
+        created = self.env["hr.appraisal"].search([("employee_id", "=", emp.id)])
+        self.assertEqual(len(created), 1)
+        self.assertEqual(created.department_id, self.dept_eng)
+        self.assertEqual(created.job_id, self.job_dev)
+        # Plan run stores job as well
+        self.company.write({"appraisal_plan": True, "duration_after_recruitment": 3})
+        emp.write({"next_appraisal_date": today})
+        self.env["res.company"]._run_employee_appraisal_plans()
+        planned = self.env["hr.appraisal"].search([("employee_id", "=", emp.id), ("state", "!=", "1_new")])
+        self.assertTrue(planned)
+        self.assertTrue(all(rec.job_id == self.job_dev for rec in planned))
+        self.assertTrue(all(rec.department_id == self.dept_eng for rec in planned))
+
     def test_a1_draft_confirm_and_mutual_confidentiality(self) -> None:
         """Scenario A1: Draft creation, Confirm, feedback privacy, officer self-masking."""
         target_date = fields.Date.today() + timedelta(days=30)
@@ -205,7 +479,9 @@ class TestHrAppraisalCleanRoom(TransactionCase):
         self.assertTrue(rec.employee_feedback_published)
         self.assertTrue(rec.manager_feedback_published)
         self.assertFalse(rec.sudo().activity_ids)
-        expected_next = close_dt + relativedelta(months=self.company.duration_next_appraisal)
+        # R27: Mark as Done stamps today when no close date is supplied in the write
+        self.assertEqual(rec.date_close, fields.Date.today())
+        expected_next = fields.Date.today() + relativedelta(months=self.company.duration_next_appraisal)
         self.assertEqual(self.emp_sub.sudo().next_appraisal_date, expected_next)
 
         with self.assertRaises(AccessError):
@@ -411,22 +687,28 @@ class TestHrAppraisalCleanRoom(TransactionCase):
         self.assertTrue(shared_goal.active)
 
     def test_send_appraisal_email_wizard(self) -> None:
-        """Contextual request.appraisal wizard renders template and posts chatter message."""
+        """A81/R32: composer posts subject/body as typed, no template re-render."""
         rec = self.env["hr.appraisal"].with_user(self.user_mgr).create({
             "employee_id": self.emp_sub.id,
             "date_close": fields.Date.today() + timedelta(days=14),
         })
         rec.with_user(self.user_mgr).action_confirm()
+        composed_body = "<p>Please share before Friday {{ object.employee_id.name }}.</p>"
+        composed_subject = "Custom appraisal request subject"
         wiz = self.env["request.appraisal"].with_user(self.user_mgr).create({
             "appraisal_id": rec.id,
-            "user_body": "<p>Please share before Friday.</p>",
+            "subject": composed_subject,
+            "body": composed_body,
         })
         self.assertIn(self.user_emp.partner_id, wiz.recipient_ids)
-        self.assertNotIn("{{", wiz.subject or "")
-        self.assertNotIn("{{", wiz.body or "")
-        before = len(rec.sudo().message_ids)
+        before = rec.sudo().message_ids
         wiz.action_invite()
-        self.assertGreater(len(rec.sudo().message_ids), before)
+        new_messages = rec.sudo().message_ids - before
+        self.assertTrue(new_messages)
+        posted = new_messages.sorted("id")[-1]
+        self.assertEqual(posted.subject, composed_subject)
+        self.assertIn("Please share before Friday {{ object.employee_id.name }}.", posted.body or "")
+        self.assertEqual(posted.subtype_id, self.env.ref("mail.mt_comment"))
 
     def test_reporting_defaults_and_done_next_date_visibility(self) -> None:
         """Regression checks for default analysis group-bys and Done next-date display."""

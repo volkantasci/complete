@@ -18,7 +18,38 @@ export class SalaryPackage {
         this._bindPersonalInfo();
         this._bindActions();
         this._applyParentVisibility();
+        this._restoreFoldedBenefitsOnStart();
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                this._restoreFoldedBenefitsOnStart();
+            }
+        });
         this.updateSalary();
+    }
+
+    _restoreFoldedBenefitsOnStart() {
+        (this.payload.benefits || [])
+            .filter((benefit) => benefit.folded)
+            .forEach((benefit) => {
+                const container = this.root.querySelector(
+                    `.o_salary_benefit[data-benefit-id='${benefit.id}']`
+                );
+                if (!container) {
+                    return;
+                }
+                const checkbox = container.querySelector('.o_salary_benefit_checkbox');
+                if (!checkbox) {
+                    return;
+                }
+                const serverValue = Boolean(
+                    benefit.checked ?? benefit.is_checked ?? benefit.value ?? false
+                );
+                if (checkbox.checked !== serverValue) {
+                    checkbox.checked = serverValue;
+                    this.values.benefits[benefit.id] = serverValue;
+                    checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            });
     }
 
     _loadPayload() {
