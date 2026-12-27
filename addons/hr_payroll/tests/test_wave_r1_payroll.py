@@ -995,3 +995,15 @@ class TestWaveR1Payroll(TransactionCase):  #
         self.assertTrue(slip.worked_days_line_ids)  #
         self.assertTrue(slip.line_ids)  #
         self.assertGreater(slip.net_wage, 0.0)  #
+
+    def test_w3_hr_officer_create_version_without_payroll_rights(self):  #
+        officer = self._make_user(  #
+            "r1_hr_officer_no_payroll",  #
+            [self.env.ref("hr.group_hr_user").id],  #
+        )  #
+        employee = self._make_employee("R1 HR Officer Version Employee", 2800.0)  #
+        version = employee.with_user(officer).create_version(  #
+            {"date_version": date(2026, 6, 1)}  #
+        )  #
+        self.assertTrue(version.exists())  #
+        self.assertEqual(version.date_version, date(2026, 6, 1))  #

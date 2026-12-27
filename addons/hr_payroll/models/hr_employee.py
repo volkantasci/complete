@@ -198,6 +198,13 @@ class HrEmployee(models.Model):  #
         contract dates, ...) are refreshed in place. Hand-edited drafts
         (edited flag) are left alone.
         """
+        # Payroll-side effects must not break contract edits by HR users who
+        # have no payroll rights; those users keep the standard HR flow.
+        if not (
+            self.env.su
+            or self.env.user.has_group("hr_payroll.group_hr_payroll_user")
+        ):  #
+            return True  #
         refresh_ids = set(refresh_versions.ids) if refresh_versions else set()  #
         for employee in self:  #
             versions = employee._get_version_data_for_contracts()  #
@@ -245,6 +252,13 @@ class HrEmployee(models.Model):  #
     def _join_pay_runs_for_new_version(self, version):  #
         """Join previous-contract pay runs overlapping the new contract."""
         self.ensure_one()
+        # Payroll-side effects must not break contract edits by HR users who
+        # have no payroll rights; those users keep the standard HR flow.
+        if not (
+            self.env.su
+            or self.env.user.has_group("hr_payroll.group_hr_payroll_user")
+        ):  #
+            return True  #
         if not version or not version.date_version:  #
             return True
         previous_versions = self.version_ids.filtered(  #
