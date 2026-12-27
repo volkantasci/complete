@@ -30,7 +30,13 @@ class CompleteAppraisalMailWizard(models.TransientModel):
         store=True,
         readonly=False,
     )
-    user_body = fields.Html("Optional comment")
+    template_id = fields.Many2one(
+        "mail.template",
+        string="Mail Template",
+        compute="_compute_template_id",
+        store=True,
+        readonly=False,
+    )
 
     def _expected_template_xmlid(self) -> str:
         self.ensure_one()
@@ -55,21 +61,19 @@ class CompleteAppraisalMailWizard(models.TransientModel):
     def _compute_subject(self) -> None:
         for wiz in self:
             if wiz.template_id and wiz.appraisal_id:
-                rendered = wiz.template_id.sudo()._render_field(
-                    "subject", [wiz.appraisal_id.id], compute_lang=True
+                wiz.subject = (
+                    wiz.template_id.sudo().subject or self.env._("Appraisal Reminder")
                 )
-                wiz.subject = rendered.get(wiz.appraisal_id.id) or self.env._("Appraisal Reminder")
             else:
                 wiz.subject = self.env._("Appraisal Reminder")
 
     @api.depends("appraisal_id", "template_id")
     def _compute_body(self) -> None:
+        # The template body starts the composer; editing it edits what is
+        # posted. Placeholder tokens stay typed until the user changes them.
         for wiz in self:
             if wiz.template_id and wiz.appraisal_id:
-                rendered = wiz.template_id.sudo()._render_field(
-                    "body_html", [wiz.appraisal_id.id], compute_lang=True
-                )
-                wiz.body = rendered.get(wiz.appraisal_id.id) or ""
+                wiz.body = wiz.template_id.sudo().body_html or ""
             else:
                 wiz.body = ""
 
@@ -104,24 +108,9 @@ class CompleteAppraisalMailWizard(models.TransientModel):
         expected = self.env.ref(self._expected_template_xmlid(), raise_if_not_found=False)
         if not self.env.su and expected and self.template_id and self.template_id != expected:
             raise AccessError(self.env._("Unexpected appraisal email template selected."))
-        tpl = expected or self.template_id
-        body_html = ""
-        if tpl:
-            body_html = (
-                tpl.sudo()._render_field(
-                    "body_html", [self.appraisal_id.id], compute_lang=True
-                ).get(self.appraisal_id.id)
-                or ""
-            )
-        extra = (
-            Markup("<div class='mb-2'>%s</div>") % Markup(self.user_body)
-            if self.user_body
-            else Markup("")
-        )
-        full_body = extra + Markup(body_html)
         self.appraisal_id.message_post(
             subject=self.subject or self.env._("Appraisal Reminder"),
-            body=full_body,
+            body=Markup(self.body or ""),
             author_id=self.author_id.id if self.author_id else False,
             partner_ids=self.recipient_ids.ids,
             subtype_xmlid="mail.mt_comment",

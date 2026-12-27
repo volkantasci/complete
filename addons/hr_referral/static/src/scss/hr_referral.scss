@@ -8,6 +8,9 @@ $referral_ink: #1f0971;
 .o_hr_referral_wrapper {
     position: relative;
     min-height: 100%;
+    isolation: isolate;
+    overflow: hidden;
+    background-clip: padding-box;
     color: #ffffff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: linear-gradient(180deg, #4a1985 0%, #8a2c96 45%, #c93e97 72%, #f5b88d 100%);
@@ -18,6 +21,7 @@ $referral_ink: #1f0971;
 .o_hr_referral_kanban_background {
     position: absolute;
     inset: 0;
+    clip-path: inset(0);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -437,6 +441,12 @@ $referral_ink: #1f0971;
     z-index: 1;
 }
 
+.o_hr_referral_wrapper .o_search_panel,
+.o_hr_referral_wrapper .o_kanban_search_panel {
+    background: transparent;
+    color: #ffffff;
+}
+
 .o_hr_referral_card_header {
     display: flex;
     justify-content: space-between;
@@ -619,9 +629,46 @@ $referral_ink: #1f0971;
 
 .o_hr_referral_copy_link {
     width: 100%;
+    cursor: pointer;
+}
+
+.o_hr_referral_copy_clicks {
+    color: #714b67;
+}
+
+.o_hr_referral_restart_btn {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    border-color: rgba(113, 75, 103, 0.35);
+    background: rgba(255, 255, 255, 0.92);
+    color: #714b67;
+    box-shadow: 0 6px 18px rgba(20, 5, 60, 0.25);
+    transition: transform 0.25s ease;
+}
+
+.o_hr_referral_restart_btn:hover,
+.o_hr_referral_restart_btn:focus-visible {
+    background: #ffffff;
+    color: #714b67;
+    transform: rotate(180deg);
 }
 
 @media (max-width: 767px) {
+    .o_hr_referral_restart_btn {
+        top: 10px;
+        right: 10px;
+        bottom: auto;
+    }
+
     .o_hr_referral_welcome {
         padding: 12px 8px 32px;
     }

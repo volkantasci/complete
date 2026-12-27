@@ -361,7 +361,9 @@ class CompleteAppraisalDeparture(models.Model):
                 ("state", "in", ["1_new", "2_pending"]),
             ])
             for appraisal in managed:
-                appraisal.write({"manager_ids": [Command.unlink(emp.id)]})
+                appraisal.with_context(
+                    skip_manager_ids_state_check=True
+                ).write({"manager_ids": [Command.unlink(emp.id)]})
                 appraisal.message_post(
                     body=self.env._(
                         "%s was removed from appraisers following employee departure registration.",

@@ -32,6 +32,7 @@ access_salary_resume_category_manager,Salary Summary Category Manager Access,hr.
 access_contract_signatory_payroll,Contract Signatory Payroll Access,hr.contract.signatory,hr_payroll.group_hr_payroll_user,crud,
 access_contract_signatory_manager,Contract Signatory Manager Access,hr.contract.signatory,hr_payroll.group_hr_payroll_manager,crud,
 access_contract_signatory_hr,Contract Signatory HR Read,hr.contract.signatory,hr.group_hr_user,r,
+access_contract_signatory_recruiter,Contract Signatory Recruiter Access,hr.contract.signatory,hr_recruitment.group_hr_recruitment_user,crud,"[('offer_id.applicant_id', '!=', False)]"
 access_offer_refusal_reason_public,Offer Refusal Reason Public Read,hr.contract.salary.offer.refusal.reason,base.group_public,r,
 access_offer_refusal_reason_user,Offer Refusal Reason User Read,hr.contract.salary.offer.refusal.reason,base.group_user,r,
 access_offer_refusal_reason_payroll,Offer Refusal Reason Payroll Access,hr.contract.salary.offer.refusal.reason,hr_payroll.group_hr_payroll_user,crud,

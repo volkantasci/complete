@@ -117,6 +117,10 @@ export class HrReferralWelcome
         return `background-image: url('${this.imageDataUrl(background)}')`;
     }
 
+    get isDebugMode() {
+        return Boolean(window.odoo && window.odoo.debug);
+    }
+
     get userImageSrc() {
         const image = this.state.data && this.state.data.user && this.state.data.user.image;
         return this.imageDataUrl(image);
@@ -216,6 +220,16 @@ export class HrReferralWelcome
 
     async backToDashboard() {
         this.avatarCompleted = true;
+        await this.bootstrap();
+    }
+
+    async restartOnboarding() {
+        if (this.busy()) {
+            return;
+        }
+        this.busy.set(true);
+        await this.orm.call("hr.referral.onboarding", "action_relaunch_onboarding", []);
+        this.busy.set(false);
         await this.bootstrap();
     }
 

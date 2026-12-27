@@ -105,6 +105,16 @@
             </t>
             <t t-elif="this.state.mode === 'dashboard' and this.state.data">
                 <div class="o_hr_referral_dashboard">
+                    <button
+                        t-if="this.isDebugMode"
+                        type="button"
+                        class="btn btn-light o_hr_referral_restart_btn"
+                        title="Restart Onboarding"
+                        aria-label="Restart Onboarding"
+                        t-on-click="() => this.restartOnboarding()"
+                    >
+                        <i class="oi" data-icon="refresh"/>
+                    </button>
                     <div class="o_hr_referral_alerts" t-if="this.state.data.alerts.length">
                         <t
                             t-foreach="this.state.data.alerts"

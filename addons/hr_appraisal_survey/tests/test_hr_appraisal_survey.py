@@ -71,6 +71,9 @@ class TestHrAppraisalSurvey(HttpCase):
                 "work_contact_id": distinct_work_contact.id,
             }
         )
+        officer_employee = self.env["hr.employee"].create(
+            {"name": "Officer Peer E4", "user_id": officer_user.id}
+        )
 
         app_tpl = self.env["hr.appraisal.template"].create(
             {
@@ -139,7 +142,10 @@ class TestHrAppraisalSurvey(HttpCase):
         wiz.action_send()
         self.assertEqual(appraisal.total_survey_count, 2)
         self.assertEqual(appraisal.completed_survey_count, 0)
-        self.assertTrue(appraisal.activity_ids.filtered(lambda a: a.user_id == officer_user))
+        # A86/R33: the To-Do goes to the user of the recipient's employee record
+        activity = appraisal.activity_ids.filtered(lambda a: a.user_id == officer_user)
+        self.assertTrue(activity)
+        self.assertEqual(activity.user_id.id, officer_employee.user_id.id)
 
         # Idempotent resend updates deadline without duplicating rows
         new_due = today + timedelta(days=8)
@@ -184,6 +190,22 @@ class TestHrAppraisalSurvey(HttpCase):
         self.assertEqual(appraisal.completed_survey_count, 1)
         self.assertTrue(appraisal.message_ids.filtered(lambda m: m.subtype_id == subtype))
 
+        # A83/R33: survey answer/line privacy for the appraisee vs officers/appraisers
+        user_input_model = self.env["survey.user_input"].with_user(emp_user)
+        line_model = self.env["survey.user_input.line"].with_user(emp_user)
+        self.assertFalse(user_input_model.search([("appraisal_id", "=", appraisal.id)]))
+        self.assertFalse(line_model.search([("user_input_id.appraisal_id", "=", appraisal.id)]))
+        self.assertTrue(
+            self.env["survey.user_input"]
+            .with_user(officer_user)
+            .search([("appraisal_id", "=", appraisal.id)])
+        )
+        self.assertTrue(
+            self.env["survey.user_input.line"]
+            .with_user(mgr_user)
+            .search([("user_input_id.appraisal_id", "=", appraisal.id)])
+        )
+
         # Appraisee self-access denied via ORM and HTTP /appraisal/<id>/results -> 403
         with self.assertRaises(AccessError):
             appraisal.with_user(emp_user).action_open_all_survey_inputs()
@@ -218,3 +240,107 @@ class TestHrAppraisalSurvey(HttpCase):
 
         # Verify distinct work contact matches peer_user helper cleanly
         self.assertIsNotNone(AppraisalSurveyController)
+
+    def test_a84_a85_survey_selector_validity_and_deadline(self):
+        """A84/A85/R33: survey choices need a question; Send validates survey validity."""
+        today = fields.Date.context_today(self)
+        manager_user = self.env["res.users"].create({
+            "name": "Selector Manager E4",
+            "login": "selector_mgr_e4",
+            "email": "selector.mgr.e4@example.com",
+            "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+        })
+        manager_emp = self.env["hr.employee"].create({
+            "name": "Selector Manager E4",
+            "user_id": manager_user.id,
+        })
+        employee = self.env["hr.employee"].create({"name": "Selector Employee E4"})
+        partner = self.env["res.partner"].create({"name": "Selector Peer E4"})
+
+        configured = self.env.ref("hr_appraisal_survey.appraisal_360_feedback_template")
+        fallback = self.env["survey.survey"].create({
+            "title": "Fallback Appraisal Survey E4",
+            "survey_type": "appraisal",
+            "questions_layout": "page_per_question",
+        })
+        question = self.env["survey.question"].create({
+            "survey_id": fallback.id,
+            "title": "Question E4",
+            "question_type": "text_box",
+            "sequence": 10,
+        })
+        empty = self.env["survey.survey"].create({
+            "title": "Empty Appraisal Survey E4",
+            "survey_type": "appraisal",
+            "questions_layout": "page_per_question",
+        })
+        template = self.env["hr.appraisal.template"].create({
+            "description": "Selector Template E4",
+            "survey_template_ids": [Command.set([empty.id])],
+        })
+        self.assertEqual(fallback.survey_type, "appraisal")
+        self.assertEqual(empty.survey_type, "appraisal")
+        appraisal = self.env["hr.appraisal"].create({
+            "employee_id": employee.id,
+            "manager_ids": [Command.set([manager_emp.id])],
+            "appraisal_template_id": template.id,
+            "date_close": today + timedelta(days=5),
+        })
+        appraisal.action_confirm()
+        wiz = self.env["appraisal.ask.feedback"].with_user(manager_user).create({
+            "appraisal_id": appraisal.id,
+            "partner_ids": [Command.set([partner.id])],
+            "deadline": today + timedelta(days=5),
+            "survey_template_id": fallback.id,
+        })
+        # A manager without survey rights reads the wizard with elevated
+        # access for the selector; the admin reads the same allowed set.
+        admin_wiz = self.env["appraisal.ask.feedback"].create({
+            "appraisal_id": appraisal.id,
+            "partner_ids": [Command.set([partner.id])],
+            "deadline": today + timedelta(days=5),
+            "survey_template_id": fallback.id,
+        })
+        admin_allowed = admin_wiz.allowed_survey_template_ids
+        self.assertNotIn(empty, admin_allowed)
+        self.assertIn(fallback, admin_allowed)
+        self.assertIn(configured, admin_allowed)
+        self.assertEqual(
+            set(wiz.sudo().allowed_survey_template_ids.ids),
+            set(admin_allowed.ids),
+        )
+        # Configured surveys that all lack questions fall back to valid appraisal surveys
+        template.write({"survey_template_ids": [Command.set([configured.id])]})
+        admin_wiz.appraisal_id = appraisal
+        admin_wiz.invalidate_recordset(["allowed_survey_template_ids"])
+        self.assertEqual(admin_wiz.allowed_survey_template_ids, configured)
+        template.write({"survey_template_ids": [Command.set([configured.id, empty.id])]})
+        admin_wiz.invalidate_recordset(["allowed_survey_template_ids"])
+        self.assertNotIn(empty, admin_wiz.allowed_survey_template_ids)
+        self.assertIn(configured, admin_wiz.allowed_survey_template_ids)
+
+        # Valid survey creates participation rows (template enabled on the appraisal)
+        template.write({"survey_template_ids": [Command.set([fallback.id])]})
+        admin_wiz.invalidate_recordset(["allowed_survey_template_ids"])
+        admin_wiz.survey_template_id = fallback
+        admin_wiz.deadline = today + timedelta(days=2)
+        admin_wiz.action_send()
+        self.assertTrue(appraisal.employee_feedback_ids)
+        # A survey whose questions were all removed is refused and nothing is created
+        fallback.sudo().write({"question_ids": [Command.set([])]})
+        question.unlink()
+        wiz_empty = self.env["appraisal.ask.feedback"].with_user(manager_user).create({
+            "appraisal_id": appraisal.id,
+            "partner_ids": [Command.set([partner.id])],
+            "deadline": today + timedelta(days=2),
+            "survey_template_id": fallback.id,
+        })
+        before = self.env["survey.user_input"].sudo().search_count(
+            [("appraisal_id", "=", appraisal.id)]
+        )
+        with self.assertRaises(UserError):
+            wiz_empty.action_send()
+        after = self.env["survey.user_input"].sudo().search_count(
+            [("appraisal_id", "=", appraisal.id)]
+        )
+        self.assertEqual(before, after)

@@ -253,7 +253,7 @@
                     <!-- Two-column Metadata -->
                     <group class="o_appraisal_meta_grid">
                         <group>
-                            <field readonly="state == '3_done' or employee_user_id == uid"
+                            <field readonly="state != '1_new'"
                                    widget="many2many_avatar_employee" name="manager_ids"/>
                             <field readonly="state == '3_done' or employee_user_id == uid" name="date_close"/>
                             <field options="{'no_create_edit': True}"

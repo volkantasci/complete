@@ -64,6 +64,41 @@ class OfferApplicantBridge(odoo_models.Model):
         )
         return offer._get_offer_form_action()
 
+    def _get_contract_template(self):
+        """Contract template for an applicant, read with elevated access.
+
+        Contract templates (hr.version records without employee) are
+        restricted to HR officers; recruiters still need the template values
+        to compute an applicant offer. The result is returned with the
+        caller's normal access.
+        """
+        self.ensure_one()
+        job = self.job_id
+        template = (
+            job.sudo().contract_template_id
+            if job and job._fields.get("contract_template_id")
+            else self.env["hr.version"]
+        )
+        if not template:
+            template = (
+                self.env["hr.version"]
+                .sudo()
+                .search(
+                    [
+                        ("employee_id", "=", False),
+                        ("active", "=", True),
+                    ]
+                    + (
+                        [("company_id", "=", self.company_id.id)]
+                        if self.company_id
+                        else []
+                    ),
+                    order="id",
+                    limit=1,
+                )
+            )
+        return template.sudo(False)
+
     def action_show_offers(self):
         self.ensure_one()
         return {
