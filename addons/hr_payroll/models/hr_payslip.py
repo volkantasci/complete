@@ -284,6 +284,10 @@ class HrPayslip(models.Model):  #
             vals = dict(vals)  #
             if not vals.get("date_from"):  #
                 vals["date_from"] = fields.Date.context_today(self).replace(day=1)  #
+            else:  #
+                # web_save sends dates as ISO strings; normalise before  #
+                # computing the default period end (R20/W2).  #
+                vals["date_from"] = fields.Date.to_date(vals["date_from"])  #
             if not vals.get("date_to"):  #
                 version = self.env["hr.version"]  #
                 if vals.get("version_id"):  #
