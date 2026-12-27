@@ -47,6 +47,7 @@
             "planning/static/src/views/planning_calendar/planning_calendar.xml",
             "planning/static/src/views/planning_calendar/planning_calendar.js",
             "planning/static/src/views/planning_views/planning_views.js",
+            "planning/static/src/views/planning_views/planning_url_date_patch.js",
         ],
         "web.assets_web_dark": [
             "planning/static/src/scss/planning_dark.scss",

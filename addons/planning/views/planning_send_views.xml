@@ -7,6 +7,7 @@
         <field type="xml" name="arch">
             <form string="Publish &amp; Send the Schedule">
                 <field invisible="True" name="end_datetime"/>
+                <field invisible="True" name="can_edit_employees"/>
                 <group>
                     <label for="start_datetime" string="Period"/>
                     <div class="o_planning_send_period_row d-flex flex-nowrap align-items-center gap-3">
@@ -16,7 +17,11 @@
                             <label class="mb-0" for="include_unassigned" string="Include Open Shifts"/>
                         </div>
                     </div>
-                    <field placeholder="Select employees to notify..." string="Employees" widget="many2many_avatar_employee" name="employee_ids"/>
+                    <field placeholder="Select employees to notify..." readonly="not can_edit_employees" string="Employees" widget="many2many_avatar_employee" name="employee_ids"/>
+                    <div invisible="not employees_no_email" class="o_planning_send_missing_email alert alert-info d-flex flex-wrap align-items-center gap-2 mb-0">
+                        <span>Some selected employees have no work email address.</span>
+                        <button class="btn btn-link p-0 o_planning_send_missing_email_btn" name="action_check_emails" string="No Email Address for Some Employees" type="object"/>
+                    </div>
                 </group>
                 <field nolabel="1" placeholder="Additional message included in the email sent to your employees" name="note"/>
                 <footer>

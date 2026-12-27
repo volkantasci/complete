@@ -118,6 +118,7 @@ class CompleteScheduleSnapshot(models.Model):
 
     def _get_employee_published_slots(self, employee):
         self.ensure_one()
+        employee = employee.sudo()
         if not employee or not employee.resource_id:
             return self.env["planning.slot"]
         comp_id = self.company_id.id
@@ -147,7 +148,7 @@ class CompleteScheduleSnapshot(models.Model):
             return False
 
         comp_id = self.company_id.id
-        for emp in employees.filtered("work_email"):
+        for emp in employees.sudo().filtered("work_email"):
             emp_slots = self._get_employee_published_slots(emp)
             open_slots = self.env["planning.slot"]
             if self.include_unassigned:

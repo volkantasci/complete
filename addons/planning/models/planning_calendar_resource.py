@@ -28,34 +28,37 @@ class PlanningCalendarResource(models.Model):
 
     @api.model
     def get_calendar_filters(self, user_id, field_names=None, include_self=False):
-        """Return sidebar filters, ensuring Open Shifts (and own resource on My Planning)."""
+        """Return sidebar filters, creating the missing Open Shifts and user resource
+        filters once (R11). Existing checked states are preserved; no duplicates are made."""
         uid = int(user_id or self.env.uid)
-        open_row = self.search(
-            [("user_id", "=", uid), ("resource_id", "=", False)],
-            limit=1,
+        rows = self.search_fetch(
+            [("user_id", "=", uid), ("active", "=", True)],
+            ["resource_id", "checked"],
         )
-        if not open_row:
+        existing_res_ids = {row.resource_id.id for row in rows}
+        if False not in existing_res_ids and not any(
+            not row.resource_id for row in rows
+        ):
             self.create({"user_id": uid, "resource_id": False, "checked": True})
-        if include_self:
-            own_res = (
-                self.env["resource.resource"]
-                .sudo()
-                .search(
-                    [
-                        ("user_id", "=", uid),
-                        ("company_id", "in", self.env.companies.ids + [False]),
-                        ("active", "=", True),
-                    ],
-                    limit=1,
-                )
+        own_resources = (
+            self.env["resource.resource"]
+            .sudo()
+            .search(
+                [
+                    ("user_id", "=", uid),
+                    ("company_id", "in", self.env.companies.ids + [False]),
+                    ("active", "=", True),
+                ]
             )
-            if own_res:
-                own_row = self.search(
-                    [("user_id", "=", uid), ("resource_id", "=", own_res.id)],
-                    limit=1,
-                )
-                if not own_row:
-                    self.create({"user_id": uid, "resource_id": own_res.id, "checked": True})
+        )
+        missing = [res for res in own_resources if res.id not in existing_res_ids]
+        if missing:
+            self.create(
+                [
+                    {"user_id": uid, "resource_id": res.id, "checked": True}
+                    for res in missing
+                ]
+            )
         fields_to_read = list(
             field_names or ["resource_id", "checked", "resource_type", "active"]
         )

@@ -16,13 +16,14 @@ class CompleteSchedulePublishWizard(models.TransientModel):
     slot_ids = fields.Many2many(
         comodel_name="planning.slot",
         string="Shifts",
-        compute="_eval_period_slots",
+        compute="_compute_slots_data",
         store=True,
     )
     employee_ids = fields.Many2many(
         comodel_name="hr.employee",
         string="Employees",
-        compute="_eval_target_employees",
+        compute="_compute_slots_data",
+        inverse="_inverse_employee_ids",
         compute_sudo=True,
         store=True,
         readonly=False,
@@ -33,46 +34,104 @@ class CompleteSchedulePublishWizard(models.TransientModel):
         column1="send_id",
         column2="employee_id",
         string="Employees Missing Email",
-        compute="_eval_missing_email_employees",
+        compute="_compute_employees_no_email",
         compute_sudo=True,
         readonly=False,
     )
+    can_edit_employees = fields.Boolean(compute="_compute_can_edit_employees")
+
+    @api.depends_context("uid")
+    def _compute_can_edit_employees(self):
+        can = self.env.user.has_group("hr.group_hr_user")
+        for wiz in self:
+            wiz.can_edit_employees = can
+
+    def _get_slot_domain(self):
+        """Domain of the shifts in the wizard period (R10).
+
+        Keeps the period bounds and removes any start/end condition from the active view
+        domain before applying the period.
+        """
+        self.ensure_one()
+        view_domain = list(self.env.context.get("planning_send_domain") or [])
+        cleaned = [
+            leaf
+            for leaf in view_domain
+            if not (
+                isinstance(leaf, (list, tuple))
+                and len(leaf) == 3
+                and leaf[0] in ("start_datetime", "end_datetime")
+            )
+        ]
+        period_domain = [
+            ("start_datetime", "!=", False),
+            ("end_datetime", "!=", False),
+            ("start_datetime", "<=", self.end_datetime),
+            ("end_datetime", ">=", self.start_datetime),
+            ("company_id", "in", self.env.companies.ids),
+        ]
+        return cleaned + period_domain
+
+    @api.model
+    def _search_employees(self, domain):
+        """Search employees as the current user (no elevated read)."""
+        return self.env["hr.employee"].search(domain)
 
     @api.depends("start_datetime", "end_datetime")
-    def _eval_period_slots(self):
+    def _compute_slots_data(self):
         Slot = self.env["planning.slot"]
-        extra_domain = self.env.context.get("planning_send_domain") or []
         for wiz in self:
             if not wiz.start_datetime or not wiz.end_datetime:
                 wiz.slot_ids = Slot
+                wiz.employee_ids = self.env["hr.employee"]
                 continue
-            dom = [
-                ("start_datetime", "!=", False),
-                ("end_datetime", "!=", False),
-                ("start_datetime", "<=", wiz.end_datetime),
-                ("end_datetime", ">=", wiz.start_datetime),
-                ("company_id", "in", self.env.companies.ids),
-            ]
-            if extra_domain:
-                dom = list(extra_domain) + dom
-            wiz.slot_ids = Slot.search(dom)
+            dom = wiz._get_slot_domain()
+            slots = Slot.search(dom)
+            wiz.slot_ids = slots
+            wiz.employee_ids = slots.sudo().mapped("employee_ids")
 
-    @api.depends("slot_ids")
-    def _eval_target_employees(self):
+    def _inverse_employee_ids(self):
+        """Normalise the selected employees without dropping records the current user cannot read.
+
+        A planning manager without HR rights computes this field from the
+        wizard's shifts; the employee search must not strip those employees.
+        """
         for wiz in self:
-            wiz.employee_ids = wiz.slot_ids.mapped("employee_ids")
+            found = self.env["hr.employee"].sudo().search([("id", "in", wiz.employee_ids.ids)])
+            if found != wiz.employee_ids:
+                super(CompleteSchedulePublishWizard, wiz).write(
+                    {"employee_ids": [(6, 0, found.ids)]}
+                )
 
     @api.depends("employee_ids", "employee_ids.work_email")
-    def _eval_missing_email_employees(self):
+    def _compute_employees_no_email(self):
         for wiz in self:
-            wiz.employees_no_email = wiz.employee_ids.filtered(lambda e: not e.work_email)
+            wiz.employees_no_email = wiz.sudo().employee_ids.filtered(
+                lambda e: not e.work_email
+            )
 
     def get_employees_without_work_email(self):
         self.ensure_one()
-        return self.employee_ids.filtered(lambda emp: not emp.work_email)
+        return self.sudo().employee_ids.filtered(lambda emp: not emp.work_email)
+
+    def _get_employees_missing_val(self):
+        """Selected employees lacking a work email, grouped per company (R10)."""
+        self.ensure_one()
+        missing = self.get_employees_without_work_email().sudo()
+        return {
+            company_id: missing.filtered(lambda e, cid=company_id: e.company_id.id == cid)
+            for company_id in missing.mapped("company_id").ids
+        }
+
+    def _get_employee_contact_skipped_message(self):
+        self.ensure_one()
+        return _(
+            "Some employees were skipped because they have no work email address."
+        )
 
     def action_check_emails(self):
-        """Check missing work emails before publishing; transition to sub-wizard if editable."""
+        """Check missing work emails before publishing; transition to the missing-email
+        list when the user can write employees (R10)."""
         self.ensure_one()
         if self.end_datetime <= self.start_datetime:
             raise UserError(_("Period end must be after period start."))
@@ -92,59 +151,71 @@ class CompleteSchedulePublishWizard(models.TransientModel):
             }
         return self.action_send()
 
-    def action_send(self):
-        """Publish dated shifts in range, create schedule snapshot, and email recipients."""
+    def _prepare_company_send_set(self, company):
+        """Return ``(eligible_slots, recipients)`` for one company (R10)."""
         self.ensure_one()
-        slots = self.slot_ids.filtered(lambda s: s.start_datetime and s.end_datetime)
-        if self.employee_ids:
-            emp_res_ids = set(self.employee_ids.mapped("resource_id").ids)
-            slots = slots.filtered(
-                lambda s: (
-                    (not s.resource_ids and self.include_unassigned)
-                    or bool(set(s.resource_ids.ids) & emp_res_ids)
-                )
-            )
-        elif not self.include_unassigned:
-            slots = slots.filtered("resource_ids")
+        company_slots = self.sudo().slot_ids.filtered(lambda s, c=company: s.company_id == c)
+        selected = self.sudo().employee_ids.filtered(lambda e, c=company: e.company_id == c)
+        with_email = selected.filtered("work_email")
+        with_email_res = set(with_email.mapped("resource_id").ids)
+        eligible = self.env["planning.slot"]
+        for slot in company_slots:
+            if slot.state != "1_draft":
+                continue
+            is_open = not slot.resource_ids
+            if is_open:
+                if not self.include_unassigned:
+                    continue
+                eligible |= slot
+                continue
+            if slot.resource_ids.ids and set(slot.resource_ids.ids) & with_email_res:
+                eligible |= slot
+        return eligible, with_email
 
-        if not slots:
+    def action_send(self):
+        """Publish and send the selected shifts per company (R10)."""
+        self.ensure_one()
+        if self.end_datetime <= self.start_datetime:
+            raise UserError(_("Period end must be after period start."))
+        companies = (self.sudo().slot_ids.mapped("company_id") or self.env.company)
+        selected_without_email = bool(self.get_employees_without_work_email())
+        published_any = False
+        for company in companies:
+            eligible, recipients = self._prepare_company_send_set(company)
+            if not eligible:
+                continue
+            published_any = True
+            eligible.write({"state": "2_published", "publication_warning": False})
+            snapshot = self.env["planning.planning"].sudo().create(
+                {
+                    "start_datetime": self.start_datetime,
+                    "end_datetime": self.end_datetime,
+                    "include_unassigned": self.include_unassigned,
+                    "company_id": company.id,
+                }
+            )
+            if recipients:
+                snapshot._send_planning(message=self.note, employees=recipients)
+
+        if not published_any:
             return {
                 "type": "ir.actions.client",
                 "tag": "display_notification",
                 "params": {
-                    "type": "warning",
-                    "message": _("There are no shifts to publish in the selected period."),
+                    "type": "danger",
+                    "message": _(
+                        "The selection is already published or holds no shift to publish."
+                    ),
                     "sticky": False,
+                    "next": {"type": "ir.actions.act_window_close"},
                 },
             }
-
-        slots.write({"state": "2_published", "publication_warning": False})
-
-        snapshot = self.env["planning.planning"].create(
-            {
-                "start_datetime": self.start_datetime,
-                "end_datetime": self.end_datetime,
-                "include_unassigned": self.include_unassigned,
-                "company_id": self.env.company.id,
-            }
-        )
-
-        recipients = self.employee_ids
-        with_email = recipients.filtered("work_email")
-        without_email = recipients - with_email
-        if with_email:
-            snapshot._send_planning(message=self.note, employees=with_email)
-
-        if without_email:
-            msg = _(
-                "Schedule published. Emails were skipped for %s employee(s) without a work email.",
-                len(without_email),
-            )
+        if selected_without_email:
             notif_type = "info"
+            msg = self._get_employee_contact_skipped_message()
         else:
-            msg = _("The schedule was successfully published and sent.")
             notif_type = "success"
-
+            msg = _("The schedule was successfully published and sent.")
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",

@@ -5,7 +5,7 @@ import { AvatarCard } from "@mail/core/web/avatar_card/avatar_card";
 import { browser } from "@web/core/browser/browser";
 import { ConfirmationDialog, deleteConfirmationMessage } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { Domain } from "@web/core/domain";
-import { deserializeDate, serializeDateTime } from "@web/core/l10n/dates";
+import { deserializeDate, deserializeDateTime, serializeDateTime } from "@web/core/l10n/dates";
 import { localization } from "@web/core/l10n/localization";
 import { is24HourFormat } from "@web/core/l10n/time";
 import { _t } from "@web/core/l10n/translation";
@@ -132,6 +132,7 @@ export class CompleteGanttModel extends TimelineModel {
     setup(params) {
         super.setup(params);
         this._resourcesInfo = {};
+        this._durationBasedDays = {};
         // Start side panel collapsed on fresh load until explicitly toggled open (01, 02, 19)
         this.panel.open = browser.localStorage.getItem(this._panelKey) === "true";
     }
@@ -209,12 +210,14 @@ export class CompleteGanttModel extends TimelineModel {
 
     _commit(request, result) {
         this._resourcesInfo = result.resources_info || {};
+        this._durationBasedDays = result.duration_based_days || {};
         super._commit(request, result);
     }
 
     _publish() {
         super._publish();
         this._data.resourcesInfo = this._resourcesInfo || {};
+        this._data.durationBasedDays = this._durationBasedDays || {};
     }
 }
 
@@ -484,7 +487,7 @@ export class CompleteGanttEditor extends TimelineEditor {
                 if (!result?.orig_id) {
                     return;
                 }
-                this._showCustomUndoToast(_t("Shift split"), async () => {
+                this._showCustomUndoToast(_t("Shift divided into two"), async () => {
                     await services.orm.call(
                         model.resModel,
                         "undo_split_shift",
@@ -917,7 +920,50 @@ export class CompleteGanttRenderer extends TimelineRenderer {
         if (highlighted && highlighted.size > 0 && !highlighted.has(record.id)) {
             desc.className = `${desc.className} o_planning_dimmed`;
         }
+        // R2: duration-based days progress — draw the pill against the hours available on
+        // the duration-based days it covers instead of the naive elapsed time.
+        const durationProgress = this._durationBasedProgress(record);
+        if (durationProgress !== null) {
+            desc.progress = durationProgress;
+        }
         return desc;
+    }
+
+    _durationBasedProgress(record) {
+        const raw = record.raw || {};
+        const daysByResource = this.data.durationBasedDays || {};
+        const resIds = (Array.isArray(raw.resource_ids) ? raw.resource_ids : []).map((r) =>
+            String(typeof r === "object" && r ? r.id : r)
+        );
+        if (!resIds.length || !record.start || !record.stop) {
+            return null;
+        }
+        let available = 0;
+        let covered = 0;
+        for (const resId of resIds) {
+            for (const entry of daysByResource[resId] || []) {
+                const dayStart = deserializeDateTime(entry[0]);
+                const dayStop = deserializeDateTime(entry[1]);
+                if (!dayStart || !dayStart.isValid || !dayStop || !dayStop.isValid) {
+                    continue;
+                }
+                const hours = Number(entry[2]) || 0;
+                if (hours <= 0) {
+                    continue;
+                }
+                const ovStart = Math.max(record.start.toMillis(), dayStart.toMillis());
+                const ovStop = Math.min(record.stop.toMillis(), dayStop.toMillis());
+                if (ovStop <= ovStart) {
+                    continue;
+                }
+                available += hours;
+                covered += ((ovStop - ovStart) / 3600000) * 1;
+            }
+        }
+        if (available <= 0) {
+            return null;
+        }
+        return Math.min(100, Math.round((covered / available) * 100));
     }
 }
 

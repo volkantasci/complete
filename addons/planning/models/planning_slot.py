@@ -28,7 +28,8 @@ def _fmt_hours_short(hours: float) -> str:
     h, m = divmod(mins, 60)
     if m == 0:
         return f"{h}h"
-    return f"{h}h {m:02d}m"
+    # Non-breaking space between hours and minutes (R5).
+    return f"{h}h\u00a0{m:02d}m"
 
 
 class CompletePlanningShift(models.Model):
@@ -384,9 +385,12 @@ class CompletePlanningShift(models.Model):
     @api.depends("resource_ids", "resource_ids.employee_id")
     def _eval_shift_employees(self):
         for slot in self:
-            slot.employee_ids = slot.resource_ids.filtered(
+            # Managers without HR rights read resources elevated for the
+            # employee link; the public/employee split is handled elsewhere.
+            resources = slot.sudo().resource_ids.filtered(
                 lambda r: r.resource_type == "user"
-            ).mapped("employee_id")
+            )
+            slot.employee_ids = resources.mapped("employee_id")
 
     def _lookup_shift_employees(self, operator, value):
         emps = self.env["hr.employee"].sudo().search([("id", operator, value)])
@@ -586,6 +590,73 @@ class CompletePlanningShift(models.Model):
     # ------------------------------------------------------------------
     # Working Hours, Allocation Type & Cyclic Hours <-> Percentage Sync (R1, R2)
     # ------------------------------------------------------------------
+    def _get_working_hours_for_resources(self, resources, start_utc, end_utc, raw_hours=None):
+        """Return the effective working hours of ``resources`` between two UTC datetimes.
+
+        For each resource, duration-based days overlapped by the period contribute their
+        day allowance capped at the period's duration and reduced by the leave hours that
+        fall in the period; flexible resources keep their daily/weekly envelope; fixed
+        days count their calendar work intervals.
+        """
+        resources = resources.sudo()
+        if not resources:
+            return 0.0
+        if raw_hours is None:
+            raw_hours = max(0.0, (end_utc - start_utc).total_seconds() / 3600.0)
+        work_ivs, _cal_ivs = resources._get_planning_valid_work_intervals(start_utc, end_utc)
+        hours_per_day = resources._get_planning_hours_per_day(start_utc, end_utc)
+        dur_days = resources._planning_duration_based_days(start_utc, end_utc)
+        day_windows = resources._expand_planning_duration_based_days(start_utc, end_utc)
+        flexible = resources.filtered(lambda r: r._is_flexible())
+        flex_ivs, flex_day, flex_week = ({}, {}, {})
+        if flexible:
+            flex_ivs, flex_day, flex_week = flexible._get_flexible_resource_valid_work_intervals(
+                start_utc, end_utc
+            )
+        total = 0.0
+        for res in resources:
+            if res in flexible:
+                total += res._get_flexible_resource_work_hours(
+                    flex_ivs.get(res.id, Intervals()),
+                    flex_day.get(res.id, {}),
+                    flex_week.get(res.id, {}),
+                )
+                continue
+            res_dur_days = dur_days.get(res.id) or {}
+            res_windows = day_windows.get(res.id, Intervals())
+            res_hours = 0.0
+            if res_dur_days:
+                tz = ZoneInfo(res.tz or self.env.user.tz or "UTC")
+                for begin, _stop, _meta in res_windows:
+                    day = begin.astimezone(tz).date()
+                    allowance = hours_per_day.get(res.id, {}).get(day, 0.0)
+                    if allowance <= 0:
+                        continue
+                    # Counted hours: the shift/period hours the resource could work on the
+                    # duration-based day, capped by the day's allowance and reduced by the
+                    # leave-covered hours (already applied in the day map).
+                    res_hours += min(allowance, raw_hours)
+                # Fixed days of a mixed calendar keep their interval hours.
+                fixed_work = work_ivs.get(res.id, Intervals())
+                for begin, stop, _meta in fixed_work - res_windows:
+                    res_hours += (stop - begin).total_seconds() / 3600.0
+                total += res_hours
+            else:
+                hrs = _intervals_hours(work_ivs.get(res.id, Intervals()))
+                if hrs <= 0.0 and raw_hours is not None and raw_hours < 24.0:
+                    hrs = raw_hours
+                total += hrs
+        return round(total, 4)
+
+    def _get_working_hours_over_period(self, resources, start_val, end_val):
+        """Return the working hours of ``resources`` over a period (UTC naive values)."""
+        if not (start_val and end_val):
+            return 0.0
+        start_utc = _as_utc(start_val)
+        end_utc = _as_utc(end_val)
+        raw_hours = max(0.0, (end_utc - start_utc).total_seconds() / 3600.0)
+        return self._get_working_hours_for_resources(resources, start_utc, end_utc, raw_hours)
+
     def _get_working_hours_for_slot(self) -> float:
         """Return effective working hours for a single slot across its assigned resources."""
         self.ensure_one()
@@ -608,19 +679,7 @@ class CompletePlanningShift(models.Model):
         # For assigned shifts: prefer human resources when mixed, else all resources
         human_res = self.resource_ids.filtered(lambda r: r.resource_type == "user")
         target_res = human_res or self.resource_ids
-        work_ivs, _cal_ivs = target_res.sudo()._get_valid_work_intervals(start_utc, end_utc)
-        total = 0.0
-        for res in target_res:
-            if res._is_flexible() or res._is_fully_flexible():
-                span_days = max(1, (end_utc.date() - start_utc.date()).days + 1)
-                cap_h = (res.hours_per_day or 8.0) * span_days
-                hrs = raw_hours if raw_hours < 24.0 else min(raw_hours, cap_h)
-            else:
-                hrs = _intervals_hours(work_ivs.get(res.id, Intervals()))
-                if hrs <= 0.0 and raw_hours < 24.0:
-                    hrs = raw_hours
-            total += hrs
-        return round(total, 4)
+        return self._get_working_hours_for_resources(target_res, start_utc, end_utc, raw_hours)
 
     @api.depends("start_datetime", "end_datetime")
     def _eval_alloc_kind(self):
@@ -937,6 +996,41 @@ class CompletePlanningShift(models.Model):
             scope = vals.pop("recurrence_update")
             return self.action_address_recurrency(scope, vals)
 
+        # R8: guard against a non-manager planning user removing themselves from their shift.
+        if (
+            "resource_ids" in vals
+            and not self.env.context.get("planning_skip_self_unassign_check")
+            and not self.env.user.has_group("planning.group_planning_manager")
+        ):
+            new_res_ids = None
+            cmds = vals.get("resource_ids") or []
+            if isinstance(cmds, (list, tuple)) and all(
+                isinstance(c, int) for c in cmds
+            ):
+                new_res_ids = set(cmds)
+            else:
+                for cmd in cmds:
+                    if not isinstance(cmd, (list, tuple)) or not cmd:
+                        continue
+                    if cmd[0] == 6:
+                        new_res_ids = set(cmd[2] or [])
+                    elif cmd[0] == 5:
+                        new_res_ids = set()
+                    elif cmd[0] == 4 and new_res_ids is not None:
+                        new_res_ids.add(cmd[1])
+                    elif cmd[0] == 3 and new_res_ids is not None:
+                        new_res_ids.discard(cmd[1])
+            if new_res_ids is not None:
+                for slot in self:
+                    if not slot.is_assigned_to_user:
+                        continue
+                    my_emp = slot._get_current_user_employee(slot.company_id)
+                    my_res = my_emp.resource_id
+                    if my_res and my_res.id not in new_res_ids:
+                        error = slot._get_self_unassign_error()
+                        if error:
+                            raise UserError(error)
+
         watched = {"resource_ids", "start_datetime", "end_datetime", "role_id"}
         check_warning = (
             bool(watched & set(vals))
@@ -949,19 +1043,37 @@ class CompletePlanningShift(models.Model):
                 if slot.state == "2_published" and slot.employee_ids:
                     old_emp_map[slot.id] = slot.employee_ids
 
-        # Clear switch requests if dates change
+        # Clear switch requests if dates change (R9: elevated access so users without HR
+        # rights can still clear them).
         dates_changed = "start_datetime" in vals or "end_datetime" in vals
-        if dates_changed and "switch_employee_ids" not in vals:
-            vals = dict(vals, switch_employee_ids=[(5, 0, 0)])
+        if dates_changed and "switch_employee_ids" not in vals and self:
+            res = super(CompletePlanningShift, self.sudo()).write(
+                dict(vals, switch_employee_ids=[(5, 0, 0)])
+            )
+        else:
+            res = super().write(vals)
 
-        res = super().write(vals)
+        # R9: unlink switch requests of employees no longer in the shift.
+        if "resource_ids" in vals:
+            for slot in self.sudo():
+                if slot.switch_employee_ids:
+                    assigned_emps = set(slot.employee_ids.ids)
+                    stale = slot.switch_employee_ids.filtered(
+                        lambda e, kept=assigned_emps: e.id not in kept
+                    )
+                    if stale:
+                        slot.with_context(planning_skip_self_unassign_check=True).write(
+                            {"switch_employee_ids": [(3, e.id) for e in stale]}
+                        )
 
         if check_warning:
             to_warn = self.filtered(
                 lambda s: s.state == "2_published" and s.employee_ids and s.id in old_emp_map
             )
             if to_warn:
-                super(CompletePlanningShift, to_warn).write({"publication_warning": True})
+                super(CompletePlanningShift, to_warn.sudo()).write(
+                    {"publication_warning": True}
+                )
             # Notify replaced human employees on published shifts
             for slot in self:
                 prev_emps = old_emp_map.get(slot.id)
@@ -1045,6 +1157,10 @@ class CompletePlanningShift(models.Model):
     # ------------------------------------------------------------------
     # Publication, Unschedule, Template Save & Email Notifications
     # ------------------------------------------------------------------
+    def _get_employee_contact_field(self):
+        """Field holding the contact email used for planning notifications."""
+        return "work_email"
+
     def _notify_shift_reassigned(self, old_employees, new_employees):
         self.ensure_one()
         tpl = self.env.ref(
@@ -1052,14 +1168,20 @@ class CompletePlanningShift(models.Model):
         )
         if not tpl:
             return
-        new_names = ", ".join(new_employees.mapped("name"))
-        for emp in old_employees.filtered("work_email"):
+        # R9: replacement email through public employees so it works for planning
+        # managers without HR rights and with plain resource ids.
+        new_names = ", ".join(new_employees.sudo().mapped("name"))
+        contact_field = self._get_employee_contact_field()
+        for emp in old_employees.sudo():
+            email = getattr(emp, contact_field) or ""
+            if not email:
+                continue
             tpl.sudo().with_context(
                 planning_old_employee=emp,
                 planning_new_employee_names=new_names,
             ).send_mail(
                 self.id,
-                email_values={"email_to": emp.work_email},
+                email_values={"email_to": email},
                 force_send=False,
             )
 
@@ -1068,56 +1190,189 @@ class CompletePlanningShift(models.Model):
         emps = self.mapped("employee_ids").filtered(lambda e: not e.work_email)
         return [{"id": e.id, "name": e.name} for e in emps]
 
-    def action_send(self) -> bool:
-        """Publish and email individual shift(s) (Form Send / Publish button)."""
+    def _get_employees_to_send_slot(self):
+        """Eligible employees with a contact email for this shift (R10).
+
+        Reads employees with elevated access: the shift's own public employees when it
+        has assigned employees, otherwise (open shift) the active company employees with a
+        contact email and no role or the shift's role.
+        """
+        self.ensure_one()
+        contact_field = self._get_employee_contact_field()
+        Employee = self.env["hr.employee"].sudo()
+        if self.employee_public_ids:
+            return self.employee_public_ids.sudo().filtered(
+                lambda e: getattr(e, contact_field)
+            )
+        if self.resource_ids:
+            return Employee.browse()
+        domain = [
+            ("company_id", "=", self.company_id.id),
+            ("active", "=", True),
+            (contact_field, "!=", False),
+        ]
+        employees = Employee.search(domain)
+        if self.role_id:
+            employees = employees.filtered(
+                lambda e: not e.planning_role_ids or self.role_id in e.planning_role_ids
+            )
+        return employees
+
+    def _send_slot(self, employees):
+        """Send the single-shift email to ``employees`` and publish a draft shift."""
+        self.ensure_one()
+        contact_field = self._get_employee_contact_field()
+        base_url = self.env["ir.config_parameter"].sudo().get_str("web.base.url", "")
+        tpl = self.env.ref("planning.email_template_slot_single", raise_if_not_found=False)
+        with_email = employees.sudo().filtered(lambda e: getattr(e, contact_field))
+        for emp in with_email:
+            email = emp.sudo().employee_id[:1]
+            if email:
+                email._ensure_employee_token()
+                token = email.employee_token
+            else:
+                token = False
+            assign_path = f"/planning/assign/{token}/{self.id}" if token else False
+            unassign_path = f"/planning/unassign/{token}/{self.id}" if token else False
+            ctx = {
+                "planning_employee": emp,
+                "planning_assign_url": f"{base_url}{assign_path}" if assign_path else False,
+                "planning_unassign_url": f"{base_url}{unassign_path}" if unassign_path else False,
+                "planning_ics_url": f"{base_url}/slot/{self.access_token}.ics",
+            }
+            if tpl:
+                tpl.sudo().with_context(**ctx).send_mail(
+                    self.id,
+                    email_values={"email_to": getattr(emp, contact_field)},
+                    force_send=False,
+                )
+        if self.state == "1_draft":
+            self.write({"state": "2_published", "publication_warning": False})
+        return True
+
+    def _get_slot_not_sent_message(self):
+        """Warning notification when published public employees have no contact email."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "type": "warning",
+                "message": _(
+                    "The shift was published but not sent: its employees have no work email."
+                ),
+                "sticky": False,
+            },
+        }
+
+    def action_send(self):
+        """Publish and email individual shift(s) (Form Send / Publish button) (R10)."""
+        if "4_completed" in self.mapped("state"):
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "type": "danger",
+                    "message": _("The shift is already completed."),
+                    "sticky": False,
+                },
+            }
         dated = self.filtered(lambda s: s.start_datetime and s.end_datetime)
         if not dated:
             raise UserError(_("Set start and end dates before publishing or sending shifts."))
-        dated.write({"state": "2_published", "publication_warning": False})
-        tpl = self.env.ref("planning.email_template_slot_single", raise_if_not_found=False)
-        if tpl:
-            for slot in dated:
-                recipients = slot.employee_ids.filtered("work_email")
-                if not recipients and not slot.resource_ids and slot.role_id:
-                    recipients = (
-                        slot.role_id.resource_ids.sudo()
-                        .filtered(lambda r: r.resource_type == "user")
-                        .mapped("employee_id")
-                        .filtered("work_email")
-                    )
-                for emp in recipients:
-                    emp._ensure_employee_token()
-                    base_url = (
-                        self.env["ir.config_parameter"].sudo().get_str("web.base.url", "")
-                    )
-                    assign_path = f"/planning/assign/{emp.employee_token}/{slot.id}"
-                    unassign_path = f"/planning/unassign/{emp.employee_token}/{slot.id}"
-                    ctx = {
-                        "planning_employee": emp,
-                        "planning_assign_url": f"{base_url}{assign_path}",
-                        "planning_unassign_url": f"{base_url}{unassign_path}",
-                        "planning_ics_url": f"{base_url}/slot/{slot.access_token}.ics",
-                    }
-                    tpl.sudo().with_context(**ctx).send_mail(
-                        slot.id,
-                        email_values={"email_to": emp.work_email},
-                        force_send=False,
-                    )
-        return True
+        result = {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "type": "success",
+                "message": _("The shift was published and sent."),
+                "sticky": False,
+            },
+        }
+        for slot in dated:
+            had_email = bool(slot._get_employees_to_send_slot())
+            if slot.state == "1_draft":
+                slot.write({"state": "2_published", "publication_warning": False})
+            elif slot.publication_warning:
+                slot.write({"publication_warning": False})
+            recipients = slot._get_employees_to_send_slot()
+            slot._send_slot(recipients)
+            if slot.employee_public_ids and not had_email:
+                result = slot._get_slot_not_sent_message()
+        return result
 
-    def action_planning_publish_and_send(self) -> bool:
-        """Batch List/Kanban server action to publish and notify employees."""
-        return self.action_send()
+    def action_planning_publish_and_send(self):
+        """Batch List/Kanban server action to publish and notify employees (R10)."""
+        if not self:
+            return True
+        already_published = all(s.state == "2_published" for s in self)
+        companies = self.mapped("company_id")
+        start = min(s.start_datetime for s in self if s.start_datetime)
+        end = max(s.end_datetime for s in self if s.end_datetime)
+        for company in companies:
+            company_slots = self.filtered(lambda s, c=company: s.company_id == c)
+            snapshot = self.env["planning.planning"].sudo().create(
+                {
+                    "start_datetime": start,
+                    "end_datetime": end,
+                    "include_unassigned": True,
+                    "company_id": company.id,
+                }
+            )
+            for slot in company_slots:
+                recipients = slot._get_employees_to_send_slot()
+                if slot.state == "1_draft":
+                    slot.write({"state": "2_published", "publication_warning": False})
+                else:
+                    slot.write({"publication_warning": False})
+                slot._send_slot(recipients)
+                if recipients:
+                    snapshot._send_planning(employees=recipients)
+        if already_published:
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "type": "warning",
+                    "message": _("No shift is left to publish and send."),
+                    "sticky": False,
+                },
+            }
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "type": "success",
+                "message": _("The shifts were published and sent."),
+                "sticky": False,
+            },
+        }
 
-    def action_unpublish(self) -> bool:
-        """Revert published human shifts back to Draft (Reset to Draft)."""
+    def action_unpublish(self):
+        """Revert published shifts with public employees back to Draft (R10)."""
         human_published = self.filtered(
-            lambda s: s.state == "2_published"
-            and (not s.resource_ids or s.employee_ids)
+            lambda s: s.state == "2_published" and s.employee_public_ids
         )
         if human_published:
             human_published.write({"state": "1_draft", "publication_warning": False})
-        return True
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "type": "success",
+                    "message": _("The shifts were reset to draft."),
+                    "sticky": False,
+                },
+            }
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "type": "warning",
+                "message": _("No published shift with employees was selected."),
+                "sticky": False,
+            },
+        }
 
     def action_unschedule(self) -> bool:
         """Move shift back to unscheduled side panel as Draft preserving allocated_hours."""
@@ -1188,14 +1443,53 @@ class CompletePlanningShift(models.Model):
     # Employee Self-Service Shift Actions (R5, R10)
     # ------------------------------------------------------------------
     def _get_current_user_employee(self, company):
-        emps = self.env.user.employee_ids.sudo().filtered("active")
+        """Resolve the current user's employee for ``company`` (R8).
+
+        A light user whose company is one of the shift company's companies gets an
+        employee record created through the employee creation helper; an archived
+        employee record asks an administrator to restore it; several records use the one
+        matching the company, a single active record is reused, otherwise an error names
+        the company.
+        """
+        user = self.env.user
+        public_emps = (
+            self.env["hr.employee.public"]
+            .sudo()
+            .with_context(active_test=False)
+            .search([("user_id", "=", user.id)])
+        )
+        archived = public_emps.filtered(
+            lambda e: not e.active and e.company_id == company
+        )[:1]
+        if archived:
+            raise UserError(
+                _(
+                    "Your employee record in %(company)s is archived; ask an administrator "
+                    "to restore it before claiming a shift.",
+                    company=company.name,
+                )
+            )
+        emps = user.employee_ids.sudo().filtered("active")
         comp_emp = emps.filtered(lambda e: e.company_id == company)[:1]
         if comp_emp:
             return comp_emp
         if len(emps) == 1:
             return emps
+        if not emps and user.role == "light_user" and company in user.company_ids:
+            # Light user: create the employee record on the fly in the shift company.
+            employee = (
+                user.sudo()
+                .with_company(company)
+                .with_context(allowed_company_ids=company.ids)
+                .action_create_employee()
+            )
+            return employee.sudo()
         raise UserError(
-            _("No active employee profile found for your user in company %s.", company.name)
+            _(
+                "No active employee profile found for your user in company %s. "
+                "Ask for an active employee profile in this company.",
+                company.name,
+            )
         )
 
     def action_self_assign(self) -> bool:
@@ -1208,8 +1502,10 @@ class CompletePlanningShift(models.Model):
             emp = self._get_current_user_employee(slot.company_id)
             if not emp.resource_id:
                 raise UserError(_("Your employee profile has no linked planning resource."))
-            if emp in slot.employee_ids:
-                raise UserError(_("You are already assigned to this shift."))
+            if emp in slot.employee_ids or emp.resource_id in slot.resource_ids:
+                raise UserError(
+                    _("You cannot assign yourself to an already assigned shift.")
+                )
 
             is_open = not slot.resource_ids
             has_switch = bool(slot.switch_employee_ids)
@@ -1232,7 +1528,10 @@ class CompletePlanningShift(models.Model):
                 if mid not in new_res_ids:
                     new_res_ids.append(mid)
 
-            slot.with_context(add_materials_assigned_to_employees=False).write(
+            slot.with_context(
+                add_materials_assigned_to_employees=False,
+                planning_skip_self_unassign_check=True,
+            ).write(
                 {
                     "resource_ids": [(6, 0, new_res_ids)],
                     "switch_employee_ids": [(5, 0, 0)],
@@ -1258,10 +1557,50 @@ class CompletePlanningShift(models.Model):
                 emp.resource_id.get_materials_assigned_to_human_resources()
             )
             kept = [rid for rid in slot.resource_ids.ids if rid not in drop_ids]
-            slot.with_context(add_materials_assigned_to_employees=False).write(
-                {"resource_ids": [(6, 0, kept)]}
-            )
+            slot.with_context(
+                add_materials_assigned_to_employees=False,
+                planning_skip_self_unassign_check=True,
+            ).write({"resource_ids": [(6, 0, kept)]})
         return True
+
+    def _get_self_unassign_error(self):
+        """Return the message refusing a non-manager's self-unassignment, or ``False`` (R8)."""
+        self.ensure_one()
+        if not self.allow_self_unassign:
+            return _(
+                "The company does not allow employees to remove themselves from shifts."
+            )
+        if self.is_past:
+            return _("You cannot remove yourself from a shift in the past.")
+        if self.is_unassign_deadline_passed:
+            return _(
+                "The deadline to remove yourself from this shift has passed."
+            )
+        return False
+
+    @api.onchange("resource_ids")
+    def _onchange_resource_ids(self):
+        """Warn a non-manager removing themselves from their shift (R8)."""
+        if self.env.user.has_group("planning.group_planning_manager"):
+            return
+        origin = self._origin if self._origin else self
+        if not origin or not origin.is_assigned_to_user:
+            return
+        try:
+            my_emp = origin._get_current_user_employee(self.company_id or origin.company_id)
+        except UserError:
+            return
+        my_res = my_emp.resource_id
+        if my_res and my_res not in self.resource_ids:
+            error = origin._get_self_unassign_error()
+            if error:
+                return {
+                    "warning": {
+                        "title": _("Self-unassignment not allowed"),
+                        "message": error,
+                    }
+                }
+        return None
 
     def action_switch_shift(self) -> bool:
         """Flag current user's future published shift for colleague replacement."""
@@ -1290,16 +1629,117 @@ class CompletePlanningShift(models.Model):
     # ------------------------------------------------------------------
     # Availability Helpers for Copy Previous Week & Auto Plan
     # ------------------------------------------------------------------
+    def _get_duration_based_day_shares(self, resources, start_dt, end_dt, allocated_hours=None):
+        """Spread ``allocated_hours`` over the duration-based days covered by a shift.
+
+        Returns ``{resource_id: {date: share}}``: each day receives a share of the
+        allocated hours proportional to the hours that day allows (days fully covered by
+        a leave offer 0). Flexible resources keep the same map shape as well: their
+        shares are spread over their working days.
+        """
+        if not resources:
+            return {}
+        start_utc = _as_utc(start_dt)
+        end_utc = _as_utc(end_dt)
+        if allocated_hours is None:
+            allocated_hours = max(0.0, (end_utc - start_utc).total_seconds() / 3600.0)
+        resources = resources.sudo()
+        dur_days = resources._planning_duration_based_days(start_utc, end_utc)
+        hours_per_day = resources._get_planning_hours_per_day(start_utc, end_utc)
+        result = {}
+        for res in resources:
+            if not dur_days.get(res.id):
+                continue
+            day_caps = {}
+            for day in dur_days[res.id]:
+                hours = hours_per_day.get(res.id, {}).get(day, 0.0)
+                if hours > 0:
+                    day_caps[day] = hours
+            total = sum(day_caps.values())
+            if total <= 0:
+                result[res.id] = {}
+                continue
+            result[res.id] = {
+                day: round(allocated_hours * (hours / total), 4)
+                for day, hours in day_caps.items()
+            }
+        return result
+
+    def _get_duration_based_remaining_hours(
+        self, resources, start_dt, end_dt, exclude_slot_id=None
+    ):
+        """Remaining allowed hours per resource and day for duration-based days."""
+        if not resources:
+            return {}
+        start_utc = _as_utc(start_dt)
+        end_utc = _as_utc(end_dt)
+        resources = resources.sudo()
+        dur_days = resources._planning_duration_based_days(start_utc, end_utc)
+        hours_per_day = resources._get_planning_hours_per_day(start_utc, end_utc)
+        dom = [
+            ("resource_ids", "in", resources.ids),
+            ("start_datetime", "<", end_dt),
+            ("end_datetime", ">", start_dt),
+            ("company_id", "in", self.env.companies.ids),
+        ]
+        if exclude_slot_id:
+            dom.append(("id", "!=", exclude_slot_id))
+        overlapping = self.sudo().search(dom)
+        result = {}
+        for res in resources:
+            if not dur_days.get(res.id):
+                continue
+            res_remaining = dict(hours_per_day.get(res.id, {}))
+            for other in overlapping.filtered(lambda s, r=res: r in s.resource_ids):
+                # Spread the existing shift's hours over the duration-based days it covers.
+                other_shares = other._get_duration_based_day_shares(
+                    other.resource_ids & res,
+                    max(start_dt, other.start_datetime),
+                    min(end_dt, other.end_datetime),
+                    other.allocated_hours or 0.0,
+                ).get(res.id, {})
+                for day, share in other_shares.items():
+                    if day in res_remaining:
+                        res_remaining[day] -= share
+            result[res.id] = res_remaining
+        return result
+
+    def _is_duration_based_overloaded(
+        self, resource, start_dt, end_dt, allocated_hours=None, exclude_slot_id=None
+    ):
+        """True when a shift would exceed the remaining hours on any duration-based day."""
+        resource = resource.sudo()
+        shares = self._get_duration_based_day_shares(
+            resource, start_dt, end_dt, allocated_hours
+        ).get(resource.id, {})
+        if not shares:
+            # No day offers hours (leave / non-working days) -> reject.
+            return True
+        remaining = self._get_duration_based_remaining_hours(
+            resource, start_dt, end_dt, exclude_slot_id=exclude_slot_id
+        ).get(resource.id, {})
+        for day, share in shares.items():
+            if share > remaining.get(day, 0.0) + 1e-6:
+                return True
+        return False
+
     @api.model
     def _filter_available_resource_ids(
-        self, resources, start_dt, end_dt, allocated_pct=100.0, exclude_slot_id=None
+        self,
+        resources,
+        start_dt,
+        end_dt,
+        allocated_pct=100.0,
+        exclude_slot_id=None,
+        allocated_hours=None,
     ):
         """Return resource IDs working and under <= 100% load in [start_dt, end_dt]."""
         if not resources:
             return []
         start_utc = _as_utc(start_dt)
         end_utc = _as_utc(end_dt)
-        work_ivs, _ = resources.sudo()._get_valid_work_intervals(start_utc, end_utc)
+        work_ivs, _ = resources.sudo()._get_planning_valid_work_intervals(start_utc, end_utc)
+        dur_days = resources.sudo()._planning_duration_based_days(start_utc, end_utc)
         dom = [
             ("resource_ids", "in", resources.ids),
             ("start_datetime", "<", end_dt),
@@ -1312,6 +1752,18 @@ class CompletePlanningShift(models.Model):
 
         available = []
         for res in resources:
+            if dur_days.get(res.id):
+                # R3: duration-based days — spread the shift hours proportionally over the
+                # covered days and reject any day where the share exceeds the remaining
+                # allowance; a day fully covered by a leave offers no hours.
+                raw_hours = max(0.0, (end_utc - start_utc).total_seconds() / 3600.0)
+                shift_hours = allocated_hours if allocated_hours is not None else raw_hours
+                if self._is_duration_based_overloaded(
+                    res, start_dt, end_dt, shift_hours, exclude_slot_id=exclude_slot_id
+                ):
+                    continue
+                available.append(res.id)
+                continue
             is_flex = res._is_flexible() or res._is_fully_flexible()
             if not is_flex:
                 ivs = work_ivs.get(res.id, Intervals())
@@ -1392,7 +1844,11 @@ class CompletePlanningShift(models.Model):
 
             is_material_only = bool(src.resource_ids) and not src.employee_ids
             avail_ids = self._filter_available_resource_ids(
-                src.resource_ids, ns, ne, src.allocated_percentage or 100.0
+                src.resource_ids,
+                ns,
+                ne,
+                src.allocated_percentage or 100.0,
+                allocated_hours=src.allocated_hours or None,
             )
             if is_material_only and not avail_ids:
                 # Material-only shift unavailable in target week -> skip
@@ -1475,6 +1931,7 @@ class CompletePlanningShift(models.Model):
                     slot.end_datetime,
                     slot.allocated_percentage or 100.0,
                     exclude_slot_id=slot.id,
+                    allocated_hours=slot.allocated_hours or None,
                 ):
                     chosen = cand
                     break
@@ -1747,6 +2204,100 @@ class CompletePlanningShift(models.Model):
         return result
 
     @api.model
+    def _print_planning_split_per_day(self, ls, le, week_date, wk_end, tz):
+        """Split a multi-day shift per visible local day for the printed schedule (R4).
+
+        Returns ``{date: (segment_start, segment_stop)}`` (in ``tz``): on a duration-based
+        day the segment covers the whole day bounds intersected with the shift; on fixed
+        days it follows the resource's calendar work intervals intersected with the shift.
+        """
+        self.ensure_one()
+        d_first = max(week_date, ls.date())
+        d_last = min(wk_end, le.date())
+        if d_first > d_last:
+            return {}
+        span_start = ls.astimezone(_UTC)
+        span_stop = le.astimezone(_UTC)
+        resources = self.resource_ids.sudo()
+        human = resources.filtered(lambda r: r.resource_type == "user")
+        target = human or resources
+        if target:
+            work_ivs, _cal_ivs = target._get_planning_valid_work_intervals(
+                span_start, span_stop
+            )
+            dur_days = target._planning_duration_based_days(span_start, span_stop)
+        else:
+            comp_cal = self.company_id.resource_calendar_id
+            work_ivs = (
+                {False: comp_cal._work_intervals_batch(span_start, span_stop)[False]}
+                if comp_cal
+                else {}
+            )
+            dur_days = {}
+        result = {}
+        day = d_first
+        while day <= d_last:
+            day_start = datetime.combine(day, time.min, tzinfo=tz)
+            day_stop = datetime.combine(day, time.max, tzinfo=tz)
+            seg_start = max(ls, day_start)
+            seg_stop = min(le, day_stop)
+            # Duration-based whole day: keep the shift intersection with the day window.
+            is_duration_day = any(
+                days.get(day) for days in dur_days.values()
+            ) if dur_days else False
+            if not is_duration_day and work_ivs:
+                # Fixed day: follow the resource work intervals within the day.
+                ivs_list = []
+                for res_ivs in work_ivs.values():
+                    for iv_start, iv_stop, _meta in res_ivs:
+                        start = max(iv_start.astimezone(tz), seg_start)
+                        stop = min(iv_stop.astimezone(tz), seg_stop)
+                        if stop > start:
+                            ivs_list.append((start, stop))
+                if not ivs_list:
+                    day += timedelta(days=1)
+                    continue
+                seg_start = min(s for s, _e in ivs_list)
+                seg_stop = max(e for _s, e in ivs_list)
+            if seg_stop > seg_start:
+                result[day] = (seg_start, seg_stop)
+            day += timedelta(days=1)
+        return result
+
+    @api.model
+    def _print_planning_get_slot_title(self, slot, group_by=None):
+        """Title of a printed shift: local start/end and, when the allocation is not 100%,
+        the allocated duration in parentheses (R5)."""
+        group_by = list(group_by or [])
+        tz_name = self.env.user.tz or self.env.company.tz or "UTC"
+        tz = ZoneInfo(tz_name)
+        start = _as_utc(slot.start_datetime).astimezone(tz) if slot.start_datetime else None
+        end = _as_utc(slot.end_datetime).astimezone(tz) if slot.end_datetime else None
+        times = ""
+        if start and end:
+            times = f"{start.strftime('%I:%M %p')} – {end.strftime('%I:%M %p')}"
+        is_partial = (
+            slot.allocated_percentage is not None
+            and abs((slot.allocated_percentage or 0.0) - 100.0) > 0.5
+        )
+        duration = ""
+        if is_partial:
+            duration = f" ({_fmt_hours_short(slot.allocated_hours)})"
+        names = ", ".join(
+            slot.employee_public_ids.mapped("name")
+        ) if slot.employee_public_ids else ", ".join(slot.resource_ids.sudo().mapped("name"))
+        role_name = slot.role_id.name or ""
+        if group_by and group_by[0] == "role_id":
+            label = role_name or _("Shift")
+        elif slot.resource_ids and names:
+            label = names
+            if not group_by and role_name:
+                label = f"{names} - {role_name}"
+        else:
+            label = role_name or _("Shift")
+        return f"{times}{duration} {label}".strip()
+
+    @api.model
     def action_print_plannings(self, start_str, stop_str, group_by=None, domain=None):
         """Build weekly landscape grid payload and invoke ``planning.report_planning_slot``."""
         tz_name = self.env.user.tz or self.env.company.tz or "UTC"
@@ -1795,34 +2346,42 @@ class CompletePlanningShift(models.Model):
                 if by_role:
                     row_keys = [slot.role_id.name or _("Undefined Role")]
                 elif slot.resource_ids:
-                    row_keys = [r.name for r in slot.resource_ids]
+                    row_keys = [
+                        r.sudo().employee_id[:1].name or r.name for r in slot.resource_ids
+                    ]
                 else:
                     row_keys = [_("Open Shifts")]
 
-                # Virtually split multi-day shifts across each visible weekday
-                d_cur = max(week_date, ls.date())
-                d_last = min(wk_end, le.date())
-                while d_cur <= d_last:
-                    t_start = ls.strftime("%-I:%M %p") if d_cur == ls.date() else "12:00 AM"
-                    t_end = le.strftime("%-I:%M %p") if d_cur == le.date() else "11:59 PM"
-                    is_partial = (
-                        slot.allocated_percentage
-                        and abs(slot.allocated_percentage - 100.0) > 0.5
-                    )
-                    pct_part = (
-                        f" ({_fmt_hours_short(slot.allocated_hours)})" if is_partial else ""
-                    )
-                    lbl = slot.role_id.name or _("Shift")
-                    if by_role and slot.resource_ids:
-                        lbl = ", ".join(slot.resource_ids.mapped("name"))
+                # R4: split multi-day shifts per visible day against the duration-based
+                # whole days and the fixed work intervals of the shift's resources.
+                split_days = slot._print_planning_split_per_day(ls, le, week_date, wk_end, tz)
+                if not split_days:
+                    d_first = max(week_date, ls.date())
+                    d_last = min(wk_end, le.date())
+                    split_days = {}
+                    d_cur = d_first
+                    while d_cur <= d_last:
+                        seg_start = ls if d_cur == ls.date() else datetime.combine(
+                            d_cur, time.min, tzinfo=tz
+                        )
+                        seg_stop = le if d_cur == le.date() else datetime.combine(
+                            d_cur, time.max, tzinfo=tz
+                        )
+                        split_days[d_cur] = (seg_start, seg_stop)
+                        d_cur += timedelta(days=1)
+                for d_cur, (seg_start, seg_stop) in split_days.items():
+                    if seg_start is None or seg_stop is None or seg_stop <= seg_start:
+                        continue
+                    t_start = seg_start.strftime("%I:%M %p")
+                    t_end = seg_stop.strftime("%I:%M %p")
+                    lbl = slot._print_planning_get_slot_title(slot, group_by)
                     entry = {
-                        "label": f"{t_start} - {t_end}{pct_part} {lbl}".strip(),
+                        "label": f"{t_start} - {t_end} {lbl}".strip(),
                         "color": slot.color or 0,
                         "is_draft": slot.state == "1_draft",
                     }
                     for rk in row_keys:
                         rows_map[rk][d_cur.isoformat()].append(entry)
-                    d_cur += timedelta(days=1)
 
             first_labels = (_("Open Shifts"), _("Undefined Role"))
             sorted_rows = sorted(
@@ -1897,8 +2456,10 @@ class CompletePlanningShift(models.Model):
         # Attach metadata for resource row headers (avatar, job_title, material wrench, role count)
         res_ids = self._tl_group_value_ids(res.get("groups", []), "resource_ids")
         resources_info = {}
+        duration_based_days = {}
         if res_ids:
-            for r in self.env["resource.resource"].sudo().browse(res_ids).exists():
+            group_resources = self.env["resource.resource"].sudo().browse(res_ids).exists()
+            for r in group_resources:
                 emp = r.employee_id[:1]
                 resources_info[str(r.id)] = {
                     "id": r.id,
@@ -1911,7 +2472,63 @@ class CompletePlanningShift(models.Model):
                     "employee_id": emp.id if emp else False,
                     "is_fully_flexible": r._is_fully_flexible(),
                 }
+            # R2: duration-based day windows (UTC bounds) with their allowed hours.
+            period_start = fields.Datetime.to_datetime(start_date) if start_date else False
+            period_stop = fields.Datetime.to_datetime(stop_date) if stop_date else False
+            if period_start and period_stop:
+                start_utc = _as_utc(period_start)
+                stop_utc = _as_utc(period_stop)
+                dur_days = group_resources._planning_duration_based_days(start_utc, stop_utc)
+                windows = group_resources._expand_planning_duration_based_days(start_utc, stop_utc)
+                for r in group_resources:
+                    if not dur_days.get(r.id):
+                        continue
+                    entries = []
+                    for begin, stop, _meta in windows.get(r.id, Intervals()):
+                        tz = ZoneInfo(r.tz or self.env.user.tz or "UTC")
+                        day = begin.astimezone(tz).date()
+                        hours = dur_days[r.id].get(day, {}).get("hours", 0.0)
+                        entries.append(
+                            [
+                                fields.Datetime.to_string(
+                                    begin.astimezone(_UTC).replace(tzinfo=None)
+                                ),
+                                fields.Datetime.to_string(
+                                    stop.astimezone(_UTC).replace(tzinfo=None)
+                                ),
+                                hours,
+                            ]
+                        )
+                    if entries:
+                        duration_based_days[str(r.id)] = entries
         res["resources_info"] = resources_info
+        res["duration_based_days"] = duration_based_days
+        if res_ids and scale == "day":
+            # R7: resource work locations on the day-view map, readable without HR
+            # rights (elevated work-address lookup, with coordinates and full address).
+            locations = {}
+            for r in self.env["resource.resource"].sudo().browse(res_ids).exists():
+                partner = r._get_work_location(company=r.company_id or self.env.company)
+                if not (partner and (partner.partner_latitude or partner.partner_longitude)):
+                    continue
+                locations[str(r.id)] = {
+                    "partner_id": partner.id,
+                    "name": partner.display_name,
+                    "latitude": partner.partner_latitude,
+                    "longitude": partner.partner_longitude,
+                    "address": ", ".join(
+                        part
+                        for part in [
+                            partner.street,
+                            partner.street2,
+                            partner.zip,
+                            partner.city,
+                            partner.country_id.name if partner.country_id else False,
+                        ]
+                        if part
+                    ),
+                }
+            res["resource_work_locations"] = locations
         return res
 
     @api.model
@@ -1924,13 +2541,32 @@ class CompletePlanningShift(models.Model):
         stop_utc = _as_utc(period_stop)
         min_gap_hours = 1.0 if scale_name in ("day", "week") else 12.0
         resources = self.env["resource.resource"].sudo().browse(record_ids).exists()
-        work_ivs, _ = resources._get_valid_work_intervals(start_utc, stop_utc)
+        work_ivs, _ = resources._get_planning_valid_work_intervals(start_utc, stop_utc)
+        dur_days = resources._planning_duration_based_days(start_utc, stop_utc)
+        leaves = resources._get_planning_leave_intervals(start_utc, stop_utc)
         full_span = Intervals([(start_utc, stop_utc, self.env["resource.calendar.attendance"])])
 
         unavail = {}
         for res in resources:
             if res._is_flexible() or res._is_fully_flexible():
                 unavail[res.id] = []
+                continue
+            if dur_days.get(res.id):
+                # R2: duration-based resources show only their leaves as unavailable; the
+                # company calendar no longer hides the flexible hours of the day.
+                off_ivs = leaves.get(res.id, Intervals())
+                periods = []
+                for s, e, _m in off_ivs:
+                    if (e - s).total_seconds() / 3600.0 >= min_gap_hours:
+                        s_naive = s.astimezone(_UTC).replace(tzinfo=None)
+                        e_naive = e.astimezone(_UTC).replace(tzinfo=None)
+                        periods.append(
+                            {
+                                "start": fields.Datetime.to_string(s_naive),
+                                "stop": fields.Datetime.to_string(e_naive),
+                            }
+                        )
+                unavail[res.id] = periods
                 continue
             busy_work = work_ivs.get(res.id, Intervals())
             # Also clip to employee departure/contract bounds if present
@@ -1986,7 +2622,8 @@ class CompletePlanningShift(models.Model):
         else:
             return {}
 
-        work_ivs, _ = resources._get_valid_work_intervals(start_utc, stop_utc)
+        work_ivs, _ = resources._get_planning_valid_work_intervals(start_utc, stop_utc)
+        dur_days = resources._planning_duration_based_days(start_utc, stop_utc)
         res_capacity = {}
         for r in resources:
             if r._is_fully_flexible():
@@ -1995,6 +2632,19 @@ class CompletePlanningShift(models.Model):
                 days = max(1, (stop_utc.date() - start_utc.date()).days + 1)
                 weeks_frac = days / 7.0
                 res_capacity[r.id] = round((r.hours_per_week or 40.0) * weeks_frac, 2)
+            elif dur_days.get(r.id):
+                # R2: duration-based days contribute their allowed day hours.
+                res_capacity[r.id] = round(
+                    sum(
+                        hours_per_day
+                        for hours_per_day in resources._get_planning_hours_per_day(
+                            start_utc, stop_utc
+                        )
+                        .get(r.id, {})
+                        .values()
+                    ),
+                    2,
+                )
             else:
                 res_capacity[r.id] = round(_intervals_hours(work_ivs.get(r.id, Intervals())), 2)
 
