@@ -5,7 +5,7 @@ import logging
 from datetime import timedelta  #
 
 from odoo import api, fields, models  #
-from odoo.exceptions import AccessError  #
+from odoo.exceptions import UserError  #
 from odoo.tools.safe_eval import safe_eval  #
 
 _logger = logging.getLogger(__name__)  #
@@ -149,13 +149,44 @@ class HrPayrollWarning(models.Model):  #
                     return False
                 return bool(record.filtered_domain(domain))  #
             if self.warning_type == "python":  #
-                return bool(
-                    safe_eval(self.evaluation_code or "False", self._safe_eval_context(record))  #
+                code = self.evaluation_code or "False"  #
+                return bool(safe_eval(code, self._safe_eval_context(record)))  #
+        except (ValueError, SyntaxError, TypeError, ZeroDivisionError) as err:  #
+            message = str(err)  #
+            wrapped = message.split("(", 1)[0].strip() if "(" in message else ""  #
+            if wrapped in ("NameError", "AttributeError", "KeyError", "IndexError"):  #
+                raise  #
+            raise UserError(
+                self.env._(
+                    "Payroll warning '%(name)s' could not be evaluated: %(error)s",
+                    name=self.name,
+                    error=err,
                 )
-        except (ValueError, SyntaxError, AttributeError, TypeError, AccessError) as err:  #
-            _logger.debug("Payroll warning %s evaluation failed: %s", self.id, err)  #
-            return False
+            ) from err
         return False
+
+    @api.model
+    def _eval_untrusted_bank(self, record):  #
+        """R9: untrusted bank account on a contract in effect today."""
+        if not record:  #
+            return False
+        bank_accounts = getattr(record, "bank_account_ids", record.env["res.partner.bank"])  #
+        untrusted = any(  #
+            not getattr(account, "allow_out_payment", False) for account in bank_accounts  #
+        )
+        if not untrusted:  #
+            return False
+        domain = record.env["hr.version"]._get_contract_in_effect_today_domain()  #
+        return bool(record.version_ids.filtered_domain(domain))  #
+
+    def _get_current_attribute(self, record, name):  #
+        """R11: read a dynamic value (attribute or JSON column) safely."""
+        value = getattr(record, name, None)  #
+        if value is None and name in record._fields:  #
+            value = record[name]  #
+        if isinstance(value, dict):  #
+            return value  #
+        return value  #
 
     def _get_candidate_records(self, warning):  #
         warning_sudo = warning.sudo()
@@ -176,21 +207,32 @@ class HrPayrollWarning(models.Model):  #
                     warning.warning_domain or "[]",  #
                     warning._safe_eval_context(None),  #
                 )
-                if isinstance(parsed, list):
-                    domain += parsed
-            except (ValueError, SyntaxError):  #
-                return model.browse()
+            except (ValueError, SyntaxError) as err:  #
+                raise UserError(
+                    self.env._(
+                        "Payroll warning '%(name)s' could not be evaluated: %(error)s",
+                        name=warning.name,
+                        error=err,
+                    )
+                ) from err
+            if isinstance(parsed, list):
+                domain += parsed
         return model.search(domain, limit=500)  #
 
-    def _serialize_warning(self, warning, records):  #
+    def _serialize_warning(self, warning, records, block_payslips=False):  #
         self.ensure_one()
+        button_name = warning.button_name or ""  #
+        button_action_id = warning.button_action.id or False  #
+        if block_payslips:  #
+            button_name = ""  #
+            button_action_id = False  #
         return {
             "id": warning.id,
             "name": warning.name,
             "description": warning.description or "",  #
             "warning_color_class": warning.warning_color_class or "warning",  #
-            "button_name": warning.button_name or "",  #
-            "button_action_id": warning.button_action.id or False,  #
+            "button_name": button_name,  #
+            "button_action_id": button_action_id,  #
             "closing_on": warning.closing_on,  #
             "model": warning.model_name or "",  #
             "record_count": len(records),
@@ -243,7 +285,9 @@ class HrPayrollWarning(models.Model):  #
                 records = matched
             if warning.model_id and not records:  #
                 continue
-            cards.append(warning._serialize_warning(warning, records))  #
+            cards.append(  #
+                warning._serialize_warning(warning, records, block_payslips=block_payslips)  #
+            )  #
         return cards
 
     @api.model
@@ -334,6 +378,37 @@ class HrPayrollWarning(models.Model):  #
             ],
             "months": months,
         }
+
+    def action_adjust_payslip(self):  #
+        """Open the correction wizard without the paid-payslip option."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",  #
+            "name": self.env._("Adjust Payslips"),  #
+            "res_model": "hr.payslip.correction.wizard",  #
+            "view_mode": "form",
+            "target": "new",  #
+            "context": {"default_correct_paid_payslips": False},  #
+        }
+
+    def action_open_duplicate_payslips(self):  #
+        """Open the duplicated payslips matched by this warning."""
+        self.ensure_one()
+        records = self._get_matched_records()  #
+        return {
+            "type": "ir.actions.act_window",  #
+            "name": self.env._("Duplicate Payslips"),  #
+            "res_model": "hr.payslip",
+            "view_mode": "list,form",  #
+            "domain": [("id", "in", records.ids)],  #
+        }
+
+    def _get_matched_records(self):  #
+        self.ensure_one()
+        candidates = self._get_candidate_records(self)  #
+        if not candidates:  #
+            return self.env[self.model_id.model] if self.model_id else self.env["hr.payslip"]  #
+        return candidates.filtered(lambda record: self._matches_record(record))  #
 
     def action_snooze(self, snooze_date=None):  #
         """Hide the warning from the dashboard until the given date."""  #

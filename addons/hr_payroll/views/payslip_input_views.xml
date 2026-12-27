@@ -6,9 +6,10 @@
         <field eval="'hr.payslip.input.wizard'" name="model" />
         <field type="xml" name="arch">
             <form string="Create Payslip Inputs">
+                <field invisible="1" name="user_instructions" />
                 <field invisible="1" name="payslip_id" />
                 <group>
-                    <field options="{'no_create': True}" name="salary_rule_id" />
+                    <field options="{'no_create': True}" widget="salary_rule_picker" name="salary_rule_id" />
                     <field placeholder="Optional description" name="description" />
                     <field options="{'currency_field': 'currency_id'}" widget="monetary" name="amount" />
                     <field invisible="1" name="currency_id" />

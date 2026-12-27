@@ -82,7 +82,9 @@ class HrPayslipLine(models.Model):  #
     def _compute_total(self):
         for line in self:
             factor = line.rate if line.rate is not None else 100.0  #
-            line.total = line.amount * (line.quantity or 1.0) * factor / 100.0  #
+            total = line.amount * (line.quantity or 1.0) * factor / 100.0  #
+            currency = line.slip_id.currency_id if line.slip_id else False  #
+            line.total = currency.round(total) if currency else round(total, 2)  #
 
     @api.depends("total", "salary_rule_id", "salary_rule_id.appears_on_employee_cost_dashboard")  #
     def _compute_employer_cost(self):  #

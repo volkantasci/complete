@@ -52,8 +52,8 @@
         </div>
     </t>
     <t t-name="hr_payroll.PayslipTiles">
-        <div class="o_hr_payroll_tiles_grid">
-            <div class="o_hr_payroll_tile o_hr_payroll_worked_day_tile" t-as="tile" t-foreach="this.workedDays" t-key="tile.id">
+        <div class="o_hr_payroll_tiles_grid" t-att-class="{ 'o_hr_payroll_tiles_no_worked_days': !this.showWorkedDays }">
+            <div class="o_hr_payroll_tile o_hr_payroll_worked_day_tile" t-if="this.showWorkedDays" t-as="tile" t-foreach="this.workedDays" t-key="tile.id">
                 <span class="o_hr_payroll_tile_badge" t-out="tile.badge" />
                 <div class="o_hr_payroll_tile_body">
                     <div class="o_hr_payroll_tile_title" t-out="tile.name" />
@@ -63,7 +63,7 @@
                 </div>
                 <span class="o_hr_payroll_tile_amount" t-out="tile.amount" />
             </div>
-            <div class="o_hr_payroll_tile o_hr_payroll_input_tile" t-as="tile" t-foreach="this.inputs" t-key="tile.id">
+            <div class="o_hr_payroll_tile o_hr_payroll_input_tile" t-att-data-tooltip="this.instructionTooltip || None" t-as="tile" t-foreach="this.inputs" t-key="tile.id">
                 <span class="o_hr_payroll_tile_badge o_hr_payroll_tile_input_badge">
                     <i class="oi" data-icon="receipt_long" />
                 </span>
@@ -89,5 +89,17 @@
             </div>
             <iframe class="o_hr_payroll_pdf_iframe" t-att-src="this.pdfUrl" t-if="!this.state.collapsed" title="Payslip preview" />
         </div>
+    </t>
+    <t t-name="hr_payroll.SalaryRulePicker">
+        <div class="o_hr_payroll_salary_rule_picker">
+            <span class="o_hr_payroll_salary_rule_name" t-out="this.displayValue" />
+            <div class="o_hr_payroll_rule_instructions_lines" t-if="this.hasInstructions">
+                <span class="text-muted" t-out="this.plainInstructions" />
+            </div>
+            <i class="oi oi-fw oi-down" data-icon="expand_more" data-tooltip="Choose a salary rule" title="Choose a salary rule" />
+        </div>
+    </t>
+    <t t-name="hr_payroll.SalaryRuleInstructions">
+        <span class="o_hr_payroll_rule_instructions" t-if="this.plainText" t-att-data-tooltip="this.plainText" t-out="this.plainText" />
     </t>
 </templates>

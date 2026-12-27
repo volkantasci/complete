@@ -11,7 +11,7 @@
                     <field invisible="1" name="payslip_ids" />
                     <field name="export_format" />
                     <field name="effective_date" />
-                    <field name="include_unpaid" />
+                    <field name="include_unpaid" help="Also check and include not-yet-paid payslips in the payment report." />
                     <field invisible="not include_unpaid" readonly="1" widget="many2many_tags" name="unpaid_payslips" />
                     <field invisible="not payment_report_filename" readonly="1" name="payment_report_filename" />
                     <field filename="payment_report_filename" invisible="not payment_report" readonly="1" name="payment_report" />
@@ -32,6 +32,8 @@
             <form string="Correct Payslip">
                 <group>
                     <field name="correction_choice" />
+                    <field name="correct_paid_payslips" />
+                    <field readonly="1" name="payslip_count" />
                     <field invisible="payslip_ids" widget="many2many_tags" name="employee_ids" />
                     <field invisible="1" name="payslip_ids" />
                 </group>
@@ -147,4 +149,31 @@
         <field eval="'form'" name="view_mode" />
         <field eval="'new'" name="target" />
     </record>
+    <record model="ir.ui.view" id="hr_payroll_version_change_wizard_view_form">
+        <field eval="'hr.payroll.version.change.wizard.form'" name="name" />
+        <field eval="'hr.payroll.version.change.wizard'" name="model" />
+        <field type="xml" name="arch">
+            <form string="Change Contract Version">
+                <field invisible="1" name="version_id" />
+                <field invisible="1" name="employee_id" />
+                <group>
+                    <field name="date_mode" widget="radio" />
+                    <field invisible="date_mode != 'specific'" required="date_mode == 'specific'" name="date_version" />
+                    <field readonly="1" name="payslip_count" />
+                    <field readonly="1" name="warning_message" />
+                </group>
+                <footer>
+                    <button class="btn-primary" invisible="date_mode == 'specific' and not date_version" name="action_apply" string="Apply" type="object" />
+                    <button class="btn-secondary" name="action_discard" string="Discard" type="object" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_hr_payroll_version_change_wizard">
+        <field eval="'Change Contract Version'" name="name" />
+        <field eval="'hr.payroll.version.change.wizard'" name="res_model" />
+        <field eval="'form'" name="view_mode" />
+        <field eval="'new'" name="target" />
+    </record>
+
 </odoo>

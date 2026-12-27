@@ -35,6 +35,15 @@ class HrWorkEntryType(models.Model):  #
     )
     modified_by_user = fields.Boolean(default=False, readonly=True)  #
 
+    def action_reset_work_entry_type(self):  #
+        """R16: Payroll Manager only; reload work entry types from payroll data."""
+        self.env["hr.salary.rule"]._check_payroll_manager_only()  #
+        files = self.env["hr.payslip"]._get_data_files_to_update()  #
+        self.env["hr.payslip"]._reload_payroll_data_files(  #
+            [f for f in files if "work_entry_type_data" in f]  #
+        )  #
+        return True
+
     @api.depends("code", "category_ids", "category_ids.code")  #
     def _compute_is_extra_hours(self):  #
         for work_entry_type in self:

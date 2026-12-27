@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- R42: payslip list group-by quick filter and pay-run rename hook. -->
+    <t t-inherit="web.Breadcrumbs" t-inherit-mode="extension" t-name="hr_payroll.BreadcrumbsRename">
+        <xpath expr="//div[hasclass('o_last_breadcrumb_item')]" position="inside">
+            <t t-if="this.env.config.actionId and this.env.bus">
+                <button class="o_hr_payroll_payrun_rename btn btn-sm btn-link p-0 ms-1 d-none d-lg-inline" data-tooltip="Rename pay run" t-on-click="() =&gt; this.env.bus.trigger('PAYROLL_PAYRUN_RENAME_REQUEST')" type="button">
+                    <i class="oi" data-icon="edit" />
+                </button>
+            </t>
+        </xpath>
+    </t>
+</templates>

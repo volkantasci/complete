@@ -54,7 +54,25 @@ class HrSalaryRuleCategory(models.Model):  #
     premium_percentage_hourly_rate = fields.Float(  #
         string="Premium Percentage Of Hourly Rate", digits="Payroll Rate"  #
     )
+    premium_currency_id = fields.Many2one(  #
+        "res.currency",
+        compute="_compute_premium_currency_id",  #
+        string="Premium Currency",  #
+    )
     active = fields.Boolean(default=True)  #
+
+    @api.depends("country_id")  #
+    def _compute_premium_currency_id(self):  #
+        company = self.env.company  #
+        for category in self:  #
+            currency = False
+            if category.country_id:  #
+                company = self.env["res.company"].search(  #
+                    [("country_id", "=", category.country_id.id)], limit=1  #
+                ) or company  #
+            if company:  #
+                currency = company.currency_id  #
+            category.premium_currency_id = currency  #
 
     _code_active_uniq = models.UniqueIndex(  #
         "(code) WHERE (active IS TRUE)",  #

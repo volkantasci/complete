@@ -11,18 +11,71 @@ _logger = logging.getLogger(__name__)  #
 class HrPayslipActions(models.Model):  #
     _inherit = "hr.payslip"
 
-    def action_payslip_draft(self):  #
-        """Reset validated or cancelled payslips back to draft."""  #
-        for slip in self:
-            if slip.state == "paid":
+    def _check_officer_for_validated_payslips(self):  #
+        """Refuse non-officers when the selection contains validated/paid payslips."""
+        protected = self.filtered(lambda slip: slip.state in ("validated", "paid"))  #
+        if protected and not self.env.user.has_group("hr_payroll.group_hr_payroll_officer"):  #
+            raise UserError(
+                self.env._(
+                    "Validated or paid payslips can be cancelled, reset to draft or "  #
+                    "marked unpaid only by Payroll Officers."  #
+                )
+            )
+        return True
+
+    def _get_paid_slips(self):  #
+        return self.filtered(lambda slip: slip.state == "paid")  #
+
+    def _raise_paid_slips_error(self, paid_slips, cancel=False):  #
+        if not paid_slips:  #
+            return
+        if len(paid_slips) == 1:  #
+            if cancel:  #
                 raise UserError(
                     self.env._(
-                        "Payslip '%(name)s' is paid and must be set to unpaid first.",  #
-                        name=slip.display_name,
+                        "Payslip '%(name)s' is paid and cannot be cancelled directly.",  #
+                        name=paid_slips.display_name,
                     )
                 )
+            raise UserError(
+                self.env._(
+                    "Payslip '%(name)s' is paid and must be set to unpaid first.",  #
+                    name=paid_slips.display_name,
+                )
+            )
+        names = ", ".join(paid_slips.mapped("display_name"))  #
+        if cancel:  #
+            raise UserError(
+                self.env._(
+                    "Paid payslips cannot be cancelled directly. "  #
+                    "Mark them unpaid first: %(names)s",  #
+                    names=names,
+                )
+            )
+        raise UserError(
+            self.env._(
+                "Paid payslips must be set to unpaid first: %(names)s",  #
+                names=names,
+            )
+        )
+
+    def action_payslip_draft(self):  #
+        """Reset validated or cancelled payslips back to draft."""
+        self._check_officer_for_validated_payslips()  #
+        paid_slips = self._get_paid_slips()  #
+        self._raise_paid_slips_error(paid_slips)  #
+        for slip in self:  #
+            if slip.state == "draft":  #
+                continue
+            if slip.state == "paid":  #
+                slip._give_back_attachment_payments()  #
+            if slip.state == "validated":  #
+                # Cancel first so draft accounting entries are removed before reset.  #
+                slip.action_payslip_cancel()  #
             slip._release_covered_leaves()  #
             slip.write({"state": "draft", "done_date": False, "paid_date": False})  #
+            slip._sync_worked_days()  #
+            slip.compute_sheet()  #
         return True
 
     def _release_covered_leaves(self):  #
@@ -50,11 +103,11 @@ class HrPayslipActions(models.Model):  #
             ("date_to", ">=", self.date_from),  #
         ])
         problems = []
-        for warning in warnings:
+        for warning in warnings:  #
             if warning._matches_record(self):  #
                 problems.append((warning, self.display_name))  #
             elif warning.model_id and warning.model_id.model == "hr.leave":  #
-                for leave in leaves:
+                for leave in leaves:  #
                     if warning._matches_record(leave):  #
                         problems.append((warning, leave.display_name))  #
                         break
@@ -81,8 +134,8 @@ class HrPayslipActions(models.Model):  #
                     "Only users with Payroll Officer rights can validate payslips."  #
                 )
             )
-        for slip in self:
-            if slip.state != "draft":
+        for slip in self:  #
+            if slip.state != "draft":  #
                 continue
             slip._check_validation_warnings()  #
             slip.write({
@@ -105,31 +158,53 @@ class HrPayslipActions(models.Model):  #
         return self.action_payslip_done()  #
 
     def action_payslip_cancel(self):  #
-        for slip in self:
-            if slip.state == "paid":
-                raise UserError(
-                    self.env._(
-                        "Payslip '%(name)s' is paid and cannot be cancelled directly.",  #
-                        name=slip.display_name,
-                    )
-                )
+        self._check_officer_for_validated_payslips()  #
+        paid_slips = self._get_paid_slips()  #
+        self._raise_paid_slips_error(paid_slips, cancel=True)  #
+        for slip in self:  #
+            if slip.state == "paid":  #
+                slip._give_back_attachment_payments()  #
+            if slip.state == "cancel":  #
+                continue
             slip._release_covered_leaves()  #
             slip.write({"state": "cancel"})  #
             slip.message_post(body=self.env._("Payslip cancelled."))  #
         return True
 
+    def _record_attachment_payments(self):  #
+        """Record the adjustment payments withheld by these validated payslips."""
+        for slip in self:  #
+            if slip.state != "paid":  #
+                continue
+            Payment = self.env["hr.payslip.attachment.payment"]  #
+            for attachment in slip.salary_attachment_ids:  #
+                if Payment.search_count([  #
+                    ("payslip_id", "=", slip.id),
+                    ("attachment_id", "=", attachment.id),  #
+                ]):
+                    continue
+                lines = slip.input_line_ids.filtered(  #
+                    lambda line, att=attachment: line.salary_attachment_id == att  #
+                )
+                amount = sum(lines.mapped("amount"))  #
+                if amount > 0 and attachment.state == "1_open":  #
+                    attachment.record_payment(slip, amount)  #
+
     def action_payslip_paid(self):  #
-        for slip in self:
-            if slip.state != "validated":
+        for slip in self:  #
+            if slip.state != "validated":  #
                 continue
             slip.write({"state": "paid", "paid_date": fields.Date.context_today(slip)})  #
             slip.message_post(body=self.env._("Payslip marked as paid."))  #
+            slip._record_attachment_payments()  #
         return True
 
     def action_payslip_unpaid(self):  #
-        for slip in self:
-            if slip.state != "paid":
+        self._check_officer_for_validated_payslips()  #
+        for slip in self:  #
+            if slip.state != "paid":  #
                 continue
+            slip._give_back_attachment_payments()  #
             slip.write({"state": "validated", "paid_date": False})  #
             slip.message_post(body=self.env._("Payslip marked as unpaid."))  #
         return True
@@ -195,8 +270,59 @@ class HrPayslipActions(models.Model):  #
         }
 
     # ------------------------------------------------------------------  #
-    # PDF generation
+    # Off-cycle, PDF generation and corrections  #
     # ------------------------------------------------------------------  #
+
+    def action_send_to_off_cycle(self):  #
+        """Detach the selected payslips from their pay run (off-cycle)."""
+        paid_slips = self._get_paid_slips()  #
+        if paid_slips:  #
+            raise UserError(
+                self.env._(
+                    "Paid payslips cannot be sent off-cycle. Mark them unpaid first: %(names)s",  #
+                    names=", ".join(paid_slips.mapped("display_name")),
+                )
+            )
+        for slip in self:  #
+            if slip.payslip_run_id:  #
+                slip.write({"payslip_run_id": False})  #
+        action = {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Off-Cycle Payslips"),  #
+            "res_model": "hr.payslip",
+            "view_mode": "list,form",  #
+            "domain": [("id", "in", self.ids)],  #
+        }
+        if len(self) == 1:  #
+            action.update({"view_mode": "form", "res_id": self.id})  #
+        return action
+
+    def action_open_duplicates(self):  #
+        """Open the duplicate payslips sharing this payslip's period key."""
+        self.ensure_one()
+        duplicates = self._get_duplicate_payslips()  #
+        return {
+            "type": "ir.actions.act_window",  #
+            "name": self.env._("Duplicate Payslips"),  #
+            "res_model": "hr.payslip",
+            "view_mode": "list,form",  #
+            "domain": [("id", "in", duplicates.ids)],  #
+        }
+
+    def _get_duplicate_payslips(self):  #
+        """Duplicate key: version, structure, period start and period end only."""
+        self.ensure_one()
+        if not (self.version_id and self.struct_id and self.date_from and self.date_to):  #
+            return self.browse()  #
+        domain = [  #
+            ("id", "!=", self.id),  #
+            ("state", "!=", "cancel"),  #
+            ("version_id", "=", self.version_id.id),  #
+            ("struct_id", "=", self.struct_id.id),  #
+            ("date_from", "=", self.date_from),  #
+            ("date_to", "=", self.date_to),  #
+        ]
+        return self.search(domain)  #
 
     def action_print_payslip(self):  #
         self.ensure_one()
@@ -241,10 +367,11 @@ class HrPayslipActions(models.Model):  #
 
     @api.model
     def _cron_update_payroll_data(self):  #
-        """Periodic refresh of payroll version and warning data."""  #
+        """Periodic refresh of payroll version, warning and data-file state."""  #
         # Refresh computed issue flags on draft payslips of active employees.  #
         slips = self.search([("state", "=", "draft")], limit=500)  #
         slips._compute_wrong_data_flags()  #
+        self._run_payroll_data_update()  #
         return True
 
     def action_send_by_email(self):  #
@@ -252,7 +379,7 @@ class HrPayslipActions(models.Model):  #
         template = self.env.ref(
             "hr_payroll.mail_template_new_payslip", raise_if_not_found=False  #
         )
-        for slip in self:
+        for slip in self:  #
             if not template or not slip.employee_id.work_email:  #
                 raise UserError(
                     self.env._(
@@ -268,7 +395,7 @@ class HrPayslipActions(models.Model):  #
             "type": "ir.actions.act_window",  #
             "name": self.env._("Payslip Adjustments"),  #
             "res_model": "hr.salary.attachment",  #
-            "view_mode": "list,form",
+            "view_mode": "form",
             "domain": [("employee_id", "=", self.employee_id.id)],  #
             "context": {"default_employee_id": self.employee_id.id},  #
         }
@@ -286,3 +413,81 @@ class HrPayslipActions(models.Model):  #
                 ("date_to", ">=", self.date_from),  #
             ],
         }
+
+    def _has_new_salary_attachment(self):  #
+        """R11(b): open adjustment created after this payslip's reference date."""
+        self.ensure_one()
+        if not (self.employee_id and self.struct_id):  #
+            return False
+        reference = self.done_date or self.create_date  #
+        if not reference:  #
+            return False
+        rules = self.struct_id.rule_ids.filtered("input_usage_payslip")  #
+        if not rules:  #
+            rules = self.env["hr.salary.rule"].search([  #
+                ("struct_ids", "in", [self.struct_id.id]),  #
+                ("input_usage_payslip", "=", True),  #
+            ])  #
+        if not rules:  #
+            return False
+        domain = [  #
+            ("state", "=", "1_open"),  #
+            ("employee_id", "=", self.employee_id.id),  #
+            ("salary_rule_id", "in", rules.ids),  #
+            ("date_start", "<=", self.date_to or self.date_from),  #
+            "|",
+            ("date_estimated_end", "=", False),  #
+            ("date_estimated_end", ">", self.date_from),  #
+            "|",
+            ("date_end", "=", False),  #
+            ("date_end", ">", self.date_from),  #
+            ("create_date", ">", reference),  #
+        ]
+        if self.company_id:  #
+            domain.append(("company_id", "=", self.company_id.id))  #
+        return bool(self.env["hr.salary.attachment"].sudo().search_count(domain))  #
+
+    def _give_back_attachment_payments(self):  #
+        """R14: reverse adjustment payments when a paid payslip leaves paid."""
+        for slip in self:  #
+            if slip._has_newer_reversal_payslip():  #
+                continue
+            Payment = self.env["hr.payslip.attachment.payment"]  #
+            payments = Payment.search([("payslip_id", "=", slip.id)])  #
+            for payment in payments:  #
+                payment.attachment_id._reverse_payment(payment)  #
+            payments.unlink()  #
+            for attachment in slip.salary_attachment_ids:  #
+                other = attachment.payslip_ids.filtered(lambda s, sid=slip.id: s.id != sid)  #
+                if not other:  #
+                    attachment.write({"payslip_ids": [(3, slip.id)]})  #
+        return True
+
+    def _has_newer_reversal_payslip(self):  #
+        """True when a newer refund/correction for the same key already reversed payments."""
+        self.ensure_one()
+        if not (  #
+            self.employee_id and self.version_id and self.struct_id  #
+            and self.date_from and self.date_to  #
+        ):
+            return False
+        candidates = self.search([  #
+            ("id", "!=", self.id),  #
+            ("employee_id", "=", self.employee_id.id),  #
+            ("version_id", "=", self.version_id.id),  #
+            ("struct_id", "=", self.struct_id.id),  #
+            ("date_from", "=", self.date_from),  #
+            ("date_to", "=", self.date_to),  #
+        ])
+        for other in candidates:  #
+            is_reversal = (  #
+                other.is_refund_payslip  #
+                or other.is_correction_payslip  #
+                or other.origin_payslip_id == self  #
+            )
+            if not is_reversal:  #
+                continue
+            if other.create_date and self.create_date and other.create_date > self.create_date:  #
+                return True
+        return False
+

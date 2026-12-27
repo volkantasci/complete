@@ -1,7 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import api, fields, models  #
-from odoo.exceptions import ValidationError  #
+from odoo.exceptions import AccessError, UserError, ValidationError  #
 
 
 class HrSalaryRule(models.Model):  #
@@ -168,20 +168,66 @@ class HrSalaryRule(models.Model):  #
                         )
                     )
 
+    def _check_payroll_manager_only(self):
+        if not self.env.user.has_group("hr_payroll.group_hr_payroll_manager"):  #
+            raise AccessError(
+                self.env._(
+                    "Only payroll managers may perform this action."
+                )
+            )
+        return True
+
+    @api.model
+    def _name_search(self, name="", domain=None, operator="ilike", limit=100, order=None):  #
+        """R16: search salary rules by name or code."""
+        domain = list(domain or [])  #
+        if name:
+            domain = ["|", ("name", operator, name), ("code", operator, name)] + domain  #
+        return self._search(domain, limit=limit, order=order)  #
+
     def action_reset_rule(self):
-        """Restore the rule to its shipped default configuration."""  #
+        """R16: Payroll Manager only; reload the rule from payroll data files."""
+        self._check_payroll_manager_only()  #
+        return self._reload_from_data_files()  #
+
+    def _reload_from_data_files(self):
+        """Reload only the XML record of these rules and unarchive them."""
+        xml_ids = []
+        imd = self.env["ir.model.data"].sudo()  #
         for rule in self:
-            rule.write({
-                "modified_by_user": False,
-                "condition_select": "none",
-                "condition_python": False,
-                "condition_domain": False,
-                "amount_select": "fix",
-                "amount_fix": 0.0,
-                "amount_percentage": 0.0,
-                "amount_percentage_base": False,  #
-                "amount_python_compute": False,  #
-            })
+            row = imd.search([  #
+                ("model", "=", self._name),
+                ("res_id", "=", rule.id),  #
+                ("module", "=", "hr_payroll"),  #
+            ], limit=1)
+            if not row:  #
+                raise UserError(
+                    self.env._(
+                        "Salary rule '%(name)s' is not defined in the payroll data "
+                        "and cannot be reset.",
+                        name=rule.display_name,
+                    )
+                )
+            xml_ids.append(row.id)
+        if not xml_ids:  #
+            return True
+        data_files = self.env["hr.payslip"]._get_data_files_to_update()  #
+        for rule in self:  #
+            rule.write({"active": True})  #
+        reloaded = set()
+        for relative_path in data_files:  #
+            module_name, _sep, sub_path = relative_path.partition("/")  #
+            if module_name != "hr_payroll":  #
+                continue
+            path = self.env["hr.payslip"]._get_data_file_absolute_path(relative_path)  #
+            if not path:  #
+                continue
+            self.env["hr.payslip"]._reload_payroll_data_files([relative_path])  #
+            reloaded.add(relative_path)  #
+        if not reloaded:  #
+            self.env["hr.payslip"]._reload_payroll_data_files(  #
+                [f for f in data_files if f.startswith("hr_payroll/")]  #
+            )  #
         return True
 
     def unlink_salary_rule(self):

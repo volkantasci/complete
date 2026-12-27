@@ -8,7 +8,6 @@
     <menuitem groups="hr_payroll.group_hr_payroll_user" id="menu_hr_payroll_employees_root" name="Employees" parent="menu_hr_payroll_root" sequence="2" />
     <menuitem action="action_hr_payroll_employee" id="menu_hr_payroll_employees" name="Employees" parent="menu_hr_payroll_employees_root" sequence="10" />
     <menuitem action="action_hr_version_payroll" groups="base.group_no_one" id="menu_hr_payroll_employee_records" name="Employee Records" parent="menu_hr_payroll_employees_root" sequence="20" />
-    <menuitem action="action_hr_salary_attachment" id="menu_hr_payroll_salary_adjustments" name="Payslip Adjustments" parent="menu_hr_payroll_employees_root" sequence="30" />
     <menuitem action="action_hr_payroll_salary_increase" id="menu_hr_payroll_salary_increase" name="Salary Increase" parent="menu_hr_payroll_employees_root" sequence="40" />
 
     <menuitem action="hr_holidays_gantt.action_hr_payroll_time_off_gantt" groups="hr_payroll.group_hr_payroll_user" id="menu_hr_payroll_time_offs" name="Time Offs" parent="menu_hr_payroll_root" sequence="3" />
@@ -17,6 +16,7 @@
     <menuitem action="action_hr_payslip" id="menu_hr_payroll_payslips_list" name="Payslips" parent="menu_hr_payroll_payslips" sequence="10" />
     <menuitem action="action_hr_payslip_new_off_cycle" id="menu_hr_payroll_payslips_new_off_cycle" name="New Off-Cycle Payslip" parent="menu_hr_payroll_payslips" sequence="20" />
     <menuitem action="action_hr_payslip_run" id="menu_hr_payroll_payruns" name="Pay Runs" parent="menu_hr_payroll_payslips" sequence="30" />
+    <menuitem action="action_hr_salary_attachment" groups="hr_payroll.group_hr_payroll_user" id="menu_hr_payroll_salary_adjustments" name="Payslip Adjustments" parent="menu_hr_payroll_payslips" sequence="90" />
 
     <menuitem groups="hr_payroll.group_hr_payroll_user" id="menu_hr_payroll_report" name="Reporting" parent="menu_hr_payroll_root" sequence="5" />
     <menuitem id="menu_hr_payroll_reporting_payslip" name="Payslip" parent="menu_hr_payroll_report" sequence="10" />

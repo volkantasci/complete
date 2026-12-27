@@ -55,5 +55,86 @@
             <field eval="True" name="display_on_dashboard" />
             <field eval="True" name="display_on_model" />
         </record>
+        <record model="ir.actions.server" id="action_warning_update_payslip">
+            <field eval="'Update Payslip from Warning'" name="name" />
+            <field ref="model_hr_payslip" name="model_id" />
+            <field eval="'code'" name="state" />
+            <field eval="'action = records.action_adjust_payslip()'" name="code" />
+        </record>
+        <record model="ir.actions.server" id="action_warning_open_duplicates">
+            <field eval="'Open Duplicate Payslips'" name="name" />
+            <field ref="model_hr_payslip" name="model_id" />
+            <field eval="'code'" name="state" />
+            <field eval="'action = records[:1].action_open_duplicates()'" name="code" />
+        </record>
+        <record model="hr.payroll.warning" id="payroll_warning_employee_not_in_payrun">
+            <field eval="'Employee Not In Payrun'" name="name" />
+            <field eval="'This employee has a contract but is missing from the pay run of the period.'" name="description" />
+            <field eval="'python'" name="warning_type" />
+            <field ref="model_hr_version" name="model_id" />
+            <field eval="&quot;bool(record.employee_id and record.active and record.contract_date_start and record.company_id.id in env.companies.ids and not env['hr.payslip.run'].search([('company_id', '=', record.company_id.id), ('structure_id', '=', record.structure_id.id), ('date_start', '&lt;=', record.contract_date_start), ('date_end', '&gt;=', record.contract_date_start)], limit=1))&quot;" name="evaluation_code" />
+            <field eval="'assistant'" name="visible_to" />
+            <field eval="'warning'" name="warning_color_class" />
+            <field eval="'contract_start'" name="closing_on" />
+            <field eval="30" name="sequence" />
+            <field eval="False" name="display_on_dashboard" />
+            <field eval="True" name="display_on_model" />
+        </record>
+        <record model="hr.payroll.warning" id="payroll_warning_salary_attachment_created">
+            <field eval="'Salary Attachment Created'" name="name" />
+            <field eval="'A new salary adjustment was created after this payslip was validated; review the payslip.'" name="description" />
+            <field eval="'python'" name="warning_type" />
+            <field ref="model_hr_payslip" name="model_id" />
+            <field eval="&quot;bool(record.state == 'validated' and not record.is_refund_payslip and not record.is_refunded and not record.is_corrected and record._has_new_salary_attachment())&quot;" name="evaluation_code" />
+            <field eval="'officer'" name="visible_to" />
+            <field eval="'warning'" name="warning_color_class" />
+            <field eval="'next_payslip'" name="closing_on" />
+            <field eval="35" name="sequence" />
+            <field eval="False" name="display_on_dashboard" />
+            <field eval="True" name="display_on_model" />
+            <field eval="'Update Payslip'" name="button_name" />
+            <field ref="action_warning_update_payslip" name="button_action" />
+        </record>
+        <record model="hr.payroll.warning" id="payroll_warning_duplicate_payslips">
+            <field eval="'Duplicate Payslips'" name="name" />
+            <field eval="'Another payslip covers the same employee version, structure and period.'" name="description" />
+            <field eval="'python'" name="warning_type" />
+            <field ref="model_hr_payslip" name="model_id" />
+            <field eval="&quot;bool(record._get_duplicate_payslips())&quot;" name="evaluation_code" />
+            <field eval="'assistant'" name="visible_to" />
+            <field eval="'warning'" name="warning_color_class" />
+            <field eval="'next_payslip'" name="closing_on" />
+            <field eval="40" name="sequence" />
+            <field eval="False" name="display_on_dashboard" />
+            <field eval="True" name="display_on_model" />
+            <field eval="'View Duplicates'" name="button_name" />
+            <field ref="action_warning_open_duplicates" name="button_action" />
+        </record>
+        <record model="hr.payroll.warning" id="payroll_warning_period_mismatch_payrun">
+            <field eval="'Payslip period does not match payrun'" name="name" />
+            <field eval="'The payslip period or structure differs from its pay run.'" name="description" />
+            <field eval="'python'" name="warning_type" />
+            <field ref="model_hr_payslip" name="model_id" />
+            <field eval="&quot;bool(record.payslip_run_id and (record.date_from != record.payslip_run_id.date_start or record.date_to != record.payslip_run_id.date_end or record.struct_id != record.payslip_run_id.structure_id))&quot;" name="evaluation_code" />
+            <field eval="'assistant'" name="visible_to" />
+            <field eval="'warning'" name="warning_color_class" />
+            <field eval="'next_payslip'" name="closing_on" />
+            <field eval="45" name="sequence" />
+            <field eval="False" name="display_on_dashboard" />
+            <field eval="True" name="display_on_model" />
+        </record>
+        <record model="hr.payroll.warning" id="payroll_warning_untrusted_bank_account">
+            <field eval="'Untrusted Bank Account'" name="name" />
+            <field eval="'The employee has a bank account that is not trusted for payroll payments.'" name="description" />
+            <field eval="'python'" name="warning_type" />
+            <field ref="model_hr_employee" name="model_id" />
+            <field eval="&quot;env['hr.payroll.warning']._eval_untrusted_bank(record)&quot;" name="evaluation_code" />
+            <field eval="'officer'" name="visible_to" />
+            <field eval="'warning'" name="warning_color_class" />
+            <field eval="'today'" name="closing_on" />
+            <field eval="50" name="sequence" />
+            <field eval="True" name="display_on_dashboard" />
+            <field eval="True" name="display_on_model" />
+        </record>
     </data>
 </odoo>

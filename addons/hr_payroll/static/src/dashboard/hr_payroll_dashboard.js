@@ -55,6 +55,10 @@ export class HrPayrollDashboard extends Component {  // payroll
     }
 
     openWarning(warning) {
+        if (warning.button_action_id) {  // payroll
+            this.action.doAction(warning.button_action_id);  // payroll
+            return;  // payroll
+        }
         if (!warning.records || !warning.records.length) {  // payroll
             return;
         }
@@ -66,6 +70,32 @@ export class HrPayrollDashboard extends Component {  // payroll
             view_mode: "form",
             target: "current",
         });
+    }
+
+    async resetRecords(warning) {
+        if (!warning.records || !warning.records.length) {
+            return;
+        }
+        const record = warning.records[0];
+        let model = record.model;
+        let method = "action_reset_rule";
+        if (model === "hr.rule.parameter") {
+            method = "action_reset_rule_parameter";
+        } else if (model === "hr.work.entry.type") {
+            method = "action_reset_work_entry_type";
+        }
+        await this.orm.call(model, method, [warning.records.map((r) => r.id)]);
+        await this.loadDashboard();
+    }
+
+    canResetWarning(warning) {
+        return (
+            warning.records &&
+            warning.records.length &&
+            ["hr.salary.rule", "hr.rule.parameter", "hr.work.entry.type"].includes(
+                warning.records[0].model
+            )
+        );
     }
 
     async openPayrun(payrunId) {

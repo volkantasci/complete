@@ -79,21 +79,44 @@ class HrRuleParameter(models.Model):  #
             return None
         return versions[0].parameter_value  #
 
+    def _get_parameter_cache_key(self, code, date=None):  #
+        """R17: cache key by code, date, allowed companies and superuser flag."""
+        user = self.env.user
+        companies = tuple(sorted(self.env.companies.ids))  #
+        is_superuser = bool(self.env.su or user._is_superuser())  #
+        return (code, date or False, companies, is_superuser)  #
+
+    def _get_country_filter_domain(self):  #
+        """Country filter for parameter values: user company countries or global."""
+        if self.env.su or self.env.user._is_superuser():  #
+            return []
+        countries = self.env.companies.mapped("country_id").ids  #
+        return ["|", ("country_id", "=", False), ("country_id", "in", countries)]  #
+
+    def _find_parameter_value(self, code, date=None):  #
+        """Read the effective parameter value with elevated access and country filter."""
+        Value = self.env["hr.rule.parameter.value"].sudo()  #
+        target_date = date or fields.Date.context_today(self)  #
+        domain = [("code", "=", code), ("date_from", "<=", target_date)]  #
+        domain += self._get_country_filter_domain()  #
+        return Value.search(domain, order="date_from desc, id desc", limit=1)  #
+
     def _get_parameter_from_code(self, code, date=None, raise_if_missing=True):  #
-        """Resolve a parameter code to its effective-dated Python literal value."""  #
-        cache_key = (code, date or False)  #
+        """Resolve a parameter code to its effective-dated Python literal value."""
+        cache_key = self._get_parameter_cache_key(code, date)  #
         if cache_key in _PARAMETER_CACHE:  #
             return _PARAMETER_CACHE[cache_key]  #
         parameter = self.with_context(active_test=False).search([("code", "=", code)], limit=1)  #
-        if not parameter:
-            if raise_if_missing:
+        if not parameter:  #
+            if raise_if_missing:  #
                 raise ValidationError(
                     self.env._("Unknown rule parameter code '%(code)s'.", code=code)  #
                 )
             return None
-        raw = parameter._get_current_version_value(date)  #
-        if raw is None:
-            if raise_if_missing:
+        value_record = self._find_parameter_value(code, date)  #
+        raw = value_record.parameter_value if value_record else None  #
+        if raw is None:  #
+            if raise_if_missing:  #
                 raise ValidationError(
                     self.env._(
                         "Rule parameter '%(code)s' has no value effective on %(date)s.",  #
@@ -102,11 +125,11 @@ class HrRuleParameter(models.Model):  #
                     )
                 )
             return None
-        try:
-            value = ast.literal_eval(raw)
+        try:  #
+            value = ast.literal_eval(raw)  #
         except (ValueError, SyntaxError) as err:  #
             _logger.warning("Rule parameter %s holds an invalid Python literal.", code)  #
-            if raise_if_missing:
+            if raise_if_missing:  #
                 raise ValidationError(
                     self.env._(
                         "Rule parameter '%(code)s' does not hold a valid Python literal value.",  #
@@ -116,10 +139,13 @@ class HrRuleParameter(models.Model):  #
             return None
         _PARAMETER_CACHE[cache_key] = value  #
         return value
-
     def action_reset_rule_parameter(self):  #
-        for parameter in self:
-            parameter.write({"modified_by_user": False})  #
+        """Payroll Manager only: force the country payroll data reload."""
+        if not self.env.user.has_group("hr_payroll.group_hr_payroll_manager"):  #
+            self.env["hr.salary.rule"]._check_payroll_manager_only()  #
+        self.env["hr.payslip"].with_context(  #
+            hr_payroll_force_data_reload=True  #
+        )._run_payroll_data_update(force=True)  #
         return True
 
     def action_open_salary_rules(self):  #

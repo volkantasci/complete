@@ -18,6 +18,14 @@ class HrPayslipCorrectionWizard(models.TransientModel):  #
         required=True,
         string="Correction Type",
     )
+    correct_paid_payslips = fields.Boolean(  #
+        string="Include Paid Payslips", default=True  #
+    )
+    payslip_count = fields.Integer(compute="_compute_payslip_count", string="Affected Payslips")  #
+
+    def _compute_payslip_count(self):  #
+        for wizard in self:  #
+            wizard.payslip_count = len(wizard._get_affected_payslips())  #
 
     def _get_affected_payslips(self):  #
         self.ensure_one()
@@ -27,7 +35,22 @@ class HrPayslipCorrectionWizard(models.TransientModel):  #
                 ("employee_id", "in", self.employee_ids.ids),  #
                 ("state", "in", ("validated", "paid")),  #
             ])
-        return slips
+        if not self.correct_paid_payslips:  #
+            slips = slips.filtered(lambda slip: slip.state != "paid")  #
+        return slips  #
+
+    def action_adjust_payslip(self):  #
+        """Open this wizard without the paid-payslip option (A22)."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",  #
+            "name": self.env._("Adjust Payslips"),  #
+            "res_model": self._name,
+            "view_mode": "form",
+            "target": "new",  #
+            "res_id": self.id,  #
+            "context": {"default_correct_paid_payslips": False},  #
+        }
 
     def action_revert_payslips(self):  #
         refunds = self.env["hr.payslip"]  #
