@@ -38,7 +38,7 @@ class TestFieldServiceBarcodes(TransactionCase):
             }
         )
 
-    def _create_slot(self):
+    def _create_slot(self, state="3_in_progress"):
         start = datetime.combine(datetime.utcnow().date(), datetime.min.time()) + timedelta(
             days=1, hours=11
         )
@@ -51,7 +51,8 @@ class TestFieldServiceBarcodes(TransactionCase):
                 "company_id": self.company.id,
             }
         )
-        slot.write({"state": "3_in_progress"})
+        if state != "1_draft":
+            slot.write({"state": state})
         return slot
 
     def _create_customer(self, name="Harborview Annex"):
@@ -76,15 +77,30 @@ class TestFieldServiceBarcodes(TransactionCase):
         self.assertIn("NO-SUCH-BARCODE", res["params"]["message"])
 
     def test_a9_draft_slot_not_editable(self):
-        slot = self._create_slot()
-        slot.write({"state": "1_draft"})
-        res = slot.with_user(
-            self.env.ref("base.user_demo")
-            if self.env.ref("base.user_demo", raise_if_not_found=False)
-            else self.env.user
-        ).action_fsm_add_product_from_barcode("FSM-FILTER-001")
-        # As an internal user without manager rights the draft shift is not editable
-        self.assertIn(res.get("type"), ("ir.actions.client", None))
+        slot = self._create_slot(state="1_draft")
+        viewer = self.env["res.users"].create(
+            {
+                "name": "FSM Barcode Viewer",
+                "login": "fsm_barcode_viewer",
+                "company_id": self.company.id,
+                "company_ids": [(6, 0, [self.company.id])],
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.env.ref("base.group_user").id,
+                            self.env.ref("planning.group_planning_user").id,
+                        ],
+                    )
+                ],
+            }
+        )
+        res = slot.with_user(viewer).action_fsm_add_product_from_barcode("FSM-FILTER-001")
+        # A non-manager cannot scan materials into a draft shift.
+        self.assertEqual(res.get("type"), "ir.actions.client")
+        self.assertIn("cannot be modified", res["params"]["message"])
+        self.assertFalse(slot._get_fsm_material_lines())
 
     # ------------------------------------------------------------------
     # R32 / A26 — barcode scanning coverage in the field-service catalog

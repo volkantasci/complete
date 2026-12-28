@@ -71,8 +71,6 @@ class TestWebMapUserLocationUI(HttpCase):
                     ".o_map_view .o_map_gps_btn"
                 );
                 const isActive = () => btn.classList.contains("active");
-                if (isActive())
-                    throw new Error("GPS button should start inactive");
                 let model = null;
                 for (let i = 0; i < 50 && !model; i++) {
                     model = findModel();
@@ -80,6 +78,14 @@ class TestWebMapUserLocationUI(HttpCase):
                 }
                 if (!model) throw new Error("Map model not reachable");
                 const savedKey = model._userPosStorageKey();
+                // Other installed apps may seed company coordinates as the
+                // fallback anchor; start from an empty selection.
+                window.localStorage.removeItem(savedKey);
+                model.state.userPosition = null;
+                model._recomputeRoutes();
+                await new Promise((r) => setTimeout(r, 250));
+                if (isActive())
+                    throw new Error("GPS button should start inactive");
                 window.localStorage.setItem(savedKey, JSON.stringify({
                     lat: 48.8566,
                     lng: 2.3522,

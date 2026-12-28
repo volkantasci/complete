@@ -263,13 +263,15 @@ class TestPlanningPrintAndAccessDelta(TransactionCase):
                 "allocated_percentage": 75.0,
             }
         )
-        slot.write({"allocated_hours": 30.0})
+        # 6h over the 9h span stays partial under both the baseline and the
+        # field-service in-schedule-break allocation percentage (R14).
+        slot.write({"allocated_hours": 6.0})
         title = self.env["planning.slot"]._print_planning_get_slot_title(
             slot, ["resource_ids"]
         )
         self.assertIn("09:00 AM", title)
         self.assertIn("06:00 PM", title)
-        self.assertIn("(30h)", title)
+        self.assertIn("(6h)", title)
         self.assertIn("George Harris", title)
         role_title = self.env["planning.slot"]._print_planning_get_slot_title(
             slot, ["role_id"]

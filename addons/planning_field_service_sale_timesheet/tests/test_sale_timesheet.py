@@ -706,3 +706,85 @@ class TestFieldServiceSaleTimesheetPortal(HttpCase):  # F1 portal HTML/PDF test
         self.assertTrue(
             resp_pdf.content.startswith(b"%PDF-") or b"Field Service Report" in resp_pdf.content
         )
+
+    def test_a20_rating_sent_only_after_portal_sign_when_report_available(self):
+        base_user = self.env.ref("base.group_user")
+        rating_group = self.env.ref("planning.group_field_service_allow_customer_ratings")
+        report_group = self.env.ref("planning.group_field_service_allow_customer_report")
+        base_user.sudo().write(
+            {"implied_ids": [(4, rating_group.id), (4, report_group.id)]}
+        )
+        template = self.env.ref("planning_field_service.mail_template_rating_request")
+        self.env["ir.config_parameter"].sudo().set_str(
+            "planning_field_service.rating_shift_request_mail_template_id", str(template.id)
+        )
+        customer = self.env["res.partner"].create(
+            {"name": "Portal Rating Customer", "email": "portal.rating@example.com"}
+        )
+        work_partner = self.env["res.partner"].create(
+            {"name": "Portal Rating Work Contact"}
+        )
+        tech_user = self.env["res.users"].create(
+            {
+                "name": "Portal Rating Tech",
+                "login": "portal_rating_tech",
+                "company_id": self.env.company.id,
+                "company_ids": [Command.set([self.env.company.id])],
+                "group_ids": [
+                    Command.set(
+                        [
+                            base_user.id,
+                            self.env.ref("planning.group_planning_user").id,
+                        ]
+                    )
+                ],
+            }
+        )
+        employee = self.env["hr.employee"].create(
+            {
+                "name": "Portal Rating Employee",
+                "user_id": tech_user.id,
+                "company_id": self.env.company.id,
+            }
+        )
+        employee.work_contact_id = work_partner
+        role = self.env.ref(
+            "planning_field_service_sale_timesheet.field_service_technician_role"
+        )
+        start = fields.Datetime.now().replace(microsecond=0) - timedelta(hours=2)
+        slot = self.env["planning.slot"].create(
+            {
+                "name": "Portal Rating Job",
+                "partner_id": customer.id,
+                "role_id": role.id,
+                "start_datetime": start,
+                "end_datetime": start + timedelta(hours=2),
+                "allocated_hours": 2.0,
+                "state": "3_in_progress",
+                "company_id": self.env.company.id,
+                "resource_ids": [Command.set([employee.resource_id.id])],
+            }
+        )
+        slot.action_complete()
+        self.assertEqual(slot.state, "4_completed")
+        self.assertTrue(slot.sale_order_id)
+        self.assertTrue(slot._can_sign_report())
+        Rating = self.env["rating.rating"].sudo()
+        rating_domain = [("res_model", "=", "planning.slot"), ("res_id", "=", slot.id)]
+        self.assertFalse(Rating.search(rating_domain))
+        token = slot._portal_ensure_token()
+        payload = {
+            "intervention_id": slot.id,
+            "name": "Portal Rating Signer",
+            "signature": "cG5n",
+            "access_token": token,
+        }
+        signed = self.make_jsonrpc_request(f"/my/field-service/{slot.id}/sign", payload)
+        self.assertTrue(signed.get("success"), signed)
+        ratings = Rating.search(rating_domain)
+        self.assertEqual(len(ratings), 1)
+        self.assertEqual(ratings.rated_partner_id, work_partner)
+        self.assertEqual(ratings.partner_id, customer)
+        again = self.make_jsonrpc_request(f"/my/field-service/{slot.id}/sign", payload)
+        self.assertTrue(again.get("error"))
+        self.assertEqual(Rating.search_count(rating_domain), 1)

@@ -489,6 +489,13 @@ class TestFieldServiceDeltaBackend(TransactionCase):
 
     def test_a20_rating_partner_and_single_request(self):
         self.env.ref("base.group_user").write({"implied_ids": [(4, self.group_rating.id)]})
+        # The sale-timesheet bridge enables customer reports for internal users;
+        # remove that implication so the completed intervention has no report
+        # available for signature (A20 first case).
+        if self.group_report in self.env.ref("base.group_user").implied_ids:
+            self.env.ref("base.group_user").write(
+                {"implied_ids": [(3, self.group_report.id)]}
+            )
         template = self.env.ref("planning_field_service.mail_template_rating_request")
         self.env["ir.config_parameter"].sudo().set_str(
             "planning_field_service.rating_shift_request_mail_template_id", str(template.id)

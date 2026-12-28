@@ -147,11 +147,13 @@
                     <button class="btn-primary" data-hotkey="q" groups="planning.group_planning_manager" invisible="not can_edit" special="save" string="Save"/>
                     <button class="btn-primary" groups="planning.group_planning_manager" invisible="not can_edit or state != '1_draft' or not start_datetime or not end_datetime" name="action_send" string="Publish" type="object"/>
                     <button class="btn-secondary" data-hotkey="x" groups="planning.group_planning_manager" invisible="not can_edit" special="cancel" string="Discard"/>
-                    <button class="btn-primary" invisible="can_edit or state != '2_published' or is_past or (resource_ids and not request_to_switch) or is_user_switching or not is_users_role" name="action_self_assign" string="Take Shift" type="object"/>
-                    <button class="btn-secondary" invisible="can_edit or state != '2_published' or is_past or (resource_ids and not request_to_switch) or is_user_switching or is_users_role" name="action_self_assign" string="Take Shift" type="object"/>
-                    <button class="btn-secondary" invisible="can_edit or state != '2_published' or is_past or allow_self_unassign or is_user_switching or not is_assigned_to_user" name="action_switch_shift" string="Request Replacement" type="object"/>
-                    <button class="btn-secondary" invisible="can_edit or not is_user_switching" name="action_cancel_switch" string="Cancel Request" type="object"/>
-                    <button class="btn-secondary" invisible="can_edit or state != '2_published' or is_past or not allow_self_unassign or is_unassign_deadline_passed or not is_assigned_to_user" name="action_self_unassign" string="Remove Myself" type="object"/>
+                    <button class="btn-primary" data-hotkey="q" groups="planning.group_planning_user,!planning.group_planning_manager" invisible="not can_edit" special="save" string="Save"/>
+                    <button class="btn-secondary" data-hotkey="x" groups="planning.group_planning_user,!planning.group_planning_manager" invisible="not can_edit" special="cancel" string="Discard"/>
+                    <button class="btn-primary" groups="!planning.group_planning_manager" invisible="state != '2_published' or is_past or (resource_ids and not request_to_switch) or is_user_switching or not is_users_role" name="action_self_assign" string="Take Shift" type="object"/>
+                    <button class="btn-secondary" groups="!planning.group_planning_manager" invisible="state != '2_published' or is_past or (resource_ids and not request_to_switch) or is_user_switching or is_users_role" name="action_self_assign" string="Take Shift" type="object"/>
+                    <button class="btn-secondary" groups="!planning.group_planning_manager" invisible="state != '2_published' or is_past or allow_self_unassign or is_user_switching or not is_assigned_to_user" name="action_switch_shift" string="Request Replacement" type="object"/>
+                    <button class="btn-secondary" groups="!planning.group_planning_manager" invisible="not is_user_switching" name="action_cancel_switch" string="Cancel Request" type="object"/>
+                    <button class="btn-secondary" groups="!planning.group_planning_manager" invisible="state != '2_published' or is_past or not allow_self_unassign or is_unassign_deadline_passed or not is_assigned_to_user" name="action_self_unassign" string="Remove Myself" type="object"/>
                 </footer>
             </xpath>
         </field>
