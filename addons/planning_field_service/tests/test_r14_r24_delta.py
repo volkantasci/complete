@@ -639,6 +639,15 @@ class TestFieldServiceDeltaPortal(HttpCase):
         self.assertIn("o_fsm_portal_sign_close_landscape", content)
         self.assertIn("field_service_sign_form", content)
         self.assertIn("o_fsm_portal_sign_action", content)
+        # R20/A18: the rendered form must carry concrete sign URL/token values,
+        # never literal QWeb placeholders in the inline script.
+        self.assertNotIn("{{ intervention.id }}", content)
+        self.assertNotIn("{{ access_token }}", content)
+        self.assertNotIn("%7B%7B", content)
+        self.assertIn(
+            f'data-sign-url="/my/field-service/{slot.id}/sign"', content
+        )
+        self.assertIn(f'data-access-token="{token}"', content)
         frontend_paths = self.env["ir.asset"].sudo()._get_asset_paths(
             "web.assets_frontend", {}
         )
@@ -650,4 +659,65 @@ class TestFieldServiceDeltaPortal(HttpCase):
         )
         self.assertFalse(
             any("field_service_portal.css" in str(p) for p in backend_paths)
+        )
+
+        # Execute the modal submit in a live browser and capture the fetch call:
+        # it must target the concrete /sign URL with the rendered access token.
+        script = """
+(async () => {
+    const waitFor = async (sel, ms = 15000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const el = document.querySelector(sel);
+            if (el) return el;
+            await new Promise((r) => setTimeout(r, 100));
+        }
+        throw new Error("Timed out waiting for " + sel);
+    };
+    const btn = await waitFor(".o_fsm_portal_sign_action");
+    btn.click();
+    await waitFor("#o_fsm_sign_report_modal.show");
+    const form = document.getElementById("field_service_sign_form");
+    form.querySelector("input[name=signer_name]").value = "Live Signer";
+    let captured = null;
+    const originalFetch = window.fetch;
+    window.fetch = function (url, options) {
+        captured = {
+            url: String(url),
+            body: options && options.body ? String(options.body) : "",
+        };
+        return Promise.resolve(
+            new Response(JSON.stringify({ result: { error: "stubbed" } }), {
+                status: 200,
+                headers: { "Content-Type": "application/json" },
+            })
+        );
+    };
+    try {
+        form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        for (let i = 0; i < 50 && !captured; i++) {
+            await new Promise((r) => setTimeout(r, 100));
+        }
+    } finally {
+        window.fetch = originalFetch;
+    }
+    if (!captured) throw new Error("Sign form did not call fetch");
+    if (!captured.url.startsWith("/my/field-service/") || !captured.url.endsWith("/sign"))
+        throw new Error("Bad sign URL: " + captured.url);
+    if (captured.url.includes("{{") || captured.url.includes("%7B%7B"))
+        throw new Error("Literal QWeb placeholder in sign URL: " + captured.url);
+    const payload = JSON.parse(captured.body);
+    if (!payload.params || payload.params.access_token !== form.dataset.accessToken)
+        throw new Error("Access token mismatch in sign payload");
+    if (payload.params.name !== "Live Signer")
+        throw new Error("Signer name missing in sign payload");
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/my/field-service/{slot.id}?access_token={token}",
+            script,
+            "",
+            login="fs_delta_portal_user",
+            timeout=120,
         )

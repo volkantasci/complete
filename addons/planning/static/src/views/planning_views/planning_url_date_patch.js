@@ -32,7 +32,14 @@ export function getPlanningUrlDateDomain() {
 patch(RelationalModel.prototype, {
     setup(params, services) {
         super.setup(params, services);
-        this.urlDateDomain = params.state?.urlDateDomain || getPlanningUrlDateDomain();
+        // R11 scopes Planning's non-Gantt views only; every other backend model
+        // must ignore planning's date_start/date_end URL parameters.
+        if (params.config?.resModel === "planning.slot") {
+            this.urlDateDomain =
+                params.state?.urlDateDomain || getPlanningUrlDateDomain();
+        } else {
+            this.urlDateDomain = null;
+        }
     },
 
     async load(params = {}) {
@@ -57,7 +64,11 @@ patch(RelationalModel.prototype, {
 patch(CalendarModel.prototype, {
     setup(params, services) {
         super.setup(params, services);
-        this.urlDateDomain = params.urlDateDomain || getPlanningUrlDateDomain();
+        if (params.resModel === "planning.slot") {
+            this.urlDateDomain = params.urlDateDomain || getPlanningUrlDateDomain();
+        } else {
+            this.urlDateDomain = null;
+        }
     },
 
     getBaseDomain() {

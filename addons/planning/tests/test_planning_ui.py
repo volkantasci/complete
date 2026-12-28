@@ -723,3 +723,33 @@ class TestPlanningUI(HttpCase):
         remaining = self.env["planning.slot"].search([("name", "=", "Recurring Standup")])
         self.assertEqual(len(remaining), 0)
 
+    def test_07_url_date_scoping_gated_to_planning(self):
+        """R11: date_start/date_end in the URL must not scope non-planning lists."""
+        code = (
+            WAIT_HELPER_JS
+            + """
+(async () => {
+    await waitFor(() => document.querySelector(".o_list_view"), "partner list");
+    await waitFor(
+        () => document.querySelector(".o_data_row") || document.querySelector(".o_view_nocontent"),
+        "partner rows"
+    );
+    if (document.querySelector(".o_error_dialog")) {
+        throw new Error("Non-planning list opened an error dialog");
+    }
+    const text = document.body.textContent || "";
+    if (text.includes("Invalid field") || text.includes("Oops")) {
+        throw new Error(
+            "Non-planning list applied the planning date domain: " + text.slice(0, 300)
+        );
+    }
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        )
+        self.browser_js(
+            "/odoo/action-base.action_partner_form?date_start=2026-01-01&date_end=2026-01-31",
+            code,
+            login="admin",
+            timeout=120,
+        )

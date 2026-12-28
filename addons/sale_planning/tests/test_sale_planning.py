@@ -165,6 +165,47 @@ class TestSalePlanningScheduling(TestSalePlanningBase):
         self.assertEqual(open_slot.resource_ids, employee.resource_id)
 
 
+    def test_auto_plan_without_hr_rights_company_filter(self):
+        """R33/A27: non-HR Auto Plan candidate lookup is company-scoped."""
+        company_a = self.env.company
+        company_b = self.env["res.company"].create({"name": "Sale Planning B"})
+        employee_a = self.env["hr.employee"].create(
+            {"name": "Non HR Planner A", "company_id": company_a.id}
+        )
+        employee_b = self.env["hr.employee"].create(
+            {"name": "Other Company Employee B", "company_id": company_b.id}
+        )
+        for employee in employee_a | employee_b:
+            employee.resource_id.role_ids = [(4, self.role.id)]
+        manager = self.env["res.users"].create(
+            {
+                "name": "Planning Manager Without HR",
+                "login": "planning_mgr_no_hr_f4",
+                "company_id": company_a.id,
+                "company_ids": [(6, 0, [company_a.id, company_b.id])],
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.env.ref("base.group_user").id,
+                            self.env.ref("planning.group_planning_manager").id,
+                        ],
+                    )
+                ],
+            }
+        )
+        self.assertFalse(manager.has_group("hr.group_hr_user"))
+        order = self._create_order(qty=8.0)
+        order.action_confirm()
+        open_slot = self._create_dated_shift(order.order_line, hours=8)
+        result = self.env["planning.slot"].with_user(manager).auto_plan_ids([])
+        self.assertIn(open_slot.id, result["assigned_ids"])
+        open_slot.invalidate_recordset()
+        self.assertEqual(open_slot.resource_ids, employee_a.resource_id)
+        self.assertNotIn(employee_b.resource_id, open_slot.resource_ids)
+
+
 @tagged("post_install", "-at_install")
 class TestSalePlanningCancellation(TestSalePlanningBase):
     """A15: cancellation cleanup & the cancelled-order auto-plan block."""
