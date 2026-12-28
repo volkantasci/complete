@@ -9,19 +9,19 @@
                 <span t-out="this.linkLabel"/>
             </span>
             <t t-set-slot="content">
-                <DropdownItem onSelected="this.onOpen">
+                <DropdownItem onSelected="() => this.onOpen()">
                     <i class="oi me-2" data-icon="open_in_new"/>
                     Open
                 </DropdownItem>
-                <DropdownItem onSelected="this.onCopy">
+                <DropdownItem onSelected="() => this.onCopy()">
                     <i class="oi me-2" data-icon="content_copy"/>
                     Copy
                 </DropdownItem>
-                <DropdownItem t-if="!this.props.readonly" onSelected="this.onEdit">
+                <DropdownItem t-if="!this.props.readonly" onSelected="() => this.onEdit()">
                     <i class="oi me-2" data-icon="edit"/>
                     Edit
                 </DropdownItem>
-                <DropdownItem t-if="!this.props.readonly" class="'text-danger'" onSelected="this.onRemove">
+                <DropdownItem t-if="!this.props.readonly" class="'text-danger'" onSelected="() => this.onRemove()">
                     <i class="oi me-2" data-icon="delete"/>
                     Remove
                 </DropdownItem>

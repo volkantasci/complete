@@ -65,10 +65,10 @@ export class DocumentsPreviewViewer extends Component {
     }
 
     get pdfViewerUrl() {
-        const rawUrl = encodeURIComponent(
-            `/documents/content/${this.props.doc.access_token}`
-        );
-        return `/web/static/lib/pdfjs/web/viewer.html?file=${rawUrl}`;
+        // Let the browser render the original PDF natively: PDF.js' viewer
+        // lacks the bundled CMaps/standard fonts needed for Arabic and
+        // non-embedded-font documents, which produced garbled previews.
+        return this.contentUrl;
     }
 
     get contentUrl() {

@@ -1,5 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+# ruff: noqa: E501
 
 import json
 
@@ -269,3 +270,235 @@ class TestKnowledgeHttpAndPortal(HttpCase):
         self.assertEqual(res_resolve.status_code, 303)
         thread.invalidate_recordset()
         self.assertTrue(thread.is_resolved)
+
+    def test_embedded_view_create_edit_remove_actions(self):
+        """Embedded list views must open New/record forms, rename and remove without errors."""
+        Article = self.env["knowledge.article"]
+        parent = Article.create(
+            {
+                "name": "Objects Playbook",
+                "internal_permission": "write",
+                "body": "<h1>Objects Playbook</h1>",
+            }
+        )
+        Article.create(
+            {
+                "name": "Seed Item",
+                "parent_id": parent.id,
+                "is_article_item": True,
+                "internal_permission": "write",
+            }
+        )
+        item_list_view = self.env.ref("knowledge.knowledge_article_item_view_list")
+        props = {
+            "viewProps": {
+                "resModel": "knowledge.article",
+                "viewType": "list",
+                "viewId": item_list_view.id,
+                "domain": [
+                    ["parent_id", "=", parent.id],
+                    ["is_article_item", "=", True],
+                ],
+                "context": {
+                    "active_id": parent.id,
+                    "default_parent_id": parent.id,
+                    "default_is_article_item": True,
+                },
+            }
+        }
+        embedded = (
+            "<div data-embedded='view' data-embedded-props='"
+            + json.dumps(props)
+            + "'></div>"
+        )
+        parent.write({"body": f"<h1>Objects Playbook</h1>{embedded}"})
+
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 20000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    const bodyText = () => document.body.textContent || "";
+    await waitFor(
+        () => document.querySelector(".o_knowledge_behavior_type_embedded_view .o_list_view"),
+        "embedded list view"
+    );
+    await waitFor(() => document.querySelector(".o_data_row"), "embedded list row");
+    if (bodyText().includes("Invalid field") || document.querySelector(".o_error_dialog")) {
+        throw new Error("Embedded view opened with an error");
+    }
+
+    // New button opens the item form dialog; closing it reloads the embedded view.
+    document.querySelector(".o_list_button_add").click();
+    const newModal = await waitFor(
+        () => document.querySelector(".modal-content .o_form_view"),
+        "embedded list New dialog"
+    );
+    if (!newModal) throw new Error("New dialog did not open");
+    const newCancel = document.querySelector(".modal-footer .btn-secondary");
+    if (newCancel) newCancel.click();
+    await waitFor(() => !document.querySelector(".modal-content"), "New dialog closed");
+
+    // Clicking a row opens its form dialog (selectRecord callback).
+    const rowCell = document.querySelector('.o_data_row td[name="display_name"]') || document.querySelector(".o_data_row td");
+    rowCell.click();
+    await waitFor(() => document.querySelector(".modal-content .o_form_view"), "row form dialog");
+    const rowCancel = document.querySelector(".modal-footer .btn-secondary");
+    if (rowCancel) rowCancel.click();
+    await waitFor(() => !document.querySelector(".modal-content"), "row dialog closed");
+
+    // Three-dot Edit (rename) and Remove actions must work (bound handlers).
+    const headerBtn = document.querySelector(".o_knowledge_embedded_view_header button");
+    headerBtn.click();
+    let menu = await waitFor(
+        () => document.querySelector(".o-dropdown--menu .o-dropdown-item, .o-dropdown--menu .dropdown-item"),
+        "embedded view actions menu"
+    );
+    const menuItem = (label) =>
+        [...document.querySelectorAll(".o-dropdown--menu .o-dropdown-item, .o-dropdown--menu .dropdown-item")]
+            .find((el) => el.textContent.trim().includes(label));
+    menuItem("Edit").click();
+    const renameInput = await waitFor(
+        () => document.querySelector(".o_knowledge_embedded_view_header input"),
+        "embedded view rename input"
+    );
+    renameInput.value = "Renamed Objects";
+    renameInput.dispatchEvent(new Event("input", { bubbles: true }));
+    renameInput.dispatchEvent(new Event("blur", { bubbles: true }));
+    await waitFor(
+        () => (document.querySelector(".o_knowledge_embedded_view_title")?.textContent || "").includes("Renamed Objects"),
+        "embedded view renamed title"
+    );
+
+    document.querySelector(".o_knowledge_embedded_view_header button").click();
+    await waitFor(
+        () => document.querySelector(".o-dropdown--menu .o-dropdown-item, .o-dropdown--menu .dropdown-item"),
+        "embedded view actions menu again"
+    );
+    menuItem("Remove").click();
+    await waitFor(
+        () => !document.querySelector(".o_knowledge_behavior_type_embedded_view"),
+        "embedded view removed"
+    );
+    if (bodyText().includes("TypeError") || document.querySelector(".o_error_dialog")) {
+        throw new Error("Embedded view actions raised an error");
+    }
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/odoo/action-knowledge.knowledge_article_action_form/{parent.id}",
+            code,
+            login="admin",
+            timeout=120,
+        )
+
+    def test_embedded_kanban_new_and_open(self):
+        """Embedded kanban New/card actions must open forms without errors."""
+        Article = self.env["knowledge.article"]
+        parent = Article.create(
+            {
+                "name": "Kanban Objects Playbook",
+                "internal_permission": "write",
+                "body": "<h1>Kanban Objects Playbook</h1>",
+            }
+        )
+        Article.create(
+            {
+                "name": "Kanban Seed Item",
+                "parent_id": parent.id,
+                "is_article_item": True,
+                "internal_permission": "write",
+            }
+        )
+        kanban_view = self.env.ref("knowledge.knowledge_article_item_view_kanban")
+        props = {
+            "viewProps": {
+                "resModel": "knowledge.article",
+                "viewType": "kanban",
+                "viewId": kanban_view.id,
+                "domain": [
+                    ["parent_id", "=", parent.id],
+                    ["is_article_item", "=", True],
+                ],
+                "context": {
+                    "active_id": parent.id,
+                    "default_parent_id": parent.id,
+                    "default_is_article_item": True,
+                },
+            }
+        }
+        embedded = (
+            "<div data-embedded='view' data-embedded-props='"
+            + json.dumps(props)
+            + "'></div>"
+        )
+        parent.write({"body": f"<h1>Kanban Objects Playbook</h1>{embedded}"})
+
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 20000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    await waitFor(
+        () => document.querySelector(".o_knowledge_behavior_type_embedded_view .o_kanban_view"),
+        "embedded kanban view"
+    );
+    await waitFor(() => document.querySelector(".o_knowledge_behavior_type_embedded_view .o_kanban_record"), "embedded kanban card");
+
+    // New either opens the quick-create form or the model form dialog.
+    const newBtn = document.querySelector(".o_knowledge_behavior_type_embedded_view .o-kanban-button-new, .o_knowledge_behavior_type_embedded_view .o_kanban_button_new");
+    if (!newBtn) throw new Error("Missing embedded kanban New button");
+    newBtn.click();
+    await waitFor(
+        () =>
+            document.querySelector(".modal-content .o_form_view") ||
+            document.querySelector(".o_knowledge_behavior_type_embedded_view .o_kanban_quick_create") ||
+            document.querySelector(".o_quick_create"),
+        "kanban New form/quick create"
+    );
+    // Close quick create if present, else cancel modal.
+    const quick = document.querySelector(".o_kanban_quick_create, .o_quick_create");
+    if (quick) {
+        const cancel = quick.querySelector("button.o_kanban_quick_create_cancel, button.btn-secondary");
+        if (cancel) cancel.click();
+    } else {
+        const cancel = document.querySelector(".modal-footer .btn-secondary");
+        if (cancel) cancel.click();
+    }
+    await waitFor(
+        () => !document.querySelector(".modal-content") && !document.querySelector(".o_kanban_quick_create, .o_quick_create"),
+        "kanban New closed"
+    );
+
+    // Clicking a card opens the record form dialog (selectRecord callback).
+    const card = document.querySelector(".o_knowledge_behavior_type_embedded_view .o_kanban_record");
+    card.click();
+    await waitFor(() => document.querySelector(".modal-content .o_form_view"), "kanban card form dialog");
+    const rowCancel = document.querySelector(".modal-footer .btn-secondary");
+    if (rowCancel) rowCancel.click();
+    await waitFor(() => !document.querySelector(".modal-content"), "kanban card dialog closed");
+    if (document.body.textContent.includes("TypeError") || document.querySelector(".o_error_dialog")) {
+        throw new Error("Embedded kanban raised an error");
+    }
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/odoo/action-knowledge.knowledge_article_action_form/{parent.id}",
+            code,
+            login="admin",
+            timeout=120,
+        )

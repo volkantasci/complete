@@ -1,9 +1,39 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+# ruff: noqa: E501
 import base64
+import io
 
 from odoo.addons.sign.models.sign_pdf_utils import generate_sample_contract_pdf
 from odoo.tests import HttpCase, tagged
+
+
+def generate_arabic_cmap_pdf():
+    """1-page PDF with Arabic (embedded Unicode font) and a CID/CMap font."""
+    from reportlab.lib.pagesizes import letter
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.pdfgen import canvas as rl_canvas
+
+    pdfmetrics.registerFont(
+        TTFont("DejaVuSans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+    )
+    pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
+    buf = io.BytesIO()
+    canv = rl_canvas.Canvas(buf, pagesize=letter)
+    w, h = letter
+    canv.setFont("DejaVuSans", 18)
+    canv.drawString(64, h - 72, "عقد خدمات Agreement")
+    canv.setFont("DejaVuSans", 11)
+    canv.drawString(64, h - 110, "Arabic text with an embedded Unicode font.")
+    canv.setFont("STSong-Light", 16)
+    canv.drawString(64, h - 160, "合同服务协议")
+    canv.setFont("Helvetica", 11)
+    canv.drawString(64, h - 200, "English standard font text.")
+    canv.showPage()
+    canv.save()
+    return buf.getvalue()
 
 WAIT_HELPER_JS = """
 const waitFor = (fn, label, ms = 18000) =>
@@ -688,3 +718,74 @@ class TestSignUI(HttpCase):
         self.browser_js(del_url, js_decline, login=None, timeout=90)
         portal_req.invalidate_recordset(["state"])
         self.assertEqual(portal_req.state, "canceled")
+
+    def test_chrome_arabic_and_cmap_pdf_renders(self):
+        """Arabic and CID/CMap PDFs must render in the Sign PDF.js canvas."""
+        pdf_b64 = base64.b64encode(generate_arabic_cmap_pdf()).decode("ascii")
+        role = self.env["sign.item.role"].create({"name": "Arabic Signer", "change_authorized": True})
+        t_name = self.env.ref("sign.sign_item_type_name")
+        t_sig = self.env.ref("sign.sign_item_type_signature")
+        tpl = (
+            self.env["sign.template"]
+            .with_user(self.env.ref("base.user_admin"))
+            .create_from_attachment_data(
+                [{"name": "Arabic CMap Contract.pdf", "datas": pdf_b64}],
+                active=True,
+                name="Arabic CMap Contract",
+            )
+        )
+        template = self.env["sign.template"].browse(tpl["id"])
+        doc = template.document_ids[0]
+        self.env["sign.item"].create(
+            [
+                {
+                    "document_id": doc.id,
+                    "type_id": t_name.id,
+                    "responsible_id": role.id,
+                    "page": 1,
+                    "posX": 0.12,
+                    "posY": 0.25,
+                    "width": 0.28,
+                    "height": 0.03,
+                    "name": "Signer Name",
+                },
+                {
+                    "document_id": doc.id,
+                    "type_id": t_sig.id,
+                    "responsible_id": role.id,
+                    "page": 1,
+                    "posX": 0.12,
+                    "posY": 0.45,
+                    "width": 0.30,
+                    "height": 0.07,
+                    "name": "Signature",
+                },
+            ]
+        )
+        partner = self.env["res.partner"].create(
+            {"name": "Arabic Signer Partner", "email": "arabic.signer@example.test"}
+        )
+        req = self.env["sign.request"].create(
+            {
+                "template_id": template.id,
+                "reference": "Arabic CMap Request",
+                "request_item_ids": [(0, 0, {"role_id": role.id, "partner_id": partner.id})],
+            }
+        )
+        signer = req.request_item_ids[0]
+        public_url = f"/sign/document/{req.id}/{signer.access_token}"
+        js = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitForPaintedPdfCanvas("Painted Arabic/CMap PDF.js canvas");
+            const err = document.querySelector(".o_sign_pdf_error");
+            if (err) {{
+                throw new Error("PDF viewer reported an error: " + err.textContent);
+            }}
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(public_url, js, login=None, timeout=90)

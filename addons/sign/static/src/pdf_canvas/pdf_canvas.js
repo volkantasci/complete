@@ -122,7 +122,17 @@ export class SignPdfCanvas extends Component {
         this.state.error = "";
         try {
             const pdfjsLib = await ensurePdfJs();
-            const loadingTask = pdfjsLib.getDocument(url);
+            // Supply the PDF.js resource directories explicitly: without
+            // CMaps and standard font data Arabic/CID and non-embedded-font
+            // PDFs render scrambled (or fail to open) in the canvas viewer.
+            const loadingTask = pdfjsLib.getDocument({
+                url,
+                cMapUrl: "/web/static/lib/pdfjs/web/cmaps/",
+                cMapPacked: true,
+                standardFontDataUrl: "/web/static/lib/pdfjs/web/standard_fonts/",
+                wasmUrl: "/web/static/lib/pdfjs/web/wasm/",
+                useSystemFonts: true,
+            });
             this.pdfDoc = await loadingTask.promise;
             this.state.numPages = this.pdfDoc.numPages || 1;
             this.state.currentPage = 1;
