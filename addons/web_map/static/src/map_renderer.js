@@ -184,6 +184,10 @@ export class CompleteMapRenderer extends Component {
         };
     }
 
+    get userPositionActive() {
+        return Boolean(this.modelState.userPosition);
+    }
+
     get projectedRoutes() {
         const vp = this._vpParams();
         return (this.modelState.routes || []).map((route) => {
@@ -709,6 +713,27 @@ export class CompleteMapRenderer extends Component {
 
     async onUseBrowserLocation() {
         const ok = await this.props.model.activateBrowserGps();
+        if (ok) {
+            this.state.addressEditing = false;
+            this._syncAddressFromModel();
+            this._hasFittedOnce = false;
+            this._maybeFitPins();
+        }
+    }
+
+    async onToggleUserLocation() {
+        if (this.modelState.userPosition) {
+            this.props.model.setManualUserPosition(null);
+            this._syncAddressFromModel();
+            this._hasFittedOnce = false;
+            this._maybeFitPins();
+            return;
+        }
+        let ok = await this.props.model.activateBrowserGps();
+        if (!ok) {
+            await this.props.model._resolveUserAnchor();
+            ok = Boolean(this.modelState.userPosition);
+        }
         if (ok) {
             this.state.addressEditing = false;
             this._syncAddressFromModel();

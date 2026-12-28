@@ -30,6 +30,9 @@
         "views/portal_templates.xml",
     ],
     "assets": {
+        "web.assets_frontend": [
+            "planning_field_service/static/src/css/field_service_portal.css",
+        ],
         "web.assets_backend": [
             "planning_field_service/static/src/scss/field_service.scss",
             "planning_field_service/static/src/views/fields/field_service_status_bar/field_service_status_bar.xml",

@@ -318,6 +318,11 @@
             background-color: var(--o-map-row-hover);
             color: var(--o-map-teal);
         }
+
+        &.active {
+            background-color: var(--o-map-row-hover);
+            color: var(--o-map-teal);
+        }
     }
 
     .o_map_autocomplete_menu {

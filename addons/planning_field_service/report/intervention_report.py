@@ -11,6 +11,7 @@ class FieldServiceInterventionReport(models.AbstractModel):
     @api.model
     def _get_report_values(self, docids, data=None):
         data = dict(data or {})
+        self.env["planning.slot"].browse(docids).check_access("read")
         slots = self.env["planning.slot"].sudo().browse(docids).exists()
         report_group = self.env.ref(
             "planning.group_field_service_hide_price", raise_if_not_found=False

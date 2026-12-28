@@ -133,10 +133,11 @@
                 <button
                     t-if="!this.state.addressEditing"
                     type="button"
-                    class="o_map_gps_btn"
+                    t-att-class="{'o_map_gps_btn': true, 'active': this.userPositionActive}"
                     title="Use your location"
                     aria-label="Use your location"
-                    t-on-click="this.onUseBrowserLocation"
+                    t-att-aria-pressed="this.userPositionActive ? 'true' : 'false'"
+                    t-on-click="this.onToggleUserLocation"
                 >
                     <i class="oi" data-icon="my_location"/>
                 </button>
@@ -444,10 +445,11 @@
                         <button
                             t-if="!this.state.addressEditing"
                             type="button"
-                            class="o_map_gps_btn"
+                            t-att-class="{'o_map_gps_btn': true, 'active': this.userPositionActive}"
                             title="Use your location"
                             aria-label="Use your location"
-                            t-on-click="this.onUseBrowserLocation"
+                            t-att-aria-pressed="this.userPositionActive ? 'true' : 'false'"
+                            t-on-click="this.onToggleUserLocation"
                         >
                             <i class="oi" data-icon="my_location"/>
                         </button>

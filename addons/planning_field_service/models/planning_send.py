@@ -7,4 +7,14 @@ class FieldServicePlanningSend(models.TransientModel):
     _inherit = "planning.send"
 
     def action_send(self):
-        return super().action_send()
+        draft_with_customer = self.slot_ids.filtered(
+            lambda s: s.state == "1_draft" and s.partner_id
+        )
+        res = super(
+            FieldServicePlanningSend,
+            self.with_context(field_service_skip_confirmation=True),
+        ).action_send()
+        published = draft_with_customer.filtered(lambda s: s.state == "2_published")
+        if published:
+            published.sudo()._send_intervention_scheduled()
+        return res
