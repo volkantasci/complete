@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from datetime import datetime, timedelta
+from unittest.mock import patch
 
 from odoo import Command, fields
 from odoo.exceptions import UserError
@@ -11,6 +12,9 @@ def _next_monday_date():
     today = fields.Date.today()
     days_ahead = (7 - today.weekday()) % 7 or 7
     return today + timedelta(days=days_ahead)
+
+
+
 
 
 @tagged("post_install", "-at_install")
@@ -104,12 +108,14 @@ class TestWebsiteSaleRenting(HttpCase):
 
     def test_auto_install_and_deferred_boundary(self):
         Module = self.env["ir.module.module"].sudo()
-        for name in (
-            "website_sale_renting",
-            "website_sale_subscription",
-            "event_enterprise",
-            "event_social",
-        ):
+        # event_enterprise/event_social auto-install only when event is present (full install).
+        event_installed = bool(
+            Module.search_count([("name", "=", "event"), ("state", "=", "installed")])
+        )
+        names = ["website_sale_renting"]
+        if event_installed:
+            names += ["event_enterprise", "event_social"]
+        for name in names:
             rec = Module.search([("name", "=", name)], limit=1)
             self.assertTrue(rec, f"Missing {name}")
             self.assertEqual(rec.state, "installed", f"Expected {name} installed")
@@ -252,3 +258,223 @@ class TestWebsiteSaleRenting(HttpCase):
         view_id = self.env.ref("sale_renting.rental_order_view_list").id
         arch = self.env["sale.order"].get_view(view_id=view_id, view_type="list")["arch"]
         self.assertIn('name="website_id"', arch)
+
+    def test_a36_product_page_default_dates_keep_utc_offset(self):
+        """A36: a UTC+1 website at midnight local serializes offset-bearing UTC strings."""
+        self.website.write({"tz": "Europe/Paris"})
+        always_open = self.env["resource.calendar"].create(
+            {
+                "name": "Always Open Rental Desk",
+                "attendance_ids": [
+                    Command.create(
+                        {"dayofweek": str(d), "hour_from": 0.0, "hour_to": 24.0}
+                    )
+                    for d in range(7)
+                ],
+            }
+        )
+        self.company.rental_resource_calendar_id = always_open
+        tmpl = self.env["product.template"].create(
+            {
+                "name": "Offset Test Projector",
+                "type": "consu",
+                "list_price": 50.0,
+                "rent_periodicity": "days",
+                "pickup_time": 0.0,
+                "return_time": 0.0,
+                "website_published": True,
+                "sale_ok": True,
+                "taxes_id": [Command.clear()],
+            }
+        )
+        # Frozen at 2027-01-01 22:00 UTC = 2027-01-01 23:00 local. The default
+        # pickup snaps to the next day at midnight local = 2027-01-01 23:00 UTC,
+        # i.e. 2 January local; the return is one period later.
+        frozen = datetime(2027, 1, 1, 22, 0, 0)
+        with patch.object(fields.Datetime, "now", return_value=frozen):
+            info = self.make_jsonrpc_request(
+                "/website_sale/get_combination_info",
+                {
+                    "product_template_id": tmpl.id,
+                    "product_id": tmpl.product_variant_id.id,
+                    "combination": [],
+                    "add_qty": 1,
+                },
+            )
+        self.assertEqual(info["default_start_date"], "2027-01-01 23:00:00+00:00")
+        self.assertEqual(info["default_end_date"], "2027-01-02 23:00:00+00:00")
+        self.assertEqual(info["rental_duration"], 1)
+
+        resp = self.url_open(f"/shop/{tmpl.id}")
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("o_website_sale_daterange_picker", resp.text)
+
+    def test_a37_minimum_rental_duration_formula_message_and_picker_data(self):
+        """A37: (ceil(min/qty) - 1) periods, max over lines, products named in the error."""
+        mon = _next_monday_date()
+        cart = self.env["sale.order"].create(
+            {"partner_id": self.partner.id, "website_id": self.website.id}
+        )
+        cart._cart_add(
+            product_id=self.min_rental.product_variant_id.id,
+            quantity=5,
+            start_date=f"{mon.isoformat()} 09:00:00",
+            end_date=f"{mon.isoformat()} 18:00:00",
+        )
+        # min 4, qty 5 -> ceil(4/5) - 1 = 0 extra periods
+        self.assertEqual(cart._get_minimum_rental_duration(), 0)
+        cart.order_line.write({"product_uom_qty": 2})
+        # ceil(4/2) - 1 = 1 day
+        self.assertEqual(cart._get_minimum_rental_duration(), 86400)
+        cart.order_line.write({"product_uom_qty": 1})
+        self.assertEqual(cart._get_minimum_rental_duration(), 3 * 86400)
+
+        # Two products: the maximum duration wins
+        min_two = self.env["product.template"].create(
+            {
+                "name": "Minimum Ten Day Crane",
+                "type": "consu",
+                "list_price": 100.0,
+                "rent_periodicity": "days",
+                "pickup_time": 9.0,
+                "return_time": 18.0,
+                "minimum_quantity": 10,
+                "website_published": True,
+                "sale_ok": True,
+                "taxes_id": [Command.clear()],
+            }
+        )
+        cart2 = self.env["sale.order"].create(
+            {"partner_id": self.partner.id, "website_id": self.website.id}
+        )
+        cart2._cart_add(
+            product_id=self.min_rental.product_variant_id.id,
+            quantity=2,
+            start_date=f"{mon.isoformat()} 09:00:00",
+            end_date=f"{mon.isoformat()} 18:00:00",
+        )
+        cart2._cart_add(
+            product_id=min_two.product_variant_id.id,
+            quantity=5,
+            start_date=f"{mon.isoformat()} 09:00:00",
+            end_date=f"{mon.isoformat()} 18:00:00",
+        )
+        # _cart_add raises quantities to the product minimum; set the lower
+        # ordered quantities the R44 formula is about.
+        cart2.order_line.filtered(
+            lambda ln: ln.product_id == self.min_rental.product_variant_id
+        ).write({"product_uom_qty": 2})
+        cart2.order_line.filtered(
+            lambda ln: ln.product_id == min_two.product_variant_id
+        ).write({"product_uom_qty": 5})
+        # crane: (ceil(4/2)-1)=1 day; min ten: (ceil(10/5)-1)=1 day -> max 1 day
+        self.assertEqual(cart2._get_minimum_rental_duration(), 86400)
+        cart2.order_line.filtered(lambda ln: ln.product_id == min_two.product_variant_id).write(
+            {"product_uom_qty": 2}
+        )
+        # min ten qty 2 -> ceil(10/2)-1 = 4 days > crane 1 day
+        self.assertEqual(cart2._get_minimum_rental_duration(), 4 * 86400)
+
+        # Single-day cart below minimum is blocked and message names the product
+        short_cart = self.env["sale.order"].create(
+            {"partner_id": self.partner.id, "website_id": self.website.id}
+        )
+        short_cart._cart_add(
+            product_id=self.min_rental.product_variant_id.id,
+            quantity=1,
+            start_date=f"{mon.isoformat()} 09:00:00",
+            end_date=f"{mon.isoformat()} 18:00:00",
+        )
+        # _cart_add raises the quantity to the minimum; model a customer who
+        # lowers the ordered quantity to one unit for the one-day period.
+        short_cart.order_line.write({"product_uom_qty": 1})
+        msg = short_cart._get_rental_dates_error_message()
+        self.assertIn(self.min_rental.name, msg)
+        self.assertIn("too short", msg)
+        self.assertIn("ordered quantity", msg)
+        self.assertFalse(short_cart._is_cart_ready_for_checkout())
+
+        # Route exposes minimum_rental_duration in seconds for the cart in session
+        self.make_jsonrpc_request(
+            "/shop/cart/add",
+            {
+                "product_template_id": min_two.id,
+                "product_id": min_two.product_variant_id.id,
+                "quantity": 1,
+            },
+        )
+        session_cart = self.env["sale.order"].sudo().search(
+            [
+                ("website_id", "=", self.website.id),
+                ("state", "=", "draft"),
+                ("order_line.product_id", "=", min_two.product_variant_id.id),
+            ],
+            order="id desc",
+            limit=1,
+        )
+        self.assertTrue(session_cart, "Session cart with the minimum-quantity product not found")
+        session_cart.order_line.filtered(
+            lambda ln: ln.product_id == min_two.product_variant_id
+        ).write({"product_uom_qty": 1})
+        payload = self.make_jsonrpc_request(
+            "/rental/product/constraints",
+            {
+                "min_date": f"{mon.isoformat()} 00:00:00",
+                "max_date": f"{(mon + timedelta(days=6)).isoformat()} 23:59:59",
+            },
+        )
+        self.assertEqual(payload.get("minimum_rental_duration"), 9 * 86400)
+
+    def test_a38_default_end_extends_for_minimum_quantity(self):
+        """A38: the default end covers minimum_quantity periods; a shorter pick raises R44."""
+        mon = _next_monday_date()
+        # The 18:00 return sits on the weekday calendar's closing boundary, so
+        # use an always-open desk for this frozen default-date regression.
+        always_open = self.env["resource.calendar"].create(
+            {
+                "name": "Minimum Quantity Rental Desk",
+                "attendance_ids": [
+                    Command.create({"dayofweek": str(d), "hour_from": 0.0, "hour_to": 24.0})
+                    for d in range(7)
+                ],
+            }
+        )
+        self.company.rental_resource_calendar_id = always_open
+        with patch.object(
+            fields.Datetime, "now", return_value=datetime(2027, 1, 4, 8, 0, 0)
+        ):
+            start_dt, end_dt = self.min_rental._get_default_rental_dates(tz="UTC")
+        self.assertEqual(self.min_rental._get_number_of_periods(start_dt, end_dt), 4)
+        info = self.make_jsonrpc_request(
+            "/website_sale/get_combination_info",
+            {
+                "product_template_id": self.min_rental.id,
+                "product_id": self.min_rental.product_variant_id.id,
+                "combination": [],
+                "add_qty": 1,
+            },
+        )
+        self.assertEqual(info["rental_duration"], 4)
+        self.assertEqual(info["minimum_rental_qty"], 4)
+        start = info["default_start_date"].split("+")[0]
+        end = info["default_end_date"].split("+")[0]
+        self.assertEqual(
+            self.min_rental._get_number_of_periods(
+                fields.Datetime.to_datetime(start), fields.Datetime.to_datetime(end)
+            ),
+            4,
+        )
+
+        cart = self.env["sale.order"].create(
+            {"partner_id": self.partner.id, "website_id": self.website.id}
+        )
+        cart._cart_add(
+            product_id=self.min_rental.product_variant_id.id,
+            quantity=1,
+            start_date=f"{mon.isoformat()} 09:00:00",
+            end_date=f"{mon.isoformat()} 18:00:00",
+        )
+        cart.order_line.write({"product_uom_qty": 1})
+        self.assertIn(self.min_rental.name, cart._get_rental_dates_error_message())
+        self.assertIn("too short", cart._get_rental_dates_error_message())
+

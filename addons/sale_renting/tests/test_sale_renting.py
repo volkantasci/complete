@@ -402,6 +402,132 @@ class TestSaleRenting(TransactionCase):
         )
         self.assertEqual(extra.get("price_info"), "/ 3 Days")
 
+    def test_a33_rented_qty_secondary_unit_signed_and_unrounded(self):
+        """A33: qty_in_rent converts secondary-line units without rounding, signed."""
+        unit = self.env["uom.uom"].create(
+            {
+                "name": "Lens Kit Third",
+                "relative_uom_id": self.camera.uom_id.id,
+                "relative_factor": 0.3333,
+            }
+        )
+        self.camera_tmpl.write({"uom_ids": [Command.link(unit.id)]})
+        now = fields.Datetime.now().replace(microsecond=0)
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "pricelist_id": self.pricelist.id,
+                "rental_start_date": now + timedelta(days=1),
+                "rental_return_date": now + timedelta(days=3),
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": self.camera.id,
+                            "product_uom_qty": 2.0,
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "product_id": self.camera.id,
+                            "product_uom_qty": 2.0,
+                            "product_uom_id": unit.id,
+                        }
+                    ),
+                ],
+            }
+        )
+        order.action_confirm()
+        line_main, line_secondary = order.order_line[0], order.order_line[1]
+        line_main.write({"qty_delivered": 2.0, "qty_returned": 0.5})
+        line_secondary.write({"qty_delivered": 2.0, "qty_returned": 0.0})
+        self.camera.invalidate_recordset(["qty_in_rent"])
+        # (2.0 - 0.5) + (2.0 * 0.3333) = 2.1666; not rounded to 2.17 or 2
+        self.assertAlmostEqual(self.camera.qty_in_rent, 1.5 + 0.6666, places=6)
+        # The converted quantity is not rounded to 2.17 before being added.
+        self.assertNotEqual(self.camera.qty_in_rent, 2.17)
+
+        # Returned beyond delivered reduces the total below zero instead of clamping
+        line_main.write({"qty_delivered": 1.0, "qty_returned": 4.0})
+        line_secondary.write({"qty_delivered": 0.0, "qty_returned": 0.0})
+        self.camera.invalidate_recordset(["qty_in_rent"])
+        self.assertAlmostEqual(self.camera.qty_in_rent, -3.0, places=6)
+        self.camera_tmpl.invalidate_recordset(["qty_in_rent"])
+        self.assertAlmostEqual(self.camera_tmpl.qty_in_rent, -3.0, places=6)
+
+    def test_a34_rental_duration_note_only_on_rentable_lines(self):
+        """A34: non-rentable line on a rental order gets no duration note."""
+        order = self._make_rental_order(
+            datetime(2026, 12, 1, 9, 0, 0),
+            datetime(2026, 12, 3, 18, 0, 0),
+            qty=1.0,
+            extra_lines=[Command.create({"product_id": self.waiver.id, "product_uom_qty": 1.0})],
+        )
+        cam_line = order.order_line.filtered(lambda row: row.product_id == self.camera)
+        waiver_line = order.order_line.filtered(lambda row: row.product_id == self.waiver)
+        self.assertIn("3 Days", cam_line.name)
+        self.assertNotIn("Days", waiver_line.name)
+        waiver_line.write({"name": "Waiver"})
+        self.assertNotIn(
+            "Days", waiver_line._get_sale_order_line_multiline_description_sale()
+        )
+
+        plain = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [
+                    Command.create({"product_id": self.waiver.id, "product_uom_qty": 1.0})
+                ],
+            }
+        )
+        self.assertNotIn("Days", plain.order_line.name)
+        self.assertFalse(plain.is_rental_order)
+
+    def test_a35_rental_analysis_secondary_unit_formula_and_column(self):
+        """A35: report uses line factor / template factor and the template unit column."""
+        unit = self.env["uom.uom"].create(
+            {
+                "name": "Lens Kit Dozen",
+                "relative_uom_id": self.camera.uom_id.id,
+                "relative_factor": 12.0,
+            }
+        )
+        self.camera_tmpl.write({"uom_ids": [Command.link(unit.id)]})
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "pricelist_id": self.pricelist.id,
+                "rental_start_date": datetime(2026, 12, 4, 9, 0, 0),
+                "rental_return_date": datetime(2026, 12, 5, 18, 0, 0),
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": self.camera.id,
+                            "product_uom_qty": 2.0,
+                            "product_uom_id": unit.id,
+                            "price_unit": 240.0,
+                        }
+                    )
+                ],
+            }
+        )
+        order.action_confirm()
+        line = order.order_line[0]
+        line.write({"qty_delivered": 1.0, "qty_returned": 0.5})
+        self.env.flush_all()
+        rows = self.env["sale.rental.report"].search(
+            [("order_id", "=", order.id)], order="date asc"
+        )
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            # quantity = qty * line.factor (12) / template.factor (1)
+            self.assertAlmostEqual(row.quantity, 24.0, places=4)
+            self.assertAlmostEqual(row.qty_delivered, 12.0, places=4)
+            self.assertAlmostEqual(row.qty_returned, 6.0, places=4)
+            self.assertEqual(row.product_uom_id, self.camera.uom_id)
+            # Baseline price: subtotal (2 x 240) divided by the two rental days.
+            self.assertAlmostEqual(row.price, 240.0, places=2)
+
+
 
 @tagged("post_install", "-at_install")
 class TestSaleRentingPortal(HttpCase):

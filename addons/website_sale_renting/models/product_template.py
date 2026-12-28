@@ -6,6 +6,7 @@ from odoo import models
 from odoo.addons.sale_renting.models.periodicity import PERIOD_SECONDS, coerce_datetime
 from odoo.exceptions import UserError
 from odoo.http import request
+from odoo.tools.date_utils import localized
 
 from .date_helpers import active_request_cart, localized_clock_float
 
@@ -76,8 +77,8 @@ class ProductTemplateWebsiteRenting(models.Model):
                 "rent_periodicity": self.rent_periodicity,
                 "rental_duration": period_count,
                 "rental_unit": self._get_rent_periodicity_label(plural=period_count != 1),
-                "default_start_date": start_dt,
-                "default_end_date": end_dt,
+                "default_start_date": localized(start_dt),
+                "default_end_date": localized(end_dt),
             }
         )
         return info

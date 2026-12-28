@@ -176,6 +176,26 @@ class TestAppointmentHttpFlow(HttpCase):
 
         # 4. Submit Step 2 -> creates meeting and redirects to /calendar/view/<token>
         ans_id = self.q_reason.answer_ids[0].id
+        # A staff user outside the appointment type is rejected before the lock.
+        res_outside = self.url_open(
+            f"/appointment/{self.pub_type.id}/submit",
+            data={
+                "csrf_token": csrf_val,
+                "datetime_str": chosen_slot["utc_datetime"],
+                "duration_str": "0.5",
+                "timezone": "UTC",
+                "staff_user_id": str(self.staff_2.id),
+                "name": "Outside Visitor",
+                "email": "outside.visitor@example.com",
+                f"question_{self.q_reason.id}": str(ans_id),
+            },
+            allow_redirects=False,
+        )
+        self.assertEqual(res_outside.status_code, 303)
+        self.assertIn("failed-staff-user", res_outside.headers.get("Location", ""))
+        self.assertFalse(
+            self.env["calendar.event"].search([("name", "ilike", "Outside Visitor")])
+        )
         res_sub = self.url_open(
             f"/appointment/{self.pub_type.id}/submit",
             data={

@@ -858,15 +858,35 @@ class AppointmentController(http.Controller):
                 if staff_ids
                 else app_type.staff_user_ids
             )
-            if staff_user_id and str(staff_user_id).isdigit():
-                specific = cand_users.filtered(lambda u: u.id == int(staff_user_id))
-                if specific and app_type._slot_availability_is_user_available(
+            explicit_staff = bool(staff_user_id and str(staff_user_id).isdigit())
+            specific = (
+                cand_users.filtered(lambda u: u.id == int(staff_user_id))
+                if explicit_staff
+                else app_type.staff_user_ids.browse()
+            )
+            if explicit_staff and not specific:
+                # A staff user outside the appointment type is rejected before
+                # any lock is taken (R49).
+                return self._redirect_slot_failed(
+                    app_type,
+                    "failed-staff-user",
+                    invite_token,
+                    filter_staff_user_ids,
+                    filter_resource_ids,
+                )
+            if specific:
+                # Lock the chosen staff user before recomputing availability (R49).
+                self._lock_for_booking(app_type, specific)
+                if app_type._slot_availability_is_user_available(
                     specific[0], start_utc, stop_utc, asked_capacity=asked_cap
                 ):
                     staff_user = specific[0]
             if not staff_user and not (
-                staff_user_id and str(staff_user_id).isdigit() and not app_type.is_auto_assign
+                explicit_staff and not app_type.is_auto_assign
             ):
+                if not specific:
+                    # Auto-assignment draws from the candidate pool: lock it first.
+                    self._lock_for_booking(app_type, cand_users)
                 for u in cand_users:
                     if app_type._slot_availability_is_user_available(
                         u, start_utc, stop_utc, asked_capacity=asked_cap
@@ -890,7 +910,20 @@ class AppointmentController(http.Controller):
             )
             if resource_selected_id and str(resource_selected_id).isdigit():
                 specific = cand_res.filtered(lambda r: r.id == int(resource_selected_id))
-                cand_res = specific if specific else cand_res.browse()
+                if not specific:
+                    # A resource outside the appointment type is rejected before
+                    # any lock is taken (R49).
+                    return self._redirect_slot_failed(
+                        app_type,
+                        "failed-resource",
+                        invite_token,
+                        filter_staff_user_ids,
+                        filter_resource_ids,
+                    )
+                cand_res = specific
+            # Lock the selected resources after validating they belong to the
+            # appointment type, before rechecking availability (R49).
+            self._lock_for_booking(app_type, cand_res)
             if not app_type._check_appointment_is_valid_slot(
                 start_utc, dur, resources=cand_res, asked_capacity=asked_cap
             ):
@@ -1017,8 +1050,17 @@ class AppointmentController(http.Controller):
         update_vals = {"start": start_utc, "stop": stop_utc, "duration": dur}
         if app_type.schedule_based_on == "users":
             staff_user = request.env["res.users"].sudo()
-            if staff_user_id and str(staff_user_id).isdigit():
-                staff_user = app_type.staff_user_ids.filtered(lambda u: u.id == int(staff_user_id))
+            explicit_staff = bool(staff_user_id and str(staff_user_id).isdigit())
+            if explicit_staff:
+                staff_user = app_type.staff_user_ids.filtered(
+                    lambda u: u.id == int(staff_user_id)
+                )
+                if not staff_user:
+                    return request.redirect(
+                        f"/appointment/{app_type.id}?reschedule_token={event.access_token}&state=failed-staff-user"
+                    )
+            lock_targets = staff_user if explicit_staff else app_type.staff_user_ids
+            self._lock_for_booking(app_type, lock_targets)
             if not staff_user:
                 for u in app_type.staff_user_ids:
                     if app_type._slot_availability_is_user_available(
@@ -1035,6 +1077,11 @@ class AppointmentController(http.Controller):
             cand_res = app_type.resource_ids
             if resource_selected_id and str(resource_selected_id).isdigit():
                 cand_res = cand_res.filtered(lambda r: r.id == int(resource_selected_id))
+                if not cand_res:
+                    return request.redirect(
+                        f"/appointment/{app_type.id}?reschedule_token={event.access_token}&state=failed-resource"
+                    )
+            self._lock_for_booking(app_type, cand_res)
             allocs = app_type._get_resources_for_capacity(cand_res, start_utc, stop_utc, asked_cap)
             if not allocs:
                 return request.redirect(
@@ -1166,6 +1213,12 @@ class AppointmentController(http.Controller):
         if filter_resource_ids:
             params["filter_resource_ids"] = filter_resource_ids
         return request.redirect(f"/appointment/{app_type.id}?{urlencode(params)}")
+
+    def _lock_for_booking(self, app_type, target_records):
+        """Lock the selected resources or staff users before capacity checks (R49)."""
+        if not target_records:
+            return
+        app_type.sudo()._lock_for_booking(target_records.sudo())
 
     def _resolve_or_create_customer(self, name, email, phone):
         Partner = request.env["res.partner"].sudo()

@@ -10,6 +10,14 @@ Auto-installed bridge linking **Website eCommerce** (`website_sale`) and **Subsc
 - Seeds the unpublished, tax-exempt `website_sale_subscription.product_recurring_donation` template with generic Monthly and Yearly pricings exposed through `/shop/donation/info` and the patched `DonationSnippet` selector, preserving custom donation unit prices on cart lines.
 - Switches `/my/subscriptions/<order_id>` portal requests to the subscription's `assigned_website_id`, extends partner fiscal-position recomputation domains to active website subscriptions, refreshes fiscal positions and taxes when reopening churned subscriptions via `set_open()`, adds an optional **Website** column to `sale_subscription.sale_subscription_view_list`, and appends optional subscription status badge, recurring total, recurring plan, and MRR columns to `website_sale.sale_order_list_view_ecommerce`.
 
+## Wave R1 batch 045 delta
+
+- **R46 recurring donation helper:** the seeded donation product's pricelist rules are created by the idempotent `_create_recurring_donation_rules` / `_ensure_recurring_donation_pricings` helper called from data; the monthly and yearly fixed 1.0 rules target one product without a pricelist and record no-update data keys; company-bound plans are skipped.
+- **R47 daily plan option:** the plan table accepts a `day` billing unit (365 days per year and the `day` unit label) while the plan selection still offers week, month and year.
+- **R48 template compile regression:** the one-time sale server template compiles with no warning under the template-warning logger; no production template change.
+
+No new screenshots were added for this delta; baseline captures remain.
+
 ## Screenshots
 
 ![Multi-plan service subscription product page with normalized unit rate and savings badge](../../docs/assets/website_sale_subscription/07-product-subscription-plans.png)

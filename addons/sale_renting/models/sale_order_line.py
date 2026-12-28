@@ -247,7 +247,12 @@ class RentingSaleOrderLine(models.Model):
         text = super()._get_sale_order_line_multiline_description_sale()
         hdr = self.order_id
         unit = self.product_id.rent_periodicity
-        if not (unit and hdr.rental_start_date and hdr.rental_return_date):
+        if not (
+            unit
+            and hdr.is_rental_order
+            and hdr.rental_start_date
+            and hdr.rental_return_date
+        ):
             return text
         duration_note = format_period_span(
             self.env, unit, hdr.rental_start_date, hdr.rental_return_date

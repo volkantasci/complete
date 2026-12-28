@@ -8,12 +8,14 @@ from odoo.http import request
 from odoo.tools.misc import format_amount
 
 CYCLES_PER_YEAR = {
+    "day": 365.0,
     "week": 52.0,
     "month": 12.0,
     "year": 1.0,
 }
 
 LOWER_SINGULAR_UNIT = {
+    "day": "day",
     "week": "week",
     "month": "month",
     "year": "year",
@@ -67,9 +69,15 @@ class ProductTemplateWebsiteSubscription(models.Model):
 
     @api.model
     def _ensure_recurring_donation_pricings(self):
+        """Create the recurring donation pricelist rules on the seeded template (R46).
+
+        Idempotent: skips rules whose data key already exists and skips plans
+        bound to a company, because the donation product is shared between
+        companies. The helper returns the template so callers can chain it.
+        """
         donation_tmpl = self.env.ref(DONATION_XMLID, raise_if_not_found=False)
         if not donation_tmpl:
-            return
+            return self.env["product.template"]
         IrModelData = self.env["ir.model.data"].sudo()
         Item = self.env["product.pricelist.item"].sudo()
         for item_name, plan_xmlid in DONATION_SEED_PLANS:
@@ -77,7 +85,7 @@ class ProductTemplateWebsiteSubscription(models.Model):
             if self.env.ref(full_xmlid, raise_if_not_found=False):
                 continue
             plan = self.env.ref(plan_xmlid, raise_if_not_found=False)
-            if not plan:
+            if not plan or plan.company_id:
                 continue
             created = Item.create(
                 {
@@ -98,6 +106,12 @@ class ProductTemplateWebsiteSubscription(models.Model):
                     "noupdate": True,
                 }
             )
+        return donation_tmpl
+
+    @api.model
+    def _create_recurring_donation_rules(self):
+        """Deprecated alias kept for the product-template helper name (R46)."""
+        return self._ensure_recurring_donation_pricings()
 
     @api.constrains("optional_product_ids", "recurring_invoice")
     def _constraints_optional_product_ids(self) -> None:

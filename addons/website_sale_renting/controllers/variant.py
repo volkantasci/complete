@@ -21,6 +21,10 @@ class WebsiteSaleRentingVariant(WebsiteSaleVariantController):
             product_template_id, product_id, combination, add_qty, uom_id=uom_id, **kwargs
         )
         for key in ("default_start_date", "default_end_date"):
-            if info.get(key) and not isinstance(info[key], str):
-                info[key] = fields.Datetime.to_string(info[key])
+            value = info.get(key)
+            if value and not isinstance(value, str):
+                if getattr(value, "tzinfo", None) is not None:
+                    info[key] = value.isoformat(sep=" ")
+                else:
+                    info[key] = fields.Datetime.to_string(value)
         return info

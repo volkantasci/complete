@@ -386,7 +386,8 @@ action = records.action_merge_timesheets()
     </menuitem>
 
     <menuitem id="menu_timesheet_config_dropdown" name="Configuration" sequence="100"
-        parent="hr_timesheet.timesheet_menu_root" groups="base.group_system">
+        parent="hr_timesheet.timesheet_menu_root"
+        groups="base.group_system,hr_timesheet.group_hr_timesheet_approver,timesheet_grid.group_timesheet_assistant">
         <menuitem id="menu_timesheet_config_settings" name="Settings" sequence="10"
             action="hr_timesheet.hr_timesheet_config_settings_action" groups="base.group_system"/>
     </menuitem>

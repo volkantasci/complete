@@ -186,8 +186,10 @@ class WebsiteSaleRentingController(WebsiteSale):
         cart = request.cart
         if cart and cart.is_rental_order:
             min_duration = cart._get_minimum_rental_duration()
-            if min_duration > 0:
-                payload["minimum_rental_duration"] = min_duration
+            if isinstance(min_duration, timedelta):
+                min_duration = int(min_duration.total_seconds())
+            if min_duration and min_duration > 0:
+                payload["minimum_rental_duration"] = int(min_duration)
         return payload
 
     @route(

@@ -77,6 +77,11 @@ class SaleOrderWebsiteRenting(models.Model):
         return short
 
     def _get_minimum_rental_duration(self) -> int:
+        """Return the minimum extra rental duration in seconds (R44).
+
+        A quantity below the product minimum needs ceil(min_qty / qty) - 1
+        extra periods; the maximum over the cart lines wins.
+        """
         self.ensure_one()
         required_seconds = 0
         for line in self._rentable_cart_lines():
@@ -84,9 +89,10 @@ class SaleOrderWebsiteRenting(models.Model):
             if min_qty <= 1:
                 continue
             unit_sec = PERIOD_SECONDS.get(line.product_id.rent_periodicity, 0)
-            units_needed = math.ceil(min_qty / max(line.product_uom_qty or 1.0, 1.0))
-            required_seconds = max(required_seconds, units_needed * unit_sec)
-        return required_seconds
+            qty = max(line.product_uom_qty or 1.0, 1.0)
+            extra_periods = max(math.ceil(min_qty / qty) - 1, 0)
+            required_seconds = max(required_seconds, extra_periods * unit_sec)
+        return int(required_seconds)
 
     def _get_remaining_minimum_qty(self, product, exclude_line=None, uom=None):
         if not product.rent_periodicity:
@@ -140,7 +146,7 @@ class SaleOrderWebsiteRenting(models.Model):
         if short_lines:
             names = ", ".join(dict.fromkeys(short_lines.mapped("product_id.display_name")))
             return self.env._(
-                "Extend your rental window or quantity to satisfy the minimum for: %(items)s.",
+                "The rental period selected is too short for the ordered quantity of: %(items)s.",
                 items=names,
             )
         earliest_allowed = fields.Datetime.now() - timedelta(minutes=PAST_PICKUP_GRACE_MINUTES)

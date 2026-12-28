@@ -277,6 +277,18 @@ class CalendarEvent(models.Model):
             else:
                 ev.videocall_redirection = False
 
+    @api.depends("appointment_type_id.schedule_based_on")
+    @api.depends_context("uid")
+    def _compute_user_can_edit(self):
+        """Appointment users can edit resource-based appointment events (R51)."""
+        super()._compute_user_can_edit()
+        is_appt_user = self.env.user.has_group("appointment.group_appointment_user")
+        if not is_appt_user:
+            return
+        for event in self:
+            if event.appointment_type_id.schedule_based_on == "resources":
+                event.user_can_edit = True
+
     def _compute_appointment_fields_can_edit(self):
         is_appt_user = self.env.user.has_group("appointment.group_appointment_user")
         for event in self:

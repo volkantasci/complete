@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from odoo import _, api, fields, models
 from odoo.addons.base.models.res_partner import _tz_get
 from odoo.exceptions import ValidationError
+from odoo.tools import SQL
 
 SCHEDULE_CATEGORY_SELECTION = [
     ("recurring", "Weekly Schedule"),
@@ -1526,6 +1527,34 @@ class AppointmentType(models.Model):
             else:
                 cur_m += 1
         return months
+
+    def _lock_for_booking(self, records):
+        """Serialize concurrent bookings on the selected resources or staff users (R49).
+
+        Writes each target row's write date through a FOR NO KEY UPDATE NOWAIT
+        subselect so a concurrent transaction on the same record gets a
+        concurrency error and retries. An empty record set does nothing.
+        """
+        self.ensure_one()
+        if not records:
+            return
+        tables = {
+            "appointment.resource": "appointment_resource",
+            "res.users": "res_users",
+        }
+        table = tables.get(records._name)
+        if not table:
+            raise ValueError(f"Unsupported booking target model: {records._name}")
+        self.env.cr.execute(
+            SQL(
+                "UPDATE %s SET write_date = write_date WHERE id IN "
+                "(SELECT id FROM %s WHERE id IN %s FOR NO KEY UPDATE NOWAIT)",
+                SQL.identifier(table),
+                SQL.identifier(table),
+                tuple(records.ids),
+            )
+        )
+        records.invalidate_recordset(["write_date"])
 
     def _check_appointment_is_valid_slot(
         self,
