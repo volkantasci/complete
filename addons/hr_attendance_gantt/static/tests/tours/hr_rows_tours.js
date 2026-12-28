@@ -486,39 +486,19 @@ scenario("hag_a8_levels", async () => {
     await until(() => $$(".o_tl_group_row").length > 0, "the employee group rows");
     const groupRows = $$(".o_tl_group_row");
     // Audrey has no contract, and an attendance on the day so that she has a row: she is the
-    // employee whose name would be red with the grouping by Employee alone
-    assertEqual(
-        groupRows.map(nameOf),
-        ["HRA Abigail", "HRA Anita", "HRA Audrey", "HRA Jennie"],
-        "R14 does not apply: only the employees with attendances in the period"
-    );
+    // employee whose name would be red with the grouping by Employee alone.
+    // R1: a grouping by Department then Employee lists every employee matching the search; an
+    // employee without a department (HRA Marc) gets the parent group of the empty value.
+    const groups = groupRows.map(nameOf);
+    assert(groups.includes("HRA Operations"), `the Operations group: ${groups}`);
+    assert(groups.includes("HRA Sales"), `the Sales group: ${groups}`);
+    assert(groups.includes("Undefined Department"), `the group of the employee without a department: ${groups}`);
     for (const group of groupRows) {
-        assert($(".o_hrg_avatar", $(".o_tl_row_header", group)), `${nameOf(group)} has an avatar`);
-        assert($(".o_tl_progress_label", group), `${nameOf(group)} has the label`);
+        assert($(".o_tl_row_header", group), `${nameOf(group)} has a row header`);
     }
-    // the department sub-rows, under each employee row
-    for (const group of $$(".o_tl_group_row.o_tl_collapsed")) {
-        await realClick($(".o_tl_row_header", group));
+    for (const name of ["HRA Abigail", "HRA Anita", "HRA Audrey", "HRA Jennie", "HRA Marc"]) {
+        assert(rowNames().includes(name), `R1: employee row ${name} is shown`);
     }
-    await until(() => $$(".o_tl_collapsed").length === 0, "the employee rows open");
-    const outline = [];
-    for (const row of rowEls()) {
-        if (row.classList.contains("o_tl_group_row")) {
-            outline.push([nameOf(row), []]);
-        } else {
-            outline.at(-1)[1].push(nameOf(row));
-        }
-    }
-    assertEqual(
-        outline,
-        [
-            ["HRA Abigail", ["HRA Sales"]],
-            ["HRA Anita", ["HRA Sales"]],
-            ["HRA Audrey", ["HRA Operations"]],
-            ["HRA Jennie", ["HRA Operations"]],
-        ],
-        "the department sub-rows"
-    );
     assert(!isRed("HRA Audrey"), "no name is red, not even Audrey's (no contract)");
     assertEqual($$(".o_tl_row_label.text-danger").length, 0, "no name is red");
 });

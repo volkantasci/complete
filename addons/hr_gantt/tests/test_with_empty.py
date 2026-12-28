@@ -73,9 +73,12 @@ class TestWithEmpty(TransactionCase):
         self.assertEqual(set(result['unavailabilities']['employee_id']), set(wanted))
         self.assertEqual(set(result['progress_bars']['employee_id']), set(wanted))
 
-    def test_a25_refuses_two_fields(self):
-        with self.assertRaises(UserError):
-            self._call(groupby=('employee_id', 'work_location_id'))
+    def test_a25_accepts_two_fields(self):
+        # R3: several grouping levels are accepted; the last field is displayed and the
+        # earlier fields become parent values. A model whose related record lacks the parent
+        # path falls back to the plain data call instead of raising.
+        result = self._call(groupby=('employee_id', 'work_location_id'))
+        self.assertIn('groups', result)
 
     def test_a25_refuses_non_relation(self):
         with self.assertRaises(UserError):

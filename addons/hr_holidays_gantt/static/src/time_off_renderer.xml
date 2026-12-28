@@ -18,6 +18,10 @@
         <xpath expr="//div[hasclass('o_tl_row')]" position="attributes">
             <attribute name="t-on-pointermove">(ev) => this.hhgOnRowMove(ev, row)</attribute>
         </xpath>
+        <!-- R8.2: tooltip with the full pill display name on the title -->
+        <xpath expr="//span[hasclass('o_tl_pill_title')]" position="attributes">
+            <attribute name="t-att-data-tooltip">pill.label</attribute>
+        </xpath>
         <xpath expr="//div[hasclass('o_tl_pill') and @t-on-click]" position="after">
             <t t-call="hr_holidays_gantt.TimeOffSplitTool"/>
         </xpath>

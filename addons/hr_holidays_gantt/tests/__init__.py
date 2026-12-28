@@ -13,6 +13,7 @@ from . import (
     test_export,
     test_fixtures,
     test_gesture_tours,
+    test_hhg_047_delta,
     test_hoot,
     test_host_probes,
     test_hours_label,

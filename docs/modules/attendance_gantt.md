@@ -46,11 +46,13 @@ employee carries (the department, the manager, the attendance manager, the
 working schedule), and the filters My Attendances, My Team, Active Employees
 and Archived Employees, keep the empty rows of the employees that match. A
 search on the attendance itself (a state filter, At Work, Errors, a date, the
-check-in) leaves only the employees who have a matching attendance. The same
-happens when you group by something other than the employee alone: the view
-then shows only the groups that have attendances. Grouping by the department
-alone gives plain rows, with no avatar, label or bar; grouping by the employee
-first and something else after it keeps the avatars, but no name is red.
+check-in) leaves only the employees who have a matching attendance. The empty rows
+also stay when you group by several fields and the employee field is the last one
+(for example Department then Employee): every matching employee is listed under
+its department, with its parent values. When the employee field is not the last
+grouping level, or the search concerns the attendance, only the groups that have
+attendances appear. Grouping by the department alone gives plain rows, with no
+avatar, label or bar.
 
 ### Avatars and the card
 
@@ -192,8 +194,8 @@ them.
 
 The name of an employee who has **no contract overlapping the period** is red.
 A contract that ends during the period does not turn the name red; the days
-after its end are grey instead. The red name is shown only when the view is
-grouped by the employee alone.
+after its end are grey instead. The red name is shown whenever the employee field
+is the last grouping level, including a grouping by Department then Employee.
 
 ## Unavailable cells and folded columns
 

@@ -26,6 +26,11 @@ variant behaves as the Gantt view, with these changes:
 - The user's own search conditions (filters, search field, favourites, without
   the action's domain, the grouping and the period) are sent with every data call
   in the context key ``user_domain``.
+- When the grouping list holds the employee field, the variant sends it as the last
+  grouping level, whatever place the search menu gave it (for example Employee then
+  Department is requested as Department then Employee). A grouping without the
+  employee field is unchanged, and the search menu keeps showing the user's facets
+  in their chosen order.
 - A named range chosen from the range menu is built around today when today lies
   inside the period that is loaded; otherwise the Gantt view's choice (the middle
   of the visible part) stands. Custom ranges, previous, next and Today are
@@ -70,9 +75,21 @@ A model calls it from its own ``get_gantt_data``; the Attendances bridge does.
 - The records of the view's model are read for the page's related records only,
   and the unavailability and progress hooks are asked for every group of the page,
   those without records included.
-- It accepts a grouping by exactly one field that is a relation, to one record or
-  to many. It raises a user error for no grouping, several fields, a field that is
-  not a relation, and a call without the start and stop of the period.
+- It accepts a grouping of one or more fields that are relations, to one record or
+  to many. The last field is the displayed group; the earlier fields are parent
+  groups. For each parent field the value is read on the related model by following
+  the related chain of the field on the view's model until it reaches the displayed
+  field (keeping what follows it) or a non-related field (keeping that field); a
+  parent the related model does not carry makes the helper fall back to the plain
+  data call. A non-stored parent on the related model is read and searched through
+  its own implementation; it is skipped when ordering by parent values. The
+  related records are ordered by the parent values first (a many-to-one whose order
+  is not unique is also ordered by its identifier), then by the related model's
+  default order, so the records of one parent stay contiguous across the page.
+  Each group of the page carries its parent values; records of existing groups that
+  share a displayed value are merged into that group. It raises a user error for no
+  grouping, a displayed field that is not a relation, and a call without the start
+  and stop of the period.
 
 No menu, action or view
 -----------------------

@@ -25,11 +25,13 @@ class HrLeaveReportCalendar(models.Model):
     ):
         """The Gantt data of the report view: same rows and pill text as the request's."""
         scaled = self._hhg_scaled(start_date, stop_date, scale)
+        # R7, R21: the sample mode is 002a's own (the view's first load, with no request on the
+        # first page in the opening period under the search): the answer carries no flag of it
+        if scaled._hhg_every_employee(groupby):
+            domain = scaled._hhg_scoped_domain(domain)
         arguments = (
             domain, groupby, read_specification, limit, offset,
             unavailability_fields, progress_bar_fields, start_date, stop_date, scale)
-        # R7, R21: the sample mode is 002a's own (the view's first load, with no request on the
-        # first page in the opening period under the search): the answer carries no flag of it
         if scaled._hhg_every_employee(groupby):
             return scaled._get_gantt_data_with_empty(*arguments)
         return super(HrLeaveReportCalendar, scaled).get_gantt_data(*arguments)

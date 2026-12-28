@@ -1,12 +1,12 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
-
-    <!-- R6: the control panel's button slot stays empty, so there is no New button -->
+    <!-- R6: render the engine's New button in the control panel (report view create=0 hides it) -->
     <t t-name="hr_holidays_gantt.TimeOffController" t-inherit="web_gantt.TimelineController" t-inherit-mode="primary">
         <xpath expr="//t[@t-set-slot='control-panel-buttons']" position="replace">
-            <t t-set-slot="control-panel-buttons"/>
+            <t t-set-slot="control-panel-buttons">
+                <t t-call="web_gantt.TimelineButtons"/>
+            </t>
         </xpath>
     </t>
-
 </templates>

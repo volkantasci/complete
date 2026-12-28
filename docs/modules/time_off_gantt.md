@@ -36,13 +36,20 @@ copied and split:
 - on a phone the popover is the Gantt view's bottom sheet (see
   [On the phone](#on-the-phone)).
 
+**New Time Off.** The **New** button of the leave view (plain text, primary, the
+`c` access key) opens the Community dashboard's New Time Off form in a dialog,
+with its own cancel and save controls; cancelling a request reloads the Gantt. A
+user who is not linked to an employee in the current company, and whose context
+carries no default employee, gets a **UserError** alert instead. The report view
+stays read-only and shows no New button.
+
 **Not yet:** creating a leave from the cells. The selection of several cells, its
 buttons and the creation form follow in a later release. Until then a click, a
 double click or a tap on an empty cell, and a drag or a Ctrl-click across cells,
 **do nothing**: nothing is selected, nothing opens, nothing is written, and the
-pointer keeps its default shape over an empty cell. Requests are still created in
-the other views of Time Off (the list, the kanban, the calendar, the request form
-and the Community dashboard).
+pointer keeps its default shape over an empty cell. Requests are created with the
+**New** button or in the other views of Time Off (the list, the kanban, the
+calendar, the request form and the Community dashboard).
 
 What works in the views besides: the search and its filters, the grouping, the
 range menu, the previous, next and Today buttons, the pager, the folding of
@@ -146,29 +153,33 @@ The states that are shown:
 
 Which employees get a row depends on what you search.
 
-- **A search on employees.** With the grouping by employee alone and a search
-  that concerns only the employee (the name, the department, the manager, the
-  schedule, My Team, My Department, or no search at all), **every matching
-  employee has a row**, also one with no leave in the period. The rows are
-  ordered by name, 20 to a page, and the pager counts employees ("1-20 / 22").
+- **A search on employees.** When the employee field is the last grouping level
+  and the search concerns only the employee (the name, the department, the
+  manager, the schedule, My Team, My Department, or no search at all), **every
+  matching employee of the user's current companies has a row**, also one with no
+  leave in the period. The rows are ordered by name, 20 to a page, and the pager
+  counts employees ("1-20 / 22"). With several grouping levels (for example
+  Department then Employee) every employee row carries its parent group values
+  and the rows of one parent stay together.
 - **A search on the requests.** With a condition on the request itself (a state
-  filter, Waiting For Me, Missing Document, a type, a date), or with another
-  grouping, or several, **only the employees who have matching requests** get
-  rows. The same is true in the report view for a search on the report's
-  department, which belongs to the request, and not to the employee. A search
-  on the report's job position or company is a search on the employee and keeps
-  the empty rows.
+  filter, Waiting For Me, Missing Document, a type, a date), or with a grouping
+  whose last field is not the employee, **only the employees who have matching
+  requests** get rows. The same is true in the report view for a search on the
+  report's department, which belongs to the request, and not to the employee. A
+  search on the report's job position or company is a search on the employee and
+  keeps the empty rows.
 - Only active employees have rows.
 - What you may see: every employee with a Time Off group may read the list of
   employees, so the report view shows all of them. In Management > Time Off an
   Approver gets rows only for the employees whose requests the Community lets
   them read (the ones they approve, and themselves).
 
-Grouping by something other than the employee alone (the type, the status)
-gives plain rows with no avatar; grouping by the employee first and something
-else after keeps the avatars. The search menu of the leave view does not offer
-the Community's grouping by Date, because a Gantt view cannot be grouped by the
-date it is laid out on.
+Grouping by a field alone and not by the employee (the type, the status, a
+department) gives plain rows with no avatar. A grouping that includes the
+employee field (including Employee then Department, which is requested as
+Department then Employee) keeps the avatars and the empty rows. The search menu
+of the leave view does not offer the Community's grouping by Date, because a
+Gantt view cannot be grouped by the date it is laid out on.
 
 ![A search on the request, light](../assets/time_off_gantt/15-filter-month.png)
 
@@ -222,8 +233,8 @@ month or quarter).
 
 | Schedule | The label shows | Example, November, standard schedule |
 |---|---|---|
-| **Fixed** (hours on set days) | the **hours to work in the period, less leave**: the schedule's working hours, less validated leaves and company-wide leaves | 168h for an employee with no leave (21 working days of 8 hours); 80h for one who is out for 11 days |
-| **Flexible** (no fixed hours, or hours per week without set days) | the **hours of approved leave** that overlap the period | 16h for two approved days of 8 hours |
+| **Fixed** (hours on set days) | the **hours to work in the period, less leave**: the schedule's working hours, less validated leaves and company-wide leaves; approved working-time leave adds only the hours exceeding the scheduled hours over the same window | 168h for an employee with no leave (21 working days of 8 hours); 80h for one who is out for 11 days; 44h for one with a 4-hour working-time leave on a non-working day |
+| **Flexible** (hours per week without set days, or no scheduled working time) | the **hours of approved leave** that overlap the period; for a fully flexible schedule (no scheduled working time) only approved working-time leaves count, in proportion to the days inside the window | 16h for two approved days of 8 hours; 4h for a 4-hour working-time leave in a fully flexible week |
 
 The meaning follows the employee's current schedule. For a flexible schedule a
 leave that crosses the edge of the period counts with all its hours, not just the
@@ -231,6 +242,15 @@ part inside. A request that waits for approval or is refused counts in neither
 case. The two meanings are intended: a flexible schedule has no hours to work, so
 the label tells how much leave the employee has taken instead. Read a row's label
 with the employee's schedule in mind.
+
+Approved time off whose type is marked as **working time** counts as worked time.
+For a fully flexible employee it is the only worked time: the value is the sum of
+its hours over the window, with a leave crossing the edge counted by the share of
+its calendar days inside the window. For a scheduled employee only the hours of
+such a leave that exceed the scheduled hours over the same clipped window are
+added (never below zero), so a leave inside scheduled hours changes nothing and a
+leave on a non-working day adds its full hours. An absence leave contributes
+nothing to a fully flexible employee.
 
 The period is the same calendar days for every employee, read in the browser's
 time zone, whatever the time zone of the employee.
@@ -975,13 +995,22 @@ abstract model mixed into `hr.leave` and `hr.leave.report.calendar`):
 
 - `get_gantt_data` is overridden on both models. It reads with the displayed scale
   in the context (`scale`) on both of its paths, so that the pill text follows
-  the scale, and it asks for every employee's row only when the search concerns
-  the employee alone (`user_domain`, `group_by` in the context). The report's
-  job position and company conditions are converted to the employee's first.
+  the scale, and it asks for every employee's row only when the employee field is
+  the last grouping level and the search concerns the employee (`user_domain`);
+  the employee set is then restricted to the user's current companies. The
+  report's job position and company conditions are converted to the employee's
+  first.
 - `_gantt_unavailability` answers for the employee field with the Community's
   unavailable intervals, read with system rights in the browser's zone (`tz`).
 - `_gantt_progress_bar` of `hr.leave` gives the hours label of the rows to
-  internal users.
+  internal users, including the approved working-time leaves.
+- `create` of `hr.leave` resolves the start and end hours of an hourly full, morning
+  or afternoon request from the employee's schedule before the Community's checks,
+  so an employee with only the time-off employee group can create it. The schedule
+  lookup reads the employee with system rights; the written values keep the user's
+  rights. The New button and its dialog are in
+  `static/src/time_off_controller.js`; the leave view names the dashboard's
+  new-time-off form view in `form_view_id`.
 - `hr.employee.public` gets two computed fields for the card, `avatar_leave_summary`
   and `avatar_hours_per_week`, and a method that opens an employee's time-off
   dashboard for any user.

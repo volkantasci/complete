@@ -25,15 +25,25 @@ What the module adds
 - **Pills.** An Officer reads the type's code and the duration; others read the
   duration. A request of one day or less reads its duration alone on the Month
   and Quarter ranges, whatever the search holds.
-- **Rows.** A search on employees lists every matching employee, also one without
-  a leave; a search on the requests lists only the employees who have matching
-  requests.
+- **Rows.** A search on employees lists every matching employee of the user's
+  current companies, also one without a leave, when the employee field is the last
+  grouping level; this holds with several grouping levels (for example Department
+  then Employee), the employee rows carrying their parent group values. A search on
+  the requests lists only the employees who have matching requests; a condition on
+  the report's department, which is copied from the request, disables the employee
+  helper. A search on the report's job position or company is mapped to the current
+  employee first.
 - **Unavailable days.** Approved leaves grey their days, also for flexible
   schedules, by the request's unit (half day, hours, days). The attendance views
   take the same leaves into account and subtract them from the hours expected of
   fixed schedules.
 - **The hours label.** For a fixed schedule the hours to work in the period,
-  less leave; for a flexible schedule the hours of approved leave.
+  less leave; for a flexible schedule the hours of approved leave. Approved time off
+  whose type counts as working time counts as worked time: it is the only worked
+  time of a fully flexible employee (its hours shared over the calendar days inside
+  the window), and for a scheduled employee only the hours exceeding the scheduled
+  hours over the same window are added. So a 4-hour working-time leave on a
+  non-working day of a 40-hour week reads 44 hours.
 - **The employee card** with a leave band: the schedule button for everyone, the
   leave lines and the pencil for Employees officers.
 - **Import and Export** in the gear of the leave view.
@@ -51,9 +61,27 @@ What the module adds
   leave.
 - **The phone.** A tap opens the popover as the Gantt view's bottom sheet, with no
   split tool.
+- **The New button and dialog.** The leave view's New button (plain text, primary,
+  the ``c`` access key, no icon) opens the Community dashboard's New Time Off form
+  in a medium dialog; its own cancel/save controls are kept, and cancelling a
+  request reloads the Gantt. A user with no employee in the current company and no
+  default employee in the context gets the UserError alert instead. The report
+  view stays read-only and shows no New button.
+- **Pill title.** The leave and report pill titles are kept on one line (nowrap) with
+  one step of horizontal padding, and carry the full pill display name as tooltip so
+  a truncated title can be read on hover. The deferred-request warning marker stays
+  as in the baseline (its own Payroll marks remain deferred with Payroll).
+- **Hourly full-day requests.** An hourly request created with the full, morning or
+  afternoon duration resolves its start and end hours from the employee's schedule
+  in the leave creation, so an employee with only the time-off employee group can
+  create it; the schedule lookup uses the system's access and the written values
+  keep the creator's rights.
 
-Creating leaves from the cells follows in a later release: until then a click, a
-double click or a drag on an empty cell does nothing.
+Creating leaves from the cells, and the hourly multi-create across employees
+(duration kept for an employee other than the dialog's one), follow in a later
+release with the multi-create slice: until then a click, a double click or a drag on
+an empty cell does nothing, and the New button's multi-selection behaviour waits for
+the same slice.
 
 For developers
 ==============
@@ -64,8 +92,11 @@ switches the pill inputs on and the cell inputs off for the next release. The po
 is built on the form ``hr_holidays_gantt.hr_leave_gantt_multi_create_view``. The
 server side is in ``models/``: ``get_gantt_data``, ``_gantt_unavailability`` and
 ``_gantt_progress_bar`` are overridden on ``hr.leave``, and ``get_gantt_data`` on
-``hr.leave.report.calendar``; ``hhg_cut_request`` and ``hhg_rejoin_request`` split a
-request and undo the split.
+``hr.leave.report.calendar``; ``create`` on ``hr.leave`` resolves the hours of an
+hourly full/am/pm request; ``hhg_cut_request`` and ``hhg_rejoin_request`` split a
+request and undo the split. The New button and its dialog live in
+``static/src/time_off_controller.js``; the leave view names the dashboard's
+new-time-off form view in ``form_view_id``.
 
 Reads with system rights
 ========================

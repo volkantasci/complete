@@ -38,9 +38,9 @@ async function stepBy(model, direction) {
     await done;
 }
 
-test("A53: no New button in either variant", async () => {
+test("R6: the leave variant shows the New button", async () => {
     await mountTimeOff({ employees: ["Anita Oliver"] });
-    expect(".o_tl_button_add").toHaveCount(0);
+    expect(".o_tl_button_add").toHaveCount(1);
     expect(".o_tl_grid").toHaveCount(1);
 });
 
@@ -90,7 +90,7 @@ for (const report of [false, true]) {
     });
 }
 
-test("A53: the base Gantt view shows the New button the time-off variant hides", async () => {
+test("R6: the leave variant keeps the engine's New button", async () => {
     const plain = `<gantt string="Days" date_start="start" date_stop="stop"
         default_group_by="employee_id" default_range="month" scales="week,month,quarter"
         precision="{'week': 'day:full', 'month': 'day:full'}" plan="0"/>`;

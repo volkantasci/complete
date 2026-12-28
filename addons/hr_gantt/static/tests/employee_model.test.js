@@ -32,6 +32,24 @@ const middleAt = (model, isoDate) =>
     model.setViewAccess({ middleDate: () => DateTime.fromISO(isoDate), scroll: () => 0 });
 
 // ----------------------------------------------------------------------------
+// R2 (batch 047)
+// ----------------------------------------------------------------------------
+
+test("R2: the employee grouping is sent last, whatever the search menu order", async () => {
+    await makeEmployeeData(["Anita Oliver"]);
+    await makeEmployeeModel({ arch: ARCH(), groupBy: ["employee_id", "department_id"] });
+    expect(timelineMock.calls.at(-1).groupby).toEqual(["department_id", "employee_id"]);
+});
+
+test("R2: a grouping without the employee field, or already ending with it, is unchanged", async () => {
+    await makeEmployeeData(["Anita Oliver"]);
+    await makeEmployeeModel({ arch: ARCH(), groupBy: ["department_id"] });
+    expect(timelineMock.calls.at(-1).groupby).toEqual(["department_id"]);
+    await makeEmployeeModel({ arch: ARCH(), groupBy: ["department_id", "employee_id"] });
+    expect(timelineMock.calls.at(-1).groupby).toEqual(["department_id", "employee_id"]);
+});
+
+// ----------------------------------------------------------------------------
 // R3
 // ----------------------------------------------------------------------------
 

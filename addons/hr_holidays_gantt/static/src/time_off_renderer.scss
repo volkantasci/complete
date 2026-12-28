@@ -84,6 +84,9 @@
 // The text of a pill is centred in the pill (S1 to S4); the other Gantt views keep it at the start.
 .o_hhg_time_off .o_tl_pill_title {
     text-align: center;
+    padding: 0 4px;
+    margin: 0;
+    white-space: nowrap;
 }
 
 // The report has no hours label: the name may use the room the label would take (the name's own
