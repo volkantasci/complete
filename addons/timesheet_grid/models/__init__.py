@@ -4,6 +4,7 @@
 from . import timesheet_grid_mixin
 from . import (
     account_analytic_line,
+    assistant,
     aw_rule,
     hr_employee,
     ir_http,

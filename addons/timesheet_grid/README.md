@@ -26,7 +26,12 @@ No new screenshots were added for this delta; baseline captures remain.
 - **R16 overtime:** employee section indications show for any defined allocation with a non-zero difference, including positive overtime on non-working days.
 - **R17 inline form:** the save button receives the disabled class while saving and the description input carries the standard text-field class.
 
-Partial for the 047 package: the new Timesheets Assistant client surfaces of R14/R15/R18 (frequency viewer, suggestion model and rows, fake-event plugin, grid tour) and the R16.2 project/task overtime props are not yet built in Complete; the menu blacklist conditions of 045 R37, merge hook of R36 and sticky header of R38 are unchanged.
+- **R14 Timesheets Assistant:** target-aware matching by normalised group key (`static/src/assistant/assistant_model.js`), Odoo page rows resolved from the page address (`resolve_assistant_odoo_page`), Odoo server events (calendar meetings) flagged as Odoo events that name only themselves, fast-switch short-group merging with away carry reset, template matching/keys inherited from the name source, atomic pending learning in the frequency viewer local config, and target resolution restricted to selected companies and current-user read access with source display names (`models/assistant.py`).
+- **R15 suggestion rows:** the by-project and timeline rows keep the description width while selecting (toolbar hidden with visibility and pointer-events at extra-large, display none below; row padding changes only on small screens) and keep the timesheet-enabled project / non-unmatched take condition.
+- **R18.1 sample plugin:** `static/src/assistant/fake_events.js` reads at most ten timesheet-enabled non-template projects and one hundred non-template tasks, and produces no project fake events when no project qualifies.
+- **Tests:** hoot unit tests (`static/tests/assistant_model.test.js` with `tests/test_hoot.py`), server tests for rules/page/events/target resolution and R15 source assertions, plus a headless-Chrome walkthrough of the assistant route (suggestions render, selection keeps description width, taking a row creates the timesheet and hides the record).
+
+Not yet built in this stream: R10.4 timer storage keys, R16.2 project/task overtime props, R18.2 grid/systray tour selectors (separate stream); the menu blacklist conditions of 045 R37, merge hook of R36 and sticky header of R38 are unchanged.
 ## Screenshots
 
 Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/timesheet_grid/`:
