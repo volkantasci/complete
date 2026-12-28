@@ -85,7 +85,7 @@
                 <input
                     type="text"
                     class="o_studio_sb_input"
-                    t-att-value="this.attrs.string or this.fieldMeta.string or this.attrs.name"
+                    t-att-value="this.fieldLabel"
                     t-on-change="this.onLabelChange"
                 />
 
@@ -161,7 +161,7 @@
                     t-on-change="this.onDefaultValueChange"
                 />
 
-                <div t-if="this.state.manual" class="o_studio_sb_check_row mt-2">
+                <div t-if="this.showTrackingOption" class="o_studio_sb_check_row mt-2">
                     <label>
                         <input
                             type="checkbox"

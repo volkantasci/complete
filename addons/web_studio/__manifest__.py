@@ -91,6 +91,7 @@
             "web_studio/static/src/editor/canvas/search_canvas.js",
             "web_studio/static/src/editor/canvas/generic_canvas.xml",
             "web_studio/static/src/editor/canvas/generic_canvas.js",
+            "web_studio/static/src/editor/studio_helpers.js",
             "web_studio/static/src/editor/view_editor.xml",
             "web_studio/static/src/editor/view_editor.js",
             "web_studio/static/src/report_editor/reports_kanban.xml",
@@ -108,6 +109,13 @@
         ],
         "web_studio.report_assets": [
             "web_studio/static/src/report_editor/report_iframe.scss",
+        ],
+        "web.assets_unit_tests": [
+            "web_studio/static/src/editor/studio_helpers.js",
+            "web_studio/static/tests/studio_helpers.test.js",
+        ],
+        "web.assets_tests": [
+            "web_studio/static/tests/tours/report_editor_tours.js",
         ],
     },
     "installable": True,

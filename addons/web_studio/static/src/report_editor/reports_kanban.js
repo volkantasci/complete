@@ -7,6 +7,18 @@ import { Dialog } from "@web/core/dialog/dialog";
 import { rpc } from "@web/core/network/rpc";
 import { useService } from "@web/core/utils/hooks";
 
+import { isReportBlacklisted } from "@web_studio/editor/studio_helpers";
+
+export const REPORT_GALLERY_BLACKLIST = [
+    "stock.report_picking",
+    "stock.report_deliveryslip",
+    "stock.report_reception_report_label",
+    "product.report_product_label_pdf",
+    "product.report_product_template_label_zpl",
+    "stock_delivery.report_shipping_labels",
+    "stock_delivery.report_shipping_docs",
+];
+
 export class NewReportLayoutDialog extends Component {
     static template = "web_studio.NewReportLayoutDialog";
     static components = { Dialog };
@@ -41,7 +53,7 @@ export class ReportsKanban extends Component {
     }
 
     async loadReports() {
-        this.state.reports = await this.orm.searchRead(
+        const reports = await this.orm.searchRead(
             "ir.actions.report",
             [
                 ["model", "=", this.props.resModel],
@@ -50,6 +62,7 @@ export class ReportsKanban extends Component {
             ["id", "name", "report_name", "report_type"],
             { order: "name asc" }
         );
+        this.state.reports = (reports || []).filter((rep) => !isReportBlacklisted(rep.report_name));
     }
 
     onNewReport() {

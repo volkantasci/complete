@@ -25,6 +25,7 @@ DEFAULT_METADATA_MODELS = (
     "report.paperformat",
     "base.automation",
     "mail.template",
+    "sms.template",
     "studio.approval.rule",
     "ir.attachment",
 )
@@ -54,6 +55,61 @@ AUTO_EXCLUDED_FIELDS = frozenset(
         "website_message_ids",
     }
 )
+
+# Exported field lists per metadata model: only the fields listed here are serialized for the
+# model (the rest of its stored fields are skipped).  A model missing from this mapping
+# serializes every stored non-excluded field.  Text message templates export their body,
+# language, model and name.
+EXPORTED_MODEL_FIELDS = {
+    "sms.template": frozenset({"body", "lang", "model", "name"}),
+}
+
+# Stored computed fields serialized in addition to the stored non-computed fields: server
+# actions export their activity fields, mail-post autofollow flag and template links.
+EXTRA_EXPORTED_COMPUTED_FIELDS = {
+    "sms.template": frozenset({"model"}),
+    "ir.actions.server": frozenset(
+        {
+            "activity_type_id",
+            "activity_summary",
+            "activity_date_deadline_range",
+            "activity_date_deadline_range_type",
+            "activity_user_type",
+            "activity_user_field_name",
+            "mail_post_autofollow",
+            "template_id",
+            "sms_template_id",
+        }
+    ),
+}
+
+# Relations that must never be serialized for a model: the target record has no meaningful
+# external identifier or is recomputed by the consuming model.
+NOT_EXPORTED_RELATIONS = {
+    "ir.actions.server": frozenset(
+        {
+            "partner_ids",
+            "activity_user_id",
+            "activity_role_id",
+            "activity_plan_id",
+            "subtype_ids",
+        }
+    ),
+}
+
+
+def _is_field_exported(model_name, field_name, field_obj):
+    """Return whether the field belongs to the model's exported field list."""
+    if field_name in AUTO_EXCLUDED_FIELDS or not field_obj.store:
+        return False
+    if field_obj.type == "one2many":
+        return False
+    if field_name in NOT_EXPORTED_RELATIONS.get(model_name, ()):
+        return False
+    if field_obj.compute and field_name not in EXTRA_EXPORTED_COMPUTED_FIELDS.get(model_name, ()):
+        return False
+    whitelist = EXPORTED_MODEL_FIELDS.get(model_name)
+    return whitelist is None or field_name in whitelist
 
 
 class StudioExportModel(models.Model):
@@ -290,9 +346,7 @@ def build_studio_export_zip(env, wizard):
                 xmlid = ln.xmlid or f"studio_customization.{model_name.replace('.', '_')}_{rec.id}"
                 chunks.append(f'    <record id="{escape(xmlid)}" model="{escape(model_name)}">')
                 for fname, fobj in model_obj._fields.items():
-                    if fname in AUTO_EXCLUDED_FIELDS or not fobj.store or fobj.compute:
-                        continue
-                    if fobj.type == "one2many":
+                    if not _is_field_exported(model_name, fname, fobj):
                         continue
                     if model_name == "ir.ui.view" and fname in (
                         "arch_prev",
@@ -350,12 +404,7 @@ def build_studio_export_zip(env, wizard):
                     )
                     chunks.append(f'    <record id="{escape(xmlid)}" model="{escape(model_name)}">')
                     for fname, fobj in model_obj._fields.items():
-                        if (
-                            fname in AUTO_EXCLUDED_FIELDS
-                            or not fobj.store
-                            or fobj.compute
-                            or fobj.type == "one2many"
-                        ):
+                        if not _is_field_exported(model_name, fname, fobj):
                             continue
                         line_xml = _serialize_field_xml(
                             rec, fname, fobj, resolve_xmlid, binary_files, warnings

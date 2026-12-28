@@ -616,6 +616,202 @@ class TestWebStudioUI(HttpCase):
             rule.unlink()
             hdr_view.unlink()
 
+    def test_chrome_report_editor_language_and_shared_layout_fields(self):
+        self.env["res.lang"]._activate_lang("fr_FR")
+        fr = self.env["res.lang"].sudo().search([("code", "=", "fr_FR")], limit=1)
+        partner = self.env["res.partner"].create({"name": "R27 Layout Partner"})
+        self.authenticate("admin", "admin")
+        created = self.make_jsonrpc_request(
+            "/web_studio/create_new_report",
+            {"model_name": "res.partner", "layout": "web.external_layout"},
+        )
+        report_name = created["name"]
+        js_flow = """
+        (async () => {
+            const waitFor = (fn, label, ms = 20000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+            const clickButton = async (root, text, label) => {
+                const btn = await waitFor(
+                    () =>
+                        Array.from(root().querySelectorAll("button")).find((b) =>
+                            (b.textContent || "").includes(text)
+                        ),
+                    label
+                );
+                btn.click();
+                return btn;
+            };
+            // Wait for the form controller to be loaded so Studio opens in editor mode
+            await waitFor(
+                () =>
+                    document.querySelector(".o_form_view .o_form_sheet") &&
+                    document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn"),
+                "Partner form view ready"
+            );
+            const toggleBtn = document.querySelector(
+                ".o_web_studio_navbar_item .o_studio_toggle_btn"
+            );
+            toggleBtn.click();
+            await waitFor(
+                () => document.querySelector(".o_studio_editor_menu"),
+                "Studio editor menu"
+            );
+            const reportsTab = await waitFor(
+                () =>
+                    Array.from(
+                        document.querySelectorAll(".o_studio_editor_menu .o_studio_section_tab")
+                    ).find((b) => b.textContent.trim() === "Reports"),
+                "Reports tab"
+            );
+            reportsTab.click();
+            const tile = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_studio_report_tile")).find((t) =>
+                        (t.textContent || "").includes("__REPORT_NAME__")
+                    ),
+                "Report tile"
+            );
+            tile.click();
+            await waitFor(() => document.querySelector(".o_studio_report_editor"), "Report editor");
+            // R27.2: the language button is matched by the bilingual language name
+            const reTabs = () => document.querySelector(".o_studio_report_editor");
+            await clickButton(reTabs, "Sources", "Sources tab");
+            await clickButton(reTabs, "Translate", "Translate button");
+            const langBtn = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_studio_re_lang_btn")).find((b) =>
+                        (b.textContent || "").includes("French / Fran\u00e7ais")
+                    ),
+                "French bilingual language button"
+            );
+            langBtn.click();
+            await waitFor(
+                () =>
+                    document.querySelector(".o_studio_re_lang_btn[data-lang-code='fr_FR']") &&
+                    document
+                        .querySelector(".o_studio_re_lang_btn[data-lang-code='fr_FR']")
+                        .getAttribute("aria-pressed") === "true",
+                "French language button checked"
+            );
+            // R26: iframe stylesheet hides layout header/footer SVG shapes
+            const frame = document.querySelector(".o_studio_re_page_frame");
+            if (!frame || !(frame.srcdoc || "").includes(".header svg")) {
+                throw new Error("Report editor iframe stylesheet must hide header/footer SVG");
+            }
+            // R26: a field inserted in the shared layout template uses the company prefix
+            await clickButton(reTabs, "external_layout_body", "layout body source view");
+            await clickButton(reTabs, "Editor", "Editor tab");
+            await clickButton(reTabs, "Dynamic Field", "Dynamic Field button");
+            const fieldSelect = await waitFor(
+                () => document.querySelector(".modal .modal-body select"),
+                "Dynamic field picker select"
+            );
+            fieldSelect.value = "name";
+            fieldSelect.dispatchEvent(new Event("change", { bubbles: true }));
+            const insertBtn = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".modal-footer button")).find(
+                        (b) => b.textContent.trim() === "Insert"
+                    ),
+                "Dynamic field Insert button"
+            );
+            insertBtn.click();
+            await clickButton(reTabs, "Sources", "Sources tab again");
+            const layoutArch = await waitFor(
+                () => {
+                    const ta = document.querySelector(".o_studio_re_sources_pane textarea");
+                    return ta && ta.value.includes('t-field="company.name"') ? ta.value : null;
+                },
+                "company field inserted in layout arch"
+            );
+            if (layoutArch.includes('t-field="doc.name"')) {
+                throw new Error("layout insertion must not use the doc prefix");
+            }
+            // Save the layout edit before switching the active source view
+            await waitFor(() => document.querySelector(".o_studio_re_save_btn"), "Save button");
+            document.querySelector(".o_studio_re_save_btn").click();
+            await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_notification")).some((n) =>
+                        (n.textContent || "").includes("Report saved")
+                    ),
+                "Report saved notification (layout)"
+            );
+            // R26: a field inserted in the report body (document template) uses the doc prefix
+            await clickButton(reTabs, "Report Document", "report document source view");
+            await clickButton(reTabs, "Editor", "Editor tab 2");
+            await clickButton(reTabs, "Dynamic Field", "Dynamic Field button 2");
+            const fieldSelect2 = await waitFor(
+                () => document.querySelector(".modal .modal-body select"),
+                "Dynamic field picker select 2"
+            );
+            fieldSelect2.value = "name";
+            fieldSelect2.dispatchEvent(new Event("change", { bubbles: true }));
+            const insertBtn2 = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".modal-footer button")).find(
+                        (b) => b.textContent.trim() === "Insert"
+                    ),
+                "Dynamic field Insert button 2"
+            );
+            insertBtn2.click();
+            await clickButton(reTabs, "Sources", "Sources tab 3");
+            await waitFor(
+                () => {
+                    const ta = document.querySelector(".o_studio_re_sources_pane textarea");
+                    return ta && ta.value.includes('t-field="doc.name"');
+                },
+                "doc field inserted in report body arch"
+            );
+            // Save the document edit through the report editor
+            const saveBtn = await waitFor(
+                () => document.querySelector(".o_studio_re_save_btn"),
+                "Save button 2"
+            );
+            saveBtn.click();
+            await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_notification")).some((n) =>
+                        (n.textContent || "").includes("Report saved")
+                    ),
+                "Report saved notification (document)"
+            );
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_REPORT_LAYOUT_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """.replace("__REPORT_NAME__", report_name)
+        try:
+            self.browser_js(
+                f"/odoo/res.partner/{partner.id}",
+                js_flow,
+                login="admin",
+                ready="document.readyState === 'complete'",
+            )
+        finally:
+            fr.write({"active": False})
+        # The saved Studio QWeb diff views carry the inserted field paths
+        diff_views = (
+            self.env["ir.ui.view"]
+            .sudo()
+            .search([("key", "=like", "web_studio.report_editor_customization_diff.view.%")])
+        )
+        archs = "\n".join(diff_views.mapped("arch_db"))
+        self.assertIn('t-field="company.name"', archs)
+        self.assertIn('t-field="doc.name"', archs)
+
 
 @tagged("post_install", "-at_install")
 class TestWebStudioMobileUI(HttpCase):

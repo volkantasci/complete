@@ -434,6 +434,11 @@ class MailTemplateStudio(models.Model):
     _inherit = ["mail.template", "studio.mixin"]
 
 
+class SmsTemplateStudio(models.Model):
+    _name = "sms.template"
+    _inherit = ["sms.template", "studio.mixin"]
+
+
 class ResGroupsStudio(models.Model):
     _name = "res.groups"
     _inherit = ["res.groups", "studio.mixin"]
