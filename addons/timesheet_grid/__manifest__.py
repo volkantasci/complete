@@ -40,6 +40,9 @@
         "web.assets_backend_lazy": [
             "timesheet_grid/static/src/views/timesheet_validation_pivot/**/*",
         ],
+        "web.assets_tests": [
+            "timesheet_grid/static/tests/tours/**/*",
+        ],
     },
     "pre_init_hook": "pre_init_hook",
     "post_init_hook": "post_init_hook",

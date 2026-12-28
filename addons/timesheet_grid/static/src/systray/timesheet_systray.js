@@ -497,6 +497,8 @@ export class TimesheetSystray extends Component {
             return;
         }
         this.state.editingLineId = row.id;
+        // R10.4: the active timesheet identifier is scoped per database/user.
+        this.timer.setActiveTimesheet?.(row.id);
         this.state.editLineDraft = {
             name: row.name || "",
             projectId: Array.isArray(row.project_id) ? row.project_id[0] : false,
@@ -509,6 +511,7 @@ export class TimesheetSystray extends Component {
 
     cancelInlineEdit() {
         this.state.editingLineId = null;
+        this.timer.setActiveTimesheet?.(false);
     }
 
     async saveInlineEdit(row) {
@@ -525,6 +528,7 @@ export class TimesheetSystray extends Component {
             unit_amount: hours,
         });
         this.state.editingLineId = null;
+        this.timer.setActiveTimesheet?.(false);
         await this.cache.refresh();
         this.env.bus.trigger("timesheet_grid:reload");
     }
@@ -532,6 +536,7 @@ export class TimesheetSystray extends Component {
     async deleteInlineEdit(row) {
         await this.orm.unlink("account.analytic.line", [row.id]);
         this.state.editingLineId = null;
+        this.timer.setActiveTimesheet?.(false);
         await this.cache.refresh();
         this.env.bus.trigger("timesheet_grid:reload");
     }
