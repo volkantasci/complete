@@ -21,6 +21,9 @@
             "planning_field_service_sale_timesheet_barcodes/static/src/fsm_catalog_barcode_patch.js",
             "planning_field_service_sale_timesheet_barcodes/static/src/fsm_catalog_barcode_patch.xml",
         ],
+        "web.assets_unit_tests": [
+            "planning_field_service_sale_timesheet_barcodes/static/tests/**/*.test.js",
+        ],
     },
     "installable": True,
     "application": False,
