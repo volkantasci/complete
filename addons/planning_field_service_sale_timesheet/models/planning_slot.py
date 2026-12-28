@@ -463,6 +463,11 @@ class FieldServiceBillingSlot(models.Model):
 
     def action_open_timesheets(self):
         self.ensure_one()
+        # A project/task-linked planning shift keeps the project-timesheet
+        # action from project_timesheet_forecast; the intervention-specific
+        # action applies to shifts without a project/task link (R26).
+        if self.project_id or self.task_id:
+            return super().action_open_timesheets()
         employee = self.employee_public_ids[:1]
         project = self.company_id.planning_project_id or self.env.company.planning_project_id
         action = self.env["ir.actions.actions"]._for_xml_id("hr_timesheet.timesheet_action_all")

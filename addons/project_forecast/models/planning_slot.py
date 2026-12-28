@@ -212,10 +212,9 @@ class ProjectForecastPlanningSlot(models.Model):
     def _print_planning_get_slot_title(self, slot, group_by=None):
         """Shift label for printed schedules, enriched with project and task."""
         group_by = group_by or []
-        if "role_id" in group_by and slot.resource_ids:
-            base = ", ".join(slot.resource_ids.mapped("name"))
-        else:
-            base = slot.role_id.name or _("Shift")
+        # Keep the base planning title (local times, allocated duration and
+        # resource/role label) and append the project/task enrichment (R5/R17).
+        base = super()._print_planning_get_slot_title(slot, group_by)
         suffix = []
         if slot.project_id and "project_id" not in group_by:
             suffix.append(slot.project_id.name)
