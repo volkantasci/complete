@@ -13,4 +13,24 @@
             </button>
         </xpath>
     </t>
+
+    <t t-name="timesheet_grid.TimesheetOvertimeIndication">
+        <span
+            t-if="this.show"
+            class="o_grid_overtime_badge o_ts_overtime_indication text-nowrap"
+            t-att-class="this.toneClass"
+            t-att-title="this.title"
+            t-out="this.text"
+        />
+    </t>
+
+    <!-- R16.2: the project/task row overtime indication beside the row part, using the
+         reactive props supplied by the timesheet grid controller. -->
+    <t t-name="timesheet_grid.GridRendererOvertime" t-inherit="web_grid.GridRenderer" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('o_grid_row_part')]" position="after">
+            <t t-if="this.props.getRowOvertimeProps">
+                <TimesheetOvertimeIndication t-props="this.props.getRowOvertimeProps(row, part)"/>
+            </t>
+        </xpath>
+    </t>
 </templates>

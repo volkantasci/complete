@@ -7,11 +7,20 @@ import { AvatarCard } from "@mail/core/web/avatar_card/avatar_card";
 import { usePopover } from "@web/core/popover/popover_hook";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { patch } from "@web/core/utils/patch";
 import { KanbanController } from "@web/views/kanban/kanban_controller";
 import { kanbanView } from "@web/views/kanban/kanban_view";
 import { GridController } from "@web_grid/grid_controller";
 import { GridModel, addDaysIso, addMonthsIso, isoToday } from "@web_grid/grid_model";
+import { GridRenderer } from "@web_grid/grid_renderer";
 import { gridView } from "@web_grid/grid_view";
+
+import { TimesheetOvertimeIndication } from "./timesheet_overtime";
+
+// R16.2: the row overtime indication is a component of the grid renderer.
+patch(GridRenderer, {
+    components: { ...(GridRenderer.components || {}), TimesheetOvertimeIndication },
+});
 
 const gridComponents = registry.category("grid_components");
 
@@ -46,6 +55,7 @@ export class CompleteTimesheetGridModel extends GridModel {
             employeeDailyHours: {},
             employeePeriodStats: {},
             employeeLastValidatedDates: {},
+            overtimeRows: {},
         };
 
         const isMyTimesheets = Boolean(context && context.is_my_timesheets);
@@ -102,6 +112,44 @@ export class CompleteTimesheetGridModel extends GridModel {
                     .call("hr.employee", "get_last_validated_timesheet_date", [secIds], { context })
                     .then((res) => {
                         extra.employeeLastValidatedDates = res || {};
+                    })
+                    .catch(() => {})
+            );
+        }
+
+        // R16.2: project/task row overtime data (allocated and recorded hours) for the rows of
+        // the page, read once per row field and keyed by "field:id".
+        const overtimeIds = {};
+        for (const entry of (matrix && matrix.entries) || []) {
+            for (const part of entry.rows || []) {
+                const rowField = rowFields.find((r) => r.name === part.field);
+                if (!rowField || !rowField.relation) {
+                    continue;
+                }
+                if (!["project.project", "project.task"].includes(rowField.relation)) {
+                    continue;
+                }
+                const resId = part.res_id || part.value;
+                if (!resId) {
+                    continue;
+                }
+                (overtimeIds[rowField.name] ||= new Set()).add(resId);
+            }
+        }
+        for (const rowField of rowFields) {
+            const ids = overtimeIds[rowField.name];
+            if (!ids || !ids.size || !rowField.relation) {
+                continue;
+            }
+            promises.push(
+                this.orm
+                    .call(rowField.relation, "get_planned_and_worked_hours", [[...ids]], {
+                        context,
+                    })
+                    .then((res) => {
+                        for (const [id, data] of Object.entries(res || {})) {
+                            extra.overtimeRows[`${rowField.name}:${id}`] = data;
+                        }
                     })
                     .catch(() => {})
             );
@@ -182,6 +230,7 @@ export class CompleteTimesheetGridController extends GridController {
             ...super.rendererProps,
             getCellMeta: this.getCellMeta.bind(this),
             getSectionMeta: this.getSectionMeta.bind(this),
+            getRowOvertimeProps: this.getRowOvertimeProps.bind(this),
             getColumnTotalMeta: this.getColumnTotalMeta.bind(this),
             getGrandTotalMeta: this.getGrandTotalMeta.bind(this),
             canInlineCreateSection: this.canInlineCreateSection.bind(this),
@@ -304,6 +353,30 @@ export class CompleteTimesheetGridController extends GridController {
             badgeClass,
             daily,
             totalClass,
+        };
+    }
+
+    /**
+     * R16.2: reactive overtime props of a project/task row part (allocated minus recorded
+     * hours; shown only when the allocated hours are above zero). The data comes from
+     * get_planned_and_worked_hours of the row's record, fetched with the page.
+     */
+    getRowOvertimeProps(row, part) {
+        const extra = this.model.state.extra || {};
+        const resId = part.res_id || part.value;
+        const data = (extra.overtimeRows || {})[`${part.field}:${resId}`];
+        if (!data) {
+            return {};
+        }
+        const allocated = Number(data.allocated_hours || 0);
+        const worked = Number(data.worked_hours || 0);
+        const targetLeft = Math.round((allocated - worked) * 10000) / 10000;
+        return {
+            targetLeft,
+            targetLimitsSet: allocated > 0,
+            workingHours: allocated,
+            name: part.label || "",
+            formatValue: (value, opts) => this.formatValue(value, opts),
         };
     }
 
