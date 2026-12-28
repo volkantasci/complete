@@ -399,9 +399,17 @@ class AccountAnalyticLine(models.Model):
         self.unit_amount = rounded_hours
         return rounded_hours
 
+    def _get_timesheets_to_merge(self):
+        """Return the lines eligible for the merge wizard.
+
+        Default: draft lines with a project set. Extensions may narrow the
+        selection further (for example lines already reinvoiced on a posted move).
+        """
+        return self.filtered(lambda ln: ln.project_id and not ln.validated)
+
     def action_merge_timesheets(self):
-        """Open the Merge Timesheets wizard when at least two draft entries are selected."""
-        drafts = self.filtered(lambda ln: ln.project_id and not ln.validated)
+        """Open the Merge Timesheets wizard when at least two eligible entries are selected."""
+        drafts = self._get_timesheets_to_merge()
         if len(drafts) < 2:
             return {
                 "type": "ir.actions.client",
@@ -409,7 +417,8 @@ class AccountAnalyticLine(models.Model):
                 "params": {
                     "type": "warning",
                     "message": self.env._(
-                        "Select at least two draft timesheets in order to merge them."
+                        "There are no timesheets to merge: select at least two draft "
+                        "timesheets with a project."
                     ),
                     "sticky": False,
                 },

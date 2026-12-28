@@ -55,6 +55,15 @@ touch) under `docs/assets/sale_renting/`:
 
   ![Pickup Receipt Report](../../docs/assets/sale_renting/11-rental-pickup-receipt.png)
 
+## Wave R1 batch 045 delta
+
+- **R40 rented quantity:** `product.product.qty_in_rent` groups active rental lines by product and order-line unit, converts each line's delivered-minus-returned quantity to the product unit without rounding and sums signed totals.
+- **R41 duration note:** the rental duration note is added only on rentable lines of rental orders; non-rentable lines and ordinary sales lines keep their description.
+- **R42 rental analysis:** the report SQL converts ordered, delivered and returned quantities with line and template unit factors and shows the product template's reference unit; other dimensions, dates and prices keep baseline results.
+- **R35 demo helper:** demo rental orders confirm through the sale demo-confirmation helper.
+
+No new screenshots were added for this delta; baseline captures remain.
+
 ## License
 
 `AGPL-3.0-only`

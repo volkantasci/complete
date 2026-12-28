@@ -16,16 +16,26 @@ class RentingProductVariant(models.Model):
     )
 
     def _sum_active_rented_qty(self, variant_ids: list[int]) -> dict[int, float]:
+        """Sum delivered minus returned units per product, converted from each
+        line's unit to the product unit without rounding; signed totals (R40)."""
         rows = self.env["sale.order.line"]._read_group(
             aggregates=["qty_delivered:sum", "qty_returned:sum"],
-            groupby=["product_id"],
+            groupby=["product_id", "product_uom_id"],
             domain=[
                 ("product_id", "in", variant_ids),
                 ("state", "=", "sale"),
                 ("is_rental", "=", True),
             ],
         )
-        return {rec.id: max(0.0, (out or 0.0) - (back or 0.0)) for rec, out, back in rows}
+        totals: dict[int, float] = {}
+        for product, uom, out, back in rows:
+            if not product:
+                continue
+            qty = (out or 0.0) - (back or 0.0)
+            if uom and product.uom_id and uom != product.uom_id:
+                qty = uom._compute_quantity(qty, product.uom_id, round=False)
+            totals[product.id] = totals.get(product.id, 0.0) + qty
+        return totals
 
     def _compute_qty_in_rent(self) -> None:
         eligible = self.filtered(lambda var: var.id and var.rent_periodicity)

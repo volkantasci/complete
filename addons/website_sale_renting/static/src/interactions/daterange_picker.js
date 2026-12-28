@@ -162,11 +162,44 @@ export class RentalDateRangePicker extends Interaction {
     }
 
     _isDayDisabled(isoDay) {
+        if (this.activeTarget === "end" && this._isBeforeMinimumReturn(isoDay)) {
+            return true;
+        }
         if (!this.constraints?.has_rental_calendar) {
             return false;
         }
         const slots = this.constraints.working_days_and_hours?.[isoDay];
         return !slots || slots.length === 0;
+    }
+
+    _isBeforeMinimumReturn(isoDay) {
+        const minSeconds = Number(this.constraints?.minimum_rental_duration || 0);
+        if (!(minSeconds > 0) || !this.startDay) {
+            return false;
+        }
+        const startUtc = parseUtcString(
+            zonedToUtcString(
+                this.startDay,
+                this.startSlot.hour || 0,
+                this.startSlot.minute || 0,
+                this.websiteTz
+            )
+        );
+        if (!startUtc) {
+            return false;
+        }
+        const minReturn = new Date(startUtc.getTime() + minSeconds * 1000);
+        const minParts = getZonedParts(minReturn, this.websiteTz);
+        const minIso = isoFromParts(minParts);
+        if (isoDay < minIso) {
+            return true;
+        }
+        if (isoDay > minIso) {
+            return false;
+        }
+        // Same calendar day as the threshold: the chosen return clock must land after it.
+        const endMins = (this.endSlot.hour || 0) * 60 + (this.endSlot.minute || 0);
+        return endMins < minParts.hour * 60 + minParts.minute;
     }
 
     _setWarning(message) {

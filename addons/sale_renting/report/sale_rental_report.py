@@ -46,15 +46,15 @@ class SaleRentalAnalysisReport(models.Model):
                 sol.product_id AS product_id,
                 pt.id AS product_tmpl_id,
                 pt.categ_id AS categ_id,
-                sol.product_uom_id AS product_uom_id,
+                pt.uom_id AS product_uom_id,
                 so.partner_id AS partner_id,
                 so.user_id AS user_id,
                 so.company_id AS company_id,
                 so.currency_id AS currency_id,
                 so.state AS state,
-                sol.product_uom_qty * lu.factor / NULLIF(tu.factor, 0) AS quantity,
-                sol.qty_delivered * lu.factor / NULLIF(tu.factor, 0) AS qty_delivered,
-                sol.qty_returned * lu.factor / NULLIF(tu.factor, 0) AS qty_returned,
+                sol.product_uom_qty * lu.factor / NULLIF(ptu.factor, 0) AS quantity,
+                sol.qty_delivered * lu.factor / NULLIF(ptu.factor, 0) AS qty_delivered,
+                sol.qty_returned * lu.factor / NULLIF(ptu.factor, 0) AS qty_returned,
                 sol.price_subtotal
                     / GREATEST((so.rental_return_date::date - so.rental_start_date::date) + 1, 1)
                     AS price
@@ -63,7 +63,7 @@ class SaleRentalAnalysisReport(models.Model):
             INNER JOIN product_product pp ON pp.id = sol.product_id
             INNER JOIN product_template pt ON pt.id = pp.product_tmpl_id
             INNER JOIN uom_uom lu ON lu.id = sol.product_uom_id
-            INNER JOIN uom_uom tu ON tu.id = pt.uom_id
+            INNER JOIN uom_uom ptu ON ptu.id = pt.uom_id
             CROSS JOIN LATERAL generate_series(
                 so.rental_start_date::date,
                 so.rental_return_date::date,

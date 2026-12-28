@@ -123,6 +123,12 @@ class AccountAnalyticLine(models.Model):
     def _is_updatable_timesheet(self):
         return super()._is_updatable_timesheet() and not self.validated  # block validated
 
+    def _get_timesheets_to_merge(self):
+        """Exclude lines whose reinvoicing move is already posted (R36)."""
+        return super()._get_timesheets_to_merge().filtered(
+            lambda ln: not (ln.reinvoice_move_id and ln.reinvoice_move_id.state == "posted")
+        )
+
     @api.model
     def grid_update_cell(self, domain, measure_field_name, value):  # grid guard
         invoiced = self.sudo().search(

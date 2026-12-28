@@ -181,8 +181,15 @@ class AppointmentInvite(models.Model):
             )
             if existing:
                 defaults["short_code"] = existing.short_code
-            elif "short_code" in fields_list:
-                defaults["short_code"] = self._get_unique_short_code(app_type.name)
+            elif "short_code" in fields_list and not self.env.context.get(
+                "default_short_code"
+            ):
+                token = defaults.get("access_token") or uuid.uuid4().hex
+                defaults.setdefault("access_token", token)
+                draft = self.new({"access_token": token})
+                defaults["short_code"] = draft._get_unique_short_code(
+                    appointment_type=app_type
+                )
         elif "short_code" in fields_list and not defaults.get("short_code"):
             defaults["short_code"] = self._get_unique_short_code()
         return defaults
@@ -203,16 +210,63 @@ class AppointmentInvite(models.Model):
         return sorted(set(ids))
 
     @api.model
-    def _get_unique_short_code(self, seed_name=None):
+    def _get_unique_short_code(self, short_code=None, appointment_type=None):
+        """Return a unique short code for an invitation link (R50).
+
+        Candidate priority: name-based code for the appointment type, then the
+        explicit short code, then the invitation's current code, then the first
+        eight characters of the access token (or a random eight-hex code).
+        Uniqueness is checked against every link with elevated access and
+        excluding the current record; on collision the candidate is suffixed
+        with a hyphen and eight token characters (or a random eight-hex code).
+        """
+        invite = self[:1]
+        token = (invite.access_token or "") if invite else ""
+        origin_id = invite._origin.id if invite else 0
+        # Only use a persisted/current code; reading short_code on a brand-new
+        # record would trigger its default (the helper itself).
+        current_code = (invite.short_code or "") if invite and origin_id else ""
+        def _is_taken(code):
+            domain = [("short_code", "=", code)]
+            if origin_id:
+                domain.append(("id", "!=", origin_id))
+            return bool(self.sudo().search_count(domain))
+
+        # The type's normalized name yields the bare code only while the type
+        # has no invitation link visible to the user. Once links exist, the
+        # name stays as the collision base so a further link becomes
+        # <name>-<eight token characters>; explicit/current codes win over the
+        # token prefix.
         candidate = None
-        if seed_name:
-            slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", seed_name.strip().lower()).strip("-")
+        if appointment_type:
+            slug = re.sub(
+                r"[\s\-*]+", "-", (appointment_type.name or "").strip().lower()
+            )
             if slug and SHORT_CODE_RE.match(slug):
-                candidate = slug[:24]
-                if self.sudo().search_count([("short_code", "=", candidate)]):
-                    candidate = None
-        while not candidate or self.sudo().search_count([("short_code", "=", candidate)]):
-            candidate = secrets.token_hex(4)
+                has_links = bool(
+                    self.sudo().search_count(
+                        [("appointment_type_ids", "in", appointment_type.ids)]
+                    )
+                )
+                if not has_links:
+                    candidate = slug
+                elif not (short_code or current_code) and _is_taken(slug):
+                    candidate = slug
+        if not candidate:
+            candidate = (
+                short_code
+                or current_code
+                or (token[:8] if token else secrets.token_hex(4))
+            )
+
+        if _is_taken(candidate):
+            base = candidate
+            # The suffix uses the trailing eight characters of the invite's
+            # access token (not the token prefix and never the whole token).
+            suffix = token[-8:] if len(token) >= 8 else secrets.token_hex(4)
+            candidate = f"{base}-{suffix}"
+            while _is_taken(candidate):
+                candidate = f"{base}-{secrets.token_hex(4)}"
         return candidate
 
     @api.model
@@ -357,7 +411,14 @@ class AppointmentInvite(models.Model):
         if existing:
             self.short_code = existing.short_code
         elif self.short_code and self.sudo().search_count([("short_code", "=", self.short_code)]):
-            self.short_code = self._get_unique_short_code()
+            self.short_code = self._get_unique_short_code(
+                short_code=self.short_code,
+                appointment_type=(
+                    self.appointment_type_ids[:1]
+                    if len(self.appointment_type_ids) == 1
+                    else None
+                ),
+            )
 
     @api.constrains("short_code")
     def _check_short_code_format(self):
@@ -381,7 +442,20 @@ class AppointmentInvite(models.Model):
                 reused |= existing
             else:
                 if not code:
-                    vals["short_code"] = self._get_unique_short_code()
+                    app_type = (
+                        self.env["appointment.type"]
+                        .with_context(active_test=False)
+                        .browse(app_ids[:1])
+                        if len(app_ids) == 1
+                        else None
+                    )
+                    token = vals.get("access_token") or uuid.uuid4().hex
+                    vals.setdefault("access_token", token)
+                    draft = self.new({"access_token": token})
+                    vals["short_code"] = draft._get_unique_short_code(
+                        short_code=code,
+                        appointment_type=app_type or None,
+                    )
                 to_create.append(vals)
         created = super().create(to_create) if to_create else self.browse()
         return reused | created

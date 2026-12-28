@@ -10,6 +10,7 @@
             <form string="Create a Share Link" class="o_appointment_invite_form">
                 <field invisible="1" name="appointment_type_count"/>
                 <field invisible="1" name="schedule_based_on"/>
+                <field invisible="1" name="access_token"/>
                 <field invisible="1" name="suggested_staff_user_ids"/>
                 <field invisible="1" name="suggested_staff_user_count"/>
                 <field invisible="1" name="suggested_resource_ids"/>

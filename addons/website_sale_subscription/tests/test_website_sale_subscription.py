@@ -420,3 +420,200 @@ class TestWebsiteSaleSubscription(HttpCase):
             }
         )
         self.assertAlmostEqual(donation_line._get_pricelist_price(), 25.0, places=2)
+
+    def test_a39_recurring_donation_helper_idempotent_and_company_skip(self):
+        """A39: helper creates data-keyed rules, is idempotent and skips company plans."""
+        Donation = self.env["product.template"]
+        donation_tmpl = self.env.ref("website_sale_subscription.product_recurring_donation")
+        module_data = self.env["ir.model.data"].sudo()
+        Item = self.env["product.pricelist.item"].sudo()
+        names = (
+            "product_recurring_donation_pricing_monthly",
+            "product_recurring_donation_pricing_yearly",
+        )
+
+        def _clear_rules():
+            records = module_data.search(
+                [("module", "=", "website_sale_subscription"), ("name", "in", list(names))]
+            )
+            items = Item.browse(records.mapped("res_id")).exists()
+            records.unlink()
+            items.unlink()
+            Item.search(
+                [
+                    ("product_tmpl_id", "=", donation_tmpl.id),
+                    ("plan_id", "in", [self.plan_monthly.id, self.plan_yearly.id]),
+                ]
+            ).unlink()
+
+        _clear_rules()
+        Donation._ensure_recurring_donation_pricings()
+        for name, plan in (
+            ("product_recurring_donation_pricing_monthly", self.plan_monthly),
+            ("product_recurring_donation_pricing_yearly", self.plan_yearly),
+        ):
+            md = module_data.search(
+                [("module", "=", "website_sale_subscription"), ("name", "=", name)], limit=1
+            )
+            self.assertTrue(md, f"Missing data key {name}")
+            self.assertTrue(md.noupdate)
+            item = Item.browse(md.res_id)
+            self.assertEqual(item.product_tmpl_id, donation_tmpl)
+            self.assertEqual(item.plan_id, plan)
+            self.assertFalse(item.pricelist_id)
+            self.assertEqual(item.applied_on, "1_product")
+            self.assertEqual(item.compute_price, "fixed")
+            self.assertAlmostEqual(item.fixed_price, 1.0, places=2)
+
+        rules_count = Item.search_count(
+            [
+                ("product_tmpl_id", "=", donation_tmpl.id),
+                ("plan_id", "in", [self.plan_monthly.id, self.plan_yearly.id]),
+            ]
+        )
+        self.assertEqual(rules_count, 2)
+        Donation._ensure_recurring_donation_pricings()
+        self.assertEqual(
+            Item.search_count(
+                [
+                    ("product_tmpl_id", "=", donation_tmpl.id),
+                    ("plan_id", "in", [self.plan_monthly.id, self.plan_yearly.id]),
+                ]
+            ),
+            rules_count,
+        )
+
+        # A company-bound monthly plan is skipped while the yearly rule is created.
+        _clear_rules()
+        self.plan_monthly.write({"company_id": self.env.company.id})
+        Donation._ensure_recurring_donation_pricings()
+        self.assertFalse(
+            module_data.search(
+                [
+                    ("module", "=", "website_sale_subscription"),
+                    ("name", "=", "product_recurring_donation_pricing_monthly"),
+                ],
+                limit=1,
+            )
+        )
+        self.assertFalse(
+            Item.search_count(
+                [
+                    ("product_tmpl_id", "=", donation_tmpl.id),
+                    ("plan_id", "=", self.plan_monthly.id),
+                ]
+            )
+        )
+        self.assertTrue(
+            module_data.search(
+                [
+                    ("module", "=", "website_sale_subscription"),
+                    ("name", "=", "product_recurring_donation_pricing_yearly"),
+                ],
+                limit=1,
+            )
+        )
+        yearly_rule = Item.search(
+            [
+                ("product_tmpl_id", "=", donation_tmpl.id),
+                ("plan_id", "=", self.plan_yearly.id),
+            ]
+        )
+        self.assertEqual(len(yearly_rule), 1)
+        Donation._ensure_recurring_donation_pricings()
+        self.assertEqual(
+            Item.search_count(
+                [
+                    ("product_tmpl_id", "=", donation_tmpl.id),
+                    ("plan_id", "=", self.plan_yearly.id),
+                ]
+            ),
+            1,
+        )
+
+    def test_a40_daily_plan_table_and_one_time_template_compile(self):
+        """A40: a daily plan normalizes with 365 days/year; one-time template compiles cleanly."""
+        daily_plan = self.env["sale.subscription.plan"].create(
+            {
+                "name": "Daily Advisory Plan",
+                "billing_period_value": 1,
+                "billing_period_unit": "month",
+            }
+        )
+        self.env.cr.execute(
+            "UPDATE sale_subscription_plan SET billing_period_unit = 'day' WHERE id = %s",
+            (daily_plan.id,),
+        )
+        daily_plan.invalidate_recordset(["billing_period_unit"])
+        weekly_plan = self.env["sale.subscription.plan"].create(
+            {
+                "name": "Weekly Advisory Plan",
+                "billing_period_value": 1,
+                "billing_period_unit": "week",
+            }
+        )
+        product = self.env["product.template"].create(
+            {
+                "name": "Daily Advisory Retainer",
+                "type": "service",
+                "sale_ok": True,
+                "recurring_invoice": True,
+                "list_price": 10.0,
+                "website_published": True,
+                "taxes_id": [Command.clear()],
+            }
+        )
+        self.env["product.pricelist.item"].create(
+            [
+                {
+                    "pricelist_id": False,
+                    "applied_on": "1_product",
+                    "product_tmpl_id": product.id,
+                    "plan_id": daily_plan.id,
+                    "compute_price": "fixed",
+                    "fixed_price": 10.0,
+                },
+                {
+                    "pricelist_id": False,
+                    "applied_on": "1_product",
+                    "product_tmpl_id": product.id,
+                    "plan_id": weekly_plan.id,
+                    "compute_price": "fixed",
+                    "fixed_price": 50.0,
+                },
+            ]
+        )
+        info = self.make_jsonrpc_request(
+            "/website_sale/get_combination_info",
+            {
+                "product_template_id": product.id,
+                "product_id": product.product_variant_id.id,
+                "combination": [],
+                "add_qty": 1,
+            },
+        )
+        rows = {row["plan_id"]: row for row in info["pricings"]}
+        daily_row = rows[daily_plan.id]
+        weekly_row = rows[weekly_plan.id]
+        self.assertEqual(daily_row["minimum_billing_unit"], "day")
+        self.assertAlmostEqual(daily_row["to_minimum_billing_period"], 10.0, places=2)
+        self.assertIn("/ day", daily_row["formatted_minimum_rate"])
+        self.assertEqual(daily_row["discounted_price"], 0)
+        # 50 per week normalized to the daily cycle: 50 * 52 / 365 = 7.123...
+        self.assertAlmostEqual(weekly_row["to_minimum_billing_period"], 7.12, places=2)
+        self.assertIn("/ day", weekly_row["formatted_minimum_rate"])
+        self.assertGreaterEqual(weekly_row["discounted_price"], 28)
+
+        with self.assertNoLogs("odoo.addons.base.models.ir_qweb", level="WARNING"):
+            html = self.env["ir.qweb"]._render(
+                "website_sale_subscription.subscription_one_time_sale",
+                {
+                    "combination_info": {
+                        "original_list_price": 28.0,
+                        "formatted_original_list_price": "$ 28.00",
+                    },
+                    "active_plan_id": 0,
+                },
+            )
+        self.assertIn("Buy Once", str(html))
+        self.assertIn("28.00", str(html))

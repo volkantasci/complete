@@ -16,6 +16,14 @@ Clean-room AGPL-3.0-only Sales Timesheet Enterprise addon for Complete on Odoo 2
 - **Timesheet Analysis Measures:** `billing_target` and `billing_time_target` SQL columns added to `timesheets.analysis.report`.
 - **Settings:** Invoicing Policy, Billable Time Targets, and Leaderboard toggles under Timesheets Settings, with dynamic menu visibility.
 
+## Wave R1 batch 045 delta
+
+- **R36 merge selection:** overrides the timesheet merge hook to exclude lines whose reinvoicing move is posted (draft or cancelled reinvoicing moves remain mergeable) and uses the no-eligible-lines warning.
+- **R37 menu blacklist:** maps the configuration/assistant/UoM-day/HR-user/leaderboard menu rules onto Complete's menu XML-IDs.
+- **R38 sticky header:** sticky KPI/leaderboard header styles; the EE-only ActiveWatch task-name hooks and timer inline billable toggle remain out of scope.
+
+No new screenshots were added for this delta; baseline captures remain.
+
 ## Screenshots
 
 ![My Timesheets](../../docs/assets/sale_timesheet_enterprise/01-my-timesheets.png)

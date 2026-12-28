@@ -105,7 +105,7 @@
         <field eval="obj(ref('demo_prod_cinema_rig')).product_variant_id.id" model="product.template" name="product_id"/>
         <field eval="2.0" name="product_uom_qty"/>
     </record>
-    <function model="sale.order" name="action_confirm">
+    <function model="sale.order" name="_action_confirm_demo">
         <value eval="[ref('demo_rental_order_booked')]"/>
     </function>
 
@@ -120,7 +120,7 @@
         <field eval="obj(ref('demo_prod_sound_rig')).product_variant_id.id" model="product.template" name="product_id"/>
         <field eval="1.0" name="product_uom_qty"/>
     </record>
-    <function model="sale.order" name="action_confirm">
+    <function model="sale.order" name="_action_confirm_demo">
         <value eval="[ref('demo_rental_order_late_pickup')]"/>
     </function>
 
@@ -135,7 +135,7 @@
         <field eval="obj(ref('demo_prod_cinema_rig')).product_variant_id.id" model="product.template" name="product_id"/>
         <field eval="2.0" name="product_uom_qty"/>
     </record>
-    <function model="sale.order" name="action_confirm">
+    <function model="sale.order" name="_action_confirm_demo">
         <value eval="[ref('demo_rental_order_pickedup')]"/>
     </function>
     <record model="sale.order.line" id="demo_rental_line_pickedup_cam">
@@ -158,7 +158,7 @@
         <field eval="obj(ref('demo_prod_protection')).product_variant_id.id" model="product.template" name="product_id"/>
         <field eval="1.0" name="product_uom_qty"/>
     </record>
-    <function model="sale.order" name="action_confirm">
+    <function model="sale.order" name="_action_confirm_demo">
         <value eval="[ref('demo_rental_order_late_return')]"/>
     </function>
     <record model="sale.order.line" id="demo_rental_line_late_return_cam">
@@ -176,7 +176,7 @@
         <field eval="obj(ref('demo_prod_sound_rig')).product_variant_id.id" model="product.template" name="product_id"/>
         <field eval="2.0" name="product_uom_qty"/>
     </record>
-    <function model="sale.order" name="action_confirm">
+    <function model="sale.order" name="_action_confirm_demo">
         <value eval="[ref('demo_rental_order_returned')]"/>
     </function>
     <record model="sale.order.line" id="demo_rental_line_returned_pa">

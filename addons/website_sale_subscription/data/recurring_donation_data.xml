@@ -13,5 +13,5 @@
         <field ref="website_sale.product_category_donations" name="categ_id"/>
     </record>
 
-    <function model="product.template" name="_ensure_recurring_donation_pricings"/>
+    <function model="product.template" name="_create_recurring_donation_rules"/>
 </odoo>

@@ -4,7 +4,7 @@
     <t t-name="sale_timesheet_enterprise.TimesheetKpiLeaderboardHeader">
         <div
             t-if="this.data.show_rates || this.data.show_leaderboard"
-            class="o_timesheet_kpi_leaderboard_header mx-3 my-2 px-3 py-2 border d-flex flex-wrap align-items-center justify-content-between gap-3"
+            class="o_timesheet_kpi_leaderboard_header position-sticky start-0 z-1 mx-3 my-2 px-3 py-2 border d-flex flex-wrap align-items-center justify-content-between gap-3"
         >
             <div t-if="this.data.show_rates" class="d-flex flex-wrap align-items-center gap-4">
                 <div class="o_ts_kpi_period d-flex flex-column lh-sm text-muted">

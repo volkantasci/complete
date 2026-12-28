@@ -11,6 +11,14 @@ Auto-installed bridge linking **Website eCommerce** (`website_sale`) and **Renta
 - Exposes JSON-RPC endpoints `/rental/product/constraints` (working calendar days/hours and minimum duration), `/rental/product/availabilities` (extension hook), and `/shop/cart/update_renting` (in-place cart period editing with rollback and warning messages), plus rental date normalization on product and combo configurator routes.
 - Validates rental orders prior to checkout (missing/inverted bounds, minimum quantity per line, 15-minute past-pickup grace period, and company `rental_resource_calendar_id` working alignment), restricts delivery day selection to the rental start date, ships the dynamic `s_rental_search` Website Builder snippet and shop top-bar toggle (`rental_top_opt`), and adds an optional multi-website **Website** column before **Company** on `sale_renting.rental_order_view_list`.
 
+## Wave R1 batch 045 delta
+
+- **R43 default dates with offset:** `/website_sale/get_combination_info` serializes default pickup and return datetimes with their UTC offset (`+00:00`) so the browser date-range picker reads the default in the visitor's timezone.
+- **R44 minimum duration and message:** the minimum extra duration is `(ceil(min_qty / qty) - 1)` rental periods, taking the maximum over cart lines; the picker disables return dates on or before the minimum return date; the validation message names affected products and says the selected period is too short for the ordered quantity.
+- **R45 regression coverage:** the default end already extends by `(minimum_quantity - 1)` periods; A38 covers the default period and the shorter-period error.
+
+No new screenshots were added for this delta; baseline captures remain.
+
 ## Screenshots
 
 ![Storefront catalog displaying rental and subscription suffixes with header date filter](../../docs/assets/website_sale_renting/01-shop-rental-sub-catalog.png)
