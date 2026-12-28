@@ -71,7 +71,7 @@ export function isTemplateOnlyNode(node) {
 
 /** True when ``node`` renders its own element (not template-only, not a component marker). */
 export function rendersElement(node) {
-    return Boolean(node) && !isTemplateOnlyNode(node);
+    return Boolean(node) && !isTemplateOnlyNode(node) && !isComponentNode(node);
 }
 
 /** True when the expression is a non-false invisible value (dynamic expression or ``1``/``True``). */
@@ -84,9 +84,10 @@ export function isInvisibleExpression(expr) {
 }
 
 /**
- * Add the show-invisible marker class to ``node`` when it renders an element and the
- * invisible expression is active.  Template-only nodes and component nodes never receive
- * the class (component visibility keeps its property flag).
+ * Test-only helper: exercise the R25.1 DOM class rule (only element-rendering nodes get the
+ * marker; template-only and component nodes never do).  The Studio canvas applies
+ * ``o_studio_invisible_preview`` through its QWeb class bindings on rendered elements and
+ * never calls this function.
  */
 export function applyShowInvisibleMarker(node, invisibleExpr) {
     if (!node || !node.classList) {

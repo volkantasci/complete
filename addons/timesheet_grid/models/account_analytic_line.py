@@ -623,7 +623,9 @@ class AccountAnalyticLine(models.Model):
         def _calendar_unusual(cal, tz_name=None):
             if not cal or cal._is_flexible():
                 return []
-            tz = ZoneInfo(tz_name or cal.tz or "UTC")
+            # A resource calendar carries no timezone of its own: use the employee's zone when
+            # given, otherwise the current user's (R16.3 company-calendar fallback).
+            tz = ZoneInfo(tz_name or self.env.user.tz or "UTC")
             s_dt = datetime.combine(start_d, time.min, tzinfo=tz)
             e_dt = datetime.combine(end_d, time.max, tzinfo=tz)
             unusual = cal._get_unusual_days(s_dt, e_dt, company_id=cal.company_id)
