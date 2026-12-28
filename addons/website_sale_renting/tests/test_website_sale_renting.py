@@ -112,7 +112,7 @@ class TestWebsiteSaleRenting(HttpCase):
         event_installed = bool(
             Module.search_count([("name", "=", "event"), ("state", "=", "installed")])
         )
-        names = ["website_sale_renting"]
+        names = ["website_sale_renting", "website_sale_subscription"]
         if event_installed:
             names += ["event_enterprise", "event_social"]
         for name in names:

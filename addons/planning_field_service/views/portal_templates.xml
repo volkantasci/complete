@@ -97,7 +97,9 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="field_service_sign_form" class="mt-2">
+                                    <form id="field_service_sign_form" class="mt-2"
+                                          t-attf-data-sign-url="/my/field-service/{{ intervention.id }}/sign"
+                                          t-att-data-access-token="access_token">
                                         <div class="d-flex align-items-center gap-2 mb-2">
                                             <input type="text" name="signer_name" class="form-control flex-grow-1" placeholder="Full name"/>
                                             <button type="button" class="btn btn-light border o_fsm_portal_sign_close_landscape"
@@ -116,6 +118,8 @@
                             var canvas = document.getElementById("field_service_signature_canvas");
                             var form = document.getElementById("field_service_sign_form");
                             if (!canvas || !form) return;
+                            var signUrl = form.dataset.signUrl;
+                            var accessToken = form.dataset.accessToken;
                             var ctx = canvas.getContext("2d");
                             var drawing = false;
                             canvas.addEventListener("pointerdown", function (e) {
@@ -130,13 +134,13 @@
                                 ev.preventDefault();
                                 var name = form.querySelector("input[name=signer_name]").value;
                                 var signature = canvas.toDataURL("image/png");
-                                fetch("/my/field-service/{{ intervention.id }}/sign", {
+                                fetch(signUrl, {
                                     method: "POST",
                                     headers: {"Content-Type": "application/json"},
                                     body: JSON.stringify({
                                         jsonrpc: "2.0", method: "call", params: {
                                             name: name, signature: signature,
-                                            access_token: "{{ access_token }}"
+                                            access_token: accessToken
                                         }
                                     })
                                 }).then(function (r) { return r.json(); }).then(function (res) {
