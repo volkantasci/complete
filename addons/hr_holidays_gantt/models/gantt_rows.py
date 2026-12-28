@@ -25,14 +25,26 @@ class HhgGanttRows(models.AbstractModel):
 
     @api.model
     def _hhg_every_employee(self, groupby):
-        """Whether employees without requests get rows (R13 point 1).
+        """Whether employees without requests get rows (R13 point 1, R4 of batch 047).
 
-        The view is grouped by the employee alone and every condition of the user's own search,
-        as the client sent it, is about the employee.
+        The view is grouped with the employee field as its last level and every condition of the
+        user's own search, as the client sent it, is about the employee.
         """
         user_domain = self.env.context.get('user_domain') or []
-        return list(groupby or []) == ['employee_id'] and self._hrg_concerns_only(
+        return list(groupby or [])[-1:] == ['employee_id'] and self._hrg_concerns_only(
             user_domain, 'employee_id')
+
+    @api.model
+    def _hhg_scoped_domain(self, domain):
+        """The domain of the data call with the employees restricted to the current companies (R4).
+
+        Only the employees of the companies selected by the user are listed by the helper: an
+        employee of another allowed company that is not selected is not listed, nor one of a
+        company the user may not access.
+        """
+        return list(domain or []) + [
+            ('employee_id.company_id', 'in', self.env.companies.ids),
+        ]
 
     @api.model
     def _gantt_unavailability(self, group_field, record_ids, period_start, period_stop, scale_name):

@@ -6,16 +6,39 @@ import { isHalfDayPrecision, lunchRoundedParts } from "./employee_layout";
 
 const { DateTime } = luxon;
 
+/** The employee field whose grouping is sent last (R2). */
+const EMPLOYEE_FIELD = "employee_id";
+
 /**
  * The model of the employee variant of the Gantt view: it hands the user's search to the server
- * (R3), builds a range chosen from the menu around today when today is displayed (R6) and draws
- * a pill over two half days on one of them at lunch (R8).
+ * (R3), moves the employee grouping last (R2), builds a range chosen from the menu around today
+ * when today is displayed (R6) and draws a pill over two half days on one of them at lunch (R8).
  */
 export class EmployeeTimelineModel extends TimelineModel {
     /** R3: the user's own conditions (filters, search field, favourites) as the context key. */
     async load(searchParams = {}) {
         this._userDomain = this._readUserDomain(searchParams);
-        return super.load(searchParams);
+        const groupedBy = this._getGroupedBy(searchParams.groupBy);
+        return super.load({ ...searchParams, groupBy: groupedBy });
+    }
+
+    /**
+     * R2: the grouping sent with the data request. The search model's grouping list is kept
+     * unchanged when it does not hold the employee field; otherwise the employee grouping is
+     * moved to the last position, whatever place the search menu gave it. The search menu keeps
+     * showing the user's selected facets in their chosen order; only the request changes.
+     * @param {string[]} [groupBy]
+     * @returns {string[]}
+     */
+    _getGroupedBy(groupBy) {
+        const list = [...(groupBy || [])];
+        const index = list.indexOf(EMPLOYEE_FIELD);
+        if (index === -1) {
+            return list;
+        }
+        list.splice(index, 1);
+        list.push(EMPLOYEE_FIELD);
+        return list;
     }
 
     /**

@@ -256,9 +256,9 @@ class TestTimeOffLeaveTours(TimeOffToursBase):
         self._demo_like()
         self._tour('hhg_a52_total_row')
 
-    def test_a53_no_new_button(self):
+    def test_a53_new_button(self):
         self._demo_like()
-        self._tour('hhg_a53_no_new_button')
+        self._tour('hhg_a53_new_button')
 
     def test_a54_date_grouping(self):
         self._demo_like()

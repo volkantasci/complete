@@ -96,13 +96,16 @@ It extends the employee variant of ``hr_gantt``:
   attendances that began before the period's end and before now. The browser reads
   "now" once for each load. An open attendance is drawn from its check-in to now,
   and its end snaps to its column's part.
-- **Employee rows.** When the view is grouped by employee alone and every condition
-  of the user's search concerns the employee (the employee field, a field reached
-  through it, or an attendance field that only repeats one of the employee: the
-  department, the manager, the attendance manager, the working schedule), the data
-  call uses ``_get_gantt_data_with_empty`` of ``hr_gantt``: every active employee
-  that matches gets a row, by name, 20 to a page, and the pager counts employees.
-  Otherwise the rows are those of the Gantt view.
+- **Employee rows.** When the employee field is the last grouping level and every
+  condition of the user's search concerns the employee (the employee field, a field
+  reached through it, or an attendance field that only repeats one of the employee:
+  the department, the manager, the attendance manager, the working schedule), the
+  data call uses ``_get_gantt_data_with_empty`` of ``hr_gantt``: every active
+  employee that matches gets a row, 20 to a page, and the pager counts employees.
+  This also holds with several grouping levels (for example Department then
+  Employee, or Manager then Employee): every employee row carries its parent group
+  values, parent groups stay contiguous and are ordered by their values. Otherwise
+  the rows are those of the Gantt view.
 - **Unavailable periods.** The Community's unavailable intervals of each employee
   of the page, read with the rights of the system and placed at the same clock
   time in the user's time zone: no contract, the schedule's hours, whole-day
@@ -116,8 +119,8 @@ It extends the employee variant of ``hr_gantt``:
   follows the window live (``RESIZE_DELAY``). A fully flexible employee has the
   hours only, no bar and no tooltip. Only internal users get progress values.
 - **Names.** In the data call's answer, ``hag_without_contract`` lists the
-  employees of the page with no contract version in the period; their names are in
-  the danger colour (grouping by employee alone).
+  employees of the page with no contract version in the period whenever the
+  employee field is the last grouping level; their names are in the danger colour.
 - **Folding.** A click on a folded header opens it, with Ctrl too; with Shift it
   does nothing. The folding itself is the Gantt view's, worked out at every load.
 - **The empty-view helper.** With at most one row and no attendance in it, the

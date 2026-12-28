@@ -1072,13 +1072,21 @@ scenario("hhg_a52_total_row", async () => {
     );
 });
 
-// A53: no New button (the leave half)
-scenario("hhg_a53_no_new_button", async () => {
-    assert(!$(".o_tl_button_add"), "no New button of the view");
+// R6: the New button of the leave view
+scenario("hhg_a53_new_button", async () => {
+    assert($(".o_tl_button_add"), "the New button of the view");
     assert(
-        !$$(".o_control_panel button").some((el) => clean(el.textContent) === "New"),
-        `no button named New: ${texts(".o_control_panel button")}`
+        $$(".o_control_panel button").some((el) => clean(el.textContent) === "New"),
+        `a button named New: ${texts(".o_control_panel button")}`
     );
+    await realClick($(".o_tl_button_add"));
+    await until(() => $(".modal .o_form_view"), "the New Time Off form", 20000);
+    assert(
+        clean($(".modal .modal-title").textContent).includes("New Time Off"),
+        `the dialog title: ${clean($(".modal .modal-title").textContent)}`
+    );
+    await closeDialog();
+    await until(() => $(".o_tl_renderer") && !$(".modal"), "the Gantt view returns");
 });
 
 // A54: no Date grouping

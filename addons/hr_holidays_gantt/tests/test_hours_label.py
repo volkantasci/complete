@@ -136,3 +136,31 @@ class TestHoursLabel(fx.TimeOffGanttMixin, TransactionCase):
         bare = fx._employee(self.env, 'Toff Bare', schedule, contract_date_start=False)
         self.assertEqual(
             self.labels(ended | bare), {'Toff Ended': 168, 'Toff Bare': 168})
+
+    def test_a5_working_time_leave_hours(self):
+        schedule = self.env['resource.calendar'].create({
+            'name': 'HHG 047 40h Working Hours',
+            'company_id': self.env.company.id,
+            'attendance_ids': [
+                (0, 0, {'dayofweek': str(day), 'hour_from': 8.0, 'hour_to': 16.0})
+                for day in range(5)
+            ],
+        })
+        employee = fx._employee(self.env, 'Toff 047 Working', schedule)
+        working_type = self.env['hr.work.entry.type'].create({
+            'name': 'Toff 047 Working Time',
+            'code': 'T47W',
+            'display_code': 'W47',
+            'color': 3,
+            'count_as': 'working_time',
+            'request_unit': 'hour',
+            'unit_of_measure': 'hour',
+            'requires_allocation': False,
+            'leave_validation_type': 'hr',
+        })
+        fx.make_leave(
+            self.env, employee, working_type, date(2026, 11, 15),
+            duration='specific', hours=(9.0, 13.0),
+        )
+        self.assertEqual(
+            self.labels(employee, fx.WEEK, 'week'), {'Toff 047 Working': 44})

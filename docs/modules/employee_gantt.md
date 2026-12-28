@@ -30,6 +30,11 @@ Technical reference:
 - **Your search reaches the server.** The view tells the server which search
   conditions you have set, so that a view can list employees who have no record
   yet (the attendance view does).
+- **The employee grouping goes last.** When the grouping list holds the employee
+  field, the view sends it as the last grouping level, whatever place the search
+  menu gave it: Employee then Department is requested as Department then Employee.
+  A grouping without the employee field is unchanged, and the search menu keeps
+  showing your facets in the order you chose.
 - **A range chosen around today.** When today is inside the period on screen and
   you choose another range, the new range is built around today and not around
   the middle of the visible part. In a view that shows several periods, the whole
@@ -72,8 +77,14 @@ rules the helper follows:
 - The employees are searched with your own rights, so you never see a row of an
   employee you may not see. Archived employees appear only when the search asks
   for them.
-- The helper accepts exactly one grouping field, which must be a relation; a call
-  without the period, without a grouping or with several is refused with an
+- The helper accepts one or more grouping fields, each a relation. The last field
+  is the displayed group; the earlier fields are parent groups, read on the
+  employees through the relation or through a field that repeats it (the
+  employee's department, for example). A parent the employee does not carry makes
+  the helper fall back to the groups that have records. The employees are ordered
+  by their parent values first, so the rows of one parent stay together across
+  pages, and each row carries its parent values. A call without the period, without
+  a grouping or with a displayed field that is not a relation is refused with an
   error.
 
 The developer reference is in the README.

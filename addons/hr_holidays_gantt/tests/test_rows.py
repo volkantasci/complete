@@ -151,3 +151,30 @@ class TestRows(fx.TimeOffGanttMixin, TransactionCase):
             sorted(self.row_names(result)), sorted([fx.PEER_NAME, approver.employee_id.name]))
         self.assertEqual(result['length'], 2)
         self.assertTrue(all(self.groups_with_records(result)))
+
+    def test_a4_multilevel_overview_company_scope(self):
+        department = self.env['hr.department'].create({'name': 'Toff 047 Department'})
+        schedule = fx.find_schedule(self.env)
+        employee_a = fx._employee(
+            self.env, 'Toff 047 Employee A', schedule, department_id=department.id)
+        other_company = self.env['res.company'].create({'name': 'Toff 047 Other Company'})
+        employee_b = fx._employee(
+            self.env, 'Toff 047 Employee B', schedule,
+            department_id=department.id, company_id=other_company.id)
+        self.env.flush_all()
+        company_ids = self.env(user=self.users['toff_officer']).companies.ids
+        result = self.env['hr.leave']._get_gantt_data_with_empty(
+            [
+                ('employee_id.name', 'ilike', 'Toff 047'),
+                ('employee_id.company_id', 'in', company_ids),
+            ],
+            ['department_id', 'employee_id'],
+            fx.LEAVE_SPEC,
+            start_date=fx.MONTH[0],
+            stop_date=fx.MONTH[1],
+            scale='month',
+        )
+        names = [group['employee_id'][1] for group in result['groups'] if group.get('employee_id')]
+        self.assertIn(employee_a.name, names)
+        self.assertNotIn(employee_b.name, names)
+        self.assertTrue(all(group.get('department_id') for group in result['groups']))

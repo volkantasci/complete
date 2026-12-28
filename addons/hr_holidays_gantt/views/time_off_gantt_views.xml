@@ -19,7 +19,8 @@
                    decoration-info="state in ('confirm', 'validate1')"
                    decoration-secondary="state == 'cancel'"
                    display_unavailability="1" progress_bar="employee_id"
-                   total_row="1" plan="0">
+                   total_row="1" plan="0"
+                   form_view_id="%(hr_holidays.hr_leave_view_form_dashboard_manager_new_time_off)d">
                 <field name="state"/>
             </gantt>
         </field>
