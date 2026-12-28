@@ -143,10 +143,13 @@ class TestTimesheetUnavailabilityUI047(HttpCase):
         )
 
     def _check_grid_counts(self, path, header_count):
-        """Every 7-day grid week contains one Wednesday and one weekend.  The column headers use
-        the company/current-user calendar (two weekend columns on All Timesheets, three with the
-        current user's Wednesday off on My Timesheets); the employee's section block and row
-        cells add the employee's own Wednesday off (three cells)."""
+        """The counts follow the drawn week and the calendar of each surface: the grid never marks
+        today's column unavailable (baseline `!col.isToday`), so the expected counts are derived
+        from the rendered column headers instead of being hard-coded (works on any weekday).
+        Column headers use the company/current-user calendar (weekend columns only on All
+        Timesheets, weekend plus the current user's Wednesday off on My Timesheets); the
+        employee's section fillers and row cells use the employee's own calendar (weekend plus
+        Wednesday off), still excluding today's column."""
         script = ("""
             (async () => {
                 for (const k of Object.keys(localStorage)) {
@@ -168,32 +171,58 @@ class TestTimesheetUnavailabilityUI047(HttpCase):
                     () => document.querySelectorAll(".o_grid_cell").length >= 7,
                     "the row cells"
                 );
+                const columns = Array.from(document.querySelectorAll(".o_grid_col_header")).map(
+                    (el) => ({
+                        weekday: (el.querySelector(".o_grid_col_line1")?.textContent || "")
+                            .replace(",", "")
+                            .trim(),
+                        isToday: el.classList.contains("o_grid_today"),
+                    })
+                );
+                const isWeekend = (weekday) => weekday === "Sat" || weekday === "Sun";
+                const isOwnDayOff = (weekday) => isWeekend(weekday) || weekday === "Wed";
+                const myMode = HEADER_COUNT === 3;
+                const expectedHeaders = columns.filter(
+                    (col) =>
+                        !col.isToday &&
+                        (myMode ? isOwnDayOff(col.weekday) : isWeekend(col.weekday))
+                ).length;
+                const expectedRow = columns.filter(
+                    (col) => !col.isToday && isOwnDayOff(col.weekday)
+                ).length;
+                const colCount = columns.length;
                 const cells = document.querySelectorAll(".o_grid_cell");
                 const unavailable = document.querySelectorAll(".o_grid_cell.o_grid_unavail");
                 const headers = document.querySelectorAll(".o_grid_col_header.o_grid_unavail");
-                if (headers.length !== HEADER_COUNT) {
+                if (headers.length !== expectedHeaders) {
                     throw new Error(
-                        "Expected HEADER_COUNT unavailable column headers, got " + headers.length
+                        "Expected " + expectedHeaders + " unavailable column headers, got " +
+                        headers.length + " (columns " + JSON.stringify(columns) + ")"
                     );
                 }
-                if (cells.length !== 7) {
-                    throw new Error("Expected 7 row cells, got " + cells.length);
-                }
-                if (unavailable.length !== 3) {
+                if (cells.length !== colCount) {
                     throw new Error(
-                        "Expected 3 unavailable row cells, got " + unavailable.length
+                        "Expected " + colCount + " row cells, got " + cells.length
+                    );
+                }
+                if (unavailable.length !== expectedRow) {
+                    throw new Error(
+                        "Expected " + expectedRow + " unavailable row cells, got " +
+                        unavailable.length
                     );
                 }
                 const sections = document.querySelectorAll(".o_grid_section_header");
                 if (sections.length) {
                     await waitFor(
-                        () => document.querySelectorAll(".o_grid_section_cell").length >= 7,
+                        () =>
+                            document.querySelectorAll(".o_grid_section_cell").length >=
+                            colCount,
                         "the employee section header cells"
                     );
                     const sectionCells = document.querySelectorAll(".o_grid_section_cell");
-                    if (sectionCells.length !== 7) {
+                    if (sectionCells.length !== colCount) {
                         throw new Error(
-                            "Expected 7 section cells, got " + sectionCells.length
+                            "Expected " + colCount + " section cells, got " + sectionCells.length
                         );
                     }
                     // The section's own add-line filler cells follow the employee calendar.
@@ -203,10 +232,10 @@ class TestTimesheetUnavailabilityUI047(HttpCase):
                     const fillerUnavailable = document.querySelectorAll(
                         ".o_grid_add_line_filler.o_grid_unavail"
                     );
-                    if (fillers.length !== 7 || fillerUnavailable.length !== 3) {
+                    if (fillers.length !== colCount || fillerUnavailable.length !== expectedRow) {
                         throw new Error(
-                            "Expected 7 section fillers with 3 unavailable, got " +
-                            fillers.length + "/" + fillerUnavailable.length
+                            "Expected " + colCount + " section fillers with " + expectedRow +
+                            " unavailable, got " + fillers.length + "/" + fillerUnavailable.length
                         );
                     }
                 }
