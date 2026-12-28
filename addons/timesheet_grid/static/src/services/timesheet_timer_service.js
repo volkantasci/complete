@@ -6,6 +6,7 @@ import { proxy } from "@odoo/owl";
 import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
+import { session } from "@web/session";
 import { formatGridFloatFactor, formatGridFloatTime, parseGridFloatFactor, parseGridFloatTime } from "@web_grid/grid_components";
 
 function todayIso() {
@@ -66,9 +67,32 @@ export function parseDurationToSeconds(rawText) {
     return Math.max(0, Math.round(hours * 3600));
 }
 
-function sessionStorageKey() {
-    // The baseline active timer sessions key keeps its name (R10.4).
-    return `complete_ts_session_${user.userId || 0}_${todayIso()}`;
+/** R10.4: append the database name and the user identifier to a timer storage key. */
+export function scopedStorageKey(baseKey, dbName, userId) {
+    const db = dbName || "default";
+    const uid = Number(userId) || 0;
+    return `${baseKey}.db_${db}.user_${uid}`;
+}
+
+/**
+ * R10.4 storage keys of the timer for one database, user and day.
+ * The active timer sessions key keeps its baseline name and payload shape; the
+ * first-open time, manual change, running session state and active timesheet
+ * identifier are scoped by database and user so two databases or two users in
+ * the same browser never share a running timer or a manual override.
+ */
+export function timerStorageKeys(scope = {}) {
+    const dbName = scope.dbName ?? (session && session.db) ?? "";
+    const userId = Number(scope.userId ?? user.userId ?? 0);
+    const date = scope.date || todayIso();
+    const base = `${userId}_${date}`;
+    return {
+        sessions: `complete_ts_session_${base}`,
+        runState: scopedStorageKey(`complete_ts_timer_run_${base}`, dbName, userId),
+        firstOpen: scopedStorageKey(`complete_ts_first_open_${base}`, dbName, userId),
+        manualChange: scopedStorageKey(`complete_ts_manual_change_${base}`, dbName, userId),
+        activeTimesheet: scopedStorageKey(`complete_ts_active_timesheet_${base}`, dbName, userId),
+    };
 }
 
 export const LAST_VISITED_STORAGE_KEY = "complete_ts_last_visited_task";
@@ -100,42 +124,107 @@ export const completeStaticTimerService = {
             pausedForInput: false,
             nowMs: Date.now(),
             sessionsToday: [], // [{ startLabel, endLabel, seconds }]
+            firstOpenAt: null, // epoch ms: first timer open of the day
+            activeTimesheetId: false, // active timesheet identifier of the running timer
             employeeData: null,
             roundingValues: { minimum_duration: 15, rounding: 15 },
             defaultValues: {},
         });
 
-        const loadPersistedSession = () => {
+        // R10.4: database + user scoped keys (see timerStorageKeys).
+        const keys = timerStorageKeys();
+
+        const readJson = (key) => {
             try {
-                const raw = window.localStorage.getItem(sessionStorageKey());
-                if (!raw) {
-                    return;
-                }
-                const parsed = JSON.parse(raw);
-                state.sessionActive = Boolean(parsed.sessionActive);
-                state.sessionStartedAt = parsed.sessionStartedAt || null;
-                state.timerStartedAt = parsed.timerStartedAt || null;
-                state.accumulatedSeconds = Number(parsed.accumulatedSeconds || 0);
-                state.manualEdited = Boolean(parsed.manualEdited);
-                state.sessionsToday = Array.isArray(parsed.sessionsToday) ? parsed.sessionsToday : [];
+                const raw = window.localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : null;
             } catch {
-                // Ignore storage parse error
+                return null;
+            }
+        };
+        const writeJson = (key, value) => {
+            try {
+                window.localStorage.setItem(key, JSON.stringify(value));
+            } catch {
+                // Ignore storage errors
+            }
+        };
+
+        const loadPersistedSession = () => {
+            // Baseline sessions key: completed session intervals and baseline payload.
+            const sessions = readJson(keys.sessions);
+            if (sessions && Array.isArray(sessions.sessionsToday)) {
+                state.sessionsToday = sessions.sessionsToday;
+            }
+            // Running state, manual override, first-open time and active
+            // timesheet identifier are only read from the database/user scoped
+            // keys, never from the shared baseline sessions key, so two
+            // databases or two users in one browser cannot leak a running timer
+            // or a manual override into each other.
+            const run = readJson(keys.runState);
+            if (run) {
+                state.sessionActive = Boolean(run.sessionActive);
+                state.sessionStartedAt = run.sessionStartedAt || null;
+                state.timerStartedAt = run.timerStartedAt || null;
+                state.accumulatedSeconds = Number(run.accumulatedSeconds || 0);
+            }
+            const manual = readJson(keys.manualChange);
+            if (manual) {
+                state.manualEdited = Boolean(manual.manualEdited);
+            }
+            const firstOpen = readJson(keys.firstOpen);
+            if (firstOpen && firstOpen.firstOpenAt) {
+                state.firstOpenAt = firstOpen.firstOpenAt;
+            }
+            const active = readJson(keys.activeTimesheet);
+            if (active && active.timesheetId) {
+                state.activeTimesheetId = active.timesheetId;
             }
         };
 
         const persistSession = () => {
+            const now = Date.now();
+            if (!state.firstOpenAt) {
+                state.firstOpenAt = now;
+            }
+            // Baseline sessions key and payload shape stay unchanged.
+            writeJson(keys.sessions, {
+                sessionActive: state.sessionActive,
+                sessionStartedAt: state.sessionStartedAt,
+                timerStartedAt: state.timerStartedAt,
+                accumulatedSeconds: state.accumulatedSeconds,
+                manualEdited: state.manualEdited,
+                sessionsToday: state.sessionsToday,
+            });
+            // Database/user scoped copies of the running state, manual override,
+            // first-open time and active timesheet identifier.
+            writeJson(keys.runState, {
+                sessionActive: state.sessionActive,
+                sessionStartedAt: state.sessionStartedAt,
+                timerStartedAt: state.timerStartedAt,
+                accumulatedSeconds: state.accumulatedSeconds,
+            });
+            writeJson(keys.manualChange, { manualEdited: state.manualEdited });
+            writeJson(keys.firstOpen, { firstOpenAt: state.firstOpenAt });
+            if (state.activeTimesheetId) {
+                writeJson(keys.activeTimesheet, { timesheetId: state.activeTimesheetId });
+            } else {
+                try {
+                    window.localStorage.removeItem(keys.activeTimesheet);
+                } catch {
+                    // Ignore storage errors
+                }
+            }
+        };
+
+        const setActiveTimesheet = (timesheetId) => {
+            state.activeTimesheetId = timesheetId || false;
             try {
-                window.localStorage.setItem(
-                    sessionStorageKey(),
-                    JSON.stringify({
-                        sessionActive: state.sessionActive,
-                        sessionStartedAt: state.sessionStartedAt,
-                        timerStartedAt: state.timerStartedAt,
-                        accumulatedSeconds: state.accumulatedSeconds,
-                        manualEdited: state.manualEdited,
-                        sessionsToday: state.sessionsToday,
-                    })
-                );
+                if (state.activeTimesheetId) {
+                    writeJson(keys.activeTimesheet, { timesheetId: state.activeTimesheetId });
+                } else {
+                    window.localStorage.removeItem(keys.activeTimesheet);
+                }
             } catch {
                 // Ignore storage errors
             }
@@ -182,6 +271,9 @@ export const completeStaticTimerService = {
 
         const startSession = () => {
             const now = Date.now();
+            if (!state.firstOpenAt) {
+                state.firstOpenAt = now;
+            }
             state.sessionActive = true;
             state.sessionStartedAt = now;
             state.timerStartedAt = now;
@@ -206,6 +298,7 @@ export const completeStaticTimerService = {
             state.sessionActive = false;
             state.sessionStartedAt = null;
             state.timerStartedAt = null;
+            state.activeTimesheetId = false;
             persistSession();
         };
 
@@ -216,6 +309,7 @@ export const completeStaticTimerService = {
             state.pausedForInput = false;
             state.timerStartedAt = state.sessionActive ? now : null;
             state.nowMs = now;
+            state.activeTimesheetId = false;
             persistSession();
         };
 
@@ -245,12 +339,14 @@ export const completeStaticTimerService = {
 
         return {
             state,
+            storageKeys: keys,
             getElapsedSeconds,
             startSession,
             endSession,
             resetTimer,
             pauseForManualInput,
             resumeFromManualInput,
+            setActiveTimesheet,
             tick,
             computeSaveHours() {
                 const secs = getElapsedSeconds();

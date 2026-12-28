@@ -43,6 +43,9 @@
         "web.assets_unit_tests": [
             "timesheet_grid/static/tests/**/*.test.js",
         ],
+        "web.assets_tests": [
+            "timesheet_grid/static/tests/tours/**/*",
+        ],
     },
     "pre_init_hook": "pre_init_hook",
     "post_init_hook": "post_init_hook",

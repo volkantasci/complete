@@ -14,7 +14,7 @@
                 aria-label="Timesheets Timer"
                 t-on-click.stop="this.togglePopover"
             >
-                <svg class="o_ts_play_svg" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                <svg class="o_ts_play_svg" data-icon="play_circle" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
                     <circle
                         cx="10"
                         cy="10"
