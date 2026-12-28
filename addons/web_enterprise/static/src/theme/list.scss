@@ -1,7 +1,9 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
-// List view (001b R26): not striped, row hover and selection roles, grouped
+// List view (001b R26): not striped (the Community list renderer adds no striped
+// class to ungrouped lists and the theme keeps no striping override), row hover and
+// selection roles, grouped
 // first-row shadow, footer totals and the frame next to a search panel.
 
 .o_list_renderer {

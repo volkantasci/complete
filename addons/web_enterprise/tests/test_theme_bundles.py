@@ -3,6 +3,7 @@
 import re
 
 from odoo.tests.common import TransactionCase, tagged
+from odoo.tools.misc import file_path
 
 ROLES_LIGHT = 'web_enterprise/static/src/theme/roles_light.scss'
 ROLES_DARK = 'web_enterprise/static/src/theme/roles_dark.scss'
@@ -108,3 +109,33 @@ class TestThemeBundles(TransactionCase):
 
     def test_print_bundle_light(self):
         self.assertIn('--o-cws-scheme:light', self._css('web.assets_web_print'))
+
+    def test_R21_card_padding_and_graph_clip(self):
+        # R21: the theme no longer pins the card padding variables; padding comes from
+        # the shared card gutters of the kanban renderer, and a dashboard graph inside a
+        # card record is clipped to the card's bottom corner radii.
+        light = self._css('web.assets_web')
+        self.assertNotIn('--card-padding-v:10px', light)
+        self.assertNotIn('--card-padding-h:14px', light)
+        self.assertRegex(
+            light,
+            r'\.o_kanban_record\.o_dashboard_graph\{[^}]*overflow:hidden;'
+            r'border-bottom-left-radius:calc\(var\(--card-border-radius-bottom,0px\)-'
+            r'var\(--card-border-width,1px\)\);'
+            r'border-bottom-right-radius:calc\(var\(--card-border-radius-bottom,0px\)-'
+            r'var\(--card-border-width,1px\)\)\}',
+        )
+
+    def test_R22_list_renderer_striping_has_no_theme_override(self):
+        # R22: Complete keeps no list-renderer inheritance that strips the striped class;
+        # the Community renderer itself adds no striped class to ungrouped lists.
+        light = self._css('web.assets_web')
+        # the theme keeps 001b R26's transparent stripe background and no rule that
+        # removes a striped class from ungrouped list tables
+        self.assertIn('--table-striped-bg:transparent', light)
+        # the 20261223 Community list renderer emits no striped class on ungrouped tables
+        renderer = file_path('web/static/src/views/list/list_renderer.xml')
+        with open(renderer, encoding='utf-8') as handle:
+            xml = handle.read()
+        self.assertIn('unGroupedStyleClasses" t-value="\'\'"', xml)
+        self.assertNotIn('table-striped', xml)

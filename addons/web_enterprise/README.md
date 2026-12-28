@@ -88,6 +88,14 @@ requires, so that tours and other modules can find the tiles.
   other modules (for example the CRM pipeline) get it too. On small screens
   (decided once when the pivot is created) the pivot removes its hover tooltips
   again after each render.
+- **Theme deltas (slice 047).** The theme no longer pins card padding to fixed
+  10/14 px variables: card padding comes from the shared card gutters (8 px on all
+  sides at the default spacer, per R21) and a dashboard graph inside a card record
+  is clipped to the card's bottom corner radii. The theme keeps no list-renderer
+  inheritance that strips row striping; the shared list stays unstriped per
+  001b R26 (R22). The database expiration reason payload (R19) and the home-menu
+  expiration panel thresholds (R20) remain reference-only and are not emitted or
+  rendered by Complete, per 001a's licensing out-of-scope decision.
 
 ### How the colour scheme is decided
 
