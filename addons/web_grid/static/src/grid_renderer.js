@@ -26,6 +26,7 @@ export class GridRenderer extends Component {
         parseValue: t.function(),
         getCellMeta: t.function().optional(),
         getSectionMeta: t.function().optional(),
+        getRowOvertimeProps: t.function().optional(),
         getColumnTotalMeta: t.function().optional(),
         getGrandTotalMeta: t.function().optional(),
         canInlineCreateSection: t.function().optional(),
