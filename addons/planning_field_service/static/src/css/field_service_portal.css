@@ -1,0 +1,36 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_fsm_sign_dialog .o_fsm_portal_sign_close_landscape {
+    display: none;
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+    .o_fsm_sign_modal .o_fsm_sign_dialog {
+        max-width: 100vw;
+        width: 100vw;
+        height: 100vh;
+        max-height: 100vh;
+        margin: 0;
+        padding: 0;
+    }
+
+    .o_fsm_sign_modal .o_fsm_sign_dialog .modal-content {
+        height: 100vh;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .o_fsm_sign_modal .o_fsm_sign_header {
+        display: none;
+    }
+
+    .o_fsm_sign_modal .o_fsm_sign_dialog .o_fsm_portal_sign_close_landscape {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .o_fsm_sign_modal #field_service_signature_canvas {
+        max-height: calc(100vh - 140px);
+    }
+}

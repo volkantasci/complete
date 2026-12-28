@@ -289,6 +289,19 @@ export class CompleteMapModel {
         this._recomputeRoutes();
     }
 
+    _copyUserPosition(pos) {
+        if (!pos) {
+            return null;
+        }
+        return {
+            lat: pos.lat,
+            lng: pos.lng,
+            title: pos.title,
+            address: pos.address,
+            isBrowserGps: Boolean(pos.isBrowserGps),
+        };
+    }
+
     async activateBrowserGps() {
         if (!navigator.geolocation) {
             this.notification.add(
@@ -307,13 +320,13 @@ export class CompleteMapModel {
                     const lat = position.coords.latitude;
                     const lng = position.coords.longitude;
                     this._saveUserPos({ useBrowserLocation: true });
-                    this.state.userPosition = {
+                    this.state.userPosition = this._copyUserPosition({
                         lat,
                         lng,
                         title: _t("Your location"),
                         address: _t("Your location"),
                         isBrowserGps: true,
-                    };
+                    });
                     this._recomputeRoutes();
                     resolve(true);
                 },
@@ -337,21 +350,25 @@ export class CompleteMapModel {
         });
     }
 
-    async _resolveUserAnchor() {
+    async _resolveUserAnchor(data = this.state) {
+        const target = data || this.state;
         const saved = this._readSavedUserPos();
         if (saved && saved.useBrowserLocation) {
             const ok = await this.activateBrowserGps();
             if (ok) {
+                if (target !== this.state && this.state.userPosition) {
+                    target.userPosition = this._copyUserPosition(this.state.userPosition);
+                }
                 return;
             }
         } else if (saved && isValidCoordinate(saved.lat, saved.lng)) {
-            this.state.userPosition = {
+            target.userPosition = this._copyUserPosition({
                 lat: Number(saved.lat),
                 lng: Number(saved.lng),
                 title: saved.title || _t("Your location"),
                 address: saved.address || "",
                 isBrowserGps: false,
-            };
+            });
             return;
         }
 
@@ -378,21 +395,21 @@ export class CompleteMapModel {
                 return;
             }
             if (isValidCoordinate(p.partner_latitude, p.partner_longitude)) {
-                this.state.userPosition = {
+                target.userPosition = this._copyUserPosition({
                     lat: Number(p.partner_latitude),
                     lng: Number(p.partner_longitude),
                     title: p.name || _t("Your location"),
                     address: p.contact_address_complete || p.name || "",
                     isBrowserGps: false,
-                };
+                });
             } else if (p.contact_address_complete) {
-                this.state.userPosition = {
+                target.userPosition = this._copyUserPosition({
                     lat: null,
                     lng: null,
                     title: p.name || _t("Your location"),
                     address: p.contact_address_complete,
                     isBrowserGps: false,
-                };
+                });
             }
         } catch {
             // Keep null userPosition gracefully

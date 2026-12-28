@@ -84,12 +84,33 @@
                          style="max-height: 80px;" alt="Signature"/>
                 </div>
                 <div t-if="can_sign">
-                    <form id="field_service_sign_form" class="mt-2">
-                        <input type="text" name="signer_name" class="form-control mb-2" placeholder="Full name"/>
-                        <canvas id="field_service_signature_canvas" width="400" height="150"
-                                style="border: 1px solid #ccc; touch-action: none;"></canvas>
-                        <button type="submit" class="btn btn-primary mt-2">Sign report</button>
-                    </form>
+                    <button type="button" class="btn btn-primary mt-2 o_fsm_portal_sign_action"
+                            data-bs-toggle="modal" data-bs-target="#o_fsm_sign_report_modal">
+                        Sign report
+                    </button>
+                    <div class="modal fade o_fsm_sign_modal" id="o_fsm_sign_report_modal" tabindex="-1"
+                         role="dialog" aria-labelledby="o_fsm_sign_report_modal_label" aria-hidden="true">
+                        <div class="modal-dialog modal-fullscreen-sm-down o_fsm_sign_dialog py-md-4" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header o_fsm_sign_header">
+                                    <h5 class="modal-title" id="o_fsm_sign_report_modal_label">Sign report</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="field_service_sign_form" class="mt-2">
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <input type="text" name="signer_name" class="form-control flex-grow-1" placeholder="Full name"/>
+                                            <button type="button" class="btn btn-light border o_fsm_portal_sign_close_landscape"
+                                                    data-bs-dismiss="modal" aria-label="Close">Close</button>
+                                        </div>
+                                        <canvas id="field_service_signature_canvas" width="400" height="150"
+                                                style="border: 1px solid #ccc; touch-action: none; max-width: 100%;"></canvas>
+                                        <button type="submit" class="btn btn-primary mt-2">Sign report</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <script>
                         (function () {
                             var canvas = document.getElementById("field_service_signature_canvas");
@@ -119,7 +140,14 @@
                                         }
                                     })
                                 }).then(function (r) { return r.json(); }).then(function (res) {
-                                    if (res.result) { if (res.result.success) { window.location.reload(); } }
+                                    if (res.result &amp;&amp; res.result.success) {
+                                        var modalEl = document.getElementById("o_fsm_sign_report_modal");
+                                        if (modalEl &amp;&amp; window.bootstrap &amp;&amp; window.bootstrap.Modal) {
+                                            var instance = window.bootstrap.Modal.getInstance(modalEl);
+                                            if (instance) { instance.hide(); }
+                                        }
+                                        window.location.reload();
+                                    }
                                 });
                             });
                         })();

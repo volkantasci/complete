@@ -23,6 +23,7 @@ export class FieldServiceSlotStatusBarField extends Component {
     setup() {
         this.orm = useService("orm");
         this.ui = useService("ui");
+        this.action = useService("action");
     }
 
     get state() {
@@ -62,10 +63,13 @@ export class FieldServiceSlotStatusBarField extends Component {
 
     async _call(method, args = []) {
         const record = this.props.record;
-        await this.orm.call(record.resModel, method, [[record.resId], ...args], {
+        const result = await this.orm.call(record.resModel, method, [[record.resId], ...args], {
             context: record.context,
         });
         await record.model.load();
+        if (result && result.type) {
+            await this.action.doAction(result);
+        }
     }
 }
 

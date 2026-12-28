@@ -20,6 +20,12 @@ class FieldServicePlanningSlot(models.Model):
     _inherit = ["planning.slot", "portal.mixin", "rating.mixin", "mail.activity.mixin"]
     _order = "start_datetime desc, priority desc, id desc"
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        slots = super().create(vals_list)
+        slots.filtered(lambda s: s._field_service_is_time_allocated())._eval_alloc_pct()
+        return slots
+
     partner_id = fields.Many2one(
         comodel_name="res.partner",
         string="Customer",
@@ -171,9 +177,13 @@ class FieldServicePlanningSlot(models.Model):
 
     def _field_service_resource_factor(self):
         self.ensure_one()
-        employees = self.resource_ids.filtered(lambda r: r.resource_type == "user")
-        resources = employees or self.resource_ids
-        return max(len(resources), 1)
+        public_employees = self.sudo().employee_public_ids
+        if public_employees:
+            return len(public_employees)
+        human_resources = self.resource_ids.filtered(lambda r: r.resource_type == "user")
+        if human_resources:
+            return len(human_resources)
+        return max(len(self.resource_ids), 1)
 
     def _field_service_span_hours(self):
         self.ensure_one()
@@ -191,6 +201,50 @@ class FieldServicePlanningSlot(models.Model):
                 continue
             span = slot._field_service_span_hours() * slot._field_service_resource_factor()
             slot.break_time = max(0.0, round(span - (slot.allocated_hours or 0.0), 4))
+
+    def _field_service_is_time_allocated(self):
+        self.ensure_one()
+        return bool(
+            self.start_datetime
+            and self.end_datetime
+            and self.allocation_type == "planning"
+        )
+
+    def _get_in_schedule_break_time(self):
+        """Break time that falls inside the shift's scheduled working hours."""
+        self.ensure_one()
+        if not (self.start_datetime and self.end_datetime):
+            return 0.0
+        span = self._field_service_span_hours() * self._field_service_resource_factor()
+        working_hours = self._get_working_hours_for_slot()
+        return max(0.0, round((self.break_time or 0.0) - (span - working_hours), 4))
+
+    @api.depends("allocated_hours", "break_time", "start_datetime", "end_datetime", "resource_ids")
+    def _eval_alloc_pct(self):
+        super()._eval_alloc_pct()
+        for slot in self:
+            if not slot._field_service_is_time_allocated():
+                continue
+            allocated = slot.allocated_hours or 0.0
+            in_schedule_break = slot._get_in_schedule_break_time()
+            denominator = allocated + in_schedule_break
+            slot.allocated_percentage = (
+                round(100.0 * allocated / denominator, 2) if denominator else 0.0
+            )
+
+    @api.onchange("break_time")
+    def _onchange_break_time(self):
+        if not (self.start_datetime and self.end_datetime):
+            return
+        span = self._field_service_span_hours() * self._field_service_resource_factor()
+        allocated_hours = max(0.0, round(span - max(self.break_time or 0.0, 0.0), 4))
+        self.allocated_hours = allocated_hours
+        if self._field_service_is_time_allocated():
+            in_schedule_break = self._get_in_schedule_break_time()
+            denominator = allocated_hours + in_schedule_break
+            self.allocated_percentage = (
+                round(100.0 * allocated_hours / denominator, 2) if denominator else 0.0
+            )
 
     def _inverse_break_time(self):
         for slot in self:
@@ -212,22 +266,65 @@ class FieldServicePlanningSlot(models.Model):
         return True
 
     def write(self, vals):
+        is_manager = self.env.user.has_group("planning.group_planning_manager")
+        if vals.get("state") == "1_draft":
+            if not is_manager:
+                raise UserError(
+                    _("Only planning managers can move an intervention back to draft.")
+                )
+            if self.filtered(lambda s: s.state in ("3_in_progress", "4_completed")):
+                raise UserError(
+                    _("An intervention in progress or completed cannot be moved back to draft.")
+                )
+        if "start_datetime" in vals and not vals.get("start_datetime"):
+            if self.filtered(lambda s: s.state in ("3_in_progress", "4_completed")):
+                raise UserError(
+                    _("An intervention in progress or completed cannot be unscheduled.")
+                )
+        if "resource_ids" in vals and not self.env.user.has_group(
+            "planning.group_planning_manager"
+        ):
+            for slot in self:
+                new_ids = slot._field_service_apply_resource_commands(vals["resource_ids"])
+                if new_ids is not None and slot._field_service_is_self_unassigning(new_ids):
+                    error = slot._field_service_self_unassign_error()
+                    if error:
+                        raise UserError(error)
         stale = [
             key
             for key in TRAVEL_STALE_TRIGGERS
             if key in vals and not self.env.context.get("planning_keep_travel_times")
         ]
-        publish_ids = []
-        if vals.get("state") == "2_published":
-            publish_ids = self.filtered(lambda s: s.state != "2_published").ids
         res = super().write(vals)
         if stale and not self.env.context.get("planning_keep_travel_times"):
             self.sudo().with_context(planning_keep_travel_times=True).write(
                 {"travel_times_up_to_date": False}
             )
-        if publish_ids:
-            self.sudo().browse(publish_ids)._send_intervention_scheduled()
         return res
+
+    def _field_service_apply_resource_commands(self, command_list):
+        """Return the resource ids a command list leaves on this slot."""
+        self.ensure_one()
+        if not isinstance(command_list, (list, tuple)):
+            return None
+        source = self._origin if self._origin else self
+        current = set(source.sudo().resource_ids.ids)
+        new_ids = set(current)
+        for command in command_list:
+            if not isinstance(command, (list, tuple)) or not command:
+                continue
+            code = command[0]
+            if code == 6:
+                new_ids = set(command[2] or [])
+            elif code == 5:
+                new_ids = set()
+            elif code == 4 and len(command) > 1:
+                new_ids.add(command[1])
+            elif code == 3 and len(command) > 1:
+                new_ids.discard(command[1])
+            elif code == 2 and len(command) > 1:
+                new_ids.discard(command[1])
+        return new_ids
 
     # ------------------------------------------------------------------
     # Intervention lifecycle
@@ -242,6 +339,65 @@ class FieldServicePlanningSlot(models.Model):
             return True
         return bool(set(self.sudo().user_ids.ids) & {user.id})
 
+    @api.depends_context("uid")
+    def _eval_manager_editable(self):
+        super()._eval_manager_editable()
+        user = self.env.user
+        is_planning_user = user.has_group("planning.group_planning_user")
+        for slot in self:
+            if slot.can_edit:
+                continue
+            source = slot._origin if slot._origin else slot
+            assigned_users = set(source.sudo().user_ids.ids) if source else set()
+            slot.can_edit = bool(
+                is_planning_user
+                and slot.state != "1_draft"
+                and user.id in assigned_users
+            )
+
+    def _field_service_self_unassign_error(self):
+        """Return the first policy reason blocking the current user's removal."""
+        self.ensure_one()
+        if not self.sudo().allow_self_unassign:
+            return _("Self-unassignment is disabled by company policy.")
+        if self.sudo().is_past:
+            return _("You cannot remove yourself from a past shift.")
+        if self.sudo().is_unassign_deadline_passed:
+            return _("The deadline to remove yourself from this shift has passed.")
+        return False
+
+    def _field_service_self_unassign_allowed(self):
+        self.ensure_one()
+        user = self.env.user
+        if user.has_group("planning.group_planning_manager"):
+            return True
+        return not self._field_service_self_unassign_error()
+
+    def _field_service_is_self_unassigning(self, new_resource_ids):
+        self.ensure_one()
+        user = self.env.user
+        if user.has_group("planning.group_planning_manager"):
+            return False
+        source = self._origin if self._origin else self
+        resource = (
+            user._field_service_resource()
+            if hasattr(user, "_field_service_resource")
+            else user.resource_ids[:1]
+        )
+        if not resource:
+            return False
+        if resource.id not in set(source.resource_ids.ids):
+            return False
+        return resource.id not in set(new_resource_ids)
+
+    @api.onchange("resource_ids")
+    def _onchange_resource_ids(self):
+        if self._origin and self._field_service_is_self_unassigning(self.resource_ids.ids):
+            error = self._origin._field_service_self_unassign_error()
+            if error:
+                return {"warning": {"title": _("Self-unassignment"), "message": error}}
+        return None
+
     def action_sign_in(self):
         now = self._field_service_now()
         for slot in self:
@@ -254,7 +410,11 @@ class FieldServicePlanningSlot(models.Model):
                     vals["resource_ids"] = [(6, 0, resource.ids)]
             allocated = max(slot.allocated_hours or 0.0, 0.0)
             if not slot.end_datetime or slot.end_datetime <= now:
-                hours = max(allocated, 1.0) + (slot.break_time or 0.0)
+                public_employees = slot.sudo().employee_public_ids
+                per_employee = allocated / len(public_employees) if public_employees else allocated
+                hours = per_employee + (slot.break_time or 0.0)
+                if not hours:
+                    hours = 1.0
                 vals["end_datetime"] = now + timedelta(hours=hours)
                 vals["allocated_hours"] = max(allocated, 1.0)
             slot.sudo().with_context(
@@ -266,7 +426,52 @@ class FieldServicePlanningSlot(models.Model):
         return True
 
     def action_complete(self, from_status_bar=False):  # complete intervention
-        return self._action_complete(from_status_bar=from_status_bar)
+        res = self._action_complete(from_status_bar=from_status_bar)
+        if from_status_bar:
+            customer_slots = self.filtered(lambda slot: slot.partner_id)
+            if customer_slots:
+                return customer_slots[:1].action_send_report()
+            return res
+        for slot in self:
+            if not slot._can_sign_report():
+                slot._send_intervention_rating_mail()
+        return res
+
+    def action_send(self):
+        completed = self.filtered(lambda s: s.state == "4_completed")
+        if completed and completed == self:
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "type": "danger",
+                    "message": _("This intervention is already completed."),
+                    "sticky": False,
+                },
+            }
+        pending = self - completed
+        draft_with_customer = pending.filtered(
+            lambda s: s.state == "1_draft" and s.partner_id
+        )
+        res = super(FieldServicePlanningSlot, pending).action_send()
+        if not self.env.context.get("field_service_skip_confirmation"):
+            published = draft_with_customer.filtered(lambda s: s.state == "2_published")
+            if published:
+                published.sudo()._send_intervention_scheduled()
+        return res
+
+    def action_planning_publish_and_send(self):
+        draft_with_customer = self.filtered(
+            lambda s: s.state == "1_draft" and s.partner_id
+        )
+        res = super(
+            FieldServicePlanningSlot,
+            self.with_context(field_service_skip_confirmation=True),
+        ).action_planning_publish_and_send()
+        published = draft_with_customer.filtered(lambda s: s.state == "2_published")
+        if published:
+            published.sudo()._send_intervention_scheduled()
+        return res
 
     def _action_complete(self, from_status_bar=False):  # completion core
         now = self._field_service_now()
@@ -285,8 +490,6 @@ class FieldServicePlanningSlot(models.Model):
                 planning_keep_travel_times=True,
             ).write(vals)
             slot._send_geolocation(message="complete")
-            if not slot._can_sign_report():
-                slot._send_intervention_rating_mail()
         return True
 
     def action_preview_worksheet(self):  # portal preview
@@ -442,39 +645,40 @@ class FieldServicePlanningSlot(models.Model):
     # ------------------------------------------------------------------
     def _field_service_confirmation_template(self):
         self.ensure_one()
-        template = self.company_id.field_service_confirmation_mail_template_id
-        if not template:
-            template = self.env.ref(
-                "planning_field_service.mail_template_data_intervention_details",
-                raise_if_not_found=False,
-            )
-        return template
+        return self.sudo().company_id.field_service_confirmation_mail_template_id
 
     def _send_intervention_scheduled(self):  # scheduled confirmation mail
+        slots_by_company = {}
         for slot in self:
             company = slot.company_id or self.env.company
+            slots_by_company.setdefault(company, self.env["planning.slot"])
+            if slot.partner_id and slot.partner_id.email:
+                slots_by_company[company] |= slot
+        for company, slots in slots_by_company.items():
+            company = company.sudo()
             if not company.field_service_confirmation_email:
                 continue
-            if not slot.partner_id or not slot.partner_id.email:
+            template = company.field_service_confirmation_mail_template_id
+            if not template or not slots:
                 continue
-            template = slot._field_service_confirmation_template()
-            if not template:
-                continue
-            template.send_mail(
-                slot.id, force_send=False, email_layout_xmlid="mail.mail_notification_light"
+            slots.sudo().message_post_with_source(
+                template,
+                message_type="comment",
+                subtype_xmlid="mail.mt_comment",
+                email_layout_xmlid="mail.mail_notification_layout",
             )
         return True
 
     def _rating_get_operator(self):
         self.ensure_one()
-        for resource in self.sudo().resource_ids:
-            if resource.resource_type == "user" and resource.user_id:
-                return resource.user_id.partner_id
-        return self.company_id.partner_id or self.env.company.partner_id
+        public_employee = self.sudo().employee_public_ids[:1]
+        if public_employee and public_employee.work_contact_id:
+            return public_employee.work_contact_id
+        return self.env["res.partner"]
 
     def _rating_get_partner(self):
         self.ensure_one()
-        return self.partner_id or self.env.user.partner_id
+        return self.sudo().partner_id
 
     def _send_intervention_rating_mail(self, force_send=False):  # rating request mail
         for slot in self:
@@ -494,10 +698,6 @@ class FieldServicePlanningSlot(models.Model):
                 if template_id
                 else False
             )
-            if not template:
-                template = self.env.ref(
-                    "planning_field_service.mail_template_rating_request", raise_if_not_found=False
-                )
             if not template:
                 continue
             slot.rating_send_request(
@@ -523,6 +723,16 @@ class FieldServicePlanningSlot(models.Model):
                 "lat": partner.partner_latitude,
                 "lng": partner.partner_longitude,
             }
+            if partner.partner_latitude and partner.partner_longitude:
+                map_url = (
+                    f"https://www.openstreetmap.org/?mlat={partner.partner_latitude}"
+                    f"&mlon={partner.partner_longitude}"
+                    f"#map=16/{partner.partner_latitude}/{partner.partner_longitude}"
+                )
+                note = (
+                    f'{note} <a href="{map_url}" target="_blank" rel="noopener">'
+                    f'{_("View on map")}</a>'
+                )
             slot.sudo().message_post(body=note, subtype_xmlid="mail.mt_note")
         return True
 

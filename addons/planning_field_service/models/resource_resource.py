@@ -23,22 +23,26 @@ class FieldServiceResourceResource(models.Model):
         candidates = []
         if employee:
             if employee.work_contact_id:
-                candidates.append(employee.work_contact_id)
+                candidates.append(employee.work_contact_id.with_env(self.env))
             if "address_id" in employee._fields and employee.address_id:
-                candidates.append(employee.address_id)
+                candidates.append(employee.address_id.with_env(self.env))
             if (
                 "work_location_id" in employee._fields
                 and employee.work_location_id
                 and "address_id" in employee.work_location_id._fields
                 and employee.work_location_id.address_id
             ):
-                candidates.append(employee.work_location_id.address_id)
+                candidates.append(employee.work_location_id.address_id.with_env(self.env))
         if company.partner_id:
-            candidates.append(company.partner_id)
+            candidates.append(company.partner_id.with_env(self.env))
         for partner in candidates:
             if partner.partner_latitude or partner.partner_longitude:
                 return partner
-        return candidates[0] if candidates else self.env["res.partner"]
+        if candidates:
+            return candidates[0]
+        if company.partner_id:
+            return company.partner_id
+        return self.env["res.partner"]
 
     def _erase_resource_live_location(self):  # clear live coords
         if self:
