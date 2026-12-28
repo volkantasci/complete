@@ -238,6 +238,165 @@ class TestWebStudioBackend(TransactionCase):
         ).unlink()
         (rule1 | rule2).unlink()
 
+    def test_r23_sms_template_and_server_action_export(self):
+        sms = (
+            self.env["sms.template"]
+            .with_context(studio=True)
+            .create(
+                {
+                    "name": "Studio SMS Notice",
+                    "model_id": self.env["ir.model"]._get("res.partner").id,
+                    "body": "Hello {{ object.name }}",
+                    "lang": "en_US",
+                }
+            )
+        )
+        imd = (
+            self.env["ir.model.data"]
+            .sudo()
+            .search([("model", "=", "sms.template"), ("res_id", "=", sms.id)], limit=1)
+        )
+        self.assertTrue(imd.studio, "sms.template must be a Studio-tracked model")
+        self.assertTrue(imd.noupdate)
+
+        partner_model = (
+            self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
+        )
+        sms_action = (
+            self.env["ir.actions.server"]
+            .with_context(studio=True)
+            .create(
+                {
+                    "name": "Studio Send SMS Notice",
+                    "model_id": partner_model.id,
+                    "state": "sms",
+                    "sms_template_id": sms.id,
+                }
+            )
+        )
+        mail_action = (
+            self.env["ir.actions.server"]
+            .with_context(studio=True)
+            .create(
+                {
+                    "name": "Studio Mail Post",
+                    "model_id": partner_model.id,
+                    "state": "mail_post",
+                    "mail_post_autofollow": True,
+                }
+            )
+        )
+        from odoo.addons.web_studio.models.studio_export import build_studio_export_zip
+
+        wiz = self.env["studio.export.wizard"].create({})
+        zf = zipfile.ZipFile(io.BytesIO(build_studio_export_zip(self.env, wiz)))
+        names = set(zf.namelist())
+        self.assertIn("studio_customization/data/sms_template.xml", names)
+        sms_xml = zf.read("studio_customization/data/sms_template.xml").decode("utf-8")
+        for field in ("body", "lang", "model", "name"):
+            self.assertIn(f'<field name="{field}"', sms_xml)
+        self.assertIn("Hello {{ object.name }}", sms_xml)
+        action_xml = zf.read("studio_customization/data/ir_actions_server.xml").decode("utf-8")
+        self.assertIn(f'sms_template_id" ref="studio_customization.{imd.name}"', action_xml)
+        self.assertIn('mail_post_autofollow" eval="True"', action_xml)
+        self.assertNotIn('name="partner_ids"', action_xml)
+        self.assertNotIn('name="activity_user_id"', action_xml)
+        imd.exists().unlink()
+        (sms_action | mail_action).unlink()
+        sms.unlink()
+
+    def test_r23_server_action_activity_fields_export(self):
+        partner_model = (
+            self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
+        )
+        activity_type = self.env["mail.activity.type"].search([], limit=1)
+        action = (
+            self.env["ir.actions.server"]
+            .with_context(studio=True)
+            .create(
+                {
+                    "name": "Studio Activity Action",
+                    "model_id": partner_model.id,
+                    "state": "next_activity",
+                    "activity_type_id": activity_type.id if activity_type else False,
+                    "activity_summary": "Call the partner",
+                    "activity_note": "<p>Summary note</p>",
+                    "activity_date_deadline_range": 4,
+                    "activity_date_deadline_range_type": "weeks",
+                    "activity_user_type": "specific",
+                    "activity_user_field_name": "user_id",
+                }
+            )
+        )
+        from odoo.addons.web_studio.models.studio_export import build_studio_export_zip
+
+        wiz = self.env["studio.export.wizard"].create({})
+        zf = zipfile.ZipFile(io.BytesIO(build_studio_export_zip(self.env, wiz)))
+        action_xml = zf.read("studio_customization/data/ir_actions_server.xml").decode("utf-8")
+        for field in (
+            "activity_summary",
+            "activity_note",
+            "activity_date_deadline_range",
+            "activity_date_deadline_range_type",
+            "activity_user_type",
+            "activity_user_field_name",
+        ):
+            self.assertIn(f'<field name="{field}"', action_xml)
+        self.assertIn("Call the partner", action_xml)
+        if activity_type:
+            self.assertIn('name="activity_type_id"', action_xml)
+        self.assertNotIn('name="activity_user_id"', action_xml)
+        action.unlink()
+
+    def test_r24_approval_check_without_governing_rule(self):
+        partner_model = (
+            self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
+        )
+        partner = self.env["res.partner"].create({"name": "R24 Target Partner"})
+        rule = self.env["studio.approval.rule"].create(
+            {
+                "model_id": partner_model.id,
+                "method": "action_archive",
+                "domain": "[('id', '=', -1)]",
+                "name": "R24 rule",
+            }
+        )
+        viewer = self.env["res.users"].create(
+            {
+                "name": "R24 Viewer",
+                "login": "r24_viewer",
+                "email": "r24_viewer@example.com",
+                "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
+            }
+        )
+        partner_viewer = partner.with_user(viewer)
+        with self.assertRaises(AccessError):
+            partner_viewer.check_access("write")
+        result = (
+            self.env["studio.approval.rule"]
+            .with_user(viewer)
+            .check_approval("res.partner", partner.id, method="action_confirm")
+        )
+        self.assertTrue(result["approved"])
+        self.assertEqual(result["rules"], [])
+        self.assertEqual(result["entries"], [])
+        with self.assertRaises(AccessError):
+            self.env["studio.approval.rule"].with_user(viewer).check_approval(
+                "res.partner", partner.id, method="action_archive"
+            )
+        admin = self.env.ref("base.user_admin")
+        ok = self.env["studio.approval.rule"].with_user(admin).check_approval(
+            "res.partner", partner.id, method="action_archive"
+        )
+        self.assertIn("approved", ok)
+        rule.unlink()
+
+    def test_r23_report_gallery_blacklist(self):
+        from odoo.addons.web_studio.models.studio_export import NOT_EXPORTED_RELATIONS
+
+        self.assertIn("partner_ids", NOT_EXPORTED_RELATIONS["ir.actions.server"])
+        self.assertIn("activity_user_id", NOT_EXPORTED_RELATIONS["ir.actions.server"])
+
 
 @tagged("post_install", "-at_install")
 class TestWebStudioHttpAndExport(HttpCase):

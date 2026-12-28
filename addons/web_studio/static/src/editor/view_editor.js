@@ -23,6 +23,11 @@ import { SidebarAdd } from "@web_studio/editor/sidebar_add";
 import { SidebarProperties } from "@web_studio/editor/sidebar_properties";
 import { SidebarView } from "@web_studio/editor/sidebar_view";
 import { XmlEditorPanel } from "@web_studio/editor/xml_editor_panel";
+import {
+    consumeAutoClick,
+    defineFieldLabel,
+    scheduleAutoClick,
+} from "@web_studio/editor/studio_helpers";
 
 const VISUAL_ADD_VIEWS = new Set(["form", "list", "kanban", "search"]);
 
@@ -131,6 +136,7 @@ export class ViewEditor extends Component {
             rev: 0,
             historyStack: [],
             historyIndex: -1,
+            pendingAutoClickXpath: null,
         });
 
         if (this.props.registerHistoryApi) {
@@ -256,9 +262,36 @@ export class ViewEditor extends Component {
             this._notifyHistory();
 
             await this._loadSampleRecords(resModel, viewType, resId);
+            this._consumePendingAutoClick();
         } finally {
             this.state.loading = false;
         }
+    }
+
+    /**
+     * Replay a pending click after a view remount (R27).  The pending target is cleared before
+     * locating the node in the recompiled architecture: a missing or ambiguous node is dropped
+     * once and never replayed on later remounts; a unique match selects the node.
+     */
+    _consumePendingAutoClick() {
+        const outcome = consumeAutoClick(this.state, this.state.arch);
+        if (!outcome.replay || !outcome.node) {
+            return;
+        }
+        const node = outcome.node;
+        const attrs = {};
+        for (const attr of node.attributes || []) {
+            attrs[attr.name] = attr.value;
+        }
+        const synthetic = { tag: node.tagName, attrs, xpath: outcome.pending };
+        defineFieldLabel(synthetic);
+        this.state.selectedNode = synthetic;
+        this.state.sidebarTab = "properties";
+    }
+
+    /** Register a click on a node so that it is replayed after the next view remount. */
+    scheduleAutoClick(xpath) {
+        scheduleAutoClick(this.state, xpath);
     }
 
     async _loadSampleRecords(resModel, viewType, resId) {

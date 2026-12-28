@@ -642,7 +642,13 @@ class StudioApprovalRule(models.Model):
 
     @api.model
     def check_approval(self, model, res_id, method=False, action_id=False):
-        """Evaluate all applicable approval rules for a button click / method call."""
+        """Evaluate all applicable approval rules for a button click / method call.
+
+        An operation with no governing rule returns immediately as approved without
+        requiring write access on the record.  When at least one rule exists for the
+        operation, write access on the underlying record is required before evaluating
+        rule domains and entries.
+        """
         rules = self._matching_rules(model, method=method, action_id=action_id)
         if not rules:
             return {"approved": True, "rules": [], "entries": []}
@@ -650,6 +656,7 @@ class StudioApprovalRule(models.Model):
         record = self.env[model].browse(int(res_id)).exists()
         if not record:
             return {"approved": True, "rules": [], "entries": []}
+        record.check_access("write")
         applicable = rules.filtered(lambda r: r._rule_applies_to_record(record))
         if not applicable:
             return {"approved": True, "rules": [], "entries": []}

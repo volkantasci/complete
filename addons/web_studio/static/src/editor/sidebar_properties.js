@@ -23,6 +23,10 @@ import { useService } from "@web/core/utils/hooks";
 
 import { fieldBadgeForType } from "@web_studio/client_action/studio_icons";
 import { SelectionValuesDialog } from "@web_studio/dialogs/field_config_dialogs";
+import {
+    getFieldLabel as fieldLabelAccessor,
+    shouldShowTrackingOption,
+} from "@web_studio/editor/studio_helpers";
 
 const WIDGETS_BY_TYPE = {
     char: [
@@ -175,6 +179,22 @@ export class SidebarProperties extends Component {
 
     get isNumericField() {
         return ["integer", "float", "monetary"].includes(this.fieldMeta.type);
+    }
+
+    get fieldLabel() {
+        return fieldLabelAccessor.call(this);
+    }
+
+    /**
+     * The "Track in chatter" option is offered for manual fields except one-to-many, binary
+     * and image fields; a manual HTML field offers it only when it is already tracked.
+     */
+    get showTrackingOption() {
+        return shouldShowTrackingOption({
+            manual: this.state.manual,
+            ttype: this.fieldMeta.type,
+            tracked: this.state.tracking,
+        });
     }
 
     get currentAggregate() {

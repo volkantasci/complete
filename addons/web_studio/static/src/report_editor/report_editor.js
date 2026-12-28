@@ -9,6 +9,14 @@ import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 import { useService } from "@web/core/utils/hooks";
 
+import {
+    findLanguageLabel,
+    getLanguageLabel,
+    isSharedLayoutContext,
+    isStandardLayoutView,
+    reportFieldPath,
+} from "@web_studio/editor/studio_helpers";
+
 class DynamicFieldPickerDialog extends Component {
     static template = "web_studio.DynamicFieldPickerDialog";
     static components = { Dialog };
@@ -140,6 +148,10 @@ export class ReportEditor extends Component {
             sourceArch: "",
             undoStack: [],
             undoIndex: -1,
+            iframeSelection: null,
+            languages: [],
+            activeLanguage: "",
+            translationTerms: [],
         });
 
         onWillStart(async () => {
@@ -190,6 +202,52 @@ export class ReportEditor extends Component {
         return found ? found.name : "Template QWeb";
     }
 
+    /**
+     * Shared-layout detection (R26): the selected element is in the shared header/footer
+     * context when it lies inside a header/footer block, or inside a template whose view
+     * name starts with the standard web prefix.  In the rendered preview the layout's own
+     * article content is outside the report's `.page` wrapper; a field inserted in the
+     * report's own body stays in the document context.
+     */
+    get isSharedLayoutContext() {
+        const sel = this.state.iframeSelection;
+        if (sel) {
+            if (sel.inHeaderFooter) {
+                return true;
+            }
+            if (sel.inArticle) {
+                return !sel.inReportBody;
+            }
+        }
+        const active = this.state.sourceViews.find((v) => v.id === this.state.activeSourceId);
+        return isStandardLayoutView(active);
+    }
+
+    onIframeLoad(ev) {
+        const frame = ev && ev.target;
+        if (!frame) {
+            return;
+        }
+        const doc = frame.contentDocument;
+        if (!doc) {
+            return;
+        }
+        if (doc.__studioSelectionBound) {
+            return;
+        }
+        doc.__studioSelectionBound = true;
+        doc.addEventListener("click", (clickEv) => {
+            const target = clickEv.target;
+            if (!target || !target.closest) {
+                return;
+            }
+            const inHeaderFooter = Boolean(target.closest(".header, .footer"));
+            const inArticle = Boolean(target.closest(".article"));
+            const inReportBody = Boolean(target.closest(".page"));
+            this.state.iframeSelection = { inHeaderFooter, inArticle, inReportBody };
+        });
+    }
+
     get iframeDocumentHtml() {
         const raw = this.state.reportHtml || "<p>No preview available.</p>";
         if (this.state.mode === "preview") {
@@ -201,6 +259,9 @@ export class ReportEditor extends Component {
                 .header, .article, .page, table, .row {
                     outline: 1px dashed rgba(115, 134, 165, 0.55);
                     outline-offset: 2px;
+                }
+                .header svg, .footer svg {
+                    display: none !important;
                 }
                 [t-field], [data-oe-field], [data-oe-expression] {
                     background: rgba(147, 197, 253, 0.35);
@@ -316,11 +377,12 @@ export class ReportEditor extends Component {
         if (!this.state.sourceArch) {
             return;
         }
+        const isShared = this.isSharedLayoutContext;
         this.dialog.add(DynamicFieldPickerDialog, {
-            resModel: this.props.resModel,
+            resModel: isShared ? "res.company" : this.props.resModel,
             mode: "field",
             onConfirm: ({ field, fieldLabel, subField, subLabel }) => {
-                const chain = subField ? `doc.${field}.${subField}` : `doc.${field}`;
+                const chain = reportFieldPath(isShared, field, subField);
                 const caption = subField ? `${fieldLabel} > ${subLabel}` : fieldLabel;
                 const snippet = `<p><strong>${caption}: </strong><span t-field="${chain}"/></p>`;
                 this.state.sourceArch = this.state.sourceArch.replace("</div>", `${snippet}</div>`);
@@ -336,14 +398,16 @@ export class ReportEditor extends Component {
         if (!this.state.sourceArch) {
             return;
         }
+        const isShared = this.isSharedLayoutContext;
+        const prefix = isShared ? "company" : "doc";
         this.dialog.add(DynamicFieldPickerDialog, {
-            resModel: this.props.resModel,
+            resModel: isShared ? "res.company" : this.props.resModel,
             mode: "table",
             onConfirm: ({ field, subField, subLabel }) => {
                 const col = subField || "display_name";
                 const snippet =
                     `<table class="table table-sm mt-2"><thead><tr><th>${subLabel}</th></tr></thead>` +
-                    `<tbody><tr t-foreach="doc.${field}" t-as="line">` +
+                    `<tbody><tr t-foreach="${prefix}.${field}" t-as="line">` +
                     `<td><span t-field="line.${col}"/></td></tr></tbody></table>`;
                 this.state.sourceArch = this.state.sourceArch.replace("</div>", `${snippet}</div>`);
                 this.state.dirty = true;
@@ -453,10 +517,29 @@ export class ReportEditor extends Component {
         const info = await rpc("/web_studio/get_view_translations", {
             view_id: this.state.activeSourceId,
         });
-        const count = (info && info.terms && info.terms.length) || 0;
+        this.state.languages = (info && info.languages) || [];
+        this.state.translationTerms = (info && info.terms) || [];
+        const count = this.state.translationTerms.length;
         this.notification.add(_t("Loaded %s translatable template term(s).", count), {
             type: "info",
         });
+    }
+
+    /**
+     * Select a translation language by its bilingual label (R27): the language button is
+     * matched and checked by the language name shown by the Community language data.
+     */
+    onSelectLanguage(label) {
+        const found = findLanguageLabel(this.state.languages, label);
+        this.state.activeLanguage = found ? found.code : "";
+    }
+
+    get languageButtons() {
+        return this.state.languages.map((lang) => ({
+            code: lang.code,
+            label: getLanguageLabel(lang),
+            active: this.state.activeLanguage === lang.code,
+        }));
     }
 
     onStartResize(ev) {

@@ -211,6 +211,19 @@
                                     Translate
                                 </button>
                             </div>
+                            <div t-if="this.languageButtons.length" class="o_studio_re_languages d-flex flex-wrap gap-1 mt-2">
+                                <t t-foreach="this.languageButtons" t-as="lang" t-key="lang.code">
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm o_studio_re_lang_btn"
+                                        t-att-class="lang.active ? 'btn-info' : 'btn-outline-secondary text-light'"
+                                        t-att-data-lang-code="lang.code"
+                                        t-att-aria-pressed="lang.active ? 'true' : 'false'"
+                                        t-on-click="() => this.onSelectLanguage(lang.label)"
+                                        t-out="lang.label"
+                                    />
+                                </t>
+                            </div>
                         </div>
                     </t>
                 </div>
@@ -238,6 +251,7 @@
                     class="o_studio_re_page_frame"
                     t-att-style="'width:' + (this.state.pageWidthPx or 794) + 'px;'"
                     t-att-srcdoc="this.iframeDocumentHtml"
+                    t-on-load="this.onIframeLoad"
                     title="Report WYSIWYG Preview"
                 />
             </div>
