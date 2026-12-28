@@ -329,7 +329,14 @@ function emptyPointAbove() {
     for (let y = panel.top + 4; y < panel.bottom - 4; y += 4) {
         for (let x = 20; x < 380; x += 6) {
             const el = document.elementFromPoint(x, y);
+            // R6 adds the New button to the phone's control panel: a tap near it is adjusted by
+            // the browser's touch hit-testing to the button, so keep clear of every control.
+            const nearButton = $$(".o_control_panel button").some((button) => {
+                const box = rectOf(button);
+                return x >= box.left - 16 && x <= box.right + 16 && y >= box.top - 16 && y <= box.bottom + 16;
+            });
             if (
+                !nearButton &&
                 el &&
                 el.closest(".o_control_panel") &&
                 !outerOf().contains(el) &&
