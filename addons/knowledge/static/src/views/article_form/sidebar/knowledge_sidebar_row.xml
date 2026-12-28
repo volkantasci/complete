@@ -60,7 +60,7 @@
                             <i class="oi" data-icon="more_vert"/>
                         </button>
                         <t t-set-slot="content">
-                            <DropdownItem onSelected="this.onOpenNewTab">
+                            <DropdownItem onSelected="() => this.onOpenNewTab()">
                                 <i class="oi me-2" data-icon="open_in_new"/>
                                 Open in new tab
                             </DropdownItem>
@@ -74,7 +74,7 @@
                                 Share
                             </DropdownItem>
                             <DropdownItem t-if="this.props.article.user_can_write and !this.props.article.is_locked"
-                                          onSelected="this.onStartRename">
+                                          onSelected="() => this.onStartRename()">
                                 <i class="oi me-2" data-icon="edit"/>
                                 Rename
                             </DropdownItem>

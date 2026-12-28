@@ -14,7 +14,7 @@ export class DocumentsDetailsPanel extends Component {
     static components = { Chatter, Dropdown, DropdownItem };
 
     props = useProps({
-        doc: { optional: true },
+        doc: t.any().optional(),
         folders: t.array(),
         tags: t.array(),
         partners: t.array(),

@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
-from odoo.tests.common import TransactionCase, tagged
+from odoo.tests.common import HttpCase, TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -174,3 +174,33 @@ class TestDocumentsFlow(TransactionCase):
         )
         with self.assertRaises(UserError):
             tag.unlink()
+
+@tagged("post_install", "-at_install")
+class TestDocumentsUi(HttpCase):
+    def test_debug_details_panel_props_validate(self):
+        """Opening Documents with OWL prop validation must not crash the details panel."""
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 20000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    await waitFor(() => document.querySelector(".o_docs_workspace"), "documents workspace");
+    await waitFor(() => document.querySelector(".o_docs_right_panel"), "documents details panel");
+    await new Promise((r) => setTimeout(r, 1000));
+    if (document.querySelector(".o_error_dialog")) {
+        throw new Error("Documents opened an error dialog");
+    }
+    const text = document.body.textContent || "";
+    if (text.includes("type is not a function") || text.includes("Invalid Props")) {
+        throw new Error("Documents details panel props validation failed: " + text.slice(0, 300));
+    }
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js("/odoo/documents", code, login="admin", timeout=120)

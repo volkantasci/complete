@@ -10,7 +10,8 @@ import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
-import { View } from "@web/views/view";
+import { useSubEnv } from "@web/owl2/utils";
+import { getDefaultConfig, View } from "@web/views/view";
 
 export class EmbeddedViewComponent extends Component {
     static template = "knowledge.EmbeddedView";
@@ -23,6 +24,10 @@ export class EmbeddedViewComponent extends Component {
     });
 
     setup() {
+        // Standalone embedded view: do not inherit the host article form's
+        // action/views config (New and record clicks otherwise act on the
+        // article action instead of opening the embedded model's form).
+        useSubEnv({ config: getDefaultConfig() });
         this.action = useService("action");
         this.orm = useService("orm");
         this.embeddedState =
@@ -33,6 +38,8 @@ export class EmbeddedViewComponent extends Component {
             ready: false,
             error: false,
             resolvedViewProps: null,
+            formViewId: false,
+            viewKey: 0,
             editingTitle: false,
             titleDraft: "",
         });
@@ -62,6 +69,7 @@ export class EmbeddedViewComponent extends Component {
         try {
             let resModel = vp.resModel;
             let viewId = vp.viewId || false;
+            let formViewId = vp.formViewId || false;
             let searchViewId = vp.searchViewId || false;
             let domain = Array.isArray(vp.domain) ? [...vp.domain] : [];
             let context = { ...(vp.context || {}) };
@@ -79,6 +87,10 @@ export class EmbeddedViewComponent extends Component {
                         const match = act.views.find((v) => v[1] === viewType);
                         if (match && match[0]) {
                             viewId = match[0];
+                        }
+                        const formMatch = act.views.find((v) => v[1] === "form");
+                        if (formMatch && formMatch[0]) {
+                            formViewId = formMatch[0];
                         }
                     }
                     if (!domain.length && resModel === "knowledge.article" && activeArticleId) {
@@ -107,16 +119,24 @@ export class EmbeddedViewComponent extends Component {
                 return;
             }
 
+            this.state.formViewId = formViewId;
+            const views = [[viewId || false, viewType]];
+            if (viewType !== "form") {
+                views.push([formViewId || false, "form"]);
+            }
             this.state.resolvedViewProps = {
                 resModel,
                 type: viewType,
                 viewId,
+                views,
                 searchViewId,
                 domain,
                 context,
                 groupBy: vp.groupBy || [],
                 loadActionMenus: false,
                 loadIrFilters: false,
+                selectRecord: (resId) => this.openRecordForm(resId),
+                createRecord: () => this.openRecordForm(false),
                 display: {
                     controlPanel: {
                         "top-left": true,
@@ -130,6 +150,29 @@ export class EmbeddedViewComponent extends Component {
         } catch {
             this.state.error = true;
         }
+    }
+
+    openRecordForm(resId) {
+        const vp = this.state.resolvedViewProps;
+        if (!vp) {
+            return;
+        }
+        const action = {
+            type: "ir.actions.act_window",
+            name: this.displayTitle,
+            res_model: vp.resModel,
+            views: [[this.state.formViewId || false, "form"]],
+            context: { ...(vp.context || {}) },
+            target: "new",
+        };
+        if (resId) {
+            action.res_id = resId;
+        }
+        this.action.doAction(action, {
+            onClose: async () => {
+                this.state.viewKey = (this.state.viewKey || 0) + 1;
+            },
+        });
     }
 
     onOpenFullScreen() {

@@ -27,15 +27,15 @@
                                 <i class="oi" data-icon="more_vert"/>
                             </button>
                             <t t-set-slot="content">
-                                <DropdownItem onSelected="this.onOpenFullScreen">
+                                <DropdownItem onSelected="() => this.onOpenFullScreen()">
                                     <i class="oi me-2" data-icon="open_in_new"/>
                                     Open
                                 </DropdownItem>
-                                <DropdownItem t-if="!this.props.readonly" onSelected="this.onStartRename">
+                                <DropdownItem t-if="!this.props.readonly" onSelected="() => this.onStartRename()">
                                     <i class="oi me-2" data-icon="edit"/>
                                     Edit
                                 </DropdownItem>
-                                <DropdownItem t-if="!this.props.readonly" class="'text-danger'" onSelected="this.onRemoveView">
+                                <DropdownItem t-if="!this.props.readonly" class="'text-danger'" onSelected="() => this.onRemoveView()">
                                     <i class="oi me-2" data-icon="delete"/>
                                     Remove
                                 </DropdownItem>
@@ -44,7 +44,7 @@
                     </div>
                 </div>
                 <div class="o_knowledge_embedded_view_canvas">
-                    <View t-props="this.state.resolvedViewProps"/>
+                    <View t-key="this.state.viewKey" t-props="this.state.resolvedViewProps"/>
                 </div>
             </t>
             <div t-else="" class="text-muted small py-3 px-2">
