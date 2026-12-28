@@ -179,10 +179,12 @@ class TestThemeViews(ShellProbeCase):
             got = self.style(CARD, 'padding-top', 'padding-bottom', 'padding-left',
                              'padding-right', 'font-size', 'background-color',
                              'border-top-color', 'border-top-width')
+            # R21: card padding comes from the shared card gutters (8 px at the default
+            # spacer) instead of the removed fixed 10/14 px overrides
             self.assertEqual(
-                (got['padding-top'], got['padding-bottom']), ('10px', '10px'))
+                (got['padding-top'], got['padding-bottom']), ('8px', '8px'))
             self.assertEqual(
-                (got['padding-left'], got['padding-right']), ('14px', '14px'))
+                (got['padding-left'], got['padding-right']), ('8px', '8px'))
             self.assertEqual(got['font-size'], '13px')
             self.assertEqual(got['border-top-width'], '1px')
             self.assertColour(got['background-color'], VIEW[scheme])

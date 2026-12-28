@@ -4,7 +4,7 @@ Clean-room Odoo 20.0 AGPL-3 reusable property-based worksheet template framework
 
 ## Features
 
-- `worksheet.template` with ordered property definitions, optional multi-company restriction checks against host consumer models, host model validation, computed currency, and usage counting.
+- `worksheet.template` with ordered property definitions, optional multi-company restriction checks against host consumer models, host model validation, computed currency, and usage counting. The currency field declares both the record computation and its SQL counterpart (`_compute_sql_currency_id`), so SQL consumers (search, ordering, grouping) return the template company currency coalesced with the environment company currency. A separator property without an explicit value and without a `fold_by_default` key is treated as unfolded by `format_props` instead of raising a key error (slice 047 R28, extending slice 023 R13/R14).
 - Always-editable `worksheet_properties_definition` OWL widget showing each field's type icon and label, with dark-theme icon adaptation.
 - `worksheet_properties` OWL widget exposing an inline desktop **Add Property** prompt and a mobile layout hint when a template has zero properties.
 - `worksheet_template_form`, `worksheet_template_list`, and `worksheet_template_kanban` controllers warning users before deleting templates with active worksheets.

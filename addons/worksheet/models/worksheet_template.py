@@ -3,7 +3,7 @@
 from markupsafe import Markup, escape
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import format_date, format_datetime, formatLang, html_sanitize
+from odoo.tools import SQL, format_date, format_datetime, formatLang, html_sanitize
 from odoo.tools.image import image_data_uri
 
 TAG_PALETTE = (
@@ -150,6 +150,7 @@ class WsTemplate(models.Model):
         "res.currency",
         "Currency",
         compute="_compute_currency_id",
+        compute_sql="_compute_sql_currency_id",
         compute_sudo=True,
         default=lambda rec: rec.env.company.currency_id,
         store=True,
@@ -181,6 +182,17 @@ class WsTemplate(models.Model):
         fallback = self.env.company.currency_id
         for template in self:
             template.currency_id = template.company_id.currency_id or fallback
+
+    def _compute_sql_currency_id(self, table):
+        """SQL counterpart of ``_compute_currency_id`` (R28): the template's company
+        currency, coalesced with the environment company's currency."""
+        return SQL(
+            "COALESCE("
+            "(SELECT c.currency_id FROM res_company c WHERE c.id = %s),"
+            "%s::integer)",
+            table.company_id,
+            self.env.company.id,
+        )
 
     def _compute_worksheet_count(self):
         registry_map = self._get_models_to_check_dict()
@@ -270,7 +282,9 @@ class WsTemplate(models.Model):
             if entry.get("type") == "separator":
                 explicit = entry.get("value")
                 section_hidden = (
-                    explicit if isinstance(explicit, bool) else bool(entry.get("fold_by_default"))
+                    explicit
+                    if isinstance(explicit, bool)
+                    else bool(entry.get("fold_by_default", False))
                 )
                 if not section_hidden:
                     rows.append(

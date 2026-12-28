@@ -9,8 +9,6 @@
     --KanbanGroup-background: transparent;
     --KanbanRecord-margin-v: 0;
     --KanbanRecord-margin-h: 0;
-    --Card-padding-v: 10px;
-    --Card-padding-h: 14px;
     --KanbanColumn__highlight-background: #{$o-cws-kanban-drop-bg};
     --KanbanColumn__highlight-border: #{$o-action};
     --KanbanColumn__highlight-selected: #{$o-cws-kanban-selected-bg};
@@ -124,6 +122,21 @@
         border-top-left-radius: calc(var(--Card-border-radius-top, 0px) - 1px);
         border-bottom-left-radius: calc(var(--Card-border-radius-bottom, 0px) - 1px);
     }
+
+    // R21: a dashboard graph inside a card record is clipped to the card's bottom
+    // corner radii so its bars do not bleed across the rounded card edge.
+    .o_dashboard_graph {
+        overflow: hidden;
+        border-bottom-left-radius: calc(var(--Card-border-radius-bottom, 0px) - var(--Card-border-width, #{$border-width}));
+        border-bottom-right-radius: calc(var(--Card-border-radius-bottom, 0px) - var(--Card-border-width, #{$border-width}));
+    }
+}
+
+// the same clipping for a dashboard graph shown in a card record outside a kanban view
+.o_card_record .o_dashboard_graph {
+    overflow: hidden;
+    border-bottom-left-radius: calc(var(--Card-border-radius-bottom, 0px) - var(--Card-border-width, #{$border-width}));
+    border-bottom-right-radius: calc(var(--Card-border-radius-bottom, 0px) - var(--Card-border-width, #{$border-width}));
 }
 
 // ---------------------------------------------------------------------------
