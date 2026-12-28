@@ -2,10 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, onMounted, onWillDestroy, proxy, useProps } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillDestroy, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
-import { formatHhMmSs, parseDurationToSeconds } from "../services/timesheet_timer_service";
+import {
+    formatHhMmSs,
+    parseDurationToSeconds,
+    writeLastVisitedRecord,
+} from "../services/timesheet_timer_service";
 
 export class TimesheetTimerFloatTimeField extends Component {
     static template = "timesheet_grid.TimesheetTimerFloatTimeField";
@@ -20,6 +24,7 @@ export class TimesheetTimerFloatTimeField extends Component {
             tickSeconds: 0,
         });
         this._interval = null;
+        this._lastVisitedKey = null;
 
         onMounted(() => {
             this._interval = window.setInterval(() => {
@@ -27,6 +32,11 @@ export class TimesheetTimerFloatTimeField extends Component {
                     this.state.tickSeconds += 1;
                 }
             }, 1000);
+            this._writeVisitedTaskIfChanged();
+        });
+
+        onPatched(() => {
+            this._writeVisitedTaskIfChanged();
         });
 
         onWillDestroy(() => {
@@ -34,6 +44,38 @@ export class TimesheetTimerFloatTimeField extends Component {
                 window.clearInterval(this._interval);
             }
         });
+    }
+
+    _writeVisitedTaskIfChanged() {
+        // R11.1: store the task form's task as the last visited record only when the
+        // record changes its identity or its active / timesheets / template flags.
+        const record = this.props.record;
+        if (!record || record.resModel !== "project.task" || record.isNew) {
+            return;
+        }
+        const data = record.data;
+        const flagNames = ["active", "allow_timesheets", "is_template", "has_template_ancestor"];
+        if (!flagNames.every((name) => name in data)) {
+            // The task form does not load every flag: do not clear or store a guess.
+            return;
+        }
+        const eligible =
+            Boolean(data.active) &&
+            Boolean(data.allow_timesheets) &&
+            !data.is_template &&
+            !data.has_template_ancestor;
+        const key = [
+            record.resId || false,
+            Boolean(data.active),
+            Boolean(data.allow_timesheets),
+            Boolean(data.is_template),
+            Boolean(data.has_template_ancestor),
+        ].join("|");
+        if (key === this._lastVisitedKey) {
+            return;
+        }
+        this._lastVisitedKey = key;
+        writeLastVisitedRecord(eligible ? record.resId : null);
     }
 
     get isRunning() {

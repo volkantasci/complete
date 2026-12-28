@@ -389,6 +389,35 @@ class AccountAnalyticLine(models.Model):
             "rounding": max(0, int(rounding)),
         }
 
+    @api.model
+    def _get_timesheet_systray_pre_filled_form_fields(self):
+        """Fields a new timesheet may receive from the systray prefill context (R11)."""
+        return ["task_id"]
+
+    @api.model
+    def default_get(self, fields_list):
+        """Drop stale or inaccessible systray-prefilled fields from new defaults (R11)."""
+        res = super().default_get(fields_list)
+        prefill = self.env.context.get("timesheet_systray_prefill")
+        if not isinstance(prefill, dict) or not prefill:
+            return res
+        for fname in self._get_timesheet_systray_pre_filled_form_fields():
+            if fname not in prefill or fname not in fields_list:
+                continue
+            value = prefill[fname]
+            field = self._fields.get(fname)
+            if not value or not field or not field.comodel_name:
+                continue
+            try:
+                available = bool(self.env[field.comodel_name].search([("id", "=", value)]))
+            except AccessError:
+                available = False
+            if available:
+                res[fname] = value
+            else:
+                res.pop(fname, None)
+        return res
+
     def action_round_timesheet_time(self):
         """Round each entry's unit_amount using configured timer minimum & rounding step."""
         self.ensure_one()

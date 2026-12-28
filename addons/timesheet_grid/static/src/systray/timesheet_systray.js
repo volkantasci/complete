@@ -8,6 +8,8 @@ import { useHotkey } from "@web/core/hotkeys/hotkey_hook";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { user } from "@web/core/user";
+import { executeButtonCallback } from "@web/views/view_button/view_button_hook";
 import {
     formatCompactHhMm,
     formatHhMmSs,
@@ -35,6 +37,7 @@ export class TimesheetSystray extends Component {
         this.cache = useService("timesheet_systray_cache");
 
         this.descInputRef = signal.ref();
+        this.todayListRef = signal.ref();
 
         this.state = proxy({
             open: false,
@@ -54,6 +57,7 @@ export class TimesheetSystray extends Component {
             durationDraft: "",
             // Inline edit card for an entry in Today's list
             editingLineId: null,
+            copying: false,
             editLineDraft: {
                 name: "",
                 projectId: false,
@@ -114,6 +118,11 @@ export class TimesheetSystray extends Component {
 
     get isSessionActive() {
         return this.timer.state.sessionActive;
+    }
+
+    get greetingName() {
+        // R10: greet the employee when the user has one, otherwise the user's own name.
+        return this.employeeName || (user.name ? String(user.name) : "");
     }
 
     get employeeName() {
@@ -194,6 +203,7 @@ export class TimesheetSystray extends Component {
         this.state.projectMenuOpen = false;
         this.state.taskMenuOpen = false;
         await this.cache.refresh();
+        await this._applyPrefill();
         if (this.cache.state.roundingValues) {
             this.timer.state.roundingValues = this.cache.state.roundingValues;
         }
@@ -439,6 +449,21 @@ export class TimesheetSystray extends Component {
 
     async onCopyRowTimer(ev, row) {
         ev.stopPropagation();
+        // R12: ignore a second copy while one is in progress.
+        if (this.state.copying) {
+            return;
+        }
+        this.state.copying = true;
+        try {
+            await executeButtonCallback(this.todayListRef(), () => this._doCopyRowTimer(row));
+        } catch {
+            // The RPC layer already reports the failure; keep the timer and list usable.
+        } finally {
+            this.state.copying = false;
+        }
+    }
+
+    async _doCopyRowTimer(row) {
         // Save any in-progress draft with project & elapsed > 0 before starting fresh timer
         if (this.state.projectId && this.timer.getElapsedSeconds() > 0) {
             await this.onCreateEntry();
@@ -465,6 +490,9 @@ export class TimesheetSystray extends Component {
     }
 
     openInlineEdit(row) {
+        if (this.state.copying) {
+            return;
+        }
         if (row.validated) {
             return;
         }
@@ -506,6 +534,35 @@ export class TimesheetSystray extends Component {
         this.state.editingLineId = null;
         await this.cache.refresh();
         this.env.bus.trigger("timesheet_grid:reload");
+    }
+
+    async _applyPrefill() {
+        // R11: the last visited task is validated by the server; when the server drops
+        // a stale prefill on a new record, clear the stored value unless a newer one
+        // was stored after it was read.
+        const taskId = this.cache.readPrefill ? this.cache.readPrefill() : null;
+        if (!taskId) {
+            return;
+        }
+        let prefill = null;
+        try {
+            const fields = ["task_id", "project_id"];
+            prefill = await this.orm.call("account.analytic.line", "default_get", [fields], {
+                context: { timesheet_systray_prefill: { task_id: taskId } },
+            });
+        } catch {
+            prefill = null;
+        }
+        if (prefill && prefill.task_id) {
+            if (!this.state.taskId) {
+                const name = prefill.task_id[1] || "";
+                this.state.taskId = prefill.task_id[0];
+                this.state.taskName = name;
+                this.state.taskQuery = name;
+            }
+        } else if (this.cache.discardStalePrefill) {
+            this.cache.discardStalePrefill();
+        }
     }
 }
 

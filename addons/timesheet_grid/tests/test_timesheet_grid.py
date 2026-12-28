@@ -719,3 +719,231 @@ class TestTimesheetGridUI(HttpCase):
             login="admin",
             timeout=90,
         )
+
+
+@tagged("post_install", "-at_install")
+class TestTimesheetGridDelta047(TransactionCase):
+    """Wave R1 batch 047 rules R10, R11, R13 and R16 (Complete-side surfaces)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.env.company
+        cls.company.write({"timesheet_encode_uom_id": cls.env.ref("uom.product_uom_hour").id})
+        cls.admin = cls.env.ref("base.user_admin")
+        cls.ts_user = cls.env["res.users"].create(
+            {
+                "name": "R047 Timesheet User",
+                "login": "r047_ts_user",
+                "email": "r047_ts_user@example.com",
+                "company_id": cls.company.id,
+                "company_ids": [Command.set([cls.company.id])],
+                "group_ids": [
+                    Command.set(
+                        [
+                            cls.env.ref("base.group_user").id,
+                            cls.env.ref("hr_timesheet.group_hr_timesheet_user").id,
+                        ]
+                    )
+                ],
+            }
+        )
+        cls.project = cls.env["project.project"].create(
+            {
+                "name": "R047 Project",
+                "allow_timesheets": True,
+                "company_id": cls.company.id,
+            }
+        )
+        cls.task = cls.env["project.task"].create(
+            {"name": "R047 Task", "project_id": cls.project.id, "company_id": cls.company.id}
+        )
+
+    def _lazy_info_as(self, user):
+        IrHttp = self.env["ir.http"].with_user(user)
+        # Superuser call so the test can inspect the lazy payload deterministically.
+        return IrHttp.with_company(self.company).lazy_session_info()
+
+    def test_r10_systray_visibility_without_employee_records(self):
+        """R10.1: no employee anywhere keeps the systray; employees elsewhere hide it."""
+        Employee = self.env["hr.employee"].sudo().with_context(active_test=False)
+        Employee.search([]).write({"active": False})
+        self.addCleanup(lambda: Employee.search([]).write({"active": True}))
+        self.assertEqual(Employee.search_count([]), 0)
+
+        info = self._lazy_info_as(self.ts_user)
+        self.assertTrue(info.get("display_timesheets_systray"), "systray must stay on a fresh DB")
+
+        # With at least one employee in the database but none for the user, hide it.
+        other = self.env["hr.employee"].sudo().create(
+            {"name": "R047 Other Employee", "company_id": self.company.id}
+        )
+        try:
+            info = self._lazy_info_as(self.ts_user)
+            self.assertFalse(info.get("display_timesheets_systray"))
+        finally:
+            other.unlink()
+
+    def test_r10_systray_hidden_for_no_group_or_days_encoding(self):
+        Employee = self.env["hr.employee"].sudo().with_context(active_test=False)
+        before = Employee.search([]).ids
+        Employee.browse(before).write({"active": False})
+        self.addCleanup(lambda: Employee.browse(before).write({"active": True}))
+        today = fields.Date.today()
+        emp = self.env["hr.employee"].sudo().create(
+            {
+                "name": "R047 Employee",
+                "user_id": self.ts_user.id,
+                "company_id": self.company.id,
+            }
+        )
+        try:
+            no_group = self.env["res.users"].create(
+                {
+                    "name": "R047 No Timesheet Group",
+                    "login": "r047_nogroup",
+                    "company_id": self.company.id,
+                    "company_ids": [Command.set([self.company.id])],
+                    "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+                }
+            )
+            no_group_emp = self.env["hr.employee"].sudo().create(
+                {
+                    "name": "R047 No Group Employee",
+                    "user_id": no_group.id,
+                    "company_id": self.company.id,
+                }
+            )
+            self.assertFalse(
+                self._lazy_info_as(no_group).get("display_timesheets_systray"),
+                "a user without the timesheet group never sees the systray",
+            )
+            self.assertTrue(
+                self._lazy_info_as(self.ts_user).get("display_timesheets_systray")
+            )
+            # Days encoding hides the systray even with an employee.
+            self.company.write(
+                {"timesheet_encode_uom_id": self.env.ref("uom.product_uom_day").id}
+            )
+            self.assertFalse(
+                self._lazy_info_as(self.ts_user).get("display_timesheets_systray")
+            )
+            self.company.write(
+                {"timesheet_encode_uom_id": self.env.ref("uom.product_uom_hour").id}
+            )
+            self.assertTrue(
+                self._lazy_info_as(self.ts_user).get("display_timesheets_systray")
+            )
+            del no_group_emp, emp, today
+        finally:
+            self.env["hr.employee"].sudo().search(
+                [], limit=10
+            ).filtered(lambda e: e.name.startswith("R047")).unlink()
+
+    def test_r11_systray_prefill_drops_stale_task(self):
+        """R11.2: only task prefills whose record exists for the user survive."""
+        Line = self.env["account.analytic.line"].with_user(self.ts_user)
+        fields_list = ["task_id", "project_id"]
+
+        # Accessible task survives the prefill context.
+        res = Line.with_context(
+            timesheet_systray_prefill={"task_id": self.task.id}
+        ).default_get(fields_list)
+        self.assertEqual(res.get("task_id"), self.task.id)
+
+        # Deleted task is dropped.
+        task_copy = self.task.copy()
+        task_copy.unlink()
+        res = Line.with_context(
+            timesheet_systray_prefill={"task_id": task_copy.id}
+        ).default_get(fields_list)
+        self.assertNotIn("task_id", res)
+
+        # Archived task is dropped.
+        archived = self.task.copy()
+        archived.write({"active": False})
+        res = Line.with_context(
+            timesheet_systray_prefill={"task_id": archived.id}
+        ).default_get(fields_list)
+        self.assertNotIn("task_id", res)
+
+        # Ordinary creation (no prefill context) is unaffected.
+        res = Line.default_get(fields_list)
+        self.assertNotIn("task_id", res)
+
+    def test_r13_menu_blacklist_tolerates_missing_xmlids(self):
+        """R13: missing optional menu identifiers resolve to no record without raising."""
+        IrModelData = self.env["ir.model.data"].sudo()
+        # The conversion helper returns a false identifier for a missing external id.
+        self.assertFalse(
+            IrModelData._xmlid_to_res_id(
+                "timesheet_grid.menu_absent_from_installation", raise_if_not_found=False
+            )
+        )
+        # And a menu blacklist call still succeeds for the user in both encodings.
+        for user in (self.ts_user, self.admin):
+            blacklist = (
+                self.env["ir.ui.menu"].with_user(user)._load_menus_blacklist()
+            )
+            self.assertIsInstance(blacklist, list)
+
+        # Days-encoding comparison uses the resolved day-unit identifier.
+        self.company.write(
+            {"timesheet_encode_uom_id": self.env.ref("uom.product_uom_day").id}
+        )
+        assistant = self.env["res.users"].create(
+            {
+                "name": "R047 Assistant",
+                "login": "r047_assistant",
+                "company_id": self.company.id,
+                "company_ids": [Command.set([self.company.id])],
+                "group_ids": [
+                    Command.set(
+                        [
+                            self.env.ref("base.group_user").id,
+                            self.env.ref("hr_timesheet.group_hr_timesheet_user").id,
+                            self.env.ref("timesheet_grid.group_timesheet_assistant").id,
+                        ]
+                    )
+                ],
+            }
+        )
+        blacklist = (
+            self.env["ir.ui.menu"].with_user(assistant)._load_menus_blacklist()
+        )
+        assistant_menu = self.env.ref("timesheet_grid.menu_timesheet_assistant")
+        self.assertIn(assistant_menu.id, blacklist)
+        self.company.write(
+            {"timesheet_encode_uom_id": self.env.ref("uom.product_uom_hour").id}
+        )
+
+    def test_r16_employee_overtime_indication_data(self):
+        """R16.1: the section overtime data exposes allocation for non-working-day time."""
+        emp = self.env["hr.employee"].sudo().create(
+            {
+                "name": "R047 Badge Employee",
+                "user_id": self.ts_user.id,
+                "company_id": self.company.id,
+            }
+        )
+        self.addCleanup(emp.unlink)
+        today = fields.Date.today()
+        self.env["account.analytic.line"].sudo().create(
+            {
+                "name": "R047 Badge Work",
+                "project_id": self.project.id,
+                "task_id": self.task.id,
+                "employee_id": emp.id,
+                "date": today,
+                "unit_amount": 2.0,
+            }
+        )
+        Employee = self.env["hr.employee"].sudo().browse(emp.id)
+        stats = Employee.get_timesheet_and_working_hours_for_employees(today, today)
+        info = stats[emp.id]
+        self.assertIn("units_to_work", info)
+        self.assertGreaterEqual(info["worked_hours"], 2.0)
+        # The indication condition only needs an allocation defined (zero allowed) and a
+        # non-zero difference; serialise it for the client assertion.
+        diff = round(info["worked_hours"] - info["units_to_work"], 4)
+        self.assertNotEqual(diff, 0)

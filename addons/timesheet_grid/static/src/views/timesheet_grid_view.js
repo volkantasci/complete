@@ -282,13 +282,22 @@ export class CompleteTimesheetGridController extends GridController {
         let badgeText = "";
         let badgeClass = "";
         let totalClass = "";
-        if (!isFullyFlex && expectedPeriod > 0) {
+        // R16.1: show the indication whenever an allocation is defined and the difference
+        // between worked and allocated hours is not zero (including a non-working day with
+        // recorded time, where allocated is zero and the difference is positive).
+        const hasAllocation =
+            !isFullyFlex &&
+            ((empStats && typeof empStats.units_to_work === "number") || expectedPeriod > 0);
+        if (hasAllocation) {
             const diff = Math.round((workedPeriod - expectedPeriod) * 100) / 100;
             if (Math.abs(diff) >= 0.01) {
                 badgeText = this.formatValue(diff, { signed: true });
                 badgeClass = diff < 0 ? "text-danger" : "text-success";
             }
-            totalClass = workedPeriod >= expectedPeriod - 1e-6 ? "text-bg-success" : "text-bg-danger";
+            if (expectedPeriod > 0) {
+                totalClass =
+                    workedPeriod >= expectedPeriod - 1e-6 ? "text-bg-success" : "text-bg-danger";
+            }
         }
 
         return {

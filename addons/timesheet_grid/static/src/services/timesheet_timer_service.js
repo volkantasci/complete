@@ -67,7 +67,22 @@ export function parseDurationToSeconds(rawText) {
 }
 
 function sessionStorageKey() {
+    // The baseline active timer sessions key keeps its name (R10.4).
     return `complete_ts_session_${user.userId || 0}_${todayIso()}`;
+}
+
+export const LAST_VISITED_STORAGE_KEY = "complete_ts_last_visited_task";
+
+export function writeLastVisitedRecord(taskId) {
+    try {
+        if (taskId) {
+            window.localStorage.setItem(LAST_VISITED_STORAGE_KEY, String(taskId));
+        } else {
+            window.localStorage.removeItem(LAST_VISITED_STORAGE_KEY);
+        }
+    } catch {
+        // Ignore storage errors
+    }
 }
 
 export const completeStaticTimerService = {
@@ -135,6 +150,7 @@ export const completeStaticTimerService = {
         lazy_session.getValue("display_timesheets_assistant", (val) => {
             state.displayAssistant = Boolean(val);
         });
+
         lazy_session.getValue("timesheet_systray_employee_data", (val) => {
             if (val) {
                 state.employeeData = val;
@@ -282,6 +298,31 @@ export const completeSystrayCacheService = {
             state.displayAssistant = Boolean(val);
         });
 
+        // R11: the prefill value is read once on open and kept in memory so the stale
+        // prefill can be discarded only when storage still holds the value read.
+        let prefilledTaskId = null;
+        const readPrefill = () => {
+            try {
+                const raw = window.localStorage.getItem(LAST_VISITED_STORAGE_KEY);
+                prefilledTaskId = raw ? Number(raw) : null;
+            } catch {
+                prefilledTaskId = null;
+            }
+            return prefilledTaskId;
+        };
+        const discardStalePrefill = () => {
+            try {
+                const raw = window.localStorage.getItem(LAST_VISITED_STORAGE_KEY);
+                const current = raw ? Number(raw) : null;
+                if (current !== null && current === prefilledTaskId) {
+                    window.localStorage.removeItem(LAST_VISITED_STORAGE_KEY);
+                }
+            } catch {
+                // Ignore storage errors
+            }
+            prefilledTaskId = null;
+        };
+
         const refresh = async () => {
             const res = await rpc("/timesheet_grid/timesheet_systray_user_data", {});
             if (res) {
@@ -293,7 +334,7 @@ export const completeSystrayCacheService = {
             return state;
         };
 
-        return { state, refresh };
+        return { state, refresh, readPrefill, discardStalePrefill };
     },
 };
 

@@ -39,13 +39,13 @@
                         <div class="o_ts_idle_greeting">
                             <t t-if="this.sessionsToday.length">
                                 <div class="o_ts_idle_name">
-                                    Welcome back <t t-out="this.employeeName"/>!
+                                    Welcome back <t t-out="this.greetingName"/>!
                                 </div>
                             </t>
                             <t t-else="">
                                 <div class="o_ts_idle_sub">Welcome,</div>
                                 <div class="o_ts_idle_name">
-                                    <t t-out="this.employeeName"/>.
+                                    <t t-out="this.greetingName"/>.
                                 </div>
                             </t>
                         </div>
@@ -97,7 +97,7 @@
                             </span>
                             <input
                                 type="text"
-                                class="o_ts_inline_input o_ts_desc_input"
+                                class="o_ts_inline_input o_field_char o_ts_desc_input"
                                 placeholder="What did you work on?"
                                 t-ref="this.descInputRef"
                                 t-att-value="this.state.description"
@@ -175,6 +175,7 @@
                             <button
                                 type="button"
                                 class="btn btn-primary btn-sm o_ts_create_btn"
+                                t-att-class="{ disabled: this.state.saving }"
                                 t-att-disabled="this.state.saving"
                                 t-on-click="this.onCreateEntry"
                             >
@@ -191,7 +192,7 @@
                     </div>
 
                     <!-- Today's Scrollable Timesheets List -->
-                    <div t-if="this.timesheetsToday.length" class="o_ts_today_list">
+                    <div t-if="this.timesheetsToday.length" class="o_ts_today_list" t-ref="this.todayListRef">
                         <t t-foreach="this.timesheetsToday" t-as="row" t-key="row.id">
                             <!-- Expanded Inline Edit Card -->
                             <div
@@ -253,9 +254,13 @@
                                 <div class="o_ts_row_main min-w-0">
                                     <div
                                         class="o_ts_row_desc text-truncate"
+                                        t-att-title="row.name || '/'"
                                         t-out="row.name || '/'"
                                     />
-                                    <div class="o_ts_row_sub text-truncate">
+                                    <div
+                                        class="o_ts_row_sub text-truncate"
+                                        t-att-title="(row.project_id ? row.project_id[1] : '') + (row.task_id ? ' / ' + row.task_id[1] : '')"
+                                    >
                                         <t t-if="row.project_id" t-out="row.project_id[1]"/>
                                         <t t-if="row.task_id"> / <t t-out="row.task_id[1]"/></t>
                                     </div>
@@ -264,7 +269,7 @@
                                     <div class="o_ts_row_dur o_ts_mono" t-out="this.formatRowDuration(row.unit_amount)"/>
                                     <button
                                         type="button"
-                                        class="o_ts_copy_btn"
+                                        class="o_ts_copy_btn px-0"
                                         title="Copy and start new timer"
                                         aria-label="Copy and start new timer"
                                         t-on-click="(ev) => this.onCopyRowTimer(ev, row)"
