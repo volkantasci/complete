@@ -220,17 +220,28 @@ class TestPlanningUI(HttpCase):
         b.textContent.includes("Undo")
     );
     if (undoCopyBtn) undoCopyBtn.click();
-    await new Promise((r) => setTimeout(r, 300));
+    // Wait for the Undo reload/re-render to settle before clicking a pill; a
+    // click on the replaced DOM node would be lost under slow CI rendering.
+    await new Promise((r) => setTimeout(r, 800));
 
     // F3: Click conflicting Crane pill -> verify Shift Popover single-line header + footer
-    const cranePill = [...document.querySelectorAll(".o_tl_pill")].find((p) =>
-        p.textContent.includes("Crane")
-    ) || document.querySelector(".o_tl_pill");
-    cranePill.click();
-    const pop = await waitFor(
-        () => document.querySelector(".o_planning_popover_footer"),
-        "shift popover"
-    );
+    let pop = null;
+    for (let attempt = 0; attempt < 6 && !pop; attempt++) {
+        const cranePill = [...document.querySelectorAll(".o_tl_pill")].find((p) =>
+            p.textContent.includes("Crane")
+        ) || document.querySelector(".o_tl_pill");
+        if (cranePill) cranePill.click();
+        try {
+            pop = await waitFor(
+                () => document.querySelector(".o_planning_popover_footer"),
+                "shift popover",
+                3000
+            );
+        } catch (err) {
+            await new Promise((r) => setTimeout(r, 400));
+        }
+    }
+    if (!pop) throw new Error("Timeout waiting for shift popover");
     if (!pop.textContent.includes("Edit") || !pop.textContent.includes("Unschedule")) {
         throw new Error("Shift popover missing Edit/Unschedule: " + pop.textContent);
     }
