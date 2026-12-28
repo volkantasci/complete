@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import api, fields, models
+from odoo.tools import float_is_zero
 
 
 class FieldServiceQuotationOrder(models.Model):
@@ -54,8 +55,62 @@ class FieldServiceQuotationOrder(models.Model):
             merged[product] = merged.get(product, self.env["sale.order.line"]) | product_lines
         return merged
 
+    @api.depends(
+        "planning_slot_id",
+        "order_line.planning_slot_id",
+        "company_id.anglo_saxon_accounting",
+        "order_line.price_unit",
+        "order_line.qty_delivered",
+        "order_line.qty_invoiced",
+        "order_line.product_uom_qty",
+    )
     def _compute_invoice_status(self):
-        return super()._compute_invoice_status()
+        super()._compute_invoice_status()
+        for order in self:
+            if order.state != "sale" or order.invoice_status in ("invoiced", "upselling"):
+                continue
+            if order.company_id.anglo_saxon_accounting:
+                continue
+            if not self._fsm_material_feature_enabled():
+                continue
+            slots = order.planning_slot_id | order.order_line.planning_slot_id
+            if not slots:
+                continue
+            order_lines = order.order_line.filtered(lambda line: not line.display_type)
+            material_lines = self.env["sale.order.line"]
+            for slot in slots:
+                material_lines |= slot._get_material_sale_lines(order)
+            if not material_lines:
+                continue
+            precision = self.env["decimal.precision"].precision_get("Product Price")
+            all_done = True
+            for line in order_lines:
+                if line.invoice_status == "invoiced":
+                    continue
+                if (
+                    line in material_lines
+                    and line.invoice_status == "no"
+                    and float_is_zero(line.price_unit, precision_digits=precision)
+                ):
+                    continue
+                all_done = False
+                break
+            if all_done:
+                order.invoice_status = "invoiced"
+
+    def _fsm_material_feature_enabled(self):
+        group = self.env.ref(
+            "planning.group_field_service_allow_material", raise_if_not_found=False
+        )
+        if not group:
+            return False
+        group_sudo = group.sudo()
+        user_group = self.env.ref("base.group_user", raise_if_not_found=False)
+        if user_group and group_sudo in user_group.sudo().implied_ids:
+            return True
+        if group_sudo in self.env.user.sudo().group_ids:
+            return True
+        return bool(group_sudo.all_user_ids)
 
     def action_view_interventions(self):  # open linked shifts
         self.ensure_one()

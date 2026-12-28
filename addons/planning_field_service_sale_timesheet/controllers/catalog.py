@@ -89,7 +89,7 @@ class CatalogControllerFieldService(ProductCatalogController):  # fsm catalog ro
                 lines = slot_ctx._get_fsm_catalog_lines([product.id])
                 result[product.id] = {
                     "price": price,
-                    "quantity": sum(lines.mapped("product_uom_qty")),
+                    "quantity": slot._get_fsm_catalog_quantity(product),
                     "subtotal": sum(lines.mapped("price_subtotal")),
                     "uomId": product.uom_id.id,
                     "uomDisplayName": product.uom_id.name,

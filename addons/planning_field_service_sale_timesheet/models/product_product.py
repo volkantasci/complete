@@ -32,6 +32,9 @@ class FieldServiceCatalogProduct(models.Model):
             qty_by_product[line.product_id.id] = (
                 qty_by_product.get(line.product_id.id, 0.0) + line.product_uom_qty
             )
+        if slot and hasattr(slot, "_get_fsm_catalog_quantity"):
+            for product in self:
+                qty_by_product[product.id] = slot._get_fsm_catalog_quantity(product)
         for product in self:
             product.fsm_quantity = qty_by_product.get(product.id, 0.0)
 

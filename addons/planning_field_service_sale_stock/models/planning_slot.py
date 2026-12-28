@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import float_compare
 
 
 class FieldServiceStockSlot(models.Model):
@@ -185,10 +186,85 @@ class FieldServiceStockSlot(models.Model):
             )
         return True
 
+    def _can_auto_deliver_material(self, line):  # stock-delivered lines wait for moves
+        if not super()._can_auto_deliver_material(line):
+            return False
+        return line.qty_delivered_method != "stock_move"
+
+    def _get_stock_move_total(self, line):  # non-cancelled outgoing moves
+        self.ensure_one()
+        moves = line.move_ids.filtered(
+            lambda m: m.state != "cancel"
+            and m.location_dest_id.usage != "inventory"
+            and m.product_id == line.product_id
+        )
+        return sum(
+            move.uom_id._compute_quantity(move.product_uom_qty, line.product_uom_id)
+            for move in moves
+        )
+
+    def _has_stock_overflow(self, lines):  # moves exceed the ordered quantity
+        self.ensure_one()
+        precision = self.env["decimal.precision"].precision_get("Product Unit")
+        over = self.env["sale.order.line"]
+        for line in lines:
+            if not line.is_storable or line.qty_delivered_method != "stock_move":
+                continue
+            total = self._get_stock_move_total(line)
+            if float_compare(total, line.product_uom_qty, precision_digits=precision) > 0:
+                over |= line
+        return over
+
+    def _log_decreased_ordered_quantity(self, lines):
+        self.ensure_one()
+        if not lines:
+            return
+        for order in lines.mapped("order_id"):
+            order_lines = lines.filtered(lambda line, order=order: line.order_id == order)
+            to_log = {}
+            for line in order_lines:
+                overflow = self._get_stock_move_total(line) - line.product_uom_qty
+                if overflow > 0:
+                    to_log[line] = (
+                        max(line.product_uom_qty - overflow, 0.0),
+                        line.product_uom_qty,
+                    )
+            if not to_log:
+                continue
+            if hasattr(order, "_log_decrease_ordered_quantity"):
+                try:
+                    documents = order.env["stock.picking"].sudo()._log_activity_get_documents(
+                        to_log,
+                        "move_ids",
+                        "UP",
+                    )
+                    documents = {k: v for k, v in documents.items() if k[0].state != "cancel"}
+                    if documents:
+                        order._log_decrease_ordered_quantity(documents)
+                        continue
+                except Exception:
+                    pass
+            order.message_post(
+                body=_(
+                    "The ordered quantity of the intervention materials exceeds the delivered "
+                    "stock moves; stock validation was skipped."
+                )
+            )
+
     def _prepare_materials_delivery(self, timesheets):  # delivery prep
         res = super()._prepare_materials_delivery(timesheets)
         self.ensure_one()
         if res:
+            order = self.sale_order_id if "sale_order_id" in self._fields else False
+            lines = (
+                order.order_line.filtered(lambda line: not line.display_type)
+                if order
+                else self.env["sale.order.line"]
+            )
+            overflow = self._has_stock_overflow(lines)
+            if overflow:
+                self._log_decreased_ordered_quantity(overflow)
+                return res
             self._validate_stock()
         return res
 

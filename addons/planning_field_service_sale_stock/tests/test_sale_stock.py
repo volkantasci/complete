@@ -170,3 +170,126 @@ class TestFieldServiceSaleStock(TransactionCase):
         self.assertTrue(all(p.state == "done" for p in pickings))
         self.assertIn(self.lot, slot.lot_ids)
         self.assertEqual(slot.deliveries_done, len(pickings))
+
+    # ------------------------------------------------------------------
+    # R25 / A22 — stock-delivered lines are not auto-delivered
+    # ------------------------------------------------------------------
+    def _move_quantity(self, line, quantity):
+        return self.env["stock.move"].create(
+            {
+                "product_id": line.product_id.id,
+                "product_uom_qty": quantity,
+                "location_id": self.warehouse_van.lot_stock_id.id,
+                "location_dest_id": self.customer.property_stock_customer.id,
+                "sale_line_id": line.id,
+            }
+        )
+
+    def test_a22_moves_exceed_ordered_skips_stock_validation(self):
+        slot, order = self._create_intervention()
+        line = self.env["sale.order.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": self.filters.id,
+                "product_uom_qty": 3.0,
+                "planning_slot_id": slot.id,
+            }
+        )
+        order.with_context(generate_planning_slot=False).action_confirm()
+        self._move_quantity(line, 5.0)
+        slot.write({"state": "3_in_progress"})
+        slot._prepare_materials_delivery(self.env["account.analytic.line"])
+        self.assertEqual(line.qty_delivered, 0.0)
+        self.assertFalse(
+            slot._get_fsm_pickings().filtered(lambda p: p.state == "done")
+        )
+
+    def test_a22_moves_cover_ordered_runs_validation(self):
+        slot, order = self._create_intervention()
+        line = self.env["sale.order.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": self.filters.id,
+                "product_uom_qty": 2.0,
+                "planning_slot_id": slot.id,
+            }
+        )
+        order.with_context(generate_planning_slot=False).action_confirm()
+        slot.write({"state": "3_in_progress"})
+        self.assertEqual(line.qty_delivered, 0.0)
+        slot._prepare_materials_delivery(self.env["account.analytic.line"])
+        self.assertEqual(line.qty_delivered, 2.0)
+        pickings = slot._get_fsm_pickings()
+        self.assertTrue(pickings)
+        self.assertTrue(all(p.state == "done" for p in pickings))
+
+    def test_a22_milestone_service_line_not_auto_delivered(self):
+        slot, order = self._create_intervention()
+        milestone_product = self.env["product.product"].create(
+            {
+                "name": "Milestone Service",
+                "type": "service",
+                "invoice_policy": "delivery",
+                "service_type": "milestones",
+                "list_price": 50.0,
+                "sale_ok": True,
+            }
+        )
+        line = self.env["sale.order.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": milestone_product.id,
+                "product_uom_qty": 1.0,
+                "planning_slot_id": slot.id,
+            }
+        )
+        self.assertFalse(slot._can_auto_deliver_material(line))
+        self.assertEqual(milestone_product.service_policy, "delivered_milestones")
+        service_product = self.env["product.product"].create(
+            {
+                "name": "Timesheet Service",
+                "type": "service",
+                "invoice_policy": "delivery",
+                "service_type": "timesheet",
+                "list_price": 50.0,
+                "sale_ok": True,
+            }
+        )
+        service_line = self.env["sale.order.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": service_product.id,
+                "product_uom_qty": 1.0,
+                "planning_slot_id": slot.id,
+            }
+        )
+        self.assertTrue(slot._can_auto_deliver_material(service_line))
+
+    def test_a22_stock_delivered_line_not_auto_delivered(self):
+        slot, order = self._create_intervention()
+        line = self.env["sale.order.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": self.filters.id,
+                "product_uom_qty": 2.0,
+                "planning_slot_id": slot.id,
+            }
+        )
+        self.assertEqual(line.qty_delivered_method, "stock_move")
+        self.assertFalse(slot._can_auto_deliver_material(line))
+
+    def test_a25_warranty_material_price_stays_zero(self):
+        slot, order = self._create_intervention()
+        slot.under_warranty = True
+        line = self.env["sale.order.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": self.filters.id,
+                "product_uom_qty": 2.0,
+                "price_unit": 15.0,
+                "planning_slot_id": slot.id,
+            }
+        )
+        order.with_context(generate_planning_slot=False).action_confirm()
+        slot._prepare_materials_delivery(self.env["account.analytic.line"])
+        self.assertEqual(line.price_unit, 0.0)

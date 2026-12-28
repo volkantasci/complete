@@ -5,6 +5,7 @@ import math
 from odoo import _, api, fields, models
 from odoo.addons.timer.utils.timer_utils import round_time_spent  # rounding helper
 from odoo.fields import Domain
+from odoo.tools import SQL, float_compare
 
 MATERIAL_GROUP = "planning.group_field_service_allow_material"
 QUOTATION_GROUP = "planning.group_field_service_allow_quotations"
@@ -47,6 +48,7 @@ class FieldServiceBillingSlot(models.Model):
         "res.currency",
         string="Currency",
         compute="_compute_currency_id",
+        compute_sql="_compute_sql_currency_id",
         compute_sudo=True,
     )
     intervention_timesheet_ids = fields.One2many(
@@ -187,6 +189,19 @@ class FieldServiceBillingSlot(models.Model):
                 or self.env.company.currency_id
             )
 
+    def _compute_sql_currency_id(self, table):  # sql counterpart
+        return SQL(
+            "COALESCE("
+            "(SELECT pl.currency_id FROM sale_order so"
+            " JOIN product_pricelist pl ON pl.id = so.pricelist_id"
+            " WHERE so.id = %s),"
+            "(SELECT c.currency_id FROM res_company c WHERE c.id = %s),"
+            "%s::integer)",
+            table.sale_order_id,
+            table.company_id,
+            self.env.company.id,
+        )
+
     def _compute_quotations_count(self):  # linked quotations
         for slot in self:
             orders = (
@@ -281,22 +296,76 @@ class FieldServiceBillingSlot(models.Model):
             domain.append(("product_id", "in", list(product_ids)))
         return self.env["sale.order.line"].sudo().search(domain)
 
+    def _get_material_sale_lines(self, order=None):  # material sale lines
+        self.ensure_one()
+        excluded = self.sudo().employee_ids.sudo().timesheet_product_id
+        time_product = self.env.ref("sale_timesheet.time_product", raise_if_not_found=False)
+        if time_product:
+            excluded |= time_product
+        travel = self.company_id.travel_time_invoicing_product_id
+        if travel:
+            excluded |= travel.product_variant_id
+        domain = [
+            ("display_type", "=", False),
+            ("product_uom_qty", ">", 0),
+            "|",
+            ("planning_slot_id", "=", self.id),
+            ("order_id.planning_slot_id", "=", self.id),
+        ]
+        if order:
+            domain.append(("order_id", "=", order.id))
+        lines = self.env["sale.order.line"].sudo().search(domain)
+        return lines.filtered(lambda line: line.product_id not in excluded)
+
+    def _get_fsm_catalog_quantity(self, product):  # catalog quantity
+        self.ensure_one()
+        lines = self._get_fsm_material_lines([product.id])
+        quantity = sum(lines.mapped("product_uom_qty"))
+        timesheet_products = self._get_fsm_timesheet_products()
+        if product in timesheet_products:
+            timesheets = (
+                self.env["account.analytic.line"]
+                .sudo()
+                .search(
+                    [
+                        ("planning_slot_id", "=", self.id),
+                        ("product_id", "=", product.id),
+                    ]
+                )
+            )
+            quantity += sum(timesheets.mapped("unit_amount"))
+        return quantity
+
+    def _get_fsm_timesheet_products(self):  # service products of the employees
+        self.ensure_one()
+        return self.sudo().employee_ids.sudo().mapped("timesheet_product_id")
+
     def _get_fsm_catalog_lines(self, product_ids=None):
         self.ensure_one()
         return self._get_fsm_material_lines(product_ids)
 
     def _get_available_product_materials_domain(self):  # catalog domain
-        return [
+        domain = [
             ("sale_ok", "=", True),
             ("type", "in", ["consu", "product", "service"]),
             ("company_id", "in", [False] + self.env.companies.ids),
         ]
+        timesheet_products = self._get_fsm_timesheet_products()
+        if timesheet_products:
+            domain = Domain.OR(
+                [Domain(domain), Domain("id", "in", timesheet_products.ids)]
+            )
+        return domain
 
-    def _update_fsm_catalog_quantity(self, product, quantity):  # update order line
+    def _update_fsm_catalog_quantity(self, product, quantity, line=None):  # update order line
         self.ensure_one()
         quantity = max(0.0, float(quantity or 0.0))
-        lines = self._get_fsm_material_lines([product.id]).filtered(
-            lambda line: line.product_id == product
+        lines = (
+            line
+            if line
+            else self._get_fsm_material_lines([product.id]).filtered(
+                lambda candidate: candidate.product_id == product
+            )
         )
         order = self._get_fsm_sale_order()
         if not order:
@@ -394,22 +463,21 @@ class FieldServiceBillingSlot(models.Model):
 
     def action_open_timesheets(self):
         self.ensure_one()
-        # The shift timesheets field is restricted to timesheet users, while a
-        # planning manager opening the shift may not hold that group: only the
-        # existence of recorded timesheets is needed here, so read it with sudo
-        # instead of raising an AccessError before delegating to super.
-        if (
-            hasattr(super(), "action_open_timesheets")
-            and not self.partner_id
-            and not self.sudo().intervention_timesheet_ids
-        ):
-            return super().action_open_timesheets()
-        action = self.env["ir.actions.actions"]._for_xml_id("hr_timesheet.act_hr_timesheet_line")
+        employee = self.employee_public_ids[:1]
+        project = self.company_id.planning_project_id or self.env.company.planning_project_id
+        action = self.env["ir.actions.actions"]._for_xml_id("hr_timesheet.timesheet_action_all")
         action.update(
             {
-                "name": _("Timesheets"),
                 "domain": [("planning_slot_id", "=", self.id)],
-                "context": {"default_planning_slot_id": self.id},
+                "context": {
+                    "default_planning_slot_id": self.id,
+                    "default_project_id": project.id if project else False,
+                    "default_employee_id": employee.id if employee else False,
+                    "grid_anchor": fields.Date.to_string(self.start_datetime.date())
+                    if self.start_datetime
+                    else False,
+                    "is_timesheet": 1,
+                },
             }
         )
         return action
@@ -516,6 +584,10 @@ class FieldServiceBillingSlot(models.Model):
             service_line.planning_slot_id = self
         if self.under_warranty and service_line._should_reset_under_warranty():
             service_line.price_unit = 0.0
+        precision = self.env["decimal.precision"].precision_get("Product Unit")
+        remaining = service_line.product_uom_qty - service_line.qty_delivered
+        if float_compare(remaining, 0.0, precision_digits=precision) > 0:
+            service_line.qty_delivered = service_line.qty_delivered + remaining
         return service_line
 
     def _get_travel_fee_quantity(self):  # travel fee qty
@@ -571,9 +643,10 @@ class FieldServiceBillingSlot(models.Model):
         }
         if self.under_warranty:
             vals["price_unit"] = 0.0
-        else:
-            vals["price_unit"] = product.list_price
         return self.env["sale.order.line"].sudo().create(vals)
+
+    def _can_auto_deliver_material(self, line):  # shared auto-deliver hook
+        return line.product_id.service_policy != "delivered_milestones"
 
     def _prepare_materials_delivery(self, timesheets):  # material delivery
         self.ensure_one()
@@ -584,10 +657,8 @@ class FieldServiceBillingSlot(models.Model):
         for line in lines:
             if self.under_warranty and line._should_reset_under_warranty():
                 line.price_unit = 0.0
-            if line.product_id.type == "service":
+            if self._can_auto_deliver_material(line):
                 line.qty_delivered = line.product_uom_qty
-        if hasattr(self, "_validate_stock"):
-            self._validate_stock()
         return True
 
     def _action_complete(self, from_status_bar=False):  # completion billing
@@ -618,7 +689,7 @@ class FieldServiceBillingSlot(models.Model):
                     "product": line.product_id.display_name,
                     "quantity": line.product_uom_qty,
                     "price_unit": line.price_unit,
-                    "taxes": ", ".join(line.tax_ids.mapped("name")),
+                    "taxes": ", ".join(line.tax_ids.mapped("tax_label")),
                     "subtotal": line.price_subtotal,
                 }
             )
