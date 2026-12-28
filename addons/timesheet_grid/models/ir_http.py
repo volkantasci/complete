@@ -67,7 +67,15 @@ class IrHttp(models.AbstractModel):
         uom_day = self.env.ref("uom.product_uom_day", raise_if_not_found=False)
         is_days = bool(uom_day and company.timesheet_encode_uom_id == uom_day)
         emp = user.employee_id.sudo()
-        show_systray = bool(has_ts_group and not is_days and emp)
+        has_any_employee = bool(
+            self.env["hr.employee"]
+            .sudo()
+            .with_context(active_test=False)
+            .search_count([])
+        )
+        # R10: the systray stays available on a fresh database (no employee yet), and is
+        # hidden when the database holds employees but the user has none.
+        show_systray = bool(has_ts_group and not is_days and (emp or not has_any_employee))
         show_assistant = bool(
             show_systray and user.has_group("timesheet_grid.group_timesheet_assistant")
         )
@@ -77,14 +85,14 @@ class IrHttp(models.AbstractModel):
         if show_systray:
             emp_data, today_list = self._timesheet_systray_payload()
             Line = self.env["account.analytic.line"]
-            fav_proj_id = Line._get_favorite_project_id(emp.id)
+            fav_proj_id = Line._get_favorite_project_id(emp.id) if emp else False
             fav_proj = (
                 self.env["project.project"].browse(fav_proj_id).exists() if fav_proj_id else False
             )
             info["timesheet_systray_employee_data"] = emp_data
             info["timesheet_rounding_values"] = Line._get_rounding_values()
             info["timesheet_default_values"] = {
-                "employee_id": emp.id,
+                "employee_id": emp.id if emp else False,
                 "project_id": [fav_proj.id, fav_proj.display_name] if fav_proj else False,
             }
             info["timesheets_today"] = today_list

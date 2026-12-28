@@ -1,0 +1,204 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="timesheet_grid.TimesheetAssistantAction">
+        <div class="o_ts_assistant_root h-100 d-flex flex-column">
+            <div class="o_ts_assistant_topbar d-flex align-items-center justify-content-between px-3 py-2">
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-light o_ts_assistant_today" t-on-click="this.onToday">
+                        Today
+                    </button>
+                    <button type="button" class="btn btn-sm btn-light o_ts_assistant_prev" t-on-click="() => this.onDateShift(-1)" title="Previous day">
+                        <i class="oi" data-icon="chevron_left"/>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-light o_ts_assistant_next" t-on-click="() => this.onDateShift(1)" title="Next day">
+                        <i class="oi" data-icon="chevron_right"/>
+                    </button>
+                    <span class="o_ts_assistant_date fw-semibold" t-out="this.state.date"/>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-secondary o_ts_assistant_rules_btn" t-on-click="this.openRules">
+                        Configure Rules
+                    </button>
+                    <button type="button" class="btn btn-sm btn-secondary o_ts_assistant_timesheets_btn" t-on-click="this.openMyTimesheets">
+                        My Timesheets
+                    </button>
+                </div>
+            </div>
+
+            <div class="o_ts_assistant_body flex-grow-1 overflow-auto d-flex flex-column flex-xl-row">
+                <!-- Left pane: the day's manual timesheets -->
+                <div class="o_ts_assistant_day_pane">
+                    <div class="o_ts_day_header d-flex align-items-center justify-content-between px-3 py-2">
+                        <span class="o_ts_day_title fw-semibold">My Timesheets</span>
+                        <span class="o_ts_day_button_wrap">
+                            <button type="button" class="btn btn-sm btn-primary o_ts_day_new" disabled="disabled">
+                                New
+                            </button>
+                        </span>
+                    </div>
+                    <div class="o_ts_day_rows">
+                        <t t-foreach="this.state.timesheetsDay" t-as="row" t-key="row.id">
+                            <div class="o_ts_day_row px-3 py-2">
+                                <div class="o_ts_day_row_main d-flex justify-content-between gap-2">
+                                    <span class="o_ts_day_row_name text-truncate" t-out="row.name || '/'" />
+                                    <span class="o_ts_day_row_duration o_ts_mono" t-out="(row.unit_amount || 0) + 'h'" />
+                                </div>
+                                <div class="o_ts_day_row_sub text-muted small text-truncate">
+                                    <t t-out="row.project_id ? row.project_id[1] : ''"/>
+                                    <t t-if="row.task_id"> / <t t-out="row.task_id[1]"/></t>
+                                </div>
+                            </div>
+                        </t>
+                        <div t-if="!this.state.timesheetsDay.length and !this.state.loading" class="o_ts_day_empty text-muted text-center py-4">
+                            No timesheets logged for this day yet.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right pane: suggestions -->
+                <div class="o_ts_assistant_suggestions_pane flex-grow-1">
+                    <div class="o_ts_suggestions_header d-flex align-items-center justify-content-between px-3 py-2">
+                        <span class="o_ts_suggestions_title fw-semibold">Suggestions</span>
+                        <div class="o_ts_suggestions_view_switch btn-group btn-group-sm" role="group">
+                            <button
+                                type="button"
+                                class="btn btn-light o_ts_by_project_view_btn"
+                                t-att-class="{ active: this.state.viewMode !== 'timeline' }"
+                                t-on-click="() => { this.state.viewMode = 'by_project'; }"
+                            >
+                                By Project
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-light o_ts_timeline_view_btn"
+                                t-att-class="{ active: this.state.viewMode === 'timeline' }"
+                                t-on-click="() => { this.state.viewMode = 'timeline'; }"
+                            >
+                                Timeline
+                            </button>
+                        </div>
+                    </div>
+
+                    <div t-if="!this.state.hasTracker" class="o_ts_tracker_banner d-flex align-items-center justify-content-between gap-3 px-3 py-2">
+                        <div>
+                            <div class="o_ts_tracker_title fw-semibold">Install our activity tracker to automate your timesheet suggestions.</div>
+                            <div class="o_ts_tracker_sub text-muted small">
+                                Already installed? Make sure the tracker is running, then enable "Apps on Device" in your browser settings.
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-dark o_ts_tracker_start" t-on-click="this.startTracker">
+                            Start Now
+                        </button>
+                    </div>
+
+                    <div t-if="this.state.loading" class="o_ts_suggestions_loading text-muted px-3 py-4">
+                        Loading suggestions...
+                    </div>
+
+                    <div t-elif="!this.state.suggestions.length" class="o_ts_suggestions_empty text-muted text-center px-3 py-5">
+                        <div class="o_ts_empty_illustration mb-2">
+                            <i class="oi oi-2x" data-icon="clock"/>
+                        </div>
+                        <div class="o_ts_empty_title">No suggestions yet</div>
+                        <div class="o_ts_empty_sub small">Your tracked activity will appear here once it is matched against your assistant rules.</div>
+                    </div>
+
+                    <!-- Timeline view (R14/R15) -->
+                    <div
+                        t-elif="this.state.viewMode === 'timeline'"
+                        class="o_ts_timeline_list o_ts_suggestion_list"
+                        t-att-class="{ 'o_ts_selection_active': this.state.selectionActive }"
+                    >
+                        <t t-foreach="this.state.suggestions" t-as="row" t-key="row.groupKey + '_' + row.name">
+                            <div
+                                class="o_ts_timeline_row o_ts_suggestion_row px-3 py-2"
+                                t-att-class="{
+                                    'o_ts_selected': this.isSelected(row),
+                                    'o_ts_unmatched': row.groupKey === 'unmatched',
+                                }"
+                                t-on-click="(ev) => this.onSelectRow(ev, row)"
+                            >
+                                <div class="o_ts_suggestion_content">
+                                    <div class="o_ts_timeline_task_line">
+                                        <span class="o_ts_timeline_task_name text-truncate" t-out="row.name"/>
+                                        <span class="o_ts_timeline_task_project text-muted small">
+                                            <t t-out="row.target &amp;&amp; row.target.project_id ? this.projectName(row.target.project_id) : ''"/>
+                                        </span>
+                                    </div>
+                                    <div class="o_ts_suggestion_description text-muted small text-truncate" t-out="row.description || ''"/>
+                                </div>
+                                <div class="o_ts_suggestion_toolbar">
+                                    <button
+                                        t-if="this.canTake(row)"
+                                        type="button"
+                                        class="btn btn-sm btn-primary o_ts_suggestion_take_btn"
+                                        t-on-click.stop="() => this.onTakeRow(row)"
+                                    >
+                                        <i class="oi" data-icon="plus"/>
+                                        Add
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-light o_ts_suggestion_remove_btn"
+                                        t-on-click.stop="(ev) => this.onSelectRow(ev, row)"
+                                        title="Remove suggestion"
+                                    >
+                                        <i class="oi" data-icon="trash"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- By-project view (R14/R15) -->
+                    <div
+                        t-else=""
+                        class="o_ts_by_project_list o_ts_suggestion_list"
+                        t-att-class="{ 'o_ts_selection_active': this.state.selectionActive }"
+                    >
+                        <t t-foreach="this.state.suggestions" t-as="row" t-key="row.groupKey + '_' + row.name">
+                            <div
+                                class="o_ts_by_project_row o_ts_suggestion_row px-3 py-2"
+                                t-att-class="{
+                                    'o_ts_selected': this.isSelected(row),
+                                    'o_ts_unmatched': row.groupKey === 'unmatched',
+                                }"
+                                t-on-click="(ev) => this.onSelectRow(ev, row)"
+                            >
+                                <div class="o_ts_suggestion_content">
+                                    <div class="o_ts_suggestion_title_line">
+                                        <span class="o_ts_suggestion_title text-truncate" t-out="row.name"/>
+                                        <span class="o_ts_suggestion_project text-muted small">
+                                            <t t-out="row.target &amp;&amp; row.target.project_id ? this.projectName(row.target.project_id) : ''"/>
+                                        </span>
+                                    </div>
+                                    <div class="o_ts_suggestion_description text-muted small text-truncate" t-out="row.description || ''"/>
+                                </div>
+                                <div class="o_ts_suggestion_toolbar">
+                                    <button
+                                        t-if="this.canTake(row)"
+                                        type="button"
+                                        class="btn btn-sm btn-primary o_ts_suggestion_take_btn"
+                                        t-on-click.stop="() => this.onTakeRow(row)"
+                                    >
+                                        <i class="oi" data-icon="plus"/>
+                                        Add
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-light o_ts_suggestion_remove_btn"
+                                        t-on-click.stop="(ev) => this.onSelectRow(ev, row)"
+                                        title="Remove suggestion"
+                                    >
+                                        <i class="oi" data-icon="trash"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

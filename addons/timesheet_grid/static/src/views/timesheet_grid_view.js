@@ -2,13 +2,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, onWillDestroy, onWillStart, proxy, useProps } from "@odoo/owl";
+import { onWillDestroy } from "@odoo/owl";
 import { AvatarCard } from "@mail/core/web/avatar_card/avatar_card";
 import { usePopover } from "@web/core/popover/popover_hook";
 import { registry } from "@web/core/registry";
-import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
-import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { KanbanController } from "@web/views/kanban/kanban_controller";
 import { kanbanView } from "@web/views/kanban/kanban_view";
 import { GridController } from "@web_grid/grid_controller";
@@ -282,13 +280,22 @@ export class CompleteTimesheetGridController extends GridController {
         let badgeText = "";
         let badgeClass = "";
         let totalClass = "";
-        if (!isFullyFlex && expectedPeriod > 0) {
+        // R16.1: show the indication whenever an allocation is defined and the difference
+        // between worked and allocated hours is not zero (including a non-working day with
+        // recorded time, where allocated is zero and the difference is positive).
+        const hasAllocation =
+            !isFullyFlex &&
+            ((empStats && typeof empStats.units_to_work === "number") || expectedPeriod > 0);
+        if (hasAllocation) {
             const diff = Math.round((workedPeriod - expectedPeriod) * 100) / 100;
             if (Math.abs(diff) >= 0.01) {
                 badgeText = this.formatValue(diff, { signed: true });
                 badgeClass = diff < 0 ? "text-danger" : "text-success";
             }
-            totalClass = workedPeriod >= expectedPeriod - 1e-6 ? "text-bg-success" : "text-bg-danger";
+            if (expectedPeriod > 0) {
+                totalClass =
+                    workedPeriod >= expectedPeriod - 1e-6 ? "text-bg-success" : "text-bg-danger";
+            }
         }
 
         return {
@@ -460,46 +467,3 @@ registry.category("views").add("timesheet_validation_kanban", {
     ...kanbanView,
     Controller: CompleteTimesheetValidationKanbanController,
 });
-
-// ---------------------------------------------------------------------------
-// Timesheets Assistant Client Action (`timesheet_grid.assistant`)
-// ---------------------------------------------------------------------------
-export class TimesheetAssistantAction extends Component {
-    static template = "timesheet_grid.TimesheetAssistantAction";
-    props = useProps(standardActionServiceProps);
-
-    setup() {
-        this.orm = useService("orm");
-        this.action = useService("action");
-        this.state = proxy({ rules: [], loading: true });
-
-        onWillStart(async () => {
-            try {
-                this.state.rules = await this.orm.searchRead(
-                    "aw.rule",
-                    [],
-                    ["name", "type", "regex", "project_id", "task_id", "applies_to", "threshold"],
-                    { limit: 50 }
-                );
-            } catch {
-                this.state.rules = [];
-            } finally {
-                this.state.loading = false;
-            }
-        });
-    }
-
-    openRules() {
-        this.action.doAction("timesheet_grid.action_aw_rules_global");
-    }
-
-    openMyTimesheets() {
-        this.action.doAction("hr_timesheet.act_hr_timesheet_line");
-    }
-
-    get title() {
-        return _t("Timesheets Assistant");
-    }
-}
-
-registry.category("actions").add("timesheet_grid.assistant", TimesheetAssistantAction);

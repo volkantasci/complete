@@ -1,0 +1,15 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_ts_assistant_root {
+    background-color: #25262b;
+    color: #eceef1;
+
+    .o_ts_suggestion_row.o_ts_selected {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .o_ts_tracker_banner {
+        background-color: rgba(13, 202, 240, 0.12);
+    }
+}

@@ -19,13 +19,27 @@ class IrUiMenu(models.Model):
             company = env_su["res.company"].search([], limit=1)
 
         has_assistant = bool(user.has_group("timesheet_grid.group_timesheet_assistant"))
-        uom_day = env_su.ref("uom.product_uom_day", raise_if_not_found=False)
-        is_days = bool(uom_day and company and company.timesheet_encode_uom_id == uom_day)
+        # R13: resolve the day unit identifier through the model-data conversion helper
+        # (no record when the unit is absent), and compare against the company unit id.
+        day_unit_id = env_su["ir.model.data"]._xmlid_to_res_id(
+            "uom.product_uom_day", raise_if_not_found=False
+        )
+        is_days = bool(
+            day_unit_id
+            and company
+            and company.timesheet_encode_uom_id
+            and company.timesheet_encode_uom_id.id == day_unit_id
+        )
 
         def _blacklist(xid):
-            menu = self.env.ref(xid, raise_if_not_found=False)
-            if menu and menu.id not in res:
-                res.append(menu.id)
+            # R13: missing external identifiers resolve to no record (false id) instead
+            # of raising; the result is appended unconditionally and the menu loader
+            # ignores the empty identifier, so no installed menu is hidden.
+            menu_id = self.env["ir.model.data"]._xmlid_to_res_id(
+                xid, raise_if_not_found=False
+            )
+            if menu_id not in res:
+                res.append(menu_id)
 
         if is_days or not has_assistant:
             for xid in (
@@ -37,11 +51,7 @@ class IrUiMenu(models.Model):
                 _blacklist(xid)
         else:
             # Hide flat CE Configuration menu so the expanded Configuration dropdown renders
-            ce_cfg = self.env.ref(
-                "hr_timesheet.hr_timesheet_menu_configuration", raise_if_not_found=False
-            )
-            if ce_cfg and ce_cfg.id not in res:
-                res.append(ce_cfg.id)
+            _blacklist("hr_timesheet.hr_timesheet_menu_configuration")
 
         # Configuration root visibility (R37): the root is reserved to timesheet
         # assistants. In a days-encoded company the assistant keeps it only with

@@ -1,0 +1,121 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_ts_assistant_root {
+    background-color: var(--o-view-background-color, #ffffff);
+    color: var(--o-main-text-color, #212529);
+
+    .o_ts_assistant_topbar {
+        border-bottom: 1px solid var(--o-gray-300, #dee2e6);
+    }
+
+    .o_ts_assistant_body {
+        min-height: 0;
+    }
+
+    .o_ts_assistant_day_pane {
+        flex: 0 0 40%;
+        border-right: 1px solid var(--o-gray-300, #dee2e6);
+        overflow-y: auto;
+    }
+
+    .o_ts_assistant_suggestions_pane {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-y: auto;
+    }
+
+    .o_ts_day_row {
+        border-bottom: 1px solid var(--o-gray-200, #e9ecef);
+    }
+
+    .o_ts_tracker_banner {
+        background-color: rgba(13, 202, 240, 0.08);
+        border-bottom: 1px solid rgba(13, 202, 240, 0.25);
+    }
+
+    // R15: suggestion rows keep the description width constant while selecting.
+    .o_ts_suggestion_row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-bottom: 1px solid var(--o-gray-200, #e9ecef);
+        cursor: pointer;
+
+        .o_ts_suggestion_content {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .o_ts_suggestion_title_line,
+        .o_ts_timeline_task_line {
+            display: flex;
+            align-items: baseline;
+            gap: 0.35rem;
+            min-width: 0;
+        }
+
+        .o_ts_suggestion_title,
+        .o_ts_timeline_task_name,
+        .o_ts_suggestion_description {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .o_ts_suggestion_toolbar {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            white-space: nowrap;
+        }
+
+        &.o_ts_selected {
+            background-color: var(--o-gray-200, #e9ecef);
+        }
+    }
+
+    // R15: suggestion rows keep the description width constant while selecting.
+    .o_ts_suggestion_list {
+        .o_ts_suggestion_row {
+            padding: 0.25rem 0.75rem;
+        }
+    }
+}
+
+// Below the extra-large breakpoint the toolbar is removed from layout when rows
+// are selected (display none); row padding changes only on small screens, one
+// step when the toolbar shows and two steps otherwise.
+@media (max-width: 1199.98px) {
+    .o_ts_assistant_root {
+        .o_ts_assistant_day_pane {
+            flex: 0 0 auto;
+            border-right: none;
+            border-bottom: 1px solid var(--o-gray-300, #dee2e6);
+        }
+        .o_ts_suggestion_list {
+            .o_ts_suggestion_row {
+                padding: 0.5rem 0.75rem;
+            }
+            &:not(.o_ts_selection_active) .o_ts_suggestion_row {
+                padding: 0.25rem 0.75rem;
+            }
+            &.o_ts_selection_active .o_ts_suggestion_toolbar {
+                display: none;
+            }
+        }
+    }
+}
+
+// At extra-large sizes the toolbar is hidden with visibility and pointer-events
+// instead of being removed, so the description keeps the same width and truncation.
+@media (min-width: 1200px) {
+    .o_ts_assistant_root {
+        .o_ts_suggestion_list.o_ts_selection_active .o_ts_suggestion_toolbar {
+            visibility: hidden;
+            pointer-events: none;
+        }
+    }
+}

@@ -17,6 +17,21 @@ reminder crons, and dark-theme / mobile responsiveness.
 
 No new screenshots were added for this delta; baseline captures remain.
 
+## Wave R1 batch 047 delta
+
+- **R10 systray:** the lazy session flag stays true on a database with no employee yet and hidden when employees exist but the user has none; the idle greeting falls back to the user's own name; list rows carry full-text tooltips; the copy button uses zero horizontal padding; opening the systray no longer pauses or resumes the timer.
+- **R11 prefill:** `account.analytic.line._get_timesheet_systray_pre_filled_form_fields()` lists the prefillable fields and `default_get` drops the task prefill from the `timesheet_systray_prefill` context when the record is missing or inaccessible; the systray discards a stale stored prefill.
+- **R12 copy guard:** the row copy action runs inside the shared view-button callback wrapper with an in-progress guard that ignores a second copy and row clicks while it runs.
+- **R13 menu blacklist:** menu identifiers resolve through the model-data identifier conversion helper (missing identifiers yield an empty entry) and the days-encoding check compares resolved unit identifiers.
+- **R16 overtime:** employee section indications show for any defined allocation with a non-zero difference, including positive overtime on non-working days.
+- **R17 inline form:** the save button receives the disabled class while saving and the description input carries the standard text-field class.
+
+- **R14 Timesheets Assistant:** target-aware matching by normalised group key (`static/src/assistant/assistant_model.js`), Odoo page rows resolved from the page address (`resolve_assistant_odoo_page`), Odoo server events (calendar meetings) flagged as Odoo events that name only themselves, fast-switch short-group merging with away carry reset, template matching/keys inherited from the name source, atomic pending learning in the frequency viewer local config, and target resolution restricted to selected companies and current-user read access with source display names (`models/assistant.py`).
+- **R15 suggestion rows:** the by-project and timeline rows keep the description width while selecting (toolbar hidden with visibility and pointer-events at extra-large, display none below; row padding changes only on small screens) and keep the timesheet-enabled project / non-unmatched take condition.
+- **R18.1 sample plugin:** `static/src/assistant/fake_events.js` reads at most ten timesheet-enabled non-template projects and one hundred non-template tasks, and produces no project fake events when no project qualifies.
+- **Tests:** hoot unit tests (`static/tests/assistant_model.test.js` with `tests/test_hoot.py`), server tests for rules/page/events/target resolution and R15 source assertions, plus a headless-Chrome walkthrough of the assistant route (suggestions render, selection keeps description width, taking a row creates the timesheet and hides the record).
+
+Not yet built in this stream: R10.4 timer storage keys, R16.2 project/task overtime props, R18.2 grid/systray tour selectors (separate stream); the menu blacklist conditions of 045 R37, merge hook of R36 and sticky header of R38 are unchanged.
 ## Screenshots
 
 Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/timesheet_grid/`:
