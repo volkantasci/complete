@@ -3,6 +3,7 @@
 import { describe, expect, test } from "@odoo/hoot";
 
 import {
+    applyShowInvisibleMarker,
     consumeAutoClick,
     defineFieldLabel,
     findLanguageLabel,
@@ -13,6 +14,7 @@ import {
     isTemplateOnlyNode,
     locateUniqueNode,
     reportFieldPath,
+    rendersElement,
     scheduleAutoClick,
     shouldShowTrackingOption,
     SHOW_INVISIBLE_CLASS,
@@ -36,7 +38,10 @@ describe("R25.1 show-invisible marker on template-only nodes", () => {
         const staticT = xmlNode("t", { invisible: "1" });
         expect(isTemplateOnlyNode(dynamicT)).toBe(true);
         expect(isTemplateOnlyNode(staticT)).toBe(true);
-        // applyShowInvisibleMarker is exercised through its DOM classList behaviour below
+        expect(rendersElement(dynamicT)).toBe(false);
+        expect(rendersElement(staticT)).toBe(false);
+        applyShowInvisibleMarker(dynamicT, "state == 'draft'");
+        applyShowInvisibleMarker(staticT, "1");
         expect(dynamicT.classList.contains(SHOW_INVISIBLE_CLASS)).toBe(false);
         expect(staticT.classList.contains(SHOW_INVISIBLE_CLASS)).toBe(false);
     });
@@ -44,6 +49,22 @@ describe("R25.1 show-invisible marker on template-only nodes", () => {
     test("a component node is not treated as template-only", () => {
         const comp = xmlNode("Field", {});
         expect(isTemplateOnlyNode(comp)).toBe(false);
+        expect(rendersElement(comp)).toBe(false);
+        applyShowInvisibleMarker(comp, "state == 'draft'");
+        expect(comp.classList.contains(SHOW_INVISIBLE_CLASS)).toBe(false);
+    });
+
+    test("an element node gets the class for an active invisible and loses it otherwise", () => {
+        const div = xmlNode("div", {});
+        expect(rendersElement(div)).toBe(true);
+        applyShowInvisibleMarker(div, "state == 'draft'");
+        expect(div.classList.contains(SHOW_INVISIBLE_CLASS)).toBe(true);
+        applyShowInvisibleMarker(div, "0");
+        expect(div.classList.contains(SHOW_INVISIBLE_CLASS)).toBe(false);
+        applyShowInvisibleMarker(div, "1");
+        expect(div.classList.contains(SHOW_INVISIBLE_CLASS)).toBe(true);
+        applyShowInvisibleMarker(div, "");
+        expect(div.classList.contains(SHOW_INVISIBLE_CLASS)).toBe(false);
     });
 });
 
