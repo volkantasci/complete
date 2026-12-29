@@ -10,19 +10,37 @@
 [![Modules](https://img.shields.io/badge/Co--Installed%20Modules-324-2ea44f.svg)](docs/delivery-history.md)
 [![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-212%2F212-017E84.svg)](provenance/README.md)
 [![Track A-UX](https://img.shields.io/badge/Track%20A--UX%20Parity-40%2F40%20Slices%20%C2%B7%20730%2F730%20Scenarios-success.svg)](docs/delivery-history.md)
+[![R1 EE Refresh](https://img.shields.io/badge/R1%20EE%20Refresh-6%2F8%20Batches%20Published-007EC6.svg)](docs/delivery-history.md)
 
-[Quick Start](#quick-start) · [Product Suites](#whats-included) · [Screenshots](#screenshots) · [Architecture](#repository-layout) · [Clean-Room Process](docs/process.md) · [Roadmap](docs/roadmap.md)
+[Quick Start](#quick-start) · [Current State](#current-state) · [Product Suites](#whats-included) · [Screenshots](#screenshots) · [Architecture](#repository-layout) · [Clean-Room Process](docs/process.md) · [Roadmap](docs/roadmap.md)
 
 </div>
 
 ---
 
-**Complete** rebuilds the functionality, visual polish, and daily workflows of Odoo Enterprise as free, open-source modules for **Odoo 20.0 Community Edition** — complemented by Odoo 20.0 ports of [OCA](oca/SOURCES.md) modules, preserved LGPL-3 upstream connectors, self-hosted AI & OCR services, and full Türkiye statutory accounting & payroll compliance.
+**Complete** rebuilds the functionality, visual polish, and daily workflows of Odoo Enterprise as free, open-source modules for **Odoo 20.0 Community Edition** — complemented by Odoo 20.0 ports of [OCA](oca/SOURCES.md) modules, preserved LGPL-3 upstream connectors, self-hosted AI & OCR through the separate [`volkantasci/odoo-ai-gateway`](https://github.com/volkantasci/odoo-ai-gateway) service, and full Türkiye statutory accounting & payroll compliance.
 
-- **100% Clean-Room & Auditable:** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`212/212`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`).
+- **100% Clean-Room & Auditable:** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`212/212`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`). R1-refreshed modules keep their original verified records until the wave-end provenance refresh.
 - **Visual & UX Parity (Track A-UX):** Verified across desktop light mode, desktop dark mode, and mobile touch (`390×844`, `0px` horizontal overflow) with Material Symbols iconography and zero vendor upsells, IAP credit walls, or upgrade banners.
-- **Full-Suite Co-Install Verified:** All **`324` modules** (`212` `addons/` + `109` `oca/` + `3` `upstream/`) + `l10n_tr` are installed together and tested on every push across 6 parallel GitHub Actions CI shards.
-- **Self-Hosted AI & OCR:** Replaces proprietary IAP extraction and cloud AI relays with self-hosted LLM & OCR integrations via `complete_ai_gateway` and `complete_ocr`.
+- **Full-Suite Co-Install Verified:** All **`324` modules** (`212` `addons/` + `109` `oca/` + `3` `upstream/`) + `l10n_tr` are installed together and tested on every push across 6 parallel GitHub Actions CI shards. Current `main` is `080c692f`, CI 6/6 green (run `52500202329`).
+- **R1 EE Parity Refresh (`20261223`):** 85 existing `addons/` modules had Enterprise changes in the `20261223` refresh, split into eight per-batch delta spec packages; **6/8 batches published** (`041`, `042`, `044`, `045`, `046`, `047` — 59 modules, 274 delta acceptance scenarios, independent verifier PASS, CI 6/6 green). **`043` and `048` are not started** (26 modules; no delta spec package yet — `043` delta-spec analysis was launched under R2 on 2026-12-29).
+- **GitHub Issue Fixes:** `#4` (Documents debug TypeError) and `#5` (Knowledge embedded views) fixed and **closed**; `#3` (Documents non-Latin filenames and PDF thumbnails, native preview, Sign PDF canvas under RTL) fixed in `080c692f`, `#6` (Knowledge mobile layout) not reproduced on the candidate — mobile LTR/RTL regression tests added, no product CSS change; both **`#3` and `#6` remain open awaiting reporter confirmation**.
+- **AI/OCR Policy:** All AI/OCR features use the owner's [`volkantasci/odoo-ai-gateway`](https://github.com/volkantasci/odoo-ai-gateway) service; missing AI/OCR capabilities are developed in that repository, not in `complete`. Complete ships the Odoo-side integration modules (`complete_ai_gateway`, `complete_ocr`, `complete_account_ocr`, `complete_hr_expense_ocr`, `complete_hr_recruitment_ocr`, and the domain copilots).
+
+---
+
+## Current State
+
+Baseline `main` @ `080c692f` (Odoo 20.0 Community Edition; R1 refresh reference build `20261223`):
+
+| Metric | Value |
+|---|---|
+| **Total Co-Installed Modules** | **`324`** (`212` `addons/` + `109` `oca/` + `3` `upstream/`) |
+| **Provenance Records** | **`212 / 212`** (`100%`, `python -m tools.check_provenance`); R1-refreshed modules keep their original records pending the wave-end provenance refresh |
+| **Track A-UX Verified Slices** | **`40 / 40` PASS**, **`730 / 730`** acceptance scenarios |
+| **R1 EE Parity Refresh** | **`6 / 8` batches published** (`041`, `042`, `044`, `045`, `046`, `047` — `59` modules, `274` delta acceptance scenarios, verifier PASS with documented partial/NOT CHECKED residuals); `043` and `048` not started (`26` modules) |
+| **GitHub Issues** | `#4`, `#5` closed; `#3`, `#6` open awaiting reporter confirmation |
+| **GitHub Actions CI** | **`6 / 6` GREEN** at `080c692f` (run `52500202329`, attempt 2 after the known `web_enterprise` `test_A116` dark-theme pixel flake) |
 
 ---
 
@@ -104,7 +122,7 @@ All screenshots below are captured directly from Complete running on Odoo 20.0 C
 | **Productivity & Studio** | 3-Pane Drive Documents Hub (`documents` + 18 cross-app `documents_*` bridges), Knowledge Wiki (`knowledge`, `website_knowledge`), e-Signature (`sign`), Meeting Rooms & Tablet Kiosk (`room`), Data Cleaning (`data_cleaning`), Custom Worksheets (`worksheet`), Visual App/View/Report Builder (`web_studio`, `website_studio`) | [Productivity](docs/modules/productivity/productivity.md) · [Studio](docs/modules/studio/studio.md) |
 | **Growth & Omnichannel** | Subscriptions (`sale_subscription*`), Rental (`sale_renting*`), Marketing Automation Flow Builder (`marketing_automation`), Appointments (`appointment`), Social Marketing (`social`, `event_social`), VoIP Softphone (`voip`), Reception Frontdesk (`frontdesk`), WhatsApp Business (`whatsapp*`) + 18 OCA Growth modules | [Growth](docs/modules/growth/growth.md) |
 | **Point of Sale & Displays** | Preparation Display touchscreen board (`pos_enterprise`), Restaurant Kitchen Display (`pos_restaurant_preparation_display`), public Customer Order Tracking (`pos_order_tracking_display`), kiosk Self-Order paper alerts (`pos_self_order_preparation_display`), online-payment confirmation bridge (`pos_online_payment_self_order_preparation_display`), SMS/WhatsApp order notifications (`pos_enterprise_sms_whatsapp`), and Customer Settle Due (`pos_settle_due`) | [Preparation Display](addons/pos_enterprise/README.md) |
-| **Self-Hosted AI & OCR** | Self-hosted `complete_ai_gateway` (HMAC webhooks, chatter copilot, prompt templates, audit logs) and `complete_ocr` (vendor bills, expenses, recruitment CVs) plus domain copilots (`complete_{helpdesk,productivity,operations,growth,studio}_ai`) | [AI Gateway](docs/modules/ai/complete_ai_gateway.md) · [OCR](docs/modules/ai/complete_ocr.md) |
+| **AI & OCR (via `odoo-ai-gateway`)** | All AI/OCR capabilities use [`volkantasci/odoo-ai-gateway`](https://github.com/volkantasci/odoo-ai-gateway); missing AI/OCR capabilities are developed there, not in `complete`. Complete ships the Odoo-side `complete_ai_gateway` (HMAC webhooks, chatter copilot, prompt templates, audit logs) and `complete_ocr` (vendor bills, expenses, recruitment CVs) plus domain copilots (`complete_{helpdesk,productivity,operations,growth,studio}_ai`) | [AI Gateway](docs/modules/ai/complete_ai_gateway.md) · [OCR](docs/modules/ai/complete_ocr.md) |
 
 For the full phase-by-phase and slice-by-slice verification ledger, see [Delivery History](docs/delivery-history.md) and the [Roadmap](docs/roadmap.md).
 
@@ -159,7 +177,7 @@ python -m tools.check_docs_links
 
 - [Clean-Room Process](docs/process.md) & [Isolation Model](docs/isolation.md) — how Track A-UX separates specification, blind implementation, and verification
 - [Provenance Ledger](provenance/README.md) — per-module spec hashes, verifier sessions, overlap metrics, and approvals
-- [Delivery History](docs/delivery-history.md) & [Roadmap](docs/roadmap.md) — completed waves (`40/40` Track A-UX slices) and upcoming waves (`E5b`–`E8`, `F`, `G`)
+- [Delivery History](docs/delivery-history.md) & [Roadmap](docs/roadmap.md) — completed waves (`40/40` Track A-UX slices; R1 EE refresh `6/8` batches published), open GitHub issues (`#3`, `#6`), and upcoming work (`R2`: Turkish localization, `049` workcenter costing, `043`/`048`, accounting close-out; `E5b`–`E8`, `F`, `G`)
 - [Licensing Policy](docs/licensing.md) & [Module Authoring Guide](docs/module-authoring.md) — what may enter the repository and how modules are structured
 - [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md)
 
