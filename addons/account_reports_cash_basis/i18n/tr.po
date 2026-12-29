@@ -1,0 +1,107 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_reports_cash_basis
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:31+0000\n"
+"PO-Revision-Date: 2026-12-29 15:51+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: account_reports_cash_basis
+#: model:ir.module.module,description:base.module_account_reports_cash_basis
+msgid ""
+"# Accounting Reports - Cash Basis\n"
+"\n"
+"Adds a dynamic **Cash Basis** option to `account.report` without generating\n"
+"permanent database entries.\n"
+"\n"
+"When toggled on for supported financial statements (Balance Sheet, Profit and\n"
+"Loss, Executive Summary, General Ledger, Trial Balance), transaction-scoped\n"
+"`ON COMMIT DROP` PostgreSQL temporary tables prorate reconciled receivable and\n"
+"payable moves by their matched settlement ratios using `GREATEST(line.date,\n"
+"counterpart.date)`, while leaving bank/cash journals and non-AR/AP entries\n"
+"unchanged. Analytic lines are prorated alongside move lines.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- ![Profit and Loss (Cash Basis)](../../docs/assets/account_reports_cash_basis/01-profit-and-loss-cash-basis.png)\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Muhasebe Raporları - Nakit Esası\n"
+"\n"
+"Kalıcı veritabanı kayıtları oluşturmadan `account.report` için dinamik bir **Nakit Esası** seçeneği ekler.\n"
+"\n"
+"Desteklenen mali tablolarda (Bilanço, Kâr ve Zarar, Yönetici Özeti, Genel Defter, Mizan) açıldığında, işlem kapsamlı `ON COMMIT DROP` PostgreSQL geçici tabloları, eşleşen mutabakat oranlarına göre mutabık kılınmış alacak ve borç hareketlerini `GREATEST(line.date, counterpart.date)` kullanarak oranlar; banka/kasa yevmiyeleri ve AR/AP dışı kayıtlar değişmeden kalır. Analitik satırlar hareket satırlarıyla birlikte oranlanır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- ![Kâr ve Zarar (Nakit Esası)](../../docs/assets/account_reports_cash_basis/01-profit-and-loss-cash-basis.png)\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: account_reports_cash_basis
+#: model:ir.model,name:account_reports_cash_basis.model_account_report
+msgid "Accounting Report"
+msgstr "Muhasebe Raporu"
+
+#. module: account_reports_cash_basis
+#: model:ir.module.module,shortdesc:base.module_account_reports_cash_basis
+msgid "Accounting Reports - Cash Basis"
+msgstr "Muhasebe Raporları - Nakit Esası"
+
+#. module: account_reports_cash_basis
+#: model:ir.model.fields,field_description:account_reports_cash_basis.field_account_report__filter_cash_basis
+msgid "Cash Basis"
+msgstr "Nakit Esası"
+
+#. module: account_reports_cash_basis
+#: model:ir.model.fields,field_description:account_reports_cash_basis.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_reports_cash_basis.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_reports_cash_basis.field_account_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_reports_cash_basis
+#: model:ir.module.module,summary:base.module_account_reports_cash_basis
+msgid ""
+"Dynamic cash-basis reporting via transaction-scoped prorated temp tables"
+msgstr "İşlem kapsamlı oranlanmış geçici tablolarla dinamik nakit esası raporlaması"
+
+#. module: account_reports_cash_basis
+#: model:ir.model.fields,field_description:account_reports_cash_basis.field_account_move__id
+#: model:ir.model.fields,field_description:account_reports_cash_basis.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_reports_cash_basis.field_account_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_reports_cash_basis
+#: model:ir.model.fields,field_description:account_reports_cash_basis.field_account_bank_statement_line__impacting_cash_basis
+#: model:ir.model.fields,field_description:account_reports_cash_basis.field_account_move__impacting_cash_basis
+msgid "Impacting Cash Basis"
+msgstr "Nakit Esasını Etkileyen"
+
+#. module: account_reports_cash_basis
+#: model:ir.model,name:account_reports_cash_basis.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_reports_cash_basis
+#: model:ir.model,name:account_reports_cash_basis.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"

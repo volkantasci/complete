@@ -1,0 +1,89 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_barcode_quality_mrp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:31+0000\n"
+"PO-Revision-Date: 2026-12-29 15:51+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: stock_barcode_quality_mrp
+#: model:ir.module.module,description:base.module_stock_barcode_quality_mrp
+msgid ""
+"# Barcode Quality MRP module (`stock_barcode_quality_mrp`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **MRP Barcode** (`stock_barcode_mrp`) with **Manufacturing Quality** (`quality_mrp`).\n"
+"\n"
+"- **Dependencies:** `stock_barcode_mrp`, `quality_mrp`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Isolates Manufacturing Order–level quality checks from work-order inspection steps when Shop Floor (`mrp_workorder`), Work Order Quality (`quality_mrp_workorder`), and Work Order Worksheet (`quality_mrp_workorder_worksheet`) are co-installed.\n"
+"- Replaces the **Produce** footer CTA with the prominent green uppercase **QUALITY CHECKS** button while MO-level checks remain pending, keeping **Register By-Product** positioned after it and restoring **Produce** immediately once required checks pass.\n"
+"- Supports launching both pending MO quality check wizards and on-demand quality checks from the Barcode MO Actions sheet, and cleans up unfinished checks when an MO is cancelled from Barcode.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Barcode Manufacturing Order with pending quality checks hiding Produce behind green QUALITY CHECKS CTA](../../docs/assets/stock_barcode_quality_mrp/17-barcode-quality-mo-pending.png)\n"
+"\n"
+"![Barcode Manufacturing Order Pass/Fail Quality Check wizard modal](../../docs/assets/stock_barcode_quality_mrp/18-barcode-quality-mo-wizard.png)\n"
+"\n"
+"![Barcode Manufacturing Order with pending quality checks in dark mode](../../docs/assets/stock_barcode_quality_mrp/19-barcode-mo-quality.dark.png)\n"
+msgstr ""
+"# Barkod Kalite MRP modülü (`stock_barcode_quality_mrp`)\n"
+"\n"
+"**MRP Barkod** (`stock_barcode_mrp`) ile **Üretim Kalitesi** (`quality_mrp`) modüllerini bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `stock_barcode_mrp`, `quality_mrp`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Üretim Alanı (`mrp_workorder`), İş Emri Kalitesi (`quality_mrp_workorder`) ve İş Emri Çalışma Sayfası (`quality_mrp_workorder_worksheet`) birlikte kurulduğunda Üretim Emri düzeyindeki kalite kontrollerini iş emri denetim adımlarından yalıtır.\n"
+"- Üretim Emri düzeyindeki kontroller beklerken alt bilgi CTA'sındaki **Üret** düğmesini, belirgin yeşil büyük harfli **KALİTE KONTROLLERİ** düğmesiyle değiştirir; **Yan Ürün Kaydet** düğmesini onun ardından konumlandırır ve gerekli kontroller geçtiğinde **Üret** düğmesini hemen geri getirir.\n"
+"- Barkod Üretim Emri Eylemleri sayfasından hem bekleyen ÜE kalite kontrol sihirbazlarını hem de isteğe bağlı kalite kontrollerini başlatmayı destekler ve Barkod üzerinden bir ÜE iptal edildiğinde bitmemiş kontrolleri temizler.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Bekleyen kalite kontrolleriyle Üret düğmesini yeşil KALİTE KONTROLLERİ CTA'sının arkasına gizleyen Barkod Üretim Emri](../../docs/assets/stock_barcode_quality_mrp/17-barcode-quality-mo-pending.png)\n"
+"\n"
+"![Barkod Üretim Emri Geçti/Başarısız Kalite Kontrolü sihirbazı penceresi](../../docs/assets/stock_barcode_quality_mrp/18-barcode-quality-mo-wizard.png)\n"
+"\n"
+"![Koyu modda bekleyen kalite kontrolleriyle Barkod Üretim Emri](../../docs/assets/stock_barcode_quality_mrp/19-barcode-mo-quality.dark.png)\n"
+""
+
+#. module: stock_barcode_quality_mrp
+#: model:ir.module.module,shortdesc:base.module_stock_barcode_quality_mrp
+msgid "Barcode Quality MRP module"
+msgstr "Barkod Kalite MRP modülü"
+
+#. module: stock_barcode_quality_mrp
+#: model:ir.model.fields,field_description:stock_barcode_quality_mrp.field_mrp_production__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: stock_barcode_quality_mrp
+#: model:ir.module.module,summary:base.module_stock_barcode_quality_mrp
+msgid "Execute Manufacturing Order quality checks directly inside Barcode"
+msgstr "Üretim Emri kalite kontrollerini doğrudan Barkod içinde yürütün"
+
+#. module: stock_barcode_quality_mrp
+#: model:ir.model.fields,field_description:stock_barcode_quality_mrp.field_mrp_production__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_barcode_quality_mrp
+#: model:ir.model,name:stock_barcode_quality_mrp.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"

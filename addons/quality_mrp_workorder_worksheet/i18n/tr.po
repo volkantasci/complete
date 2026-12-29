@@ -1,0 +1,64 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* quality_mrp_workorder_worksheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:31+0000\n"
+"PO-Revision-Date: 2026-12-29 15:51+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: quality_mrp_workorder_worksheet
+#: model:ir.module.module,description:base.module_quality_mrp_workorder_worksheet
+msgid ""
+"Connects native quality control worksheet templates with manufacturing work-"
+"order steps, automatically initializing a backing check wizard when "
+"validated standalone, advancing the step chain upon completion, and exposing"
+" worksheet actions in Shop Floor."
+msgstr "Yerel kalite kontrol çalışma sayfası şablonlarını üretim iş emri adımlarına bağlar; tek başına doğrulandığında destekleyici bir kontrol sihirbazını otomatik başlatır, tamamlandığında adım zincirini ilerletir ve Üretim Alanında çalışma sayfası eylemlerini sunar."
+
+#. module: quality_mrp_workorder_worksheet
+#: model:ir.model.fields,field_description:quality_mrp_workorder_worksheet.field_quality_check__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: quality_mrp_workorder_worksheet
+#: model:ir.module.module,summary:base.module_quality_mrp_workorder_worksheet
+msgid ""
+"Enables property-based quality worksheet steps inside Shop Floor work "
+"orders."
+msgstr "Üretim Alanı iş emirlerinde özellik tabanlı kalite çalışma sayfası adımlarını etkinleştirir."
+
+#. module: quality_mrp_workorder_worksheet
+#: model:ir.model.fields,field_description:quality_mrp_workorder_worksheet.field_quality_check__id
+msgid "ID"
+msgstr "ID"
+
+#. module: quality_mrp_workorder_worksheet
+#: model:ir.model,name:quality_mrp_workorder_worksheet.model_quality_check
+msgid "Quality Inspection Record"
+msgstr "Kalite Denetim Kaydı"
+
+#. module: quality_mrp_workorder_worksheet
+#: model:ir.module.module,shortdesc:base.module_quality_mrp_workorder_worksheet
+msgid "Quality Worksheets for Work Orders"
+msgstr "İş Emirleri için Kalite Çalışma Sayfaları"
+
+#. module: quality_mrp_workorder_worksheet
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder_worksheet.view_sf_quality_point_form_inherit_worksheet
+msgid "Success Conditions"
+msgstr "Başarı Koşulları"
+
+#. module: quality_mrp_workorder_worksheet
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder_worksheet.view_sf_quality_point_form_inherit_worksheet
+msgid "Template"
+msgstr "Şablon"
