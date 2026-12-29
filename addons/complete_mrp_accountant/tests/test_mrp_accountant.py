@@ -30,6 +30,13 @@ class TestMrpAccountantSettings(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Other modules' tests in a combined run may strip groups from the shared
+        # test user; grant the groups this module's settings views/menus need.
+        cls.env.user.group_ids |= (
+            cls.env.ref("account.group_account_manager")
+            | cls.env.ref("account.group_account_user")
+            | cls.env.ref("mrp.group_mrp_manager")
+        )
         cls.company = cls.env.company
         cls.company_a = cls.env["res.company"].create(
             {
@@ -71,6 +78,11 @@ class TestMrpAccountantSettings(TransactionCase):
         """A superuser environment with the admin/settings groups, independent of
         whatever other tests in the suite changed on the default test user."""
         admin = self.env.ref("base.user_admin")
+        admin.group_ids |= (
+            self.env.ref("account.group_account_manager")
+            | self.env.ref("account.group_account_user")
+            | self.env.ref("mrp.group_mrp_manager")
+        )
         return self.env(user=admin, su=True, context=dict(self.env.context))
 
     def _view_arch(self):
