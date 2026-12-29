@@ -615,11 +615,15 @@ class TestKnowledgeHttpAndPortal(HttpCase):
         }
         throw new Error("Timeout waiting for " + label);
     };
+    const editable = await waitFor(
+        () => document.querySelector(".o_knowledge_editor_editable"),
+        "knowledge editor editable"
+    );
     const h1 = await waitFor(
-        () => document.querySelector(".o_knowledge_editor_editable h1"),
+        () => editable.querySelector("h1"),
         "leading H1 editor line"
     );
-    h1.click();
+    editable.focus();
     // Place the caret at the very beginning of the H1 text.
     const range = document.createRange();
     range.setStart(h1.firstChild, 0);
@@ -627,16 +631,37 @@ class TestKnowledgeHttpAndPortal(HttpCase):
     const sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
-    // First backspace at start of H1: title line must remain present.
+    if (!editable.contains(document.activeElement) && document.activeElement !== editable) {
+        throw new Error("Editable did not receive focus: " + (document.activeElement?.className || document.activeElement?.tagName));
+    }
+    // Backspace at the very start of the H1 must not remove the title line.
     for (let i = 0; i < 3; i++) {
         document.activeElement.dispatchEvent(
             new KeyboardEvent("keydown", { key: "Backspace", code: "Backspace", bubbles: true, cancelable: true })
         );
     }
-    await new Promise((r) => setTimeout(r, 250));
-    const first = document.querySelector(".o_knowledge_editor_editable h1");
+    await new Promise((r) => setTimeout(r, 300));
+    const first = editable.querySelector("h1");
     if (!first || !(first.textContent || "").includes("Protected First Line")) {
         throw new Error("Leading title line was removed or altered");
+    }
+    // Control: Backspace inside the paragraph still deletes the previous character.
+    const para = editable.querySelector("p");
+    const textNode = para.firstChild;
+    const end = textNode.textContent.length;
+    const ctrlRange = document.createRange();
+    ctrlRange.setStart(textNode, end);
+    ctrlRange.collapse(true);
+    const ctrlSel = window.getSelection();
+    ctrlSel.removeAllRanges();
+    ctrlSel.addRange(ctrlRange);
+    document.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Backspace", code: "Backspace", bubbles: true, cancelable: true })
+    );
+    await new Promise((r) => setTimeout(r, 300));
+    const ctrlText = editable.querySelector("p")?.textContent || "";
+    if (ctrlText.includes("here.")) {
+        throw new Error("Control backspace did not delete paragraph text: " + ctrlText);
     }
     console.log("test successful");
 })().catch((err) => console.error(err));
