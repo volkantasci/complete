@@ -35,6 +35,26 @@ def generate_arabic_cmap_pdf():
     canv.save()
     return buf.getvalue()
 
+
+def generate_helvetica_invoice_pdf():
+    """1-page English invoice using non-embedded standard Helvetica fonts."""
+    from reportlab.lib.pagesizes import letter
+    from reportlab.pdfgen import canvas as rl_canvas
+
+    buf = io.BytesIO()
+    canv = rl_canvas.Canvas(buf, pagesize=letter)
+    w, h = letter
+    canv.setFont("Helvetica-Bold", 22)
+    canv.drawString(64, h - 90, "INVOICE")
+    canv.setFont("Helvetica", 14)
+    canv.drawString(64, h - 130, "Lumber Supply Co.")
+    canv.setFont("Helvetica", 11)
+    canv.drawString(64, h - 160, "Invoice Number: INV-2026-0042")
+    canv.showPage()
+    canv.save()
+    return buf.getvalue()
+
+
 WAIT_HELPER_JS = """
 const waitFor = (fn, label, ms = 18000) =>
     new Promise((resolve, reject) => {
@@ -788,4 +808,129 @@ class TestSignUI(HttpCase):
             throw err;
         }});
         """
+        self.browser_js(public_url, js, login=None, timeout=90)
+
+    def test_chrome_rtl_canvas_renders_helvetica_pdf_correctly(self):
+        """Standard-font PDFs must render legibly even when the UI is RTL (issue #3).
+
+        A canvas 2D context inherits CSS `direction` from its element; with
+        `direction: rtl` (Arabic UI) PDF.js per-glyph `fillText` anchors each
+        glyph at its right edge and the page turns into scrambled fragments
+        ("INVOICE" -> "NVO CE"). The rendered pixels must be identical whether
+        the surrounding UI is LTR or RTL.
+        """
+        pdf_b64 = base64.b64encode(generate_helvetica_invoice_pdf()).decode("ascii")
+        role = self.env["sign.item.role"].create(
+            {"name": "RTL Invoice Signer", "change_authorized": True}
+        )
+        tpl = (
+            self.env["sign.template"]
+            .with_user(self.env.ref("base.user_admin"))
+            .create_from_attachment_data(
+                [{"name": "Helvetica Invoice.pdf", "datas": pdf_b64}],
+                active=True,
+                name="Helvetica Invoice",
+            )
+        )
+        template = self.env["sign.template"].browse(tpl["id"])
+        partner = self.env["res.partner"].create(
+            {"name": "RTL Invoice Partner", "email": "rtl.invoice@example.test"}
+        )
+        req = self.env["sign.request"].create(
+            {
+                "template_id": template.id,
+                "reference": "RTL Invoice Request",
+                "request_item_ids": [(0, 0, {"role_id": role.id, "partner_id": partner.id})],
+            }
+        )
+        signer = req.request_item_ids[0]
+        public_url = f"/sign/document/{req.id}/{signer.access_token}"
+        js = """
+        (async () => {
+            __WAIT_HELPER__
+            const canvas = await waitForPaintedPdfCanvas("Painted Helvetica PDF.js canvas");
+            const hashCanvas = () => {
+                const ctx = canvas.getContext("2d");
+                const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let hash = 2166136261;
+                let nonWhite = 0;
+                for (let i = 0; i < data.length; i += 4) {
+                    if (data[i] < 245 || data[i + 1] < 245 || data[i + 2] < 245) {
+                        nonWhite++;
+                    }
+                    hash ^= data[i] | (data[i + 1] << 8) | (data[i + 2] << 16) | (data[i + 3] << 24);
+                    hash = Math.imul(hash, 16777619);
+                }
+                return { hash: hash >>> 0, nonWhite };
+            };
+            const headingGeometry = () => {
+                // "INVOICE" is drawn at x=64pt, baseline y=792-90=702pt, 22pt
+                // Helvetica-Bold. Its ink must start at ~64pt from the left.
+                const ctx = canvas.getContext("2d");
+                const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                const sx = canvas.width / 612;
+                const sy = canvas.height / 792;
+                const top = Math.max(0, Math.round((90 - 24) * sy));
+                const bottom = Math.min(canvas.height, Math.round((90 + 8) * sy));
+                let left = null;
+                for (let y = top; y < bottom; y++) {
+                    for (let x = 0; x < canvas.width; x++) {
+                        const i = (y * canvas.width + x) * 4;
+                        if (data[i] < 128 && data[i + 1] < 128 && data[i + 2] < 128) {
+                            if (left === null || x < left) {
+                                left = x;
+                            }
+                        }
+                    }
+                }
+                return { left, expected: 64 * sx };
+            };
+            const base = hashCanvas();
+            const baseGeo = headingGeometry();
+            if (base.nonWhite < 200) {
+                throw new Error("Helvetica PDF canvas is blank: " + JSON.stringify(base));
+            }
+            if (baseGeo.left === null || Math.abs(baseGeo.left - baseGeo.expected) > 6) {
+                throw new Error(
+                    "LTR baseline 'INVOICE' heading misplaced: " + JSON.stringify(baseGeo)
+                );
+            }
+            // Force the RTL UI direction (as inherited by the canvas inside the
+            // Arabic web client) and trigger a real re-render of the same canvas.
+            document.documentElement.dir = "rtl";
+            document.documentElement.lang = "ar";
+            // Blank the canvas so the wait below can only succeed once the
+            // resize-triggered re-render has actually repainted it under RTL.
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            if (hashCanvas().nonWhite !== 0) {
+                throw new Error("Failed to blank canvas before RTL re-render");
+            }
+            window.dispatchEvent(new Event("resize"));
+            try {
+                await waitFor(
+                    () => {
+                        const cur = hashCanvas();
+                        return cur.nonWhite >= 200 && cur.hash === base.hash;
+                    },
+                    "RTL canvas matching the LTR baseline",
+                    15000
+                );
+            } catch (err) {
+                const cur = hashCanvas();
+                const geo = headingGeometry();
+                throw new Error(
+                    "Canvas rendering changes under RTL direction (garbled glyphs): " +
+                        "baseline=" + JSON.stringify(base) +
+                        " rtl=" + JSON.stringify(cur) +
+                        " rtlHeading=" + JSON.stringify(geo)
+                );
+            }
+            console.log("test successful");
+        })().catch((err) => {
+            console.error(err);
+            throw err;
+        });
+        """.replace("__WAIT_HELPER__", WAIT_HELPER_JS)
         self.browser_js(public_url, js, login=None, timeout=90)
