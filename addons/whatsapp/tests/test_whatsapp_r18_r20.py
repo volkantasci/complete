@@ -54,6 +54,18 @@ class TestWhatsAppR18R20(TransactionCase):
         tpl2 = self._template("No Account Template")
         tpl2.write({"wa_account_id": False})
         self.assertEqual(tpl2.display_name, "No Account Template (Draft)")
+        # Changing the account recomputes the display name
+        other = self.env["whatsapp.account"].create({
+            "name": "Second Account",
+            "app_uid": "900910",
+            "app_secret": "secret_r18",
+            "account_uid": "900911",
+            "phone_uid": "900912",
+            "token": "token_r18",
+            "is_sandbox": True,
+        })
+        tpl2.write({"wa_account_id": other.id, "status": "approved"})
+        self.assertEqual(tpl2.display_name, "No Account Template [Second Account]")
 
     def test_r18_copy_unnamed_template_takes_unnamed_copy_name(self):
         tpl = self._template("Named Template")

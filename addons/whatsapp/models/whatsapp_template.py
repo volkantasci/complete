@@ -202,7 +202,7 @@ class WhatsAppTemplate(models.Model):
             [("allowed_company_ids", "in", self.env.companies.ids)], limit=1
         )
 
-    @api.depends("name", "active", "status", "wa_account_id.name")
+    @api.depends("name", "active", "status", "wa_account_id", "wa_account_id.name")
     def _compute_display_name(self):
         for tpl in self:
             if not tpl.name:
