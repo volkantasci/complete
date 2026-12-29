@@ -1,0 +1,624 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_maintenance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:28+0000\n"
+"PO-Revision-Date: 2026-12-29 17:45+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: mrp_maintenance
+#: model:ir.module.module,description:base.module_mrp_maintenance
+msgid ""
+"# Maintenance - MRP (`mrp_maintenance`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Enterprise Maintenance** (`maintenance_enterprise`), **Stock Maintenance** (`stock_maintenance`), and **Manufacturing Shop Floor** (`mrp_workorder`).\n"
+"\n"
+"- **Dependencies:** `maintenance_enterprise`, `stock_maintenance`, `mrp_workorder`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds **Planning by Workcenter** Gantt timelines (light and dark mode) displaying work-center unavailability shading, bidirectional resource-leave synchronization across Maintenance and Manufacturing timelines, recurring preventive leaves (`1+2`), planned work-order overlap validation, and flexible slot auto-shifting with a 700-day horizon warning activity.\n"
+"- Adds the **Maintenance Work Centers** Kanban overview with pending request pills, extends the Work Center form with a `Maintenance` smart button plus **Equipment** and **Maintenance** tabs (MTBF/MTTR metrics), and links Equipment records directly back to their assigned Work Center.\n"
+"- Extends Maintenance Requests with Equipment vs. Work Center targeting (`For`), **Block Workcenter**, technician/team defaults, read-only Manufacturing Order / Work Order links, MO smart-button drill-down, Shop Floor trigger support, and clean action/domain restoration via `uninstall_hook`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Planning by Workcenter Gantt timeline (desktop light)](../../docs/assets/mrp_maintenance/02-maintenance-planning-workcenter-gantt.png)\n"
+"\n"
+"![Maintenance Work Centers Kanban overview (desktop light)](../../docs/assets/mrp_maintenance/03-maintenance-workcenters-kanban.png)\n"
+"\n"
+"![Work Center form showing Equipment and Maintenance tabs with MTBF and MTTR metrics](../../docs/assets/mrp_maintenance/04-workcenter-form-maintenance-tab.png)\n"
+"\n"
+"![Equipment form showing linked Work Center field and smart button](../../docs/assets/mrp_maintenance/05-equipment-form-workcenter-link.png)\n"
+"\n"
+"![Maintenance Request form in Work Center mode with Block Workcenter and MO/WO links](../../docs/assets/mrp_maintenance/06-maintenance-request-workcenter-form.png)\n"
+"\n"
+"![Planning by Workcenter Gantt timeline (desktop dark)](../../docs/assets/mrp_maintenance/21-maintenance-workcenter-gantt.dark.png)\n"
+msgstr ""
+"# Bakım - MRP (`mrp_maintenance`)\n"
+"\n"
+"**Kurumsal Bakım** (`maintenance_enterprise`), **Stok Bakımı** (`stock_maintenance`) ve **Üretim Üretim Alanı** (`mrp_workorder`) modüllerini bağlayan otomatik yüklenen köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `maintenance_enterprise`, `stock_maintenance`, `mrp_workorder`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- **İş Merkezine Göre Planlama** Gantt zaman çizelgeleri (açık ve koyu mod) ekler: iş merkezi kullanılamazlık gölgelemesi, Bakım ve Üretim zaman çizelgeleri arasında çift yönlü kaynak izni eşitlemesi, yinelenen önleyici izinler (`1+2`), planlanan iş emri çakışma doğrulaması ve 700 günlük ufuk uyarı etkinliğiyle esnek otomatik kaydırma.\n"
+"- Bekleyen talep düğmeleriyle **Bakım İş Merkezleri** Kanban genel görünümünü ekler, İş Merkezi formunu bir `Bakım` akıllı düğmesi ile **Ekipman** ve **Bakım** sekmeleri (MTBF/MTTR metrikleri) ile genişletir ve Ekipman kayıtlarını doğrudan atanmış İş Merkezlerine bağlar.\n"
+"- Bakım Taleplerini Ekipman ve İş Merkezi hedefleme (`İçin`), **İş Merkezini Engelle**, teknisyen/ekip varsayılanları, salt okunur Üretim Emri / İş Emri bağlantıları, MO akıllı düğme incelemesi, Üretim Alanı tetikleyici desteği ve `uninstall_hook` ile temiz eylem/filtre geri yüklemesiyle genişletir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![İş Merkezine Göre Planlama Gantt zaman çizelgesi (masaüstü açık tema)](../../docs/assets/mrp_maintenance/02-maintenance-planning-workcenter-gantt.png)\n"
+"\n"
+"![Bakım İş Merkezleri Kanban genel görünümü (masaüstü açık tema)](../../docs/assets/mrp_maintenance/03-maintenance-workcenters-kanban.png)\n"
+"\n"
+"![MTBF ve MTTR metrikli Ekipman ve Bakım sekmelerini gösteren İş Merkezi formu](../../docs/assets/mrp_maintenance/04-workcenter-form-maintenance-tab.png)\n"
+"\n"
+"![Bağlı İş Merkezi alanını ve akıllı düğmeyi gösteren Ekipman formu](../../docs/assets/mrp_maintenance/05-equipment-form-workcenter-link.png)\n"
+"\n"
+"![İş Merkezini Engelle ve MO/WO bağlantılarıyla İş Merkezi kipinde Bakım Talebi formu](../../docs/assets/mrp_maintenance/06-maintenance-request-workcenter-form.png)\n"
+"\n"
+"![İş Merkezine Göre Planlama Gantt zaman çizelgesi (masaüstü koyu tema)](../../docs/assets/mrp_maintenance/21-maintenance-workcenter-gantt.dark.png)\n"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.maintenance_equipment_view_form_inherit_mrp
+msgid "<span class=\"o_stat_text o_eq_wc_lbl\">Work Center</span>"
+msgstr "<span class=\"o_stat_text o_eq_wc_lbl\">İş Merkezi</span>"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "<span>days</span>"
+msgstr "<span>gün</span>"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_ids
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_kanban_maintenance
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__recurring_leaves_count
+msgid "Additional Leaves to Plan Ahead"
+msgstr "Önceden Planlanacak Ek İzinler"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__block_workcenter
+msgid "Block Workcenter"
+msgstr "İş Merkezini Engelle"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Category"
+msgstr "Kategori"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__estimated_next_failure
+msgid "Computed as Latest Failure Date + MTBF"
+msgstr "En Son Hata Tarihi + MTBF olarak hesaplanır"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/maintenance_models.py:0
+msgid ""
+"Could not reserve a blocking window on %(wc)s starting %(dt)s within the "
+"%(days)d-day lookahead horizon."
+msgstr "%(days)d günlük ileriye bakış ufku içinde %(dt)s başlangıçlı %(wc)s üzerinde bir engelleme penceresi rezerve edilemedi."
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__maintenance_open_count
+msgid "Current Maintenance"
+msgstr "Mevcut Bakım"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.hr_equipment_request_view_form_inherit_mrp
+msgid "Discard"
+msgstr "Sil"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__display_name
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_stage__display_name
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__display_name
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workorder__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__effective_date
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Effective Date"
+msgstr "Yürürlük Tarihi"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__equipment_id
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__equipment_ids
+#: model:ir.model.fields.selection,name:mrp_maintenance.selection__maintenance_request__maintenance_for__equipment
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Equipment"
+msgstr "Ekipman"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Estimated Next Failure"
+msgstr "Beklenen Sonraki Hata"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__estimated_next_failure
+msgid "Estimated time before next failure (in days)"
+msgstr "Bir sonraki hataya kadar tahmini süre (gün olarak)"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__expected_mtbf
+msgid "Expected MTBF"
+msgstr "Beklenen MTBF"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__expected_mtbf
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Expected Mean Time Between Failure"
+msgstr "Beklenen Hatalar Arası Ortalama Süre"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__maintenance_for
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.hr_equipment_request_view_form_inherit_mrp
+msgid "For"
+msgstr "İçin"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__id
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_stage__id
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_production__id
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__id
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workorder__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösterecek simge."
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__message_has_error
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Latest Failure"
+msgstr "En Son Hata"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__latest_failure_date
+msgid "Latest Failure Date"
+msgstr "Son Hata Tarihi"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__leave_ids
+msgid "Leaves"
+msgstr "İzinler"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__mtbf
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "MTBF"
+msgstr "MTBF"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__mttr
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "MTTR"
+msgstr "MTTR"
+
+#. module: mrp_maintenance
+#: model:ir.ui.menu,name:mrp_maintenance.menu_equipment_dashboard
+msgid "Machines & Tools"
+msgstr "Makineler & Araçlar"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_production_view_form_inherit_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_kanban_inherit_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Maintenance"
+msgstr "Bakım"
+
+#. module: mrp_maintenance
+#: model:ir.module.module,shortdesc:base.module_mrp_maintenance
+msgid "Maintenance - MRP"
+msgstr "Bakım - MRP"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_production__maintenance_count
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__maintenance_count
+msgid "Maintenance Count"
+msgstr "Bakım Sayısı"
+
+#. module: mrp_maintenance
+#: model:ir.model,name:mrp_maintenance.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "Bakım Ekipmanı"
+
+#. module: mrp_maintenance
+#: model:ir.actions.server,name:mrp_maintenance.action_production_maintenance_request
+#: model:ir.model,name:mrp_maintenance.model_maintenance_request
+msgid "Maintenance Request"
+msgstr "Bakım Talebi"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/mrp_models.py:0
+#: model:ir.actions.act_window,name:mrp_maintenance.mrp_workcenter_request_action_from_workcenter
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_production__request_ids
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__maintenance_ids
+msgid "Maintenance Requests"
+msgstr "Bakım Talepleri"
+
+#. module: mrp_maintenance
+#: model:ir.model,name:mrp_maintenance.model_maintenance_stage
+msgid "Maintenance Stage"
+msgstr "Bakım Aşaması"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__maintenance_team_id
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Maintenance Team"
+msgstr "Bakım Ekibi"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/maintenance_models.py:0
+msgid "Maintenance blocking slot unavailable"
+msgstr "Bakım engelleme aralığı kullanılamıyor"
+
+#. module: mrp_maintenance
+#: model:ir.model,name:mrp_maintenance.model_mrp_production
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__production_id
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, örn. checklist"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Mean Time Between Failure"
+msgstr "Hatalar Arasındaki Ortalama Zaman"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__mtbf
+msgid ""
+"Mean Time Between Failure, computed based on done corrective maintenances."
+msgstr "Tamamlanmış düzeltici bakımlara göre hesaplanan Hatalar Arasındaki Ortalama Zaman."
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__mttr
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Mean Time To Repair"
+msgstr "Ortalama Tamir Süresi"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/mrp_models.py:0
+msgid "New Maintenance Request"
+msgstr "Yeni Bakım Talebi"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+msgid "Next Failure"
+msgstr "Sonraki Hata"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/maintenance_models.py:0
+msgid ""
+"No open interval exists on work center '%(wc)s' within %(days)d days because"
+" manufacturing work orders already fill the requested schedule."
+msgstr "İstenen çizelgeyi üretim iş emirleri zaten doldurduğundan %(days)d gün içinde '%(wc)s' iş merkezinde açık aralık yok."
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_kanban_maintenance
+msgid "Open Requests"
+msgstr "Açık Talepler"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.hr_equipment_request_view_search_inherit_mrp
+msgid "Operation"
+msgstr "İşlem"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/maintenance_models.py:0
+msgid ""
+"Planned slot %(orig)s collided with active manufacturing orders on %(wc)s; "
+"reserved %(new_dt)s instead."
+msgstr "Planlanan aralık %(orig)s, %(wc)s üzerinde etkin üretim emirleriyle çakıştı; bunun yerine %(new_dt)s rezerve edildi."
+
+#. module: mrp_maintenance
+#: model:ir.actions.act_window,name:mrp_maintenance.maintenance_request_action_view_gantt_workcenter
+#: model:ir.ui.menu,name:mrp_maintenance.maintenance_request_menu_planning_by_workcenter
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.maintenance_request_view_gantt_workcenter
+msgid "Planning by Workcenter"
+msgstr "İş Merkezine Göre Planlama"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__production_company_id
+msgid "Production Company"
+msgstr "Üretim Firması"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/maintenance_models.py:0
+msgid "Recurring maintenance shifted to next open slot"
+msgstr "Yinelenen bakım sonraki açık aralığa kaydırıldı"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.maintenance_request_view_gantt_workcenter
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_kanban_maintenance
+msgid "Request"
+msgstr "Talep"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_stage__create_leaves
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.hr_equipment_stage_view_tree_inherit_mrp
+msgid "Request Confirmed"
+msgstr "Talep Onaylandı"
+
+#. module: mrp_maintenance
+#. odoo-javascript
+#: code:addons/mrp_maintenance/static/src/shop_floor_maintenance.js:0
+msgid "Request Maintenance"
+msgstr "Bakım Talep Et"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_kanban_maintenance
+msgid "Requests"
+msgstr "Talepler"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.hr_equipment_request_view_form_inherit_mrp
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/maintenance_models.py:0
+msgid ""
+"Select a work center on maintenance request '%s' before enabling work-center"
+" blocking."
+msgstr "İş merkezi engellemeyi etkinleştirmeden önce '%s' bakım talebinde bir iş merkezi seçin."
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.maintenance_request_view_gantt_workcenter
+msgid "State"
+msgstr "Durum"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere dayalı durum\n"
+"Vadesi Geçmiş: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecekteki aktiviteler."
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,field_description:mrp_maintenance.field_mrp_workcenter__technician_user_id
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_form_inherit_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.mrp_workcenter_view_kanban_maintenance
+msgid "Technician"
+msgstr "Teknisyen"
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__effective_date
+msgid "This date will be used to compute the Mean Time Between Failure."
+msgstr "Bu tarih Hatalar Arasındaki Ortalama Süreyi hesaplamak için kullanılır."
+
+#. module: mrp_maintenance
+#: model:ir.model.fields,help:mrp_maintenance.field_mrp_workcenter__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/maintenance_models.py:0
+#: model:ir.model,name:mrp_maintenance.model_mrp_workcenter
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_equipment__workcenter_id
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__workcenter_id
+#: model:ir.model.fields.selection,name:mrp_maintenance.selection__maintenance_request__maintenance_for__workcenter
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.maintenance_request_view_gantt_workcenter
+msgid "Work Center"
+msgstr "İş Merkezi"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/maintenance_models.py:0
+msgid "Work Center Maintenance"
+msgstr "İş Merkezi Bakımı"
+
+#. module: mrp_maintenance
+#: model:ir.actions.act_window,name:mrp_maintenance.maintenance_workcenter_action
+#: model:ir.ui.menu,name:mrp_maintenance.menu_workcenter_tree
+msgid "Work Centers"
+msgstr "İş Merkezleri"
+
+#. module: mrp_maintenance
+#: model:ir.model,name:mrp_maintenance.model_mrp_workorder
+#: model:ir.model.fields,field_description:mrp_maintenance.field_maintenance_request__workorder_id
+msgid "Work Order"
+msgstr "İş Emri"
+
+#. module: mrp_maintenance
+#. odoo-python
+#: code:addons/mrp_maintenance/models/maintenance_models.py:0
+msgid ""
+"Work center '%(wc)s' is already booked by planned manufacturing work orders "
+"during %(start)s – %(end)s."
+msgstr "'%(wc)s' iş merkezi %(start)s – %(end)s arasında planlanan üretim iş emirleri tarafından zaten rezerve edilmiş."
+
+#. module: mrp_maintenance
+#: model:ir.module.module,summary:base.module_mrp_maintenance
+msgid ""
+"Work center maintenance planning, blocking leaves, and Shop Floor trigger"
+msgstr "İş merkezi bakım planlama, engelleme izinleri ve Üretim Alanı tetikleyicisi"
+
+#. module: mrp_maintenance
+#: model_terms:ir.ui.view,arch_db:mrp_maintenance.hr_equipment_request_view_search_inherit_mrp
+msgid "Workcenter"
+msgstr "İş Merkezi"
