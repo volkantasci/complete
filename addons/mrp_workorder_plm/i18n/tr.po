@@ -1,0 +1,220 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_workorder_plm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/models/mrp_eco_change.py:0
+msgid "Add: %(title)s - Type: %(kind)s"
+msgstr "Ekle: %(title)s - Tür: %(kind)s"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/wizard/propose_change.py:0
+msgid "Appended suggested image to draft instruction '%(name)s'."
+msgstr "Taslak talimat '%(name)s' kaydına önerilen görsel eklendi."
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/wizard/propose_change.py:0
+msgid "Attach the uploaded Shop Floor photo for step '%(name)s' on revision %(bom)s."
+msgstr "Yüklenen Üretim Alanı fotoğrafını %(bom)s revizyonundaki '%(name)s' adımına ekleyin."
+
+#. module: mrp_workorder_plm
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_eco_routing_change__description_reference
+msgid "Bridge Reference"
+msgstr "Köprü Referansı"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/models/mrp_eco_change.py:0
+msgid "Delete: %(title)s - Type: %(kind)s"
+msgstr "Sil: %(title)s - Tür: %(kind)s"
+
+#. module: mrp_workorder_plm
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_eco__display_name
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_eco_routing_change__display_name
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_propose_change__display_name
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_quality_check__display_name
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_quality_point__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: mrp_workorder_plm
+#: model:ir.module.module,summary:base.module_mrp_workorder_plm
+msgid "ECO routing instruction diffs and Shop Floor draft revision proposals"
+msgstr "ECO rota talimat farkları ve Üretim Alanı taslak revizyon önerileri"
+
+#. module: mrp_workorder_plm
+#: model:ir.model,name:mrp_workorder_plm.model_mrp_eco
+msgid "Engineering Change Order (ECO)"
+msgstr "Mühendislik Değişiklik Emri (ECO)"
+
+#. module: mrp_workorder_plm
+#: model:ir.model,name:mrp_workorder_plm.model_mrp_eco_routing_change
+msgid "Engineering Change Routing Delta"
+msgstr "Mühendislik Değişikliği Rota Farkı"
+
+#. module: mrp_workorder_plm
+#: model:ir.module.module,description:base.module_mrp_workorder_plm
+msgid "Extends engineering change orders to compute added, removed, and test-type-changed work-order instruction rows, clones baseline operation steps into manufacturing-order revision BoMs, and routes Shop Floor step additions and change proposals directly into an open ECO draft revision."
+msgstr ""
+"# İş Emri Talimatları için PLM entegrasyonu (`mrp_workorder_plm`)\n"
+"\n"
+"**ÜretimAlanı** (`mrp_workorder`) ile **Ürün Yaşam Döngüsü Yönetimi** (`mrp_plm`) modüllerini birbirine bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `mrp_workorder`, `mrp_plm`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Kalite Noktalarına atıfta bulunan operasyon düzeyindeki kalite talimatı farklarını (Ekle, test türü geçişleri dahil Güncelle ve Sil) ECO İnceleme özeti içinde tıklanabilir kayıt bağlantılarıyla gösterir.\n"
+"- Üretim Alanı zincir eklemelerini (`add_check_in_chain()`) ve değişiklik önerisi sihirbazını (`update_step`, `remove_step`, `set_picture`) açık ECO taslak revizyonlarına bağlar (adımları yeniden sıralar, eksik olduğunda Yapılacak aktiviteleri günlüğe kaydeder ve belirsiz taslak operasyonları bir `UserError` ile reddeder).\n"
+"- Bir Üretim Emri revizyon Ürün Reçetesi klonlamayı tetiklediğinde (`_create_revision_bom()`) temel operasyon kalite adımlarını otomatik olarak klonlar.\n"
+"- **Sıra duyarlı kalite noktası eşitleme (R1 / 046 dalgası):** `_get_sync_values` eşleşme anahtarı nokta sırasını ekler; böylece taslak adımların yeniden sıralanması bir değişiklik satırı üretir ve ECO yeni sırayı uygular. Yeni Üretim Alanı adımları sonraki operasyon sırasını alır (operasyonun en yüksek sırası + 10 veya 10) ve kalan taslak noktalar zincir sırasına göre yeniden sıralanır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Operasyon adımı talimat değişikliklerini gösteren ECO İnceleme özeti](../../docs/assets/mrp_workorder_plm/15-eco-form-operation-step-changes.png)"
+
+#. module: mrp_workorder_plm
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_eco__id
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_eco_routing_change__id
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_production__id
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_propose_change__id
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_quality_check__id
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_quality_point__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/wizard/propose_change.py:0
+msgid "Manual instruction picture needed"
+msgstr "Manuel talimat fotoğrafı gerekli"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/wizard/propose_change.py:0
+msgid "Manual instruction removal needed"
+msgstr "Manuel talimat kaldırma gerekli"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/wizard/propose_change.py:0
+msgid "Manual instruction update needed"
+msgstr "Manuel talimat güncelleme gerekli"
+
+#. module: mrp_workorder_plm
+#: model:ir.model,name:mrp_workorder_plm.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/models/quality_models.py:0
+msgid "Multiple operations match '%(op)s' in draft revision BoM %(bom)s. Apply the instruction change directly inside the ECO."
+msgstr "Taslak revizyon Ürün Reçetesi %(bom)s içinde '%(op)s' ile birden fazla operasyon eşleşiyor. Talimat değişikliğini doğrudan ECO içinde uygulayın."
+
+#. module: mrp_workorder_plm
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_eco_routing_change__quality_point_id
+msgid "New Instruction"
+msgstr "Yeni Talimat"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/models/quality_models.py:0
+msgid "New Step Suggestion: %(name)s"
+msgstr "Yeni Adım Önerisi: %(name)s"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/models/quality_models.py:0
+msgid "Operation '%(op)s' does not exist in draft revision BoM %(bom)s."
+msgstr "'%(op)s' operasyonu %(bom)s taslak revizyon Ürün Reçetesi içinde yok."
+
+#. module: mrp_workorder_plm
+#: model:ir.module.module,shortdesc:base.module_mrp_workorder_plm
+msgid "PLM integration for Work Order Instructions"
+msgstr "İş Emri Talimatları için PLM entegrasyonu"
+
+#. module: mrp_workorder_plm
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_eco_routing_change__old_quality_point_id
+msgid "Previous Instruction"
+msgstr "Önceki Talimat"
+
+#. module: mrp_workorder_plm
+#: model:ir.model,name:mrp_workorder_plm.model_quality_point
+msgid "Quality Inspection Control Point"
+msgstr "Kalite Denetim Kontrol Noktası"
+
+#. module: mrp_workorder_plm
+#: model:ir.model,name:mrp_workorder_plm.model_quality_check
+msgid "Quality Inspection Record"
+msgstr "Kalite Denetim Kaydı"
+
+#. module: mrp_workorder_plm
+#: model:ir.model.fields.selection,name:mrp_workorder_plm.selection__mrp_eco_routing_change__description_reference__quality_point
+msgid "Quality Point"
+msgstr "Kalite Noktası"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/wizard/propose_change.py:0
+msgid "Removed draft instruction '%(name)s'."
+msgstr "Taslak talimat '%(name)s' kaldırıldı."
+
+#. module: mrp_workorder_plm
+#: model:ir.model,name:mrp_workorder_plm.model_propose_change
+msgid "Shop Floor Instruction Change Proposal"
+msgstr "Üretim Alanı Talimat Değişikliği Önerisi"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/models/quality_models.py:0
+msgid "Step"
+msgstr "Adım"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/wizard/propose_change.py:0
+msgid "Step '%(name)s' could not be matched in revision %(bom)s."
+msgstr "'%(name)s' adımı %(bom)s revizyonunda eşleştirilemedi."
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/wizard/propose_change.py:0
+msgid "Step '%(name)s' was already absent from revision %(bom)s."
+msgstr "'%(name)s' adımı %(bom)s revizyonunda zaten yoktu."
+
+#. module: mrp_workorder_plm
+#: model:ir.model.fields,field_description:mrp_workorder_plm.field_mrp_eco_routing_change__title
+msgid "Step Title"
+msgstr "Adım Başlığı"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/models/mrp_eco_change.py:0
+msgid "Update: %(title)s - Type: %(before)s -> %(after)s"
+msgstr "Güncelle: %(title)s - Tür: %(before)s -> %(after)s"
+
+#. module: mrp_workorder_plm
+#. odoo-python
+#: code:addons/mrp_workorder_plm/wizard/propose_change.py:0
+msgid "Updated draft instruction '%(name)s'."
+msgstr "Taslak talimat '%(name)s' güncellendi."
