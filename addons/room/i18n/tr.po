@@ -1,0 +1,775 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* room
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:29+0000\n"
+"PO-Revision-Date: 2026-12-29 14:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "1 hour"
+msgstr "1 saat"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "15 min"
+msgstr "15 dk"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "30 min"
+msgstr "30 dk"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid ""
+"<span class=\"badge rounded-pill text-bg-success fs-6 fw-normal px-2 py-1\" invisible=\"not is_available\">\n"
+"                            Available\n"
+"                        </span>\n"
+"                        <span class=\"badge rounded-pill text-bg-danger fs-6 fw-normal px-2 py-1\" invisible=\"is_available\">\n"
+"                            Busy\n"
+"                        </span>"
+msgstr ""
+"<span class=\"badge rounded-pill text-bg-success fs-6 fw-normal px-2 py-1\" invisible=\"not is_available\">\n"
+"                            Müsait\n"
+"                        </span>\n"
+"                        <span class=\"badge rounded-pill text-bg-danger fs-6 fw-normal px-2 py-1\" invisible=\"is_available\">\n"
+"                            Meşgul\n"
+"                        </span>"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid ""
+"<span class=\"o_stat_text fw-semibold\" invisible=\"not next_booking_start\">\n"
+"                                    Next Meeting\n"
+"                                </span>"
+msgstr ""
+"<span class=\"o_stat_text fw-semibold\" invisible=\"not next_booking_start\">\n"
+"                                    Sonraki Toplantı\n"
+"                                </span>"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid ""
+"<span class=\"o_stat_text\" invisible=\"next_booking_start\">\n"
+"                                    No Upcoming Meetings\n"
+"                                </span>"
+msgstr ""
+"<span class=\"o_stat_text\" invisible=\"next_booking_start\">\n"
+"                                    Yaklaşan Toplantı Yok\n"
+"                                </span>"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_kanban
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Tarih:</strong>"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_kanban
+msgid "<strong>Room:</strong>"
+msgstr "<strong>Oda:</strong>"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "AVAILABLE"
+msgstr "MÜSAİT"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__access_token
+msgid "Access Token"
+msgstr "Erişim Anahtarı"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__message_needaction
+#: model:ir.model.fields,field_description:room.field_room_room__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Action could not be completed."
+msgstr "İşlem tamamlanamadı."
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_form.js:0
+msgid "Add"
+msgstr "Ekle"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Add a Booking"
+msgstr "Rezervasyon Ekle"
+
+#. module: room
+#: model_terms:ir.actions.act_window,help:room.room_room_action
+msgid "Add your first meeting room"
+msgstr "İlk toplantı odanızı ekleyin"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__description
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Amenities"
+msgstr "Olanaklar"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Another meeting begins in under 15 minutes."
+msgstr "15 dakikadan kısa süre içinde başka bir toplantı başlıyor."
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Appearance"
+msgstr "Görünüm"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__message_attachment_count
+#: model:ir.model.fields,field_description:room.field_room_room__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/views/room_kanban_status.js:0
+msgid "Available"
+msgstr "Müsait"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__bookable_background_color
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Available Background Color"
+msgstr "Müsait Arka Plan Rengi"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/views/room_kanban_status.js:0
+msgid "Available Until %(time)s"
+msgstr "%(time)s saatine kadar müsait"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "BOOKED"
+msgstr "REZERVE"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__room_background_image
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Background Image"
+msgstr "Arka Plan Görseli"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__booked_background_color
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Booked Background Color"
+msgstr "Rezerve Arka Plan Rengi"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_form
+msgid "Booking"
+msgstr "Rezervasyon"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+#: model:ir.model.fields,field_description:room.field_room_booking__name
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_form
+msgid "Booking Name"
+msgstr "Rezervasyon Adı"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Booking Now"
+msgstr "Hemen Rezerve Et"
+
+#. module: room
+#. odoo-python
+#: code:addons/room/models/room_room.py:0
+#: model:ir.actions.act_window,name:room.room_booking_action
+#: model:ir.model.fields,field_description:room.field_room_room__room_booking_ids
+#: model:ir.ui.menu,name:room.menu_room_bookings
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_calendar
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_gantt
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_list
+msgid "Bookings"
+msgstr "Rezervasyonlar"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/views/room_kanban_status.js:0
+msgid "Busy"
+msgstr "Meşgul"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/views/room_kanban_status.js:0
+msgid "Busy Until %(time)s"
+msgstr "%(time)s saatine kadar meşgul"
+
+#. module: room
+#: model:ir.module.module,description:base.module_room
+msgid ""
+"Clean-room Meeting Rooms application providing office and room directories "
+"with custom dynamic properties, non-overlapping booking timelines (Gantt, "
+"Calendar, List, Kanban, Form), and a standalone public tablet kiosk "
+"synchronized live over the messaging bus."
+msgstr "Özel dinamik özellikler, çakışmayan rezervasyon zaman çizelgeleri (Gantt, Takvim, Liste, Kanban, Form) ve mesajlaşma veri yolu üzerinden canlı eşitlenen bağımsız bir halka açık tablet kiosk sunan temiz oda Toplantı Odaları uygulaması."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__company_id
+#: model:ir.model.fields,field_description:room.field_room_office__company_id
+#: model:ir.model.fields,field_description:room.field_room_room__company_id
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Confirmation"
+msgstr "Onay"
+
+#. module: room
+#: model_terms:ir.actions.act_window,help:room.room_booking_action
+msgid ""
+"Coordinate shared spaces and wall-mounted tablet schedules directly from "
+"this calendar."
+msgstr "Paylaşılan alanları ve duvara monte tablet programlarını doğrudan bu takvimden koordine edin."
+
+#. module: room
+#. odoo-python
+#: code:addons/room/models/room_booking.py:0
+msgid "Create a Room"
+msgstr "Oda Oluştur"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__create_uid
+#: model:ir.model.fields,field_description:room.field_room_office__create_uid
+#: model:ir.model.fields,field_description:room.field_room_room__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__create_date
+#: model:ir.model.fields,field_description:room.field_room_office__create_date
+#: model:ir.model.fields,field_description:room.field_room_room__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__active_booking_stop
+msgid "Current Booking End"
+msgstr "Geçerli Rezervasyon Bitişi"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_form
+msgid "Date"
+msgstr "Tarih"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Delete booking"
+msgstr "Rezervasyonu sil"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid ""
+"Describe seating capacity, screens, audio gear, or whiteboard "
+"availability..."
+msgstr "Oturma kapasitesini, ekranları, ses ekipmanını veya beyaz tahta durumunu açıklayın..."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Discard"
+msgstr "Sil"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Dismiss install banner"
+msgstr "Yükleme bandını kapat"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_ir_http__display_name
+#: model:ir.model.fields,field_description:room.field_ir_websocket__display_name
+#: model:ir.model.fields,field_description:room.field_room_booking__display_name
+#: model:ir.model.fields,field_description:room.field_room_office__display_name
+#: model:ir.model.fields,field_description:room.field_room_room__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Do you want to permanently remove this reservation from the schedule?"
+msgstr "Bu rezervasyonu programdan kalıcı olarak kaldırmak istiyor musunuz?"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Do you want to release this room and finish the ongoing meeting now?"
+msgstr "Bu odayı serbest bırakıp devam eden toplantıyı şimdi bitirmek istiyor musunuz?"
+
+#. module: room
+#: model:ir.model.constraint,message:room.constraint_room_room_uniq_access_token
+msgid "Each meeting room must have a unique access token."
+msgstr "Her toplantı odasının benzersiz bir erişim anahtarı olmalıdır."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "End Booking"
+msgstr "Rezervasyonu Bitir"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__stop_datetime
+msgid "End Datetime"
+msgstr "Bitiş Tarih-Saati"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__message_follower_ids
+#: model:ir.model.fields,field_description:room.field_room_room__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__message_partner_ids
+#: model:ir.model.fields,field_description:room.field_room_room__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: room
+#: model:ir.model,name:room.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__has_message
+#: model:ir.model.fields,field_description:room.field_room_room__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_ir_http__id
+#: model:ir.model.fields,field_description:room.field_ir_websocket__id
+#: model:ir.model.fields,field_description:room.field_room_booking__id
+#: model:ir.model.fields,field_description:room.field_room_office__id
+#: model:ir.model.fields,field_description:room.field_room_room__id
+msgid "ID"
+msgstr "ID"
+
+#. module: room
+#: model:ir.model.fields,help:room.field_room_booking__message_needaction
+#: model:ir.model.fields,help:room.field_room_room__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: room
+#: model:ir.model.fields,help:room.field_room_booking__message_has_error
+#: model:ir.model.fields,help:room.field_room_room__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Install Application"
+msgstr "Uygulamayı Yükle"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__message_is_follower
+#: model:ir.model.fields,field_description:room.field_room_room__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi Mi"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__is_available
+msgid "Is Room Currently Available"
+msgstr "Oda Şu An Müsait Mi"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__write_uid
+#: model:ir.model.fields,field_description:room.field_room_office__write_uid
+#: model:ir.model.fields,field_description:room.field_room_room__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__write_date
+#: model:ir.model.fields,field_description:room.field_room_office__write_date
+#: model:ir.model.fields,field_description:room.field_room_room__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: room
+#: model:res.groups,name:room.group_room_manager
+msgid "Manage Rooms"
+msgstr "Odaları Yönet"
+
+#. module: room
+#: model:ir.module.module,summary:base.module_room
+msgid ""
+"Manage meeting rooms, prevent booking overlaps, and run wall-mounted room "
+"displays"
+msgstr "Toplantı odalarını yönetin, rezervasyon çakışmalarını önleyin ve duvara monte oda ekranlarını çalıştırın"
+
+#. module: room
+#: model:ir.model,name:room.model_room_room
+msgid "Meeting Room"
+msgstr "Toplantı Odası"
+
+#. module: room
+#: model:ir.model,name:room.model_room_booking
+msgid "Meeting Room Booking"
+msgstr "Toplantı Odası Rezervasyonu"
+
+#. module: room
+#: model:ir.model,name:room.model_room_office
+msgid "Meeting Room Office"
+msgstr "Toplantı Odası Ofisi"
+
+#. module: room
+#: model:ir.module.module,shortdesc:base.module_room
+#: model:ir.ui.menu,name:room.room_menu_root
+msgid "Meeting Rooms"
+msgstr "Toplantı Odaları"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_search
+msgid "Meeting name"
+msgstr "Toplantı adı"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__message_has_error
+#: model:ir.model.fields,field_description:room.field_room_room__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__message_ids
+#: model:ir.model.fields,field_description:room.field_room_room__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_search
+msgid "My Meetings"
+msgstr "Toplantılarım"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_list
+msgid "Name"
+msgstr "Adı"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__next_booking_start
+msgid "Next Booking Start"
+msgstr "Sonraki Rezervasyon Başlangıcı"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Next week"
+msgstr "Sonraki hafta"
+
+#. module: room
+#: model:res.groups.privilege,placeholder:room.res_groups_privilege_room
+msgid "No"
+msgstr "Hayır"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "No Bookings Planned"
+msgstr "Planlanmış Rezervasyon Yok"
+
+#. module: room
+#: model_terms:ir.actions.act_window,help:room.room_booking_action
+msgid "No room reservations scheduled yet"
+msgstr "Henüz planlanmış oda rezervasyonu yok"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__message_needaction_counter
+#: model:ir.model.fields,field_description:room.field_room_room__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__message_has_error_counter
+#: model:ir.model.fields,field_description:room.field_room_room__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: room
+#: model:ir.model.fields,help:room.field_room_booking__message_needaction_counter
+#: model:ir.model.fields,help:room.field_room_room__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "İşlem gerektiren mesaj sayısı"
+
+#. module: room
+#: model:ir.model.fields,help:room.field_room_booking__message_has_error_counter
+#: model:ir.model.fields,help:room.field_room_room__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat hatası olan mesaj adedi"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__office_id
+#: model:ir.model.fields,field_description:room.field_room_room__office_id
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_search
+#: model_terms:ir.ui.view,arch_db:room.room_office_view_form
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_search
+msgid "Office"
+msgstr "Ofis"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_office__name
+msgid "Office Name"
+msgstr "Ofis Adı"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Open"
+msgstr "Açık"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__organizer_id
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_search
+msgid "Organizer"
+msgstr "Organizatör"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Previous week"
+msgstr "Önceki hafta"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__room_properties
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_search
+msgid "Properties"
+msgstr "Özellikler"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Public Booking"
+msgstr "Herkese Açık Rezervasyon"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__rating_ids
+#: model:ir.model.fields,field_description:room.field_room_room__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: room
+#: model:ir.actions.act_window,name:room.room_room_action
+#: model:ir.model.fields,field_description:room.field_room_booking__room_id
+#: model:res.groups.privilege,name:room.res_groups_privilege_room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_search
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_search
+msgid "Room"
+msgstr "Oda"
+
+#. module: room
+#. odoo-python
+#: code:addons/room/models/room_booking.py:0
+msgid "Room '%(room)s' is already occupied from %(start)s to %(stop)s."
+msgstr "Oda '%(room)s' %(start)s ile %(stop)s arasında zaten dolu."
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__room_booking_url
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Room Link"
+msgstr "Oda Bağlantısı"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__name
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Room Name"
+msgstr "Oda Adı"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_office__room_properties_definition
+msgid "Room Properties"
+msgstr "Oda Özellikleri"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_kanban
+msgid "Room photo"
+msgstr "Oda fotoğrafı"
+
+#. module: room
+#: model:ir.ui.menu,name:room.menu_room_rooms
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_list
+msgid "Rooms"
+msgstr "Odalar"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_search
+msgid "Search Bookings"
+msgstr "Rezervasyonlarda Ara"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_search
+msgid "Search Rooms"
+msgstr "Odalarda Ara"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Select or create an office..."
+msgstr "Bir ofis seçin veya oluşturun..."
+
+#. module: room
+#: model_terms:ir.actions.act_window,help:room.room_room_action
+msgid ""
+"Set up offices, backdrop colors, and amenities to publish a dedicated "
+"booking screen for each space."
+msgstr "Her alan için özel bir rezervasyon ekranı yayımlamak üzere ofisleri, arka plan renklerini ve olanakları ayarlayın."
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_room__short_code
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "Short Code"
+msgstr "Kısa Kod"
+
+#. module: room
+#: model:ir.model.fields,field_description:room.field_room_booking__start_datetime
+msgid "Start Datetime"
+msgstr "Başlangıç Tarih-Saati"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "Start now"
+msgstr "Şimdi başla"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_list
+msgid "Status"
+msgstr "Durum"
+
+#. module: room
+#. odoo-python
+#: code:addons/room/models/room_booking.py:0
+msgid "The booking start time must be strictly earlier than its end time."
+msgstr "Rezervasyon başlangıç saati bitiş saatinden kesinlikle önce olmalıdır."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "The selected booking was modified on another screen."
+msgstr "Seçili rezervasyon başka bir ekranda değiştirildi."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "The selected booking was removed on another screen."
+msgstr "Seçili rezervasyon başka bir ekranda kaldırıldı."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_templates.xml:0
+msgid "This room is currently open for scheduling."
+msgstr "Bu oda şu anda planlamaya açık."
+
+#. module: room
+#: model:ir.model.constraint,message:room.constraint_room_room_uniq_short_code
+msgid "This short code is already assigned to another meeting room."
+msgstr "Bu kısa kod zaten başka bir toplantı odasına atanmış."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Today"
+msgstr "Bugün"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Unable to reserve that time slot."
+msgstr "Bu zaman aralığı rezerve edilemedi."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Unable to save that meeting slot."
+msgstr "Bu toplantı aralığı kaydedilemedi."
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_form.js:0
+msgid "Update Meeting"
+msgstr "Toplantıyı Güncelle"
+
+#. module: room
+#. odoo-javascript
+#: code:addons/room/static/src/room_booking/room_booking_view.js:0
+msgid "Use your browser menu to pin this display to your home screen."
+msgstr "Bu ekranı ana ekranınıza sabitlemek için tarayıcı menünüzü kullanın."
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_office_view_form
+msgid "e.g. Harbor Building"
+msgstr "örn. Liman Binası"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_room_view_form
+msgid "e.g. Maple Conference Room"
+msgstr "örn. Akçaağaç Toplantı Odası"
+
+#. module: room
+#: model_terms:ir.ui.view,arch_db:room.room_booking_view_form
+msgid "e.g. Weekly Planning Sync"
+msgstr "örn. Haftalık Planlama Toplantısı"
+
+#. module: room
+#: model:ir.model,name:room.model_ir_websocket
+msgid "websocket message handling"
+msgstr "websocket ileti işleme"
