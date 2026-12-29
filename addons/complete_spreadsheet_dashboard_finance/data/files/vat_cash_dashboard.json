@@ -1,0 +1,497 @@
+{
+  "version": "19.3.10",
+  "sheets": [
+    {
+      "id": "dashboard_sheet_id",
+      "name": "Dashboard",
+      "colNumber": 26,
+      "rowNumber": 100,
+      "rows": {
+        "0": {
+          "size": 28
+        }
+      },
+      "cols": {
+        "0": {
+          "size": 260
+        },
+        "1": {
+          "size": 150
+        },
+        "2": {
+          "size": 150
+        },
+        "3": {
+          "size": 150
+        }
+      },
+      "merges": [],
+      "cells": {},
+      "styles": {},
+      "formats": {},
+      "borders": {},
+      "conditionalFormats": [],
+      "dataValidationRules": [],
+      "figures": [
+        {
+          "id": "f3000000-0000-4000-8000-000000000001",
+          "width": 210,
+          "height": 108,
+          "tag": "chart",
+          "data": {
+            "baselineColorDown": "#DC6965",
+            "baselineColorUp": "#00A04A",
+            "baselineMode": "text",
+            "title": {
+              "text": "Cash and Bank",
+              "color": "#01666B",
+              "bold": true
+            },
+            "type": "scorecard",
+            "background": "",
+            "keyValue": "=Controls!B3",
+            "humanize": false,
+            "chartId": "f3000000-0000-4000-8000-000000000001"
+          },
+          "offset": {
+            "x": 0,
+            "y": 11
+          },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f3000000-0000-4000-8000-000000000002",
+          "width": 210,
+          "height": 108,
+          "tag": "chart",
+          "data": {
+            "baselineColorDown": "#DC6965",
+            "baselineColorUp": "#00A04A",
+            "baselineMode": "text",
+            "title": {
+              "text": "Tax Receivable",
+              "color": "#01666B",
+              "bold": true
+            },
+            "type": "scorecard",
+            "background": "",
+            "keyValue": "=Controls!B4",
+            "humanize": false,
+            "chartId": "f3000000-0000-4000-8000-000000000002"
+          },
+          "offset": {
+            "x": 220,
+            "y": 11
+          },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f3000000-0000-4000-8000-000000000003",
+          "width": 210,
+          "height": 108,
+          "tag": "chart",
+          "data": {
+            "baselineColorDown": "#DC6965",
+            "baselineColorUp": "#00A04A",
+            "baselineMode": "text",
+            "title": {
+              "text": "Tax Payable",
+              "color": "#01666B",
+              "bold": true
+            },
+            "type": "scorecard",
+            "background": "",
+            "keyValue": "=Controls!B5",
+            "humanize": false,
+            "chartId": "f3000000-0000-4000-8000-000000000003"
+          },
+          "offset": {
+            "x": 440,
+            "y": 11
+          },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f3000000-0000-4000-8000-000000000004",
+          "width": 210,
+          "height": 108,
+          "tag": "chart",
+          "data": {
+            "baselineColorDown": "#DC6965",
+            "baselineColorUp": "#00A04A",
+            "baselineMode": "text",
+            "title": {
+              "text": "Net VAT Position",
+              "color": "#01666B",
+              "bold": true
+            },
+            "type": "scorecard",
+            "background": "",
+            "keyValue": "=Controls!B6",
+            "humanize": false,
+            "chartId": "f3000000-0000-4000-8000-000000000004"
+          },
+          "offset": {
+            "x": 660,
+            "y": 11
+          },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f3000000-0000-4000-8000-000000000005",
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 140
+          },
+          "width": 1000,
+          "height": 420,
+          "tag": "carousel",
+          "data": {
+            "chartDefinitions": {},
+            "title": {
+              "text": "Cash and Bank Journal Items",
+              "bold": true,
+              "fontSize": 21,
+              "color": "#01666B"
+            },
+            "items": [
+              {
+                "type": "carouselDataView",
+                "title": "Cash and Bank Journal Items",
+                "rangeData": {
+                  "_sheetId": "d3000000-0000-4000-8000-000000000031",
+                  "_zone": {
+                    "top": 0,
+                    "left": 0,
+                    "bottom": 12,
+                    "right": 7
+                  }
+                }
+              }
+            ],
+            "fieldMatching": {}
+          }
+        }
+      ],
+      "tables": [],
+      "areGridLinesVisible": true,
+      "isVisible": true,
+      "backgroundColor": "#F9FAFB",
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
+      "comments": {}
+    },
+    {
+      "id": "d3000000-0000-4000-8000-000000000011",
+      "name": "Controls",
+      "colNumber": 26,
+      "rowNumber": 100,
+      "rows": {
+        "0": {
+          "size": 28
+        },
+        "2": {
+          "size": 24
+        }
+      },
+      "cols": {
+        "0": {
+          "size": 260
+        },
+        "1": {
+          "size": 150
+        }
+      },
+      "merges": [],
+      "cells": {
+        "A1": "=_t(\"Current fiscal year\")",
+        "B1": "=YEAR(ODOO.FISCALYEAR.START(TODAY()))",
+        "A3": "=_t(\"Cash and bank\")",
+        "B3": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"asset_cash\"),$B$1)",
+        "A4": "=_t(\"Tax receivable\")",
+        "B4": "=ODOO.BALANCE(\"131,132,191\",$B$1)",
+        "A5": "=_t(\"Tax payable\")",
+        "B5": "=-ODOO.BALANCE(\"251,252,360,391\",$B$1)",
+        "A6": "=_t(\"Net VAT position\")",
+        "B6": "=B4-B5",
+        "A7": "=_t(\"Bank movements (debit)\")",
+        "B7": "=ODOO.DEBIT(ODOO.ACCOUNT.GROUP(\"asset_cash\"),$B$1)",
+        "A8": "=_t(\"Bank movements (credit)\")",
+        "B8": "=ODOO.CREDIT(ODOO.ACCOUNT.GROUP(\"asset_cash\"),$B$1)",
+        "A9": "=_t(\"Net bank movement\")",
+        "B9": "=B7-B8",
+        "A11": "=_t(\"Receivables\")",
+        "B11": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"asset_receivable\"),$B$1)",
+        "A12": "=_t(\"Payables\")",
+        "B12": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"liability_payable\"),$B$1)"
+      },
+      "styles": {
+        "A1": 2,
+        "A3:A12": 3
+      },
+      "formats": {},
+      "borders": {},
+      "conditionalFormats": [],
+      "dataValidationRules": [],
+      "figures": [],
+      "tables": [],
+      "areGridLinesVisible": true,
+      "isVisible": true,
+      "backgroundColor": "#FFFFFF",
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
+      "comments": {}
+    },
+    {
+      "id": "d3000000-0000-4000-8000-000000000021",
+      "name": "Cash and Tax Accounts",
+      "colNumber": 26,
+      "rowNumber": 100,
+      "rows": {
+        "0": {
+          "size": 28
+        }
+      },
+      "cols": {
+        "0": {
+          "size": 300
+        },
+        "1": {
+          "size": 160
+        }
+      },
+      "merges": [],
+      "cells": {
+        "A1": "=PIVOT(3,50,FALSE,FALSE)"
+      },
+      "styles": {},
+      "formats": {},
+      "borders": {},
+      "conditionalFormats": [],
+      "dataValidationRules": [],
+      "figures": [],
+      "tables": [],
+      "areGridLinesVisible": true,
+      "isVisible": true,
+      "backgroundColor": "#F9FAFB",
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
+      "comments": {}
+    },
+    {
+      "id": "d3000000-0000-4000-8000-000000000031",
+      "name": "Cash and Bank Journal Items",
+      "colNumber": 26,
+      "rowNumber": 100,
+      "rows": {
+        "0": {
+          "size": 28
+        }
+      },
+      "cols": {
+        "0": {
+          "size": 117
+        },
+        "1": {
+          "size": 95
+        },
+        "2": {
+          "size": 113
+        }
+      },
+      "merges": [],
+      "cells": {
+        "A1": "=ODOO.LIST(4,12)"
+      },
+      "styles": {},
+      "formats": {},
+      "borders": {},
+      "conditionalFormats": [],
+      "dataValidationRules": [],
+      "figures": [],
+      "tables": [],
+      "areGridLinesVisible": true,
+      "isVisible": true,
+      "backgroundColor": "#F9FAFB",
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
+      "comments": {}
+    }
+  ],
+  "styles": {
+    "1": {
+      "textColor": "#01666b",
+      "bold": true,
+      "fontSize": 16
+    },
+    "2": {
+      "textColor": "#434343",
+      "bold": true,
+      "fontSize": 11
+    },
+    "3": {
+      "textColor": "#01666B",
+      "verticalAlign": "middle"
+    }
+  },
+  "formats": {
+    "1": "#,##0.00"
+  },
+  "borders": {},
+  "revisionId": "START_REVISION",
+  "uniqueFigureIds": true,
+  "settings": {
+    "locale": {
+      "name": "English (US)",
+      "code": "en_US",
+      "thousandsSeparator": ",",
+      "decimalSeparator": ".",
+      "dateFormat": "mm/dd/yyyy",
+      "timeFormat": "hh:mm:ss",
+      "formulaArgSeparator": ",",
+      "weekStart": 7
+    }
+  },
+  "pivots": {
+    "3": {
+      "type": "ODOO",
+      "model": "account.move.line",
+      "domain": [
+        [
+          "parent_state",
+          "=",
+          "posted"
+        ],
+        [
+          "account_type",
+          "in",
+          [
+            "asset_cash",
+            "liability_current"
+          ]
+        ]
+      ],
+      "context": {
+        "group_by": []
+      },
+      "rows": [
+        {
+          "fieldName": "account_id"
+        }
+      ],
+      "columns": [],
+      "measures": [
+        {
+          "id": "balance",
+          "fieldName": "balance",
+          "aggregator": "sum"
+        }
+      ],
+      "name": "Cash and Tax Accounts",
+      "formulaId": "3",
+      "fieldMatching": {
+        "a1000000-0000-4000-8000-000000000001": {
+          "chain": "date",
+          "type": "date",
+          "offset": 0
+        }
+      }
+    }
+  },
+  "pivotNextId": 4,
+  "customTableStyles": {},
+  "namedRanges": {},
+  "globalFilters": [
+    {
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "type": "date",
+      "label": "Period",
+      "defaultValue": "this_year"
+    }
+  ],
+  "lists": {
+    "4": {
+      "model": "account.move.line",
+      "name": "Cash and Bank Journal Items",
+      "domain": [
+        "&",
+        [
+          "parent_state",
+          "=",
+          "posted"
+        ],
+        [
+          "account_type",
+          "=",
+          "asset_cash"
+        ]
+      ],
+      "context": {},
+      "orderBy": [
+        {
+          "name": "date",
+          "asc": false
+        }
+      ],
+      "actionXmlId": "account.action_account_moves_all",
+      "columns": [
+        {
+          "name": "date",
+          "string": "Date"
+        },
+        {
+          "name": "move_id",
+          "string": "Entry"
+        },
+        {
+          "name": "account_id",
+          "string": "Account"
+        },
+        {
+          "name": "partner_id",
+          "string": "Partner"
+        },
+        {
+          "name": "name",
+          "string": "Label"
+        },
+        {
+          "name": "debit",
+          "string": "Debit"
+        },
+        {
+          "name": "credit",
+          "string": "Credit"
+        },
+        {
+          "name": "balance",
+          "string": "Balance"
+        }
+      ],
+      "fieldMatching": {
+        "a1000000-0000-4000-8000-000000000001": {
+          "chain": "date",
+          "type": "date",
+          "offset": 0
+        }
+      },
+      "translateHeaders": true
+    }
+  },
+  "listNextId": 5,
+  "odooLinkReferences": {}
+}

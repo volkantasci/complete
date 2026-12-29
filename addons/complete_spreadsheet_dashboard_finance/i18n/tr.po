@@ -1,0 +1,282 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_spreadsheet_dashboard_finance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 20:30+0000\n"
+"PO-Revision-Date: 2026-12-29 20:30+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: model:ir.module.module,shortdesc:base.module_complete_spreadsheet_dashboard_finance
+msgid "Complete Finance Dashboards"
+msgstr "Complete Finans Panoları"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: model:ir.module.module,summary:base.module_complete_spreadsheet_dashboard_finance
+msgid "Seeded clean-room finance dashboards on the Spreadsheet Dashboard framework"
+msgstr "Spreadsheet Dashboard altyapısında temiz oda finans panoları"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: model:spreadsheet.dashboard,name:complete_spreadsheet_dashboard_finance.dashboard_finance_overview
+msgid "Finance Overview"
+msgstr "Finans Özeti"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: model:spreadsheet.dashboard,name:complete_spreadsheet_dashboard_finance.dashboard_receivables_payables
+msgid "Receivables and Payables"
+msgstr "Alacaklar ve Borçlar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: model:spreadsheet.dashboard,name:complete_spreadsheet_dashboard_finance.dashboard_vat_cash
+msgid "VAT and Cash"
+msgstr "KDV ve Nakit"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Account"
+msgstr "Hesap"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Bank movements (credit)"
+msgstr "Banka hareketleri (alacak)"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Bank movements (debit)"
+msgstr "Banka hareketleri (borç)"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Bill Date"
+msgstr "Fatura Tarihi"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Cash and Bank"
+msgstr "Kasa ve Banka"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Cash and Bank Journal Items"
+msgstr "Kasa ve Banka Muhasebe Kayıtları"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Cash and bank"
+msgstr "Kasa ve banka"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Credit"
+msgstr "Alacak"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Current fiscal year"
+msgstr "Cari mali yıl"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Date"
+msgstr "Tarih"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Debit"
+msgstr "Borç"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Due Date"
+msgstr "Vade Tarihi"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Entry"
+msgstr "Fiş"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Expenses"
+msgstr "Giderler"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Invoice Date"
+msgstr "Fatura Tarihi"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Label"
+msgstr "Açıklama"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Net Open Position"
+msgstr "Net Açık Pozisyon"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Net VAT Position"
+msgstr "Net KDV Pozisyonu"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Net VAT position"
+msgstr "Net KDV pozisyonu"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Net bank movement"
+msgstr "Net banka hareketi"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Net open position"
+msgstr "Net açık pozisyon"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Net result"
+msgstr "Net sonuç"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Number"
+msgstr "Numara"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Open Amount"
+msgstr "Açık Tutar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Open Customer Invoices"
+msgstr "Açık Müşteri Faturaları"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Open Invoices and Bills"
+msgstr "Açık Faturalar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Open Payables"
+msgstr "Açık Borçlar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Open Receivables"
+msgstr "Açık Alacaklar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Open Vendor Bills"
+msgstr "Açık Tedarikçi Faturaları"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Open payables"
+msgstr "Açık borçlar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Open receivables"
+msgstr "Açık alacaklar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Overdue payables (as of today)"
+msgstr "Vadesi geçmiş borçlar (bugün itibarıyla)"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Overdue receivables (as of today)"
+msgstr "Vadesi geçmiş alacaklar (bugün itibarıyla)"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Partner"
+msgstr "Cari"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Payables"
+msgstr "Borçlar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Period"
+msgstr "Dönem"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Receivables"
+msgstr "Alacaklar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Receivables due today or earlier"
+msgstr "Bugün veya daha önce vadesi gelen alacaklar"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Revenue"
+msgstr "Gelir"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Status"
+msgstr "Durum"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Tax Payable"
+msgstr "Vergi Borcu"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Tax Receivable"
+msgstr "Vergi Alacağı"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Tax payable"
+msgstr "Vergi borcu"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json:0
+msgid "Tax receivable"
+msgstr "Vergi alacağı"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Total"
+msgstr "Toplam"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json:0
+msgid "Type"
+msgstr "Tür"
+
+#. module: complete_spreadsheet_dashboard_finance
+#: code:addons/complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json:0
+msgid "Vendor"
+msgstr "Tedarikçi"

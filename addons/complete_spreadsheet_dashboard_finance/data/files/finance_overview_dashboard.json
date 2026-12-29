@@ -1,0 +1,538 @@
+{
+  "version": "19.3.10",
+  "sheets": [
+    {
+      "id": "dashboard_sheet_id",
+      "name": "Dashboard",
+      "colNumber": 26,
+      "rowNumber": 100,
+      "rows": {
+        "0": {
+          "size": 28
+        }
+      },
+      "cols": {
+        "0": {
+          "size": 260
+        },
+        "1": {
+          "size": 150
+        },
+        "2": {
+          "size": 150
+        },
+        "3": {
+          "size": 150
+        }
+      },
+      "merges": [],
+      "cells": {},
+      "styles": {},
+      "formats": {},
+      "borders": {},
+      "conditionalFormats": [],
+      "dataValidationRules": [],
+      "figures": [
+        {
+          "id": "f1000000-0000-4000-8000-000000000001",
+          "width": 210,
+          "height": 108,
+          "tag": "chart",
+          "data": {
+            "baselineColorDown": "#DC6965",
+            "baselineColorUp": "#00A04A",
+            "baselineMode": "text",
+            "title": {
+              "text": "Cash and Bank",
+              "color": "#01666B",
+              "bold": true
+            },
+            "type": "scorecard",
+            "background": "",
+            "keyValue": "=Controls!B3",
+            "humanize": false,
+            "chartId": "f1000000-0000-4000-8000-000000000001"
+          },
+          "offset": {
+            "x": 0,
+            "y": 11
+          },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f1000000-0000-4000-8000-000000000002",
+          "width": 210,
+          "height": 108,
+          "tag": "chart",
+          "data": {
+            "baselineColorDown": "#DC6965",
+            "baselineColorUp": "#00A04A",
+            "baselineMode": "text",
+            "title": {
+              "text": "Receivables",
+              "color": "#01666B",
+              "bold": true
+            },
+            "type": "scorecard",
+            "background": "",
+            "keyValue": "=Controls!B4",
+            "humanize": false,
+            "chartId": "f1000000-0000-4000-8000-000000000002"
+          },
+          "offset": {
+            "x": 220,
+            "y": 11
+          },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f1000000-0000-4000-8000-000000000003",
+          "width": 210,
+          "height": 108,
+          "tag": "chart",
+          "data": {
+            "baselineColorDown": "#DC6965",
+            "baselineColorUp": "#00A04A",
+            "baselineMode": "text",
+            "title": {
+              "text": "Payables",
+              "color": "#01666B",
+              "bold": true
+            },
+            "type": "scorecard",
+            "background": "",
+            "keyValue": "=Controls!B5",
+            "humanize": false,
+            "chartId": "f1000000-0000-4000-8000-000000000003"
+          },
+          "offset": {
+            "x": 440,
+            "y": 11
+          },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f1000000-0000-4000-8000-000000000004",
+          "width": 210,
+          "height": 108,
+          "tag": "chart",
+          "data": {
+            "baselineColorDown": "#DC6965",
+            "baselineColorUp": "#00A04A",
+            "baselineMode": "text",
+            "title": {
+              "text": "Revenue",
+              "color": "#01666B",
+              "bold": true
+            },
+            "type": "scorecard",
+            "background": "",
+            "keyValue": "=Controls!B6",
+            "humanize": false,
+            "chartId": "f1000000-0000-4000-8000-000000000004"
+          },
+          "offset": {
+            "x": 660,
+            "y": 11
+          },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f1000000-0000-4000-8000-000000000005",
+          "width": 210,
+          "height": 108,
+          "tag": "chart",
+          "data": {
+            "baselineColorDown": "#DC6965",
+            "baselineColorUp": "#00A04A",
+            "baselineMode": "text",
+            "title": {
+              "text": "Expenses",
+              "color": "#01666B",
+              "bold": true
+            },
+            "type": "scorecard",
+            "background": "",
+            "keyValue": "=Controls!B7",
+            "humanize": false,
+            "chartId": "f1000000-0000-4000-8000-000000000005",
+            "baseline": "=Controls!B8",
+            "baselineDescr": {
+              "text": "net result"
+            }
+          },
+          "offset": {
+            "x": 0,
+            "y": 11
+          },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f1000000-0000-4000-8000-000000000006",
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 140
+          },
+          "width": 1000,
+          "height": 420,
+          "tag": "carousel",
+          "data": {
+            "chartDefinitions": {},
+            "title": {
+              "text": "Open Invoices and Bills",
+              "bold": true,
+              "fontSize": 21,
+              "color": "#01666B"
+            },
+            "items": [
+              {
+                "type": "carouselDataView",
+                "title": "Open Invoices and Bills",
+                "rangeData": {
+                  "_sheetId": "d1000000-0000-4000-8000-000000000031",
+                  "_zone": {
+                    "top": 0,
+                    "left": 0,
+                    "bottom": 12,
+                    "right": 6
+                  }
+                }
+              }
+            ],
+            "fieldMatching": {}
+          }
+        }
+      ],
+      "tables": [],
+      "areGridLinesVisible": true,
+      "isVisible": true,
+      "backgroundColor": "#F9FAFB",
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
+      "comments": {}
+    },
+    {
+      "id": "d1000000-0000-4000-8000-000000000011",
+      "name": "Controls",
+      "colNumber": 26,
+      "rowNumber": 100,
+      "rows": {
+        "0": {
+          "size": 28
+        },
+        "2": {
+          "size": 24
+        }
+      },
+      "cols": {
+        "0": {
+          "size": 260
+        },
+        "1": {
+          "size": 150
+        }
+      },
+      "merges": [],
+      "cells": {
+        "A1": "=_t(\"Current fiscal year\")",
+        "B1": "=YEAR(ODOO.FISCALYEAR.START(TODAY()))",
+        "A3": "=_t(\"Cash and bank\")",
+        "B3": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"asset_cash\"),$B$1)",
+        "A4": "=_t(\"Receivables\")",
+        "B4": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"asset_receivable\"),$B$1)",
+        "A5": "=_t(\"Payables\")",
+        "B5": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"liability_payable\"),$B$1)",
+        "A6": "=_t(\"Revenue\")",
+        "B6": "=-ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"income\"),$B$1)",
+        "A7": "=_t(\"Expenses\")",
+        "B7": "=ODOO.BALANCE(ODOO.ACCOUNT.GROUP(\"expense\"),$B$1)",
+        "A8": "=_t(\"Net result\")",
+        "B8": "=B6-B7",
+        "A10": "=_t(\"Open receivables\")",
+        "B10": "=ODOO.RESIDUAL(ODOO.ACCOUNT.GROUP(\"asset_receivable\"),$B$1)",
+        "A11": "=_t(\"Open payables\")",
+        "B11": "=-ODOO.RESIDUAL(ODOO.ACCOUNT.GROUP(\"liability_payable\"),$B$1)",
+        "A12": "=_t(\"Receivables due today or earlier\")",
+        "B12": "=ODOO.RESIDUAL(ODOO.ACCOUNT.GROUP(\"asset_receivable\"),TODAY())"
+      },
+      "styles": {
+        "A1": 2,
+        "A3:A12": 3
+      },
+      "formats": {},
+      "borders": {},
+      "conditionalFormats": [],
+      "dataValidationRules": [],
+      "figures": [],
+      "tables": [],
+      "areGridLinesVisible": true,
+      "isVisible": true,
+      "backgroundColor": "#FFFFFF",
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
+      "comments": {}
+    },
+    {
+      "id": "d1000000-0000-4000-8000-000000000021",
+      "name": "Balance by Account",
+      "colNumber": 26,
+      "rowNumber": 100,
+      "rows": {
+        "0": {
+          "size": 28
+        }
+      },
+      "cols": {
+        "0": {
+          "size": 300
+        },
+        "1": {
+          "size": 160
+        }
+      },
+      "merges": [],
+      "cells": {
+        "A1": "=PIVOT(1,50,FALSE,FALSE)"
+      },
+      "styles": {},
+      "formats": {},
+      "borders": {},
+      "conditionalFormats": [],
+      "dataValidationRules": [],
+      "figures": [],
+      "tables": [],
+      "areGridLinesVisible": true,
+      "isVisible": true,
+      "backgroundColor": "#F9FAFB",
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
+      "comments": {}
+    },
+    {
+      "id": "d1000000-0000-4000-8000-000000000031",
+      "name": "Open Invoices and Bills",
+      "colNumber": 26,
+      "rowNumber": 100,
+      "rows": {
+        "0": {
+          "size": 28
+        }
+      },
+      "cols": {
+        "0": {
+          "size": 117
+        },
+        "1": {
+          "size": 95
+        },
+        "2": {
+          "size": 113
+        }
+      },
+      "merges": [],
+      "cells": {
+        "A1": "=ODOO.LIST(1,12)"
+      },
+      "styles": {},
+      "formats": {},
+      "borders": {},
+      "conditionalFormats": [],
+      "dataValidationRules": [],
+      "figures": [],
+      "tables": [],
+      "areGridLinesVisible": true,
+      "isVisible": true,
+      "backgroundColor": "#F9FAFB",
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
+      "comments": {}
+    }
+  ],
+  "styles": {
+    "1": {
+      "textColor": "#01666b",
+      "bold": true,
+      "fontSize": 16
+    },
+    "2": {
+      "textColor": "#434343",
+      "bold": true,
+      "fontSize": 11
+    },
+    "3": {
+      "textColor": "#01666B",
+      "verticalAlign": "middle"
+    }
+  },
+  "formats": {
+    "1": "#,##0.00"
+  },
+  "borders": {},
+  "revisionId": "START_REVISION",
+  "uniqueFigureIds": true,
+  "settings": {
+    "locale": {
+      "name": "English (US)",
+      "code": "en_US",
+      "thousandsSeparator": ",",
+      "decimalSeparator": ".",
+      "dateFormat": "mm/dd/yyyy",
+      "timeFormat": "hh:mm:ss",
+      "formulaArgSeparator": ",",
+      "weekStart": 7
+    }
+  },
+  "pivots": {
+    "1": {
+      "type": "ODOO",
+      "model": "account.move.line",
+      "domain": [
+        [
+          "parent_state",
+          "=",
+          "posted"
+        ],
+        [
+          "display_type",
+          "not in",
+          [
+            "line_section",
+            "line_note"
+          ]
+        ]
+      ],
+      "context": {
+        "group_by": []
+      },
+      "rows": [
+        {
+          "fieldName": "account_id"
+        }
+      ],
+      "columns": [],
+      "measures": [
+        {
+          "id": "balance",
+          "fieldName": "balance",
+          "aggregator": "sum"
+        }
+      ],
+      "name": "Balance by Account",
+      "formulaId": "1",
+      "fieldMatching": {
+        "a1000000-0000-4000-8000-000000000001": {
+          "chain": "date",
+          "type": "date",
+          "offset": 0
+        }
+      }
+    }
+  },
+  "pivotNextId": 2,
+  "customTableStyles": {},
+  "namedRanges": {},
+  "globalFilters": [
+    {
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "type": "date",
+      "label": "Period",
+      "defaultValue": "this_year"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "type": "relation",
+      "label": "Partner",
+      "modelName": "res.partner",
+      "defaultValueDisplayNames": []
+    }
+  ],
+  "lists": {
+    "1": {
+      "model": "account.move",
+      "name": "Open Invoices and Bills",
+      "domain": [
+        "&",
+        [
+          "state",
+          "=",
+          "posted"
+        ],
+        [
+          "move_type",
+          "in",
+          [
+            "out_invoice",
+            "in_invoice"
+          ]
+        ]
+      ],
+      "context": {},
+      "orderBy": [
+        {
+          "name": "amount_residual_signed",
+          "asc": false
+        }
+      ],
+      "actionXmlId": "account.action_move_out_invoice_type",
+      "columns": [
+        {
+          "name": "name",
+          "string": "Number"
+        },
+        {
+          "name": "move_type",
+          "string": "Type"
+        },
+        {
+          "name": "partner_id",
+          "string": "Partner"
+        },
+        {
+          "name": "invoice_date",
+          "string": "Invoice Date"
+        },
+        {
+          "name": "invoice_date_due",
+          "string": "Due Date"
+        },
+        {
+          "name": "amount_total_signed",
+          "string": "Total"
+        },
+        {
+          "name": "amount_residual_signed",
+          "string": "Open Amount"
+        }
+      ],
+      "fieldMatching": {
+        "a1000000-0000-4000-8000-000000000001": {
+          "chain": "invoice_date",
+          "type": "date",
+          "offset": 0
+        },
+        "a1000000-0000-4000-8000-000000000002": {
+          "chain": "partner_id",
+          "type": "many2one"
+        }
+      },
+      "translateHeaders": true
+    }
+  },
+  "listNextId": 2,
+  "odooLinkReferences": {}
+}
