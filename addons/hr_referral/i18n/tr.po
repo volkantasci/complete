@@ -1,0 +1,2049 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* hr_referral
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:41+0000\n"
+"PO-Revision-Date: 2026-12-29 18:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_campaign_sms_template
+msgid "! Know someone great? Share this link: [job_url]"
+msgstr "! Harika birini mi tanıyorsunuz? Bu bağlantıyı paylaşın: [job_url]"
+
+#. module: hr_referral
+#: model:ir.module.module,description:base.module_hr_referral
+msgid ""
+"# Employee Referral (`hr_referral`)\n"
+"\n"
+"Employee referral application on top of HR Recruitment: onboarding,\n"
+"dashboard, tracked sharing, rewards, alerts, levels, friends and referral\n"
+"analysis. Depends on `hr_recruitment_reports`, `website_hr_recruitment`,\n"
+"`link_tracker` and `hr_recruitment`.\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Referrals standalone app (`referrals` action path) with a welcome client\n"
+"  action: onboarding carousel, hires waiting for a friend avatar, dashboard\n"
+"  alerts, level progress ring and clean-room superhero lineup.\n"
+"- Employee referral tracking on `hr.applicant`: referrer, referral state,\n"
+"  privacy boundary for `REFERRAL_FIELDS`, stage points, notifications,\n"
+"  hired-friend avatar selection and referee sharing.\n"
+"- `hr.referral.points`, `hr.referral.level`, `hr.referral.friend`,\n"
+"  `hr.referral.reward`, `hr.referral.alert` and `hr.referral.onboarding`\n"
+"  models with six seeded levels, five seeded friends and four onboarding\n"
+"  slides with original clean-room AGPL-3 SVG illustrations.\n"
+"- Campaign, send-mail, send-SMS, share-link and alert-mail wizards; jobs\n"
+"  Promote and Referral Campaign actions; tracked link utilities and website\n"
+"  application attribution through the visitor session.\n"
+"- Referral Analysis and Reward reports (graph, pivot, list, form) built on\n"
+"  the composable recruitment report query layer.\n"
+"- **Batch 044 delta:** the Settings **Referrals** app tile is visible to the\n"
+"  recruitment-user group and the Referral Administrator group\n"
+"  (`hr_referral.group_hr_referral_manager`); the job kanban **Share** menu's\n"
+"  **Copy Link** row reads the job's `direct_clicks` counter and shows it next\n"
+"  to the label; the dashboard and jobs kanban keep the normal web-client navbar\n"
+"  and clip the background image below it; with debug mode on the dashboard\n"
+"  shows the new icon-only **Restart Onboarding** control (tooltip and 180°\n"
+"  hover rotation) that relaunches the onboarding flow.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`hr_recruitment_reports`, `website_hr_recruitment`, `link_tracker`,\n"
+"`hr_recruitment`. SMS wizards require the `sms` module when used.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Referral Dashboard](../../docs/assets/hr_referral/referral_dashboard.png)\n"
+"- [Referral Onboarding](../../docs/assets/hr_referral/referral_onboarding.png)\n"
+"- [Referral Job Positions](../../docs/assets/hr_referral/referral_jobs_kanban.png)\n"
+"- [Referral Job Positions Share Menu](../../docs/assets/hr_referral/referral_jobs_share_menu.png)\n"
+"- [Mobile Referral Job Positions](../../docs/assets/hr_referral/referral_jobs_kanban.mobile.png)\n"
+"- [Referral Settings](../../docs/assets/hr_referral/referral_settings.png)\n"
+"- [My Referrals](../../docs/assets/hr_referral/referral_my_referrals.png)\n"
+"- [Rewards Shop](../../docs/assets/hr_referral/referral_rewards_shop.png)\n"
+"- [Referral Analysis](../../docs/assets/hr_referral/referral_analysis.png)\n"
+"- [Mobile Referral Dashboard](../../docs/assets/hr_referral/referral_dashboard.mobile.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 036-wave-d8-hr-referral-reports from the\n"
+"slice specification (`complete-specs/slices/036-wave-d8-hr-referral-reports`).\n"
+"All referral illustrations, level artwork and textures are original AGPL-3\n"
+"SVGs; system typography is used instead of proprietary fonts.\n"
+""
+msgstr ""
+"# Çalışan Referansı (`hr_referral`)\n"
+"\n"
+"İşe Alım üzerine çalışan referansı uygulaması: başlangıç,\n"
+"gösterge paneli, izlenen paylaşım, ödüller, uyarılar, seviyeler, arkadaşlar ve referans\n"
+"analizi. `hr_recruitment_reports`, `website_hr_recruitment`,\n"
+"`link_tracker` ve `hr_recruitment` modüllerine bağlıdır.\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Referanslar bağımsız uygulaması (`referrals` işlem yolu) ve bir karşılama istemci\n"
+"  eylemi: başlangıç karuseli, arkadaş avatarı bekleyen işe alımlar, gösterge paneli\n"
+"  uyarıları, seviye ilerleme halkası ve temiz oda süper kahraman dizisi.\n"
+"- `hr.applicant` üzerinde çalışan referansı takibi: referans veren, referans durumu,\n"
+"  `REFERRAL_FIELDS` için gizlilik sınırı, aşama puanları, bildirimler,\n"
+"  işe alınan arkadaş avatarı seçimi ve refere paylaşım.\n"
+"- `hr.referral.points`, `hr.referral.level`, `hr.referral.friend`,\n"
+"  `hr.referral.reward`, `hr.referral.alert` ve `hr.referral.onboarding`\n"
+"  modelleri; altı tohumlanmış seviye, beş tohumlanmış arkadaş ve dört başlangıç\n"
+"  slaytı ve özgün temiz oda AGPL-3 SVG illüstrasyonlarıyla.\n"
+"- Kampanya, posta gönderme, SMS gönderme, bağlantı paylaşma ve uyarı postası sihirbazları; işler\n"
+"  Tanıt ve Referans Kampanyası eylemleri; izlenen bağlantı yardımcıları ve ziyaretçi oturumu\n"
+"  aracılığıyla web sitesi başvuru atfı.\n"
+"- Referans Analizi ve Ödül raporları (grafik, pivot, liste, form), birleştirilebilir\n"
+"  işe alım raporu sorgu katmanı üzerine kuruludur.\n"
+"- **044 yığını farkı:** Ayarlar'daki **Referanslar** uygulama kutucuğu işe alım\n"
+"  kullanıcı grubuna ve Referans Yöneticisi grubuna (`hr_referral.group_hr_referral_manager`)\n"
+"  görünürdür; iş kanban **Paylaş** menüsündeki **Bağlantıyı Kopyala** satırı\n"
+"  işin `direct_clicks` sayacını okur ve etiketin yanında gösterir; gösterge paneli\n"
+"  ve işler kanbanı normal web istemcisi üst çubuğunu korur ve arka plan görselini\n"
+"  altından kırpar; hata ayıklama modu açıkken gösterge paneli, başlangıç akışını\n"
+"  yeniden başlatan yeni yalnızca simgeli **Başlangıcı Yeniden Başlat** denetimini\n"
+"  gösterir (ipucu ve 180° üzerine gelme dönüşü).\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`hr_recruitment_reports`, `website_hr_recruitment`, `link_tracker`,\n"
+"`hr_recruitment`. SMS sihirbazları kullanıldığında `sms` modülünü gerektirir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Referans Gösterge Paneli](../../docs/assets/hr_referral/referral_dashboard.png)\n"
+"- [Referans Başlangıcı](../../docs/assets/hr_referral/referral_onboarding.png)\n"
+"- [Referans İş Pozisyonları](../../docs/assets/hr_referral/referral_jobs_kanban.png)\n"
+"- [Referans İş Pozisyonları Paylaş Menüsü](../../docs/assets/hr_referral/referral_jobs_share_menu.png)\n"
+"- [Mobil Referans İş Pozisyonları](../../docs/assets/hr_referral/referral_jobs_kanban.mobile.png)\n"
+"- [Referans Ayarları](../../docs/assets/hr_referral/referral_settings.png)\n"
+"- [Referanslarım](../../docs/assets/hr_referral/referral_my_referrals.png)\n"
+"- [Ödül Mağazası](../../docs/assets/hr_referral/referral_rewards_shop.png)\n"
+"- [Referans Analizi](../../docs/assets/hr_referral/referral_analysis.png)\n"
+"- [Mobil Referans Gösterge Paneli](../../docs/assets/hr_referral/referral_dashboard.mobile.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"036-wave-d8-hr-referral-reports dilimi için dilim belirtiminden\n"
+"(`complete-specs/slices/036-wave-d8-hr-referral-reports`) temiz oda uygulaması.\n"
+"Tüm referans illüstrasyonları, seviye çizimleri ve dokular özgün AGPL-3\n"
+"SVG'lerdir; tescilli yazı tipleri yerine sistem tipografisi kullanılır.\n"
+""
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_referral_reward.py:0
+msgid "%(user)s redeemed %(reward)s and needs it prepared."
+msgstr "%(user)s %(reward)s ödülünü kullandı ve hazırlanması gerekiyor."
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_kanban
+msgid "<i class=\"oi\" data-icon=\"shopping_basket\"/> Buy"
+msgstr "<i class=\"oi\" data-icon=\"shopping_basket\"/> Satın Al"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_kanban
+msgid "<i class=\"oi\" data-icon=\"star\" title=\"Points\"/>"
+msgstr "<i class=\"oi\" data-icon=\"star\" title=\"Puanlar\"/>"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_applicant_view_kanban
+msgid "<span>Responsible:</span>"
+msgstr "<span>Sorumlu:</span>"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "A candidate"
+msgstr "Bir aday"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_send_mail.py:0
+msgid "A role worth a look"
+msgstr "Göz atmaya değer bir rol"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_send_mail.py:0
+msgid "A role worth a look: %(job)s"
+msgstr "Göz atmaya değer bir rol: %(job)s"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_res_groups
+msgid "Access Groups"
+msgstr "Erişim Grupları"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__is_accessible_to_current_user
+msgid "Accessible to Current User"
+msgstr "Geçerli Kullanıcıya Erişilebilir"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__active
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: hr_referral
+#: model:res.groups,name:hr_referral.group_hr_referral_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_view_form
+msgid "Alert"
+msgstr "Uyarı"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_alert
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_alerts
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_view_list
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_view_search
+msgid "Alerts"
+msgstr "Uyarılar"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_campaign_wizard__recipient__all_users
+msgid "All Employee Users"
+msgstr "Tüm Çalışan Kullanıcıları"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+#: model:ir.model,name:hr_referral.model_hr_applicant
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__applicant_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__applicant_id
+msgid "Applicant"
+msgstr "Aday"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__applicant_name
+msgid "Applicant Name"
+msgstr "Aday Adı"
+
+#. module: hr_referral
+#: model:ir.model,website_form_label:hr_referral.model_hr_applicant
+msgid "Apply for a Job"
+msgstr "Bir İşe Başvur"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: hr_referral
+#: model:hr.referral.friend,name:hr_referral.employee_referral_friend_2
+msgid "Atlas"
+msgstr "Atlas"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward_report__awarded_employee_id
+msgid "Awarded Employee"
+msgstr "Ödüllendirilen Çalışan"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_referral_reward.py:0
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__awarded_employees
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_form
+msgid "Awarded Employees"
+msgstr "Ödüllendirilen Çalışanlar"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_friend__position__back
+msgid "Back"
+msgstr "Geri"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Back to Dashboard"
+msgstr "Gösterge Paneline Dön"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert_mail_wizard__body
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__body_html
+msgid "Body"
+msgstr "Gövde"
+
+#. module: hr_referral
+#: model:hr.referral.friend,name:hr_referral.employee_referral_friend_4
+msgid "Bolt"
+msgstr "Şimşek"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_view_form_reward_purchase_dialog
+msgid "Buy"
+msgstr "Satın Al"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_view_form_reward_purchase_dialog
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_widgets.xml:0
+msgid "Change friend avatar"
+msgstr "Arkadaş avatarını değiştir"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_link_to_share__channel
+msgid "Channel"
+msgstr "Kanal"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Choose an avatar for"
+msgstr "Şunun için bir avatar seç:"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__onclick
+msgid "Click Action"
+msgstr "Tıklama Eylemi"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/js/hr_referral_widgets.js:0
+msgid "Clickable Avatar"
+msgstr "Tıklanabilir Avatar"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_link_to_share_view_form
+msgid "Close"
+msgstr "Kapat"
+
+#. module: hr_referral
+#: model:hr.referral.onboarding,text:hr_referral.welcome4
+msgid "Collect points for successful referrals and pick rewards."
+msgstr "Başarılı referanslar için puan toplayın ve ödüller seçin."
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_res_company
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__company_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__company_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__company_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__company_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__company_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__company_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward_report__company_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: hr_referral
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_configuration
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_referral_reward.py:0
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_view_form_reward_purchase_dialog
+msgid "Confirm Reward Purchase"
+msgstr "Ödül Satın Alımını Onayla"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_widgets.xml:0
+msgid "Copy Link"
+msgstr "Bağlantıyı Kopyala"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/js/hr_referral_widgets.js:0
+msgid "Copy Referral Link"
+msgstr "Referans Bağlantısını Kopyala"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/js/hr_referral_widgets.js:0
+msgid "Could not copy automatically. Copy this link manually: %s"
+msgstr "Otomatik kopyalanamadı. Bu bağlantıyı elle kopyalayın: %s"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert_mail_wizard__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_level__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_link_to_share__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__create_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert_mail_wizard__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_level__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_link_to_share__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__create_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_search
+msgid "Current Month"
+msgstr "Geçerli Ay"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Current level"
+msgstr "Geçerli seviye"
+
+#. module: hr_referral
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_config_dashboard
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_dashboard
+msgid "Dashboard"
+msgstr "Gösterge Paneli"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.res_config_settings_view_form_referral
+msgid "Dashboard Background"
+msgstr "Gösterge Paneli Arka Planı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward_report__write_date
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_search
+msgid "Date"
+msgstr "Tarih"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__department_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+msgid "Department"
+msgstr "Departman"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__department_ids
+msgid "Departments"
+msgstr "Departmanlar"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__description
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_form
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_link_to_share__channel__direct
+msgid "Direct"
+msgstr "Doğrudan"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_job__direct_clicks
+msgid "Direct Clicks"
+msgstr "Doğrudan Tıklamalar"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_mail_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_send_mail_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_send_sms_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Dismiss"
+msgstr "Kapat"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__dismissed_user_ids
+msgid "Dismissed by"
+msgstr "Kapatan"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_applicant_get_refuse_reason__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_job__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_recruitment_report__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_recruitment_stage__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert_mail_wizard__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_level__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_link_to_share__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward_report__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_link_tracker__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_res_company__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_res_groups__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_res_users__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_utm_campaign__display_name
+#: model:ir.model.fields,field_description:hr_referral.field_utm_mixin__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__earned_points
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__earned_points
+msgid "Earned Points"
+msgstr "Kazanılan Puanlar"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_campaign_wizard__send_by__mail
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+msgid "Email"
+msgstr "E-posta"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__body_html
+msgid "Email Body"
+msgstr "E-posta Gövdesi"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Email a friend"
+msgstr "Arkadaşına e-posta gönder"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+msgid "Email body with [employee_name] and [job_url] placeholders"
+msgstr "[employee_name] ve [job_url] yer tutucularını içeren e-posta gövdesi"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_search
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_referral
+#: model:ir.module.module,shortdesc:base.module_hr_referral
+msgid "Employee Referral"
+msgstr "Çalışan Referansı"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_alert
+msgid "Employee Referral Alert"
+msgstr "Çalışan Referansı Uyarısı"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_report
+msgid "Employee Referral Analysis"
+msgstr "Çalışan Referansı Analizi"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_friend
+msgid "Employee Referral Friend"
+msgstr "Çalışan Referansı Arkadaşı"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_level
+msgid "Employee Referral Level"
+msgstr "Çalışan Referansı Seviyesi"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_onboarding
+msgid "Employee Referral Onboarding Slide"
+msgstr "Çalışan Referansı Başlangıç Slaytı"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_points
+msgid "Employee Referral Points"
+msgstr "Çalışan Referansı Puanları"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Employee Referral Program"
+msgstr "Çalışan Referansı Programı"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_reward
+msgid "Employee Referral Reward"
+msgstr "Çalışan Referansı Ödülü"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_reward_report
+msgid "Employee Referral Reward Analysis"
+msgstr "Çalışan Referansı Ödül Analizi"
+
+#. module: hr_referral
+#: model:ir.module.module,summary:base.module_hr_referral
+msgid "Employee referral dashboard, tracked sharing, rewards, alerts and referral analytics"
+msgstr "Çalışan referansı gösterge paneli, izlenen paylaşım, ödüller, uyarılar ve referans analitiği"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__employee_ids
+msgid "Employees"
+msgstr "Çalışanlar"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__date_to
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_link_to_share__channel__facebook
+msgid "Facebook"
+msgstr "Facebook"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_job__facebook_clicks
+msgid "Facebook Clicks"
+msgstr "Facebook Tıklamaları"
+
+#. module: hr_referral
+#: model:hr.referral.onboarding,text:hr_referral.welcome3
+msgid "Follow every referral as it moves through hiring."
+msgstr "Her referansı işe alım sürecinde ilerledikçe takip edin."
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_friend_view_form
+msgid "Friend"
+msgstr "Arkadaş"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__friend_id
+msgid "Friend Avatar"
+msgstr "Arkadaş Avatarı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__image_head
+msgid "Friend Avatar Head"
+msgstr "Arkadaş Avatar Başı"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_widgets.xml:0
+msgid "Friend avatar"
+msgstr "Arkadaş avatarı"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_friend
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_friends
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_friend_view_list
+msgid "Friends"
+msgstr "Arkadaşlar"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_friend__position__front
+msgid "Front"
+msgstr "Ön"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_applicant_get_refuse_reason
+msgid "Get Refuse Reason"
+msgstr "Ret Nedenini Al"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__gift_manager_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_search
+msgid "Gift Responsible"
+msgstr "Hediye Sorumlusu"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__gift_manager_image
+msgid "Gift Responsible Image"
+msgstr "Hediye Sorumlusu Görseli"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Gold star"
+msgstr "Altın yıldız"
+
+#. module: hr_referral
+#: model:hr.referral.onboarding,text:hr_referral.welcome1
+msgid "Great work often starts with a simple introduction."
+msgstr "Harika işler çoğu zaman basit bir tanışmayla başlar."
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_applicant_view_kanban
+msgid "HIRED"
+msgstr "İŞE ALINDI"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_recruitment_report__has_referrer
+msgid "Has Referrer"
+msgstr "Referansı Var"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__image_head
+msgid "Head Image"
+msgstr "Baş Görseli"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_email_body_template
+msgid "Hello,"
+msgstr "Merhaba,"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_campaign_email_body_template
+msgid "Hi [employee_name],"
+msgstr "Merhaba [employee_name],"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_campaign_sms_template
+msgid "Hi [employee_name], we are hiring for"
+msgstr "Merhaba [employee_name], şu pozisyon için işe alım yapıyoruz:"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__employee_referral_hired
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_applicant__referral_state__hired
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_report__referral_state__hired
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_my_referrals_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+msgid "Hired"
+msgstr "İşe Alındı"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_email_body_template
+msgid "I wanted to share an opening that could be a good match for you:"
+msgstr "Sizin için iyi bir eşleşme olabilecek bir açık pozisyonu paylaşmak istedim:"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_applicant_get_refuse_reason__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_job__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_recruitment_report__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_recruitment_stage__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert_mail_wizard__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_level__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_link_to_share__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward_report__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__id
+#: model:ir.model.fields,field_description:hr_referral.field_link_tracker__id
+#: model:ir.model.fields,field_description:hr_referral.field_res_company__id
+#: model:ir.model.fields,field_description:hr_referral.field_res_config_settings__id
+#: model:ir.model.fields,field_description:hr_referral.field_res_groups__id
+#: model:ir.model.fields,field_description:hr_referral.field_res_users__id
+#: model:ir.model.fields,field_description:hr_referral.field_utm_campaign__id
+#: model:ir.model.fields,field_description:hr_referral.field_utm_mixin__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: hr_referral
+#: model:ir.model.fields,help:hr_referral.field_hr_referral_reward__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösterecek simge."
+
+#. module: hr_referral
+#: model:ir.model.fields,help:hr_referral.field_hr_referral_reward__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: hr_referral
+#: model:ir.model.fields,help:hr_referral.field_hr_referral_reward__message_has_error
+#: model:ir.model.fields,help:hr_referral.field_hr_referral_reward__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__image
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_level__image
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__image
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__image
+msgid "Image"
+msgstr "Görsel"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_applicant__referral_state__progress
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_report__referral_state__progress
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_my_referrals_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__is_gift_manager
+msgid "Is Gift Manager"
+msgstr "Hediye Yöneticisi"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+msgid "Job Page"
+msgstr "İş Sayfası"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_job
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__job_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_link_to_share__job_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__job_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__job_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__job_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_my_referrals_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+msgid "Job Position"
+msgstr "İş Pozisyonu"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_job_positions
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_jobs
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_search
+msgid "Job Positions"
+msgstr "İş Pozisyonları"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__last_valuable_stage_id
+msgid "Last Referral Stage"
+msgstr "Son Referans Aşaması"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert_mail_wizard__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_level__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_link_to_share__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__write_uid
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert_mail_wizard__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_level__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_link_to_share__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__write_date
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__position
+msgid "Layering"
+msgstr "Katmanlama"
+
+#. module: hr_referral
+#: model:hr.referral.level,name:hr_referral.employee_referral_level_6
+msgid "Legend"
+msgstr "Açıklama"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_level_view_form
+msgid "Level"
+msgstr "Seviye"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Level Up!"
+msgstr "Seviye Atladın!"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_level
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_levels
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_level_view_list
+msgid "Levels"
+msgstr "Seviyeler"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_link_to_share__url
+msgid "Link"
+msgstr "Bağlantı"
+
+#. module: hr_referral
+#: model:ir.actions.server,name:hr_referral.action_open_referral_link_tracker
+#: model:ir.model,name:hr_referral.model_link_tracker
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_link_tracker
+msgid "Link Tracker"
+msgstr "Bağlantı İzleyici"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_link_to_share__channel__linkedin
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_job__linkedin_clicks
+msgid "LinkedIn Clicks"
+msgstr "LinkedIn Tıklamaları"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Loading..."
+msgstr "Yükleniyor..."
+
+#. module: hr_referral
+#: model:hr.referral.friend,name:hr_referral.employee_referral_friend_5
+msgid "Lumen"
+msgstr "Lumen"
+
+#. module: hr_referral
+#: model:ir.model.fields,help:hr_referral.field_hr_referral_reward__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, örn. checklist"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__max_points
+#: model:ir.model.fields,field_description:hr_referral.field_hr_job__max_points
+msgid "Maximum Points"
+msgstr "Maksimum Puan"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__medium_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+msgid "Medium"
+msgstr "Orta"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__body_plaintext
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_my_referrals
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_my_referrals_view_search
+msgid "My Referrals"
+msgstr "Referanslarım"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_applicant_view_kanban
+msgid "NOT HIRED"
+msgstr "İŞE ALINMADI"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_level__name
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Next"
+msgstr "Sonraki"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: hr_referral
+#: model:res.groups.privilege,placeholder:hr_referral.res_groups_privilege_recruitment
+msgid "No"
+msgstr "Hayır"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_alert__onclick__no
+msgid "No action"
+msgstr "Eylem yok"
+
+#. module: hr_referral
+#: model_terms:ir.actions.act_window,help:hr_referral.action_hr_referral_job_positions
+msgid "No published job positions"
+msgstr "Yayınlanmış iş pozisyonu yok"
+
+#. module: hr_referral
+#: model_terms:ir.actions.act_window,help:hr_referral.action_hr_referral_report
+msgid "No referral data yet"
+msgstr "Henüz referans verisi yok"
+
+#. module: hr_referral
+#: model_terms:ir.actions.act_window,help:hr_referral.action_hr_referral_points
+msgid "No referral points yet"
+msgstr "Henüz referans puanı yok"
+
+#. module: hr_referral
+#: model_terms:ir.actions.act_window,help:hr_referral.action_hr_referral_my_referrals
+msgid "No referrals yet"
+msgstr "Henüz referans yok"
+
+#. module: hr_referral
+#: model_terms:ir.actions.act_window,help:hr_referral.action_hr_referral_reward_report
+msgid "No reward data yet"
+msgstr "Henüz ödül verisi yok"
+
+#. module: hr_referral
+#: model_terms:ir.actions.act_window,help:hr_referral.action_hr_referral_rewards_shop
+msgid "No rewards available yet"
+msgstr "Henüz mevcut ödül yok"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__employee_referral_refused
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_applicant__referral_state__closed
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_report__referral_state__closed
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_my_referrals_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+msgid "Not Hired"
+msgstr "İşe Alınmadı"
+
+#. module: hr_referral
+#: model:hr.referral.friend,name:hr_referral.employee_referral_friend_1
+msgid "Nova"
+msgstr "Nova"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_friend__number_of_friends
+msgid "Number of Friends"
+msgstr "Arkadaş Sayısı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: hr_referral
+#: model:ir.model.fields,help:hr_referral.field_hr_referral_reward__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: hr_referral
+#: model:ir.model.fields,help:hr_referral.field_hr_referral_reward__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_applicant_view_kanban
+msgid "ONGOING"
+msgstr "DEVAM EDİYOR"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_onboarding
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_onboarding
+msgid "Onboarding"
+msgstr "Başlangıç"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_onboarding_view_form
+msgid "Onboarding Slide"
+msgstr "Başlangıç Slaytı"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_onboarding_view_list
+msgid "Onboarding Slides"
+msgstr "Başlangıç Slaytları"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Onboarding illustration"
+msgstr "Başlangıç illüstrasyonu"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Ongoing"
+msgstr "Devam Ediyor"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_job__job_open_date
+msgid "Open Date"
+msgstr "Açılış Tarihi"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_alert__onclick__url
+msgid "Open a custom URL"
+msgstr "Özel bir URL aç"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_alert__onclick__all_jobs
+msgid "Open all jobs"
+msgstr "Tüm işleri aç"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+msgid "Open positions:"
+msgstr "Açık pozisyonlar:"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Pick a character to celebrate your hired referral."
+msgstr "İşe alınan referansınızı kutlamak için bir karakter seçin."
+
+#. module: hr_referral
+#: model:hr.referral.friend,name:hr_referral.employee_referral_friend_3
+msgid "Pippa"
+msgstr "Pippa"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_points
+#: model:ir.model.fields,field_description:hr_referral.field_hr_recruitment_stage__points
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_level__points
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__points
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_points
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_applicant_view_kanban
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_kanban
+msgid "Points"
+msgstr "Puanlar"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__cost
+msgid "Points Cost"
+msgstr "Puan Maliyeti"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__points_not_hired
+msgid "Points For Not Hired"
+msgstr "İşe Alınmayan İçin Puanlar"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__points_missing
+msgid "Points Missing"
+msgstr "Eksik Puan"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_referral_reward.py:0
+msgid "Prepare reward: %(reward)s"
+msgstr "Ödülü hazırla: %(reward)s"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Profile"
+msgstr "Profil"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_job_view_form_inherit_referral
+msgid "Promote"
+msgstr "Tanıt"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_job.py:0
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_campaign_wizard
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+msgid "Promotion Campaign"
+msgstr "Tanıtım Kampanyası"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+msgid "Promotion Campaign for"
+msgstr "Şunun için Tanıtım Kampanyası:"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__email_to
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__recipient
+msgid "Recipient"
+msgstr "Alıcı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert_mail_wizard__user_ids
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__recipient
+msgid "Recipients"
+msgstr "Alıcılar"
+
+#. module: hr_referral
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_config_recruitment
+msgid "Recruitment"
+msgstr "İşe Alım"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_recruitment_report
+msgid "Recruitment Application Analysis"
+msgstr "İşe Alım Başvuru Analizi"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_recruitment_stage
+msgid "Recruitment Stage"
+msgstr "İşe Alım Aşaması"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_report
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_report
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_graph
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_list
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_pivot
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+msgid "Referral Analysis"
+msgstr "Referans Analizi"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_job__utm_campaign_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_job_view_kanban_inherit_referral
+msgid "Referral Campaign"
+msgstr "Referans Kampanyası"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.res_config_settings_view_form_referral
+msgid "Referral Dashboard"
+msgstr "Referans Gösterge Paneli"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_res_company__hr_referral_background
+#: model:ir.model.fields,field_description:hr_referral.field_res_config_settings__hr_referral_background
+msgid "Referral Dashboard Background"
+msgstr "Referans Gösterge Paneli Arka Planı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_recruitment_report__referral_hired
+msgid "Referral Hired"
+msgstr "İşe Alınan Referans"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_res_users__hr_referral_level_id
+msgid "Referral Level"
+msgstr "Referans Seviyesi"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__url
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_sms__url
+msgid "Referral Link"
+msgstr "Referans Bağlantısı"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/link_tracker.py:0
+msgid "Referral Link Tracker"
+msgstr "Referans Bağlantı İzleyicisi"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_res_users__hr_referral_onboarding_page
+msgid "Referral Onboarding Completed"
+msgstr "Referans Başlangıcı Tamamlandı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__referral_points_ids
+#: model:ir.model.fields,field_description:hr_referral.field_res_users__referral_point_ids
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_points_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_points_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_points_view_tree
+msgid "Referral Points"
+msgstr "Referans Puanları"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_campaign_wizard
+msgid "Referral Promotion Campaign"
+msgstr "Referans Tanıtım Kampanyası"
+
+#. module: hr_referral
+#: model:res.groups,name:hr_referral.group_hr_referral_reward_responsible_user
+msgid "Referral Reward Responsible"
+msgstr "Referans Ödülü Sorumlusu"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__shared_item_infos
+msgid "Referral Stage Progress"
+msgstr "Referans Aşama İlerlemesi"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__referral_state
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__referral_state
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_my_referrals_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_search
+msgid "Referral Status"
+msgstr "Referans Durumu"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_campaign_wizard.py:0
+msgid "Referral campaign"
+msgstr "Referans kampanyası"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Referral emblem"
+msgstr "Referans amblemi"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/js/hr_referral_widgets.js:0
+msgid "Referral link copied to the clipboard."
+msgstr "Referans bağlantısı panoya kopyalandı."
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_campaign_wizard.py:0
+msgid "Referral opportunity"
+msgstr "Referans fırsatı"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_campaign_wizard.py:0
+msgid "Referral opportunity: %(job)s"
+msgstr "Referans fırsatı: %(job)s"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_alert_mail_wizard.py:0
+msgid "Referral program update"
+msgstr "Referans programı güncellemesi"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+#: model:ir.actions.client,name:hr_referral.hr_referral_welcome_action
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_config_referrals
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_root
+#: model:res.groups.privilege,name:hr_referral.res_groups_privilege_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_referral.res_config_settings_view_form_referral
+msgid "Referrals"
+msgstr "Referanslar"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_applicant__ref_user_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_applicant_view_search_inherit_referral
+msgid "Referred By"
+msgstr "Referans Veren"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__ref_user_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_report__ref_user_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_points_view_search
+msgid "Referrer"
+msgstr "Referans Veren"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_onboarding_view_form
+msgid "Relaunch Onboarding"
+msgstr "Başlangıcı Yeniden Başlat"
+
+#. module: hr_referral
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_reporting
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Restart Onboarding"
+msgstr "Başlangıcı Yeniden Başlat"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.res_config_settings_view_form_referral
+msgid "Restore Default"
+msgstr "Varsayılanı Geri Yükle"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__hr_referral_reward_id
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward_report__reward_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_points_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_form
+msgid "Reward"
+msgstr "Ödül"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_reward_report
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_graph
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_list
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_pivot
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_search
+msgid "Reward Analysis"
+msgstr "Ödül Analizi"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward_report__rewarded_employees
+msgid "Rewarded Employees"
+msgstr "Ödüllendirilen Çalışanlar"
+
+#. module: hr_referral
+#. odoo-javascript
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_reward
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_rewards_shop
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_reward_report
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_rewards
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_list
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_search
+msgid "Rewards"
+msgstr "Ödüller"
+
+#. module: hr_referral
+#: model:hr.referral.level,name:hr_referral.employee_referral_level_3
+msgid "Rising Star"
+msgstr "Yükselen Yıldız"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_campaign_wizard__send_by__sms
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+msgid "SMS"
+msgstr "SMS"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__body_sms
+msgid "SMS Body"
+msgstr "SMS Gövdesi"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+msgid "SMS text with [employee_name] and [job_url] placeholders"
+msgstr "[employee_name] ve [job_url] yer tutucularını içeren SMS metni"
+
+#. module: hr_referral
+#: model:hr.referral.level,name:hr_referral.employee_referral_level_2
+msgid "Scout"
+msgstr "Keşifçi"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_campaign_wizard.py:0
+msgid "Select at least one employee to send the campaign to."
+msgstr "Kampanyayı göndermek için en az bir çalışan seçin."
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_alert_mail_wizard.py:0
+msgid "Select at least one recipient before sending the alert."
+msgstr "Uyarıyı göndermeden önce en az bir alıcı seçin."
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+msgid "Select departments"
+msgstr "Departman seçin"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+msgid "Select employees"
+msgstr "Çalışan seçin"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_applicant_view_form_inherit_referral
+msgid "Select the employee who referred this applicant"
+msgstr "Bu adaya referans veren çalışanı seçin"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_campaign_wizard__recipient__specific_departments
+msgid "Selected Departments"
+msgstr "Seçilen Departmanlar"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_campaign_wizard__recipient__specific_users
+msgid "Selected Employees"
+msgstr "Seçilen Çalışanlar"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_mail_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_campaign_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_send_mail_view_form
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_send_sms_view_form
+msgid "Send"
+msgstr "Gönder"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_mail_wizard_view_form
+msgid "Send Alert Mail"
+msgstr "Uyarı Postası Gönder"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_referral_alert.py:0
+msgid "Send Alert by Email"
+msgstr "Uyarıyı E-posta ile Gönder"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__send_by
+msgid "Send By"
+msgstr "Gönderim Şekli"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_job.py:0
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_send_mail
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_send_mail_view_form
+msgid "Send Job by Email"
+msgstr "İşi E-posta ile Gönder"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_job.py:0
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_send_sms
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_send_sms_view_form
+msgid "Send Job by SMS"
+msgstr "İşi SMS ile Gönder"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_view_form
+msgid "Send Mail"
+msgstr "Posta Gönder"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_alert_mail_wizard
+msgid "Send Referral Alert by Email"
+msgstr "Referans Uyarısını E-posta ile Gönder"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_send_mail
+msgid "Send Referral by Email"
+msgstr "Referansı E-posta ile Gönder"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_send_sms
+msgid "Send Referral by SMS"
+msgstr "Referansı SMS ile Gönder"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_campaign_wizard.py:0
+msgid "Sent %(sent)s message(s). Skipped recipients without a usable contact: %(skipped)s"
+msgstr "%(sent)s mesaj gönderildi. Kullanılabilir iletişim bilgisi olmayan alıcılar atlandı: %(skipped)s"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__sequence
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: hr_referral
+#: model:ir.actions.act_window,name:hr_referral.action_hr_referral_configuration
+#: model:ir.ui.menu,name:hr_referral.menu_hr_referral_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+msgid "Share"
+msgstr "Paylaş"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_job.py:0
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_link_to_share_view_form
+msgid "Share Job"
+msgstr "İşi Paylaş"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_hr_referral_link_to_share
+msgid "Share Referral Link"
+msgstr "Referans Bağlantısını Paylaş"
+
+#. module: hr_referral
+#: model_terms:ir.actions.act_window,help:hr_referral.action_hr_referral_my_referrals
+msgid "Share a published job position to start referring people."
+msgstr "İnsanları referans etmeye başlamak için yayınlanmış bir iş pozisyonu paylaşın."
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+msgid "Share on Facebook"
+msgstr "Facebook'ta Paylaş"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+msgid "Share on LinkedIn"
+msgstr "LinkedIn'de Paylaş"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_job_view_kanban
+msgid "Share on X"
+msgstr "X'te Paylaş"
+
+#. module: hr_referral
+#: model:hr.referral.onboarding,text:hr_referral.welcome2
+msgid "Share open roles with your network in a few clicks."
+msgstr "Açık rollerini birkaç tıklamayla ağınızla paylaşın."
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_campaign_email_body_template
+msgid "Share this tracked link with people in your network:"
+msgstr "Bu izlenen bağlantıyı ağınızdaki kişilerle paylaşın:"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_email_body_template
+msgid "Shared by"
+msgstr "Paylaşan"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_send_sms_view_form
+msgid "Short message"
+msgstr "Kısa mesaj"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_recruitment_stage__use_in_referral
+msgid "Show to Referrer"
+msgstr "Referans Verene Göster"
+
+#. module: hr_referral
+#: model:hr.referral.level,name:hr_referral.employee_referral_level_1
+msgid "Sidekick"
+msgstr "Yardımcı"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Silver star"
+msgstr "Gümüş yıldız"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Skip"
+msgstr "Atla"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__stage_id
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_points_view_search
+msgid "Stage"
+msgstr "Aşama"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_points__sequence_stage
+msgid "Stage Sequence"
+msgstr "Aşama Sırası"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__date_from
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Start Now"
+msgstr "Şimdi Başla"
+
+#. module: hr_referral
+#: model:ir.model.fields,help:hr_referral.field_hr_referral_reward__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktiviteler göre durum\n"
+"Gecikmiş: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecek aktiviteler."
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert_mail_wizard__subject
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_campaign_wizard__subject
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_send_mail__subject
+msgid "Subject"
+msgstr "Konu"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Successful"
+msgstr "Başarılı"
+
+#. module: hr_referral
+#: model:hr.referral.level,name:hr_referral.employee_referral_level_4
+msgid "Team Captain"
+msgstr "Takım Kaptanı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_onboarding__text
+msgid "Text"
+msgstr "Metin"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_campaign_email_body_template
+msgid "Thank you,<br/>"
+msgstr "Teşekkürler,<br/>"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "The applicant must belong to a company before referral points can be updated."
+msgstr "Referans puanları güncellenebilmesi için adayın bir firmaya ait olması gerekir."
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/wizard/hr_referral_campaign_wizard.py:0
+msgid "The job position must be published before a referral campaign can be launched."
+msgstr "Bir referans kampanyası başlatılabilmesi için iş pozisyonunun yayınlanmış olması gerekir."
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "The selected avatar does not exist."
+msgstr "Seçilen avatar mevcut değil."
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/utm_campaign.py:0
+msgid "This campaign cannot be removed because it is linked to job position(s): %(jobs)s"
+msgstr "Bu kampanya iş pozisyon(lar)ına bağlı olduğu için kaldırılamaz: %(jobs)s"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "To Spend"
+msgstr "Harcanacak"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Total"
+msgstr "Toplam"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_list
+msgid "Total Earned Points"
+msgstr "Toplam Kazanılan Puanlar"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_list
+msgid "Total Hired"
+msgstr "Toplam İşe Alınan"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_list
+msgid "Total Not Hired"
+msgstr "Toplam İşe Alınmayan"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_report_view_list
+msgid "Total Points Not Hired"
+msgstr "İşe Alınmayan Toplam Puan"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_list
+msgid "Total Rewarded Employees"
+msgstr "Toplam Ödüllendirilen Çalışanlar"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_report_view_list
+msgid "Total Unit Costs"
+msgstr "Toplam Birim Maliyet"
+
+#. module: hr_referral
+#: model:hr.referral.level,name:hr_referral.employee_referral_level_5
+msgid "Trailblazer"
+msgstr "Öncü"
+
+#. module: hr_referral
+#: model:ir.model.fields,help:hr_referral.field_hr_referral_reward__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_alert__url
+msgid "URL"
+msgstr "URL"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_utm_campaign
+msgid "UTM Campaign"
+msgstr "UTM Kampanyası"
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_utm_mixin
+msgid "UTM Mixin"
+msgstr "UTM Karışımı"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_referral_reward_report__cost
+msgid "Unit Cost"
+msgstr "Birim Maliyet"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.res_config_settings_view_form_referral
+msgid "Upload a custom background image for the referral dashboard, or restore the original layered artwork."
+msgstr "Referans gösterge paneli için özel bir arka plan görseli yükleyin veya özgün katmanlı görseli geri yükleyin."
+
+#. module: hr_referral
+#: model:ir.model,name:hr_referral.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: hr_referral
+#: model:res.groups,name:hr_referral.group_hr_recruitment_referral_user
+msgid "User: Referral only"
+msgstr "Kullanıcı: Yalnızca Referans"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "View Jobs"
+msgstr "İşleri Görüntüle"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_campaign_email_body_template
+msgid "We have an opening for"
+msgstr "Bir açık pozisyonumuz var:"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_send_mail_view_form
+msgid "Write a short message"
+msgstr "Kısa bir mesaj yazın"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_alert_view_form
+msgid "Write a short message for the dashboard"
+msgstr "Gösterge paneli için kısa bir mesaj yazın"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_onboarding_view_form
+msgid "Write the slide message"
+msgstr "Slayt mesajını yazın"
+
+#. module: hr_referral
+#: model:ir.model.fields.selection,name:hr_referral.selection__hr_referral_link_to_share__channel__twitter
+msgid "X"
+msgstr "X"
+
+#. module: hr_referral
+#: model:ir.model.fields,field_description:hr_referral.field_hr_job__twitter_clicks
+msgid "X Clicks"
+msgstr "X Tıklamaları"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "You are not allowed to read the field \"%(field)s\" on an applicant."
+msgstr "Bir aday üzerinde \"%(field)s\" alanını okuma izniniz yok."
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_email_body_template
+msgid "You can review the details and apply here:"
+msgstr "Ayrıntıları inceleyip buradan başvurabilirsiniz:"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "You cannot change the avatar of this referral."
+msgstr "Bu referansın avatarını değiştiremezsiniz."
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_referral_reward.py:0
+msgid "You have %(available)s points available in %(company)s, but this reward requires %(cost)s points."
+msgstr "%(company)s firmasında %(available)s puanınız var, ancak bu ödül %(cost)s puan gerektirir."
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_kanban
+msgid "You need"
+msgstr "İhtiyacınız olan"
+
+#. module: hr_referral
+#. odoo-javascript
+#: code:addons/hr_referral/static/src/xml/hr_referral_welcome.xml:0
+msgid "Your network, our next teammate"
+msgstr "Ağınız, bir sonraki takım arkadaşımız"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "Your referral is moving forward"
+msgstr "Referansınız ilerliyor"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "Your referral was hired"
+msgstr "Referansınız işe alındı"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "Your referral was not selected"
+msgstr "Referansınız seçilmedi"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_campaign_email_body_template
+msgid "[job_url]"
+msgstr "[job_url]"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.referral_campaign_email_body_template
+msgid "and would value your help in finding the right person."
+msgstr "ve doğru kişiyi bulmada yardımınıza değer verir."
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "has been hired"
+msgstr "işe alındı"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "is moving forward"
+msgstr "ilerliyor"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_reward_view_kanban
+msgid "more Points for this reward"
+msgstr "bu ödül için daha fazla Puan"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_send_mail_view_form
+msgid "name@example.com"
+msgstr "name@example.com"
+
+#. module: hr_referral
+#: model_terms:ir.ui.view,arch_db:hr_referral.hr_referral_applicant_view_kanban
+msgid "pts"
+msgstr "puan"
+
+#. module: hr_referral
+#. odoo-python
+#: code:addons/hr_referral/models/hr_applicant.py:0
+msgid "was not selected"
+msgstr "seçilmedi"
+

@@ -1,0 +1,309 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* hr_payroll_expense
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:41+0000\n"
+"PO-Revision-Date: 2026-12-29 18:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_payroll_expense
+#: model:ir.module.module,description:base.module_hr_payroll_expense
+msgid ""
+"# hr_payroll_expense\n"
+"\n"
+"Expense reimbursement through payslips: employees set the Paid By mode of\n"
+"an expense to **Employee (Payslip)**, the expense is flagged *Reimburse In\n"
+"Next Payslip*, and the next computed payslip picks it up automatically.\n"
+"\n"
+"## Scope\n"
+"\n"
+"- `hr.expense`: new `Employee (Payslip)` payment mode, *Reimburse In Next\n"
+"  Payslip* flag, payslip link, editing lock while attached, state sync\n"
+"  (approved / posted / paid) from the payslip, remove-from-payslip and\n"
+"  open-payslip actions.\n"
+"- Expense flow: an approved or posted payslip-mode expense with the refund\n"
+"  flag links at once to the employee's earliest matching draft payslip (same\n"
+"  company, structure carrying a salary rule of the product, ordered by period\n"
+"  start then id); when no matching draft exists it stays pending. Writing the\n"
+"  amount, currency, quantity, product, employee, payment mode, refund flag or\n"
+"  state re-syncs draft links and refreshes the inputs of previously and newly\n"
+"  linked draft payslips; validated or paid payslips keep their link.\n"
+"- **Remove from Payslip** clears both the link and the refund flag and\n"
+"  refreshes the previous payslip input, so the expense is not fetched again\n"
+"  until reported once more. **Refuse** releases only draft payslips (their\n"
+"  inputs are refreshed) while validated or paid payslips keep the expense;\n"
+"  the refund flag is cleared in every case.\n"
+"- `hr.payslip`: a new draft payslip links pending approved expenses and\n"
+"  builds their inputs; resetting a payslip to draft re-links pending expenses\n"
+"  and updates inputs; **Compute** re-links pending expenses before computing;\n"
+"  **Cancel** detaches linked expenses as before. The **Expenses** smart button\n"
+"  lists the payslip's linked expenses.\n"
+"- Expense form: the two **Split** buttons stay hidden when the expense is\n"
+"  refunded in a payslip, on top of their base visibility conditions.\n"
+"- `product.template`: `Payroll Salary Rules` mapping restricted to\n"
+"  payslip-input rules computed from an input value, with a validation\n"
+"  constraint.\n"
+"- `account.move`: automatic reconciliation of expense liability lines\n"
+"  against the payslip entry on posting; unlink detaches payslip links.\n"
+"- Register Payment wizard: warning banner preventing double reimbursement\n"
+"  of bills already paid through a payslip.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=hr_payroll_expense\n"
+"```\n"
+""
+msgstr ""
+"# hr_payroll_expense\n"
+"\n"
+"Bordro ile masraf geri ödemesi: çalışanlar bir masrafın Ödeyen modunu **Çalışan\n"
+"(Bordro)** olarak ayarlar, masraf *Sonraki Bordroda Geri Öde* olarak işaretlenir ve\n"
+"sonraki hesaplanan bordro bunu otomatik olarak alır.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- `hr.expense`: yeni `Çalışan (Bordro)` ödeme modu, *Sonraki Bordroda Geri Öde*\n"
+"  işareti, bordro bağlantısı, bağlıyken düzenleme kilidi, bordrodan durum\n"
+"  eşitleme (onaylandı / gönderildi / ödendi), bordrodan kaldırma ve bordroyu\n"
+"  açma eylemleri.\n"
+"- Masraf akışı: geri ödeme işareti taşıyan onaylı veya gönderilmiş bordro modlu\n"
+"  bir masraf, çalışanın en erken eşleşen taslak bordrosuna hemen bağlanır (aynı\n"
+"  firma, ürünün bir maaş kuralını taşıyan yapı; dönem başlangıcına göre\n"
+"  sıralanır, ardından kimlik); eşleşen taslak yoksa beklemede kalır. Tutar,\n"
+"  kur, miktar, ürün, çalışan, ödeme modu, geri ödeme işareti veya durum\n"
+"  yazıldığında taslak bağlantılar yeniden eşitlenir ve daha önce bağlı ile yeni\n"
+"  bağlı taslak bordroların girdileri yenilenir; doğrulanmış veya ödenmiş\n"
+"  bordrolar bağlantılarını korur.\n"
+"- **Bordrodan Kaldır** hem bağlantıyı hem de geri ödeme işaretini temizler ve\n"
+"  önceki bordro girdisini yeniler; böylece masraf yeniden bildirilene kadar bir\n"
+"  daha alınmaz. **Reddet** yalnızca taslak bordroları serbest bırakır (girdileri\n"
+"  yenilenir), doğrulanmış veya ödenmiş bordrolar masrafı korur; geri ödeme\n"
+"  işareti her durumda temizlenir.\n"
+"- `hr.payslip`: yeni bir taslak bordro bekleyen onaylı masrafları bağlar ve\n"
+"  girdilerini oluşturur; bir bordroyu taslağa sıfırlamak bekleyen masrafları\n"
+"  yeniden bağlar ve girdileri günceller; **Hesapla** işlemi hesaplamadan önce\n"
+"  bekleyen masrafları yeniden bağlar; **İptal** bağlı masrafları eskisi gibi\n"
+"  ayırır. **Masraflar** akıllı düğmesi bordronun bağlı masraflarını listeler.\n"
+"- Masraf formu: iki **Böl** düğmesi, masraf bir bordroda geri ödendiğinde temel\n"
+"  görünürlük koşullarına ek olarak gizli kalır.\n"
+"- `product.template`: `Bordro Maaş Kuralları` eşlemesi, bir girdi değerinden\n"
+"  hesaplanan bordro girdisi kurallarıyla sınırlıdır ve bir doğrulama kısıtı\n"
+"  vardır.\n"
+"- `account.move`: gönderimde masraf borç hesabı satırlarının bordro kaydına göre\n"
+"  otomatik mutabakatı; bağlantı kaldırma bordro bağlantılarını ayırır.\n"
+"- Ödeme Kaydet sihirbazı: bir bordro ile zaten ödenmiş faturaların çift kez geri\n"
+"  ödenmesini önleyen uyarı bandı.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=hr_payroll_expense\n"
+"```\n"
+""
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.view_hr_payslip_form_expense
+msgid "<span class=\"o_stat_text\">Expenses</span>"
+msgstr "<span class=\"o_stat_text\">Masraflar</span>"
+
+#. module: hr_payroll_expense
+#. odoo-python
+#: code:addons/hr_payroll_expense/wizard/hr_expense_refuse_wizard.py:0
+msgid "All expenses must be in Submitted or Approved state to perform this action."
+msgstr "Bu işlemi yapmak için tüm masraflar Gönderildi veya Onaylandı durumunda olmalıdır."
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_account_payment_register__is_already_paid_through_a_payslip
+msgid "Already Paid Through a Payslip"
+msgstr "Bir Bordro ile Zaten Ödendi"
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_account_move__display_name
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_expense_refuse_wizard__display_name
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_payslip_input__display_name
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_product_template__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields.selection,name:hr_payroll_expense.selection__hr_expense__payment_mode__payslip_account
+msgid "Employee (Payslip)"
+msgstr "Çalışan (Bordro)"
+
+#. module: hr_payroll_expense
+#: model:ir.model,name:hr_payroll_expense.model_hr_expense
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_payslip_input__expense_id
+msgid "Expense"
+msgstr "Masraf"
+
+#. module: hr_payroll_expense
+#: model:ir.model,name:hr_payroll_expense.model_hr_expense_refuse_wizard
+msgid "Expense Refuse Reason Wizard"
+msgstr "Masraf İptal Nedeni Sihirbazı"
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,help:hr_payroll_expense.field_hr_payslip_input__expense_id
+msgid "Expense reimbursed through this payslip input line."
+msgstr "Bu bordro girdisi satırı ile geri ödenen masraf."
+
+#. module: hr_payroll_expense
+#. odoo-python
+#: code:addons/hr_payroll_expense/models/hr_expense.py:0
+msgid "Expense reported for reimbursement in the next payslip."
+msgstr "Masraf, sonraki bordroda geri ödeme için bildirildi."
+
+#. module: hr_payroll_expense
+#. odoo-python
+#: code:addons/hr_payroll_expense/models/hr_payslip.py:0
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_payslip__expense_ids
+msgid "Expenses"
+msgstr "Masraflar"
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_payslip__expenses_count
+msgid "Expenses Count"
+msgstr "Masraf Sayısı"
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_account_move__id
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_account_payment_register__id
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_expense__id
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_expense_refuse_wizard__id
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_payslip__id
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_payslip_input__id
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_product_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_payroll_expense
+#: model:ir.model,name:hr_payroll_expense.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.hr_expense_view_search_payslip
+msgid "Linked to a Payslip"
+msgstr "Bir Bordroya Bağlı"
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.hr_expense_view_form_payslip
+msgid "Open Payslip"
+msgstr "Bordroyu Aç"
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_expense__payment_mode
+msgid "Paid by"
+msgstr "Ödeyen"
+
+#. module: hr_payroll_expense
+#: model:ir.model,name:hr_payroll_expense.model_account_payment_register
+msgid "Pay"
+msgstr "Öde"
+
+#. module: hr_payroll_expense
+#: model:ir.module.module,shortdesc:base.module_hr_payroll_expense
+msgid "Payroll Expense Reimbursement"
+msgstr "Bordro Masraf Geri Ödemesi"
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.product_expense_form_view_salary_rule
+msgid "Payroll Reimbursement"
+msgstr "Bordro Geri Ödemesi"
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_product_product__salary_rule_ids
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_product_template__salary_rule_ids
+msgid "Payroll Salary Rules"
+msgstr "Bordro Maaş Kuralları"
+
+#. module: hr_payroll_expense
+#: model:ir.model,name:hr_payroll_expense.model_hr_payslip
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_expense__payslip_id
+msgid "Payslip"
+msgstr "Bordro"
+
+#. module: hr_payroll_expense
+#: model:ir.model,name:hr_payroll_expense.model_hr_payslip_input
+msgid "Payslip Input"
+msgstr "Bordro Girdisi"
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.hr_expense_view_form_payslip
+msgid "Payslip Reimbursement"
+msgstr "Bordro Geri Ödemesi"
+
+#. module: hr_payroll_expense
+#: model:ir.model,name:hr_payroll_expense.model_product_template
+msgid "Product"
+msgstr "Ürün"
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,help:hr_payroll_expense.field_hr_expense__refund_in_payslip
+msgid "Put this expense onto the employee's next computed payslip."
+msgstr "Bu masrafı çalışanın sonraki hesaplanan bordrosuna koyar."
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,field_description:hr_payroll_expense.field_hr_expense__refund_in_payslip
+msgid "Reimburse In Next Payslip"
+msgstr "Sonraki Bordroda Geri Öde"
+
+#. module: hr_payroll_expense
+#: model:ir.module.module,summary:base.module_hr_payroll_expense
+msgid "Reimburse employee expenses through payslip input lines"
+msgstr "Çalışan masraflarını bordro girdisi satırları ile geri ödeyin"
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.hr_expense_view_search_payslip
+msgid "Reimburse in Next Payslip"
+msgstr "Sonraki Bordroda Geri Öde"
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.hr_expense_view_form_payslip
+msgid "Remove from Payslip"
+msgstr "Bordrodan Kaldır"
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.hr_expense_view_form_payslip
+msgid "Remove this expense from the payslip? It goes back to the reimbursable pool."
+msgstr "Bu masraf bordrodan kaldırılsın mı? Yeniden geri ödenebilir havuzuna döner."
+
+#. module: hr_payroll_expense
+#. odoo-python
+#: code:addons/hr_payroll_expense/models/product_template.py:0
+msgid "Salary rule '%(rule)s' is not allowed on product '%(product)s': only payslip input rules computed from an input value are accepted."
+msgstr "'%(rule)s' maaş kuralı '%(product)s' ürününde kullanılamaz: yalnızca bir girdi değerinden hesaplanan bordro girdisi kuralları kabul edilir."
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.product_expense_form_view_salary_rule
+msgid "Salary rules reimbursing this expense on payslips. Only payslip input rules computed from an input value are allowed."
+msgstr "Bu masrafı bordrolarda geri ödeyen maaş kuralları. Yalnızca bir girdi değerinden hesaplanan bordro girdisi kurallarına izin verilir."
+
+#. module: hr_payroll_expense
+#: model:ir.model.fields,help:hr_payroll_expense.field_product_product__salary_rule_ids
+#: model:ir.model.fields,help:hr_payroll_expense.field_product_template__salary_rule_ids
+msgid "Salary rules reimbursing this product on payslips. Only input rules computed from a payslip input value may be used."
+msgstr "Bu ürünü bordrolarda geri ödeyen maaş kuralları. Yalnızca bir bordro girdi değerinden hesaplanan girdi kuralları kullanılabilir."
+
+#. module: hr_payroll_expense
+#: model_terms:ir.ui.view,arch_db:hr_payroll_expense.view_account_payment_register_form_payslip
+msgid ""
+"This bill has already been reimbursed on a payslip. Settling\n"
+"                    it here as well would pay the employee twice."
+msgstr ""
+"Bu fatura zaten bir bordroda geri ödenmiştir. Burada da\n"
+"                    kapatmak çalışana iki kez ödeme yapar."
+

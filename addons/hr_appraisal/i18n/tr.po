@@ -1,0 +1,2439 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* hr_appraisal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:41+0000\n"
+"PO-Revision-Date: 2026-12-29 18:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal_goal.py:0
+#: code:addons/hr_appraisal/models/hr_appraisal_template.py:0
+msgid "%s (Copy)"
+msgstr "%s (Kopya)"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "%s draft appraisal(s) confirmed; %s skipped because they were not in Draft."
+msgstr "%s taslak değerlendirme onaylandı; Taslak durumunda olmadıkları için %s atlandı."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "%s published the employee's self-evaluation before the employee shared it."
+msgstr "%s, çalışanın öz değerlendirmesini çalışan paylaşmadan önce yayınladı."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_extensions.py:0
+msgid "%s was removed from appraisers following employee departure registration."
+msgstr "Çalışan ayrılış kaydının ardından %s değerlendiricilerden kaldırıldı."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/wizard/hr_appraisal_campaign_wizard.py:0
+msgid "- Existing appraisals on %s will be reused without duplicating: %s."
+msgstr "- %s üzerindeki mevcut değerlendirmeler kopyalanmadan yeniden kullanılacak: %s."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/wizard/hr_appraisal_campaign_wizard.py:0
+msgid "- Skipped because no manager is assigned: %s."
+msgstr "- Yönetici atanmadığı için atlandı: %s."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__module_hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+msgid "360 Feedback"
+msgstr "360 Geri Bildirim"
+
+#. module: hr_appraisal
+#: model:mail.template,body_html:hr_appraisal.mail_template_appraisal_reminder
+msgid ""
+"<div>\n"
+"                    <p>Hello <t t-out=\"object.employee_id.name\"></t>,</p>\n"
+"                    <p>This is a friendly reminder to complete and share your self-evaluation ahead of your upcoming performance review scheduled for <strong><t t-out=\"object.date_close\"></t></strong>.</p>\n"
+"                    <p>\n"
+"                        <a t-attf-href=\"/odoo/appraisals/{{ object.id }}\" style=\"display:inline-block;padding:8px 16px;background-color:#714B67;color:#ffffff;text-decoration:none;border-radius:4px;\">Open Appraisal</a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<div>\n"
+"                    <p>Merhaba <t t-out=\"object.employee_id.name\"></t>,</p>\n"
+"                    <p>Bu, <strong><t t-out=\"object.date_close\"></t></strong> tarihinde planlanan yaklaşan performans incelemenizden önce öz değerlendirmenizi tamamlamanız ve paylaşmanız için nazik bir hatırlatmadır.</p>\n"
+"                    <p>\n"
+"                        <a t-attf-href=\"/odoo/appraisals/{{ object.id }}\" style=\"display:inline-block;padding:8px 16px;background-color:#714B67;color:#ffffff;text-decoration:none;border-radius:4px;\">Değerlendirmeyi Aç</a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+
+#. module: hr_appraisal
+#: model:mail.template,body_html:hr_appraisal.mail_template_appraisal_employee_request
+msgid ""
+"<div>\n"
+"                    <p>Hello,</p>\n"
+"                    <p><strong><t t-out=\"object.employee_id.name\"></t></strong> has requested a performance appraisal targeting <strong><t t-out=\"object.date_close\"></t></strong>.</p>\n"
+"                    <p>\n"
+"                        <a t-attf-href=\"/odoo/appraisals/{{ object.id }}\" style=\"display:inline-block;padding:8px 16px;background-color:#714B67;color:#ffffff;text-decoration:none;border-radius:4px;\">Review Draft Appraisal</a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<div>\n"
+"                    <p>Merhaba,</p>\n"
+"                    <p><strong><t t-out=\"object.employee_id.name\"></t></strong>, hedef tarihi <strong><t t-out=\"object.date_close\"></t></strong> olan bir performans değerlendirmesi talep etti.</p>\n"
+"                    <p>\n"
+"                        <a t-attf-href=\"/odoo/appraisals/{{ object.id }}\" style=\"display:inline-block;padding:8px 16px;background-color:#714B67;color:#ffffff;text-decoration:none;border-radius:4px;\">Taslak Değerlendirmeyi İncele</a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+
+#. module: hr_appraisal
+#: model:mail.template,body_html:hr_appraisal.mail_template_appraisal_confirmation
+msgid ""
+"<div>\n"
+"                    <p>Hello,</p>\n"
+"                    <p>A performance appraisal for <strong><t t-out=\"object.employee_id.name\"></t></strong> is now active with a target date of <strong><t t-out=\"object.date_close\"></t></strong>.</p>\n"
+"                    <p>Please fill in your respective evaluation notes and coordinate a review meeting before the target date.</p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<div>\n"
+"                    <p>Merhaba,</p>\n"
+"                    <p><strong><t t-out=\"object.employee_id.name\"></t></strong> için performans değerlendirmesi, hedef tarihi <strong><t t-out=\"object.date_close\"></t></strong> olacak şekilde artık etkin.</p>\n"
+"                    <p>Lütfen ilgili değerlendirme notlarınızı doldurun ve hedef tarihten önce bir inceleme toplantısı koordine edin.</p>\n"
+"                </div>\n"
+"            "
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Collaboration</em>"
+msgstr "<em>İş Birliği</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Composure under pressure</em>"
+msgstr "<em>Baskı Altında Soğukkanlılık</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Document concrete follow-ups discussed for the upcoming review meeting.</em>"
+msgstr "<em>Yaklaşan değerlendirme toplantısında görüşülen somut takip adımlarını belgeleyin.</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Initiative</em>"
+msgstr "<em>İnisiyatif</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Longer-term career growth step (beyond 6 months)</em>"
+msgstr "<em>Daha uzun vadeli kariyer gelişim adımı (6 aydan fazla)</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Near-term milestone (next 6 months)</em>"
+msgstr "<em>Yakın vadeli dönüm noktası (sonraki 6 ay)</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Note any workflows, skills, or cross-team support that could raise your effectiveness.</em>"
+msgstr "<em>Etkinliğinizi artırabilecek iş akışlarını, becerileri veya ekipler arası desteği not edin.</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Outline constructive steps and support mechanisms to address skill gaps.</em>"
+msgstr "<em>Beceri eksiklerini gidermek için yapıcı adımları ve destek mekanizmalarını ana hatlarıyla belirtin.</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Ownership &amp; autonomy</em>"
+msgstr "<em>Sahiplenme &amp; özerklik</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Planning &amp; timeliness</em>"
+msgstr "<em>Planlama &amp; zamanındalık</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Reference specific deliverables, reliability, or teamwork shown during the period.</em>"
+msgstr "<em>Dönem boyunca gösterilen spesifik çıktılara, güvenilirliğe veya ekip çalışmasına atıfta bulunun.</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Reflect on obstacles encountered, adjustments made, and lessons carried forward.</em>"
+msgstr "<em>Karşılaşılan engelleri, yapılan düzenlemeleri ve ileri taşınan dersleri düşünün.</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Share the parts of your role you enjoy leading and where rebalancing would help.</em>"
+msgstr "<em>Rolünüzün liderlik etmekten keyif aldığınız bölümlerini ve yeniden dengelenmenin yardımcı olacağı alanları paylaşın.</em>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<em>Summarize major milestones, initiatives, or improvements you contributed to the team.</em>"
+msgstr "<em>Ekibe katkıda bulunduğunuz önemli dönüm noktalarını, girişimleri veya iyileştirmeleri özetleyin.</em>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid ""
+"<span class=\"fs-5 fw-medium\">Employee self-review will appear here</span>\n"
+"                                                <span class=\"fs-5 fw-medium\">once shared</span>"
+msgstr ""
+"<span class=\"fs-5 fw-medium\">Çalışanın öz incelemesi burada görünecek</span>\n"
+"                                                <span class=\"fs-5 fw-medium\">paylaşıldığında</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid ""
+"<span class=\"fs-5 fw-medium\">Manager evaluation will appear here</span>\n"
+"                                                <span class=\"fs-5 fw-medium\">once shared</span>"
+msgstr ""
+"<span class=\"fs-5 fw-medium\">Yönetici değerlendirmesi burada görünecek</span>\n"
+"                                                <span class=\"fs-5 fw-medium\">paylaşıldığında</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
+msgid "<span class=\"fw-medium small\">Departments</span>"
+msgstr "<span class=\"fw-medium small\">Departmanlar</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "<span class=\"o_appraisal_col_title\">Employee's Feedback</span>"
+msgstr "<span class=\"o_appraisal_col_title\">Çalışanın Geri Bildirimi</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "<span class=\"o_appraisal_col_title\">Manager's Feedback</span>"
+msgstr "<span class=\"o_appraisal_col_title\">Yöneticinin Geri Bildirimi</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_employee_public_form_inherit_appraisal
+msgid "<span class=\"o_stat_text\">Last Appraisal</span>"
+msgstr "<span class=\"o_stat_text\">Son Değerlendirme</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_employee_public_form_inherit_appraisal
+msgid "<span class=\"o_stat_text\">Request Appraisal</span>"
+msgstr "<span class=\"o_stat_text\">Değerlendirme Talep Et</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_hierarchy
+msgid "<span class=\"text-muted\">Expected Time:</span>"
+msgstr "<span class=\"text-muted\">Beklenen Süre:</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_hierarchy
+msgid "<span class=\"text-muted\">Progress:</span>"
+msgstr "<span class=\"text-muted\">İlerleme:</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_hierarchy
+msgid "<span class=\"text-muted\">Tags:</span>"
+msgstr "<span class=\"text-muted\">Etiketler:</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid ""
+"<span invisible=\"employee_feedback_published\" class=\"small fw-semibold text-info\">Private</span>\n"
+"                                            <span invisible=\"not employee_feedback_published\" class=\"small text-muted\">Private</span>"
+msgstr ""
+"<span invisible=\"employee_feedback_published\" class=\"small fw-semibold text-info\">Özel</span>\n"
+"                                            <span invisible=\"not employee_feedback_published\" class=\"small text-muted\">Özel</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid ""
+"<span invisible=\"manager_feedback_published\" class=\"small fw-semibold text-info\">Private</span>\n"
+"                                            <span invisible=\"not manager_feedback_published\" class=\"small text-muted\">Private</span>"
+msgstr ""
+"<span invisible=\"manager_feedback_published\" class=\"small fw-semibold text-info\">Özel</span>\n"
+"                                            <span invisible=\"not manager_feedback_published\" class=\"small text-muted\">Özel</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid ""
+"<span invisible=\"not employee_feedback_published\" class=\"small fw-semibold text-success\">Shared to Appraisers</span>\n"
+"                                            <span invisible=\"employee_feedback_published\" class=\"small text-muted\">Shared to Appraisers</span>"
+msgstr ""
+"<span invisible=\"not employee_feedback_published\" class=\"small fw-semibold text-success\">Değerlendiricilerle Paylaşıldı</span>\n"
+"                                            <span invisible=\"employee_feedback_published\" class=\"small text-muted\">Değerlendiricilerle Paylaşıldı</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid ""
+"<span invisible=\"not manager_feedback_published\" class=\"small fw-semibold text-success\">Shared to Employee</span>\n"
+"                                            <span invisible=\"manager_feedback_published\" class=\"small text-muted\">Shared to Employee</span>"
+msgstr ""
+"<span invisible=\"not manager_feedback_published\" class=\"small fw-semibold text-success\">Çalışanla Paylaşıldı</span>\n"
+"                                            <span invisible=\"manager_feedback_published\" class=\"small text-muted\">Çalışanla Paylaşıldı</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+msgid "<span>months after hire, then after</span>"
+msgstr "<span>işe alımdan sonra ay, ardından</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+msgid "<span>months, then every</span>"
+msgstr "<span>ay, sonra her</span>"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+msgid "<span>months.</span>"
+msgstr "<span>ay.</span>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<strong>Core competencies</strong>"
+msgstr "<strong>Temel yetkinlikler</strong>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<strong>Growth areas</strong>"
+msgstr "<strong>Gelişim alanları</strong>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<strong>Looking ahead</strong>"
+msgstr "<strong>İleriye bakış</strong>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<strong>Manager assessment</strong>"
+msgstr "<strong>Yönetici değerlendirmesi</strong>"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "<strong>My accomplishments</strong>"
+msgstr "<strong>Başarılarım</strong>"
+
+#. module: hr_appraisal
+#: model:ir.model.constraint,message:hr_appraisal.constraint_hr_appraisal_goal_tag_unique_goal_tag_name
+msgid "A goal tag with this name already exists."
+msgstr "Bu adla bir hedef etiketi zaten var."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_needaction
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__active
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_ids
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_ids
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_config_activities
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Activities of"
+msgstr "Aktiviteleri:"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_exception_decoration
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_activity_plans
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_plans_ids
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_plans_ids
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_activity_plans
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_state
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_type_icon
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_activity_types
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_activity_types
+msgid "Activity Types"
+msgstr "Aktivite Türleri"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Activity type"
+msgstr "Aktivite türü"
+
+#. module: hr_appraisal
+#: model:res.groups,name:hr_appraisal.group_hr_appraisal_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_campaign_wizard_form
+msgid "All Employees"
+msgstr "Tüm Çalışanlar"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/res_company.py:0
+msgid "All appraisal plan month intervals must be positive integers."
+msgstr "Tüm değerlendirme planı ay aralıkları pozitif tam sayı olmalıdır."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "An open appraisal already exists for this employee with the same appraiser set."
+msgstr "Bu çalışan için aynı değerlendirici kümesiyle zaten açık bir değerlendirme var."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_extensions.py:0
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__appraisal_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Appraisal"
+msgstr "Değerlendirme"
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_analysis
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_analysis
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_graph
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_pivot
+msgid "Appraisal Analysis"
+msgstr "Değerlendirme Analizi"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_campaign_wizard_form
+msgid "Appraisal Campaign"
+msgstr "Değerlendirme Kampanyası"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__employee_appraisal_count
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__appraisal_count
+msgid "Appraisal Count"
+msgstr "Değerlendirme Sayısı"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_widgets.js:0
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__date_close
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__appraisal_date
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_campaign_wizard_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Appraisal Date"
+msgstr "Değerlendirme Tarihi"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_appraisal_note
+msgid "Appraisal Evaluation Scale"
+msgstr "Değerlendirme Ölçeği"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_appraisal_template
+msgid "Appraisal Feedback Template"
+msgstr "Değerlendirme Geri Bildirim Şablonu"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_appraisal_goal
+msgid "Appraisal Goal"
+msgstr "Değerlendirme Hedefi"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_appraisal_goal_tag
+msgid "Appraisal Goal Tag"
+msgstr "Değerlendirme Hedef Etiketi"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Appraisal Meeting: %s"
+msgstr "Değerlendirme Toplantısı: %s"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__is_last_appraisal_late
+msgid "Appraisal Overdue"
+msgstr "Değerlendirme Gecikmiş"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_department__appraisal_properties_definition
+msgid "Appraisal Properties"
+msgstr "Değerlendirme Özellikleri"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/wizard/request_appraisal.py:0
+#: model:mail.template,subject:hr_appraisal.mail_template_appraisal_reminder
+msgid "Appraisal Reminder"
+msgstr "Değerlendirme Hatırlatması"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_request_appraisal_form
+msgid "Appraisal Request"
+msgstr "Değerlendirme Talebi"
+
+#. module: hr_appraisal
+#: model:mail.template,subject:hr_appraisal.mail_template_appraisal_employee_request
+msgid "Appraisal Request from {{ object.employee_id.name }}"
+msgstr "{{ object.employee_id.name }} adlı çalışandan değerlendirme talebi"
+
+#. module: hr_appraisal
+#: model:mail.activity.type,name:hr_appraisal.mail_activity_type_appraisal_review
+msgid "Appraisal Review"
+msgstr "Değerlendirme İncelemesi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__appraisal_template_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
+msgid "Appraisal Template"
+msgstr "Değerlendirme Şablonu"
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_template
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_department__appraisal_template_ids
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_templates
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_list
+msgid "Appraisal Templates"
+msgstr "Değerlendirme Şablonları"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Appraisal completed."
+msgstr "Değerlendirme tamamlandı."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Appraisal confirmed."
+msgstr "Değerlendirme onaylandı."
+
+#. module: hr_appraisal
+#: model:ir.model.constraint,message:hr_appraisal.constraint_res_company_check_positive_appraisal_durations
+msgid "Appraisal plan month intervals must all be greater than zero."
+msgstr "Değerlendirme planı ay aralıklarının tümü sıfırdan büyük olmalıdır."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_department_kanban_inherit_appraisal
+msgid "Appraisal(s)"
+msgstr "Değerlendirme(ler)"
+
+#. module: hr_appraisal
+#: model:mail.template,name:hr_appraisal.mail_template_appraisal_confirmation
+msgid "Appraisal: Confirmation Notice"
+msgstr "Değerlendirme: Onay Bildirimi"
+
+#. module: hr_appraisal
+#: model:mail.template,name:hr_appraisal.mail_template_appraisal_employee_request
+msgid "Appraisal: Employee Request"
+msgstr "Değerlendirme: Çalışan Talebi"
+
+#. module: hr_appraisal
+#: model:mail.template,name:hr_appraisal.mail_template_appraisal_reminder
+msgid "Appraisal: Manager Reminder"
+msgstr "Değerlendirme: Yönetici Hatırlatması"
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__appraisal_ids
+#: model:ir.module.module,shortdesc:base.module_hr_appraisal
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_main
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_root
+#: model:res.groups.privilege,name:hr_appraisal.res_groups_privilege_appraisals
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_employee_form_inherit_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_activity
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_calendar
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_gantt
+msgid "Appraisals"
+msgstr "Değerlendirmeler"
+
+#. module: hr_appraisal
+#: model:ir.module.module,description:base.module_hr_appraisal
+msgid ""
+"Appraisals\n"
+"==========\n"
+"\n"
+"Clean-room AGPL-3 Employee Appraisals application for Odoo 20 Community.\n"
+"\n"
+"Features\n"
+"--------\n"
+"\n"
+"- **Three-stage review lifecycle:** `Draft`, `Ongoing`, and `Done` with Kanban,\n"
+"  List, Department-grouped Gantt, Calendar, Activity, Graph, and Pivot views.\n"
+"- **Confidential split feedback:** Side-by-side Employee's Feedback and Manager's\n"
+"  Feedback rich HTML panes with blurred pre-publication privacy overlays,\n"
+"  publish toggles, forced-publication audit logging, expand-to-modal editing,\n"
+"  and manager-only Final Rating and Private Note tabs.\n"
+"- **Goals & hierarchical template library:** Five-step progress pills\n"
+"  (`0%` to `100%`), color tags, multi-employee ownership, draggable org-chart\n"
+"  Goal Template Hierarchy view, Open Library picker instantiating full nested\n"
+"  goal trees, sibling completion pie-chart smart button, and recursive deletion.\n"
+"- **Bulk campaigns & automated plans:** Launch Campaign wizard with live\n"
+"  managerless/duplicate warnings, configurable company recurrence intervals,\n"
+"  daily scheduled appraisal plan job, Employee profile smart buttons,\n"
+"  Department Kanban pending counts, and departure cleanup.\n"
+"- **Wave R1 (batch 044) delta:** appraisers are locked to Draft appraisals\n"
+"  (server validation on non-draft appraiser writes, bypass context for the\n"
+"  departure cleanup, read-only form field outside Draft); an explicitly listed\n"
+"  appraiser outside the hierarchy manages the appraisal and the appraisee is\n"
+"  never a manager of their own; non-officers create or move appraisals only\n"
+"  for themselves or their reporting subtree and a self-created draft does not\n"
+"  replace the employee's last-appraisal pointer; `Mark as Done` stamps the\n"
+"  close date of appraisals closed now; duplicate warnings compare exact\n"
+"  appraiser sets; archiving an ongoing appraisal frees the employee's\n"
+"  next-appraisal date; the employee **Goals** smart button counts incomplete\n"
+"  leaf goals; **Save as template** is gated to Appraisal Officers in the\n"
+"  client menu; the **Send by email** composer posts the typed subject and\n"
+"  body without re-rendering the template; declaration cleanup tolerates\n"
+"  uninstalled sheet models (`hr_payroll` owns the declaration helpers).\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/hr_appraisal/`:\n"
+"\n"
+"![Appraisals Kanban (Dark)](../../docs/assets/hr_appraisal/01-appraisals-kanban-dark.png)\n"
+"\n"
+"![Appraisals Kanban (Mobile)](../../docs/assets/hr_appraisal/01-appraisals-kanban.mobile.png)\n"
+"\n"
+"![Appraisals Kanban](../../docs/assets/hr_appraisal/01-appraisals-kanban.png)\n"
+"\n"
+"![Appraisal Form Split (Dark)](../../docs/assets/hr_appraisal/02-appraisal-form-split-dark.png)\n"
+"\n"
+"![Appraisal Form Split (Mobile)](../../docs/assets/hr_appraisal/02-appraisal-form-split.mobile.png)\n"
+"\n"
+"![Appraisal Form Split](../../docs/assets/hr_appraisal/02-appraisal-form-split.png)\n"
+"\n"
+"![Goals Kanban](../../docs/assets/hr_appraisal/03-goals-kanban.png)\n"
+"\n"
+"![Appraisals Reporting](../../docs/assets/hr_appraisal/04-appraisals-reporting.png)\n"
+"\n"
+"![Appraisals List (mobile)](../../docs/assets/hr_appraisal/14-appraisals-list.mobile.png)\n"
+"\n"
+"![Appraisals List](../../docs/assets/hr_appraisal/02-appraisals-list.png)\n"
+"\n"
+"![Appraisal Form Ongoing](../../docs/assets/hr_appraisal/06-appraisal-form-ongoing.png)\n"
+"\n"
+"![Appraisal Form Done](../../docs/assets/hr_appraisal/07-appraisal-form-done.png)\n"
+"\n"
+"![Appraisal Private Note](../../docs/assets/hr_appraisal/05-appraisal-private-note.png)\n"
+"\n"
+"![Appraisals List (dark)](../../docs/assets/hr_appraisal/08-appraisals-list-dark.png)\n"
+""
+msgstr ""
+"Değerlendirmeler\n"
+"================\n"
+"\n"
+"Odoo 20 Community için temiz oda AGPL-3 Çalışan Değerlendirmeleri uygulaması.\n"
+"\n"
+"Özellikler\n"
+"----------\n"
+"\n"
+"- **Üç aşamalı inceleme yaşam döngüsü:** Kanban, Liste,\n"
+"  Departmana göre gruplanmış Gantt, Takvim, Aktivite, Grafik ve Pivot görünümleriyle `Taslak`, `Devam Ediyor` ve `Yapıldı`.\n"
+"- **Gizli ayrık geri bildirim:** Yan yana Çalışanın Geri Bildirimi ve Yöneticinin\n"
+"  Geri Bildirimi zengin HTML bölmeleri, yayın öncesi bulanık gizlilik katmanları,\n"
+"  yayınlama anahtarları, zorunlu yayınlama denetim günlüğü, modal düzenlemeye genişletme\n"
+"  ve yalnızca yöneticiye özel Nihai Değerlendirme ve Özel Not sekmeleri.\n"
+"- **Hedefler ve hiyerarşik şablon kitaplığı:** beş adımlı ilerleme hapları\n"
+"  (`0%` ile `100%` arası), renk etiketleri, çoklu çalışan sahipliği, sürüklenebilir organizasyon şeması\n"
+"  Hedef Şablonu Hiyerarşisi görünümü, iç içe hedef ağaçlarını oluşturan Kitaplığı Aç seçicisi,\n"
+"  kardeş tamamlanma pasta grafiği akıllı düğmesi ve özyinelemeli silme.\n"
+"- **Toplu kampanyalar ve otomatik planlar:** canlı yöneticisiz/kopya uyarılarıyla\n"
+"  Kampanya Başlat sihirbazı, yapılandırılabilir firma yineleme aralıkları,\n"
+"  günlük zamanlanmış değerlendirme planı görevi, Çalışan profili akıllı düğmeleri,\n"
+"  Departman Kanban bekleyen sayıları ve ayrılış temizliği.\n"
+"- **R1 dalgası (044 yığını) farkı:** değerlendiriciler Taslak değerlendirmelere kilitlidir\n"
+"  (taslak dışı değerlendirici yazmalarında sunucu doğrulaması, ayrılış temizliği için\n"
+"  atlama bağlamı, Taslak dışında salt okunur form alanı); hiyerarşi dışında açıkça listelenen\n"
+"  bir değerlendirici değerlendirmeyi yönetir ve değerlendirilen kişi asla kendi\n"
+"  yöneticisi değildir; görevli olmayanlar değerlendirmeleri yalnızca kendileri\n"
+"  veya bağlı alt ağaçları için oluşturur ya da taşır ve kendi oluşturdukları taslak\n"
+"  çalışanın son değerlendirme işaretçisini değiştirmez; `Yapıldı Olarak İşaretle`\n"
+"  şimdi kapatılan değerlendirmelerin kapanış tarihini damgalar; kopya uyarıları tam\n"
+"  değerlendirici kümelerini karşılaştırır; devam eden bir değerlendirmeyi arşivlemek çalışanın\n"
+"  sonraki değerlendirme tarihini serbest bırakır; çalışanın **Hedefler** akıllı düğmesi tamamlanmamış\n"
+"  yaprak hedefleri sayar; **Şablon olarak kaydet** istemci menüsünde Değerlendirme Görevlileriyle\n"
+"  sınırlıdır; **E-posta ile gönder** düzenleyicisi şablonu yeniden işlemeden yazılan konu ve\n"
+"  gövdeyi gönderir; bildirim temizliği kurulu olmayan bordro modellerine\n"
+"  tolerans gösterir (`hr_payroll` bildirim yardımcılarına sahiptir).\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community (`1600x900` masaüstü açık/koyu, `390x844` mobil) üzerinde `docs/assets/hr_appraisal/` altında yakalandı:\n"
+"\n"
+"![Değerlendirmeler Kanban (Koyu)](../../docs/assets/hr_appraisal/01-appraisals-kanban-dark.png)\n"
+"\n"
+"![Değerlendirmeler Kanban (Mobil)](../../docs/assets/hr_appraisal/01-appraisals-kanban.mobile.png)\n"
+"\n"
+"![Değerlendirmeler Kanban](../../docs/assets/hr_appraisal/01-appraisals-kanban.png)\n"
+"\n"
+"![Değerlendirme Formu Bölünmüş (Koyu)](../../docs/assets/hr_appraisal/02-appraisal-form-split-dark.png)\n"
+"\n"
+"![Değerlendirme Formu Bölünmüş (Mobil)](../../docs/assets/hr_appraisal/02-appraisal-form-split.mobile.png)\n"
+"\n"
+"![Değerlendirme Formu Bölünmüş](../../docs/assets/hr_appraisal/02-appraisal-form-split.png)\n"
+"\n"
+"![Hedefler Kanban](../../docs/assets/hr_appraisal/03-goals-kanban.png)\n"
+"\n"
+"![Değerlendirmeler Raporlama](../../docs/assets/hr_appraisal/04-appraisals-reporting.png)\n"
+"\n"
+"![Değerlendirmeler Listesi (mobil)](../../docs/assets/hr_appraisal/14-appraisals-list.mobile.png)\n"
+"\n"
+"![Değerlendirmeler Listesi](../../docs/assets/hr_appraisal/02-appraisals-list.png)\n"
+"\n"
+"![Değerlendirme Formu Devam Ediyor](../../docs/assets/hr_appraisal/06-appraisal-form-ongoing.png)\n"
+"\n"
+"![Değerlendirme Formu Yapıldı](../../docs/assets/hr_appraisal/07-appraisal-form-done.png)\n"
+"\n"
+"![Değerlendirme Özel Not](../../docs/assets/hr_appraisal/05-appraisal-private-note.png)\n"
+"\n"
+"![Değerlendirmeler Listesi (koyu)](../../docs/assets/hr_appraisal/08-appraisals-list-dark.png)\n"
+""
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_company__appraisal_plan
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__appraisal_plan
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+msgid "Appraisals Automation"
+msgstr "Değerlendirme Otomasyonu"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+msgid "Appraisals Plans"
+msgstr "Değerlendirme Planları"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_department__appraisals_to_process_count
+msgid "Appraisals to Process"
+msgstr "İşlenecek Değerlendirmeler"
+
+#. module: hr_appraisal
+#: model:ir.actions.server,name:hr_appraisal.ir_cron_scheduler_appraisal_ir_actions_server
+msgid "Appraisals: Run Automated Employee Appraisal Plans"
+msgstr "Değerlendirmeler: Otomatik Çalışan Değerlendirme Planlarını Çalıştır"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_widgets.js:0
+msgid "Appraiser Chat Avatars"
+msgstr "Değerlendirici Sohbet Avatarları"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__manager_ids
+msgid "Appraisers"
+msgstr "Değerlendiriciler"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Appraisers can only be changed on Draft appraisals: %s."
+msgstr "Değerlendiriciler yalnızca Taslak değerlendirmelerde değiştirilebilir: %s."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_library_list
+msgid "Assign"
+msgstr "Ata"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_campaign_wizard__manager
+msgid "Assign each employee's direct manager automatically or pick custom appraisers."
+msgstr "Her çalışanın doğrudan yöneticisini otomatik atayın veya özel değerlendiriciler seçin."
+
+#. module: hr_appraisal
+#: model_terms:ir.actions.act_window,help:hr_appraisal.action_hr_appraisal_goal
+msgid "Assign objectives directly or launch a structured tree from the Goal Library."
+msgstr "Hedefleri doğrudan atayın veya Hedef Kitaplığından yapılandırılmış bir ağaç başlatın."
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_views.js:0
+msgid "At least one selected goal has sub-goals. Delete all selected goals along with their sub-goals?"
+msgstr "Seçilen en az bir hedefin alt hedefleri var. Seçilen tüm hedefler alt hedefleriyle birlikte silinsin mi?"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_attachment_count
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__author_id
+msgid "Author"
+msgstr "Yazar"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__avatar_1920
+msgid "Avatar"
+msgstr "Avatar"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__avatar_128
+msgid "Avatar 128"
+msgstr "Avatar 128"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__body_has_template_value
+msgid "Body content is the same as the template"
+msgstr "Gövde içeriği şablonla aynı"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_kanban
+msgid "Both feedback sections shared"
+msgstr "Her iki geri bildirim bölümü paylaşıldı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__has_edit_right
+msgid "Can Edit"
+msgstr "Düzenleyebilir"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__can_edit_body
+msgid "Can Edit Body"
+msgstr "Gövdeyi Düzenleyebilir"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__can_see_employee_publish
+msgid "Can Manage Employee Feedback"
+msgstr "Çalışan Geri Bildirimini Yönetebilir"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__can_see_manager_publish
+msgid "Can Manage Manager Feedback"
+msgstr "Yönetici Geri Bildirimini Yönetebilir"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__can_request_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__can_request_appraisal
+msgid "Can Request Appraisal"
+msgstr "Değerlendirme Talep Edebilir"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_views.js:0
+#: code:addons/hr_appraisal/static/src/js/appraisal_widgets.js:0
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal_goal.py:0
+msgid "Cannot duplicate both a parent goal and its sub-goal at once. Duplicating the parent goal copies its sub-goals automatically."
+msgstr "Bir üst hedefle alt hedefi aynı anda kopyalanamaz. Üst hedefi kopyalamak alt hedeflerini otomatik olarak kopyalar."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_feedback_popup
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Close"
+msgstr "Kapat"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+msgid "Collect optional colleague survey responses alongside performance reviews."
+msgstr "Performans değerlendirmeleriyle birlikte isteğe bağlı meslektaş anketi yanıtları toplayın."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal_tag__color
+msgid "Color"
+msgstr "Renk"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_res_company
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__company_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__company_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__company_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__company_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__company_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/res_company.py:0
+msgid "Complete %s-month appraisal feedback for %s"
+msgstr "%s için %s aylık değerlendirme geri bildirimini tamamlayın"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Complete self-evaluation"
+msgstr "Öz değerlendirmeyi tamamla"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/res_company.py:0
+msgid "Complete your %s-month performance self-evaluation"
+msgstr "%s aylık performans öz değerlendirmenizi tamamlayın"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Complete your manager review before"
+msgstr "Yönetici incelemenizi şu tarihten önce tamamlayın:"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__number_of_completed_sibling_goals
+msgid "Completed Sibling Goals"
+msgstr "Tamamlanan Kardeş Hedefler"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Completed appraisals are locked. Reopen the appraisal before editing."
+msgstr "Tamamlanan değerlendirmeler kilitlidir. Düzenlemeden önce değerlendirmeyi yeniden açın."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+msgid "Compute upcoming review dates automatically from each employee's history."
+msgstr "Yaklaşan inceleme tarihlerini her çalışanın geçmişinden otomatik hesaplayın."
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: hr_appraisal
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_configuration
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: hr_appraisal
+#: model:res.groups,comment:hr_appraisal.group_hr_appraisal_manager
+msgid "Configure evaluation scales, goal tags, appraisal reporting, activity plans, and override campaign appraisers."
+msgstr "Değerlendirme ölçeklerini, hedef etiketlerini, değerlendirme raporlamasını, aktivite planlarını yapılandırın ve kampanya değerlendiricilerini geçersiz kılın."
+
+#. module: hr_appraisal
+#: model:ir.actions.server,name:hr_appraisal.action_server_appraisal_confirm
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_company__appraisal_confirm_mail_template
+msgid "Confirmation Email Template"
+msgstr "Onay E-posta Şablonu"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_kanban
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Confirmed"
+msgstr "Onaylandı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__body
+msgid "Contents"
+msgstr "İçindekiler"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_form_appraisal
+msgid "Create confirmed ongoing reviews automatically when an employee's next date arrives."
+msgstr "Bir çalışanın sonraki tarihi geldiğinde onaylanmış devam eden incelemeleri otomatik oluşturun."
+
+#. module: hr_appraisal
+#: model_terms:ir.actions.act_window,help:hr_appraisal.action_hr_appraisal_goal
+msgid "Create your first employee goal"
+msgstr "İlk çalışan hedefinizi oluşturun"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal_tag__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__create_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__create_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__create_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal_tag__create_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__create_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__create_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Creation Date"
+msgstr "Oluşturma Tarihi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__manager_ids
+msgid "Custom Appraisers"
+msgstr "Özel Değerlendiriciler"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__deadline
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+msgid "Deadline"
+msgstr "Son Tarih"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_views.js:0
+msgid "Delete Goal and Sub-goals"
+msgstr "Hedefi ve Alt Hedefleri Sil"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_views.js:0
+msgid "Delete Goals with Sub-goals"
+msgstr "Alt Hedefli Hedefleri Sil"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_views.js:0
+msgid "Delete with children"
+msgstr "Alt hedeflerle birlikte sil"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_department
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__department_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_calendar
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_graph
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_employee_public_selection_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_employee_selection_list
+msgid "Department"
+msgstr "Departman"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__department_ids
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__department_ids
+msgid "Departments"
+msgstr "Departmanlar"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+msgid "Describe expected outcomes and verification criteria..."
+msgstr "Beklenen sonuçları ve doğrulama ölçütlerini açıklayın..."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__description
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_list
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_campaign_wizard_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_request_appraisal_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal_tag__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_department__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_departure__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_mail_template__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_company__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_users__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_appraisal
+#: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_appraisal__state__3_done
+#: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_employee_public__last_appraisal_state__3_done
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_kanban
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_kanban
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_appraisal__state__1_new
+#: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_employee_public__last_appraisal_state__1_new
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__duplicate_appraisal_id
+msgid "Duplicate Appraisal"
+msgstr "Değerlendirmeyi Kopyala"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__employee_autocomplete_ids
+msgid "Eligible Employees"
+msgstr "Uygun Çalışanlar"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_mail_template
+msgid "Email Template"
+msgstr "E-posta Şablonu"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Emails sent"
+msgstr "Gönderilen e-postalar"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_employee
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__employee_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__employee_ids
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__employee_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_kanban
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_employee_public_selection_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_employee_selection_list
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_appraisal
+msgid "Employee Appraisal"
+msgstr "Çalışan Değerlendirmesi"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_employee_departure
+msgid "Employee Departure"
+msgstr "Çalışan Ayrılışı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__appraisal_employee_feedback_template
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
+msgid "Employee Feedback"
+msgstr "Çalışan Geri Bildirimi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__show_employee_feedback_full
+msgid "Employee Private Mode"
+msgstr "Çalışan Özel Modu"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__employee_feedback_template
+msgid "Employee Template Preview"
+msgstr "Çalışan Şablonu Önizlemesi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__employee_user_id
+msgid "Employee User"
+msgstr "Çalışan Kullanıcısı"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Employee to review"
+msgstr "İncelenecek çalışan"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__accessible_employee_feedback
+msgid "Employee's Feedback"
+msgstr "Çalışanın Geri Bildirimi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_appraisal_campaign_wizard__manager__employee_manager
+msgid "Employee's Manager"
+msgstr "Çalışanın Yöneticisi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__employee_ids
+msgid "Employees"
+msgstr "Çalışanlar"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_extensions.py:0
+msgid "Employees assigned as managers on appraisal goals cannot be deleted. Please archive the employee instead."
+msgstr "Değerlendirme hedeflerinde yönetici olarak atanmış çalışanlar silinemez. Lütfen çalışanı bunun yerine arşivleyin."
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_note
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_company__assessment_note_ids
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__assessment_note_ids
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_notes
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_note_list
+msgid "Evaluation Scale"
+msgstr "Değerlendirme Ölçeği"
+
+#. module: hr_appraisal
+#: model:hr.appraisal.note,name:hr_appraisal.appraisal_note_tier_3
+msgid "Exceeds expectations"
+msgstr "Beklentileri Aşıyor"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Expand editor"
+msgstr "Düzenleyiciyi genişlet"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__usual_duration_month
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_library_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_list
+msgid "Expected Time (Months)"
+msgstr "Beklenen Süre (Ay)"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_feedback_popup
+msgid "Feedback Editor"
+msgstr "Geri Bildirim Düzenleyicisi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__assessment_note
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_graph
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Final Rating"
+msgstr "Nihai Değerlendirme"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_follower_ids
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_partner_ids
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__children_progression
+msgid "Fractional Progress"
+msgstr "Kesirli İlerleme"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Future Activities"
+msgstr "Gelecek Aktiviteler"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/xml/appraisal_views.xml:0
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_form
+msgid "Generate Goals"
+msgstr "Hedefler Oluştur"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_views.js:0
+msgid "Generated %s goal(s) from the selected template."
+msgstr "Seçilen şablondan %s hedef oluşturuldu."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__name
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_list
+msgid "Goal"
+msgstr "Hedef"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__goals_count
+msgid "Goal Count"
+msgstr "Hedef Sayısı"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_widgets.js:0
+msgid "Goal Group"
+msgstr "Hedef Grubu"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_widgets.js:0
+msgid "Goal Sibling Pie"
+msgstr "Kardeş Hedef Pasta Grafiği"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_tag_list
+msgid "Goal Tags"
+msgstr "Hedef Etiketleri"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal_goal.py:0
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_library_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_list
+msgid "Goal Template"
+msgstr "Hedef Şablonu"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal_goal.py:0
+msgid "Goal Templates"
+msgstr "Hedef Şablonları"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+msgid "Goal or Employee"
+msgstr "Hedef veya Çalışan"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_form
+msgid "Goal template title..."
+msgstr "Hedef şablonu başlığı..."
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_goal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__goals_ids
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_config_goals
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_goals
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_employee_form_inherit_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Goals"
+msgstr "Hedefler"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_graph
+msgid "Goals Overview"
+msgstr "Hedeflere Genel Bakış"
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_goal_template
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_list
+msgid "Goals Template"
+msgstr "Hedef Şablonu"
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_goal_library_modal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_library_list
+msgid "Goals Template Library"
+msgstr "Hedef Şablonu Kitaplığı"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal_goal.py:0
+msgid "Goals cannot form a circular hierarchy."
+msgstr "Hedefler döngüsel bir hiyerarşi oluşturamaz."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__has_message
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "Highlight a concrete contribution that showcased the employee's strengths."
+msgstr "Çalışanın güçlü yanlarını sergileyen somut bir katkıyı vurgulayın."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal_tag__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_department__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_departure__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_mail_template__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_company__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__id
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_exception_icon
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__activity_exception_icon
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösterecek simge."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__message_needaction
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__message_has_error
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__message_has_sms_error
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__message_has_error
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__image_1920
+msgid "Image"
+msgstr "Görsel"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__image_128
+msgid "Image 128"
+msgstr "Görsel 128"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__is_mail_template_editor
+msgid "Is Editor"
+msgstr "Düzenleyici"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_is_follower
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__is_manager
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__is_manager
+msgid "Is Manager"
+msgstr "Yönetici"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Job"
+msgstr "İş"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__job_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__job_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_employee_selection_list
+msgid "Job Position"
+msgstr "İş Pozisyonu"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_employee_public_selection_list
+msgid "Job Title"
+msgstr "İş Unvanı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__lang
+msgid "Language"
+msgstr "Dil"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Last 365 days"
+msgstr "Son 365 gün"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__last_appraisal_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__last_appraisal_id
+msgid "Last Appraisal"
+msgstr "Son Değerlendirme"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__last_appraisal_date
+msgid "Last Appraisal Date"
+msgstr "Son Değerlendirme Tarihi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__last_appraisal_state
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__last_appraisal_state
+msgid "Last Appraisal State"
+msgstr "Son Değerlendirme Durumu"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal_tag__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__write_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__write_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__write_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal_tag__write_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__write_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__write_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Late"
+msgstr "Gecikmiş"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Late Activities"
+msgstr "Geciken Aktiviteler"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__last_appraisal_id
+msgid "Latest Appraisal"
+msgstr "En Son Değerlendirme"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_appraisal_campaign_wizard
+msgid "Launch Appraisal Campaign"
+msgstr "Değerlendirme Kampanyası Başlat"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/xml/appraisal_views.xml:0
+#: model:ir.actions.server,name:hr_appraisal.action_employee_launch_campaign
+msgid "Launch Campaign"
+msgstr "Kampanya Başlat"
+
+#. module: hr_appraisal
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_goal_library
+msgid "Library"
+msgstr "Kitaplık"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__template_id
+msgid "Mail Template"
+msgstr "E-posta Şablonu"
+
+#. module: hr_appraisal
+#: model:ir.module.module,summary:base.module_hr_appraisal
+msgid "Manage employee performance appraisals, split feedback, goals, and automated review cycles"
+msgstr "Çalışan performans değerlendirmelerini, ayrı geri bildirimleri, hedefleri ve otomatik inceleme döngülerini yönetin"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__manager
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__manager_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+msgid "Manager"
+msgstr "Yönetici"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__appraisal_manager_feedback_template
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
+msgid "Manager Feedback"
+msgstr "Yönetici Geri Bildirimi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__show_manager_feedback_full
+msgid "Manager Private Mode"
+msgstr "Yönetici Özel Modu"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__manager_feedback_template
+msgid "Manager Template Preview"
+msgstr "Yönetici Şablonu Önizlemesi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__parent_user_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__parent_user_id
+msgid "Manager User"
+msgstr "Yönetici Kullanıcısı"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__accessible_manager_feedback
+msgid "Manager's Feedback"
+msgstr "Yöneticinin Geri Bildirimi"
+
+#. module: hr_appraisal
+#: model:ir.actions.server,name:hr_appraisal.action_server_appraisal_done
+#: model:ir.actions.server,name:hr_appraisal.action_server_goal_mark_done
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+msgid "Mark as Done"
+msgstr "Yapıldı Olarak İşaretle"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__activity_type_icon
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, örn. checklist"
+
+#. module: hr_appraisal
+#: model:hr.appraisal.note,name:hr_appraisal.appraisal_note_tier_2
+msgid "Meets expectations"
+msgstr "Beklentileri Karşılıyor"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_has_error
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_ids
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_form
+msgid "Months"
+msgstr "Ay"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_company__duration_first_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__duration_first_appraisal
+msgid "Months After First Appraisal"
+msgstr "İlk Değerlendirmeden Sonraki Aylar"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_company__duration_after_recruitment
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__duration_after_recruitment
+msgid "Months After Recruitment"
+msgstr "İşe Alımdan Sonraki Aylar"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__my_activity_date_deadline
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "My Appraisals"
+msgstr "Değerlendirmelerim"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+msgid "My Goals"
+msgstr "Hedeflerim"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+msgid "My Team"
+msgstr "Ekibim"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "My team"
+msgstr "Ekibim"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_list
+msgid "Name"
+msgstr "Adı"
+
+#. module: hr_appraisal
+#: model:hr.appraisal.note,name:hr_appraisal.appraisal_note_tier_1
+msgid "Needs improvement"
+msgstr "Geliştirmeye Açık"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "Next 6-month action plan and agreed checkpoints"
+msgstr "Sonraki 6 aylık eylem planı ve üzerinde anlaşılan kontrol noktaları"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_calendar_event_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_date_deadline
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_summary
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_type_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__next_appraisal_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__next_appraisal_date
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__next_appraisal_date
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_list
+msgid "Next Appraisal Date"
+msgstr "Sonraki Değerlendirme Tarihi"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_extensions.py:0
+msgid "Next Appraisal Date cannot be earlier than today."
+msgstr "Sonraki Değerlendirme Tarihi bugünden önce olamaz."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Next automatic appraisal is scheduled for %s."
+msgstr "Sonraki otomatik değerlendirme %s için planlandı."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_employee__next_appraisal_date
+msgid "Next scheduled review date. Remains empty while an open appraisal is in progress."
+msgstr "Sonraki planlanmış inceleme tarihi. Açık bir değerlendirme sürerken boş kalır."
+
+#. module: hr_appraisal
+#: model:res.groups.privilege,placeholder:hr_appraisal.res_groups_privilege_appraisals
+msgid "No"
+msgstr "Hayır"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "No draft appraisals"
+msgstr "Taslak değerlendirme yok"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_needaction_counter
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_has_error_counter
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__message_needaction_counter
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__message_has_error_counter
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: hr_appraisal
+#: model:res.groups,name:hr_appraisal.group_hr_appraisal_user
+msgid "Officer: Access all appraisals"
+msgstr "Görevli: Tüm değerlendirmelere eriş"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "On demand"
+msgstr "İsteğe bağlı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_appraisal__state__2_pending
+#: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_employee_public__last_appraisal_state__2_pending
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_employee_form_inherit_appraisal
+msgid "Ongoing"
+msgstr "Devam Ediyor"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__last_ongoing_appraisal_date
+msgid "Ongoing Appraisal Date"
+msgstr "Devam Eden Değerlendirme Tarihi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__ongoing_appraisal_count
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__ongoing_appraisal_count
+msgid "Ongoing Appraisals"
+msgstr "Devam Eden Değerlendirmeler"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Only Draft appraisals can be deleted. Reset ongoing appraisals first."
+msgstr "Yalnızca Taslak değerlendirmeler silinebilir. Önce devam eden değerlendirmeleri sıfırlayın."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Only an assigned appraiser or appraisal officer can change the review stage."
+msgstr "İnceleme aşamasını yalnızca atanmış bir değerlendirici veya değerlendirme görevlisi değiştirebilir."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Only appraisals in Draft stage can be confirmed."
+msgstr "Yalnızca Taslak aşamasındaki değerlendirmeler onaylanabilir."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Only assigned appraisers or appraisal officers may change: %s."
+msgstr "Yalnızca atanmış değerlendiriciler veya değerlendirme görevlileri değiştirebilir: %s."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Only assigned appraisers or appraisal officers may set: %s."
+msgstr "Yalnızca atanmış değerlendiriciler veya değerlendirme görevlileri ayarlayabilir: %s."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__uncomplete_goals_count
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__uncomplete_goals_count
+msgid "Open Goals"
+msgstr "Hedefleri Aç"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/xml/appraisal_views.xml:0
+msgid "Open Library"
+msgstr "Kitaplığı Aç"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_res_config_settings__module_hr_appraisal_survey
+msgid "Optional peer survey integration (not included in core Appraisals)."
+msgstr "İsteğe bağlı meslektaş anket entegrasyonu (temel Değerlendirmelerde yer almaz)."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_request_appraisal__lang
+msgid "Optional translation language (ISO code) to select when sending out an email. If not set, the main partner's language will be used. This should usually be a placeholder expression that provides the appropriate language, e.g. {{ object.partner_id.lang }}."
+msgstr "E-posta gönderirken seçilecek isteğe bağlı çeviri dili (ISO kodu). Ayarlanmazsa ana ortağın dili kullanılır. Bu genellikle uygun dili sağlayan bir yer tutucu ifade olmalıdır, örn. {{ object.partner_id.lang }}."
+
+#. module: hr_appraisal
+#: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_appraisal_campaign_wizard__manager__person
+msgid "Other"
+msgstr "Diğer"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__assessment_note
+msgid "Overall performance rating assigned by the appraiser; hidden from the appraisee."
+msgstr "Değerlendirici tarafından atanan genel performans puanı; değerlendirilen kişiden gizlenir."
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_widgets.js:0
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__parent_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_list
+msgid "Parent Goal"
+msgstr "Üst Hedef"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__parent_path
+msgid "Parent Path"
+msgstr "Üst Yol"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Partially confirmed"
+msgstr "Kısmen onaylandı"
+
+#. module: hr_appraisal
+#: model:mail.template,subject:hr_appraisal.mail_template_appraisal_confirmation
+msgid "Performance appraisal confirmed for {{ object.employee_id.name }}"
+msgstr "{{ object.employee_id.name }} için performans değerlendirmesi onaylandı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__appraisal_plan_posted
+msgid "Plan Logged"
+msgstr "Plan Kaydedildi"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Prepare appraisal feedback for %s"
+msgstr "%s için değerlendirme geri bildirimini hazırlayın"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Prepare your self-evaluation ahead of"
+msgstr "Şu tarihten önce öz değerlendirmenizi hazırlayın:"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/xml/appraisal_views.xml:0
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__note
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Private Note"
+msgstr "Özel Not"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__progression
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_graph
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_list
+msgid "Progress"
+msgstr "İlerleme"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__progression_display
+msgid "Progress Label"
+msgstr "İlerleme Etiketi"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_kanban
+msgid "Progress:"
+msgstr "İlerleme:"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__appraisal_properties
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Properties"
+msgstr "Özellikler"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Herkese Açık Çalışan"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_widgets.js:0
+msgid "Publish"
+msgstr "Yayınla"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_widgets.js:0
+msgid "Publish Employee Feedback"
+msgstr "Çalışan Geri Bildirimini Yayınla"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__name
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_note_list
+msgid "Rating"
+msgstr "Puan"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__recipient_ids
+msgid "Recipients"
+msgstr "Alıcılar"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Record confidential notes visible only to appraisers and HR officers..."
+msgstr "Yalnızca değerlendiricilere ve İK görevlilerine görünür gizli notlar kaydedin..."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_company__duration_next_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__duration_next_appraisal
+msgid "Recurring Appraisal Interval (Months)"
+msgstr "Yinelenen Değerlendirme Aralığı (Ay)"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__related_partner_id
+msgid "Related Partner"
+msgstr "İlgili Cari"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__employee_user_id
+#: model:ir.model.fields,help:hr_appraisal.field_hr_employee__parent_user_id
+msgid "Related user name for the resource to manage its access."
+msgstr "Erişimini yönetmek için kaynağın ilgili kullanıcı adı."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__render_model
+msgid "Rendering Model"
+msgstr "İşleme Modeli"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Reopen"
+msgstr "Yeniden Aç"
+
+#. module: hr_appraisal
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_reporting
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_extensions.py:0
+msgid "Required appraisal notification templates cannot be deleted: %s."
+msgstr "Zorunlu değerlendirme bildirim şablonları silinemez: %s."
+
+#. module: hr_appraisal
+#: model:ir.actions.server,name:hr_appraisal.action_server_appraisal_reset
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Reset"
+msgstr "Sıfırla"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Resetting this appraisal to Draft will clear the final rating and restore default template content. Continue?"
+msgstr "Bu değerlendirmeyi Taslağa sıfırlamak nihai puanı temizler ve varsayılan şablon içeriğini geri yükler. Devam edilsin mi?"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_user_id
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_has_sms_error
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_feedback_popup
+msgid "Save & Close"
+msgstr "Kaydet ve Kapat"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+msgid "Save as Template"
+msgstr "Şablon Olarak Kaydet"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_views.js:0
+#: model:ir.actions.server,name:hr_appraisal.action_server_goal_save_template
+msgid "Save as template"
+msgstr "Şablon olarak kaydet"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_campaign_wizard_form
+msgid "Schedule"
+msgstr "Planla"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Schedule Meeting"
+msgstr "Toplantı Planla"
+
+#. module: hr_appraisal
+#: model_terms:ir.actions.act_window,help:hr_appraisal.action_hr_appraisal
+msgid "Schedule your first employee appraisal"
+msgstr "İlk çalışan değerlendirmenizi planlayın"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Search Appraisals"
+msgstr "Değerlendirme Ara"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+msgid "Search Goals"
+msgstr "Hedef Ara"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal_goal.py:0
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_employee_public_selection_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_employee_selection_list
+msgid "Select Employees"
+msgstr "Çalışan Seç"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_views.js:0
+msgid "Select at least one employee first."
+msgstr "Önce en az bir çalışan seçin."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Select employee..."
+msgstr "Çalışan seçin..."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_request_appraisal_form
+msgid "Select recipients..."
+msgstr "Alıcı seçin..."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__employee_autocomplete_ids
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__employee_autocomplete_ids
+msgid "Selectable Employees"
+msgstr "Seçilebilir Çalışanlar"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_request_appraisal_form
+msgid "Send"
+msgstr "Gönder"
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_request_appraisal
+msgid "Send Appraisal Email"
+msgstr "Değerlendirme E-postası Gönder"
+
+#. module: hr_appraisal
+#: model:ir.actions.server,name:hr_appraisal.action_server_appraisal_email
+msgid "Send By Email"
+msgstr "E-posta ile Gönder"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "Send by email"
+msgstr "E-posta ile gönder"
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Sent notifications for %s appraisal(s)."
+msgstr "%s değerlendirme için bildirim gönderildi."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__sequence
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_settings
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__employee_feedback_published
+msgid "Shared to Appraisers"
+msgstr "Değerlendiricilerle Paylaşıldı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__manager_feedback_published
+msgid "Shared to Employee"
+msgstr "Çalışanla Paylaşıldı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_template__description
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
+msgid "Short Name"
+msgstr "Kısa Ad"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__sibling_goals_ratio
+msgid "Sibling Completion Ratio"
+msgstr "Kardeş Tamamlanma Oranı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__number_of_sibling_goals
+msgid "Sibling Goals"
+msgstr "Kardeş Hedefler"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__template_goal_id
+msgid "Source Template"
+msgstr "Kaynak Şablon"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__state
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_calendar
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__activity_state
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktiviteler göre durum\n"
+"Gecikmiş: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecek aktiviteler."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__employee_feedback
+msgid "Stored Employee Feedback"
+msgstr "Kayıtlı Çalışan Geri Bildirimi"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__manager_feedback
+msgid "Stored Manager Feedback"
+msgstr "Kayıtlı Yönetici Geri Bildirimi"
+
+#. module: hr_appraisal
+#: model:hr.appraisal.note,name:hr_appraisal.appraisal_note_tier_4
+msgid "Strongly Exceed Expectations"
+msgstr "Beklentileri Fazlasıyla Aşıyor"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_form
+msgid "Sub-goal"
+msgstr "Alt Hedef"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__child_count
+msgid "Sub-goal Count"
+msgstr "Alt Hedef Sayısı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__child_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_form
+msgid "Sub-goals"
+msgstr "Alt Hedefler"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__subject
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_request_appraisal_form
+msgid "Subject"
+msgstr "Konu"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_tag_list
+msgid "Tag"
+msgstr "Etiket"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal_tag__name
+msgid "Tag Name"
+msgstr "Etiket Adı"
+
+#. module: hr_appraisal
+#: model:ir.actions.act_window,name:hr_appraisal.action_hr_appraisal_goal_tag
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__tag_ids
+#: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_goal_tags
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_search
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__date_close
+msgid "Target completion date for both evaluation forms and the review meeting."
+msgstr "Her iki değerlendirme formu ve inceleme toplantısı için hedef tamamlanma tarihi."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__appraisal_template_id
+msgid "Template"
+msgstr "Şablon"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
+msgid "Template name..."
+msgstr "Şablon adı..."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "The performance appraisal for %s has been finalized."
+msgstr "%s için performans değerlendirmesi sonuçlandırıldı."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal_goal.py:0
+msgid "These goals are already linked to a template: %s."
+msgstr "Bu hedefler zaten bir şablona bağlı: %s."
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_views.js:0
+msgid "This goal contains sub-goals. Delete the goal together with all descendant sub-goals?"
+msgstr "Bu hedef alt hedefler içeriyor. Hedef, tüm alt alt hedefleriyle birlikte silinsin mi?"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "To Confirm"
+msgstr "Onaylanacak"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_search
+msgid "Today Activities"
+msgstr "Bugünkü Aktiviteler"
+
+#. module: hr_appraisal
+#. odoo-javascript
+#: code:addons/hr_appraisal/static/src/js/appraisal_widgets.js:0
+msgid "Toggle with Confirmation"
+msgstr "Onay ile Aç/Kapat"
+
+#. module: hr_appraisal
+#: model_terms:ir.actions.act_window,help:hr_appraisal.action_hr_appraisal
+msgid "Track self-evaluations, manager reviews, ratings, and follow-up goals in one place."
+msgstr "Öz değerlendirmeleri, yönetici incelemelerini, puanları ve takip hedeflerini tek bir yerde izleyin."
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__activity_exception_decoration
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/wizard/request_appraisal.py:0
+msgid "Unexpected appraisal email template selected."
+msgstr "Beklenmeyen değerlendirme e-posta şablonu seçildi."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "Unpublished"
+msgstr "Yayınlanmadı"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__next_appraisal_date
+msgid "Upcoming scheduled review date calculated after this appraisal finishes."
+msgstr "Bu değerlendirme tamamlandıktan sonra hesaplanan yaklaşan planlı inceleme tarihi."
+
+#. module: hr_appraisal
+#: model:ir.model,name:hr_appraisal.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: hr_appraisal
+#: model:res.groups,comment:hr_appraisal.group_hr_appraisal_user
+msgid "View and coordinate appraisals, employee goals, templates, and review campaigns across allowed companies."
+msgstr "İzin verilen firmalarda değerlendirmeleri, çalışan hedeflerini, şablonları ve inceleme kampanyalarını görüntüleyin ve koordine edin."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
+msgid "Visible to all"
+msgstr "Herkese görünür"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__waiting_feedback
+msgid "Waiting Feedback"
+msgstr "Geri Bildirim Bekliyor"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_campaign_wizard__warning
+msgid "Warning"
+msgstr "Uyarı"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "What key outcomes am I proudest of delivering since the prior review?"
+msgstr "Önceki incelemeden bu yana teslim etmekten en gurur duyduğum temel sonuçlar nelerdir?"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "What priorities do I want to target in the near term and longer term?"
+msgstr "Yakın ve daha uzun vadede hangi öncelikleri hedeflemek istiyorum?"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "Where would extra training, tools, or coaching help me succeed?"
+msgstr "Ek eğitim, araç veya koçluk nerede başarılı olmama yardımcı olur?"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.appraisal_template_default
+msgid "Which capabilities should we strengthen during the next review cycle?"
+msgstr "Sonraki inceleme döngüsünde hangi yetkinlikleri güçlendirmeliyiz?"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "Which daily responsibilities energize me most, and which drain my focus?"
+msgstr "Günlük sorumluluklarımdan hangileri beni en çok canlandırıyor, hangileri odağımı tüketiyor?"
+
+#. module: hr_appraisal
+#: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.appraisal_template_default
+msgid "Which situation tested me the most this cycle, and how did I handle it?"
+msgstr "Bu döngüde beni en çok zorlayan durum neydi ve bununla nasıl başa çıktım?"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_template_form
+msgid "Write template guidance..."
+msgstr "Şablon rehberliği yazın..."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "You are not allowed to modify the employee's self-evaluation."
+msgstr "Çalışanın öz değerlendirmesini değiştirme izniniz yok."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "You are not allowed to modify the manager's evaluation."
+msgstr "Yöneticinin değerlendirmesini değiştirme izniniz yok."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "You are not authorized to change employee feedback visibility."
+msgstr "Çalışan geri bildirimi görünürlüğünü değiştirme yetkiniz yok."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "You can only create or move appraisals for yourself or your team."
+msgstr "Değerlendirmeleri yalnızca kendiniz veya ekibiniz için oluşturabilir ya da taşıyabilirsiniz."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "You cannot modify restricted review fields on your own appraisal: %s."
+msgstr "Kendi değerlendirmenizde kısıtlı inceleme alanlarını değiştiremezsiniz: %s."
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "You cannot set restricted review fields on your own appraisal: %s."
+msgstr "Kendi değerlendirmenizde kısıtlı inceleme alanlarını ayarlayamazsınız: %s."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "and arrange a one-on-one conversation to align on next steps."
+msgstr "ve sonraki adımlar üzerinde uzlaşmak için bire bir görüşme ayarlayın."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
+msgid "and switch the toggle when ready to share it with your appraisers."
+msgstr "ve değerlendiricilerinizle paylaşmaya hazır olduğunuzda anahtarı çevirin."
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_form
+msgid "e.g. Complete quarterly architecture review"
+msgstr "örn. Üç aylık mimari incelemeyi tamamla"
+
+#. module: hr_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_goal_hierarchy
+msgid "months"
+msgstr "ay"
+
