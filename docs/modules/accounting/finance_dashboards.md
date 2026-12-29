@@ -100,10 +100,11 @@ All three are `is_published = True`, have no company restriction, no
   function names, account types, pivot/list ids and referenced models/fields.
 - Tax controls are prefix-based for the Turkish uniform chart; on other charts
   they return 0 while group-based controls remain valid.
-- No browser/console smoke test (Chrome) was run for these workbooks; the JSON
-  structure and every referenced model/field/action xml id are validated by the
-  Python/HTTP tests, and the dashboards open through the existing viewer routes
-  (verified by HTTP tests).
+- Browser smoke: headless Chrome tests open Finance Overview in the dashboard
+  editor and open the Dashboards viewer, click Finance Overview in the Finance
+  section and assert the grid and scorecards render without an error dialog.
+  The JSON structure and every referenced model/field/action xml id are also
+  validated by the Python/HTTP tests.
 - The workbooks use a spreadsheet locale of en_US with English source strings and
   `i18n/tr.po` for Turkish labels.
 

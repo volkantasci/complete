@@ -18,4 +18,4 @@ dates:
 approvals:
 - 'owner: R2 program and 050b seeded finance dashboards scope approved (2026-12-29)'
 - 'implementer: module is data-only (manifest, 3 dashboard JSON workbooks, seed XML, tests, README, design doc, tr.po); no EE source or EE dashboard JSON read or copied; workbook JSON authored from CE public schema/kept distinct by own formulas, lists, pivots and labels'
-- 'tests: PASS — 12/12 complete_spreadsheet_dashboard_finance tests (fast without-demo)'
+- 'tests: PASS — 14/14 complete_spreadsheet_dashboard_finance tests (fast without-demo, incl. 2 headless Chrome smoke tests)'

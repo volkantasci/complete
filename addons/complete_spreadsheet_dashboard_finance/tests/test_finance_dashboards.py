@@ -116,11 +116,14 @@ class TestFinanceDashboardSeed(TransactionCase):
         self.assertEqual(finance.published_dashboard_ids & seeded, seeded)
         # CE seeded dashboards remain in place next to the finance ones.
         self.assertTrue(self.env.ref("spreadsheet_dashboard_account.dashboard_invoicing").exists())
-        self.assertTrue(
-            self.env.ref(
-                "spreadsheet_dashboard_stock_account.spreadsheet_dashboard_warehouse_metrics"
-            ).exists()
+        warehouse = self.env.ref(
+            "spreadsheet_dashboard_stock_account.spreadsheet_dashboard_warehouse_metrics",
+            raise_if_not_found=False,
         )
+        if self.env["ir.module.module"].search_count(
+            [("name", "=", "spreadsheet_dashboard_stock_account"), ("state", "=", "installed")]
+        ):
+            self.assertTrue(warehouse.exists())
 
     def test_visibility_for_account_groups(self):
         readonly_user = _new_test_user(self.env, "fin_dash_readonly", [FINANCE_GROUPS[0]])
@@ -502,3 +505,84 @@ class TestFinanceDashboardFormulas(AccountTestInvoicingCommon):
             ]
         )[0]
         self.assertAlmostEqual(result["balance"], 1200.0, places=2)
+
+
+@tagged("post_install", "-at_install")
+class TestFinanceDashboardBrowser(HttpCase):
+    def test_chrome_editor_and_viewer_render_finance_dashboards(self):
+        dashboard = self.env.ref(f"{MODULE}.dashboard_finance_overview")
+        js_editor = """
+        (async () => {
+            const waitFor = (fn, ms = 20000) => new Promise((resolve, reject) => {
+                const start = Date.now();
+                const tick = () => {
+                    const res = fn();
+                    if (res) return resolve(res);
+                    if (Date.now() - start > ms) return reject(new Error("Timeout"));
+                    setTimeout(tick, 150);
+                };
+                tick();
+            });
+            await waitFor(() => document.querySelector(".o-spreadsheet .o-grid"), "grid");
+            await waitFor(() => document.querySelectorAll(".o-figure").length >= 3, "scorecards");
+            const text = document.querySelector(".o_spreadsheet_navbar").textContent;
+            if (!text.includes("Finance Overview")) {
+                throw new Error("Unexpected dashboard title: " + text);
+            }
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("FIN_DASH_EDITOR_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        self.browser_js(
+            f"/odoo/action-action_edit_dashboard?spreadsheet_id={dashboard.id}",
+            js_editor,
+            login="admin",
+            ready="document.readyState === 'complete'",
+        )
+
+    def test_chrome_viewer_opens_finance_dashboard(self):
+        js_viewer = """
+        (async () => {
+            const waitFor = (fn, ms = 20000) => new Promise((resolve, reject) => {
+                const start = Date.now();
+                const tick = () => {
+                    const res = fn();
+                    if (res) return resolve(res);
+                    if (Date.now() - start > ms) return reject(new Error("Timeout"));
+                    setTimeout(tick, 150);
+                };
+                tick();
+            });
+            await waitFor(
+                () => {
+                    const sel = ".o_search_panel_section_header";
+                    const nodes = Array.from(document.querySelectorAll(sel));
+                    return nodes.find((el) => el.textContent.trim() === "Finance");
+                },
+                "Finance section"
+            );
+            const item = await waitFor(
+                () => document.querySelector(
+                    ".o_spreadsheet_dashboard_search_panel li[data-name='Finance Overview']"
+                ),
+                "Finance Overview entry"
+            );
+            item.click();
+            await waitFor(() => document.querySelector(".o-spreadsheet .o-grid"), "dashboard grid");
+            await waitFor(() => document.querySelectorAll(".o-figure").length >= 3, "scorecards");
+            const errors = Array.from(document.querySelectorAll(".o_error_dialog"));
+            if (errors.length) throw new Error("Error dialog shown: " + errors.length);
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("FIN_DASH_VIEWER_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        self.browser_js(
+            "/odoo/dashboards",
+            js_viewer,
+            login="admin",
+            ready="document.readyState === 'complete'",
+        )
