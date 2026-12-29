@@ -1,0 +1,241 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_sepa_direct_debit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.module.module,description:base.module_payment_sepa_direct_debit
+msgid ""
+"# SEPA Direct Debit Payment Provider (Complete Clean-Room Edition)\n"
+"\n"
+"Replaces the Odoo 20 Community `payment.payment_provider_sepa_direct_debit` stub with a full\n"
+"online EUR SEPA Direct Debit checkout provider restricted to SEPA-zone countries, enforcing\n"
+"Creditor Identifier and IBAN bank-journal checks before enabling Live mode. Provides a public\n"
+"`/payment/sepa_direct_debit/set_mandate` JSON-RPC endpoint, inline portal IBAN entry, saved\n"
+"formatted-IBAN payment tokens (`sdd_mandate_id`), automated confirmation emails with PDF mandate\n"
+"attachments, token auto-archival on mandate close/revoke, and bank-statement-line-triggered\n"
+"scheduled transaction confirmation. The mandate-binding checkout access token is bound to the\n"
+"payment transaction id rather than its reference.\n"
+"\n"
+"License: AGPL-3.0-only.\n"
+""
+msgstr ""
+"# SEPA Doğrudan Borçlandırma Ödeme Sağlayıcısı (Complete Temiz Oda Sürümü)\n"
+"\n"
+"Odoo 20 Community `payment.payment_provider_sepa_direct_debit` taslağını, SEPA bölgesi ülkeleriyle sınırlı, tam çevrimiçi EUR SEPA Doğrudan Borçlandırma ödeme sağlayıcısıyla değiştirir; Canlı modu etkinleştirmeden önce Alacaklı Tanımlayıcısı ve IBAN banka yevmiyesi denetimlerini zorunlu kılar. Herkese açık `/payment/sepa_direct_debit/set_mandate` JSON-RPC uç noktası, satır içi portal IBAN girişi, kayıtlı biçimlendirilmiş IBAN ödeme belirteçleri (`sdd_mandate_id`), PDF talimat ekleriyle otomatik onay e-postaları, talimat kapatma/iptal etmede belirtecin otomatik arşivlenmesi ve banka ekstresi satırıyla tetiklenen zamanlanmış işlem onayı sunar. Talimat bağlama ödeme erişim belirteci, ödeme işleminin referansına değil kimliğine bağlanır.\n"
+"\n"
+"Lisans: AGPL-3.0-only.\n"
+""
+
+#. module: payment_sepa_direct_debit
+#: model:mail.template,body_html:payment_sepa_direct_debit.mail_template_sdd_mandate_validated
+msgid ""
+"<div class=\"o_sdd_mail_validated\">\n"
+"    <p>Dear <span t-out=\"object.partner_id.name or ''\"></span>,</p>\n"
+"    <p>We have confirmed and activated your SEPA Direct Debit mandate <strong t-out=\"object.name\"></strong> for <strong t-out=\"object.company_id.name\"></strong>. Keep the attached PDF document for your accounting records.</p>\n"
+"    <p>Upcoming Euro invoices can now be settled automatically through your saved SEPA payment method.</p>\n"
+"    <p>Best regards,<br><span t-out=\"object.company_id.name\"></span></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div class=\"o_sdd_mail_validated\">\n"
+"    <p>Sayın <span t-out=\"object.partner_id.name or ''\"></span>,</p>\n"
+"    <p><strong t-out=\"object.company_id.name\"></strong> için SEPA Doğrudan Borçlandırma talimatınızı <strong t-out=\"object.name\"></strong> onayladık ve etkinleştirdik. Ekli PDF belgesini muhasebe kayıtlarınız için saklayın.</p>\n"
+"    <p>Yaklaşan Euro faturaları artık kayıtlı SEPA ödeme yönteminizle otomatik olarak ödenebilir.</p>\n"
+"    <p>Saygılarımızla,<br><span t-out=\"object.company_id.name\"></span></p>\n"
+"</div>\n"
+"        "
+
+#. module: payment_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:payment_sepa_direct_debit.inline_form
+msgid "BE43 0689 9999 9501"
+msgstr "BE43 0689 9999 9501"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model,name:payment_sepa_direct_debit.model_account_bank_statement_line
+msgid "Bank Transaction"
+msgstr "Banka İşlemi"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_payment_provider__custom_mode
+msgid "Custom Mode"
+msgstr "Özel mod"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model,name:payment_sepa_direct_debit.model_account_direct_debit_mandate
+msgid "Customer Direct Debit Mandate"
+msgstr "Müşteri Doğrudan Borçlandırma Talimatı"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_account_direct_debit_mandate__display_name
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_account_payment_method__display_name
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_payment_token__display_name
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: payment_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:payment_sepa_direct_debit.inline_form
+msgid "IBAN"
+msgstr "IBAN"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_account_direct_debit_mandate__id
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_account_payment_method__id
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_payment_token__id
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_payment_transaction__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_account_direct_debit_mandate__is_online_payment
+msgid "Initiated Online"
+msgstr "Çevrimiçi Başlatıldı"
+
+#. module: payment_sepa_direct_debit
+#. odoo-javascript
+#: code:addons/payment_sepa_direct_debit/static/src/interactions/payment_form.js:0
+msgid "Invalid IBAN provided."
+msgstr "Geçersiz IBAN sağlandı."
+
+#. module: payment_sepa_direct_debit
+#. odoo-python
+#: code:addons/payment_sepa_direct_debit/models/payment_provider.py:0
+msgid "Link a bank journal with a valid IBAN account before enabling Live mode on the SEPA Direct Debit payment provider."
+msgstr "SEPA Doğrudan Borçlandırma ödeme sağlayıcısında Canlı modu etkinleştirmeden önce geçerli bir IBAN hesabı olan bir banka yevmiyesi bağlayın."
+
+#. module: payment_sepa_direct_debit
+#: model:mail.template,subject:payment_sepa_direct_debit.mail_template_sdd_mandate_validated
+msgid "Mandate Active: {{ object.name }} (SEPA Direct Debit)"
+msgstr "Talimat Etkin: {{ object.name }} (SEPA Doğrudan Borçlandırma)"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.module.module,summary:base.module_payment_sepa_direct_debit
+msgid "Online SEPA Direct Debit checkout with inline IBAN mandates and token reuse"
+msgstr "Satır içi IBAN talimatları ve belirteç yeniden kullanımıyla çevrimiçi SEPA Doğrudan Borçlandırma ödemesi"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model,name:payment_sepa_direct_debit.model_account_payment_method
+msgid "Payment Method"
+msgstr "Ödeme Yöntemi"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model,name:payment_sepa_direct_debit.model_payment_provider
+msgid "Payment Provider"
+msgstr "Ödeme Sağlayıcı"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.module.module,shortdesc:base.module_payment_sepa_direct_debit
+msgid "Payment Provider: SEPA Direct Debit"
+msgstr "Ödeme Sağlayıcı: SEPA Doğrudan Borçlandırma"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model,name:payment_sepa_direct_debit.model_payment_token
+msgid "Payment Token"
+msgstr "Ödeme Belirteci"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model,name:payment_sepa_direct_debit.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Ödeme İşlemi"
+
+#. module: payment_sepa_direct_debit
+#. odoo-python
+#: code:addons/payment_sepa_direct_debit/models/direct_debit_mandate.py:0
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_account_direct_debit_mandate__payment_transaction_ids
+msgid "Payment Transactions"
+msgstr "Ödeme İşlemleri"
+
+#. module: payment_sepa_direct_debit
+#. odoo-javascript
+#: code:addons/payment_sepa_direct_debit/static/src/interactions/payment_form.js:0
+msgid "Payment processing failed"
+msgstr "Ödeme işleme başarısız oldu"
+
+#. module: payment_sepa_direct_debit
+#. odoo-python
+#: code:addons/payment_sepa_direct_debit/controllers/main.py:0
+msgid "Please enter a valid IBAN to authorize SEPA Direct Debit."
+msgstr "SEPA Doğrudan Borçlandırma yetkilendirmesi için geçerli bir IBAN girin."
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model.fields.selection,name:payment_sepa_direct_debit.selection__payment_provider__custom_mode__sepa_direct_debit
+#: model:payment.method,name:payment_sepa_direct_debit.payment_method_sepa_direct_debit
+msgid "SEPA Direct Debit"
+msgstr "SEPA Doğrudan Borçlandırma"
+
+#. module: payment_sepa_direct_debit
+#: model:account.payment.method,name:payment_sepa_direct_debit.account_payment_method_sepa_direct_debit
+msgid "SEPA Direct Debit (provider)"
+msgstr "SEPA Doğrudan Borçlandırma (sağlayıcı)"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_payment_token__sdd_mandate_id
+msgid "SEPA Direct Debit Mandate"
+msgstr "SEPA Doğrudan Borçlandırma Talimatı"
+
+#. module: payment_sepa_direct_debit
+#. odoo-python
+#: code:addons/payment_sepa_direct_debit/models/payment_provider.py:0
+msgid "SEPA Direct Debit is restricted to SEPA-zone countries. Remove non-SEPA entries: %(names)s."
+msgstr "SEPA Doğrudan Borçlandırma yalnızca SEPA bölgesi ülkeleriyle sınırlıdır. SEPA dışı girişleri kaldırın: %(names)s."
+
+#. module: payment_sepa_direct_debit
+#: model:ir.actions.server,name:payment_sepa_direct_debit.cron_auto_confirm_paid_sepa_txs_ir_actions_server
+msgid "SEPA Direct Debit: Confirm Paid Transactions"
+msgstr "SEPA Doğrudan Borçlandırma: Ödenen İşlemleri Onayla"
+
+#. module: payment_sepa_direct_debit
+#: model:mail.template,name:payment_sepa_direct_debit.mail_template_sdd_mandate_validated
+msgid "SEPA Direct Debit: Validation Notification"
+msgstr "SEPA Doğrudan Borçlandırma: Doğrulama Bildirimi"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_payment_transaction__mandate_id
+msgid "SEPA Mandate"
+msgstr "SEPA Talimatı"
+
+#. module: payment_sepa_direct_debit
+#. odoo-python
+#: code:addons/payment_sepa_direct_debit/models/payment_provider.py:0
+msgid "Set a valid SEPA Creditor Identifier on company '%(company)s' in Accounting Settings before turning SEPA Direct Debit Live."
+msgstr "SEPA Doğrudan Borçlandırmayı Canlıya almadan önce Muhasebe Ayarları'nda '%(company)s' firmasında geçerli bir SEPA Alacaklı Tanımlayıcısı ayarlayın."
+
+#. module: payment_sepa_direct_debit
+#. odoo-python
+#: code:addons/payment_sepa_direct_debit/models/payment_transaction.py:0
+msgid "The linked SEPA Direct Debit mandate is no longer active or has expired."
+msgstr "Bağlı SEPA Doğrudan Borçlandırma talimatı artık etkin değil veya süresi dolmuş."
+
+#. module: payment_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:payment_sepa_direct_debit.view_direct_debit_mandate_form_online
+msgid "This mandate was initiated via online checkout and has not been matched to an incoming bank transfer yet. Validate manually anyway?"
+msgstr "Bu talimat çevrimiçi ödeme yoluyla başlatıldı ve henüz gelen bir banka havalesiyle eşleştirilmedi. Yine de manuel olarak doğrulansın mı?"
+
+#. module: payment_sepa_direct_debit
+#: model:ir.model.fields,field_description:payment_sepa_direct_debit.field_account_direct_debit_mandate__payment_transaction_count
+#: model_terms:ir.ui.view,arch_db:payment_sepa_direct_debit.view_direct_debit_mandate_form_online
+msgid "Transactions"
+msgstr "İşlemler"
+
+#. module: payment_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:payment_sepa_direct_debit.view_direct_debit_mandate_form_online
+msgid "Validate"
+msgstr "Doğrula"
