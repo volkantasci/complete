@@ -1,0 +1,23 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_account_budget
+track: original
+design_doc: docs/modules/accounting/account_budget.md
+public_sources:
+- 'Owner R2 requirement 050a: analytic budget gap (analytic budget header/lines by analytic plan/account, draft/open/revise/done/cancel + revision copy, achieved from posted analytic lines, purchase committed amount and is_above_budget on PO/PO line, Budget Report list/pivot/graph and Budget menu, PO button to budget report) on existing CE analytic/purchase APIs and Complete account_reports Financial Budgets (original Complete feature, not EE parity)'
+- 'Odoo 20 Community public source: analytic models (account.analytic.plan/account, account.analytic.line, analytic.mixin analytic_distribution), purchase models (purchase.order states/date_approve, purchase.order.line price_subtotal and analytic distribution), account move line parent_state and currency conversion'
+- 'Complete account_reports public source: account.report.budget/account.report.budget.item Financial Budgets (left untouched) and account menu/menu_finance'
+- 'OCA mis_builder_budget public source: MIS budgets by KPI/GL account (left untouched)'
+implementer_sessions:
+- 4fd29303-373f-43f4-815e-90d91b487d41
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2026-12-30'
+  verified: '2026-12-30'
+approvals:
+- 'owner: R2 program and 050a analytic budget scope approved (2026-12-29)'
+- 'implementer: original module thin on CE analytic/purchase APIs; no EE source or spec package read; mis_builder_budget and account.report.budget untouched'
+- 'tests: PASS — 12/12 complete_account_budget tests on a fresh DB (make test MODULES=complete_account_budget; 0 failed, 0 errors)'
