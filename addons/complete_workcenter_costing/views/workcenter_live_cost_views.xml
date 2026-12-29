@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model='ir.ui.view' id='live_workcenter_cost_search_view'>
+        <field name='name'>mrp.workcenter.live.cost.search</field>
+        <field name='model'>mrp.workcenter</field>
+        <field name='arch' type='xml'>
+            <search string='Live Workcenter Cost'>
+                <field name='name'/>
+                <field name='code'/>
+                <filter name='filter_open_work' string='With Open Work Orders' domain="[('open_workorder_count', '&gt;', 0)]"/>
+                <separator/>
+                <filter name='group_company' string='Company' context="{'group_by': 'company_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='live_workcenter_cost_list_view'>
+        <field name='name'>mrp.workcenter.live.cost.list</field>
+        <field name='model'>mrp.workcenter</field>
+        <field name='arch' type='xml'>
+            <list string='Live Workcenter Cost' create='false' edit='false' delete='false'>
+                <field name='name'/>
+                <field name='open_workorder_count'/>
+                <field name='live_hours'/>
+                <field name='effective_hourly_cost'/>
+                <field name='live_cost'/>
+                <field name='currency_id' column_invisible='1'/>
+            </list>
+        </field>
+    </record>
+    <record model='ir.actions.act_window' id='live_workcenter_cost_action'>
+        <field name='name'>Live Workcenter Cost</field>
+        <field name='res_model'>mrp.workcenter</field>
+        <field name='path'>live-workcenter-cost</field>
+        <field name='view_mode'>list,form</field>
+        <field name='view_id' ref='live_workcenter_cost_list_view'/>
+        <field name='search_view_id' ref='live_workcenter_cost_search_view'/>
+        <field name='context'>{'create': False}</field>
+    </record>
+    <menuitem id='live_workcenter_cost_menu'
+        name='Live Workcenter Cost'
+        parent='mrp.menu_mrp_reporting'
+        action='live_workcenter_cost_action'
+        groups='mrp.group_mrp_manager'
+        sequence='22'/>
+</odoo>

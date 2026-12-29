@@ -1,0 +1,132 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model='ir.ui.view' id='workcenter_cost_report_search_view'>
+        <field name='name'>complete.workcenter.cost.report.search</field>
+        <field name='model'>complete.workcenter.cost.report</field>
+        <field name='arch' type='xml'>
+            <search string='Workcenter Cost Analysis'>
+                <field name='workcenter_id'/>
+                <field name='operation_id'/>
+                <field name='operation_name'/>
+                <field name='product_id'/>
+                <field name='production_id'/>
+                <filter name='filter_date' string='Date' date='date' default_period='year'/>
+                <separator/>
+                <filter name='group_workcenter' string='Work Center' context="{'group_by': 'workcenter_id'}"/>
+                <filter name='group_operation' string='Operation' context="{'group_by': 'operation_id'}"/>
+                <filter name='group_product' string='Product' context="{'group_by': 'product_id'}"/>
+                <filter name='group_production' string='Manufacturing Order' context="{'group_by': 'production_id'}"/>
+                <filter name='group_date' string='Date' context="{'group_by': 'date'}"/>
+            </search>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='workcenter_cost_report_list_view'>
+        <field name='name'>complete.workcenter.cost.report.list</field>
+        <field name='model'>complete.workcenter.cost.report</field>
+        <field name='arch' type='xml'>
+            <list string='Workcenter Cost Analysis' create='false' edit='false' delete='false'>
+                <field name='date'/>
+                <field name='workcenter_id'/>
+                <field name='operation_name'/>
+                <field name='production_id'/>
+                <field name='product_id'/>
+                <field name='qty_produced'/>
+                <field name='hours' optional='show'/>
+                <field name='energy_cost' optional='hide'/>
+                <field name='depreciation_cost' optional='hide'/>
+                <field name='tooling_cost' optional='hide'/>
+                <field name='maintenance_cost' optional='hide'/>
+                <field name='labor_cost' optional='hide'/>
+                <field name='overhead_cost' optional='hide'/>
+                <field name='other_cost' optional='hide'/>
+                <field name='hourly_rate'/>
+                <field name='total_cost'/>
+                <field name='unit_cost'/>
+                <field name='currency_id' column_invisible='1'/>
+                <field name='company_id' column_invisible='1'/>
+            </list>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='workcenter_cost_report_form_view'>
+        <field name='name'>complete.workcenter.cost.report.form</field>
+        <field name='model'>complete.workcenter.cost.report</field>
+        <field name='arch' type='xml'>
+            <form string='Workcenter Cost Analysis' create='false' edit='false' delete='false'>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name='workorder_id'/>
+                            <field name='production_id'/>
+                            <field name='workcenter_id'/>
+                            <field name='operation_id'/>
+                            <field name='product_id'/>
+                        </group>
+                        <group>
+                            <field name='date'/>
+                            <field name='state'/>
+                            <field name='qty_produced'/>
+                            <field name='hours'/>
+                            <field name='hourly_rate'/>
+                        </group>
+                    </group>
+                    <group string='Cost Breakdown'>
+                        <group>
+                            <field name='energy_cost'/>
+                            <field name='depreciation_cost'/>
+                            <field name='tooling_cost'/>
+                            <field name='maintenance_cost'/>
+                        </group>
+                        <group>
+                            <field name='labor_cost'/>
+                            <field name='overhead_cost'/>
+                            <field name='other_cost'/>
+                            <field name='total_cost'/>
+                            <field name='unit_cost'/>
+                        </group>
+                    </group>
+                    <field name='currency_id' invisible='1'/>
+                    <field name='company_id' invisible='1'/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='workcenter_cost_report_pivot_view'>
+        <field name='name'>complete.workcenter.cost.report.pivot</field>
+        <field name='model'>complete.workcenter.cost.report</field>
+        <field name='arch' type='xml'>
+            <pivot string='Workcenter Cost Analysis' display_quantity='1' sample='1'>
+                <field name='workcenter_id' type='row'/>
+                <field name='operation_id' type='col'/>
+                <field name='total_cost' type='measure'/>
+                <field name='hours' type='measure'/>
+                <field name='qty_produced' type='measure'/>
+            </pivot>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='workcenter_cost_report_graph_view'>
+        <field name='name'>complete.workcenter.cost.report.graph</field>
+        <field name='model'>complete.workcenter.cost.report</field>
+        <field name='arch' type='xml'>
+            <graph string='Workcenter Cost Analysis' type='bar' sample='1'>
+                <field name='workcenter_id'/>
+                <field name='date' interval='month'/>
+                <field name='total_cost' type='measure'/>
+            </graph>
+        </field>
+    </record>
+    <record model='ir.actions.act_window' id='workcenter_cost_report_action'>
+        <field name='name'>Workcenter Cost Analysis</field>
+        <field name='res_model'>complete.workcenter.cost.report</field>
+        <field name='path'>workcenter-cost-analysis</field>
+        <field name='view_mode'>graph,pivot,list,form</field>
+        <field name='search_view_id' ref='workcenter_cost_report_search_view'/>
+        <field name='context'>{"search_default_filter_date": 1}</field>
+    </record>
+    <menuitem id='workcenter_cost_report_menu'
+        name='Workcenter Cost Analysis'
+        parent='mrp.menu_mrp_reporting'
+        action='workcenter_cost_report_action'
+        groups='mrp.group_mrp_manager'
+        sequence='21'/>
+</odoo>

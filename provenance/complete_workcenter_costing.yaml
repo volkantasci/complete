@@ -1,0 +1,20 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_workcenter_costing
+track: original
+design_doc: docs/modules/operations/workcenter_costing.md
+public_sources:
+- 'Owner R2 requirement: workcenter cost components, Workcenter Cost Analysis report and live workcenter cost (original Complete feature; not EE parity)'
+- 'Odoo 20 Community public source: mrp.workcenter, mrp.workorder, mrp.workcenter.productivity, mrp_account cost hooks and mrp_account_enterprise mrp.report duration/cost semantics'
+implementer_sessions:
+- 142c5a30-09ff-4bcf-9859-bda126d5050a
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2026-12-29'
+  verified: '2026-12-29'
+approvals:
+- 'owner: R2 program and 049 original workcenter costing scope approved (2026-12-29)'
+- 'odoo_tests: complete_workcenter_costing suite 15/15 on Odoo 20 Community (2026-12-29)'

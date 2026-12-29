@@ -1,0 +1,260 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_workcenter_costing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+
+#. module: complete_workcenter_costing
+msgid "Complete Workcenter Costing"
+msgstr "Complete İş Merkezi Maliyetlendirme"
+
+#. module: complete_workcenter_costing
+msgid "Workcenter cost components, Workcenter Cost Analysis report and live workcenter cost"
+msgstr "İş merkezi maliyet bileşenleri, İş Merkezi Maliyet Analizi raporu ve anlık iş merkezi maliyeti"
+
+#. module: complete_workcenter_costing
+msgid "Workcenter Cost Component"
+msgstr "İş Merkezi Maliyet Bileşeni"
+
+#. module: complete_workcenter_costing
+msgid "Work Center"
+msgstr "İş Merkezi"
+
+#. module: complete_workcenter_costing
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: complete_workcenter_costing
+msgid "Component"
+msgstr "Bileşen"
+
+#. module: complete_workcenter_costing
+msgid "Cost Type"
+msgstr "Maliyet Türü"
+
+#. module: complete_workcenter_costing
+msgid "Cost Basis"
+msgstr "Maliyet Esası"
+
+#. module: complete_workcenter_costing
+msgid "Per Hour"
+msgstr "Saat Başına"
+
+#. module: complete_workcenter_costing
+msgid "Per Month"
+msgstr "Ay Başına"
+
+#. module: complete_workcenter_costing
+msgid "Amount"
+msgstr "Tutar"
+
+#. module: complete_workcenter_costing
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: complete_workcenter_costing
+msgid "Hourly Rate"
+msgstr "Saatlik Ücret"
+
+#. module: complete_workcenter_costing
+msgid "Active"
+msgstr "Etkin"
+
+#. module: complete_workcenter_costing
+msgid "Energy"
+msgstr "Enerji"
+
+#. module: complete_workcenter_costing
+msgid "Depreciation"
+msgstr "Amortisman"
+
+#. module: complete_workcenter_costing
+msgid "Tooling"
+msgstr "Takım"
+
+#. module: complete_workcenter_costing
+msgid "Maintenance"
+msgstr "Bakım"
+
+#. module: complete_workcenter_costing
+msgid "Labor"
+msgstr "İşçilik"
+
+#. module: complete_workcenter_costing
+msgid "Overhead"
+msgstr "Genel Üretim Gideri"
+
+#. module: complete_workcenter_costing
+msgid "Other"
+msgstr "Diğer"
+
+#. module: complete_workcenter_costing
+msgid "Monthly Planned Hours"
+msgstr "Aylık Planlanan Saat"
+
+#. module: complete_workcenter_costing
+msgid "Cost Components"
+msgstr "Maliyet Bileşenleri"
+
+#. module: complete_workcenter_costing
+msgid "Manual Cost per Hour"
+msgstr "Manuel Saatlik Maliyet"
+
+#. module: complete_workcenter_costing
+msgid "Component Cost per Hour"
+msgstr "Bileşen Saatlik Maliyeti"
+
+#. module: complete_workcenter_costing
+msgid "Hourly Cost"
+msgstr "Saatlik Maliyet"
+
+#. module: complete_workcenter_costing
+msgid "Has Cost Components"
+msgstr "Maliyet Bileşeni Var"
+
+#. module: complete_workcenter_costing
+msgid "Open Work Orders"
+msgstr "Açık İş Emirleri"
+
+#. module: complete_workcenter_costing
+msgid "Live Hours"
+msgstr "Anlık Saat"
+
+#. module: complete_workcenter_costing
+msgid "Live Cost"
+msgstr "Anlık Maliyet"
+
+#. module: complete_workcenter_costing
+msgid "Workcenter Cost Analysis Report"
+msgstr "İş Merkezi Maliyet Analizi Raporu"
+
+#. module: complete_workcenter_costing
+msgid "Work Order"
+msgstr "İş Emri"
+
+#. module: complete_workcenter_costing
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"
+
+#. module: complete_workcenter_costing
+msgid "Operation"
+msgstr "Operasyon"
+
+#. module: complete_workcenter_costing
+msgid "Operation Name"
+msgstr "Operasyon Adı"
+
+#. module: complete_workcenter_costing
+msgid "Product"
+msgstr "Ürün"
+
+#. module: complete_workcenter_costing
+msgid "Date"
+msgstr "Tarih"
+
+#. module: complete_workcenter_costing
+msgid "Status"
+msgstr "Durumu"
+
+#. module: complete_workcenter_costing
+msgid "Done"
+msgstr "Tamamlandı"
+
+#. module: complete_workcenter_costing
+msgid "In Progress"
+msgstr "Devam Ediyor"
+
+#. module: complete_workcenter_costing
+msgid "To Do"
+msgstr "Yapılacak"
+
+#. module: complete_workcenter_costing
+msgid "Blocked"
+msgstr "Engellendi"
+
+#. module: complete_workcenter_costing
+msgid "Quantity Produced"
+msgstr "Üretilen Miktar"
+
+#. module: complete_workcenter_costing
+msgid "Hours"
+msgstr "Saat"
+
+#. module: complete_workcenter_costing
+msgid "Energy Cost"
+msgstr "Enerji Maliyeti"
+
+#. module: complete_workcenter_costing
+msgid "Depreciation Cost"
+msgstr "Amortisman Maliyeti"
+
+#. module: complete_workcenter_costing
+msgid "Tooling Cost"
+msgstr "Takım Maliyeti"
+
+#. module: complete_workcenter_costing
+msgid "Maintenance Cost"
+msgstr "Bakım Maliyeti"
+
+#. module: complete_workcenter_costing
+msgid "Labor Cost"
+msgstr "İşçilik Maliyeti"
+
+#. module: complete_workcenter_costing
+msgid "Overhead Cost"
+msgstr "Genel Üretim Gideri"
+
+#. module: complete_workcenter_costing
+msgid "Other Cost"
+msgstr "Diğer Maliyet"
+
+#. module: complete_workcenter_costing
+msgid "Total Cost"
+msgstr "Toplam Maliyet"
+
+#. module: complete_workcenter_costing
+msgid "Unit Cost"
+msgstr "Birim Maliyet"
+
+#. module: complete_workcenter_costing
+msgid "Company"
+msgstr "Firma"
+
+#. module: complete_workcenter_costing
+msgid "Workcenter Cost Analysis"
+msgstr "İş Merkezi Maliyet Analizi"
+
+#. module: complete_workcenter_costing
+msgid "Cost Breakdown"
+msgstr "Maliyet Dökümü"
+
+#. module: complete_workcenter_costing
+msgid "Live Workcenter Cost"
+msgstr "Anlık İş Merkezi Maliyeti"
+
+#. module: complete_workcenter_costing
+msgid "With Open Work Orders"
+msgstr "Açık İş Emri Olanlar"
+
+#. module: complete_workcenter_costing
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: complete_workcenter_costing
+msgid "Cost Structure"
+msgstr "Maliyet Yapısı"
+
+#. module: complete_workcenter_costing
+msgid "Planned monthly hours used to convert monthly fixed costs to hourly rates."
+msgstr "Aylık sabit maliyetleri saatlik ücretlere dönüştürmek için kullanılan planlanan aylık saat."
+
+#. module: complete_workcenter_costing
+msgid "Monthly planned hours cannot be negative."
+msgstr "Aylık planlanan saat negatif olamaz."
