@@ -1,13 +1,54 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import fields, http
+from odoo.addons.account_payment.controllers.portal import PortalAccount
 from odoo.addons.portal.controllers.portal import CustomerPortal
 from odoo.addons.portal.controllers.portal import pager as portal_pager
 from odoo.exceptions import AccessError, MissingError
 from odoo.http import request
 
 
-class SubscriptionCustomerPortal(CustomerPortal):
+class SubscriptionPaymentFormMixin:
+    def _get_extra_payment_form_values(
+        self, sale_order_id=None, invoice_id=None, access_token=None, **kwargs
+    ):
+        values = (
+            super()._get_extra_payment_form_values(
+                sale_order_id=sale_order_id,
+                invoice_id=invoice_id,
+                access_token=access_token,
+                **kwargs,
+            )
+            or {}
+        )
+        extra = {}
+        if sale_order_id:
+            order = request.env["sale.order"].sudo().browse(int(sale_order_id)).exists()
+            if order.is_subscription:
+                order = self._document_check_access("sale.order", order.id, access_token)
+                extra.update(
+                    {
+                        "is_subscription": True,
+                        "subscription_state": order.subscription_state,
+                        "sale_order_id": order.id,
+                    }
+                )
+        if invoice_id:
+            invoice = request.env["account.move"].sudo().browse(int(invoice_id)).exists()
+            if invoice and invoice.invoice_line_ids.subscription_id:
+                invoice = self._document_check_access("account.move", invoice.id, access_token)
+                extra.update(
+                    {
+                        "is_subscription": True,
+                        "invoice_id": invoice.id,
+                        "invoice_access_token": invoice.access_token,
+                    }
+                )
+        values.update(extra)
+        return values
+
+
+class SubscriptionCustomerPortal(SubscriptionPaymentFormMixin, CustomerPortal):
     def _prepare_home_portal_values(self, counters):
         values = super()._prepare_home_portal_values(counters)
         if "subscription_count" in counters:
@@ -185,3 +226,7 @@ class SubscriptionCustomerPortal(CustomerPortal):
         ):
             order_sudo.prepare_renewal_order()
         return request.redirect(f"/my/subscriptions/{order_id}")
+
+
+class SubscriptionInvoicePaymentPortal(SubscriptionPaymentFormMixin, PortalAccount):
+    pass

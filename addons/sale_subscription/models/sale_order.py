@@ -791,12 +791,13 @@ class SaleOrder(models.Model):
             context={"default_order_id": self.id},
         )
 
-    def _build_next_cycle_invoice(self):
+    def _build_next_cycle_invoice(self, rec_lines=None):
         """Create a recurring invoice for the next billing cycle on active subscriptions."""
         self.ensure_one()
-        rec_lines = self.order_line.filtered(
-            lambda ln: ln.recurring_invoice and ln.product_uom_qty > 0
-        )
+        if rec_lines is None:
+            rec_lines = self.order_line.filtered(
+                lambda ln: ln.recurring_invoice and ln.product_uom_qty > 0
+            )
         if not rec_lines:
             return self.env["account.move"]
         inv_vals = self._prepare_invoice()
@@ -826,20 +827,156 @@ class SaleOrder(models.Model):
             }
         return self.action_view_invoice(invoices=moves)
 
+    def _get_recurring_invoice_lines(self):
+        """Return the invoiceable recurring lines of this batch grouped by order (R36.1)."""
+        lines = self.env["sale.order.line"].search(
+            [
+                ("order_id", "in", self.ids),
+                ("display_type", "=", False),
+                ("recurring_invoice", "=", True),
+                ("product_uom_qty", ">", 0),
+            ]
+        )
+        return {order.id: order_lines for order, order_lines in lines.grouped("order_id").items()}
+
+    def _cancel_stale_draft_invoices(self):
+        """Cancel leftover draft subscription invoices before retrying payment (R36/R37)."""
+        self.ensure_one()
+        stale = self.env["account.move"].search(
+            [
+                ("state", "=", "draft"),
+                ("move_type", "in", ("out_invoice", "out_refund")),
+                ("invoice_line_ids.subscription_id", "=", self.id),
+            ]
+        )
+        for move in stale:
+            move.button_cancel()
+        return stale
+
+    def _prepare_recurring_payment_transaction(self, invoices):
+        """Create the token payment transaction for the recurring invoices (R36.3)."""
+        self.ensure_one()
+        token = self.payment_token_id
+        if not token or not invoices:
+            return self.env["payment.transaction"]
+        first_invoice = invoices[0]
+        amount = sum(invoices.mapped("amount_residual")) or sum(invoices.mapped("amount_total"))
+        return (
+            self.env["payment.transaction"]
+            .sudo()
+            .create(
+                {
+                    "provider_id": token.provider_id.id,
+                    "payment_method_id": token.payment_method_id.id,
+                    "token_id": token.id,
+                    "amount": amount,
+                    "currency_id": first_invoice.currency_id.id,
+                    "partner_id": first_invoice.partner_id.id,
+                    "operation": "online_token",
+                    "sale_order_ids": [Command.set(self.ids)],
+                    "invoice_ids": [Command.set(invoices.ids)],
+                }
+            )
+        )
+
+    def _notify_recurring_payment_error(self, transaction):
+        """Create and send the payment-failure mail to the responsible user (R37)."""
+        self.ensure_one()
+        partner = self.user_id.partner_id
+        if not partner:
+            partner = self.env.ref("base.user_admin").partner_id
+        reference = transaction.reference or self.name
+        subject = _("Payment failed for subscription %(ref)s", ref=reference)
+        body = Markup("<p>%s</p>") % _(
+            "The automatic payment for subscription %(sub)s failed (reference %(ref)s).",
+            sub=self.name,
+            ref=reference,
+        )
+        mail = (
+            self.env["mail.mail"]
+            .sudo()
+            .create(
+                {
+                    "subject": subject,
+                    "email_to": partner.email,
+                    "recipient_ids": [Command.set(partner.ids)],
+                    "body_html": body,
+                    "auto_delete": False,
+                }
+            )
+        )
+        mail.send(raise_exception=False)
+        return mail
+
+    def _update_recurring_invoice_dates(self, billed_dt):
+        self.ensure_one()
+        self.write(
+            {
+                "last_invoice_date": billed_dt,
+                "next_invoice_date": self._step_billing_date(billed_dt),
+                "payment_exception": False,
+            }
+        )
+        self.order_line.filtered("recurring_invoice").write({"last_invoiced_date": billed_dt})
+
     def _create_recurring_invoice(self, automatic=False):
+        if automatic:
+            self = self.with_context(sale_subscription_invoice_cron=True)
         now_day = fields.Date.context_today(self)
         created = self.env["account.move"]
+        lines_by_order = self._get_recurring_invoice_lines()
+        invoices_by_order = {}
         for sub in self:
             if sub.subscription_state not in (ST_PROGRESS, ST_PAUSED) or sub.state != "sale":
                 continue
             if automatic and sub.subscription_state != ST_PROGRESS:
                 continue
             billed_dt = sub.next_invoice_date or now_day
+            if automatic and sub.payment_token_id:
+                sub._cancel_stale_draft_invoices()
             if sub.invoice_status == "to invoice":
                 moves = sub._create_invoices()
             else:
-                moves = sub._build_next_cycle_invoice()
+                moves = sub._build_next_cycle_invoice(lines_by_order.get(sub.id))
             if not moves:
+                if automatic:
+                    # Free contract: keep the billing cycle advancing without an invoice.
+                    sub.write(
+                        {
+                            "last_invoice_date": billed_dt,
+                            "next_invoice_date": sub._step_billing_date(billed_dt),
+                        }
+                    )
+                    sub.order_line.filtered("recurring_invoice").write(
+                        {"last_invoiced_date": billed_dt}
+                    )
+                continue
+            invoices_by_order[sub.id] = moves
+            if automatic and sub.payment_token_id:
+                tx = self.env["payment.transaction"]
+                try:
+                    tx = sub._prepare_recurring_payment_transaction(moves)
+                    tx.with_context(sale_subscription_invoice_cron=True)._charge_with_token()
+                    if tx.state == "done":
+                        moves.filtered(lambda m: m.state == "draft").action_post()
+                        sub.pending_transaction = False
+                        sub._update_recurring_invoice_dates(billed_dt)
+                    elif tx.state in ("draft", "pending", "authorized"):
+                        sub.pending_transaction = True
+                    else:
+                        sub.pending_transaction = False
+                        sub.payment_exception = True
+                        sub._notify_recurring_payment_error(tx)
+                except Exception:
+                    self.env["ir.cron"]._rollback_progress()
+                    if tx:
+                        sub.pending_transaction = tx.state not in ("done", "cancel")
+                        sub.payment_exception = tx.state == "error"
+                        if tx.state == "error":
+                            sub._notify_recurring_payment_error(tx)
+                    else:
+                        moves.filtered(lambda m: m.state == "draft").unlink()
+                        sub.payment_exception = True
                 continue
             if automatic:
                 moves.action_post()
@@ -847,14 +984,18 @@ class SaleOrder(models.Model):
                 if mail_tpl:
                     for mv in moves:
                         mail_tpl.send_mail(mv.id, force_send=False)
-            sub.write(
-                {
-                    "last_invoice_date": billed_dt,
-                    "next_invoice_date": sub._step_billing_date(billed_dt),
-                    "payment_exception": False,
-                }
-            )
-            sub.order_line.filtered("recurring_invoice").write({"last_invoiced_date": billed_dt})
+            sub._update_recurring_invoice_dates(billed_dt)
+            created |= moves
+        # R36.2 / R37: payment exception reset after automatic payment handling.
+        batch_pending = any(sub.pending_transaction for sub in self)
+        for sub in self:
+            if not sub.payment_exception:
+                continue
+            sub_moves = invoices_by_order.get(sub.id, self.env["account.move"])
+            non_draft = bool(sub_moves) and all(m.state != "draft" for m in sub_moves)
+            if batch_pending or non_draft:
+                sub.payment_exception = False
+        for moves in invoices_by_order.values():
             created |= moves
         return created
 
@@ -867,7 +1008,10 @@ class SaleOrder(models.Model):
             ("subscription_state", "=", ST_PROGRESS),
             ("next_invoice_date", "<=", today),
         ]
-        return self.search(due_domain)._create_recurring_invoice(automatic=True)
+        due = self.search(due_domain)
+        return due.with_context(sale_subscription_invoice_cron=True)._create_recurring_invoice(
+            automatic=True
+        )
 
     @api.model
     def _cron_subscription_expiration(self):

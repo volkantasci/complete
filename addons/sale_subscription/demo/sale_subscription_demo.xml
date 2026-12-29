@@ -24,6 +24,40 @@
         <field eval="90.0" name="list_price"/>
     </record>
 
+    <!-- Recurring demo pricing items (plan-bound, no pricelist) -->
+    <record model="product.pricelist.item" id="demo_rule_office_monthly">
+        <field name="pricelist_id" eval="False"/>
+        <field name="applied_on">1_product</field>
+        <field name="product_tmpl_id" eval="ref('sale_subscription.product_sub_office_care').product_tmpl_id.id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field name="compute_price">fixed</field>
+        <field name="fixed_price" eval="50.0"/>
+    </record>
+    <record model="product.pricelist.item" id="demo_rule_fleet_monthly">
+        <field name="pricelist_id" eval="False"/>
+        <field name="applied_on">1_product</field>
+        <field name="product_tmpl_id" eval="ref('sale_subscription.product_sub_fleet_lease').product_tmpl_id.id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field name="compute_price">fixed</field>
+        <field name="fixed_price" eval="120.0"/>
+    </record>
+    <record model="product.pricelist.item" id="demo_rule_cloud_monthly">
+        <field name="pricelist_id" eval="False"/>
+        <field name="applied_on">1_product</field>
+        <field name="product_tmpl_id" eval="ref('sale_subscription.product_sub_cloud_suite').product_tmpl_id.id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field name="compute_price">fixed</field>
+        <field name="fixed_price" eval="90.0"/>
+    </record>
+    <record model="product.pricelist.item" id="demo_rule_cloud_yearly">
+        <field name="pricelist_id" eval="False"/>
+        <field name="applied_on">1_product</field>
+        <field name="product_tmpl_id" eval="ref('sale_subscription.product_sub_cloud_suite').product_tmpl_id.id"/>
+        <field ref="sale_subscription.plan_yearly" name="plan_id"/>
+        <field name="compute_price">fixed</field>
+        <field name="fixed_price" eval="900.0"/>
+    </record>
+
     <!-- Demo Active Invoiced Subscription (Primary Showcase) -->
     <record model="sale.order" id="sub_demo_active_enterprise">
         <field ref="base.res_partner_12" name="partner_id"/>
@@ -31,7 +65,6 @@
         <field ref="sale_subscription.plan_monthly" name="plan_id"/>
         <field eval="True" name="is_subscription"/>
         <field eval="'3_progress'" name="subscription_state"/>
-        <field eval="'sale'" name="state"/>
         <field eval="DateTime.today().strftime('%Y-%m-%d')" name="first_contract_date"/>
         <field eval="DateTime.today().strftime('%Y-%m-%d')" name="start_date"/>
         <field eval="(DateTime.today() + relativedelta(months=1)).strftime('%Y-%m-%d')" name="next_invoice_date"/>
@@ -61,7 +94,6 @@
         <field ref="sale_subscription.plan_monthly" name="plan_id"/>
         <field eval="True" name="is_subscription"/>
         <field eval="'3_progress'" name="subscription_state"/>
-        <field eval="'sale'" name="state"/>
         <field eval="(DateTime.today() - relativedelta(months=3)).strftime('%Y-%m-%d')" name="first_contract_date"/>
         <field eval="(DateTime.today() - relativedelta(months=3)).strftime('%Y-%m-%d')" name="start_date"/>
         <field eval="DateTime.today().strftime('%Y-%m-%d')" name="next_invoice_date"/>
@@ -83,7 +115,6 @@
         <field ref="sale_subscription.plan_yearly" name="plan_id"/>
         <field eval="True" name="is_subscription"/>
         <field eval="'3_progress'" name="subscription_state"/>
-        <field eval="'sale'" name="state"/>
         <field eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')" name="first_contract_date"/>
         <field eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')" name="start_date"/>
         <field eval="(DateTime.today() + relativedelta(months=10)).strftime('%Y-%m-%d')" name="next_invoice_date"/>
@@ -105,7 +136,6 @@
         <field ref="sale_subscription.plan_monthly" name="plan_id"/>
         <field eval="True" name="is_subscription"/>
         <field eval="'4_paused'" name="subscription_state"/>
-        <field eval="'sale'" name="state"/>
         <field eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')" name="first_contract_date"/>
         <field eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')" name="start_date"/>
         <field eval="DateTime.today().strftime('%Y-%m-%d')" name="next_invoice_date"/>
@@ -128,7 +158,6 @@
         <field ref="sale_subscription.plan_monthly" name="plan_id"/>
         <field eval="True" name="is_subscription"/>
         <field eval="'6_churn'" name="subscription_state"/>
-        <field eval="'sale'" name="state"/>
         <field ref="sale_subscription.close_reason_no_longer_needed" name="close_reason_id"/>
         <field eval="(DateTime.today() - relativedelta(months=4)).strftime('%Y-%m-%d')" name="first_contract_date"/>
         <field eval="(DateTime.today() - relativedelta(months=4)).strftime('%Y-%m-%d')" name="start_date"/>
@@ -184,6 +213,11 @@
             }),
         ]"/>
     </record>
+
+    <!-- Shared demo confirmation helper (R44; resets and re-confirms on reinstall) -->
+    <function model="sale.order" name="_action_confirm_demo">
+        <value eval="[ref('sale_subscription.sub_demo_active_enterprise'), ref('sale_subscription.sub_demo_active_monthly'), ref('sale_subscription.sub_demo_active_yearly'), ref('sale_subscription.sub_demo_paused'), ref('sale_subscription.sub_demo_churned')]"/>
+    </function>
 
     <!-- Historical MRR Event Logs for MRR Breakdown & Timeline Charts -->
     <record model="sale.order.log" id="sub_log_demo_1">
