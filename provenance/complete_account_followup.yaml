@@ -1,0 +1,86 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_account_followup
+track: original
+design_doc: docs/modules/accounting/account_followup.md
+public_sources:
+- 'Owner R2 requirement 050a: customer follow-up gap (partner follow-up totals, invoice
+  Send Reminder/batch wizard, TR Cari Hesap Mutabakat Formu PDF, optional cron) on
+  existing OCA account_credit_control and Complete account_reports engines (original
+  Complete feature, not EE parity)'
+- 'OCA account_credit_control 20.0 public source: credit.control.policy, policy.level,
+  credit.control.run, credit.control.line, credit.control.communication, email/letter
+  channels and duplicate-prevention rules'
+- 'OCA partner_statement and report_xlsx public source; Complete account_reports
+  Customer Statement/Open Items handlers and account.report.send wizard'
+- 'Türk Ticaret Kanunu m. 94 (cari hesap mutabakatı, 30-day balance confirmation wording)'
+implementer_sessions:
+- 83d5384f-c235-4b52-b88c-59670da2388e
+overlap:
+  ratio: 0.0311
+  longest_run: 2
+  reviewed_matches:
+  - file: addons/complete_account_followup/__init__.py
+    line: 3
+    reason: standard Odoo addon package import line
+  - file: addons/complete_account_followup/models/res_partner.py
+    line: 55
+    reason: standard Odoo domain tuple for posted account.move.line state
+  - file: addons/complete_account_followup/models/res_partner.py
+    line: 115
+    reason: standard Odoo recordset browse boilerplate
+  - file: addons/complete_account_followup/report/invoice_reminder_report.xml
+    line: 5
+    reason: standard Odoo report record name field
+  - file: addons/complete_account_followup/report/mutabakat_report.xml
+    line: 16
+    reason: standard Odoo QWeb t-foreach docs boilerplate
+  - file: addons/complete_account_followup/report/mutabakat_report.xml
+    line: 63
+    reason: standard Odoo monetary widget t-options boilerplate
+  - file: addons/complete_account_followup/report/mutabakat_report.xml
+    line: 67
+    reason: standard Odoo monetary widget t-options boilerplate
+  - file: addons/complete_account_followup/report/mutabakat_report.xml
+    line: 75
+    reason: standard Odoo monetary widget t-options boilerplate
+  - file: addons/complete_account_followup/tests/common.py
+    line: 16
+    reason: standard Odoo test company_data fixture boilerplate
+  - file: addons/complete_account_followup/tests/common.py
+    line: 17
+    reason: standard Odoo test company_ids fixture boilerplate
+  - file: addons/complete_account_followup/tests/common.py
+    line: 88
+    reason: standard Odoo test bank journal fixture boilerplate
+  - file: addons/complete_account_followup/tests/test_cron.py
+    line: 20
+    reason: generic Odoo res.partner create boilerplate
+  - file: addons/complete_account_followup/tests/test_followup.py
+    line: 37
+    reason: generic ir.actions.act_window test assertion
+  - file: addons/complete_account_followup/tests/test_mutabakat.py
+    line: 109
+    reason: generic ir.actions.act_url test assertion
+  - file: addons/complete_account_followup/tests/test_mutabakat.py
+    line: 110
+    reason: generic ir.attachment search boilerplate
+  - file: addons/complete_account_followup/views/account_move_views.xml
+    line: 26
+    reason: standard Odoo view inheritance xpath anchor on CE invoice_date field
+  - file: addons/complete_account_followup/views/res_partner_views.xml
+    line: 36
+    reason: standard Odoo list view create/edit=false attributes
+  - file: addons/complete_account_followup/wizard/followup_reminder.py
+    line: 91
+    reason: standard Odoo domain tuple for posted account.move.line state
+  - file: addons/complete_account_followup/wizard/followup_reminder.py
+    line: 93
+    reason: standard Odoo company_id domain tuple
+dates:
+  implemented: '2026-12-29'
+  verified: '2026-12-29'
+approvals:
+- 'owner: R2 program and 050a follow-up scope approved (2026-12-29)'
+- 'implementer: original module thin on OCA account_credit_control and Complete account_reports; no EE source or spec package read; mutabakat wording from TTK m. 94 public text'
+- 'tests: PASS — 18/18 complete_account_followup tests on a fresh DB (make test MODULES=complete_account_followup; 0 failed, 0 errors; includes 2 real wkhtmltopdf PDF tests)'

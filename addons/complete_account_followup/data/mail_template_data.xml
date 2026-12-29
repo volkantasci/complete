@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="mail_template_payment_reminder" model="mail.template">
+        <field name="name">Accounting: Payment Reminder</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Payment Reminder</field>
+        <field name="email_to">{{ object.email_formatted }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Dear <t t-out="object.name"/>,</p>
+                <p>Our records show overdue invoices on your account. Please find the
+                   statement of open amounts attached and settle them at your earliest
+                   convenience.</p>
+                <p>If you have already paid, please disregard this notice.</p>
+            </div>
+        </field>
+    </record>
+</odoo>

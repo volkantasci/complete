@@ -1,0 +1,42 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="invoice_reminder_report" model="ir.actions.report">
+        <field name="name">Payment Reminder</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_account_followup.invoice_reminder_document</field>
+        <field name="print_report_name">'Payment Reminder - %s' % (', '.join(docs.mapped('name')))</field>
+    </record>
+
+    <template id="invoice_reminder_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="move">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Payment Reminder</h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <strong>Invoice: </strong><span t-out="move.name"/><br/>
+                                <strong>Invoice Date: </strong><span t-out="move.invoice_date"/><br/>
+                                <strong>Due Date: </strong><span t-out="move.invoice_date_due"/><br/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Customer: </strong><span t-out="move.partner_id.name"/><br/>
+                                <strong>Date: </strong><span t-out="report_date"/><br/>
+                                <strong>Amount Due: </strong>
+                                <span t-out="move.amount_residual"
+                                      t-options="{'widget': 'monetary', 'display_currency': move.currency_id}"/>
+                            </div>
+                        </div>
+                        <div t-out="reminder_body or ''"/>
+                        <div class="row mt-5">
+                            <div class="col-6 text-center"><strong>Issued by</strong></div>
+                            <div class="col-6 text-center"><strong>Received by</strong></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
