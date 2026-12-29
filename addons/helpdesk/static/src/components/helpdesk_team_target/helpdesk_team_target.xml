@@ -4,7 +4,8 @@
     <t t-name="helpdesk.HelpdeskTeamTarget">
         <div
             class="o_helpdesk_kpi_tile o_helpdesk_target_cell bg-100"
-            t-att-data-hotkey="this.props.hotkey"
+            t-att-class="this.props.demoClass"
+            t-att-data-hotkey="this.hotkeyValue"
             t-on-click="this.startEditing"
             role="button"
             tabindex="0"
@@ -24,7 +25,7 @@
             <t t-else="">
                 <span class="o_helpdesk_kpi_value_sm" t-out="this.formattedValue"/>
                 <i
-                    t-if="!this.props.disabled"
+                    t-if="!this.isDisabled"
                     class="oi o_helpdesk_target_edit_icon text-muted"
                     data-icon="edit"
                     title="Edit daily target"

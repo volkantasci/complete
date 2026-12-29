@@ -43,3 +43,30 @@ export function remapAnalysisDomain(rawDomain) {
         return item;
     });
 }
+
+/**
+ * Shared graph/pivot drill-down mixin: remaps the report domain, keeps the
+ * action name, model and target, and forwards the optional new-window flag.
+ */
+export const HelpdeskTicketAnalysisMixin = (Base) =>
+    class extends Base {
+        openView(domain, views, context, newWindow) {
+            const ticketDomain = remapAnalysisDomain(domain);
+            this.actionService.doAction(
+                {
+                    type: "ir.actions.act_window",
+                    name: this.model.metaData.title,
+                    res_model: "helpdesk.ticket",
+                    views: [
+                        [false, "list"],
+                        [false, "form"],
+                    ],
+                    view_mode: "list,form",
+                    target: "current",
+                    domain: ticketDomain,
+                    context: { ...(context || {}) },
+                },
+                { newWindow, viewType: "list" }
+            );
+        }
+    };

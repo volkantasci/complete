@@ -112,6 +112,43 @@ class TestRestaurantPrepDisplay(TransactionCase):  # pdis-bridge
         self.assertIn('restaurant.order.course', loaded)  # pdis-bridge
         self.assertIn('restaurant.floor', loaded)  # pdis-bridge
 
+    def test_a5_emptied_source_line_kept_with_cleared_stages(self):  # pdis-bridge
+        order = self._create_pos_order(table=self.table, name='RPD Split Order')  # pdis-bridge
+        prep_order = self.env['pos.prep.order'].create({'pos_order_id': order.id})  # pdis-bridge
+        source = self.env['pos.prep.line'].create({  # pdis-bridge
+            'prep_order_id': prep_order.id,  # pdis-bridge
+            'product_id': self.product.id,  # pdis-bridge
+            'quantity': 1,
+            'cancelled': 1,
+            'stage_id': self.stages[1].id,  # pdis-bridge
+            'last_stage_id': self.stages[0].id,  # pdis-bridge
+            'todo': False,
+            'last_stage_change': fields.Datetime.now(),  # pdis-bridge
+            'prep_display_ids': [Command.set(self.display.ids)],
+        })
+        target = self.env['pos.prep.line'].create({  # pdis-bridge
+            'prep_order_id': prep_order.id,  # pdis-bridge
+            'product_id': self.product.id,  # pdis-bridge
+            'quantity': 1,
+        })
+        self.env['pos.prep.line'].apply_stage_from_source([(source.uuid, target.uuid)])
+        source.invalidate_recordset(['stage_id', 'last_stage_id'])
+        target.invalidate_recordset(['stage_id', 'last_stage_id', 'todo'])
+        # The emptied source line is kept with cleared stage links.
+        self.assertTrue(source.exists())
+        self.assertFalse(source.stage_id)
+        self.assertFalse(source.last_stage_id)
+        self.assertEqual(source.prep_order_id, prep_order)
+        # The new line takes over the source's stage progression and displays.
+        self.assertEqual(target.stage_id, self.stages[1])
+        self.assertEqual(target.last_stage_id, self.stages[0])
+        self.assertFalse(target.todo)
+        self.assertIn(self.display, target.prep_display_ids)
+        # The display's open domain lists the new line and not the emptied source.
+        open_lines = self.display.get_preparation_display_orders()
+        self.assertIn(target, open_lines)
+        self.assertNotIn(source, open_lines)
+
     def test_a12_course_fire_notifies_display(self):  # pdis-bridge
         order = self._create_pos_order(table=self.table)  # pdis-bridge
         course = self.env['restaurant.order.course'].create({  # pdis-bridge

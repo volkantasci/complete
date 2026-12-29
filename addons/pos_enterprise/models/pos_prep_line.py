@@ -162,7 +162,7 @@ class PosPrepLine(models.Model):
 
     def _apply_line_stage(self, line, stages, direction, now):
         if not stages or not line.stage_id:
-            return
+            return False
         current_index = next(
             (index for index, stage in enumerate(stages) if stage == line.stage_id), 0,
         )
@@ -187,7 +187,12 @@ class PosPrepLine(models.Model):
         elif new_stage == stages[-1]:
             vals['todo'] = True
             if pos_line:
-                self._record_service_time(line, pos_line, now)
+                if len(stages) >= 3:
+                    self._record_service_time(line, pos_line, now)
+                elif pos_line.preparation_time < 0:
+                    reference = line.last_stage_change or now
+                    elapsed = max(0, int((now - reference).total_seconds()))
+                    pos_line.sudo().write({'preparation_time': elapsed})
         elif len(stages) >= 3 and new_stage == stages[-2]:
             if pos_line and pos_line.preparation_time < 0:
                 reference = line.last_stage_change or now
@@ -198,25 +203,13 @@ class PosPrepLine(models.Model):
             if pos_line:
                 pos_line.sudo().write({'preparation_time': -1, 'service_time': -1})
         line.sudo().write(vals)
+        return True
 
     def _record_service_time(self, line, pos_line, now):
         if pos_line.service_time < 0:
             reference = line.last_stage_change or now
             service_time = max(0, int((now - reference).total_seconds()))
             pos_line.sudo().write({'service_time': service_time})
-        order = pos_line.order_id
-        if not order:
-            return
-        totals = []
-        for order_line in order.lines:
-            prep_time = order_line.preparation_time
-            service = order_line.service_time
-            if prep_time >= 0 or service >= 0:
-                totals.append(max(prep_time, 0) + max(service, 0))
-        completion = int(max(totals, default=0) // 60)
-        prep_order = line.prep_order_id
-        if prep_order:
-            prep_order.sudo().write({'completion_time': completion})
 
     @api.model
     def change_prep_line_stage(self, line_ids, direction=1, display_id=None):
@@ -224,14 +217,18 @@ class PosPrepLine(models.Model):
             line_ids if isinstance(line_ids, models.BaseModel) else self.browse(line_ids)
         )
         now = fields.Datetime.now()
-        for line in lines.exists():
+        valid_lines = lines.exists()
+        moved_lines = self.env['pos.prep.line']
+        for line in valid_lines:
             display = self._get_line_display(line, display_id)
             stages = (
                 display.stage_ids.sorted(key=lambda stage: (stage.sequence, stage.id))
                 if display else self.env['pos.prep.stage']
             )
-            self._apply_line_stage(line, stages, direction, now)
-        displays = lines.mapped('prep_display_ids')
+            if self._apply_line_stage(line, stages, direction, now):
+                moved_lines |= line
+        moved_lines.mapped('prep_order_id')._recompute_completion_time()
+        displays = valid_lines.mapped('prep_display_ids')
         if display_id:
             displays |= self.env['pos.prep.display'].browse(display_id)
         for display in displays:

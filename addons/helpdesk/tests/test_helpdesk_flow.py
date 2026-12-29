@@ -213,7 +213,8 @@ class TestHelpdeskFlow(TransactionCase):
         self.assertEqual(ticket.name, "Email inquiry about pump")
         self.assertEqual(ticket.partner_email, "alice.pump@example.com")
         self.assertIn("Pump pressure dropped.", ticket.description or "")
-        self.assertNotIn("Best, Alice", ticket.description or "")
+        # R8: the sanitized incoming body is kept as is, signature included.
+        self.assertIn("Best, Alice", ticket.description or "")
         self.assertTrue(ticket.unanswered)
 
         # Agent posts public reply -> updates response metrics and clears unanswered

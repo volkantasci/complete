@@ -46,6 +46,8 @@ class PosPrepLine(models.Model):  # pos-rpd
                 copy_vals['prep_display_ids'] = [(6, 0, src.prep_display_ids.ids)]  # pdis-bridge
             dst.write(copy_vals)
             if (src.quantity - src.cancelled) <= 0 and src.exists():  # pdis-bridge
-                src.sudo().unlink()
+                # Keep the emptied source line (the POS still holds it and syncs it
+                # back); clear its stage links so it leaves the open domain.
+                src.sudo().write({'stage_id': False, 'last_stage_id': False})
         self.env['pos.prep.display']._send_orders_to_customer_display()  # pdis-bridge
         return True

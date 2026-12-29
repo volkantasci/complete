@@ -6,29 +6,11 @@ import { registry } from "@web/core/registry";
 import { GraphRenderer } from "@web/views/graph/graph_renderer";
 import { graphView } from "@web/views/graph/graph_view";
 
-import { remapAnalysisDomain } from "./helpdesk_ticket_analysis_utils";
+import { HelpdeskTicketAnalysisMixin } from "./helpdesk_ticket_analysis_utils";
 
-export class HelpdeskTicketAnalysisGraphRenderer extends GraphRenderer {
-    openView(domain, views, context, newWindow) {
-        const ticketDomain = remapAnalysisDomain(domain);
-        this.actionService.doAction(
-            {
-                type: "ir.actions.act_window",
-                name: this.model.metaData.title,
-                res_model: "helpdesk.ticket",
-                views: [
-                    [false, "list"],
-                    [false, "form"],
-                ],
-                view_mode: "list,form",
-                target: "current",
-                domain: ticketDomain,
-                context: { ...(context || {}) },
-            },
-            { newWindow, viewType: "list" }
-        );
-    }
-}
+export class HelpdeskTicketAnalysisGraphRenderer extends HelpdeskTicketAnalysisMixin(
+    GraphRenderer
+) {}
 
 export const helpdeskTicketAnalysisGraphView = {
     ...graphView,

@@ -101,12 +101,32 @@ class HelpdeskStage(models.Model):
             stage.ticket_count = counts.get(stage.id, 0)
 
     def write(self, vals):
+        old_teams = {stage.id: stage.team_ids for stage in self} if "team_ids" in vals else {}
         res = super().write(vals)
+        if old_teams:
+            self._clean_removed_team_sla_exclusions(old_teams)
         if "active" in vals and not vals["active"]:
             self.env["helpdesk.ticket"].sudo().search([("stage_id", "in", self.ids)]).write(
                 {"active": False}
             )
         return res
+
+    def _clean_removed_team_sla_exclusions(self, old_teams):
+        """Drop this stage from the excluded stages of the removed teams' policies."""
+        Sla = self.env["helpdesk.sla"].sudo().with_context(active_test=False)
+        for stage in self:
+            previous = old_teams.get(stage.id, self.env["helpdesk.team"])
+            removed_team_ids = set(previous.ids) - set(stage.team_ids.ids)
+            if not removed_team_ids:
+                continue
+            policies = Sla.search(
+                [
+                    ("team_id", "in", list(removed_team_ids)),
+                    ("exclude_stage_ids", "in", [stage.id]),
+                ]
+            )
+            for policy in policies:
+                policy.write({"exclude_stage_ids": [(3, stage.id)]})
 
     def action_unarchive(self):
         res = super().action_unarchive()

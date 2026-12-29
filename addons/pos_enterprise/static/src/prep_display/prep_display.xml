@@ -191,6 +191,12 @@
                 </span>
                 <span class='o_pdis_product_name' t-out='this.productName'/>
             </div>
+            <div t-if='this.attributes.length' class='o_pdis_attributes'>
+                <span t-foreach='this.attributes' t-as='attribute' t-key='attribute.id' class='o_pdis_attribute'>
+                    <span t-if='attribute.name' class='o_pdis_attribute_name' t-out='attribute.name'/>
+                    <span class='o_pdis_attribute_values' t-out='attribute.values'/>
+                </span>
+            </div>
             <t t-foreach='this.notes' t-as='note' t-key='note.text'>
                 <div t-attf-class='o_pdis_note o_pdis_note_{{ note.kind }}' t-out='note.text'/>
             </t>

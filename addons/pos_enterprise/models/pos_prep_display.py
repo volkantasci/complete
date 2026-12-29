@@ -110,9 +110,12 @@ class PosPrepDisplay(models.Model):  # pdis
             active = lines.filtered(lambda line, last=last_stage: line.stage_id != last)
             display.order_count = len(active)
             totals = []
+            linked_configs = display.pos_config_ids
             for line in lines.filtered(lambda rec: rec.is_last_stage):
                 order = line.prep_order_id.pos_order_id
                 if not order or not order.create_date:
+                    continue
+                if linked_configs and order.config_id not in linked_configs:
                     continue
                 completed_at = max(
                     line.last_stage_change,

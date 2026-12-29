@@ -350,6 +350,10 @@ export class Orderline extends Component {
         return this.line?.product?.name || this.line?.orderline?.product?.name || this.line?.product?.display_name || "";
     }
 
+    get attributes() {
+        return this.line?.attributeEntries || [];
+    }
+
     get notes() {
         const notes = [];
         const line = this.line;

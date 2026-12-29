@@ -22,6 +22,26 @@ class PosPrepOrder(models.Model):
             old.unlink()
         return True
 
+    def _recompute_completion_time(self):
+        """Recompute the completion time from the order's linked POS order lines.
+
+        Only POS order lines linked to a preparation line with a POS order
+        line are considered; negative durations count as zero. When no such
+        link exists (all preparation lines cancelled) the value is kept.
+        """
+        for prep_order in self:
+            pos_lines = prep_order.prep_line_ids.filtered('pos_order_line_id').mapped(
+                'pos_order_line_id'
+            )
+            if not pos_lines:
+                continue
+            totals = [
+                max(pos_line.preparation_time, 0) + max(pos_line.service_time, 0)
+                for pos_line in pos_lines
+            ]
+            prep_order.sudo().write({'completion_time': int(max(totals) // 60)})
+        return True
+
     @api.model
     def update_last_order_change(self, order):
         res = super().update_last_order_change(order)

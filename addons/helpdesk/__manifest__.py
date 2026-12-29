@@ -56,6 +56,9 @@
         "web.assets_backend_lazy": [
             "helpdesk/static/src/views/helpdesk_ticket_analysis/**/*",
         ],
+        "web.assets_unit_tests": [
+            "helpdesk/static/tests/**/*.test.js",
+        ],
     },
     "post_init_hook": "_create_helpdesk_team",
     "installable": True,

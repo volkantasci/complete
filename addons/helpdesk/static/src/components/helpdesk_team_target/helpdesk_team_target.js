@@ -6,6 +6,26 @@ import { Component, onPatched, signal, t, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
 
+/** Format a stored target value without trailing zeros. */
+export function formatTargetValue(value, { percentage = false, rating = false } = {}) {
+    const number = Number(value || 0);
+    if (percentage) {
+        return `${formatNumber(number)}%`;
+    }
+    if (rating) {
+        return `${formatNumber(number)} / 5`;
+    }
+    return formatNumber(number);
+}
+
+export function formatNumber(value) {
+    const number = Number(value || 0);
+    if (Number.isInteger(number)) {
+        return String(number);
+    }
+    return number.toFixed(2).replace(/\.?0+$/, "");
+}
+
 export class HelpdeskTeamTarget extends Component {
     static template = "helpdesk.HelpdeskTeamTarget";
 
@@ -14,7 +34,8 @@ export class HelpdeskTeamTarget extends Component {
         percentage: t.boolean().optional(false),
         rating: t.boolean().optional(false),
         hotkey: t.string().optional(),
-        disabled: t.boolean().optional(false),
+        showDemo: t.boolean().optional(false),
+        demoClass: t.string().optional(),
         update: t.function(),
     });
 
@@ -35,22 +56,26 @@ export class HelpdeskTeamTarget extends Component {
     }
 
     get formattedValue() {
-        const val = this.props.value;
-        if (this.props.percentage) {
-            return `${Math.round(val * 100) / 100}%`;
-        }
-        if (this.props.rating) {
-            return `${Number(val).toFixed(1)} / 5`;
-        }
-        return String(Math.round(val));
+        return formatTargetValue(this.props.value, {
+            percentage: this.props.percentage,
+            rating: this.props.rating,
+        });
+    }
+
+    get hotkeyValue() {
+        return this.props.showDemo ? false : this.props.hotkey;
+    }
+
+    get isDisabled() {
+        return Boolean(this.props.showDemo);
     }
 
     startEditing() {
-        if (this.props.disabled || this.isEditing()) {
+        if (this.isDisabled || this.isEditing()) {
             return;
         }
         this._needsFocus = true;
-        this.draftValue.set(String(this.props.value));
+        this.draftValue.set(this.formattedValue);
         this.isEditing.set(true);
     }
 
@@ -78,7 +103,7 @@ export class HelpdeskTeamTarget extends Component {
             return;
         }
         const rawVal = this.inputRef() ? this.inputRef().value : this.draftValue();
-        const raw = (rawVal || "").trim().replace(",", ".");
+        const raw = (rawVal || "").trim().replace(",", ".").replace(/%$/, "").replace(/\s*\/\s*5$/, "");
         const parsed = Number(raw);
         let errorMsg = null;
 

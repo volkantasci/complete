@@ -238,7 +238,8 @@
                                     <HelpdeskTeamTarget
                                         value="this.data.helpdesk_target_closed"
                                         hotkey="'v'"
-                                        disabled="this.isSample"
+                                        showDemo="this.isSample"
+                                        demoClass="'o_helpdesk_target_demo'"
                                         update="(val) => this.updateTarget('helpdesk_target_closed', val)"
                                     />
                                 </td>
@@ -247,7 +248,8 @@
                                         value="this.data.helpdesk_target_success"
                                         percentage="true"
                                         hotkey="'x'"
-                                        disabled="this.isSample"
+                                        showDemo="this.isSample"
+                                        demoClass="'o_helpdesk_target_demo'"
                                         update="(val) => this.updateTarget('helpdesk_target_success', val)"
                                     />
                                 </td>
@@ -256,7 +258,8 @@
                                         value="this.data.helpdesk_target_rating"
                                         rating="true"
                                         hotkey="'w'"
-                                        disabled="this.isSample"
+                                        showDemo="this.isSample"
+                                        demoClass="'o_helpdesk_target_demo'"
                                         update="(val) => this.updateTarget('helpdesk_target_rating', val)"
                                     />
                                 </td>
