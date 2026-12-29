@@ -1,0 +1,190 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_mrp_accountant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 19:45+0000\n"
+"PO-Revision-Date: 2026-12-29 19:45+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: complete_mrp_accountant
+msgid ""
+"# Complete MRP Accountant\n"
+"\n"
+"Original Complete settings bridge for manufacturing WIP accounting and stock valuation\n"
+"(not an Enterprise parity module). It exposes CE company fields for the Manufacturing WIP\n"
+"account without changing any model, and adds the Inventory Valuation settings shortcut.\n"
+"\n"
+"## What it adds\n"
+"\n"
+"- **Manufacturing > Settings > WIP Accounting**: the CE company fields\n"
+"  `account_production_wip_account_id` and `account_production_wip_overhead_account_id`\n"
+"  exposed as company-dependent settings, plus a **Post WIP Accounting Entry** button/menu\n"
+"  that opens the existing CE `mrp.account.wip.accounting` wizard\n"
+"  (`mrp_account.action_wip_accounting`). Invoicing > Accounting > Closing also gets the\n"
+"  **Post WIP Accounting Entry** menu item for month-end manual WIP posting.\n"
+"- **Invoicing > Settings > Inventory Valuation**: **Valued Locations** opens\n"
+"  `stock.location` filtered to Production and Inventory Loss locations (the CE usages\n"
+"  that carry a valuation account), and **Product Categories** opens the CE product\n"
+"  categories where Valuation, Cost Method and Stock Valuation Account are configured.\n"
+"- No duplicate EE company-level valuation fields; CE's per-category valuation model is\n"
+"  kept as-is.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`mrp_account`, `stock_account`, `account` (CE 20.0). No model is created or changed;\n"
+"all persistence is on existing `res.company` fields.\n"
+"\n"
+"## Usage\n"
+"\n"
+"1. Invoicing > Configuration > Settings > Inventory Valuation: click **Valued Locations**\n"
+"   to review Production / Inventory Loss locations and their valuation accounts, or\n"
+"   **Product Categories** for the CE per-category valuation settings.\n"
+"2. Manufacturing > Configuration > Settings > WIP Accounting: set the Production WIP\n"
+"   Account and Production WIP Overhead Account per company and click **Post WIP\n"
+"   Accounting Entry** (or Invoicing > Accounting > Closing > Post WIP Accounting Entry)\n"
+"   to post/reverse a WIP entry.\n"
+"\n"
+"## Design and tests\n"
+"\n"
+"- Design document: [docs/modules/accounting/mrp_accountant.md](../../docs/modules/accounting/mrp_accountant.md)\n"
+"- Tests: `make test MODULES=complete_mrp_accountant,mrp_account,mrp_account_enterprise,stock_account`\n"
+"- Provenance: [provenance/complete_mrp_accountant.yaml](../../provenance/complete_mrp_accountant.yaml)"
+msgstr ""
+"# Complete MRP Accountant\n"
+"\n"
+"Üretim WIP muhasebesi ve stok değerleme için özgün Complete ayar köprüsü\n"
+"(Enterprise eşdeğerlik modülü değildir). Herhangi bir modeli değiştirmeden CE\n"
+"şirket alanlarını Üretim WIP hesabı için gösterir ve Stok Değerleme ayarları\n"
+"kısayolunu ekler.\n"
+"\n"
+"## Ekledikleri\n"
+"\n"
+"- **Üretim > Ayarlar > WIP Muhasebesi**: CE şirket alanları\n"
+"  `account_production_wip_account_id` ve `account_production_wip_overhead_account_id`\n"
+"  şirkete bağlı ayar olarak gösterilir; ayrıca mevcut CE mrp.account.wip.accounting\n"
+"  sihirbazını (mrp_account.action_wip_accounting) açan bir **WIP Muhasebe Kaydını\n"
+"  Muhasebeleştir** düğmesi/menüsü eklenir. Fatura > Muhasebe > Kapanış menüsünde de\n"
+"  ay sonu manuel WIP kaydı için **WIP Muhasebe Kaydını Muhasebeleştir** öğesi bulunur.\n"
+"- **Fatura > Ayarlar > Stok Değerleme**: **Değerlenen Konumlar**, stock.location\n"
+"  listesini Üretim ve Envanter Kaybı konumlarına (değerleme hesabı taşıyan CE kullanım\n"
+"  türleri) filtrelenmiş olarak açar; **Ürün Kategorileri** ise Değerleme, Maliyet\n"
+"  Yöntemi ve Stok Değerleme Hesabı'nın yapılandırıldığı CE ürün kategorilerini açar.\n"
+"- Yinelenecek EE şirket düzeyinde değerleme alanı yoktur; CE'nin kategori bazlı\n"
+"  değerleme modeli olduğu gibi korunur.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"mrp_account, stock_account, account (CE 20.0). Hiçbir model oluşturulmaz veya\n"
+"değiştirilmez; tüm kalıcılık mevcut res.company alanlarındadır.\n"
+"\n"
+"## Kullanım\n"
+"\n"
+"1. Fatura > Yapılandırma > Ayarlar > Stok Değerleme: **Değerlenen Konumlar** ile\n"
+"   Üretim / Envanter Kaybı konumlarını ve değerleme hesaplarını inceleyin veya\n"
+"   CE kategori bazlı değerleme ayarları için **Ürün Kategorileri**'ni açın.\n"
+"2. Üretim > Yapılandırma > Ayarlar > WIP Muhasebesi: şirket bazında Üretim WIP\n"
+"   Hesabı ve Üretim WIP Genel Gider Hesabı'nı ayarlayın ve **WIP Muhasebe Kaydını\n"
+"   Muhasebeleştir** (veya Fatura > Muhasebe > Kapanış > WIP Muhasebe Kaydını\n"
+"   Muhasebeleştir) ile bir WIP kaydı işleyin/ters kaydını yapın.\n"
+"\n"
+"## Tasarım ve testler\n"
+"\n"
+"- Tasarım belgesi: [docs/modules/accounting/mrp_accountant.md](../../docs/modules/accounting/mrp_accountant.md)\n"
+"- Testler: make test MODULES=complete_mrp_accountant,mrp_account,mrp_account_enterprise,stock_account\n"
+"- Provenans: [provenance/complete_mrp_accountant.yaml](../../provenance/complete_mrp_accountant.yaml)"
+
+#. module: complete_mrp_accountant
+msgid "Accounts used by the Manufacturing WIP entry (Manufacturing orders action Post WIP Accounting Entry)."
+msgstr "Üretim WIP kaydında kullanılan hesaplar (Üretim Emirleri işlemi: WIP Muhasebe Kaydını Muhasebeleştir)."
+
+#. module: complete_mrp_accountant
+msgid "Add or edit a production or inventory loss location"
+msgstr "Üretim veya envanter kayıp konumu ekleyin ya da düzenleyin"
+
+#. module: complete_mrp_accountant
+msgid "Complete MRP Accountant"
+msgstr "Complete Üretim Muhasebesi"
+
+#. module: complete_mrp_accountant
+msgid "Credited for the work-center overhead of a Manufacturing WIP entry."
+msgstr "Üretim WIP kaydının iş merkezi genel gideri için alacak kaydedilir."
+
+#. module: complete_mrp_accountant
+msgid "Debited when a Manufacturing WIP entry is posted; existing CE stock account fields are exposed here and stay per company."
+msgstr "Üretim WIP kaydı işlendiğinde borç kaydedilir; mevcut CE stok hesap alanları burada gösterilir ve şirket bazında kalır."
+
+#. module: complete_mrp_accountant
+msgid "Expose Manufacturing WIP accounts in Settings and add an Inventory Valuation settings shortcut to the valued stock locations (original Complete settings bridge)"
+msgstr "Üretim WIP hesaplarını Ayarlar'da gösterir ve Stok Değerleme ayarlarına değerlenen stok konumları için kısayol ekler (özgün Complete ayar köprüsü)"
+
+#. module: complete_mrp_accountant
+msgid "Inventory Valuation"
+msgstr "Stok Değerleme"
+
+#. module: complete_mrp_accountant
+msgid "Manufacturing WIP Accounts"
+msgstr "Üretim WIP Hesapları"
+
+#. module: complete_mrp_accountant
+msgid "Open the existing CE Manufacturing WIP wizard for month-end WIP posting (manual entry when no manufacturing order is selected)."
+msgstr "Ay sonu WIP kaydı için mevcut CE Üretim WIP sihirbazını açar (üretim emri seçilmediğinde manuel kayıt)."
+
+#. module: complete_mrp_accountant
+msgid "Post WIP Accounting Entry"
+msgstr "WIP Muhasebe Kaydını Muhasebeleştir"
+
+#. module: complete_mrp_accountant
+msgid "Product Categories"
+msgstr "Ürün Kategorileri"
+
+#. module: complete_mrp_accountant
+msgid "Product Category Valuation"
+msgstr "Ürün Kategorisi Değerleme"
+
+#. module: complete_mrp_accountant
+msgid ""
+"Production and Inventory Loss locations can carry a valuation account\n"
+"                (Cost of Production / Loss Account). The Stock Valuation Account is\n"
+"                chosen per product category."
+msgstr ""
+"Üretim ve Envanter Kaybı konumları bir değerleme hesabı taşıyabilir\n"
+"                (Üretim Maliyeti / Kayıp Hesabı). Stok Değerleme Hesabı\n"
+"                ürün kategorisi bazında seçilir."
+
+#. module: complete_mrp_accountant
+msgid "Production and Inventory Loss locations that carry a valuation account and appear in stock valuation reclassification."
+msgstr "Değerleme hesabı taşıyan ve stok değerleme yeniden sınıflandırmasında görünen Üretim ve Envanter Kaybı konumları."
+
+#. module: complete_mrp_accountant
+msgid "Valuation, Cost Method and Stock Valuation Account are chosen per product category in CE; open the categories to configure them."
+msgstr "CE'de Değerleme, Maliyet Yöntemi ve Stok Değerleme Hesabı ürün kategorisi bazında seçilir; yapılandırmak için kategorileri açın."
+
+#. module: complete_mrp_accountant
+msgid "Valued Locations"
+msgstr "Değerlenen Konumlar"
+
+#. module: complete_mrp_accountant
+msgid "Valued Stock Locations"
+msgstr "Değerlenen Stok Konumları"
+
+#. module: complete_mrp_accountant
+msgid "WIP Accounting"
+msgstr "WIP Muhasebesi"
+
+#. module: complete_mrp_accountant
+msgid "list,form"
+msgstr "list,form"
+
+#. module: complete_mrp_accountant
+msgid "{'search_default_inventory': 1, 'search_default_prod_inv_location': 1}"
+msgstr "{'search_default_inventory': 1, 'search_default_prod_inv_location': 1}"

@@ -1,0 +1,10 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_mrp_wip_accounting"
+              name="Post WIP Accounting Entry"
+              parent="account.account_closing_menu"
+              action="mrp_account.action_wip_accounting"
+              sequence="50"
+              groups="account.group_account_manager"/>
+</odoo>

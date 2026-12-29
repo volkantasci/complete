@@ -1,0 +1,20 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_mrp_accountant
+track: original
+design_doc: docs/modules/accounting/mrp_accountant.md
+public_sources:
+- 'Owner R2 requirement: 050a complete_mrp_accountant settings bridge — expose CE Manufacturing WIP accounts on res.config.settings, add Inventory Valuation/locations shortcut, and open the existing CE WIP wizard (original Complete feature; not EE parity)'
+- 'Odoo 20 Community public source: stock_account res.company account_production_wip_account_id / account_production_wip_overhead_account_id; mrp_account wizard mrp.account.wip.accounting and action_wip_accounting; stock action_prod_inv_location_form and stock.location search filters inventory/prod_inv_location; product.product_category_action_form and product.category valuation fields'
+implementer_sessions:
+- f2949f57-27bd-46c6-a0e1-583aad41306e
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2026-12-29'
+  verified: '2026-12-29'
+approvals:
+- 'owner: R2 program and 050a complete_mrp_accountant settings bridge scope approved (2026-12-29)'
+- 'odoo_tests: complete_mrp_accountant suite 11/11 on Odoo 20 Community (2026-12-29)'
