@@ -504,14 +504,20 @@
 
 // 32x32 Category Icon Badges
 .o_mkauto_cat_icon {
-    width: 30px;
-    height: 30px;
-    flex: 0 0 30px;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
     border-radius: 5px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 16px;
+
+    .oi {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
 
     &.cat_communicate {
         color: #017e84;
@@ -839,6 +845,10 @@
             padding: 2px 0;
         }
     }
+}
+
+.o_ma_update_path {
+    flex: 1 1 125px;
 }
 
 .o_mkauto_trigger_title input {
