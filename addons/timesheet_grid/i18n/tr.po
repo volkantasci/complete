@@ -1,0 +1,1263 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* timesheet_grid
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:53+0000\n"
+"PO-Revision-Date: 2026-12-29 17:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: timesheet_grid
+#: model:ir.module.module,description:base.module_timesheet_grid
+msgid ""
+"# Timesheets (`timesheet_grid`)\n"
+"\n"
+"Clean-room AGPL-3.0-only Timesheets Grid application for Complete on Odoo 20 Community.\n"
+"\n"
+"Delivers full visual and UX parity for **My Timesheets**, **All Timesheets**,\n"
+"**To Validate** (**Last Period** and **All Timesheets**), the global navbar\n"
+"**Timesheets Systray** live timer popover (`Shift+R` / `Alt+Shift+R`), manager\n"
+"validation and last-validated-date locking, **Merge Timesheets**, Timesheets Settings\n"
+"(Time Rounding, Timesheets Assistant, Employee & Approver Reminders), automated\n"
+"reminder crons, and dark-theme / mobile responsiveness.\n"
+"\n"
+"## Wave R1 batch 045 delta\n"
+"\n"
+"- **R36 merge selection:** `account.analytic.line._get_timesheets_to_merge()` returns draft lines with a project set, and the Merge Timesheets action uses the hook, warning when fewer than two lines are eligible.\n"
+"- **R37 menu blacklist:** the Timesheets configuration, assistant and billable-time menus evaluate visibility against the user's companies, time-encoding unit, assistant/approver/HR groups and leaderboard toggle.\n"
+"- **R38 sticky KPI header:** the KPI/leaderboard header stays sticky at the top-left of the scrolling grid; the EE-only ActiveWatch task-name hooks are out of scope.\n"
+"\n"
+"No new screenshots were added for this delta; baseline captures remain.\n"
+"\n"
+"## Wave R1 batch 047 delta\n"
+"\n"
+"- **R10 systray:** the lazy session flag stays true on a database with no employee yet and hidden when employees exist but the user has none; the idle greeting falls back to the user's own name; list rows carry full-text tooltips; the copy button uses zero horizontal padding; opening the systray no longer pauses or resumes the timer. **R10.4:** the first-open time, manual-change flag, running state and active timesheet identifier are stored under database- and user-scoped keys (`.db_<db>.user_<uid>`) while the baseline `complete_ts_session_<uid>_<date>` key keeps its name and payload shape.\n"
+"- **R11 prefill:** `account.analytic.line._get_timesheet_systray_pre_filled_form_fields()` lists the prefillable fields and `default_get` drops the task prefill from the `timesheet_systray_prefill` context when the record is missing or inaccessible; the systray discards a stale stored prefill.\n"
+"- **R12 copy guard:** the row copy action runs inside the shared view-button callback wrapper with an in-progress guard that ignores a second copy and row clicks while it runs.\n"
+"- **R13 menu blacklist:** menu identifiers resolve through the model-data identifier conversion helper (missing identifiers yield an empty entry) and the days-encoding check compares resolved unit identifiers.\n"
+"- **R16 overtime:** employee section indications show for any defined allocation with a non-zero difference, including positive overtime on non-working days. Project and task grid rows show the allocated-minus-recorded indication only when the allocation is above zero, with success up to four fifths spent, warning below the allocation and danger over it; the renderer receives the reactive target-left / target-limits-set / working-hours props from `get_planned_and_worked_hours` data, and the indication component's hook validates those optional props without changing them (`static/src/views/timesheet_overtime.js`, plus the optional `getRowOvertimeProps` renderer prop in `web_grid`). Unavailability cells keep the baseline behaviour.\n"
+"- **R17 inline form:** the save button receives the disabled class while saving and the description input carries the standard text-field class.\n"
+"\n"
+"- **R14 Timesheets Assistant:** target-aware matching by normalised group key (`static/src/assistant/assistant_model.js`), Odoo page rows resolved from the page address (`resolve_assistant_odoo_page`), Odoo server events (calendar meetings) flagged as Odoo events that name only themselves, fast-switch short-group merging with away carry reset, template matching/keys inherited from the name source, atomic pending learning in the frequency viewer local config, and target resolution restricted to selected companies and current-user read access with source display names (`models/assistant.py`).\n"
+"- **R15 suggestion rows:** the by-project and timeline rows keep the description width while selecting (toolbar hidden with visibility and pointer-events at extra-large, display none below; row padding changes only on small screens) and keep the timesheet-enabled project / non-unmatched take condition.\n"
+"- **R18.1 sample plugin:** `static/src/assistant/fake_events.js` reads at most ten timesheet-enabled non-template projects and one hundred non-template tasks, and produces no project fake events when no project qualifies.\n"
+"- **R18.2 tours:** the grid input tour enters ten with the cell input and the auto step, and the systray icon is matched by its `play_circle` data value; the tours live in `static/tests/tours/timesheet_tours.js` under `web.assets_tests`.\n"
+"- **Tests:** hoot unit tests (`static/tests/assistant_model.test.js` with `tests/test_hoot.py`), server tests for rules/page/events/target resolution and R15 source assertions, plus a headless-Chrome walkthrough of the assistant route (suggestions render, selection keeps description width, taking a row creates the timesheet and hides the record).\n"
+"\n"
+"The menu blacklist conditions of 045 R37, merge hook of R36 and sticky header of R38 are unchanged.\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/timesheet_grid/`:\n"
+"\n"
+"![My Timesheets Grid (Dark)](../../docs/assets/timesheet_grid/01-my-timesheets-grid-dark.png)\n"
+"\n"
+"![My Timesheets Grid (Mobile)](../../docs/assets/timesheet_grid/01-my-timesheets-grid.mobile.png)\n"
+"\n"
+"![My Timesheets Grid](../../docs/assets/timesheet_grid/01-my-timesheets-grid.png)\n"
+"\n"
+"![All Timesheets Grid (Dark)](../../docs/assets/timesheet_grid/02-all-timesheets-grid-dark.png)\n"
+"\n"
+"![All Timesheets Grid](../../docs/assets/timesheet_grid/02-all-timesheets-grid.png)\n"
+"\n"
+"![Validate Timesheets](../../docs/assets/timesheet_grid/03-validate-timesheets.png)\n"
+""
+msgstr ""
+"# Çalışma Çizelgeleri (`timesheet_grid`)\n"
+"\n"
+"Complete için Odoo 20 Community üzerinde temiz oda AGPL-3.0-only Çalışma Çizelgeleri Izgara uygulaması.\n"
+"\n"
+"**Çalışma Çizelgelerim**, **Tüm Çalışma Çizelgeleri**, **Doğrulanacaklar** (**Son Dönem** ve **Tüm Çalışma Çizelgeleri**), genel gezinme çubuğu **Çalışma Çizelgeleri Sistem Tepsisi** canlı zamanlayıcı açılır penceresi (`Shift+R` / `Alt+Shift+R`), yönetici doğrulaması ve son doğrulama tarihi kilitleme, **Çalışma Çizelgelerini Birleştir**, Çalışma Çizelgeleri Ayarları (Süre Yuvarlama, Çalışma Çizelgeleri Asistanı, Çalışan ve Onaylayıcı Hatırlatmaları), otomatik hatırlatma cron'ları ve koyu tema / mobil uyumluluk için tam görsel ve UX paritesi sunar.\n"
+"\n"
+"## Wave R1 batch 045 deltası\n"
+"\n"
+"- **R36 birleştirme seçimi:** `account.analytic.line._get_timesheets_to_merge()` projesi atanmış taslak satırları döndürür ve Çalışma Çizelgelerini Birleştir işlemi bu kancayı kullanır; uygun satır ikiden azsa uyarır.\n"
+"- **R37 menü kara listesi:** Çalışma Çizelgeleri yapılandırma, asistan ve faturalandırılabilir zaman menüleri görünürlüğü kullanıcının firmalarına, zaman kodlama birimine, asistan/onaylayıcı/İK gruplarına ve liderlik tablosu anahtarına göre değerlendirir.\n"
+"- **R38 yapışkan KPI başlığı:** KPI/liderlik tablosu başlığı kayan ızgaranın sol üstünde yapışkan kalır; yalnızca EE'ye özgü ActiveWatch görev adı kancaları kapsam dışıdır.\n"
+"\n"
+"Bu delta için yeni ekran görüntüsü eklenmedi; temel yakalamalar geçerli.\n"
+"\n"
+"## Wave R1 batch 047 deltası\n"
+"\n"
+"- **R10 sistem tepsisi:** tembel oturum bayrağı, henüz çalışanı olmayan bir veritabanında true kalır ve çalışanlar var ama kullanıcının yoksa gizlenir; boştaki karşılama kullanıcının kendi adına geri döner; liste satırları tam metin araç ipuçları taşır; kopyala düğmesi sıfır yatay iç boşluk kullanır; sistem tepsisini açmak artık zamanlayıcıyı duraklatmaz veya sürdürmez. **R10.4:** ilk açılma zamanı, elle değişiklik bayrağı, çalışma durumu ve etkin çalışma çizelgesi tanımlayıcısı veritabanı ve kullanıcı kapsamlı anahtarlar altında (`.db_<db>.user_<uid>`) saklanır; temel `complete_ts_session_<uid>_<date>` anahtarı adını ve yük biçimini korur.\n"
+"- **R11 ön doldurma:** `account.analytic.line._get_timesheet_systray_pre_filled_form_fields()` ön doldurulabilir alanları listeler ve `default_get`, kayıt eksik veya erişilemezken `timesheet_systray_prefill` bağlamından görev ön doldurmasını düşürür; sistem tepsisi eski bir saklanan ön doldurmayı atar.\n"
+"- **R12 kopyalama koruması:** satır kopyalama işlemi, paylaşılan görünüm düğmesi geri çağrı sarmalayıcısının içinde çalışır ve çalışırken ikinci bir kopyalamayı ve satır tıklamalarını yoksayan bir devam eden iş korumasına sahiptir.\n"
+"- **R13 menü kara listesi:** menü tanımlayıcıları model-veri tanımlayıcı dönüştürme yardımcısıyla çözülür (eksik tanımlayıcı boş bir girdi verir) ve gün kodlaması denetimi çözülmüş birim tanımlayıcılarını karşılaştırır.\n"
+"- **R16 fazla mesai:** çalışan bölümü göstergeleri, çalışma dışı günlerdeki pozitif fazla mesai dahil herhangi bir tanımlı tahsis ve sıfır olmayan fark için görünür. Proje ve görev ızgara satırları ayrılan-eksi-kaydedilen göstergesini yalnızca tahsis sıfırın üzerindeyken gösterir; harcanan dörtte bire kadar başarı, tahsisin altında uyarı ve üzerinde tehlike rengiyle; oluşturucu `get_planned_and_worked_hours` verisinden tepkisel target-left / target-limits-set / working-hours özelliklerini alır ve gösterge bileşeninin kancası bu isteğe bağlı özellikleri değiştirmeden doğrular (`static/src/views/timesheet_overtime.js`, ayrıca `web_grid` içinde isteğe bağlı `getRowOvertimeProps` oluşturucu özelliği). Kullanılamazlık hücreleri temel davranışı korur.\n"
+"- **R17 satır içi form:** kaydet düğmesi kaydederken devre dışı sınıfını alır ve açıklama girdisi standart metin alanı sınıfını taşır.\n"
+"\n"
+"- **R14 Çalışma Çizelgeleri Asistanı:** normalleştirilmiş grup anahtarıyla hedef bilinçli eşleştirme (`static/src/assistant/assistant_model.js`), sayfa adresinden çözülen Odoo sayfa satırları (`resolve_assistant_odoo_page`), yalnızca kendilerini adlandıran Odoo olayları olarak işaretlenen Odoo sunucu olayları (takvim toplantıları), uzakta taşıma sıfırlamasıyla hızlı geçiş kısa grup birleştirme, ad kaynağından devralınan şablon eşleştirme/anahtarlar, sıklık görüntüleyici yerel yapılandırmasında atomik bekleyen öğrenme ve kaynak görünen adlarıyla seçilen firmalar ve geçerli kullanıcı okuma erişimiyle sınırlı hedef çözümleme (`models/assistant.py`).\n"
+"- **R15 öneri satırları:** projeye göre ve zaman çizelgesi satırları seçim sırasında açıklama genişliğini korur (araç çubuğu ekstra büyükte visibility ve pointer-events ile gizlenir, küçükte display none; satır iç boşluğu yalnızca küçük ekranlarda değişir) ve çalışma çizelgesi etkin proje / eşleşmemiş olmayan alma koşulunu korur.\n"
+"- **R18.1 örnek eklenti:** `static/src/assistant/fake_events.js` en fazla on çalışma çizelgesi etkin şablon olmayan proje ve yüz şablon olmayan görev okur ve hiçbir proje uygun değilse proje sahte olayı üretmez.\n"
+"- **R18.2 turlar:** ızgara giriş turu onu hücre girdisi ve otomatik adımla girer ve sistem tepsisi simgesi `play_circle` veri değeriyle eşleştirilir; turlar `web.assets_tests` altında `static/tests/tours/timesheet_tours.js` içinde yaşar.\n"
+"- **Testler:** hoot birim testleri (`static/tests/assistant_model.test.js` ile `tests/test_hoot.py`), kurallar/sayfa/olaylar/hedef çözümleme için sunucu testleri ve R15 kaynak doğrulamaları, ayrıca asistan rotasının başsız Chrome adım adım yürüyüşü (öneriler görüntülenir, seçim açıklama genişliğini korur, bir satırı almak çalışma çizelgesini oluşturur ve kaydı gizler).\n"
+"\n"
+"045 R37'nin menü kara listesi koşulları, R36'nın birleştirme kancası ve R38'in yapışkan başlığı değişmedi.\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil) `docs/assets/timesheet_grid/` altında yakalandı:\n"
+"\n"
+"![Çalışma Çizelgelerim Izgarası (Koyu)](../../docs/assets/timesheet_grid/01-my-timesheets-grid-dark.png)\n"
+"\n"
+"![Çalışma Çizelgelerim Izgarası (Mobil)](../../docs/assets/timesheet_grid/01-my-timesheets-grid.mobile.png)\n"
+"\n"
+"![Çalışma Çizelgelerim Izgarası](../../docs/assets/timesheet_grid/01-my-timesheets-grid.png)\n"
+"\n"
+"![Tüm Çalışma Çizelgeleri Izgarası (Koyu)](../../docs/assets/timesheet_grid/02-all-timesheets-grid-dark.png)\n"
+"\n"
+"![Tüm Çalışma Çizelgeleri Izgarası](../../docs/assets/timesheet_grid/02-all-timesheets-grid.png)\n"
+"\n"
+"![Çalışma Çizelgelerini Doğrula](../../docs/assets/timesheet_grid/03-validate-timesheets.png)\n"
+""
+
+#. module: timesheet_grid
+#: model:mail.template,body_html:timesheet_grid.mail_template_timesheet_reminder
+msgid ""
+"<div>\n"
+"                    <p>Hello <t t-out=\"object.name\"></t>,</p>\n"
+"                    <p>\n"
+"                        One or more members of your team have unvalidated timesheets from the\n"
+"                        completed period ready for your review and approval.\n"
+"                    </p>\n"
+"                    <p style=\"margin: 16px 0;\">\n"
+"                        <a t-attf-href=\"{{ object.get_base_url() }}/odoo/validate-timesheets\" style=\"background-color:#714B67;color:#ffffff;padding:8px 16px;text-decoration:none;border-radius:4px;\">\n"
+"                            Review Team Timesheets\n"
+"                        </a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<div>\n"
+"                    <p>Merhaba <t t-out=\"object.name\"></t>,</p>\n"
+"                    <p>\n"
+"                        Ekibinizden bir veya daha fazla kişinin tamamlanan döneme ait\n"
+"                        doğrulanmamış çalışma çizelgeleri incelemeniz ve onaylamanız için hazır.\n"
+"                    </p>\n"
+"                    <p style=\"margin: 16px 0;\">\n"
+"                        <a t-attf-href=\"{{ object.get_base_url() }}/odoo/validate-timesheets\" style=\"background-color:#714B67;color:#ffffff;padding:8px 16px;text-decoration:none;border-radius:4px;\">\n"
+"                            Ekip Çalışma Çizelgelerini İncele\n"
+"                        </a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+
+#. module: timesheet_grid
+#: model:mail.template,body_html:timesheet_grid.mail_template_timesheet_reminder_user
+msgid ""
+"<div>\n"
+"                    <p>Hello <t t-out=\"object.name\"></t>,</p>\n"
+"                    <p>\n"
+"                        Your recorded hours for the completed period appear to be below your\n"
+"                        scheduled working hours. Please review and log any remaining activities\n"
+"                        in your timesheet grid.\n"
+"                    </p>\n"
+"                    <p style=\"margin: 16px 0;\">\n"
+"                        <a t-attf-href=\"{{ object.get_base_url() }}/odoo/timesheets?reminder_interval={{ object.company_id.timesheet_mail_employee_interval or 'weeks' }}\" style=\"background-color:#714B67;color:#ffffff;padding:8px 16px;text-decoration:none;border-radius:4px;\">\n"
+"                            Open My Timesheets\n"
+"                        </a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<div>\n"
+"                    <p>Merhaba <t t-out=\"object.name\"></t>,</p>\n"
+"                    <p>\n"
+"                        Tamamlanan döneme ait kayıtlı saatleriniz planlanan çalışma\n"
+"                        saatlerinizin altında görünüyor. Lütfen kalan etkinlikleri inceleyip\n"
+"                        çalışma çizelgesi ızgaranıza kaydedin.\n"
+"                    </p>\n"
+"                    <p style=\"margin: 16px 0;\">\n"
+"                        <a t-attf-href=\"{{ object.get_base_url() }}/odoo/timesheets?reminder_interval={{ object.company_id.timesheet_mail_employee_interval or 'weeks' }}\" style=\"background-color:#714B67;color:#ffffff;padding:8px 16px;text-decoration:none;border-radius:4px;\">\n"
+"                            Çalışma Çizelgelerimi Aç\n"
+"                        </a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "<span>days</span>"
+msgstr "<span>gün</span>"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "<span>min</span>"
+msgstr "<span>dk</span>"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "A project is required to log time directly in this cell. Group the grid by Project or use the form dialog to pick a project."
+msgstr "Bu hücreye doğrudan süre kaydetmek için bir proje gerekir. Izgarayı Projeye göre gruplayın veya form iletişim kutusuyla bir proje seçin."
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_res_groups
+msgid "Access Groups"
+msgstr "Erişim Grupları"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Add"
+msgstr "Ekle"
+
+#. module: timesheet_grid
+#: model:ir.ui.menu,name:timesheet_grid.menu_timesheet_to_validate_all
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee
+msgid "All Timesheets"
+msgstr "Tüm Çalışma Çizelgeleri"
+
+#. module: timesheet_grid
+#: model:ir.actions.act_window,name:timesheet_grid.timesheet_grid_to_validate_all_timesheets_action
+msgid "All Timesheets to Validate"
+msgstr "Doğrulanacak Tüm Çalışma Çizelgeleri"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/wizard/hr_timesheet_merge_wizard.py:0
+msgid "All selected timesheets must share a single encoding unit of measure."
+msgstr "Seçilen tüm çalışma çizelgeleri tek bir kodlama ölçü birimini paylaşmalıdır."
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Already installed? Make sure the tracker is running, then enable \"Apps on Device\" in your browser settings."
+msgstr "Zaten yüklü mü? İzleyicinin çalıştığından emin olun, ardından tarayıcı ayarlarınızda \"Cihazdaki Uygulamalar\"ı etkinleştirin."
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__amount
+msgid "Amount"
+msgstr "Tutar"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "Analitik Satırı"
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__aw_rule__type__app
+msgid "Application"
+msgstr "Uygulama"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__timesheet_mail_allow
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__reminder_allow
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Approver Reminder"
+msgstr "Onaylayıcı Hatırlatma"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__timesheet_mail_delay
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__reminder_delay
+msgid "Approver Reminder Delay"
+msgstr "Onaylayıcı Hatırlatma Gecikmesi"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__timesheet_mail_interval
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__reminder_interval
+msgid "Approver Reminder Frequency"
+msgstr "Onaylayıcı Hatırlatma Sıklığı"
+
+#. module: timesheet_grid
+#: model:ir.ui.menu,name:timesheet_grid.menu_timesheet_assistant
+msgid "Assistant"
+msgstr "Asistan"
+
+#. module: timesheet_grid
+#: model:ir.actions.act_window,name:timesheet_grid.action_aw_rules_global
+#: model:ir.ui.menu,name:timesheet_grid.menu_timesheet_assistant_rules
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.aw_rule_list_view
+msgid "Assistant Rules"
+msgstr "Asistan Kuralları"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "By Project"
+msgstr "Projeye Göre"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.hr_timesheet_merge_wizard_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__type
+msgid "Category"
+msgstr "Kategori"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Classify recorded workstation activity with matching rules and suggest timesheet entries"
+msgstr "Kaydedilen iş istasyonu etkinliğini eşleşen kurallarla sınıflandırın ve çalışma çizelgesi girişleri önerin"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_res_company
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: timesheet_grid
+#: model:ir.ui.menu,name:timesheet_grid.menu_timesheet_config_dropdown
+msgid "Configuration"
+msgstr "Ayarlar"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Configure Rules"
+msgstr "Kuralları Yapılandır"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Configure minimum duration and upward rounding step for live timer entries"
+msgstr "Canlı zamanlayıcı girişleri için en düşük süreyi ve yukarı yuvarlama adımını yapılandırın"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Copy and start new timer"
+msgstr "Kopyala ve yeni zamanlayıcı başlat"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Create"
+msgstr "Oluştur"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__create_uid
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__create_date
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__date
+msgid "Date"
+msgstr "Tarih"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee_validation
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_project
+msgid "Day"
+msgstr "Gün"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__department_ids
+msgid "Departments"
+msgstr "Departmanlar"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__name
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/views/timesheet_overtime.js:0
+msgid "Difference between allocated and recorded time"
+msgstr "Ayrılan ile kaydedilen süre arasındaki fark"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/views/timesheet_overtime.js:0
+msgid "Difference between allocated and recorded time for %(name)s"
+msgstr "%(name)s için ayrılan ile kaydedilen süre arasındaki fark"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Discard"
+msgstr "Sil"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_ir_http__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_project_project__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_project_task__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_groups__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_users__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_timesheet_grid_mixin__display_name
+#: model:ir.model.fields,field_description:timesheet_grid.field_timesheets_analysis_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__account_analytic_line__validated_status__draft
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__timesheets_analysis_report__validated_status__draft
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_search_inherit_grid
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Duration"
+msgstr "Süre"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Email active employees periodically when logged hours fall short for the finished period"
+msgstr "Tamamlanan döneme ait kayıtlı saatler yetersiz kaldığında etkin çalışanlara düzenli olarak e-posta gönder"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Email timesheet approvers periodically when team entries remain awaiting approval"
+msgstr "Ekip girişleri onay beklemeye devam ettiğinde çalışma çizelgesi onaylayıcılarına düzenli olarak e-posta gönder"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_hr_employee
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__employee_id
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__timesheet_mail_employee_allow
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__reminder_user_allow
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Employee Reminder"
+msgstr "Çalışan Hatırlatması"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__timesheet_mail_employee_delay
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__reminder_user_delay
+msgid "Employee Reminder Delay"
+msgstr "Çalışan Hatırlatma Gecikmesi"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__timesheet_mail_employee_interval
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__reminder_user_interval
+msgid "Employee Reminder Frequency"
+msgstr "Çalışan Hatırlatma Sıklığı"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,help:timesheet_grid.field_res_config_settings__group_timesheet_assistant
+msgid "Enable activity rules and the Timesheets Assistant link in the systray."
+msgstr "Sistem tepsisinde etkinlik kurallarını ve Çalışma Çizelgeleri Asistanı bağlantısını etkinleştirin."
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__encoding_uom_id
+msgid "Encoding Unit"
+msgstr "Kodlama Birimi"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "End Session"
+msgstr "Oturumu Bitir"
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__aw_rule__applies_to__everyone
+msgid "Everyone"
+msgstr "Herkes"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Frequency"
+msgstr "Sıklık"
+
+#. module: timesheet_grid
+#: model:res.groups,comment:timesheet_grid.group_timesheet_assistant
+msgid "Grants access to Timesheets Assistant rules and systray link."
+msgstr "Çalışma Çizelgeleri Asistanı kurallarına ve sistem tepsisi bağlantısına erişim verir."
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Hours cannot be logged on project '%s' because timesheets are disabled."
+msgstr "Çalışma çizelgeleri devre dışı olduğu için '%s' projesine saat kaydedilemez."
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_employee__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_ir_http__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_project_project__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_project_task__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_groups__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_users__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_timesheet_grid_mixin__id
+#: model:ir.model.fields,field_description:timesheet_grid.field_timesheets_analysis_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__always_active
+msgid "Ignore Idle"
+msgstr "Boşta Kalmayı Yoksay"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,help:timesheet_grid.field_account_analytic_line__validated
+msgid "Indicates whether a manager or timesheet approver has locked this entry."
+msgstr "Bir yönetici veya çalışma çizelgesi onaylayıcısının bu girişi kilitleyip kilitlemediğini belirtir."
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Install our activity tracker to automate your timesheet suggestions."
+msgstr "Çalışma çizelgesi önerilerinizi otomatikleştirmek için etkinlik izleyicimizi yükleyin."
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/assistant_action.js:0
+msgid "Install the activity tracker companion to capture activity automatically."
+msgstr "Etkinliği otomatik olarak yakalamak için etkinlik izleyici yardımcı uygulamasını yükleyin."
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__side_activity
+msgid "Interruption"
+msgstr "Kesinti"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__is_hatched
+msgid "Is Hatched"
+msgstr "Taralı"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__is_timer_running
+msgid "Is Timer Running"
+msgstr "Zamanlayıcı Çalışıyor"
+
+#. module: timesheet_grid
+#: model:ir.ui.menu,name:timesheet_grid.menu_timesheet_to_validate_last_period
+msgid "Last Period"
+msgstr "Son Dönem"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__write_uid
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__write_date
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_employee__last_validated_timesheet_date
+msgid "Last Validated Timesheet Date"
+msgstr "Son Doğrulanan Çalışma Çizelgesi Tarihi"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Loading suggestions..."
+msgstr "Öneriler yükleniyor..."
+
+#. module: timesheet_grid
+#: model:ir.actions.act_window,name:timesheet_grid.action_aw_rules_local
+#: model:ir.ui.menu,name:timesheet_grid.menu_timesheet_local_assistant_rules
+msgid "Local Assistant Rules"
+msgstr "Yerel Asistan Kuralları"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__regex
+msgid "Match Pattern"
+msgstr "Eşleşme Deseni"
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__aw_rule__type__meeting
+msgid "Meeting"
+msgstr "Toplantı"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menü"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.hr_timesheet_merge_wizard_form
+msgid "Merge"
+msgstr "Birleştir"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+#: model:ir.actions.server,name:timesheet_grid.action_server_merge_timesheets
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.hr_timesheet_merge_wizard_form
+msgid "Merge Timesheets"
+msgstr "Çalışma Çizelgelerini Birleştir"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_hr_timesheet_merge_wizard
+msgid "Merge Timesheets Wizard"
+msgstr "Çalışma Çizelgelerini Birleştirme Sihirbazı"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__timesheet_min_duration
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Minimal Duration"
+msgstr "En Düşük Süre"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__threshold
+msgid "Minimum Seconds"
+msgstr "En Düşük Saniye"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,help:timesheet_grid.field_res_config_settings__timesheet_min_duration
+msgid "Minimum minutes recorded when stopping a live timesheet timer."
+msgstr "Canlı çalışma çizelgesi zamanlayıcısı durdurulurken kaydedilen en düşük dakika."
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee_validation
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_project
+msgid "Month"
+msgstr "Ay"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_search_inherit_grid
+msgid "My Team"
+msgstr "Takımım"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_project
+msgid "My Timesheets"
+msgstr "Çalışma Çizelgelerim"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "New Timesheet"
+msgstr "Yeni Çalışma Çizelgesi"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__timesheet_mail_nextdate
+msgid "Next Approver Reminder Date"
+msgstr "Sonraki Onaylayıcı Hatırlatma Tarihi"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_company__timesheet_mail_employee_nextdate
+msgid "Next Employee Reminder Date"
+msgstr "Sonraki Çalışan Hatırlatma Tarihi"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Next day"
+msgstr "Sonraki gün"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "No eligible timesheets to validate (entries may be future-dated or outside your team)."
+msgstr "Doğrulanacak uygun çalışma çizelgesi yok (girişler ileri tarihli veya takımınızın dışında olabilir)."
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "No suggestions yet"
+msgstr "Henüz öneri yok"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "No timesheets logged for this day yet."
+msgstr "Bu gün için henüz çalışma çizelgesi kaydedilmedi."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Only Timesheet Approvers or Administrators may change validation state."
+msgstr "Doğrulama durumunu yalnızca Çalışma Çizelgesi Onaylayıcıları veya Yöneticiler değiştirebilir."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Only a designated manager or timesheet approver may approve team timesheets."
+msgstr "Ekip çalışma çizelgelerini yalnızca atanmış bir yönetici veya çalışma çizelgesi onaylayıcısı onaylayabilir."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Only a designated manager or timesheet approver may reset validated timesheets."
+msgstr "Doğrulanmış çalışma çizelgelerini yalnızca atanmış bir yönetici veya çalışma çizelgesi onaylayıcısı sıfırlayabilir."
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Open Assistant"
+msgstr "Asistanı Aç"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Open Form"
+msgstr "Formu Aç"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.js:0
+msgid "Open Timesheets Timer"
+msgstr "Çalışma Çizelgeleri Zamanlayıcısını Aç"
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__aw_rule__type__other
+msgid "Other"
+msgstr "Diğer"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.js:0
+msgid "Please enter a valid duration."
+msgstr "Lütfen geçerli bir süre girin."
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Previous day"
+msgstr "Önceki gün"
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__aw_rule__applies_to__private
+msgid "Private"
+msgstr "Özel"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+#: model:ir.model,name:timesheet_grid.model_project_project
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__project_id
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__project_id
+msgid "Project"
+msgstr "Proje"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Project..."
+msgstr "Proje..."
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Herkese Açık Personel"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,help:timesheet_grid.field_aw_rule__regex
+msgid "Regular expression matched against captured window or tab titles."
+msgstr "Yakalanan pencere veya sekme başlıklarıyla eşleştirilen düzenli ifade."
+
+#. module: timesheet_grid
+#: model:mail.template,subject:timesheet_grid.mail_template_timesheet_reminder_user
+msgid "Reminder: Complete your timesheets for the last period"
+msgstr "Hatırlatma: Son dönem çalışma çizelgelerinizi tamamlayın"
+
+#. module: timesheet_grid
+#: model:mail.template,subject:timesheet_grid.mail_template_timesheet_reminder
+msgid "Reminder: Team timesheets awaiting your validation"
+msgstr "Hatırlatma: Takım çalışma çizelgeleri doğrulamanızı bekliyor"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Remove suggestion"
+msgstr "Öneriyi kaldır"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Reset"
+msgstr "Sıfırla"
+
+#. module: timesheet_grid
+#: model:ir.actions.server,name:timesheet_grid.action_server_invalidate_timesheet
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_form_inherit_grid
+msgid "Reset to draft"
+msgstr "Taslağa ayarla"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,help:timesheet_grid.field_res_config_settings__timesheet_rounding
+msgid "Round live timer durations upward to multiples of this many minutes."
+msgstr "Canlı zamanlayıcı sürelerini bu kadar dakikanın katlarına yukarı yuvarlayın."
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__timesheet_rounding
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Round up"
+msgstr "Yukarı yuvarla"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__name
+msgid "Rule Name"
+msgstr "Kural Adı"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.js:0
+msgid "Select a project before saving the timesheet entry."
+msgstr "Çalışma çizelgesi girişini kaydetmeden önce bir proje seçin."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/wizard/hr_timesheet_merge_wizard.py:0
+msgid "Select at least two draft timesheets to merge."
+msgstr "Birleştirmek için en az iki taslak çalışma çizelgesi seçin."
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__aw_rule__applies_to__departments
+msgid "Selected Departments"
+msgstr "Seçilen Departmanlar"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: timesheet_grid
+#: model:ir.ui.menu,name:timesheet_grid.menu_timesheet_config_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Start Now"
+msgstr "Şimdi Başla"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Start Session"
+msgstr "Oturumu Başlat"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__description
+msgid "Subtitle Template"
+msgstr "Alt Başlık Şablonu"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Suggestions"
+msgstr "Öneriler"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_project_task
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__task_id
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__task_id
+msgid "Task"
+msgstr "Görev"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Task..."
+msgstr "Görev..."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "There are no timesheets to merge: select at least two draft timesheets with a project."
+msgstr "Birleştirilecek çalışma çizelgesi yok: projesi olan en az iki taslak çalışma çizelgesi seçin."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "There are no validated timesheets eligible to reset."
+msgstr "Sıfırlamaya uygun doğrulanmış çalışma çizelgesi yok."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/project_project_task.py:0
+msgid "This task has draft timesheets that will remain linked to its previous project because the selected project has timesheets disabled."
+msgstr "Bu görevin, seçilen projede çalışma çizelgeleri devre dışı olduğu için önceki projesine bağlı kalacak taslak çalışma çizelgeleri var."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "This timesheet has already been validated and cannot be altered. Ask your manager or timesheet approver if a correction is required."
+msgstr "Bu çalışma çizelgesi zaten doğrulandı ve değiştirilemez. Düzeltme gerekiyorsa yöneticinizden veya çalışma çizelgesi onaylayıcınızdan isteyin."
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Time Rounding"
+msgstr "Süre Yuvarlama"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__unit_amount
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee_validation
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_project
+msgid "Time Spent"
+msgstr "Harcanan Zaman"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Timeline"
+msgstr "Zaman Çizelgesi"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__timer_pause
+msgid "Timer Last Pause"
+msgstr "Zamanlayıcı Son Duraklatma"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__timer_start
+msgid "Timer Start"
+msgstr "Zamanlayıcı Başlangıcı"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_employee__timesheet_manager_id
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_employee_public__timesheet_manager_id
+msgid "Timesheet Approver"
+msgstr "Çalışma Çizelgesi Onaylayıcısı"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_timesheet_grid_mixin
+msgid "Timesheet Grid Planned vs Worked Hours Mixin"
+msgstr "Çalışma Çizelgesi Izgarası Planlanan - Çalışılan Saat Karışımı"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/hr_employee.py:0
+msgid "Timesheet access is required."
+msgstr "Çalışma çizelgesi erişimi gerekir."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Timesheet durations cannot exceed six digits (999,999)."
+msgstr "Çalışma çizelgesi süreleri altı haneyi (999,999) aşamaz."
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+#: model:ir.model.fields,field_description:timesheet_grid.field_hr_timesheet_merge_wizard__timesheet_ids
+#: model:ir.module.module,shortdesc:base.module_timesheet_grid
+msgid "Timesheets"
+msgstr "Çalışma Çizelgeleri"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_timesheets_analysis_report
+msgid "Timesheets Analysis Report"
+msgstr "Çalışma Çizelgeleri Analiz Raporu"
+
+#. module: timesheet_grid
+#: model:ir.actions.client,name:timesheet_grid.action_timesheet_assistant
+#: model:ir.model.fields,field_description:timesheet_grid.field_res_config_settings__group_timesheet_assistant
+#: model:ir.ui.menu,name:timesheet_grid.menu_timesheet_assistant_config
+#: model:res.groups,name:timesheet_grid.group_timesheet_assistant
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.res_config_settings_view_form_timesheet_grid
+msgid "Timesheets Assistant"
+msgstr "Çalışma Çizelgeleri Asistanı"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_aw_rule
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.aw_rule_form_view
+msgid "Timesheets Assistant Rule"
+msgstr "Çalışma Çizelgeleri Asistanı Kuralı"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/project_project_task.py:0
+msgid "Timesheets Disabled on Target Project"
+msgstr "Hedef Projede Çalışma Çizelgeleri Devre Dışı"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Timesheets Timer"
+msgstr "Çalışma Çizelgeleri Zamanlayıcısı"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Timesheets Timer (Shift+R)"
+msgstr "Çalışma Çizelgeleri Zamanlayıcısı (Shift+R)"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Timesheets dated on or before %s are validated and locked. Contact your manager or timesheet approver to reopen them."
+msgstr "%s veya öncesi tarihli çalışma çizelgeleri doğrulanmış ve kilitlenmiştir. Yeniden açmak için yöneticinize veya çalışma çizelgesi onaylayıcınıza başvurun."
+
+#. module: timesheet_grid
+#: model:ir.model.fields,help:timesheet_grid.field_hr_employee__last_validated_timesheet_date
+msgid "Timesheets dated on or before this date are locked for non-managers."
+msgstr "Bu tarih veya öncesi tarihli çalışma çizelgeleri yönetici olmayanlar için kilitlidir."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Timesheets have been validated."
+msgstr "Çalışma çizelgeleri doğrulandı."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/wizard/hr_timesheet_merge_wizard.py:0
+msgid "Timesheets merged into one entry."
+msgstr "Çalışma çizelgeleri tek girişte birleştirildi."
+
+#. module: timesheet_grid
+#: model:ir.actions.act_window,name:timesheet_grid.timesheet_grid_to_validate_action
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee_validation
+msgid "Timesheets to Validate"
+msgstr "Doğrulanacak Çalışma Çizelgeleri"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Timesheets with different encoding units cannot be merged together."
+msgstr "Farklı kodlama birimlerine sahip çalışma çizelgeleri birlikte birleştirilemez."
+
+#. module: timesheet_grid
+#: model:mail.template,name:timesheet_grid.mail_template_timesheet_reminder
+msgid "Timesheets: Approver Timesheet Reminder"
+msgstr "Çalışma Çizelgeleri: Onaylayıcı Çalışma Çizelgesi Hatırlatması"
+
+#. module: timesheet_grid
+#: model:mail.template,name:timesheet_grid.mail_template_timesheet_reminder_user
+msgid "Timesheets: Employee Timesheet Reminder"
+msgstr "Çalışma Çizelgeleri: Çalışan Çalışma Çizelgesi Hatırlatması"
+
+#. module: timesheet_grid
+#: model:ir.actions.server,name:timesheet_grid.timesheet_reminder_ir_actions_server
+msgid "Timesheets: Send Approver Reminders"
+msgstr "Çalışma Çizelgeleri: Onaylayıcı Hatırlatmaları Gönder"
+
+#. module: timesheet_grid
+#: model:ir.actions.server,name:timesheet_grid.timesheet_reminder_user_ir_actions_server
+msgid "Timesheets: Send Employee Reminders"
+msgstr "Çalışma Çizelgeleri: Çalışan Hatırlatmaları Gönder"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__template
+msgid "Title Template"
+msgstr "Başlık Şablonu"
+
+#. module: timesheet_grid
+#: model:ir.ui.menu,name:timesheet_grid.menu_timesheet_to_validate
+msgid "To Validate"
+msgstr "Doğrulanacaklar"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Today"
+msgstr "Bugün"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Total"
+msgstr "Toplam"
+
+#. module: timesheet_grid
+#: model:ir.module.module,summary:base.module_timesheet_grid
+msgid "Track time & costs with editable weekly/monthly grid, live systray timer, validation, and automated reminders"
+msgstr "Düzenlenebilir haftalık/aylık ızgara, canlı sistem tepsisi zamanlayıcısı, doğrulama ve otomatik hatırlatmalarla süreyi ve maliyetleri izleyin"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,help:timesheet_grid.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Yeni görevler oluşturmak için başlıkta şu anahtar sözcükleri kullanın:\n"
+"\n"
+"        30h Göreve 30 saat ayır\n"
+"        #tags Göreve etiket ekle\n"
+"        @user Görevi bir kullanıcıya ata\n"
+"        ! Görevi orta öncelikli yap\n"
+"        !! Görevi yüksek öncelikli yap\n"
+"        !!! Görevi acil öncelikli yap\n"
+"\n"
+"        Doğru biçimi ve sırayı kullandığınızdan emin olun, örn. Yapılandırma ekranını iyileştir 5h #feature #v16 @Mitchell !"
+
+#. module: timesheet_grid
+#: model:ir.model,name:timesheet_grid.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__user_can_validate
+msgid "User Can Validate"
+msgstr "Kullanıcı Doğrulayabilir"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__user_timer_id
+msgid "User Timer"
+msgstr "Kullanıcı Zamanlayıcısı"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,help:timesheet_grid.field_hr_employee__timesheet_manager_id
+msgid "User responsible for reviewing and validating this employee's timesheets."
+msgstr "Bu çalışanın çalışma çizelgelerini incelemek ve doğrulamakla sorumlu kullanıcı."
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/views/timesheet_grid_views.xml:0
+#: code:addons/timesheet_grid/static/src/views/timesheet_validation_pivot/timesheet_validation_pivot.xml:0
+#: model:ir.actions.server,name:timesheet_grid.action_server_validate_timesheet
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_form_inherit_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee_validation
+msgid "Validate"
+msgstr "Doğrula"
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__account_analytic_line__validated_status__validated
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__timesheets_analysis_report__validated_status__validated
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_search_inherit_grid
+msgid "Validated"
+msgstr "Doğrulanmış"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__validated_status
+#: model:ir.model.fields,field_description:timesheet_grid.field_timesheets_analysis_report__validated_status
+msgid "Validated Status"
+msgstr "Doğrulama Durumu"
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_account_analytic_line__validated
+#: model:ir.model.fields,field_description:timesheet_grid.field_timesheets_analysis_report__validated
+msgid "Validated line"
+msgstr "Doğrulanmış satır"
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/wizard/hr_timesheet_merge_wizard.py:0
+msgid "Validated timesheets cannot be merged."
+msgstr "Doğrulanmış çalışma çizelgeleri birleştirilemez."
+
+#. module: timesheet_grid
+#. odoo-python
+#: code:addons/timesheet_grid/models/account_analytic_line.py:0
+msgid "Validated timesheets were reset to draft."
+msgstr "Doğrulanmış çalışma çizelgeleri taslağa döndürüldü."
+
+#. module: timesheet_grid
+#: model:ir.model.fields,field_description:timesheet_grid.field_aw_rule__applies_to
+msgid "Visibility"
+msgstr "Görünürlük"
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__aw_rule__type__web
+msgid "Website"
+msgstr "Websitesi"
+
+#. module: timesheet_grid
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_employee_validation
+#: model_terms:ir.ui.view,arch_db:timesheet_grid.timesheet_view_grid_by_project
+msgid "Week"
+msgstr "Hafta"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Welcome back"
+msgstr "Tekrar hoş geldiniz"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "Welcome,"
+msgstr "Hoş geldiniz,"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "What did you work on?"
+msgstr "Ne üzerinde çalıştınız?"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/assistant/timesheet_assistant.xml:0
+msgid "Your tracked activity will appear here once it is matched against your assistant rules."
+msgstr "İzlenen etkinliğiniz asistan kurallarınızla eşleştirildikten sonra burada görünecek."
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__res_company__timesheet_mail_employee_interval__months
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__res_company__timesheet_mail_interval__months
+msgid "after the end of the month"
+msgstr "ayın sonundan sonra"
+
+#. module: timesheet_grid
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__res_company__timesheet_mail_employee_interval__weeks
+#: model:ir.model.fields.selection,name:timesheet_grid.selection__res_company__timesheet_mail_interval__weeks
+msgid "after the end of the week"
+msgstr "haftanın sonundan sonra"
+
+#. module: timesheet_grid
+#. odoo-javascript
+#: code:addons/timesheet_grid/static/src/systray/timesheet_systray.xml:0
+msgid "over"
+msgstr "üzeri"

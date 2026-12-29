@@ -1,0 +1,2470 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* planning
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:53+0000\n"
+"PO-Revision-Date: 2026-12-29 17:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "%s is looking for a replacement"
+msgstr "%s yerine geçecek birini arıyor"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "%s shift(s) automatically planned."
+msgstr "%s vardiya otomatik planlandı."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "%s to schedule"
+msgstr "%s planlanacak"
+
+#. module: planning
+#: model:ir.actions.report,print_report_name:planning.report_planning_slot
+msgid "'Planning Schedule'"
+msgstr "'Planlama Çizelgesi'"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot_template.py:0
+msgid "(%s days)"
+msgstr "(%s gün)"
+
+#. module: planning
+#: model:mail.template,body_html:planning.email_template_planning_planning
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Hello <t t-out=\"ctx.get('planning_employee').name if ctx.get('planning_employee') else ''\"></t>,</p>\n"
+"    <p>\n"
+"        Your upcoming planning schedule for\n"
+"        <strong><t t-out=\"ctx.get('planning_start_label') or object.date_start\"></t></strong>\n"
+"        through\n"
+"        <strong><t t-out=\"ctx.get('planning_end_label') or object.date_end\"></t></strong>\n"
+"        is now published.\n"
+"    </p>\n"
+"    <p t-if=\"ctx.get('planning_message')\" style=\"background: #f8f9fa; padding: 10px 12px; border-left: 3px solid #714B67;\">\n"
+"        <t t-out=\"ctx.get('planning_message')\"></t>\n"
+"    </p>\n"
+"    <p t-if=\"ctx.get('planning_has_open_shifts')\">\n"
+"        Additional open shifts are available during this period and can be claimed from your planning view.\n"
+"    </p>\n"
+"    <p t-if=\"object.allow_self_unassign and object.self_unassign_days_before\">\n"
+"        Note: shifts may be unassigned up to <t t-out=\"object.self_unassign_days_before\"></t> day(s) prior to start time.\n"
+"    </p>\n"
+"    <p style=\"margin-top: 16px;\">\n"
+"        <a t-if=\"ctx.get('planning_url')\" t-att-href=\"ctx.get('planning_url')\" style=\"background-color: #714B67; color: #ffffff; padding: 9px 16px; text-decoration: none; border-radius: 4px; margin-right: 8px;\">View Your Planning</a>\n"
+"        <a t-if=\"ctx.get('planning_has_slots') and ctx.get('planning_ics_url')\" t-att-href=\"ctx.get('planning_ics_url')\" style=\"background-color: #e9ecef; color: #212529; padding: 9px 14px; text-decoration: none; border-radius: 4px;\">Add to Calendar (.ics)</a>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Merhaba <t t-out=\"ctx.get('planning_employee').name if ctx.get('planning_employee') else ''\"></t>,</p>\n"
+"    <p>\n"
+"        <strong><t t-out=\"ctx.get('planning_start_label') or object.date_start\"></t></strong>\n"
+"        ile\n"
+"        <strong><t t-out=\"ctx.get('planning_end_label') or object.date_end\"></t></strong>\n"
+"        arasındaki yaklaşan planlama çizelgeniz\n"
+"        artık yayınlandı.\n"
+"    </p>\n"
+"    <p t-if=\"ctx.get('planning_message')\" style=\"background: #f8f9fa; padding: 10px 12px; border-left: 3px solid #714B67;\">\n"
+"        <t t-out=\"ctx.get('planning_message')\"></t>\n"
+"    </p>\n"
+"    <p t-if=\"ctx.get('planning_has_open_shifts')\">\n"
+"        Bu dönemde ek açık vardiyalar var ve planlama görünümünüzden talep edilebilir.\n"
+"    </p>\n"
+"    <p t-if=\"object.allow_self_unassign and object.self_unassign_days_before\">\n"
+"        Not: vardiyalar başlangıç saatinden en fazla <t t-out=\"object.self_unassign_days_before\"></t> gün öncesine kadar atanmamış duruma getirilebilir.\n"
+"    </p>\n"
+"    <p style=\"margin-top: 16px;\">\n"
+"        <a t-if=\"ctx.get('planning_url')\" t-att-href=\"ctx.get('planning_url')\" style=\"background-color: #714B67; color: #ffffff; padding: 9px 16px; text-decoration: none; border-radius: 4px; margin-right: 8px;\">Planlamanızı Görüntüleyin</a>\n"
+"        <a t-if=\"ctx.get('planning_has_slots') and ctx.get('planning_ics_url')\" t-att-href=\"ctx.get('planning_ics_url')\" style=\"background-color: #e9ecef; color: #212529; padding: 9px 14px; text-decoration: none; border-radius: 4px;\">Takvime Ekle (.ics)</a>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: planning
+#: model:mail.template,body_html:planning.email_template_slot_single
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Hello <t t-out=\"ctx.get('planning_employee').name if ctx.get('planning_employee') else ''\"></t>,</p>\n"
+"    <p>A shift has been published for you:</p>\n"
+"    <ul>\n"
+"        <li><strong>Start:</strong> <t t-out=\"object.start_datetime\"></t></li>\n"
+"        <li><strong>End:</strong> <t t-out=\"object.end_datetime\"></t></li>\n"
+"        <li t-if=\"object.role_id\"><strong>Role:</strong> <t t-out=\"object.role_id.name\"></t></li>\n"
+"        <li t-if=\"object.allocated_hours\">\n"
+"            <strong>Allocated Time:</strong> <t t-out=\"'%.2f' % object.allocated_hours\"></t>h\n"
+"            <t t-if=\"object.allocated_percentage and object.allocated_percentage != 100\">\n"
+"                (<t t-out=\"int(round(object.allocated_percentage))\"></t>%)\n"
+"            </t>\n"
+"        </li>\n"
+"        <li t-if=\"object.name\"><strong>Note:</strong> <t t-out=\"object.name\"></t></li>\n"
+"    </ul>\n"
+"    <p style=\"margin-top: 16px;\">\n"
+"        <a t-if=\"not object.resource_ids and ctx.get('planning_assign_url')\" t-att-href=\"ctx.get('planning_assign_url')\" style=\"background-color: #714B67; color: #ffffff; padding: 8px 14px; text-decoration: none; border-radius: 4px; margin-right: 8px;\">Assign me this shift</a>\n"
+"        <a t-if=\"object.resource_ids and object.allow_self_unassign and not object.is_unassign_deadline_passed and ctx.get('planning_unassign_url')\" t-att-href=\"ctx.get('planning_unassign_url')\" style=\"background-color: #e9ecef; color: #212529; padding: 8px 14px; text-decoration: none; border-radius: 4px; margin-right: 8px;\">I am unavailable</a>\n"
+"        <a t-if=\"ctx.get('planning_ics_url')\" t-att-href=\"ctx.get('planning_ics_url')\" style=\"color: #017E84; text-decoration: none;\">Add to iCal/Outlook</a>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Merhaba <t t-out=\"ctx.get('planning_employee').name if ctx.get('planning_employee') else ''\"></t>,</p>\n"
+"    <p>Sizin için bir vardiya yayınlandı:</p>\n"
+"    <ul>\n"
+"        <li><strong>Başlangıç:</strong> <t t-out=\"object.start_datetime\"></t></li>\n"
+"        <li><strong>Bitiş:</strong> <t t-out=\"object.end_datetime\"></t></li>\n"
+"        <li t-if=\"object.role_id\"><strong>Rol:</strong> <t t-out=\"object.role_id.name\"></t></li>\n"
+"        <li t-if=\"object.allocated_hours\">\n"
+"            <strong>Ayrılan Zaman:</strong> <t t-out=\"'%.2f' % object.allocated_hours\"></t>sa\n"
+"            <t t-if=\"object.allocated_percentage and object.allocated_percentage != 100\">\n"
+"                (<t t-out=\"int(round(object.allocated_percentage))\"></t>%)\n"
+"            </t>\n"
+"        </li>\n"
+"        <li t-if=\"object.name\"><strong>Not:</strong> <t t-out=\"object.name\"></t></li>\n"
+"    </ul>\n"
+"    <p style=\"margin-top: 16px;\">\n"
+"        <a t-if=\"not object.resource_ids and ctx.get('planning_assign_url')\" t-att-href=\"ctx.get('planning_assign_url')\" style=\"background-color: #714B67; color: #ffffff; padding: 8px 14px; text-decoration: none; border-radius: 4px; margin-right: 8px;\">Bu vardiyayı bana ata</a>\n"
+"        <a t-if=\"object.resource_ids and object.allow_self_unassign and not object.is_unassign_deadline_passed and ctx.get('planning_unassign_url')\" t-att-href=\"ctx.get('planning_unassign_url')\" style=\"background-color: #e9ecef; color: #212529; padding: 8px 14px; text-decoration: none; border-radius: 4px; margin-right: 8px;\">Müsait değilim</a>\n"
+"        <a t-if=\"ctx.get('planning_ics_url')\" t-att-href=\"ctx.get('planning_ics_url')\" style=\"color: #017E84; text-decoration: none;\">iCal/Outlook'a Ekle</a>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: planning
+#: model:mail.template,body_html:planning.email_template_shift_switch_email
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Hello <t t-out=\"ctx.get('planning_old_employee').name if ctx.get('planning_old_employee') else ''\"></t>,</p>\n"
+"    <p>\n"
+"        Your shift (<t t-out=\"object.start_datetime\"></t> to <t t-out=\"object.end_datetime\"></t>)\n"
+"        has been reassigned to <strong><t t-out=\"ctx.get('planning_new_employee_names') or ''\"></t></strong>.\n"
+"    </p>\n"
+"    <p t-if=\"object.role_id\"><strong>Role:</strong> <t t-out=\"object.role_id.name\"></t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Merhaba <t t-out=\"ctx.get('planning_old_employee').name if ctx.get('planning_old_employee') else ''\"></t>,</p>\n"
+"    <p>\n"
+"        Vardiyanız (<t t-out=\"object.start_datetime\"></t> - <t t-out=\"object.end_datetime\"></t>)\n"
+"        şu kişiye yeniden atandı: <strong><t t-out=\"ctx.get('planning_new_employee_names') or ''\"></t></strong>.\n"
+"    </p>\n"
+"    <p t-if=\"object.role_id\"><strong>Rol:</strong> <t t-out=\"object.role_id.name\"></t></p>\n"
+"</div>\n"
+"        "
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_gantt
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_kanban
+msgid "<i class=\"oi mt-1\" data-icon=\"chat_bubble_outline\" style=\"font-size: 14px;\" title=\"Note\"/>"
+msgstr "<i class=\"oi mt-1\" data-icon=\"chat_bubble_outline\" style=\"font-size: 14px;\" title=\"Not\"/>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_gantt
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 15px;\" title=\"Planned Date\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 15px;\" title=\"Planlanan Tarih\"/>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_form
+msgid "<i class=\"oi text-muted\" data-icon=\"arrow_forward\" title=\"To\"/>"
+msgstr "<i class=\"oi text-muted\" data-icon=\"arrow_forward\" title=\"Bitiş\"/>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_kanban
+msgid "<i class=\"oi text-muted\" data-icon=\"verified\" style=\"font-size: 14px;\" title=\"Role\"/>"
+msgstr "<i class=\"oi text-muted\" data-icon=\"verified\" style=\"font-size: 14px;\" title=\"Rol\"/>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_gantt
+msgid "<i class=\"oi text-muted\" data-icon=\"verified\" style=\"font-size: 15px;\" title=\"Role\"/>"
+msgstr "<i class=\"oi text-muted\" data-icon=\"verified\" style=\"font-size: 15px;\" title=\"Rol\"/>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_gantt
+msgid "<i class=\"oi\" data-icon=\"swap_horiz\" style=\"font-size: 14px;\" title=\"Replacement Requested\"/>"
+msgstr "<i class=\"oi\" data-icon=\"swap_horiz\" style=\"font-size: 14px;\" title=\"Yerine Geçme İstendi\"/>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_gantt
+msgid "<i class=\"oi\" data-icon=\"warning\" style=\"font-size: 14px;\" title=\"Role Mismatch\"/>"
+msgstr "<i class=\"oi\" data-icon=\"warning\" style=\"font-size: 14px;\" title=\"Rol Uyuşmazlığı\"/>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_gantt
+msgid ""
+"<i class=\"oi\" data-icon=\"warning\" style=\"font-size: 14px;\" title=\"Warning\"/>\n"
+"                                    <span>Modified since last publication</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"warning\" style=\"font-size: 14px;\" title=\"Uyarı\"/>\n"
+"                                    <span>Son yayından bu yana değiştirildi</span>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "<i class=\"oi\" data-icon=\"warning\" title=\"Warning\"/>"
+msgstr "<i class=\"oi\" data-icon=\"warning\" title=\"Uyarı\"/>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "<span class=\"fw-semibold\">Apply changes to:</span>"
+msgstr "<span class=\"fw-semibold\">Değişiklikleri şuna uygula:</span>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_hr_employee_planning_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_hr_employee_public_planning_form
+msgid "<span class=\"o_stat_text\">Planning</span>"
+msgstr "<span class=\"o_stat_text\">Planlama</span>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "<span>Employees can no longer remove themselves</span>"
+msgstr "<span>Çalışanlar artık kendilerini çıkaramaz</span>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "<span>Generate shifts</span>"
+msgstr "<span>Vardiya oluştur</span>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "<span>Hide prices on customer report</span>"
+msgstr "<span>Müşteri raporunda fiyatları gizle</span>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+msgid "<span>Some selected employees have no work email address.</span>"
+msgstr "<span>Seçilen bazı çalışanların iş e-posta adresi yok.</span>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_form
+msgid "<span>Working Days</span>"
+msgstr "<span>Çalışma Günleri</span>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "<span>days before the shift starts.</span>"
+msgstr "<span>vardiya başlamadan gün önce.</span>"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "<span>months ahead</span>"
+msgstr "<span>ay ileriye</span>"
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_planning_recurrency_check_repeat_until_required
+msgid "A repeat-until date is required when recurrence stops on a date."
+msgstr "Yineleme bir tarihte durduğunda bitiş tarihi gerekir."
+
+#. module: planning
+#: model:ir.model,name:planning.model_res_groups
+msgid "Access Groups"
+msgstr "Erişim Grupları"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__access_token
+msgid "Access Token"
+msgstr "Erişim Anahtarı"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.xml:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+msgid "Actions"
+msgstr "Aksiyonlar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__active
+#: model:ir.model.fields,field_description:planning.field_planning_role__active
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Add Shift"
+msgstr "Vardiya Ekle"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_multi_create_form
+msgid "Add Shifts"
+msgstr "Vardiyalar Ekle"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_resources
+msgid "Add your schedulable equipment and materials"
+msgstr "Planlanabilir ekipman ve malzemelerinizi ekleyin"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+msgid "Additional message included in the email sent to your employees"
+msgstr "Çalışanlarınıza gönderilen e-postaya eklenen ek mesaj"
+
+#. module: planning
+#: model:res.groups,name:planning.group_planning_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: planning
+#: model:ir.ui.menu,name:planning.planning_menu_all_planning
+msgid "All Planning"
+msgstr "Tüm Planlama"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_recurrency.py:0
+msgid "All recurring shifts must belong to the same company as their recurrence."
+msgstr "Tüm yinelenen vardiyalar yinelemeleriyle aynı firmaya ait olmalıdır."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/dialogs/recurrence_scope_dialog.xml:0
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__recurrence_update__all
+msgid "All shifts"
+msgstr "Tüm vardiyalar"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_open_shifts
+msgid "All shifts are assigned"
+msgstr "Tüm vardiyalar atandı"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_multi_create_form
+msgid "Allocated %"
+msgstr "Ayrılan %"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__allocated_hours
+#: model:ir.model.fields,field_description:planning.field_planning_slot__allocated_hours
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "Allocated Time"
+msgstr "Ayrılan Zaman"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__allocated_percentage
+#: model:ir.model.fields,field_description:planning.field_planning_slot__allocated_percentage
+msgid "Allocated Time %"
+msgstr "Ayrılan Zaman %"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.planning_shift_ics_description
+msgid "Allocated Time:"
+msgstr "Ayrılan Zaman:"
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_planning_slot_check_allocated_hours_positive
+msgid "Allocated hours cannot be negative."
+msgstr "Ayrılan saat negatif olamaz."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__allocation_type
+msgid "Allocation Type"
+msgstr "Tahsis Türü"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_planning__allow_self_unassign
+#: model:ir.model.fields,field_description:planning.field_planning_slot__allow_self_unassign
+msgid "Allow Self Unassign"
+msgstr "Kendini Vardiyadan Çıkarmaya İzin Ver"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__allow_template_creation
+msgid "Allow Template Creation"
+msgstr "Şablon Oluşturmaya İzin Ver"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Allow employees to:"
+msgstr "Çalışanlar şunları yapabilir:"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Analytics"
+msgstr "Analitikler"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_views/planning_views.js:0
+msgid "Archiving this resource will keep past shifts intact, split ongoing shifts, and convert future shifts into Open Shifts. Do you want to continue?"
+msgstr "Bu kaynağı arşivlemek geçmiş vardiyaları korur, süren vardiyaları böler ve gelecek vardiyaları Açık Vardiyalara dönüştürür. Devam etmek istiyor musunuz?"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Ask customers to rate completed interventions"
+msgstr "Tamamlanan müdahaleleri değerlendirmeleri için müşterilerden isteyin"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_schedule_by_resource
+msgid "Assign human employees or materials across the week, publish schedules, and detect conflicts automatically."
+msgstr "Hafta boyunca insan çalışanları veya malzemeleri atayın, çizelgeleri yayınlayın ve çakışmaları otomatik olarak algılayın."
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_resources
+msgid "Assign materials to roles or pair them with employees for automatic shift booking."
+msgstr "Malzemeleri rollere atayın veya otomatik vardiya rezervasyonu için çalışanlarla eşleştirin."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_resource_resource__assigned_employee_id
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_list
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_search
+msgid "Assigned To"
+msgstr "Atanan"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__is_assigned_to_user
+msgid "Assigned To Current User"
+msgstr "Mevcut Kullanıcıya Atandı"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "Assigned resource(s) lack the selected shift role:"
+msgstr "Atanan kaynak(lar)da seçilen vardiya rolü yok:"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Attach reusable worksheet templates to interventions"
+msgstr "Müdahalelere yeniden kullanılabilir çalışma sayfası şablonları ekleyin"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.xml:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+#: model:ir.actions.server,name:planning.action_planning_slot_auto_plan
+msgid "Auto Plan"
+msgstr "Otomatik Plan"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__template_autocomplete_ids
+msgid "Available Templates"
+msgstr "Kullanılabilir Şablonlar"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Bill time, materials, and travel on interventions"
+msgstr "Müdahalelerde zaman, malzeme ve seyahati faturalandırın"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Billing (Time & Materials)"
+msgstr "Faturalandırma (Zaman ve Malzeme)"
+
+#. module: planning
+#: model:ir.ui.menu,name:planning.planning_menu_schedule_by_resource
+msgid "By Resource"
+msgstr "Kaynağa Göre"
+
+#. module: planning
+#: model:ir.ui.menu,name:planning.planning_menu_schedule_by_role
+msgid "By Role"
+msgstr "Role Göre"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Bye-bye, record!"
+msgstr "Güle güle, kayıt!"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__can_edit
+msgid "Can Edit"
+msgstr "Düzenleyebilir"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_send__can_edit_employees
+msgid "Can Edit Employees"
+msgstr "Çalışanları Düzenleyebilir"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_dialog_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Cancel Request"
+msgstr "Talebi İptal Et"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Cannot split an unscheduled shift."
+msgstr "Planlanmamış bir vardiya bölünemez."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__checked
+msgid "Checked"
+msgstr "İşaretli"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Choose whether employees request colleagues to cover a shift or unassign themselves directly"
+msgstr "Çalışanların bir vardiya için meslektaşlarından yerine geçmesini mi isteyeceğini yoksa kendilerini doğrudan vardiyadan mı çıkaracağını seçin"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+#: code:addons/planning/static/src/views/planning_views/planning_views.js:0
+msgid "Choose which recurring shifts you want to delete."
+msgstr "Silmek istediğiniz yinelenen vardiyaları seçin."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_role__color
+#: model:ir.model.fields,field_description:planning.field_planning_slot__color
+msgid "Color"
+msgstr "Renk"
+
+#. module: planning
+#: model:ir.model,name:planning.model_res_company
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__company_id
+#: model:ir.model.fields,field_description:planning.field_planning_planning__company_id
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__company_id
+#: model:ir.model.fields,field_description:planning.field_planning_slot__company_id
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__company_id
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: planning
+#: model:ir.model,name:planning.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: planning
+#: model:ir.ui.menu,name:planning.planning_menu_configuration
+msgid "Configuration"
+msgstr "Ayarlar"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__conflicting_slot_ids
+msgid "Conflicting Shifts"
+msgstr "Çakışan Vardiyalar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__was_copied
+msgid "Copied From Previous Week"
+msgstr "Önceki Haftadan Kopyalandı"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.xml:0
+msgid "Copy previous"
+msgstr "Öncekini kopyala"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.xml:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+msgid "Copy previous week"
+msgstr "Önceki haftayı kopyala"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Create extra quotations from interventions"
+msgstr "Müdahalelerden ek teklifler oluşturun"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_roles
+msgid "Create your first planning role"
+msgstr "İlk planlama rolünüzü oluşturun"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__create_uid
+#: model:ir.model.fields,field_description:planning.field_planning_planning__create_uid
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__create_uid
+#: model:ir.model.fields,field_description:planning.field_planning_role__create_uid
+#: model:ir.model.fields,field_description:planning.field_planning_send__create_uid
+#: model:ir.model.fields,field_description:planning.field_planning_slot__create_uid
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__create_date
+#: model:ir.model.fields,field_description:planning.field_planning_planning__create_date
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__create_date
+#: model:ir.model.fields,field_description:planning.field_planning_role__create_date
+#: model:ir.model.fields,field_description:planning.field_planning_send__create_date
+#: model:ir.model.fields,field_description:planning.field_planning_slot__create_date
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__is_user_switching
+msgid "Current User Requesting Switch"
+msgstr "Mevcut Kullanıcı Değişim İstiyor"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__group_field_service_allow_customer_ratings
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Customer Ratings"
+msgstr "Müşteri Memnuniyeti"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__group_field_service_allow_customer_report
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Customer Report"
+msgstr "Müşteri Raporu"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "Date"
+msgstr "Tarih"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__planning_recurrency__repeat_unit__day
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__repeat_unit__day
+msgid "Days"
+msgstr "Günler"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_company__planning_self_unassign_days_before
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__planning_self_unassign_days_before
+msgid "Days Before Shift Start"
+msgstr "Vardiya Başlamadan Önceki Gün Sayısı"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_hr_employee__default_planning_role_id
+msgid "Default Planning Role"
+msgstr "Varsayılan Planlama Rolü"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_resource_resource__default_role_id
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_list
+msgid "Default Role"
+msgstr "Varsayılan Rol"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_shift_template
+msgid "Define reusable shift templates"
+msgstr "Yeniden kullanılabilir vardiya şablonları tanımlayın"
+
+#. module: planning
+#: model:ir.model.fields,help:planning.field_planning_slot__role_id
+msgid "Define the role required for this shift."
+msgstr "Bu vardiya için gereken rolü tanımlayın."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+#: code:addons/planning/static/src/views/planning_views/planning_views.js:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+#: code:addons/planning/static/src/views/planning_views/planning_views.js:0
+msgid "Delete Recurrent Shift"
+msgstr "Yinelenen Vardiyayı Sil"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__department_id
+#: model:ir.model.fields,field_description:planning.field_planning_slot__department_id
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+msgid "Department"
+msgstr "Departman"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/dialogs/recurrence_scope_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_missing_email_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_dialog_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:planning.field_hr_employee_departure__display_name
+#: model:ir.model.fields,field_description:planning.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:planning.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:planning.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__display_name
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__display_name
+#: model:ir.model.fields,field_description:planning.field_planning_planning__display_name
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__display_name
+#: model:ir.model.fields,field_description:planning.field_planning_role__display_name
+#: model:ir.model.fields,field_description:planning.field_planning_send__display_name
+#: model:ir.model.fields,field_description:planning.field_planning_slot__display_name
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__display_name
+#: model:ir.model.fields,field_description:planning.field_report_planning_slot_report__display_name
+#: model:ir.model.fields,field_description:planning.field_res_company__display_name
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:planning.field_res_groups__display_name
+#: model:ir.model.fields,field_description:planning.field_resource_resource__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.xml:0
+#: model:ir.model.fields.selection,name:planning.selection__planning_analysis_report__state__1_draft
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__state__1_draft
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: planning
+#: model_terms:digest.tip,tip_description:planning.digest_tip_planning_0
+msgid "Drag any shift across days or resources to reschedule it instantly. Hold the Ctrl key while dragging to drop an exact duplicate onto another slot."
+msgstr "Herhangi bir vardiyayı günler veya kaynaklar arasında sürükleyerek anında yeniden planlayın. Tam bir kopyayı başka bir yuvaya bırakmak için sürüklerken Ctrl tuşunu basılı tutun."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__duration
+msgid "Duration"
+msgstr "Süre"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Edit Recurrent Shift"
+msgstr "Yinelenen Vardiyayı Düzenle"
+
+#. module: planning
+#: model:ir.model,name:planning.model_hr_employee
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: planning
+#: model:ir.model,name:planning.model_hr_employee_departure
+msgid "Employee Departure"
+msgstr "Çalışanın İşten Ayrılması"
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_hr_employee_employee_token_unique
+msgid "Employee planning security token must be unique."
+msgstr "Çalışan planlama güvenlik tokenı benzersiz olmalıdır."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__employee_ids
+#: model:ir.model.fields,field_description:planning.field_planning_send__employee_ids
+#: model:ir.model.fields,field_description:planning.field_planning_slot__employee_ids
+#: model:ir.ui.menu,name:planning.planning_menu_employees
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Employees"
+msgstr "Çalışanlar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_send__employees_no_email
+msgid "Employees Missing Email"
+msgstr "E-postası Eksik Çalışanlar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__end_datetime
+#: model:ir.model.fields,field_description:planning.field_planning_slot__end_datetime
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__end_time
+msgid "End Hour"
+msgstr "Bitiş Saati"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_planning__date_end
+msgid "End Local Date"
+msgstr "Yerel Bitiş Tarihi"
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_planning_slot_template_check_end_time_lower_bound
+msgid "End hour cannot be negative."
+msgstr "Bitiş saati negatif olamaz."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot_template.py:0
+msgid "End hour cannot precede start hour on a single-day shift template. Increase Span to 2 days for overnight shifts."
+msgstr "Tek günlük vardiya şablonunda bitiş saati başlangıç saatinden önce olamaz. Gece yarısını aşan vardiyalar için Kapsamı 2 güne çıkarın."
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_planning_slot_template_check_end_time_upper_bound
+msgid "End hour must be strictly below 24."
+msgstr "Bitiş saati kesinlikle 24'ten küçük olmalıdır."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__group_field_service_allow_equipment
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Equipment"
+msgstr "Ekipman"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_send__note
+msgid "Extra Message"
+msgstr "Ek Mesaj"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__module_planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Field Service"
+msgstr "Saha Servisi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__module_planning_field_service_sale_timesheet
+msgid "Field Service Billing"
+msgstr "Saha Servisi Faturalandırması"
+
+#. module: planning
+#: model:res.groups,name:planning.group_field_service_allow_customer_ratings
+msgid "Field Service Customer Ratings"
+msgstr "Saha Servisi Müşteri Memnuniyeti"
+
+#. module: planning
+#: model:res.groups,name:planning.group_field_service_allow_customer_report
+msgid "Field Service Customer Report"
+msgstr "Saha Servisi Müşteri Raporu"
+
+#. module: planning
+#: model:res.groups,name:planning.group_field_service_allow_equipment
+msgid "Field Service Equipment"
+msgstr "Saha Servisi Ekipmanı"
+
+#. module: planning
+#: model:res.groups,name:planning.group_field_service_allow_geolocation
+msgid "Field Service Geolocation"
+msgstr "Saha Servisi Coğrafi Konumu"
+
+#. module: planning
+#: model:res.groups,name:planning.group_field_service_allow_material
+msgid "Field Service Products"
+msgstr "Saha Servisi Ürünleri"
+
+#. module: planning
+#: model:res.groups,name:planning.group_field_service_allow_quotations
+msgid "Field Service Quotations"
+msgstr "Saha Servisi Teklifleri"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__module_planning_field_service_worksheet
+msgid "Field Service Reports"
+msgstr "Saha Servisi Raporları"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__allocation_type__forecast
+msgid "Forecast"
+msgstr "Öngörü"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__planning_recurrency__repeat_type__forever
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__repeat_type__forever
+msgid "Forever"
+msgstr "Sonsuza dek"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__group_field_service_allow_geolocation
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Geolocation"
+msgstr "Coğrafi Konum"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_hr_employee__has_slots
+#: model:ir.model.fields,field_description:planning.field_hr_employee_public__has_slots
+msgid "Has Planning Shifts"
+msgstr "Planlama Vardiyası Var"
+
+#. module: planning
+#: model:res.groups,name:planning.group_field_service_hide_price
+msgid "Hide Field Service Report Prices"
+msgstr "Saha Servisi Rapor Fiyatlarını Gizle"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__group_field_service_hide_price
+msgid "Hide prices on customer report"
+msgstr "Müşteri raporunda fiyatları gizle"
+
+#. module: planning
+#: model_terms:digest.tip,tip_description:planning.digest_tip_planning_1
+msgid "Highlight several resource cells across the week and use the quick multi-create bar with your shift templates to populate a full schedule in seconds."
+msgstr "Hafta boyunca birkaç kaynak hücresini vurgulayın ve vardiya şablonlarınızla hızlı çoklu oluşturma çubuğunu kullanarak saniyeler içinde tam bir çizelge doldurun."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+msgid "Hold Ctrl to duplicate"
+msgstr "Kopyalamak için Ctrl tuşunu basılı tutun"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__name
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_list
+msgid "Hours"
+msgstr "Saatler"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "How would you like to apply this change to the recurring shift series?"
+msgstr "Bu değişikliği yinelenen vardiya serisine nasıl uygulamak istersiniz?"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_hr_employee__id
+#: model:ir.model.fields,field_description:planning.field_hr_employee_departure__id
+#: model:ir.model.fields,field_description:planning.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:planning.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:planning.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__id
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__id
+#: model:ir.model.fields,field_description:planning.field_planning_planning__id
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__id
+#: model:ir.model.fields,field_description:planning.field_planning_role__id
+#: model:ir.model.fields,field_description:planning.field_planning_send__id
+#: model:ir.model.fields,field_description:planning.field_planning_slot__id
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__id
+#: model:ir.model.fields,field_description:planning.field_report_planning_slot_report__id
+#: model:ir.model.fields,field_description:planning.field_res_company__id
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__id
+#: model:ir.model.fields,field_description:planning.field_res_groups__id
+#: model:ir.model.fields,field_description:planning.field_resource_resource__id
+msgid "ID"
+msgstr "ID"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_send__include_unassigned
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+msgid "Include Open Shifts"
+msgstr "Açık Vardiyaları Dahil Et"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_planning__include_unassigned
+msgid "Includes Open Shifts"
+msgstr "Açık Vardiyaları İçerir"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_multi_create_form
+msgid "Internal note..."
+msgstr "İç not..."
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Invoice travel fees when finishing an intervention"
+msgstr "Müdahaleyi bitirirken seyahat ücretlerini faturalandır"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__is_hatched
+msgid "Is Hatched"
+msgstr "Taralı"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__is_past
+msgid "Is Past"
+msgstr "Geçmiş"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_planning__is_planning_preview
+msgid "Is Preview"
+msgstr "Önizleme mi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__is_unassign_deadline_passed
+msgid "Is Unassign Deadline Passed"
+msgstr "Çıkarma Son Tarihi Geçti mi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__is_users_role
+msgid "Is User's Role"
+msgstr "Kullanıcının Rolü mü"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_resource_resource__job_id
+msgid "Job Position"
+msgstr "İş Pozisyonu"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__last_generated_end_datetime
+msgid "Last Generated End"
+msgstr "Son Oluşturulan Bitiş"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__write_uid
+#: model:ir.model.fields,field_description:planning.field_planning_planning__write_uid
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__write_uid
+#: model:ir.model.fields,field_description:planning.field_planning_role__write_uid
+#: model:ir.model.fields,field_description:planning.field_planning_send__write_uid
+#: model:ir.model.fields,field_description:planning.field_planning_slot__write_uid
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__write_date
+#: model:ir.model.fields,field_description:planning.field_planning_planning__write_date
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__write_date
+#: model:ir.model.fields,field_description:planning.field_planning_role__write_date
+#: model:ir.model.fields,field_description:planning.field_planning_send__write_date
+#: model:ir.model.fields,field_description:planning.field_planning_slot__write_date
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Let technicians add materials from a product catalog"
+msgstr "Teknisyenlerin bir ürün kataloğundan malzeme eklemesine izin verin"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__manager_id
+#: model:ir.model.fields,field_description:planning.field_planning_slot__manager_id
+msgid "Manager"
+msgstr "Yönetici"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_kanban
+msgid "Material"
+msgstr "Malzeme"
+
+#. module: planning
+#: model:ir.actions.act_window,name:planning.planning_action_resources
+#: model:ir.ui.menu,name:planning.planning_menu_materials
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_list
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Materials"
+msgstr "Malzemeler"
+
+#. module: planning
+#: model:ir.model,name:planning.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menü"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__publication_warning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__publication_warning
+msgid "Modified Since Publication"
+msgstr "Yayından Bu Yana Değiştirildi"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_schedule_by_role
+msgid "Monitor role demand and assign qualified resources across every shift."
+msgstr "Her vardiyada rol talebini izleyin ve nitelikli kaynaklar atayın."
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__planning_recurrency__repeat_unit__month
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__repeat_unit__month
+msgid "Months"
+msgstr "Aylar"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_search
+msgid "My Department"
+msgstr "Departmanım"
+
+#. module: planning
+#: model:ir.actions.act_window,name:planning.planning_action_my_calendar
+#: model:ir.actions.act_window,name:planning.planning_action_open_shift
+#: model:ir.ui.menu,name:planning.planning_menu_my_planning
+msgid "My Planning"
+msgstr "Planlamam"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_search
+msgid "My Roles"
+msgstr "Rollerim"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "My Shifts"
+msgstr "Vardiyalarım"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "My Team"
+msgstr "Takımım"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_role__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Needs Attention"
+msgstr "İlgi Gerektirenler"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: planning
+#: model:mail.template,subject:planning.email_template_slot_single
+msgid "New shift scheduled: {{ object.role_id.name or 'Shift' }}"
+msgstr "Yeni vardiya planlandı: {{ object.role_id.name or 'Shift' }}"
+
+#. module: planning
+#: model:res.groups.privilege,placeholder:planning.res_groups_privilege_planning
+msgid "No"
+msgstr "Hayır"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/wizard/planning_send.py:0
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_missing_email_form
+msgid "No Email Address for Some Employees"
+msgstr "Bazı Çalışanların E-posta Adresi Yok"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "No active employee profile found for your user in company %s. Ask for an active employee profile in this company."
+msgstr "%s firmasında kullanıcınız için etkin bir çalışan profili bulunamadı. Bu firmada etkin bir çalışan profili isteyin."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "No available resource matched this open shift."
+msgstr "Bu açık vardiyayla eşleşen kullanılabilir kaynak yok."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "No open shifts could be automatically assigned in this period."
+msgstr "Bu dönemde hiçbir açık vardiya otomatik olarak atanamadı."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "No published shift with employees was selected."
+msgstr "Çalışanı olan yayınlanmış vardiya seçilmedi."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "No shift is left to publish and send."
+msgstr "Yayınlanıp gönderilecek vardiya kalmadı."
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_open_shift
+msgid "No shifts in this window"
+msgstr "Bu pencerede vardiya yok"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_my_calendar
+msgid "No shifts scheduled yet"
+msgstr "Henüz planlanmış vardiya yok"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_report_action_analysis
+msgid "No shifts to analyze yet"
+msgstr "Henüz analiz edilecek vardiya yok"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "No, keep it"
+msgstr "Hayır, kalsın"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__name
+#: model:ir.model.fields,field_description:planning.field_planning_slot__name
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Note"
+msgstr "Not"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Nothing to schedule"
+msgstr "Planlanacak bir şey yok"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__planning_recurrency__repeat_type__x_times
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__repeat_type__x_times
+msgid "Number of Occurrences"
+msgstr "Tekrar Sayısı"
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_planning_recurrency_check_repeat_number_non_negative
+msgid "Number of repetitions cannot be negative."
+msgstr "Tekrar sayısı negatif olamaz."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_recurrency.py:0
+msgid "Occurrence count cannot be negative."
+msgstr "Tekrar sayısı negatif olamaz."
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Offer the Field Service report to customers"
+msgstr "Saha Servisi raporunu müşterilere önerin"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Only published shifts can be claimed."
+msgstr "Yalnızca yayınlanmış vardiyalar talep edilebilir."
+
+#. module: planning
+#. odoo-javascript
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+#: code:addons/planning/static/src/views/fields/planning_fields.js:0
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Open Shift"
+msgstr "Açık Vardiya"
+
+#. module: planning
+#. odoo-javascript
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: model:ir.actions.act_window,name:planning.planning_action_open_shifts
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Open Shifts"
+msgstr "Açık Vardiyalar"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Operations"
+msgstr "Operasyonlar"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_roles
+msgid "Organize shifts by job function or equipment skill and color-code your schedule."
+msgstr "Vardiyaları iş işlevine veya ekipman becerisine göre düzenleyin ve çizelgenizi renklendirin."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__overlap_slot_count
+msgid "Overlapping Shifts"
+msgstr "Çakışan Vardiyalar"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Past shifts cannot be claimed."
+msgstr "Geçmiş vardiyalar talep edilemez."
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+msgid "Period"
+msgstr "Dönem"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_send__end_datetime
+msgid "Period End"
+msgstr "Dönem Bitişi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_send__start_datetime
+msgid "Period Start"
+msgstr "Dönem Başlangıcı"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/wizard/planning_send.py:0
+msgid "Period end must be after period start."
+msgstr "Dönem bitişi dönem başlangıcından sonra olmalıdır."
+
+#. module: planning
+#: model:ir.model,name:planning.model_planning_calendar_resource
+msgid "Personal Calendar Resource Filter"
+msgstr "Kişisel Takvim Kaynak Filtresi"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "Plan"
+msgstr "Planla"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_schedule_by_role
+msgid "Plan shifts grouped by role"
+msgstr "Vardiyaları role göre gruplayarak planlayın"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Planned Date"
+msgstr "Planlanan Tarih"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_form
+msgid "Planned Hours"
+msgstr "Planlanan Saatler"
+
+#. module: planning
+#: model:ir.actions.report,name:planning.report_planning_slot
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__allocation_type__planning
+#: model:ir.module.module,shortdesc:base.module_planning
+#: model:ir.ui.menu,name:planning.planning_menu_planning
+#: model:ir.ui.menu,name:planning.planning_menu_root
+#: model:res.groups.privilege,name:planning.res_groups_privilege_planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_calendar
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_graph
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_pivot
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Planning"
+msgstr "Planlama"
+
+#. module: planning
+#: model:ir.module.module,description:base.module_planning
+msgid ""
+"Planning\n"
+"========\n"
+"\n"
+"Open-source AGPL-3 Planning application for shift scheduling, role allocation, open shifts, Gantt timeline visualization, and overlap conflict detection.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/planning/`:\n"
+"\n"
+"![Planning Gantt (Dark)](../../docs/assets/planning/01-planning-gantt-dark.png)\n"
+"\n"
+"![Planning Gantt (Mobile)](../../docs/assets/planning/01-planning-gantt.mobile.png)\n"
+"\n"
+"![Planning Gantt](../../docs/assets/planning/01-planning-gantt.png)\n"
+"\n"
+"![Planning By Role](../../docs/assets/planning/02-planning-by-role.png)\n"
+"\n"
+"![Planning List](../../docs/assets/planning/04-planning-list.png)\n"
+"\n"
+"## Wave R1 batch 045 delta\n"
+"\n"
+"- Duration-based calendars and days: duration-based work-interval helpers, Gantt duration day rows, Auto Plan day shares and overload handling, progress bar, print split and title helper, and public-employee/HR-elevated resource rows for planners without HR rights.\n"
+"- Self-service and collaboration: self-assign archived/light-user guards, self-unassign company/past/deadline guard with onchange warning and write check, switch-request clearing, publish & send with missing-work-email wizard/list, calendar resource filters created once, URL date scoping, and Open Shifts Kanban quick-create/Undo/split notice.\n"
+"- Public-employee Planning action uses elevated access; has_slots stays unchanged; publisher activity filter is internal telemetry only. Reference-only activity-view hidden company field and publisher telemetry are not user-visible Complete changes.\n"
+"- The 045 reference states (duration Gantt, Open Shifts Kanban, publish wizard missing-email list, print split, calendar filters) were not recaptured in this delivery; existing baseline screenshots remain the visual reference. See `complete-specs/slices/045-wave-r1-planning-field-service-sales-rental/` for the reference states and capture limitations.\n"
+""
+msgstr ""
+"Planlama\n"
+"========\n"
+"\n"
+"Vardiya planlama, rol tahsisi, açık vardiyalar, Gantt zaman çizelgesi görselleştirmesi ve çakışma tespiti için açık kaynaklı AGPL-3 Planlama uygulaması.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil) `docs/assets/planning/` altında yakalandı:\n"
+"\n"
+"![Planlama Gantt (Koyu)](../../docs/assets/planning/01-planning-gantt-dark.png)\n"
+"\n"
+"![Planlama Gantt (Mobil)](../../docs/assets/planning/01-planning-gantt.mobile.png)\n"
+"\n"
+"![Planlama Gantt](../../docs/assets/planning/01-planning-gantt.png)\n"
+"\n"
+"![Role Göre Planlama](../../docs/assets/planning/02-planning-by-role.png)\n"
+"\n"
+"![Planlama Listesi](../../docs/assets/planning/04-planning-list.png)\n"
+"\n"
+"## Wave R1 batch 045 deltası\n"
+"\n"
+"- Süre tabanlı takvimler ve günler: süre tabanlı çalışma aralığı yardımcıları, Gantt süre günü satırları, Otomatik Plan gün payları ve aşırı yük işleme, ilerleme çubuğu, yazdırma bölme ve başlık yardımcısı ve İK hakkı olmayan planlayıcılar için herkese açık çalışan/İK yükseltilmiş kaynak satırları.\n"
+"- Self-servis ve iş birliği: kendine atama için arşivlenmiş/basit kullanıcı korumaları, onchange uyarısı ve yazma denetimiyle kendini çıkarma firma/geçmiş/son tarih koruması, değişim talebi temizleme, eksik iş e-postası sihirbazı/listesiyle yayınla ve gönder, bir kez oluşturulan takvim kaynak filtreleri, URL tarih kapsamı ve Açık Vardiyalar Kanban hızlı oluşturma/Geri Al/bölme bildirimi.\n"
+"- Herkese açık çalışan Planlama işlemi yükseltilmiş erişim kullanır; has_slots değişmeden kalır; yayıncı etkinlik filtresi yalnızca dahili telemetridir. Yalnızca referansa ait etkinlik görünümünde gizli firma alanı ve yayıncı telemetrisi, Complete kullanıcısına görünmeyen değişikliklerdir.\n"
+"- 045 referans durumları (süre Gantt, Açık Vardiyalar Kanban, yayın sihirbazı eksik e-posta listesi, yazdırma bölme, takvim filtreleri) bu teslimde yeniden yakalanmadı; mevcut temel ekran görüntüleri görsel referans olarak kalır. Referans durumlar ve yakalama sınırlamaları için bkz. `complete-specs/slices/045-wave-r1-planning-field-service-sales-rental/`.\n"
+""
+
+#. module: planning
+#: model:ir.actions.act_window,name:planning.planning_report_action_analysis
+#: model:ir.ui.menu,name:planning.planning_menu_reporting_analysis
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_graph
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_pivot
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+msgid "Planning Analysis"
+msgstr "Planlama Analizi"
+
+#. module: planning
+#: model:ir.model,name:planning.model_planning_recurrency
+msgid "Planning Recurrence"
+msgstr "Planlama Yinelemesi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_hr_employee__planning_role_ids
+msgid "Planning Roles"
+msgstr "Planlama Rolleri"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+#: code:addons/planning/report/planning_report.py:0
+msgid "Planning Schedule"
+msgstr "Planlama Çizelgesi"
+
+#. module: planning
+#: model:ir.model,name:planning.model_report_planning_slot_report
+msgid "Planning Schedule PDF Grid Report"
+msgstr "Planlama Çizelgesi PDF Izgara Raporu"
+
+#. module: planning
+#: model:mail.template,name:planning.email_template_planning_planning
+msgid "Planning Schedule Published Notice"
+msgstr "Planlama Çizelgesi Yayımlandı Bildirimi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_hr_employee__employee_token
+msgid "Planning Security Token"
+msgstr "Planlama Güvenlik Tokenı"
+
+#. module: planning
+#: model:ir.model,name:planning.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: planning
+#: model:mail.template,name:planning.email_template_slot_single
+msgid "Planning Shift Published Notice"
+msgstr "Planlama Vardiyası Yayımlandı Bildirimi"
+
+#. module: planning
+#: model:mail.template,name:planning.email_template_shift_switch_email
+msgid "Planning Shift Reassignment Notice"
+msgstr "Planlama Vardiyası Yeniden Atama Bildirimi"
+
+#. module: planning
+#: model:ir.actions.server,name:planning.ir_cron_forecast_schedule_ir_actions_server
+msgid "Planning: Extend Recurring Shift Series"
+msgstr "Planlama: Yinelenen Vardiya Serisini Uzat"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__previous_template_id
+msgid "Previous Template"
+msgstr "Önceki Şablon"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Previous week's shifts copied (%s)."
+msgstr "Önceki haftanın vardiyaları kopyalandı (%s)."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.xml:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/resource_hr_extensions.py:0
+msgid "Print schedules using the Print action from the Planning Gantt or Calendar toolbar so the selected date range and grid layout are prepared."
+msgstr "Seçilen tarih aralığı ve ızgara düzeni hazırlansın diye çizelgeleri Planlama Gantt veya Takvim araç çubuğundaki Yazdır işlemiyle yazdırın."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/report/planning_report.py:0
+msgid "Print the Planning schedule using the Print button in Gantt or Calendar views so the visible period and row layout are included."
+msgstr "Görünen dönem ve satır düzeni dahil olsun diye Planlama çizelgesini Gantt veya Takvim görünümlerindeki Yazdır düğmesiyle yazdırın."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__group_field_service_allow_material
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__slot_properties
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Properties"
+msgstr "Özellikler"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_recurrency.py:0
+msgid "Provide an end date for this recurring schedule."
+msgstr "Bu yinelenen çizelge için bir bitiş tarihi sağlayın."
+
+#. module: planning
+#: model:ir.model,name:planning.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Herkese Açık Personel"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__employee_public_ids
+msgid "Public Employees"
+msgstr "Herkese Açık Personel"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.xml:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_dialog_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Publish"
+msgstr "Yayınla"
+
+#. module: planning
+#: model:ir.actions.server,name:planning.action_planning_slot_publish_and_send
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+msgid "Publish & Send"
+msgstr "Yayınla ve Gönder"
+
+#. module: planning
+#: model:ir.actions.act_window,name:planning.planning_send_action
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+msgid "Publish & Send the Schedule"
+msgstr "Çizelgeyi Yayınla ve Gönder"
+
+#. module: planning
+#: model:ir.model,name:planning.model_planning_send
+msgid "Publish and Send Schedule Wizard"
+msgstr "Çizelge Yayınlama ve Gönderme Sihirbazı"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.xml:0
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Published"
+msgstr "Yayımlandı"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__group_field_service_allow_quotations
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Quotations"
+msgstr "Teklifler"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__recurrency_id
+#: model:ir.model.fields,field_description:planning.field_planning_slot__recurrency_id
+msgid "Recurrence"
+msgstr "Yineleme"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__recurrence_update
+msgid "Recurrence Scope"
+msgstr "Yineleme Kapsamı"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_recurrency.py:0
+#: model:ir.model.constraint,message:planning.constraint_planning_recurrency_check_repeat_interval
+msgid "Recurrence interval must be at least 1."
+msgstr "Yineleme aralığı en az 1 olmalıdır."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Recurrent shifts updated"
+msgstr "Yinelenen vardiyalar güncellendi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_company__planning_generation_interval
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__planning_generation_interval
+msgid "Recurring Horizon"
+msgstr "Yineleme Ufku"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Recurring Shifts"
+msgstr "Yinelenen Vardiyalar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__slot_ids
+msgid "Related Shifts"
+msgstr "İlgili Vardiyalar"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_dialog_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Remove Myself"
+msgstr "Kendimi Çıkar"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__res_company__planning_employee_unavailabilities__unassign
+msgid "Remove themselves from shifts"
+msgstr "Kendilerini vardiyalardan çıkarır"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__repeat
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "Repeat"
+msgstr "Tekrarla"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__repeat_interval
+#: model:ir.model.fields,field_description:planning.field_planning_slot__repeat_interval
+msgid "Repeat Every"
+msgstr "Şu Kadar Arayla Tekrarla"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__repeat_type
+#: model:ir.model.fields,field_description:planning.field_planning_slot__repeat_type
+msgid "Repeat Type"
+msgstr "Tekrar Türü"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__repeat_unit
+#: model:ir.model.fields,field_description:planning.field_planning_slot__repeat_unit
+msgid "Repeat Unit"
+msgstr "Tekrar Birimi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__repeat_until
+#: model:ir.model.fields,field_description:planning.field_planning_slot__repeat_until
+msgid "Repeat Until"
+msgstr "Şu Tarihe Kadar Tekrarla"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "Repeat every"
+msgstr "Her şu kadar tekrarla"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_recurrency__repeat_number
+#: model:ir.model.fields,field_description:planning.field_planning_slot__repeat_number
+msgid "Repetitions"
+msgstr "Tekrarlar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__request_to_switch
+msgid "Replacement Requested"
+msgstr "Yerine Geçme İstendi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__switch_employee_ids
+msgid "Replacement Requesters"
+msgstr "Yerine Geçme İsteyenler"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Replacement Requests"
+msgstr "Yerine Geçme Talepleri"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Replacement requests are not enabled for this company."
+msgstr "Bu firma için yerine geçme talepleri etkin değil."
+
+#. module: planning
+#: model:ir.model,name:planning.model_ir_actions_report
+msgid "Report Action"
+msgstr "Rapor İşlemi"
+
+#. module: planning
+#: model:ir.ui.menu,name:planning.planning_menu_reporting
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_dialog_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Request Replacement"
+msgstr "Yerine Geçme İste"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__res_company__planning_employee_unavailabilities__switch
+msgid "Request a replacement"
+msgstr "Yerine birini iste"
+
+#. module: planning
+#: model:ir.actions.server,name:planning.action_planning_slot_reset_draft
+msgid "Reset to Draft"
+msgstr "Taslağa Ayarla"
+
+#. module: planning
+#: model:ir.model,name:planning.model_resource_resource
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__resource_id
+msgid "Resource"
+msgstr "Kaynak"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__resource_roles
+msgid "Resource Roles"
+msgstr "Kaynak Rolleri"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__resource_ids
+#: model:ir.model.fields,field_description:planning.field_planning_role__resource_ids
+#: model:ir.model.fields,field_description:planning.field_planning_slot__resource_ids
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_calendar
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Resources"
+msgstr "Kaynaklar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__resources_without_correct_role
+msgid "Resources Without Role"
+msgstr "Rolü Olmayan Kaynaklar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__resources_without_correct_role_count
+msgid "Resources Without Role Count"
+msgstr "Rolü Olmayan Kaynak Sayısı"
+
+#. module: planning
+#: model:ir.model,name:planning.model_planning_slot_template
+msgid "Reusable Shift Template"
+msgstr "Yeniden Kullanılabilir Vardiya Şablonu"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_open_shift
+msgid "Review your assigned shifts, claim open shifts, or request a colleague replacement."
+msgstr "Atanmış vardiyalarınızı gözden geçirin, açık vardiyaları talep edin veya bir meslektaşınızın yerine geçmesini isteyin."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__role_id
+#: model:ir.model.fields,field_description:planning.field_planning_slot__role_id
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__role_id
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_list
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_search
+msgid "Role"
+msgstr "Rol"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_gantt
+msgid "Role mismatch:"
+msgstr "Rol uyuşmazlığı:"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.planning_shift_ics_description
+msgid "Role:"
+msgstr "Rol:"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/core/avatar_card_roles_patch.xml:0
+#: model:ir.actions.act_window,name:planning.planning_action_roles
+#: model:ir.model.fields,field_description:planning.field_resource_resource__role_ids
+#: model:ir.ui.menu,name:planning.planning_menu_roles
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_list
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_list
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_search
+msgid "Roles"
+msgstr "Roller"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Sales & Billing"
+msgstr "Satış ve Faturalandırma"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_dialog_form
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_missing_email_form
+msgid "Save & Send Schedule"
+msgstr "Çizelgeyi Kaydet ve Gönder"
+
+#. module: planning
+#: model:ir.actions.server,name:planning.action_planning_slot_save_template
+msgid "Save Template"
+msgstr "Şablonu Kaydet"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__template_creation
+msgid "Save as Template"
+msgstr "Şablon Olarak Kaydet"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_shift_template
+msgid "Save recurring time windows and roles to fill shift forms in a single click."
+msgstr "Yinelenen zaman pencerelerini ve rolleri kaydedin, vardiya formlarını tek tıkla doldurun."
+
+#. module: planning
+#: model:ir.ui.menu,name:planning.planning_menu_schedule
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_gantt
+#: model_terms:ir.ui.view,arch_db:planning.slot_report
+msgid "Schedule"
+msgstr "Planla"
+
+#. module: planning
+#: model:ir.model,name:planning.model_planning_planning
+msgid "Schedule Publication Snapshot"
+msgstr "Çizelge Yayınlama Anlık Görüntüsü"
+
+#. module: planning
+#: model:ir.actions.act_window,name:planning.planning_action_schedule_by_resource
+msgid "Schedule by Resource"
+msgstr "Kaynağa Göre Planla"
+
+#. module: planning
+#: model:ir.actions.act_window,name:planning.planning_action_schedule_by_role
+msgid "Schedule by Role"
+msgstr "Role Göre Planla"
+
+#. module: planning
+#: model:ir.module.module,summary:base.module_planning
+msgid "Schedule employee and material shifts, roles, open shifts, and capacity"
+msgstr "Çalışan ve malzeme vardiyalarını, rolleri, açık vardiyaları ve kapasiteyi planlayın"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Schedule onsite interventions, invoice time and materials, and complete custom worksheets"
+msgstr "Yerinde müdahaleleri planlayın, zaman ve malzemeyi faturalandırın ve özel çalışma sayfalarını tamamlayın"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_report_action_analysis
+msgid "Schedule shifts across your resources to track planned hours by month, team, or role."
+msgstr "Planlanan saatleri aya, takıma veya role göre izlemek için vardiyaları kaynaklarınız arasında planlayın."
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_schedule_by_resource
+msgid "Schedule your first shift"
+msgstr "İlk vardiyanızı planlayın"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__planning_analysis_report__state__2_published
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__state__2_published
+msgid "Scheduled"
+msgstr "Planlandı"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_planning__access_token
+msgid "Security Token"
+msgstr "Güvenlik Tokenı"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Select a valid week or month period before printing."
+msgstr "Yazdırmadan önce geçerli bir hafta veya ay dönemi seçin."
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_form
+msgid "Select employees to notify..."
+msgstr "Bilgilendirilecek çalışanları seçin..."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_planning__self_unassign_days_before
+#: model:ir.model.fields,field_description:planning.field_planning_slot__self_unassign_days_before
+msgid "Self Unassign Days Before"
+msgstr "Kendini Çıkarmadan Önceki Gün Sayısı"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Self-unassignment is disabled by company policy."
+msgstr "Kendini vardiyadan çıkarma firma politikası gereği devre dışı."
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_res_company_planning_self_unassign_days_before_positive
+msgid "Self-unassignment lead time cannot be negative."
+msgstr "Kendini çıkarma için önceden tanınan süre negatif olamaz."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Self-unassignment not allowed"
+msgstr "Kendini vardiyadan çıkarmaya izin verilmiyor"
+
+#. module: planning
+#: model:ir.actions.server,name:planning.action_planning_slot_send
+msgid "Send"
+msgstr "Gönder"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_role__sequence
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Set start and end dates before publishing or sending shifts."
+msgstr "Vardiyaları yayınlamadan veya göndermeden önce başlangıç ve bitiş tarihlerini ayarlayın."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Set start and end dates before saving a shift template."
+msgstr "Bir vardiya şablonunu kaydetmeden önce başlangıç ve bitiş tarihlerini ayarlayın."
+
+#. module: planning
+#: model:ir.actions.act_window,name:planning.planning_action_settings
+#: model:ir.ui.menu,name:planning.planning_menu_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: planning
+#. odoo-javascript
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__slot_id
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "Shift"
+msgstr "Vardiya"
+
+#. module: planning
+#: model:ir.model,name:planning.model_planning_analysis_report
+msgid "Shift Allocation Analysis"
+msgstr "Vardiya Tahsis Analizi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_company__planning_employee_unavailabilities
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__planning_employee_unavailabilities
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Shift Changes"
+msgstr "Vardiya Değişiklikleri"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_role__slot_properties_definition
+msgid "Shift Properties"
+msgstr "Vardiya Özellikleri"
+
+#. module: planning
+#: model:ir.model,name:planning.model_planning_role
+msgid "Shift Role"
+msgstr "Vardiya Rolü"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__template_id
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_multi_create_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_form
+msgid "Shift Template"
+msgstr "Vardiya Şablonu"
+
+#. module: planning
+#: model:ir.actions.act_window,name:planning.planning_action_shift_template
+#: model:ir.ui.menu,name:planning.planning_menu_shift_templates
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_list
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_search
+msgid "Shift Templates"
+msgstr "Vardiya Şablonları"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Shift divided into two"
+msgstr "Vardiya ikiye bölündü"
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_planning_slot_check_start_date_lower_end_date
+msgid "Shift end date must be strictly after start date."
+msgstr "Vardiya bitiş tarihi başlangıç tarihinden kesinlikle sonra olmalıdır."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Shift partially scheduled"
+msgstr "Vardiya kısmen planlandı"
+
+#. module: planning
+#: model:mail.template,subject:planning.email_template_shift_switch_email
+msgid "Shift reassigned: {{ object.role_id.name or 'Shift' }}"
+msgstr "Vardiya yeniden atandı: {{ object.role_id.name or 'Shift' }}"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Shift scheduled"
+msgstr "Vardiya planlandı"
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_planning_slot_template_check_duration_days_positive
+msgid "Shift template span must cover at least one working day."
+msgstr "Vardiya şablonu kapsamı en az bir çalışma gününü kapsamalıdır."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_send__slot_ids
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Shifts"
+msgstr "Vardiyalar"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Shifts in Conflict"
+msgstr "Çakışan Vardiyalar"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/wizard/planning_send.py:0
+msgid "Some employees were skipped because they have no work email address."
+msgstr "İş e-posta adresi olmadığı için bazı çalışanlar atlandı."
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_missing_email_form
+msgid ""
+"Some scheduled employees do not have a work email address configured. Enter their\n"
+"                    addresses below or continue to publish without emailing them."
+msgstr ""
+"Planlanan bazı çalışanların yapılandırılmış bir iş e-posta adresi yok. Adreslerini\n"
+"                    aşağıya girin veya onlara e-posta göndermeden yayınlamaya devam edin."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_views/planning_views.js:0
+msgid "Some selected shifts belong to recurring series. Choose which shifts to delete."
+msgstr "Seçilen bazı vardiyalar yinelenen serilere aittir. Silinecek vardiyaları seçin."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__duration_days
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_tpl_form
+msgid "Span"
+msgstr "Kapsam"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Split boundary must fall strictly inside the shift range."
+msgstr "Bölme sınırı vardiya aralığının kesinlikle içinde olmalıdır."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__start_datetime
+#: model:ir.model.fields,field_description:planning.field_planning_planning__start_datetime
+#: model:ir.model.fields,field_description:planning.field_planning_slot__start_datetime
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_search
+msgid "Start Date"
+msgstr "Başlama Tarihi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot_template__start_time
+msgid "Start Hour"
+msgstr "Başlangıç Saati"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_planning__date_start
+msgid "Start Local Date"
+msgstr "Yerel Başlangıç Tarihi"
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_planning_slot_template_check_start_time_lower_bound
+msgid "Start hour cannot be negative."
+msgstr "Başlangıç saati negatif olamaz."
+
+#. module: planning
+#: model:ir.model.constraint,message:planning.constraint_planning_slot_template_check_start_time_upper_bound
+msgid "Start hour must be strictly below 24."
+msgstr "Başlangıç saati kesinlikle 24'ten küçük olmalıdır."
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__state
+#: model:ir.model.fields,field_description:planning.field_planning_slot__state
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Status"
+msgstr "Durum"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_planning__end_datetime
+msgid "Stop Date"
+msgstr "Bitiş Tarihi"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__switch_employee_ids
+msgid "Switch Employees"
+msgstr "Değişen Çalışanlar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__request_to_switch_msg
+msgid "Switch Message"
+msgstr "Değişim Mesajı"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_dialog_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_list
+msgid "Take Shift"
+msgstr "Vardiyayı Al"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__template_reset
+msgid "Template Reset"
+msgstr "Şablon Sıfırlama"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot_template.py:0
+msgid "Template start and end hours must be between 0 and 24."
+msgstr "Şablon başlangıç ve bitiş saatleri 0 ile 24 arasında olmalıdır."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/resource_hr_extensions.py:0
+msgid "The Planning schedule PDF cannot be attached to the generic Print menu. Use the Print button inside Planning Gantt or Calendar views instead."
+msgstr "Planlama çizelgesi PDF'i genel Yazdır menüsüne eklenemez. Bunun yerine Planlama Gantt veya Takvim görünümlerindeki Yazdır düğmesini kullanın."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "The company does not allow employees to remove themselves from shifts."
+msgstr "Firma, çalışanların kendilerini vardiyalardan çıkarmasına izin vermiyor."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "The deadline to remove yourself from this shift has passed."
+msgstr "Kendinizi bu vardiyadan çıkarma süresi doldu."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "The recurrence end date cannot be earlier than the shift start date."
+msgstr "Yineleme bitiş tarihi vardiya başlangıç tarihinden önce olamaz."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/wizard/planning_send.py:0
+msgid "The schedule was successfully published and sent."
+msgstr "Çizelge başarıyla yayınlandı ve gönderildi."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/wizard/planning_send.py:0
+msgid "The selection is already published or holds no shift to publish."
+msgstr "Seçim zaten yayınlanmış veya yayınlanacak vardiya içermiyor."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "The shift is already completed."
+msgstr "Vardiya zaten tamamlandı."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "The shift was published and sent."
+msgstr "Vardiya yayınlandı ve gönderildi."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "The shift was published but not sent: its employees have no work email."
+msgstr "Vardiya yayınlandı ama gönderilmedi: çalışanlarının iş e-postası yok."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "The shifts were published and sent."
+msgstr "Vardiyalar yayınlandı ve gönderildi."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "The shifts were reset to draft."
+msgstr "Vardiyalar taslağa döndürüldü."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "There are no shifts to copy from the previous week, or they were already copied."
+msgstr "Önceki haftadan kopyalanacak vardiya yok veya bunlar zaten kopyalandı."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "There are no shifts to print in this period."
+msgstr "Bu dönemde yazdırılacak vardiya yok."
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/dialogs/recurrence_scope_dialog.xml:0
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__recurrence_update__subsequent
+msgid "This and following shifts"
+msgstr "Bu ve sonraki vardiyalar"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/dialogs/recurrence_scope_dialog.xml:0
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__recurrence_update__this
+msgid "This shift"
+msgstr "Bu vardiya"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "This shift is already assigned and not open for replacement."
+msgstr "Bu vardiya zaten atanmış ve yerine geçmeye açık değil."
+
+#. module: planning
+#: model:digest.tip,name:planning.digest_tip_planning_1
+msgid "Tip: Batch-create shifts with multi-cell selection"
+msgstr "İpucu: Çoklu hücre seçimiyle toplu vardiya oluşturun"
+
+#. module: planning
+#: model:digest.tip,name:planning.digest_tip_planning_0
+msgid "Tip: Drag shifts and hold Ctrl to duplicate"
+msgstr "İpucu: Vardiyaları sürükleyin ve kopyalamak için Ctrl tuşunu basılı tutun"
+
+#. module: planning
+#: model_terms:digest.tip,tip_description:planning.digest_tip_planning_1
+msgid "Tip: Schedule multiple days at once"
+msgstr "İpucu: Birden çok günü tek seferde planlayın"
+
+#. module: planning
+#: model_terms:digest.tip,tip_description:planning.digest_tip_planning_0
+msgid "Tip: Speed up shift scheduling on the Gantt board"
+msgstr "İpucu: Gantt panosunda vardiya planlamayı hızlandırın"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+msgid "Total"
+msgstr "Toplam"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Track customer equipment by lot or serial number"
+msgstr "Müşteri ekipmanını lot veya seri numarasına göre izleyin"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Track technician live locations while they work"
+msgstr "Teknisyenlerin çalışırken canlı konumlarını izleyin"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_res_company__field_service_travel_fees
+#: model:ir.model.fields,field_description:planning.field_res_config_settings__field_service_travel_fees
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Travel Fees"
+msgstr "Seyahat Ücretleri"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__resource_type
+msgid "Type"
+msgstr "Tip"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__unassign_deadline
+msgid "Unassign Deadline"
+msgstr "Çıkarma Son Tarihi"
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_open_shifts
+msgid "Unassigned open shifts appear here for self-assignment or automatic scheduling."
+msgstr "Atanmamış açık vardiyalar kendinize atama veya otomatik planlama için burada görünür."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Undefined Role"
+msgstr "Tanımsız Rol"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_calendar/planning_calendar.js:0
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.js:0
+msgid "Undo"
+msgstr "Geri Al"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/planning_gantt/planning_gantt.xml:0
+msgid "Unschedule"
+msgstr "Planlamayı Kaldır"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__planning_recurrency__repeat_type__until
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__repeat_type__until
+msgid "Until"
+msgstr "Bitiş"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_calendar_resource__user_id
+#: model:res.groups,name:planning.group_planning_user
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_analysis_report__user_ids
+#: model:ir.model.fields,field_description:planning.field_planning_slot__user_ids
+msgid "Users"
+msgstr "Kullanıcılar"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_list
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__planning_recurrency__repeat_unit__week
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__repeat_unit__week
+msgid "Weeks"
+msgstr "Haftalar"
+
+#. module: planning
+#: model:ir.model.fields,field_description:planning.field_planning_slot__confirm_delete
+msgid "Will Delete Future Shifts"
+msgstr "Gelecek Vardiyaları Silinecek"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_search
+msgid "Working Hours"
+msgstr "Çalışma Saatleri"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_form
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_list
+msgid "Working Time"
+msgstr "Çalışma Süresi"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot_template.py:0
+msgid "Working days span must be greater than zero."
+msgstr "Çalışma günü kapsamı sıfırdan büyük olmalıdır."
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form_planning
+msgid "Worksheets"
+msgstr "Çalışma Sayfaları"
+
+#. module: planning
+#: model:ir.model.fields.selection,name:planning.selection__planning_recurrency__repeat_unit__year
+#: model:ir.model.fields.selection,name:planning.selection__planning_slot__repeat_unit__year
+msgid "Years"
+msgstr "Yıllar"
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "You can only remove yourself from your own shifts."
+msgstr "Yalnızca kendi vardiyalarınızdan kendinizi çıkarabilirsiniz."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "You can only request a replacement for future published shifts."
+msgstr "Yalnızca gelecekteki yayınlanmış vardiyalar için yerine birini isteyebilirsiniz."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "You can only request a replacement for your own shifts."
+msgstr "Yalnızca kendi vardiyalarınız için yerine birini isteyebilirsiniz."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "You cannot assign yourself to an already assigned shift."
+msgstr "Zaten atanmış bir vardiyaya kendinizi atayamazsınız."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "You cannot remove yourself from a past shift."
+msgstr "Geçmiş bir vardiyadan kendinizi çıkaramazsınız."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "You cannot remove yourself from a shift in the past."
+msgstr "Geçmişteki bir vardiyadan kendinizi çıkaramazsınız."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "You have no active replacement request on this shift."
+msgstr "Bu vardiyada etkin bir yerine geçme talebiniz yok."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Your employee profile has no linked planning resource."
+msgstr "Çalışan profilinizin bağlı bir planlama kaynağı yok."
+
+#. module: planning
+#. odoo-python
+#: code:addons/planning/models/planning_slot.py:0
+msgid "Your employee record in %(company)s is archived; ask an administrator to restore it before claiming a shift."
+msgstr "%(company)s firmasındaki çalışan kaydınız arşivlenmiş; bir vardiya talep etmeden önce geri yüklenmesi için bir yöneticiden isteyin."
+
+#. module: planning
+#: model_terms:ir.actions.act_window,help:planning.planning_action_my_calendar
+msgid "Your published shifts and available open shifts will appear here."
+msgstr "Yayınlanmış vardiyalarınız ve mevcut açık vardiyalar burada görünecek."
+
+#. module: planning
+#: model:mail.template,subject:planning.email_template_planning_planning
+msgid "Your schedule from {{ ctx.get('planning_start_label') or object.date_start }} to {{ ctx.get('planning_end_label') or object.date_end }}"
+msgstr "{{ ctx.get('planning_start_label') or object.date_start }} ile {{ ctx.get('planning_end_label') or object.date_end }} arasındaki çizelgeniz"
+
+#. module: planning
+#. odoo-javascript
+#: code:addons/planning/static/src/views/fields/planning_fields.xml:0
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_gantt
+msgid "conflicts"
+msgstr "çakışma"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_slot_form
+msgid "e.g. Bartender"
+msgstr "örn. Barmen"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_material_form
+msgid "e.g. Crane 1"
+msgstr "örn. Vinç 1"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_role_form
+msgid "e.g. Developer"
+msgstr "örn. geliştirici"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.complete_planning_send_missing_email_form
+msgid "employee@company.com"
+msgstr "calisan@firma.com"
+
+#. module: planning
+#: model_terms:ir.ui.view,arch_db:planning.planning_shift_ics_description
+msgid "h"
+msgstr "sa"

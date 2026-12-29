@@ -1,0 +1,677 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* project_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:53+0000\n"
+"PO-Revision-Date: 2026-12-29 17:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "\"%s\" has several assignees; dropping some of them from the Gantt row is not allowed. Open the task to change its team."
+msgstr "\"%s\" birden fazla atanan kişiye sahip; bunların bazılarını Gantt satırından çıkarmaya izin verilmez. Ekibini değiştirmek için görevi açın."
+
+#. module: project_enterprise
+#: model:ir.module.module,description:base.module_project_enterprise
+msgid ""
+"# Project Enterprise (`project_enterprise`)\n"
+"\n"
+"Clean-room Gantt timeline, OpenStreetMap task mapping, working-calendar scheduling, overlap/dependency conflict detection, Auto Plan smart scheduling, and landscape PDF schedule printing for Complete Project.\n"
+"\n"
+"- **Dependencies:** `project`, `web_map`, `web_gantt`\n"
+"- **Auto-Install:** Yes (`application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- **Task & Project Timelines (Gantt):** Full Gantt views on tasks (grouped by Assignees or Project) and projects (grouped by Project Manager), with compact working-calendar capacity bars (`120h`, `48h 30m`, over-capacity red indicators), bottom **Total** capacity bar, unscheduled side panel, and interactive header milestone diamond markers & project span pins with `MilestonesPopover`.\n"
+"- **Conflict Detection & Auto-Rescheduling:** Live overlap warnings across shared assignees exceeding workable calendar hours, dependency ordering warnings with **Check it out** conflict drill-down, Auto-Reschedule modes (**Manual**, **Use Buffer**, **Keep Buffer**), and topological **Auto Plan** smart scheduling with rollback undo.\n"
+"- **OpenStreetMap Task Map & Task Calendar Print:** Split-pane OpenStreetMap view with clustered pins, collapsible **Unlocated** drawer, and clean 6-row task popups (zero proprietary routing-token upsell banners), plus landscape A4 QWeb-PDF **Print** from both Task Gantt and Task Calendar cog menus (automatically hidden on Day scale).\n"
+"\n"
+"## Wave R1 deltas\n"
+"\n"
+"- **Task allocated hours for planners without HR rights:** the assigned user's valid work-interval lookup (`_get_valid_work_intervals`) runs with elevated access, so a planner who cannot read the employee contract/calendar records still gets the assignee's calendar hours; the task, user and calendar reads around it keep the current user's rights (an unreadable task still raises the access error), and the company-calendar fallbacks and future-cancelled date clearing are unchanged.\n"
+"- **Task Gantt deadline search is unambiguous:** `get_all_deadlines` runs the task domain supplied in the view context (`task_domain`, or a bare `domain`) through the ORM query and selects the task's project column from that query's own table, so a joined parent-task condition no longer raises an ambiguous-column error; a domain matching no task returns no project or milestone.\n"
+"- **Task Gantt Undo label:** the Undo toast button (drag/resize and Auto Plan) goes through the `@web/core/l10n/translation` helper; the English label stays `Undo`.\n"
+"- The Task Gantt timeline model passes its current task domain to the deadline header search.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Task Gantt (Wave R1)](../../docs/assets/project_enterprise/15-task-gantt.png)\n"
+"\n"
+"![Task Gantt by Assignee](../../docs/assets/project_enterprise/01-task-gantt-by-assignee.png)\n"
+"\n"
+"![Task Gantt by Project](../../docs/assets/project_enterprise/02-task-gantt-by-project.png)\n"
+"\n"
+"![Task Gantt Popover with Overlap Warning](../../docs/assets/project_enterprise/03-task-gantt-popover.png)\n"
+"\n"
+"![Task Gantt Auto-Reschedule Modes](../../docs/assets/project_enterprise/04-task-gantt-reschedule-methods.png)\n"
+"\n"
+"![Task Gantt Unscheduled Side Panel](../../docs/assets/project_enterprise/05-task-gantt-side-panel.png)\n"
+"\n"
+"![Project Gantt with Popover](../../docs/assets/project_enterprise/06-project-gantt.png)\n"
+"\n"
+"![Task Map View (OpenStreetMap)](../../docs/assets/project_enterprise/07-task-map-view.png)\n"
+"\n"
+"![Task Form with Overlap and Dependency Warnings](../../docs/assets/project_enterprise/08-task-form-planning-warnings.png)\n"
+"\n"
+"![Task Calendar View with CogMenu Print](../../docs/assets/project_enterprise/09-task-calendar-view.png)\n"
+"\n"
+"![Task Gantt Dark Mode](../../docs/assets/project_enterprise/22-task-gantt-dark.png)\n"
+"\n"
+"![Task Form Mobile Touch](../../docs/assets/project_enterprise/26-task-form-mobile.png)\n"
+""
+msgstr ""
+"# Project Enterprise (`project_enterprise`)\n"
+"\n"
+"Complete Project için temiz oda Gantt zaman çizelgesi, OpenStreetMap görev haritalama, çalışma takvimi planlama, çakışma/bağımlılık çakışma algılama, Otomatik Plan akıllı planlama ve yatay PDF çizelge yazdırma.\n"
+"\n"
+"- **Bağımlılıklar:** `project`, `web_map`, `web_gantt`\n"
+"- **Otomatik Yükleme:** Evet (`application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- **Görev ve Proje Zaman Çizelgeleri (Gantt):** Görevlerde (Atananlara veya Projeye göre gruplanmış) ve projelerde (Proje Yöneticisine göre gruplanmış) tam Gantt görünümleri; kompakt çalışma takvimi kapasite çubukları (`120h`, `48h 30m`, kapasite aşımı kırmızı göstergeler), altta **Toplam** kapasite çubuğu, planlanmamış yan panel ve `MilestonesPopover` ile etkileşimli başlık dönüm noktası elmas işaretleri ve proje kapsam iğneleri.\n"
+"- **Çakışma Algılama ve Otomatik Yeniden Planlama:** Paylaşılan atananlar arasında çalışılabilir takvim saatlerini aşan canlı çakışma uyarıları, **İncele** çakışma detay incelemesiyle bağımlılık sıralama uyarıları, Otomatik Yeniden Planlama kipleri (**Manuel**, **Arabellek Kullan**, **Arabelleği Koru**) ve geri alma ile topolojik **Otomatik Plan** akıllı planlama.\n"
+"- **OpenStreetMap Görev Haritası ve Görev Takvimi Yazdırma:** Kümelenmiş iğneler, katlanabilir **Konumsuz** çekmecesi ve temiz 6 satırlık görev açılır pencereleriyle (sıfır tescilli yönlendirme-tokenı üst satış banner'ı) bölünmüş OpenStreetMap görünümü; ayrıca hem Görev Gantt hem Görev Takvimi dişli menülerinden yatay A4 QWeb-PDF **Yazdır** (Gün ölçeğinde otomatik gizlenir).\n"
+"\n"
+"## Wave R1 deltaları\n"
+"\n"
+"- **İK hakkı olmayan planlayıcılar için görev ayrılan saatleri:** atanan kullanıcının geçerli çalışma aralığı araması (`_get_valid_work_intervals`) yükseltilmiş erişimle çalışır; böylece çalışan sözleşme/takvim kayıtlarını okuyamayan bir planlayıcı yine de atanan kişinin takvim saatlerini alır; çevresindeki görev, kullanıcı ve takvim okumaları mevcut kullanıcının haklarını korur (okunamayan bir görev yine erişim hatası verir) ve firma takvimi yedekleri ile gelecekte iptal edilen tarih temizleme değişmez.\n"
+"- **Görev Gantt son tarih araması belirsizlikten arındırıldı:** `get_all_deadlines`, görünüm bağlamında verilen görev alanını (`task_domain` veya yalın `domain`) ORM sorgusu üzerinden çalıştırır ve görevin proje sütununu bu sorgunun kendi tablosundan seçer; böylece birleştirilmiş üst görev koşulu artık belirsiz sütun hatası vermez; hiçbir görevle eşleşmeyen alan adı proje veya dönüm noktası döndürmez.\n"
+"- **Görev Gantt Geri Al etiketi:** Geri Al bildirim (toast) düğmesi (sürükle/boyutlandır ve Otomatik Plan) `@web/core/l10n/translation` yardımcısından geçer; İngilizce etiket `Undo` olarak kalır.\n"
+"- Görev Gantt zaman çizelgesi modeli geçerli görev alanını son tarih başlığı aramasına aktarır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Görev Gantt (Wave R1)](../../docs/assets/project_enterprise/15-task-gantt.png)\n"
+"\n"
+"![Atanana Göre Görev Gantt](../../docs/assets/project_enterprise/01-task-gantt-by-assignee.png)\n"
+"\n"
+"![Projeye Göre Görev Gantt](../../docs/assets/project_enterprise/02-task-gantt-by-project.png)\n"
+"\n"
+"![Çakışma Uyarılı Görev Gantt Açılır Penceresi](../../docs/assets/project_enterprise/03-task-gantt-popover.png)\n"
+"\n"
+"![Görev Gantt Otomatik Yeniden Planlama Kipleri](../../docs/assets/project_enterprise/04-task-gantt-reschedule-methods.png)\n"
+"\n"
+"![Görev Gantt Planlanmamış Yan Panel](../../docs/assets/project_enterprise/05-task-gantt-side-panel.png)\n"
+"\n"
+"![Açılır Pencereli Proje Gantt](../../docs/assets/project_enterprise/06-project-gantt.png)\n"
+"\n"
+"![Görev Haritası Görünümü (OpenStreetMap)](../../docs/assets/project_enterprise/07-task-map-view.png)\n"
+"\n"
+"![Çakışma ve Bağımlılık Uyarılı Görev Formu](../../docs/assets/project_enterprise/08-task-form-planning-warnings.png)\n"
+"\n"
+"![Dişli Menüsü Yazdırmalı Görev Takvimi Görünümü](../../docs/assets/project_enterprise/09-task-calendar-view.png)\n"
+"\n"
+"![Görev Gantt Koyu Mod](../../docs/assets/project_enterprise/22-task-gantt-dark.png)\n"
+"\n"
+"![Görev Formu Mobil Dokunma](../../docs/assets/project_enterprise/26-task-form-mobile.png)\n"
+""
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/auto_plan_controller_mixin.js:0
+msgid "%s task(s) could not be placed before the horizon and were left unscheduled."
+msgstr "%s görev zaman ufkundan önce yerleştirilemedi ve planlanmamış bırakıldı."
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/auto_plan_controller_mixin.js:0
+msgid "%s task(s) scheduled."
+msgstr "%s görev planlandı."
+
+#. module: project_enterprise
+#: model:ir.actions.report,print_report_name:project_enterprise.report_tasks
+msgid "'Task Schedule'"
+msgstr "'Görev Çizelgesi'"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.view_task_card_inherit
+msgid "<i class=\"oi flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 14px;\" title=\"Planned Date\"/>"
+msgstr "<i class=\"oi flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 14px;\" title=\"Planlanan Tarih\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.portal_my_task
+msgid ""
+"<i class=\"oi flex-shrink-0\" data-icon=\"calendar_today\" title=\"Planned Date\"/>\n"
+"                <strong class=\"text-nowrap\">Planned Date:</strong>"
+msgstr ""
+"<i class=\"oi flex-shrink-0\" data-icon=\"calendar_today\" title=\"Planlanan Tarih\"/>\n"
+"                <strong class=\"text-nowrap\">Planlanan Tarih:</strong>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form
+msgid "<i class=\"oi flex-shrink-0\" data-icon=\"error\" title=\"Dependency warning\"/>"
+msgstr "<i class=\"oi flex-shrink-0\" data-icon=\"error\" title=\"Bağımlılık uyarısı\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
+msgid "<i class=\"oi flex-shrink-0\" data-icon=\"hourglass_bottom\" style=\"font-size: 15px;\" title=\"Allocated Time\"/>"
+msgstr "<i class=\"oi flex-shrink-0\" data-icon=\"hourglass_bottom\" style=\"font-size: 15px;\" title=\"Ayrılan Zaman\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form
+msgid "<i class=\"oi flex-shrink-0\" data-icon=\"shuffle\" title=\"Planning overlap\"/>"
+msgstr "<i class=\"oi flex-shrink-0\" data-icon=\"shuffle\" title=\"Planlama çakışması\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
+msgid ""
+"<i class=\"oi flex-shrink-0\" data-icon=\"warning\" style=\"font-size: 14px;\" title=\"Scheduling conflict\"/>\n"
+"                                    <span>This window overlaps another task beyond the available working hours.</span>"
+msgstr ""
+"<i class=\"oi flex-shrink-0\" data-icon=\"warning\" style=\"font-size: 14px;\" title=\"Planlama çakışması\"/>\n"
+"                                    <span>Bu pencere, kullanılabilir çalışma saatlerinin ötesinde başka bir görevle çakışıyor.</span>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.view_task_card_inherited
+msgid ""
+"<i class=\"oi flex-shrink-0\" data-icon=\"warning\" style=\"font-size: 14px;\" title=\"Scheduling conflict\"/>\n"
+"                    <span>The planned window overlaps another task beyond the available hours.</span>"
+msgstr ""
+"<i class=\"oi flex-shrink-0\" data-icon=\"warning\" style=\"font-size: 14px;\" title=\"Planlama çakışması\"/>\n"
+"                    <span>Planlanan pencere, kullanılabilir saatlerin ötesinde başka bir görevle çakışıyor.</span>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 15px;\" title=\"Date\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 15px;\" title=\"Tarih\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 15px;\" title=\"Planned Date\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 15px;\" title=\"Planlanan Tarih\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 15px;\" title=\"Span\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 15px;\" title=\"Kapsam\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"checklist\" style=\"font-size: 15px;\" title=\"Tasks\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"checklist\" style=\"font-size: 15px;\" title=\"Görevler\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"flag\" style=\"font-size: 15px;\" title=\"Milestone\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"flag\" style=\"font-size: 15px;\" title=\"Dönüm Noktası\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"flag\" style=\"font-size: 15px;\" title=\"Milestones\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"flag\" style=\"font-size: 15px;\" title=\"Dönüm Noktaları\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"group\" style=\"font-size: 15px;\" title=\"Assignees\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"group\" style=\"font-size: 15px;\" title=\"Atananlar\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"person\" style=\"font-size: 15px;\" title=\"Customer\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"person\" style=\"font-size: 15px;\" title=\"Müşteri\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"person_outline\" style=\"font-size: 15px;\" title=\"Project Manager\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"person_outline\" style=\"font-size: 15px;\" title=\"Proje Yöneticisi\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"work\" style=\"font-size: 15px;\" title=\"Project\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"work\" style=\"font-size: 15px;\" title=\"Proje\"/>"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.portal_my_task
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
+msgid "<span class=\"text-muted\">→</span>"
+msgstr "<span class=\"text-muted\">→</span>"
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "A valid start and stop range are required to print the task schedule."
+msgstr "Görev çizelgesini yazdırmak için geçerli bir başlangıç ve bitiş aralığı gerekir."
+
+#. module: project_enterprise
+#: model:ir.model,name:project_enterprise.model_ir_actions_act_window
+msgid "Action Window"
+msgstr "Eylem Penceresi"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__allocated_hours
+msgid "Allocated Time"
+msgstr "Ayrılan Zaman"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__user_names
+msgid "Assignee Names"
+msgstr "Atanan Kişi Adları"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__user_ids
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+msgid "Assignees"
+msgstr "Atananlar"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/auto_plan_controller_mixin.js:0
+#: code:addons/project_enterprise/static/src/auto_plan_dialog.js:0
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "Auto Plan"
+msgstr "Otomatik Plan"
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "Both the planned start and the deadline are required to compute the working schedule bounds."
+msgstr "Çalışma çizelgesi sınırlarını hesaplamak için hem planlanan başlangıç hem de son tarih gerekir."
+
+#. module: project_enterprise
+#: model:ir.model.fields,help:project_enterprise.field_project_task__planned_date_start
+msgid "Calendar start of the task: the planned start when set, otherwise the deadline."
+msgstr "Görevin takvim başlangıcı: ayarlıysa planlanan başlangıç, aksi hâlde son tarih."
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form
+msgid "Check it out"
+msgstr "İncele"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: project_enterprise
+#: model:ir.model.fields,help:project_enterprise.field_project_task__user_names
+msgid "Comma-separated list of the assignees, shown in the Task Map popups."
+msgstr "Görev Haritası açılır pencerelerinde gösterilen, virgülle ayrılmış atanan kişi listesi."
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__partner_id
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+msgid "Date"
+msgstr "Tarih"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form
+msgid "Deadline"
+msgstr "Son Tarih"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__dependency_warning
+msgid "Dependency Warning"
+msgstr "Bağımlılık Uyarısı"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_ir_actions_act_window__display_name
+#: model:ir.model.fields,field_description:project_enterprise.field_project_project__display_name
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__display_name
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task_recurrence__display_name
+#: model:ir.model.fields,field_description:project_enterprise.field_report_project_task_schedule__display_name
+#: model:ir.model.fields,field_description:project_enterprise.field_report_project_task_user__display_name
+#: model:ir.model.fields,field_description:project_enterprise.field_res_users__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: project_enterprise
+#: model:ir.module.module,summary:base.module_project_enterprise
+msgid "Gantt and Map planning for projects: scheduled ranges, capacity warnings, smart scheduling and schedule printing"
+msgstr "Projeler için Gantt ve Harita planlama: planlanan aralıklar, kapasite uyarıları, akıllı planlama ve çizelge yazdırma"
+
+#. module: project_enterprise
+#: model:ir.model.fields,help:project_enterprise.field_project_task__display_warning_dependency_in_gantt
+msgid "Hides the dependency connectors of closed tasks on the Gantt view."
+msgstr "Gantt görünümünde kapatılmış görevlerin bağımlılık bağlantılarını gizler."
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_ir_actions_act_window__id
+#: model:ir.model.fields,field_description:project_enterprise.field_project_project__id
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__id
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task_recurrence__id
+#: model:ir.model.fields,field_description:project_enterprise.field_report_project_task_schedule__id
+#: model:ir.model.fields,field_description:project_enterprise.field_report_project_task_user__id
+#: model:ir.model.fields,field_description:project_enterprise.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+msgid "Milestone"
+msgstr "Dönüm Noktası"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "Milestones & Deadlines"
+msgstr "Dönüm Noktaları ve Son Tarihler"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "No milestone deadline in sight."
+msgstr "Görünürde dönüm noktası son tarihi yok."
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/auto_plan_controller_mixin.js:0
+#: code:addons/project_enterprise/static/src/task_calendar.js:0
+msgid "No scheduled task falls in the printed range."
+msgstr "Yazdırılan aralığa planlanmış görev düşmüyor."
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "No working slot before %s for \"%s\"; the task was left unscheduled."
+msgstr "\"%s\" için %s öncesinde çalışma yuvası yok; görev planlanmamış bırakıldı."
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/auto_plan_controller_mixin.js:0
+msgid "Nothing left to schedule."
+msgstr "Planlanacak bir şey kalmadı."
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "Overdue"
+msgstr "Geciken"
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form
+msgid "Planned Date"
+msgstr "Planlanan Tarih"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__planned_date_start
+msgid "Planned Date (start)"
+msgstr "Planlanan Tarih (başlangıç)"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/planned_range_widget.js:0
+msgid "Planned Range"
+msgstr "Planlanan Aralık"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_report_project_task_user__planned_date_begin
+msgid "Planned Start"
+msgstr "Planlanan Başlangıç"
+
+#. module: project_enterprise
+#: model:ir.model.fields,help:project_enterprise.field_project_task__planned_date_begin
+msgid "Planned start of the task. Together with the deadline it frames the working window used for capacity checks and scheduling."
+msgstr "Görevin planlanan başlangıcı. Son tarihle birlikte kapasite denetimleri ve planlamada kullanılan çalışma penceresini çerçeveler."
+
+#. module: project_enterprise
+#: model:ir.model.fields,help:project_enterprise.field_report_project_task_user__planned_date_begin
+msgid "Planned start timestamp of the task, as stored on the task record."
+msgstr "Görevin görev kaydında saklandığı şekliyle planlanan başlangıç zaman damgası."
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__planning_overlap
+msgid "Planning Overlap"
+msgstr "Planlama Çakışması"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "Print the schedule as a landscape PDF (week and month scales)"
+msgstr "Çizelgeyi yatay PDF olarak yazdır (hafta ve ay ölçekleri)"
+
+#. module: project_enterprise
+#: model:ir.model,name:project_enterprise.model_project_project
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__project_id
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+msgid "Project"
+msgstr "Proje"
+
+#. module: project_enterprise
+#: model:ir.module.module,shortdesc:base.module_project_enterprise
+msgid "Project Enterprise"
+msgstr "Project Enterprise"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
+msgid "Projects"
+msgstr "Projeler"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "Reached"
+msgstr "Ulaşıldı"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "Schedule the unscheduled tasks automatically"
+msgstr "Planlanmamış görevleri otomatik olarak planla"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.task_sharing_gantt
+msgid "Shared Tasks"
+msgstr "Paylaşılan Görevler"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__display_warning_dependency_in_gantt
+msgid "Show Dependency Warning in Gantt"
+msgstr "Gantt'ta Bağımlılık Uyarısını Göster"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_project_task__planned_date_begin
+msgid "Start date"
+msgstr "Başlama tarihi"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/auto_plan_controller_mixin.js:0
+msgid "Switch to the week or month scale to print the schedule."
+msgstr "Çizelgeyi yazdırmak için hafta veya ay ölçeğine geçin."
+
+#. module: project_enterprise
+#: model:ir.model,name:project_enterprise.model_project_task
+msgid "Task"
+msgstr "Görev"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_dependency_view_gantt
+msgid "Task Dependencies"
+msgstr "Görev Bağımlılıkları"
+
+#. module: project_enterprise
+#: model:ir.model,name:project_enterprise.model_project_task_recurrence
+msgid "Task Recurrence"
+msgstr "Görev Tekrarı"
+
+#. module: project_enterprise
+#: model:ir.actions.report,name:project_enterprise.report_tasks
+#: model_terms:ir.ui.view,arch_db:project_enterprise.report_task_schedule
+msgid "Task Schedule"
+msgstr "Görev Çizelgesi"
+
+#. module: project_enterprise
+#: model:ir.model,name:project_enterprise.model_report_project_task_schedule
+msgid "Task Schedule Report Model"
+msgstr "Görev Çizelgesi Rapor Modeli"
+
+#. module: project_enterprise
+#: model:ir.model.fields,field_description:project_enterprise.field_res_users__task_ids
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_map_view
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
+msgid "Tasks"
+msgstr "Görevler"
+
+#. module: project_enterprise
+#: model:ir.model,name:project_enterprise.model_report_project_task_user
+msgid "Tasks Analysis"
+msgstr "Görev Analizi"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.view_task_search_form_project_fsm_base_inherit
+msgid "Tasks in Conflict"
+msgstr "Çakışan Görevler"
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "The dependents of \"%s\" could not follow: they would start in the past, so their dates were left untouched."
+msgstr "\"%s\" görevine bağımlı olanlar takip edemedi: geçmişte başlayacaklardı, bu yüzden tarihleri değiştirilmedi."
+
+#. module: project_enterprise
+#: model:ir.model.constraint,message:project_enterprise.constraint_project_task_planned_window_check
+msgid "The planned start of a task must not fall after its deadline."
+msgstr "Bir görevin planlanan başlangıcı son tarihinden sonraya düşemez."
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "The planned start precedes the deadline of the blocking task(s): %s. Move this task later or revisit the dependency."
+msgstr "Planlanan başlangıç, engelleyen görevin/görevlerin son tarihinden önce: %s. Bu görevi daha sonraya taşıyın veya bağımlılığı gözden geçirin."
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "The planned window overlaps %s other task(s) assigned to %s (%s); together they exceed the available working hours."
+msgstr "Planlanan pencere, %s kişisine atanmış %s diğer görevle çakışıyor (%s); birlikte kullanılabilir çalışma saatlerini aşıyorlar."
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "The task schedule printout works on the week and month scales only."
+msgstr "Görev çizelgesi çıktısı yalnızca hafta ve ay ölçeklerinde çalışır."
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "These task dependencies form a loop, so nothing was moved."
+msgstr "Bu görev bağımlılıkları bir döngü oluşturuyor, bu yüzden hiçbir şey taşınmadı."
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.res_config_settings_view_form
+msgid "Timesheets"
+msgstr "Çalışma Çizelgeleri"
+
+#. module: project_enterprise
+#. odoo-python
+#: code:addons/project_enterprise/models/project_task.py:0
+msgid "Unassigned"
+msgstr "Atanmamış"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/auto_plan_controller_mixin.js:0
+msgid "Undo"
+msgstr "Geri Al"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form_in_gantt
+msgid "Unschedule"
+msgstr "Planlamayı Kaldır"
+
+#. module: project_enterprise
+#: model:ir.model.fields,help:project_enterprise.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Yeni görevler oluşturmak için başlıkta şu anahtar sözcükleri kullanın:\n"
+"\n"
+"        30h Göreve 30 saat ayır\n"
+"        #tags Göreve etiket ekle\n"
+"        @user Görevi bir kullanıcıya ata\n"
+"        ! Görevi orta öncelikli yap\n"
+"        !! Görevi yüksek öncelikli yap\n"
+"        !!! Görevi acil öncelikli yap\n"
+"\n"
+"        Doğru biçimi ve sırayı kullandığınızdan emin olun, örn. Yapılandırma ekranını iyileştir 5h #feature #v16 @Mitchell !"
+
+#. module: project_enterprise
+#: model:ir.model,name:project_enterprise.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: project_enterprise
+#. odoo-javascript
+#: code:addons/project_enterprise/static/src/project_enterprise_templates.xml:0
+msgid "View Tasks"
+msgstr "Görevleri Görüntüle"
+
+#. module: project_enterprise
+#: model:ir.model.fields,help:project_enterprise.field_project_task__dependency_warning
+msgid "Warning listing the blocking tasks whose deadline falls after the planned start of this task."
+msgstr "Son tarihi bu görevin planlanan başlangıcından sonraya düşen engelleyen görevleri listeleyen uyarı."
+
+#. module: project_enterprise
+#: model:ir.model.fields,help:project_enterprise.field_project_task__planning_overlap
+msgid "Warning shown when the planned windows of this task and another task of a shared assignee overlap beyond the available working hours."
+msgstr "Bu görevin ve paylaşılan bir atanan kişinin başka bir görevinin planlanan pencereleri kullanılabilir çalışma saatlerinin ötesinde çakıştığında gösterilen uyarı."
+
+#. module: project_enterprise
+#: model:ir.model.fields,help:project_enterprise.field_project_task__allocated_hours
+msgid "Working hours between the planned start and the deadline, computed from the assignee calendar or the company working schedule."
+msgstr "Planlanan başlangıç ile son tarih arasındaki çalışma saatleri, atanan kişinin takviminden veya firma çalışma takviminden hesaplanır."
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
+msgid "h allocated"
+msgstr "sa ayrıldı"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
+msgid "reached"
+msgstr "ulaşıldı"
+
+#. module: project_enterprise
+#: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
+msgid "tasks"
+msgstr "görev"
