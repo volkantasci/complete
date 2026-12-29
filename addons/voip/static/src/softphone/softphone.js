@@ -1,6 +1,6 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
-import { Component, onWillDestroy, proxy, useListener } from "@odoo/owl";
+import { Component, onWillDestroy, proxy, signal, useListener } from "@odoo/owl";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
@@ -36,6 +36,8 @@ const KEYPAD_KEYS = [
 export class Softphone extends Component {
     static template = "voip.Softphone";
     static components = { Dropdown, DropdownItem };
+
+    dialInputRef = signal.ref();
 
     setup() {
         this.voip = useService("voip");
@@ -402,6 +404,26 @@ export class Softphone extends Component {
         this.local.countryMenuOpen = false;
         this.local.countrySearch = "";
         await this.voip.switchDialCountry(country);
+        // R62.2: sync the input value right after the country change so a
+        // following backspace operates on the rewritten number.
+        this._syncDialInputElement();
+    }
+
+    _syncDialInputElement() {
+        const el = this.dialInputRef();
+        if (!el) {
+            return;
+        }
+        const value = this.voip.state.dialInput || "";
+        if (el.value !== value) {
+            el.value = value;
+        }
+        // Move the cursor to the end only after the value is up to date.
+        try {
+            el.setSelectionRange(value.length, value.length);
+        } catch {
+            // input types without selection support (for example email)
+        }
     }
 
     onDialInput(ev) {
@@ -419,9 +441,8 @@ export class Softphone extends Component {
 
     _scheduleT9Lookup() {
         clearTimeout(this._t9Timer);
-        const q = this.voip.state.dialInput;
         this._t9Timer = setTimeout(() => {
-            this.voip.updateDialSuggestions(q);
+            this.voip.updateDialSuggestions();
         }, 120);
     }
 
@@ -434,7 +455,7 @@ export class Softphone extends Component {
                 if (keyObj.isPlus) {
                     this.voip.state.dialInput += "+";
                     this.voip.state.dialTouched = true;
-                    this._scheduleT9Lookup();
+                    this._parseDialNumber().then(() => this._scheduleT9Lookup());
                 } else if (keyObj.isVoicemail && this.voip.state.config.voicemailCode) {
                     this.voip.placeCall({
                         phoneNumber: this.voip.state.config.voicemailCode,
@@ -444,7 +465,7 @@ export class Softphone extends Component {
         }
     }
 
-    onKeypadPointerUp(keyObj) {
+    async onKeypadPointerUp(keyObj) {
         clearTimeout(this._longPressTimer);
         if (this._longPressFired) {
             this._longPressFired = false;
@@ -453,7 +474,13 @@ export class Softphone extends Component {
         playDtmfTone(keyObj.digit);
         this.voip.state.dialInput += keyObj.digit;
         this.voip.state.dialTouched = true;
+        await this._parseDialNumber();
         this._scheduleT9Lookup();
+    }
+
+    async _parseDialNumber() {
+        await this.voip.parseDialNumber();
+        this._syncDialInputElement();
     }
 
     onKeypadPointerLeave() {
@@ -479,6 +506,7 @@ export class Softphone extends Component {
         }
         this.voip.state.dialInput = this.voip.state.dialInput.slice(0, -1);
         this.voip.state.dialTouched = true;
+        this._syncDialInputElement();
         this._scheduleT9Lookup();
     }
 

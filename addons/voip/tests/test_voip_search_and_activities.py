@@ -133,3 +133,101 @@ class TestVoipSearchAndActivities(TransactionCase):
 
         with self.assertRaisesRegex(UserError, "No Phone Person"):
             (self.partner_camille | self.partner_nophone).create_call_activity()
+
+    def test_activity_store_partner_keyed_by_model_and_id(self):
+        """R56.1: same numeric res_id on different models never shares a partner."""
+        call_type = self.env["voip.activity.mixin"]._voip_ensure_phonecall_activity_type()
+        today = fields.Date.context_today(self.env.user)
+        shared = None
+        for user in self.env["res.users"].search([]):
+            partner = self.env["res.partner"].browse(user.id).exists()
+            if partner and partner != user.partner_id:
+                shared = (user, partner)
+                break
+        if not shared:
+            self.skipTest("no shared numeric id across res.users and res.partner")
+        user, partner = shared
+        partner_act = partner.activity_schedule(
+            activity_type_id=call_type.id,
+            summary="Call partner",
+            date_deadline=today,
+            user_id=self.env.uid,
+        )
+        user_act = user.activity_schedule(
+            activity_type_id=call_type.id,
+            summary="Call user same id",
+            date_deadline=today,
+            user_id=self.env.uid,
+        )
+        self.assertEqual(partner_act.res_model, "res.partner")
+        self.assertEqual(user_act.res_model, "res.users")
+        self.assertEqual(partner_act.res_id, user_act.res_id)
+        stored = (partner_act | user_act)._store_voip_fields()
+        by_id = {row["id"]: row for row in stored}
+        self.assertEqual(by_id[partner_act.id]["partner"]["id"], partner.id)
+        self.assertEqual(by_id[user_act.id]["partner"]["id"], user.partner_id.id)
+        self.assertNotEqual(
+            by_id[partner_act.id]["partner"]["id"], by_id[user_act.id]["partner"]["id"]
+        )
+
+    def test_activity_search_tolerates_missing_partner_and_uses_summary(self):
+        """R56.3/R62.3: activity search works without a partner and searches the summary."""
+        call_type = self.env["voip.activity.mixin"]._voip_ensure_phonecall_activity_type()
+        department = self.env["hr.department"].create({"name": "VoIP Missing Partner Dept"})
+        activity = department.activity_schedule(
+            activity_type_id=call_type.id,
+            summary="Quarterly renewal call",
+            date_deadline=fields.Date.context_today(self.env.user),
+            user_id=self.env.uid,
+        )
+        activity.write({"phone": "+1 415 555 0199"})
+        stored = activity._store_voip_fields()
+        self.assertEqual(len(stored), 1)
+        self.assertFalse(stored[0]["partner"])
+        found = self.env["mail.activity"].get_today_call_activities(search_terms="renewal")
+        self.assertIn(activity.id, [row["id"] for row in found])
+
+    def test_activity_done_notifies_all_linked_calls(self):
+        """R56.2: marking a phonecall activity done notifies every linked call."""
+        from unittest.mock import patch
+
+        call_type = self.env["voip.activity.mixin"]._voip_ensure_phonecall_activity_type()
+        activity = self.partner_zoe.activity_schedule(
+            activity_type_id=call_type.id,
+            summary="Multi call done",
+            date_deadline=fields.Date.context_today(self.env.user),
+            user_id=self.env.uid,
+        )
+        Call = self.env["voip.call"]
+        call_one = Call.create(
+            {
+                "phone_number": "+1 415 555 0101",
+                "direction": "outgoing",
+                "state": "calling",
+                "activity_id": activity.id,
+                "partner_id": self.partner_zoe.id,
+            }
+        )
+        call_two = Call.create(
+            {
+                "phone_number": "+1 415 555 0102",
+                "direction": "outgoing",
+                "state": "calling",
+                "activity_id": activity.id,
+                "partner_id": self.partner_zoe.id,
+            }
+        )
+        self.assertEqual(activity.call_ids, call_one | call_two)
+        CallModel = type(Call)
+        notified = []
+        original = CallModel._notify_call_update
+
+        def spy(records, *args, **kwargs):
+            notified.append(tuple(records.ids))
+            return original(records, *args, **kwargs)
+
+        with patch.object(CallModel, "_notify_call_update", spy):
+            activity.action_done()
+        notified_ids = {cid for ids in notified for cid in ids}
+        self.assertIn(call_one.id, notified_ids)
+        self.assertIn(call_two.id, notified_ids)

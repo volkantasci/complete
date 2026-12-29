@@ -74,14 +74,9 @@ class MailActivity(models.Model):
     def _store_voip_fields(self):
         out = []
         today = fields.Date.context_today(self)
+        partners = self._voip_partner_by_record()
         for act in self:
-            partner = self.env["res.partner"]
-            if act.res_model == "res.partner" and act.res_id:
-                partner = self.env["res.partner"].browse(act.res_id).exists()
-            elif act.res_model and act.res_id and act.res_model in self.env:
-                target = self.env[act.res_model].browse(act.res_id).exists()
-                if target and "partner_id" in target._fields:
-                    partner = target.partner_id
+            partner = partners[(act.res_model or "", act.res_id or 0)]
             ctry = act.phone_country_id or (partner.country_id if partner else False)
             out.append(
                 {
@@ -114,6 +109,31 @@ class MailActivity(models.Model):
                 }
             )
         return out
+
+    def _voip_partner_by_record(self):
+        """Resolve each activity contact once per (model, record id) pair (R56.1).
+
+        Two activities of different models that share the same numeric record id
+        never share a partner: the map is keyed by both model and res id.
+        """
+        partners = {}
+        for act in self:
+            key = (act.res_model or "", act.res_id or 0)
+            if key not in partners:
+                partners[key] = self._voip_partner_for_record(act.res_model, act.res_id)
+        return partners
+
+    @api.model
+    def _voip_partner_for_record(self, res_model, res_id):
+        if not res_model or not res_id:
+            return self.env["res.partner"]
+        if res_model == "res.partner":
+            return self.env["res.partner"].browse(res_id).exists()
+        if res_model in self.env:
+            target = self.env[res_model].browse(res_id).exists()
+            if target and "partner_id" in target._fields:
+                return target.partner_id
+        return self.env["res.partner"]
 
     @api.model
     def get_today_call_activities(self, search_terms=""):
