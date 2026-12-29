@@ -502,3 +502,121 @@ class TestKnowledgeHttpAndPortal(HttpCase):
             login="admin",
             timeout=120,
         )
+
+@tagged("post_install", "-at_install")
+class TestKnowledgeMobileUi(HttpCase):
+    """Issue #6: the mobile Knowledge workspace never overflows horizontally and its drawers
+    (sidebar, Discussions panel) stay inside the viewport, in LTR and RTL (Arabic) UIs."""
+
+    def _probe(self, article, width, height):
+        self.browser_size = f"{width}x{height}"
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 25000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    const check = (ok, message) => {
+        if (!ok) throw new Error(message);
+    };
+    await waitFor(() => document.querySelector(".o_knowledge_main_pane"), "Knowledge main pane");
+    await waitFor(() => document.querySelector(".o_knowledge_article_card"), "article card");
+    await waitFor(() => document.querySelector(".o_knowledge_body_wrapper"), "body wrapper");
+    const innerW = window.innerWidth;
+    const docW = () => document.documentElement.scrollWidth;
+    const bodyW = () => document.body.scrollWidth;
+    check(docW() <= innerW, "horizontal overflow: doc " + docW() + " > " + innerW);
+    check(bodyW() <= innerW, "horizontal overflow: body " + bodyW() + " > " + innerW);
+    const wrapper = document.querySelector(".o_knowledge_body_wrapper");
+    const wrapStyle = getComputedStyle(wrapper);
+    check(wrapStyle.maxWidth === "none", "body wrapper max-width is " + wrapStyle.maxWidth);
+    const wr = wrapper.getBoundingClientRect();
+    check(wr.left >= -1 && wr.right <= innerW + 1, "body wrapper outside viewport: " + JSON.stringify(wr));
+    const editor = wrapper.querySelector(
+        ".o_knowledge_editor_editable, .o_knowledge_editor_host .o_readonly, .o_knowledge_editor_host .o_field_html"
+    );
+    if (editor) {
+        const er = editor.getBoundingClientRect();
+        check(er.left >= -1 && er.right <= innerW + 1, "editor outside viewport: " + JSON.stringify(er));
+    }
+    // Closed sidebar is off-screen (left in LTR, right in RTL).
+    const aside = document.querySelector(".o_knowledge_aside");
+    check(aside && aside.classList.contains("o_mobile_closed"), "sidebar must start closed");
+    let ar = aside.getBoundingClientRect();
+    check(ar.right <= 0 || ar.left >= innerW, "closed sidebar visible: " + JSON.stringify(ar));
+    // Open the sidebar: it must stay inside the viewport and not widen the page.
+    const showSidebar = [...document.querySelectorAll(".o_knowledge_topbar button")].find(
+        (btn) => btn.querySelector('i[data-icon="left_panel_open"]')
+    );
+    check(showSidebar, "show-sidebar button");
+    showSidebar.click();
+    await waitFor(() => document.querySelector(".o_knowledge_aside.o_mobile_open"), "sidebar open");
+    await new Promise((r) => setTimeout(r, 450));
+    ar = aside.getBoundingClientRect();
+    check(ar.left >= -1 && ar.right <= innerW + 1, "open sidebar outside viewport: " + JSON.stringify(ar));
+    check(docW() <= innerW, "overflow with sidebar open: " + docW() + " > " + innerW);
+    const scrim = document.querySelector(".o_knowledge_mobile_scrim");
+    check(scrim, "sidebar scrim");
+    scrim.click();
+    await waitFor(() => document.querySelector(".o_knowledge_aside.o_mobile_closed"), "sidebar closed");
+    await new Promise((r) => setTimeout(r, 450));
+    ar = aside.getBoundingClientRect();
+    check(ar.right <= 0 || ar.left >= innerW, "closed sidebar visible after close: " + JSON.stringify(ar));
+    // Open the Discussions side panel: fixed inside the viewport, page still not overflowing.
+    const discussions = [...document.querySelectorAll(".o_knowledge_topbar button")].find(
+        (btn) => btn.querySelector('i[data-icon="forum"]')
+    );
+    check(discussions, "discussions button");
+    discussions.click();
+    const panel = await waitFor(
+        () => document.querySelector(".o_knowledge_side_panel.o_mobile_side_panel"),
+        "Discussions panel"
+    );
+    await new Promise((r) => setTimeout(r, 200));
+    const pr = panel.getBoundingClientRect();
+    check(pr.left >= -1 && pr.right <= innerW + 1, "panel outside viewport: " + JSON.stringify(pr));
+    check(pr.width <= innerW, "panel wider than viewport: " + JSON.stringify(pr));
+    check(docW() <= innerW, "overflow with panel open: " + docW() + " > " + innerW);
+    const panelScrim = document.querySelector(".o_knowledge_mobile_scrim");
+    check(panelScrim, "panel scrim");
+    panelScrim.click();
+    await waitFor(() => !document.querySelector(".o_knowledge_side_panel"), "panel closed");
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/odoo/action-knowledge.knowledge_article_action_form/{article.id}",
+            code,
+            login="admin",
+            timeout=120,
+        )
+
+    def _article(self):
+        return self.env["knowledge.article"].create(
+            {
+                "name": "Mobile Layout Regression Article",
+                "internal_permission": "write",
+                "body": "<h1>Mobile Layout Regression</h1><p>Content wraps inside the phone viewport.</p>",
+            }
+        )
+
+    def test_mobile_ltr_no_overflow_and_drawers(self):
+        article = self._article()
+        self._probe(article, 463, 811)
+        self._probe(article, 390, 844)
+
+    def test_mobile_rtl_no_overflow_and_drawers(self):
+        admin = self.env.ref("base.user_admin")
+        old_lang = admin.lang
+        self.env["res.lang"]._activate_lang("ar_001")
+        admin.lang = "ar_001"
+        try:
+            article = self._article()
+            self._probe(article, 463, 811)
+        finally:
+            admin.lang = old_lang
