@@ -1,0 +1,218 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_reports_spreadsheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:26+0000\n"
+"PO-Revision-Date: 2026-12-29 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_reports_spreadsheet
+#: model:ir.module.module,description:base.module_account_reports_spreadsheet
+msgid ""
+"# Accounting Reports - Working File Spreadsheet\n"
+"\n"
+"Attaches a dedicated 1-to-1 `spreadsheet.mixin` workbook\n"
+"(`account.working.file.sheet`) directly to each Audit Working File\n"
+"(`account.return`) with an embedded **Spreadsheet** action in the working file\n"
+"header. Works directly on `spreadsheet` and `spreadsheet_edition` without\n"
+"requiring `documents_spreadsheet`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- ![Working File Spreadsheet](../../docs/assets/account_reports_spreadsheet/01-working-file-spreadsheet.png)\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Muhasebe Raporları - Çalışma Dosyası Hesap Tablosu\n"
+"\n"
+"Her Denetim Çalışma Dosyasına (`account.return`) doğrudan 1'e 1 bağlı,\n"
+"çalışma dosyası başlığında gömülü bir **Hesap Tablosu** eylemi bulunan özel bir\n"
+"`spreadsheet.mixin` çalışma kitabı (`account.working.file.sheet`) ekler.\n"
+"`documents_spreadsheet` gerektirmeden doğrudan `spreadsheet` ve\n"
+"`spreadsheet_edition` ile çalışır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- ![Çalışma Dosyası Hesap Tablosu](../../docs/assets/account_reports_spreadsheet/01-working-file-spreadsheet.png)\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+
+#. module: account_reports_spreadsheet
+#. odoo-python
+#: code:addons/account_reports_spreadsheet/models/working_file_sheet.py:0
+msgid "%s - Workbook"
+msgstr "%s - Çalışma Kitabı"
+
+#. module: account_reports_spreadsheet
+#: model:ir.module.module,shortdesc:base.module_account_reports_spreadsheet
+msgid "Accounting Reports - Working File Spreadsheet"
+msgstr "Muhasebe Raporları - Çalışma Dosyası Hesap Tablosu"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model,name:account_reports_spreadsheet.model_account_return
+msgid "Accounting Return & Audit Working File"
+msgstr "Muhasebe Beyannamesi ve Denetim Çalışma Dosyası"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model,name:account_reports_spreadsheet.model_account_working_file_sheet
+msgid "Audit Working File Spreadsheet"
+msgstr "Denetim Çalışma Dosyası Hesap Tablosu"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__current_revision_uuid
+msgid "Current Revision UUID"
+msgstr "Geçerli Revizyon UUID'si"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_return__display_name
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__display_name
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_ir_http__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__display_thumbnail
+msgid "Display Thumbnail"
+msgstr "Küçük Resmi Göster"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.constraint,message:account_reports_spreadsheet.constraint_account_return_uniq_working_file_sheet
+msgid "Each working file spreadsheet can only belong to one audit working file."
+msgstr "Her çalışma dosyası hesap tablosu yalnızca bir denetim çalışma dosyasına ait olabilir."
+
+#. module: account_reports_spreadsheet
+#: model:ir.module.module,summary:base.module_account_reports_spreadsheet
+msgid "Embedded collaborative spreadsheet attached 1-to-1 to audit working files"
+msgstr "Denetim çalışma dosyalarına 1'e 1 bağlı gömülü işbirlikli hesap tablosu"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model,name:account_reports_spreadsheet.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_return__id
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__id
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_ir_http__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: account_reports_spreadsheet
+#: model:ir.actions.server,name:account_reports_spreadsheet.action_server_open_working_file_sheet
+msgid "Open Working File Spreadsheet"
+msgstr "Çalışma Dosyası Hesap Tablosunu Aç"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__spreadsheet_revision_ids
+msgid "Revisions"
+msgstr "Revizyonlar"
+
+#. module: account_reports_spreadsheet
+#: model:ir.embedded.actions,name:account_reports_spreadsheet.account_audit_spreadsheet_embedded_action
+#: model_terms:ir.ui.view,arch_db:account_reports_spreadsheet.view_account_audit_kanban_spreadsheet_btn
+msgid "Spreadsheet"
+msgstr "Hesap Tablosu"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__spreadsheet_data
+msgid "Spreadsheet Data"
+msgstr "Hesap Tablosu Verisi"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__spreadsheet_file_name
+msgid "Spreadsheet File Name"
+msgstr "Hesap Tablosu Dosya Adı"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__spreadsheet_snapshot
+msgid "Spreadsheet Snapshot"
+msgstr "Hesap Tablosu Anlık Görüntüsü"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__spreadsheet_binary_data
+msgid "Spreadsheet file"
+msgstr "Hesap Tablosu Dosyası"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__thumbnail
+msgid "Thumbnail"
+msgstr "Küçük Resim"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__spreadsheet_image_ids
+msgid "Uploaded Images"
+msgstr "Yüklenen Görseller"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_return__working_file_sheet_id
+msgid "Workbook"
+msgstr "Çalışma Kitabı"
+
+#. module: account_reports_spreadsheet
+#: model:ir.model.fields,field_description:account_reports_spreadsheet.field_account_working_file_sheet__return_id
+msgid "Working File"
+msgstr "Çalışma Dosyası"
+
+#. module: account_reports_spreadsheet
+#. odoo-javascript
+#: code:addons/account_reports_spreadsheet/static/src/assets/action_loader.js:0
+#: model:ir.actions.client,name:account_reports_spreadsheet.action_open_working_file_sheet_client
+msgid "Working File Spreadsheet"
+msgstr "Çalışma Dosyası Hesap Tablosu"
+
+#. module: account_reports_spreadsheet
+#. odoo-python
+#: code:addons/account_reports_spreadsheet/models/working_file_sheet.py:0
+msgid "Working File Spreadsheets"
+msgstr "Çalışma Dosyası Hesap Tabloları"
+
+#. module: account_reports_spreadsheet
+#. odoo-python
+#: code:addons/account_reports_spreadsheet/models/working_file_sheet.py:0
+msgid "Working File Workbook"
+msgstr "Çalışma Dosyası Çalışma Kitabı"
+
+#. module: account_reports_spreadsheet
+#. odoo-javascript
+#: code:addons/account_reports_spreadsheet/static/src/bundle/working_file_sheet_action.js:0
+msgid "Working Files"
+msgstr "Çalışma Dosyaları"

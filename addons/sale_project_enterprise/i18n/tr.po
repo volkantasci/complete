@@ -1,0 +1,79 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_project_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:26+0000\n"
+"PO-Revision-Date: 2026-12-29 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: sale_project_enterprise
+#: model:ir.module.module,description:base.module_sale_project_enterprise
+msgid ""
+"# Sale Project Enterprise (`sale_project_enterprise`)\n"
+"\n"
+"Clean-room profitability grid styling layering color-coded financial margin semantics onto Analytic Reporting and Project Gross Margin grids.\n"
+"\n"
+"- **Dependencies:** `sale_project`, `analytic_enterprise`\n"
+"- **Auto-Install:** Yes (`['sale_project']`, `application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Introduces the `margin_analytic_line_grid` view (`CompleteMarginAnalyticGridController` / `Renderer`) on **Project -> Reporting -> Margins** grouped by project/analytic account and billable classification.\n"
+"- Highlights positive section totals and grand-total badges in green (`text-bg-success`), negative section totals in red (`text-bg-danger`), and neutral zero/detail leaf cells without visual noise.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Project Gross Margin Analytic Grid](../../docs/assets/sale_project_enterprise/19-sale-project-margin-grid.png)\n"
+msgstr ""
+"# Satış Proje Kurumsal (`sale_project_enterprise`)\n"
+"\n"
+"Analitik Raporlama ve Proje Brüt Marj tablolarına renk kodlu finansal marj anlamları katmanlayan temiz oda kârlılık tablosu stilizasyonu.\n"
+"\n"
+"- **Bağımlılıklar:** `sale_project`, `analytic_enterprise`\n"
+"- **Otomatik Kurulum:** Evet (`['sale_project']`, `application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Proje/analitik hesap ve faturalanabilir sınıflandırmaya göre gruplanmış **Proje -> Raporlama -> Marjlar** üzerinde `margin_analytic_line_grid` görünümünü (`CompleteMarginAnalyticGridController` / `Renderer`) sunar.\n"
+"- Pozitif bölüm toplamlarını ve genel toplam rozetlerini yeşille (`text-bg-success`), negatif bölüm toplamlarını kırmızıyla (`text-bg-danger`) vurgular ve nötr sıfır/ayrıntı yaprak hücrelerini görsel gürültü olmadan bırakır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Proje Brüt Marj Analitik Tablosu](../../docs/assets/sale_project_enterprise/19-sale-project-margin-grid.png)\n"
+
+#. module: sale_project_enterprise
+#: model:ir.module.module,summary:base.module_sale_project_enterprise
+msgid "Color-coded margin grids for Analytic Reporting and project margins"
+msgstr "Analitik Raporlama ve proje marjları için renk kodlu marj tabloları"
+
+#. module: sale_project_enterprise
+#: model:ir.model.fields,field_description:sale_project_enterprise.field_project_project__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: sale_project_enterprise
+#: model:ir.model.fields,field_description:sale_project_enterprise.field_project_project__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_project_enterprise
+#: model:ir.model,name:sale_project_enterprise.model_project_project
+msgid "Project"
+msgstr "Proje"
+
+#. module: sale_project_enterprise
+#: model:ir.module.module,shortdesc:base.module_sale_project_enterprise
+msgid "Sale Project Enterprise"
+msgstr "Satış Proje Kurumsal"
