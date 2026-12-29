@@ -1,0 +1,670 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_timesheet_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 18:12+0000\n"
+"PO-Revision-Date: 2026-12-29 18:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.module.module,description:base.module_sale_timesheet_enterprise
+msgid ""
+"# Sales Timesheet Enterprise (`sale_timesheet_enterprise`)\n"
+"\n"
+"Clean-room AGPL-3.0-only Sales Timesheet Enterprise addon for Complete on Odoo 20 Community.\n"
+"\n"
+"- **Dependencies:** `sale_timesheet`, `timesheet_grid`\n"
+"- **Auto-Install:** Yes (`application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- **Timesheet Invoicing Policy:** company setting (`sale.invoiced_timesheet`) that chooses between **All recorded timesheets** and **Validated timesheets only**; switching it recomputes delivered quantities, quantities to invoice, and invoice status on confirmed timesheet-billed sales order lines.\n"
+"- **Billability Control:** editable **Billable** toggle on eligible timesheet entries (`is_billable`, `is_billable_select`, `has_available_so`), while validated and invoiced entries stay protected.\n"
+"- **Billable Time Targets & Employee Targets:** monthly billable hour target per employee, a dedicated SQL-backed **Employee Targets** list for timesheet approvers without HR access, and approver domain/multi-company rules.\n"
+"- **KPI & Leaderboard Header:** server endpoints (`get_kpi_data`, `get_timesheet_ranking_data`) and OWL header components showing hours worked, billable hours vs target, billing rate, podium badges, and a dialog with ranked employees and a rotating tip.\n"
+"- **Leaderboard Tips:** `hr.timesheet.tip` model with seeded motivational messages, list/form views, and menu entries under **Timesheets -> Configuration -> Billable Time**.\n"
+"- **Timesheet Analysis Measures:** `billing_target` and `billing_time_target` SQL columns added to `timesheets.analysis.report`.\n"
+"- **Settings:** Invoicing Policy, Billable Time Targets, and Leaderboard toggles under Timesheets Settings, with dynamic menu visibility.\n"
+"\n"
+"## Wave R1 batch 045 delta\n"
+"\n"
+"- **R36 merge selection:** overrides the timesheet merge hook to exclude lines whose reinvoicing move is posted (draft or cancelled reinvoicing moves remain mergeable) and uses the no-eligible-lines warning.\n"
+"- **R37 menu blacklist:** maps the configuration/assistant/UoM-day/HR-user/leaderboard menu rules onto Complete's menu XML-IDs.\n"
+"- **R38 sticky header:** sticky KPI/leaderboard header styles; the EE-only ActiveWatch task-name hooks and timer inline billable toggle remain out of scope.\n"
+"\n"
+"No new screenshots were added for this delta; baseline captures remain.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![My Timesheets](../../docs/assets/sale_timesheet_enterprise/01-my-timesheets.png)\n"
+""
+msgstr ""
+"# Satış Çalışma Çizelgesi Kurumsal (`sale_timesheet_enterprise`)\n"
+"\n"
+"Complete için Odoo 20 Community üzerinde temiz oda AGPL-3.0-only Satış Çalışma Çizelgesi Kurumsal eklentisi.\n"
+"\n"
+"- **Bağımlılıklar:** `sale_timesheet`, `timesheet_grid`\n"
+"- **Otomatik Kurulum:** Evet (`application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- **Çalışma Çizelgesi Faturalama Kuralı:** **Tüm kaydedilen çalışma çizelgeleri** ile **Yalnızca doğrulanmış çalışma çizelgeleri** arasında seçim yapan firma ayarı (`sale.invoiced_timesheet`); değiştirilmesi teslim edilen miktarları, faturalanacak miktarları ve onaylı çalışma çizelgesi faturalanan satış sipariş satırlarındaki fatura durumunu yeniden hesaplar.\n"
+"- **Faturalanabilirlik Denetimi:** Uygun çalışma çizelgesi girdilerinde düzenlenebilir **Faturalanabilir** anahtarı (`is_billable`, `is_billable_select`, `has_available_so`); doğrulanmış ve faturalandırılmış girdiler korunur.\n"
+"- **Faturalanabilir Zaman Hedefleri ve Çalışan Hedefleri:** çalışan başına aylık faturalanabilir saat hedefi, İK erişimi olmayan çalışma çizelgesi onaylayıcıları için SQL tabanlı özel bir **Çalışan Hedefleri** listesi ve onaylayıcı alan adı/çoklu firma kuralları.\n"
+"- **KPI ve Liderlik Tablosu Başlığı:** sunucu uç noktaları (`get_kpi_data`, `get_timesheet_ranking_data`) ile çalışılan saatleri, hedefe göre faturalanabilir saatleri, faturalama oranını, podyum rozetlerini ve sıralı çalışanlarla dönen bir ipucu içeren bir iletişim kutusunu gösteren OWL başlık bileşenleri.\n"
+"- **Liderlik Tablosu İpuçları:** önceden yüklenmiş motive edici mesajlara sahip `hr.timesheet.tip` modeli, liste/form görünümleri ve **Çalışma Çizelgeleri -> Yapılandırma -> Faturalanabilir Zaman** altındaki menü girdileri.\n"
+"- **Çalışma Çizelgesi Analiz Ölçütleri:** `timesheets.analysis.report` tablosuna eklenen `billing_target` ve `billing_time_target` SQL sütunları.\n"
+"- **Ayarlar:** Çalışma Çizelgeleri Ayarları altında Faturalama Kuralı, Faturalanabilir Zaman Hedefleri ve Liderlik Tablosu anahtarları; dinamik menü görünürlüğü.\n"
+"\n"
+"## Wave R1 batch 045 deltası\n"
+"\n"
+"- **R36 birleştirme seçimi:** faturalanabilir hareketi gönderilmiş satırları hariç tutmak için çalışma çizelgesi birleştirme kancasını geçersiz kılar (taslak veya iptal edilmiş yeniden faturalama hareketleri birleştirilebilir kalır) ve uygun satır olmadığına dair uyarıyı kullanır.\n"
+"- **R37 menü kara listesi:** yapılandırma/asistan/UoM günü/İK kullanıcısı/liderlik tablosu menü kurallarını Complete'in menü XML kimliklerine eşler.\n"
+"- **R38 yapışkan başlık:** yapışkan KPI/liderlik tablosu başlık stilleri; yalnızca EE'ye özgü ActiveWatch görev adı kancaları ve zamanlayıcı satır içi faturalanabilirlik anahtarı kapsam dışı kalır.\n"
+"\n"
+"Bu delta için yeni ekran görüntüsü eklenmedi; temel yakalamalar korunur.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Çalışma Çizelgelerim](../../docs/assets/sale_timesheet_enterprise/01-my-timesheets.png)\n"
+""
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.actions.act_window,help:sale_timesheet_enterprise.action_hr_timesheet_tip
+msgid "Add a motivational tip for the billable hours leaderboard"
+msgstr "Faturalanabilir saatler liderlik tablosu için motive edici bir ipucu ekleyin"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields.selection,name:sale_timesheet_enterprise.selection__res_config_settings__invoiced_timesheet__all
+msgid "All recorded timesheets"
+msgstr "Tüm kaydedilen çalışma çizelgeleri"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "Analitik Satırı"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields.selection,name:sale_timesheet_enterprise.selection__account_analytic_line__is_billable_select__true
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.hr_timesheet_line_search_inherit_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.hr_timesheet_line_tree_inherit_timesheet_enterprise
+msgid "Billable"
+msgstr "Faturalanabilir"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_account_analytic_line__is_billable_select
+msgid "Billable Status"
+msgstr "Faturalanabilirlik Durumu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.ui.menu,name:sale_timesheet_enterprise.menu_timesheet_billable_time
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form_timesheet_enterprise
+msgid "Billable Time"
+msgstr "Faturalanabilir Zaman"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_company__timesheet_show_leaderboard
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_config_settings__timesheet_show_leaderboard
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form_timesheet_enterprise
+msgid "Billable Time Leaderboard"
+msgstr "Faturalanabilir Zaman Liderlik Tablosu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_company__timesheet_show_rates
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_config_settings__timesheet_show_rates
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form_timesheet_enterprise
+msgid "Billable Time Targets"
+msgstr "Faturalanabilir Zaman Hedefleri"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_timesheets_analysis_report__billing_target
+msgid "Billing Target"
+msgstr "Faturalama Hedefi"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_timesheets_analysis_report__billing_time_target
+msgid "Billing Time Target"
+msgstr "Faturalama Zamanı Hedefi"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "Billing rate"
+msgstr "Faturalama oranı"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_account_analytic_line__can_validate
+msgid "Can Validate"
+msgstr "Doğrulayabilir"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "Chat"
+msgstr "Sohbet"
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form_timesheet_enterprise
+msgid "Choose whether all recorded timesheets or only validated timesheets are invoiced on sales orders"
+msgstr "Satış siparişlerinde tüm kaydedilen çalışma çizelgelerinin mi yoksa yalnızca doğrulanmış çalışma çizelgelerinin mi faturalandırılacağını seçin"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_res_config_settings__invoiced_timesheet
+msgid "Choose whether all recorded timesheets or only validated timesheets are invoiced."
+msgstr "Tüm kaydedilen çalışma çizelgelerinin mi yoksa yalnızca doğrulanmış çalışma çizelgelerinin mi faturalandırılacağını seçin."
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_res_company
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__company_id
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.edit_billable_time_target_view_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,website_form_label:sale_timesheet_enterprise.model_project_task
+msgid "Create a Task"
+msgstr "Bir Görev Oluştur"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_timesheet_tip__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_timesheet_tip__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__department_id
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.edit_billable_time_target_view_search
+msgid "Department"
+msgstr "Departman"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_account_move__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_timesheet_tip__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_project_task__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_company__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_timesheets_analysis_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form_timesheet_enterprise
+msgid "Display the billable hours leaderboard with a motivational tip"
+msgstr "Faturalanabilir saatler liderlik tablosunu motive edici bir ipucuyla görüntüle"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_edit_billable_time_target
+msgid "Edit Billable Time Target"
+msgstr "Faturalanabilir Zaman Hedefini Düzenle"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+#: model:ir.model,name:sale_timesheet_enterprise.model_hr_employee
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__employee_id
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.edit_billable_time_target_view_form
+msgid "Employee Target"
+msgstr "Çalışan Hedefi"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.actions.act_window,name:sale_timesheet_enterprise.action_edit_billable_time_target
+#: model:ir.ui.menu,name:sale_timesheet_enterprise.menu_edit_billable_time_target
+#: model:ir.ui.menu,name:sale_timesheet_enterprise.menu_hr_employee_billable_time_targets
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.edit_billable_time_target_view_list
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.edit_billable_time_target_view_search
+msgid "Employee Targets"
+msgstr "Çalışan Hedefleri"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_hr_employee__show_billable_time_target
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_hr_employee_public__show_billable_time_target
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_res_company__timesheet_show_rates
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_res_config_settings__timesheet_show_rates
+msgid "Enable monthly billable time targets and rate indicators on timesheets."
+msgstr "Çalışma çizelgelerinde aylık faturalanabilir zaman hedeflerini ve oran göstergelerini etkinleştirin."
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_account_analytic_line__has_available_so
+msgid "Has Available Sales Order Item"
+msgstr "Kullanılabilir Satış Sipariş Satırı Var"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "Hours"
+msgstr "Saat"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_account_move__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_timesheet_tip__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_project_task__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_company__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_sale_order_line__id
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_timesheets_analysis_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_timesheet_enterprise
+#. odoo-python
+#: code:addons/sale_timesheet_enterprise/models/account_analytic_line.py:0
+msgid "Invoiced timesheets cannot be reset to draft."
+msgstr "Faturalandırılmış çalışma çizelgeleri taslağa sıfırlanamaz."
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form_timesheet_enterprise
+msgid "Invoicing Policy"
+msgstr "Faturalama Kuralı"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_account_analytic_line__is_billable
+msgid "Is Billable"
+msgstr "Faturalanabilir mi"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__job_id
+msgid "Job Position"
+msgstr "İş Pozisyonu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_timesheet_tip__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_timesheet_tip__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "Leaderboard"
+msgstr "Liderlik Tablosu"
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.hr_timesheet_tip_view_form
+msgid "Leaderboard Tip"
+msgstr "Liderlik Tablosu İpucu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.actions.act_window,name:sale_timesheet_enterprise.action_hr_timesheet_tip
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.hr_timesheet_tip_view_list
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.hr_timesheet_tip_view_search
+msgid "Leaderboard Tips"
+msgstr "Liderlik Tablosu İpuçları"
+
+#. module: sale_timesheet_enterprise
+#: model:hr.timesheet.tip,name:sale_timesheet_enterprise.tip_billable_focus
+msgid "Link billable work to its sales order item before the week ends."
+msgstr "Faturalanabilir işi hafta bitmeden satış sipariş satırına bağlayın."
+
+#. module: sale_timesheet_enterprise
+#: model:hr.timesheet.tip,name:sale_timesheet_enterprise.tip_keep_it_current
+msgid "Log your hours while the details are still fresh."
+msgstr "Ayrıntılar henüz tazeyken saatlerinizi kaydedin."
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__parent_id
+msgid "Manager"
+msgstr "Yönetici"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menü"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__billable_time_target
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee__billable_time_target
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee_public__billable_time_target
+msgid "Monthly Billable Target"
+msgstr "Aylık Faturalanabilir Hedef"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_hr_employee__billable_time_target
+msgid "Monthly target of billable hours for this employee."
+msgstr "Bu çalışan için aylık faturalanabilir saat hedefi."
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.edit_billable_time_target_view_search
+msgid "My Team"
+msgstr "Ekibim"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "No recorded hours for this period yet."
+msgstr "Bu dönem için henüz kaydedilmiş saat yok."
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields.selection,name:sale_timesheet_enterprise.selection__account_analytic_line__is_billable_select__false
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.hr_timesheet_line_search_inherit_timesheet_enterprise
+msgid "Non-Billable"
+msgstr "Faturalandırılamaz"
+
+#. module: sale_timesheet_enterprise
+#. odoo-python
+#: code:addons/sale_timesheet_enterprise/models/edit_billable_time_target.py:0
+msgid "Only timesheet approvers or managers may update monthly billable targets."
+msgstr "Aylık faturalanabilir hedefleri yalnızca çalışma çizelgesi onaylayıcıları veya yöneticiler güncelleyebilir."
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "Open the billable time leaderboard"
+msgstr "Faturalanabilir zaman liderlik tablosunu aç"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_project_task__portal_progress
+msgid "Portal Progress"
+msgstr "Portal İlerlemesi"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_project_task__portal_remaining_hours
+msgid "Portal Remaining Time"
+msgstr "Portal Kalan Süre"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_project_task__portal_subtask_effective_hours
+msgid "Portal Sub-tasks Time Spent"
+msgstr "Portal Alt Görevlerde Harcanan Zaman"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_project_task__portal_effective_hours
+msgid "Portal Time Spent"
+msgstr "Portalda Harcanan Zaman"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_project_task__portal_total_hours_spent
+msgid "Portal Total Time Spent"
+msgstr "Portalda Toplam Harcanan Zaman"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Herkese Açık Personel"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "Rate"
+msgstr "Oran"
+
+#. module: sale_timesheet_enterprise
+#. odoo-python
+#: code:addons/sale_timesheet_enterprise/models/account_analytic_line.py:0
+msgid "Sales Order Item"
+msgstr "Satış Sipariş Satırı"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Sipariş Satırı"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.module.module,shortdesc:base.module_sale_timesheet_enterprise
+msgid "Sales Timesheet Enterprise"
+msgstr "Satış Çalışma Çizelgesi Kurumsal"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_account_analytic_line__is_billable_select
+msgid "Searchable and groupable billability indicator."
+msgstr "Aranabilir ve gruplanabilir faturalanabilirlik göstergesi."
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.actions.act_window,help:sale_timesheet_enterprise.action_edit_billable_time_target
+msgid "Set a monthly billable hours target for your team"
+msgstr "Ekibiniz için aylık faturalanabilir saat hedefi belirleyin"
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form_timesheet_enterprise
+msgid "Set employee targets"
+msgstr "Çalışan hedeflerini ayarla"
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.hr_timesheet_tip_view_form
+msgid "Share a short motivational message"
+msgstr "Kısa bir motive edici mesaj paylaşın"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee__show_billable_time_target
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee_public__show_billable_time_target
+msgid "Show Billable Time Target"
+msgstr "Faturalanabilir Zaman Hedefini Göster"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_res_company__timesheet_show_leaderboard
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_res_config_settings__timesheet_show_leaderboard
+msgid "Show the billable hours leaderboard on My Timesheets."
+msgstr "Faturalanabilir saatler liderlik tablosunu Çalışma Çizelgelerim üzerinde göster."
+
+#. module: sale_timesheet_enterprise
+#: model:hr.timesheet.tip,name:sale_timesheet_enterprise.tip_small_steps
+msgid "Small, steady updates keep every target within reach."
+msgstr "Küçük ve düzenli güncellemeler her hedefi ulaşılabilir kılar."
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "Target"
+msgstr "Hedef"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_project_task
+msgid "Task"
+msgstr "Görev"
+
+#. module: sale_timesheet_enterprise
+#. odoo-python
+#: code:addons/sale_timesheet_enterprise/models/account_analytic_line.py:0
+msgid "This cell contains invoiced entries and cannot be updated in the grid."
+msgstr "Bu hücre faturalandırılmış girdiler içerir ve ızgarada güncellenemez."
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__timesheet_manager_id
+msgid "Timesheet Approver"
+msgstr "Çalışma Çizelgesi Onaylayıcısı"
+
+#. module: sale_timesheet_enterprise
+#. odoo-python
+#: code:addons/sale_timesheet_enterprise/models/account_analytic_line.py:0
+msgid "Timesheet Entry"
+msgstr "Çalışma Çizelgesi Girdisi"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_config_settings__invoiced_timesheet
+msgid "Timesheet Invoicing Policy"
+msgstr "Çalışma Çizelgesi Faturalama Kuralı"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.module.module,summary:base.module_sale_timesheet_enterprise
+msgid "Timesheet invoicing policy, billable targets, KPI and leaderboard"
+msgstr "Çalışma çizelgesi faturalama kuralı, faturalanabilir hedefler, KPI ve liderlik tablosu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_timesheets_analysis_report
+msgid "Timesheets Analysis Report"
+msgstr "Çalışma Çizelgeleri Analiz Raporu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model,name:sale_timesheet_enterprise.model_hr_timesheet_tip
+msgid "Timesheets Leaderboard Tip"
+msgstr "Çalışma Çizelgeleri Liderlik Tablosu İpucu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_timesheet_tip__name
+msgid "Tip"
+msgstr "İpucu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.ui.menu,name:sale_timesheet_enterprise.menu_hr_timesheet_tip
+msgid "Tips"
+msgstr "İpuçları"
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.actions.act_window,help:sale_timesheet_enterprise.action_hr_timesheet_tip
+msgid "Tips rotate on the leaderboard dialog to encourage employees to reach their goals."
+msgstr "İpuçları, çalışanları hedeflerine ulaşmaya teşvik etmek için liderlik tablosu iletişim kutusunda döner."
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.timesheets_analysis_report_list_inherit_enterprise
+msgid "Total"
+msgstr "Toplam"
+
+#. module: sale_timesheet_enterprise
+#: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form_timesheet_enterprise
+msgid "Track monthly billable hour targets and billing rates for employees"
+msgstr "Çalışanlar için aylık faturalanabilir saat hedeflerini ve faturalama oranlarını izleyin"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Yeni görevler oluşturmak için başlıkta şu anahtar sözcükleri kullanın:\n"
+"\n"
+"        30h Göreve 30 saat ayır\n"
+"        #tags Göreve etiket ekle\n"
+"        @user Görevi bir kullanıcıya ata\n"
+"        ! Görevi orta öncelikli yap\n"
+"        !! Görevi yüksek öncelikli yap\n"
+"        !!! Görevi acil öncelikli yap\n"
+"\n"
+"        Doğru biçimi ve sırayı kullandığınızdan emin olun, örn. Yapılandırma ekranını iyileştir 5h #feature #v16 @Mitchell !"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__user_id
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields.selection,name:sale_timesheet_enterprise.selection__res_config_settings__invoiced_timesheet__approved
+msgid "Validated timesheets only"
+msgstr "Yalnızca doğrulanmış çalışma çizelgeleri"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_account_analytic_line__has_available_so
+msgid "Whether a sales order item can still be billed for this entry."
+msgstr "Bu girdi için bir satış sipariş satırının hâlâ faturalandırılıp faturalandırılamayacağı."
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_account_analytic_line__can_validate
+msgid "Whether the current user may validate this entry."
+msgstr "Geçerli kullanıcının bu girdiyi doğrulayıp doğrulayamayacağı."
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,help:sale_timesheet_enterprise.field_account_analytic_line__is_billable
+msgid "Whether this time entry is linked to a sales order item."
+msgstr "Bu zaman girdisinin bir satış sipariş satırına bağlı olup olmadığı."
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__work_email
+msgid "Work Email"
+msgstr "İş E-postası"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__work_phone
+msgid "Work Phone"
+msgstr "İş Telefonu"
+
+#. module: sale_timesheet_enterprise
+#: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_edit_billable_time_target__resource_calendar_id
+msgid "Working Hours"
+msgstr "Çalışma Saatleri"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "billable"
+msgstr "faturalanabilir"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "billing"
+msgstr "faturalama"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "hours"
+msgstr "saat"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "rate"
+msgstr "oran"
+
+#. module: sale_timesheet_enterprise
+#. odoo-javascript
+#: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_kpi_leaderboard_templates.xml:0
+msgid "worked"
+msgstr "çalışılan"
