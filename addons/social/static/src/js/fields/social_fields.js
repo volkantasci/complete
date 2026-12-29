@@ -243,10 +243,13 @@ export class CompletePostMessageField extends EmojisTextField {
     async _searchMentions(query) {
         this.mentionState.loading = true;
         try {
+            const accountList = this.props.record.data.account_ids;
+            const selectedAccountIds = accountList?.currentIds || [];
             const results = await this.orm.call(
                 "social.account",
                 "search_mention_suggestions",
-                [query, this.props.mediaType || null]
+                [query, this.props.mediaType || null],
+                { context: { selected_social_account_ids: selectedAccountIds } }
             );
             this.mentionState.suggestions = results || [];
         } finally {

@@ -196,18 +196,30 @@ class SocialHome(Home):
 
 
 class SocialLivechatMessagingMenuController(LivechatMessagingMenuController):
-    def _get_menu_tab_domain(self, tab_id):
-        domain = super()._get_menu_tab_domain(tab_id)
-        if tab_id == "livechat" and request.env.user.has_group(
-            "im_livechat.im_livechat_group_user"
-        ):
-            domain |= Domain(
+    @staticmethod
+    def _social_waiting_channel_ids(env):
+        """Elevated lookup of social live-chat channels still waiting for an agent."""
+        return (
+            env["discuss.channel"]
+            .sudo()
+            .search(
                 [
                     ("channel_type", "=", "livechat"),
                     ("livechat_social_account_id", "!=", False),
                     ("livechat_failure", "=", "no_agent"),
                     ("livechat_end_dt", "=", False),
-                    ("livechat_channel_id.user_ids", "in", [request.env.user.id]),
+                    ("livechat_channel_id.user_ids", "in", [env.user.id]),
                 ]
             )
+            .ids
+        )
+
+    def _get_menu_tab_domain(self, tab_id):
+        domain = super()._get_menu_tab_domain(tab_id)
+        if tab_id == "livechat" and request.env.user.has_group(
+            "im_livechat.im_livechat_group_user"
+        ):
+            waiting_ids = self._social_waiting_channel_ids(request.env)
+            if waiting_ids:
+                domain |= Domain("id", "in", waiting_ids)
         return domain

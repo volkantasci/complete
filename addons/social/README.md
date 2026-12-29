@@ -21,6 +21,11 @@ Clean-room AGPL-3.0-only Social Marketing application for Odoo 20 Community.
   KPI, and Live Chat social channel intake and Discuss routing.
 - **Built-in Sandbox Channels:** Ships self-contained local sandbox media definitions and
   demo data so every workflow runs interactively without external OAuth keys or vendor IAP.
+- **Messaging Menu & Mentions:** The Discuss livechat tab resolves the social waiting
+  channels with one elevated identifier lookup and adds them to the tab as an identifier
+  membership (no OR'ed search domain); the post composer passes the selected social
+  account identifiers to the mention-suggestion search under
+  `selected_social_account_ids`.
 
 ## Screenshots
 
