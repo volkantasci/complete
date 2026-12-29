@@ -300,7 +300,13 @@ class TestKnowledgeTemplatesAndSidebar(TransactionCase):
         # Cover creation (raw attachment + base64 upload RPC) and embedded ID rewriting on copy
         svg = b"<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'></svg>"
         att = self.env["ir.attachment"].sudo().create({"name": "tile.svg", "raw": svg})
-        cover = self.env["knowledge.cover"].sudo().create({"attachment_id": att.id})
+        # Cover ownership follows the creator under the cover access rules (R29):
+        # the article writer must be the cover creator to link it to the article.
+        cover = (
+            self.env["knowledge.cover"]
+            .with_user(self.writer)
+            .create({"attachment_id": att.id})
+        )
         self.assertTrue(cover.attachment_url)
 
         png_b64 = (

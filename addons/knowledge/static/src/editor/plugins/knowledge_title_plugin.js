@@ -4,7 +4,7 @@ import { Plugin } from "@html_editor/plugin";
 
 export class KnowledgeTitlePlugin extends Plugin {
     static id = "knowledgeTitle";
-    static dependencies = ["selection", "history"];
+    static dependencies = ["baseContainer", "selection", "history"];
 
     resources = {
         normalize_processors: this.ensureLeadingTitle.bind(this),

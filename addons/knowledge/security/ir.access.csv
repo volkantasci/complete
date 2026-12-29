@@ -23,8 +23,8 @@ access_knowledge_article_stage_regular_write,knowledge.article.stage regular use
 access_knowledge_article_stage_system,knowledge.article.stage system admin,knowledge.article.stage,base.group_system,crud,
 access_knowledge_template_category_user,knowledge.article.template.category user read,knowledge.article.template.category,base.group_user,r,
 access_knowledge_template_category_system,knowledge.article.template.category system admin,knowledge.article.template.category,base.group_system,crud,
-access_knowledge_cover_user_read,knowledge.cover user read,knowledge.cover,base.group_user,r,
-access_knowledge_cover_regular_write,knowledge.cover regular user cud,knowledge.cover,base.group_user_regular,cud,
+access_knowledge_cover_user_read,knowledge.cover user read,knowledge.cover,base.group_user,r,"['|', '&', ('article_ids', '=', False), ('create_uid', '=', user.id), ('article_ids.user_has_access', '=', True)]"
+access_knowledge_cover_regular_write,knowledge.cover regular user cud,knowledge.cover,base.group_user_regular,cud,"['&', '|', ('article_ids', '!=', False), ('create_uid', '=', user.id), '!', ('article_ids.user_has_write_access', '=', False)]"
 access_knowledge_cover_system,knowledge.cover system admin,knowledge.cover,base.group_system,crud,
 access_knowledge_invite_user_read,knowledge.invite user read,knowledge.invite,base.group_user,r,"[('article_id.user_has_write_access', '=', True)]"
 access_knowledge_invite_regular_write,knowledge.invite regular user cu,knowledge.invite,base.group_user_regular,cu,"[('article_id.user_has_write_access', '=', True)]"
