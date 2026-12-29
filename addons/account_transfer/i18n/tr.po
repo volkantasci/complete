@@ -1,0 +1,391 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_transfer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:28+0000\n"
+"PO-Revision-Date: 2026-12-29 17:45+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_transfer
+#: model:ir.module.module,description:base.module_account_transfer
+msgid ""
+"# Account Transfers (`account_transfer`)\n"
+"\n"
+"Clean-room automated periodic balance redistribution engine for Complete Accounting.\n"
+"\n"
+"- **Dependencies:** `account_accountant`\n"
+"- **Auto-Install:** No (`application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Defines **Transfer Models** (`account.transfer.model`) and weighted **Destination Lines** (`account.transfer.model.line`) with Monthly, Quarterly, and Yearly schedules, interactive `account.move.line` **Conditions** domain filtering, and a daily scheduled action (`ir_cron_auto_transfer`) running over all **In Progress** models.\n"
+"- Computes balanced period-end draft journal entries (`<Model>: <start> --> <end>`) up to `min(today, date_stop)` plus the active open period, absorbing rounding residuals on the final destination line, updating draft entries idempotently in place, preserving already-posted entries, and respecting global fiscal-year and hard lock dates.\n"
+"- Enforces strict validation guards (required unique non-off-balance destination accounts, `0 < total_percent <= 100`, no taxes on generated transfer lines, unlink protection when transfers exist, and automatic disabling on archive).\n"
+"- Aligns the effective start date to the configured frequency grid (monthly, quarterly, yearly) when a fiscal-year or hard lock date is later than the model start date, using the highest lock date.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Automated Transfer Models list](../../docs/assets/account_transfer/19-transfer-models-list.png)\n"
+"\n"
+"![Automated Transfer Model form](../../docs/assets/account_transfer/20-transfer-model-form.png)\n"
+"\n"
+"![Generated Transfer Journal Entry](../../docs/assets/account_transfer/21-transfer-generated-move.png)\n"
+"\n"
+"![Automated Transfer Model form on Mobile](../../docs/assets/account_transfer/28-mobile-transfer-form.png)\n"
+msgstr ""
+"# Hesap Transferleri (`account_transfer`)\n"
+"\n"
+"Complete Muhasebe için temiz oda otomatik dönemsel bakiye yeniden dağıtım motoru.\n"
+"\n"
+"- **Bağımlılıklar:** `account_accountant`\n"
+"- **Otomatik Yükleme:** Hayır (`application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Aylık, Üç Aylık ve Yıllık zamanlamalarla **Transfer Modelleri** (`account.transfer.model`) ve ağırlıklı **Hedef Satırları** (`account.transfer.model.line`) tanımlar; etkileşimli `account.move.line` **Koşulları** filtre (domain) süzmesi ve tüm **İşlemde** modeller üzerinde çalışan günlük zamanlanmış bir eylem (`ir_cron_auto_transfer`) sunar.\n"
+"- Dönem sonu dengeli taslak yevmiye kayıtlarını (`<Model>: <start> --> <end>`) `min(today, date_stop)` ve etkin açık döneme kadar hesaplar; yuvarlama artıklarını son hedef satırda soğurur, taslak kayıtları yerinde özdeş biçimde günceller, zaten onaylanmış kayıtları korur ve genel mali yıl ve kesin kilit tarihlerine uyar.\n"
+"- Sıkı doğrulama korumalarını uygular (zorunlu benzersiz bakiye dışı hedef hesaplar, `0 < total_percent <= 100`, oluşturulan transfer satırlarında vergi yasağı, transfer varken silme koruması ve arşivlemede otomatik devre dışı bırakma).\n"
+"- Mali yıl veya kesin kilit tarihi model başlangıç tarihinden sonraysa, etkin başlangıç tarihini yapılandırılmış sıklık ızgarasına (aylık, üç aylık, yıllık) hizalar ve en yüksek kilit tarihini kullanır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Otomatik Transfer Modelleri listesi](../../docs/assets/account_transfer/19-transfer-models-list.png)\n"
+"\n"
+"![Otomatik Transfer Modeli formu](../../docs/assets/account_transfer/20-transfer-model-form.png)\n"
+"\n"
+"![Oluşturulan Transfer Yevmiye Kaydı](../../docs/assets/account_transfer/21-transfer-generated-move.png)\n"
+"\n"
+"![Mobilde Otomatik Transfer Modeli formu](../../docs/assets/account_transfer/28-mobile-transfer-form.png)\n"
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid ""
+"<i data-icon=\"sync_alt\" title=\"Transfers\" class=\"oi o_button_icon text-info\" invisible=\"not has_draft_moves\"/>\n"
+"                            <i data-icon=\"sync_alt\" title=\"Transfers\" class=\"oi o_button_icon\" invisible=\"has_draft_moves\"/>"
+msgstr ""
+"<i data-icon=\"sync_alt\" title=\"Transferler\" class=\"oi o_button_icon text-info\" invisible=\"not has_draft_moves\"/>\n"
+"                            <i data-icon=\"sync_alt\" title=\"Transferler\" class=\"oi o_button_icon\" invisible=\"has_draft_moves\"/>"
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "<span>to</span>"
+msgstr "<span>ile</span>"
+
+#. module: account_transfer
+#: model:ir.model,name:account_transfer.model_account_transfer_model
+msgid "Account Transfer Model"
+msgstr "Hesap Transfer Modeli"
+
+#. module: account_transfer
+#: model:ir.model,name:account_transfer.model_account_transfer_model_line
+msgid "Account Transfer Model Line"
+msgstr "Hesap Transfer Modeli Satırı"
+
+#. module: account_transfer
+#: model:ir.module.module,shortdesc:base.module_account_transfer
+msgid "Account Transfers"
+msgstr "Hesap Transferleri"
+
+#. module: account_transfer
+#: model:ir.actions.server,name:account_transfer.ir_cron_auto_transfer_ir_actions_server
+msgid "Account Transfers: Auto Transfer"
+msgstr "Hesap Transferleri: Otomatik Transfer"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__conditions
+msgid "Additional Conditions"
+msgstr "Ek Koşullar"
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: account_transfer
+#: model:ir.ui.menu,name:account_transfer.menu_auto_transfer
+msgid "Auto Transfer"
+msgstr "Otomatik Transfer"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_transfer
+#: model:ir.model.fields,help:account_transfer.field_account_transfer_model__company_id
+msgid "Company related to this journal"
+msgstr "Bu yevmiye ile ilişkili firma"
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "Compute Transfer"
+msgstr "Transferi Hesapla"
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "Conditions"
+msgstr "Koşullar"
+
+#. module: account_transfer
+#: model_terms:ir.actions.act_window,help:account_transfer.transfer_model_action
+msgid "Create a new transfer model"
+msgstr "Yeni bir transfer modeli oluşturun"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__create_uid
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__create_date
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__name
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "Description..."
+msgstr "Açıklama..."
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "Destination"
+msgstr "Hedef"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__account_id
+msgid "Destination Account"
+msgstr "Hedef Hesap"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__line_ids
+msgid "Destination Lines"
+msgstr "Hedef Satırlar"
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "Disable"
+msgstr "Devre Dışı Bırak"
+
+#. module: account_transfer
+#: model:ir.model.fields.selection,name:account_transfer.selection__account_transfer_model__state__disabled
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_search
+msgid "Disabled"
+msgstr "Devre Dışı"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_transfer.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_transfer.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__display_name
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_transfer
+#: model:ir.model.constraint,message:account_transfer.constraint_account_transfer_model_line_unique_account_per_model
+msgid "Each destination account can only appear once per transfer model."
+msgstr "Her hedef hesap bir transfer modelinde yalnızca bir kez yer alabilir."
+
+#. module: account_transfer
+#. odoo-python
+#: code:addons/account_transfer/models/transfer_model.py:0
+msgid "Each destination line of a transfer model must have an account."
+msgstr "Bir transfer modelinin her hedef satırının bir hesabı olmalıdır."
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "Enable"
+msgstr "Etkinleştir"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__frequency
+msgid "Frequency"
+msgstr "Sıklık"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__has_draft_moves
+msgid "Has Draft Moves"
+msgstr "Taslak Kayıtları Var"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_journal__id
+#: model:ir.model.fields,field_description:account_transfer.field_account_move__id
+#: model:ir.model.fields,field_description:account_transfer.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__id
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_transfer
+#: model:ir.model.fields.selection,name:account_transfer.selection__account_transfer_model__state__in_progress
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_search
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: account_transfer
+#: model:ir.model,name:account_transfer.model_account_journal
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__journal_id
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_search
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_transfer
+#: model:ir.model,name:account_transfer.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_transfer
+#: model:ir.model,name:account_transfer.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__write_uid
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__write_date
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: account_transfer
+#: model:ir.model.fields.selection,name:account_transfer.selection__account_transfer_model__frequency__month
+msgid "Monthly"
+msgstr "Aylık"
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "Period"
+msgstr "Dönem"
+
+#. module: account_transfer
+#: model:ir.model.fields,help:account_transfer.field_account_transfer_model__conditions
+msgid ""
+"Python domain applied on account.move.line when computing the transfer, e.g."
+" [('debit', '>', 0)]"
+msgstr "Transfer hesaplanırken account.move.line üzerinde uygulanan Python filtresi (domain), örn. [('debit', '>', 0)]"
+
+#. module: account_transfer
+#: model:ir.model.fields.selection,name:account_transfer.selection__account_transfer_model__frequency__quarter
+msgid "Quarterly"
+msgstr "Üç Aylık"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__percent
+msgid "Rate (%)"
+msgstr "Oran (%)"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__account_ids
+msgid "Source Accounts"
+msgstr "Kaynak Hesaplar"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__date_start
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__state
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__date_stop
+msgid "Stop Date"
+msgstr "Bitiş Tarihi"
+
+#. module: account_transfer
+#. odoo-python
+#: code:addons/account_transfer/models/transfer_model.py:0
+msgid ""
+"The sum of the rates of the destination lines of '%(name)s' must be greater "
+"than 0 and not exceed 100%%."
+msgstr "'%(name)s' modelinin hedef satırlarının oranları toplamı 0'dan büyük ve 100%%'ü aşmamalıdır."
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__total_percent
+msgid "Total Rate (%)"
+msgstr "Toplam Oran (%)"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_bank_statement_line__transfer_model_id
+#: model:ir.model.fields,field_description:account_transfer.field_account_move__transfer_model_id
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model_line__transfer_model_id
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_generated_transfer_search
+msgid "Transfer Model"
+msgstr "Transfer Modeli"
+
+#. module: account_transfer
+#: model:ir.actions.act_window,name:account_transfer.generated_transfers_action
+#: model:ir.actions.act_window,name:account_transfer.transfer_model_action
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__move_ids
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "Transfers"
+msgstr "Transferler"
+
+#. module: account_transfer
+#: model:ir.model.fields,field_description:account_transfer.field_account_transfer_model__move_ids_count
+msgid "Transfers Count"
+msgstr "Transfer Sayısı"
+
+#. module: account_transfer
+#: model:ir.model.fields.selection,name:account_transfer.selection__account_transfer_model__frequency__year
+msgid "Yearly"
+msgstr "Yıllık"
+
+#. module: account_transfer
+#. odoo-python
+#: code:addons/account_transfer/models/account_move_line.py:0
+msgid ""
+"You cannot add taxes on the lines of a transfer generated by a transfer "
+"model."
+msgstr "Bir transfer modelinin oluşturduğu transferin satırlarına vergi ekleyemezsiniz."
+
+#. module: account_transfer
+#. odoo-python
+#: code:addons/account_transfer/models/transfer_model.py:0
+msgid ""
+"You cannot delete a transfer model that already has transfers. Please delete"
+" its transfers first."
+msgstr "Zaten transferleri olan bir transfer modelini silemezsiniz. Lütfen önce transferlerini silin."
+
+#. module: account_transfer
+#: model_terms:ir.ui.view,arch_db:account_transfer.view_account_transfer_model_form
+msgid "forever"
+msgstr "süresiz"

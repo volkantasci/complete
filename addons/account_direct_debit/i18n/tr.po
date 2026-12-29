@@ -1,0 +1,1221 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_direct_debit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:27+0000\n"
+"PO-Revision-Date: 2026-12-29 17:45+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_direct_debit
+#: model:ir.module.module,description:base.module_account_direct_debit
+msgid ""
+"# Direct Debit Mandates (Complete Clean-Room Edition)\n"
+"\n"
+"Base customer direct debit mandate registry (`account.direct.debit.mandate`) with unique\n"
+"authorization identifiers, full lifecycle transitions (`draft`, `active`, `cancelled`, `revoked`,\n"
+"`closed`), multi-company trusted bank-account and permission validation guards, draft-only delete\n"
+"protection, one-off auto-closing, scheduled 30-day deduplicated expiration reminders, rendered\n"
+"Send & Print wizard with printable QWeb PDF attachments, invoice footer notices, and\n"
+"Register Payment availability alert banners.\n"
+"\n"
+"Confirming a direct-debit payment without a customer raises a clear user error requiring a customer\n"
+"before the payment can be confirmed.\n"
+"\n"
+"License: AGPL-3.0-only.\n"
+msgstr ""
+"# Doğrudan Borçlandırma Talimatları (Complete Temiz Oda Sürümü)\n"
+"\n"
+"Benzersiz yetkilendirme tanımlayıcıları, tam yaşam döngüsü geçişleri (`draft`, `active`, `cancelled`, `revoked`,\n"
+"`closed`), çok firmalı güvenilir banka hesabı ve izin doğrulama korumaları, yalnızca taslakta silme\n"
+"koruması, tek seferlik otomatik kapatma, zamanlanmış 30 günlük tekilleştirilmiş süre bitimi hatırlatmaları, yazdırılabilir QWeb PDF ekleriyle\n"
+"oluşturulmuş Gönder ve Yazdır sihirbazı, fatura altbilgi bildirimleri ve\n"
+"Ödeme Kaydet kullanılabilirlik uyarı başlıklarıyla temel müşteri doğrudan borçlandırma talimatı kaydı (`account.direct.debit.mandate`).\n"
+"\n"
+"Müşterisi olmadan bir doğrudan borçlandırma ödemesini onaylamak, ödeme onaylanmadan önce\n"
+"müşteri gerektiren açık bir kullanıcı hatası verir.\n"
+"\n"
+"Lisans: AGPL-3.0-only.\n"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/wizard/mandate_send_wizard.py:0
+msgid "%(partner)s Direct Debit Mandate"
+msgstr "%(partner)s Doğrudan Borçlandırma Talimatı"
+
+#. module: account_direct_debit
+#: model:ir.actions.report,print_report_name:account_direct_debit.mandate_form_report
+msgid "'Mandate_' + (object.name or '').replace('/', '_')"
+msgstr "'Talimat_' + (object.name or '').replace('/', '_')"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid ", delivered by email."
+msgstr ", e-posta ile teslim edilir."
+
+#. module: account_direct_debit
+#: model:mail.template,body_html:account_direct_debit.mail_template_mandate_expiry_warning
+msgid ""
+"<div>\n"
+"    <p>\n"
+"        Direct debit mandate <strong t-out=\"object.name\"></strong> for\n"
+"        <strong t-out=\"object.partner_id.display_name\"></strong> is approaching expiration within the next 30 days.\n"
+"        Review or renew the authorization if recurring collections should continue.\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>\n"
+"        Doğrudan borçlandırma talimatı <strong t-out=\"object.name\"></strong>,\n"
+"        <strong t-out=\"object.partner_id.display_name\"></strong> için önümüzdeki 30 gün içinde sona ermek üzere.\n"
+"        Yinelenen tahsilatların devam etmesini istiyorsanız yetkiyi gözden geçirin veya yenileyin.\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: account_direct_debit
+#: model:mail.template,body_html:account_direct_debit.mail_template_mandate_send
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\"></t>,</p>\n"
+"    <p>\n"
+"        Please review and sign the attached Direct Debit Mandate document so that\n"
+"        <t t-out=\"object.company_id.name or ''\"></t> can collect agreed invoice amounts\n"
+"        directly from your designated bank account.\n"
+"    </p>\n"
+"    <p>Let us know if any information on the form requires updating.</p>\n"
+"    <p>Kind regards,<br><t t-out=\"user.name or object.company_id.name or ''\"></t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>Merhaba <t t-out=\"object.partner_id.name or ''\"></t>,</p>\n"
+"    <p>\n"
+"        Ekli Doğrudan Borçlandırma Talimatı belgesini inceleyip imzalamanızı rica ederiz; böylece\n"
+"        <t t-out=\"object.company_id.name or ''\"></t> mutabık kalınan fatura tutarlarını\n"
+"        belirlediğiniz banka hesabınızdan doğrudan tahsil edebilir.\n"
+"    </p>\n"
+"    <p>Formdaki herhangi bir bilginin güncellenmesi gerekiyorsa bize bildirin.</p>\n"
+"    <p>Saygılarımızla,<br><t t-out=\"user.name or object.company_id.name or ''\"></t></p>\n"
+"</div>\n"
+"        "
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "<span>day(s)</span>"
+msgstr "<span>gün</span>"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "<strong style=\"font-weight: 700;\">Mandate identifier:</strong>"
+msgstr "<strong style=\"font-weight: 700;\">Talimat tanımlayıcısı:</strong>"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "<strong>Date &amp; Location:</strong> .............................."
+msgstr "<strong>Tarih ve Yer:</strong> .............................."
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "<strong>Email:</strong>"
+msgstr "<strong>E-posta:</strong>"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "<strong>End date (optional):</strong>"
+msgstr "<strong>Bitiş tarihi (isteğe bağlı):</strong>"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "<strong>IBAN:</strong>"
+msgstr "<strong>IBAN:</strong>"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "<strong>Phone:</strong>"
+msgstr "<strong>Telefon:</strong>"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "<strong>Signature:</strong> ...................................."
+msgstr "<strong>İmza:</strong> ...................................."
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "<strong>Start date:</strong>"
+msgstr "<strong>Başlangıç tarihi:</strong>"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "<strong>Transaction type:</strong>"
+msgstr "<strong>İşlem türü:</strong>"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid ""
+"A customer is required to confirm a %(label)s payment without an existing "
+"mandate."
+msgstr "%(label)s ödemesini mevcut bir talimat olmadan onaylamak için müşteri gereklidir."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid "A valid %(label)s Mandate is active for this payment."
+msgstr "Bu ödeme için geçerli bir %(label)s Talimatı etkin."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: account_direct_debit
+#: model:ir.model.fields.selection,name:account_direct_debit.selection__account_direct_debit_mandate__state__active
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_search
+msgid "Active"
+msgstr "Etkin"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_payment__mandate_id
+msgid "Active direct debit authorization covering this collection."
+msgstr "Bu tahsilatı kapsayan etkin doğrudan borçlandırma yetkisi."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid ""
+"Address: ............................................................<br/>\n"
+"                            Postal code / City: ..................................................<br/>\n"
+"                            Country: ............................................................."
+msgstr ""
+"Adres: ............................................................<br/>\n"
+"                            Posta kodu / Şehir: ..................................................<br/>\n"
+"                            Ülke: ............................................................."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__alerts
+msgid "Alerts"
+msgstr "Uyarılar"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Assign a customer bank account before activating this mandate."
+msgstr "Bu talimatı etkinleştirmeden önce bir müşteri banka hesabı atayın."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/wizard/mandate_send_wizard.py:0
+msgid "Attached is your direct debit mandate form for signature."
+msgstr "İmzalamanız için doğrudan borçlandırma talimatı formunuz ekte."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__author_id
+msgid "Author"
+msgstr "Yazar"
+
+#. module: account_direct_debit
+#: model:ir.model.fields.selection,name:account_direct_debit.selection__account_payment_register__mandate_alert_status__ok
+msgid "Available"
+msgstr "Kullanılabilir"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__partner_bank_id
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_search
+msgid "Bank Account"
+msgstr "Banka Hesabı"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid ""
+"Bank account %(acc)s must be marked as Trusted before activation. Review the"
+" account details (requires bank-validation rights)."
+msgstr "%(acc)s banka hesabı etkinleştirmeden önce Güvenilir olarak işaretlenmelidir. Hesap ayrıntılarını inceleyin (banka doğrulama yetkisi gerektirir)."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__body_has_template_value
+msgid "Body content is the same as the template"
+msgstr "Gövde içeriği şablonla aynı"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "By signing this authorization, you permit"
+msgstr "Bu yetkiyi imzalayarak,"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__can_edit_body
+msgid "Can Edit Body"
+msgstr "Gövdeyi Düzenleyebilir"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: account_direct_debit
+#: model:ir.model.fields.selection,name:account_direct_debit.selection__account_direct_debit_mandate__state__cancelled
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid ""
+"Cannot create payment: no active direct debit mandate covers %(partner)s on "
+"%(date)s."
+msgstr "Ödeme oluşturulamıyor: %(date)s tarihinde %(partner)s için etkin bir doğrudan borçlandırma talimatı yok."
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_account_payment_register_form_mandate
+msgid "Check partner(s)"
+msgstr "Cari(leri) Kontrol Et"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "Close"
+msgstr "Kapat"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__one_off
+msgid ""
+"Close this authorization automatically right after its first confirmed pull."
+msgstr "İlk onaylanmış tahsilatından hemen sonra bu yetkiyi otomatik olarak kapat."
+
+#. module: account_direct_debit
+#: model:ir.model.fields.selection,name:account_direct_debit.selection__account_direct_debit_mandate__state__closed
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_search
+msgid "Closed"
+msgstr "Kapatıldı"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__payments_to_collect_nber
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "Collections"
+msgstr "Tahsilatlar"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid ""
+"Collections under this authorization apply solely within the active validity dates below.\n"
+"                        When no end date is recorded, contact the creditor in writing to terminate future debits.\n"
+"                        Advance notice before each collection is at least"
+msgstr ""
+"Bu yetki kapsamındaki tahsilatlar yalnızca aşağıdaki etkin geçerlilik tarihleri içinde geçerlidir.\n"
+"                        Bitiş tarihi kaydedilmemişse gelecekteki borçlandırmaları sonlandırmak için alacaklıyla yazılı olarak iletişime geçin.\n"
+"                        Her tahsilattan önce ön bildirim süresi en az"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__commercial_partner_id
+msgid "Commercial Entity"
+msgstr "Ticari Birim"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__company_id
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__company_id
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_list
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_direct_debit
+#: model:ir.model,name:account_direct_debit.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__body
+msgid "Contents"
+msgstr "İçerikler"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid "Create Mandate"
+msgstr "Talimat Oluştur"
+
+#. module: account_direct_debit
+#: model:ir.model,website_form_label:account_direct_debit.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: account_direct_debit
+#: model_terms:ir.actions.act_window,help:account_direct_debit.action_direct_debit_mandates
+msgid "Create a direct debit mandate"
+msgstr "Doğrudan borçlandırma talimatı oluşturun"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_account_payment_register_form_mandate
+msgid "Create it."
+msgstr "Oluşturun."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__create_uid
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__create_date
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "Creditor"
+msgstr "Alacaklı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__company_id
+msgid "Creditor company authorized to submit collections."
+msgstr "Tahsilat sunmaya yetkili alacaklı firma."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment_register__mandate_currency_warning
+msgid "Currency Notice"
+msgstr "Para Birimi Uyarısı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__partner_id
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__partner_id
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_list
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_search
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid ""
+"Customer %(partner)s requires a country before sending or validating this "
+"mandate."
+msgstr "Bu talimatı göndermeden veya doğrulamadan önce %(partner)s müşterisi için ülke gereklidir."
+
+#. module: account_direct_debit
+#: model:ir.model,name:account_direct_debit.model_account_direct_debit_mandate
+msgid "Customer Direct Debit Mandate"
+msgstr "Müşteri Doğrudan Borçlandırma Talimatı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__partner_id
+#: model:ir.model.fields,help:account_direct_debit.field_account_mandate_send_wizard__partner_id
+msgid "Customer granting permission to initiate direct debit collections."
+msgstr "Doğrudan borçlandırma tahsilatları başlatmaya izin veren müşteri."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid "Customers Without Active Mandate"
+msgstr "Etkin Talimatı Olmayan Müşteriler"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "Debtor"
+msgstr "Borçlu"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+#: model:ir.model.fields.selection,name:account_direct_debit.selection__account_direct_debit_mandate__mandate_type__generic
+msgid "Direct Debit"
+msgstr "Doğrudan Borçlandırma"
+
+#. module: account_direct_debit
+#: model:ir.actions.report,name:account_direct_debit.mandate_form_report
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "Direct Debit Mandate"
+msgstr "Doğrudan Borçlandırma Talimatı"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/wizard/mandate_send_wizard.py:0
+msgid "Direct Debit Mandate %s"
+msgstr "Doğrudan Borçlandırma Talimatı %s"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Direct Debit Mandate Expiration Notice: %s"
+msgstr "Doğrudan Borçlandırma Talimatı Süre Bitişi Bildirimi: %s"
+
+#. module: account_direct_debit
+#: model:mail.template,name:account_direct_debit.mail_template_mandate_expiry_warning
+msgid "Direct Debit Mandate Expiration Warning"
+msgstr "Doğrudan Borçlandırma Talimatı Süre Bitişi Uyarısı"
+
+#. module: account_direct_debit
+#: model:mail.template,name:account_direct_debit.mail_template_mandate_send
+msgid "Direct Debit Mandate Sending"
+msgstr "Doğrudan Borçlandırma Talimatı Gönderimi"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+#: model:ir.actions.act_window,name:account_direct_debit.action_direct_debit_mandates
+#: model:ir.model.fields,field_description:account_direct_debit.field_res_partner__mandate_ids
+#: model:ir.model.fields,field_description:account_direct_debit.field_res_users__mandate_ids
+#: model:ir.module.module,shortdesc:base.module_account_direct_debit
+#: model:ir.ui.menu,name:account_direct_debit.menu_direct_debit_mandates
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_list
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_partner_form_mandates
+msgid "Direct Debit Mandates"
+msgstr "Doğrudan Borçlandırma Talimatları"
+
+#. module: account_direct_debit
+#: model:ir.actions.server,name:account_direct_debit.ir_cron_mandate_state_updater_ir_actions_server
+msgid "Direct Debit: Mandate State Updater"
+msgstr "Doğrudan Borçlandırma: Talimat Durumu Güncelleyici"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__mandate_type
+msgid "Direct debit framework governing this customer authorization."
+msgstr "Bu müşteri yetkisini yöneten doğrudan borçlandırma çerçevesi."
+
+#. module: account_direct_debit
+#: model:ir.module.module,summary:base.module_account_direct_debit
+msgid "Direct debit mandate lifecycle, printable PDF forms, and expiry alerts"
+msgstr "Doğrudan borçlandırma talimatı yaşam döngüsü, yazdırılabilir PDF formları ve süre bitimi uyarıları"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Direct debit mandate scheduled to expire on"
+msgstr "Doğrudan borçlandırma talimatının planlanan bitiş tarihi"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_mandate_send_wizard_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__display_name
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__display_name
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment__display_name
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment_method__display_name
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:account_direct_debit.field_res_partner__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__checkbox_download
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_mandate_send_wizard_form
+msgid "Download"
+msgstr "İndir"
+
+#. module: account_direct_debit
+#: model:ir.model.fields.selection,name:account_direct_debit.selection__account_direct_debit_mandate__state__draft
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_search
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__start_date
+msgid "Effective date starting when collections are permitted."
+msgstr "Tahsilatlara izin verilen başlangıç yürürlük tarihi."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__checkbox_send_mail
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_mandate_send_wizard_form
+msgid "Email"
+msgstr "E-posta"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__template_id
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_mandate_send_wizard_form
+msgid "Email template"
+msgstr "E-posta şablonu"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__end_date
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_list
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__expiration_warning_already_sent
+msgid "Expiry Notice Sent"
+msgstr "Bitiş Bildirimi Gönderildi"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_bank_statement_line__has_usable_mandate
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_move__has_usable_mandate
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_account_invoice_filter_mandate
+msgid "Has Mandate"
+msgstr "Talimatı Var"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__id
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__id
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_move__id
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment__id
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment_method__id
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment_register__id
+#: model:ir.model.fields,field_description:account_direct_debit.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösterecek simge."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__name
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_list
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_search
+msgid "Identifier"
+msgstr "Tanımlayıcı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__message_has_error
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "Indefinite"
+msgstr "Belirsiz"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__paid_invoices_nber
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "Invoices Paid"
+msgstr "Ödenen Faturalar"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__is_mail_template_editor
+msgid "Is Editor"
+msgstr "İş Düzenleyicisi"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi"
+
+#. module: account_direct_debit
+#: model:ir.model,name:account_direct_debit.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__lang
+msgid "Language"
+msgstr "Dil"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__write_uid
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__write_date
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__last_validity_check_time
+msgid "Last Validity Check"
+msgstr "Son Geçerlilik Kontrolü"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Ana Ek"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__mandate_id
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_account_payment_tree_mandate
+msgid "Mandate"
+msgstr "Talimat"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_res_partner__mandate_count
+#: model:ir.model.fields,field_description:account_direct_debit.field_res_users__mandate_count
+msgid "Mandate Count"
+msgstr "Talimat Sayısı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment_register__mandate_alert_text
+msgid "Mandate Notice"
+msgstr "Talimat Bildirimi"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__mandate_pdf_file
+msgid "Mandate PDF"
+msgstr "Talimat PDF"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment_register__mandate_alert_status
+msgid "Mandate Status"
+msgstr "Talimat Durumu"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__mandate_type
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_list
+msgid "Mandate Type"
+msgstr "Talimat Türü"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Mandate end date cannot be earlier than the start date."
+msgstr "Talimat bitiş tarihi başlangıç tarihinden önce olamaz."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, örn. checklist"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__pre_notification_period
+msgid "Minimum advance warning in calendar days provided before debiting."
+msgstr "Borçlandırmadan önce sağlanan takvim günü cinsinden asgari ön uyarı."
+
+#. module: account_direct_debit
+#: model:ir.model.fields.selection,name:account_direct_debit.selection__account_payment_register__mandate_alert_status__missing
+msgid "Missing"
+msgstr "Eksik"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid "New Direct Debit Mandate"
+msgstr "Yeni Doğrudan Borçlandırma Talimatı"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "New Mandate"
+msgstr "Yeni Talimat"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid ""
+"No active direct debit mandate covers customer %(partner)s on %(date)s."
+msgstr "%(date)s tarihinde %(partner)s müşterisini kapsayan etkin doğrudan borçlandırma talimatı yok."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid ""
+"No valid %(label)s Mandate was found for the selected customer on this date."
+msgstr "Bu tarihte seçili müşteri için geçerli bir %(label)s Talimatı bulunamadı."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid "None of the selected invoices have an active direct debit mandate."
+msgstr "Seçili faturaların hiçbirinde etkin doğrudan borçlandırma talimatı yok."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__alerts
+msgid "Notices"
+msgstr "Bildirimler"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/wizard/mandate_send_wizard.py:0
+msgid ""
+"One or more selected recipients do not have an email address configured."
+msgstr "Seçili alıcılardan bir veya daha fazlasında e-posta adresi yapılandırılmamış."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__one_off
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "One-off Mandate"
+msgstr "Tek Seferlik Talimat"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Only active mandates can be closed."
+msgstr "Yalnızca etkin talimatlar kapatılabilir."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Only active mandates can be revoked."
+msgstr "Yalnızca etkin talimatlar geri alınabilir."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid ""
+"Only draft direct debit mandates may be deleted. Close or cancel active "
+"records instead."
+msgstr "Yalnızca taslak doğrudan borçlandırma talimatları silinebilir. Bunun yerine etkin kayıtları kapatın veya iptal edin."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Only draft mandates can be cancelled."
+msgstr "Yalnızca taslak talimatlar iptal edilebilir."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Only draft mandates can be validated."
+msgstr "Yalnızca taslak talimatlar doğrulanabilir."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Open Customer"
+msgstr "Müşteriyi Aç"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Open parent contact"
+msgstr "Üst kontağı aç"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__end_date
+msgid "Optional cutoff date after which this mandate transitions to closed."
+msgstr "Bu talimatın kapatıldı durumuna geçeceği isteğe bağlı kesim tarihi."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_mandate_send_wizard__lang
+msgid ""
+"Optional translation language (ISO code) to select when sending out an "
+"email. If not set, the main partner's language will be used. This should "
+"usually be a placeholder expression that provides the appropriate language, "
+"e.g. {{ object.partner_id.lang }}."
+msgstr "E-posta gönderirken seçilecek isteğe bağlı çeviri dili (ISO kodu). Ayarlanmazsa ana carinin dili kullanılır. Bu genellikle uygun dili sağlayan bir yer tutucu ifade olmalıdır, örn. {{ object.partner_id.lang }}."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment__mandate_id
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_account_payment_form_mandate
+msgid "Originating mandate"
+msgstr "Kaynak talimat"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__paid_invoice_ids
+msgid "Paid Invoices"
+msgstr "Ödenmiş Faturalar"
+
+#. module: account_direct_debit
+#: model:ir.model.fields.selection,name:account_direct_debit.selection__account_payment_register__mandate_alert_status__partial
+msgid "Partial"
+msgstr "Kısmi"
+
+#. module: account_direct_debit
+#: model:ir.model,name:account_direct_debit.model_account_payment_register
+msgid "Pay"
+msgstr "Öde"
+
+#. module: account_direct_debit
+#: model:ir.model,name:account_direct_debit.model_account_payment
+msgid "Payment"
+msgstr "Ödeme"
+
+#. module: account_direct_debit
+#: model:ir.model,name:account_direct_debit.model_account_payment_method
+msgid "Payment Method"
+msgstr "Ödeme Yöntemi"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__payment_ids
+msgid "Payments"
+msgstr "Ödemeler"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__pre_notification_period
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_list
+msgid "Pre-notification"
+msgstr "Ön Bildirim"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid ""
+"Pre-notification notice must be at least %(days)s day(s) for this mandate "
+"type."
+msgstr "Bu talimat türü için ön bildirim en az %(days)s gün olmalıdır."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__recipient_ids
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_mandate_send_wizard_form
+msgid "Recipients"
+msgstr "Alıcılar"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Reference"
+msgstr "Referans"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__render_model
+msgid "Rendering Model"
+msgstr "İşleme Modeli"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment__needs_mandate_of_type
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment_register__needs_mandate_of_type
+msgid "Required Mandate Type"
+msgstr "Gerekli Talimat Türü"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "Review Bank Account"
+msgstr "Banka Hesabını İncele"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "Revoke"
+msgstr "Geri Al"
+
+#. module: account_direct_debit
+#: model:ir.model.fields.selection,name:account_direct_debit.selection__account_direct_debit_mandate__state__revoked
+msgid "Revoked"
+msgstr "Geri Alındı"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_search
+msgid "Search Direct Debit Mandates"
+msgstr "Doğrudan Borçlandırma Talimatlarını Ara"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_mandate_send_wizard_form
+msgid "Send"
+msgstr "Gönder"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_mandate_send_wizard_form
+msgid "Send & Print"
+msgstr "Gönder ve Yazdır"
+
+#. module: account_direct_debit
+#: model:ir.model,name:account_direct_debit.model_account_mandate_send_wizard
+msgid "Send and Print Direct Debit Mandate"
+msgstr "Doğrudan Borçlandırma Talimatı Gönder ve Yazdır"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__is_sent
+msgid "Sent to customer"
+msgstr "Müşteriye gönderildi"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid ""
+"Some selected customers lack an active %(label)s Mandate and will be "
+"skipped."
+msgstr "Seçili bazı müşterilerin etkin bir %(label)s Talimatı yok ve atlanacak."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__start_date
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_list
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_direct_debit_mandate__state
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_list
+msgid "State"
+msgstr "Durum"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere dayalı durum\n"
+"Vadesi Geçmiş: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecekteki aktiviteler."
+
+#. module: account_direct_debit
+#: model_terms:ir.actions.act_window,help:account_direct_debit.action_direct_debit_mandates
+msgid ""
+"Store signed bank authorizations so open customer invoices can be collected "
+"smoothly."
+msgstr "Açık müşteri faturalarının sorunsuz tahsil edilebilmesi için imzalı banka yetkilerini saklayın."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_mandate_send_wizard__subject
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_mandate_send_wizard_form
+msgid "Subject"
+msgstr "Konu"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/wizard/mandate_send_wizard.py:0
+msgid ""
+"The customer bank account is not yet marked as Trusted. Validate the bank "
+"account before activating this mandate."
+msgstr "Müşteri banka hesabı henüz Güvenilir olarak işaretlenmemiş. Bu talimatı etkinleştirmeden önce banka hesabını doğrulayın."
+
+#. module: account_direct_debit
+#: model:ir.model.constraint,message:account_direct_debit.constraint_account_direct_debit_mandate_name_unique
+msgid "The direct debit mandate identifier must be globally unique."
+msgstr "Doğrudan borçlandırma talimatı tanımlayıcısı genel olarak benzersiz olmalıdır."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid "The selected bank account must belong to customer %(partner)s."
+msgstr "Seçili banka hesabı %(partner)s müşterisine ait olmalıdır."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid ""
+"This contact belongs to parent organization %(parent)s. Confirm whether the "
+"mandate should be registered directly on the parent entity."
+msgstr "Bu kontak %(parent)s üst kuruluşuna aittir. Talimatın doğrudan üst kuruluş kaydına eklenip eklenmeyeceğini onaylayın."
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.report_invoice_document_direct_debit
+msgid ""
+"This invoice is covered by an active direct debit mandate and will be "
+"collected automatically on its due date."
+msgstr "Bu fatura etkin bir doğrudan borçlandırma talimatı kapsamındadır ve vade tarihinde otomatik olarak tahsil edilecektir."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__partner_bank_id
+msgid "Trusted customer bank account used for direct debit collections."
+msgstr "Doğrudan borçlandırma tahsilatları için kullanılan güvenilir müşteri banka hesabı."
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_search
+msgid "Type"
+msgstr "Tür"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: account_direct_debit
+#: model:ir.model.fields,field_description:account_direct_debit.field_account_payment_register__missing_mandate_partner_ids
+msgid "Uncovered Customers"
+msgstr "Kapsanmayan Müşteriler"
+
+#. module: account_direct_debit
+#: model:ir.model.fields,help:account_direct_debit.field_account_direct_debit_mandate__name
+msgid "Unique authorization identifier issued for this customer mandate."
+msgstr "Bu müşteri talimatı için verilen benzersiz yetkilendirme tanımlayıcısı."
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/account_extensions.py:0
+msgid "Unsupported operator for Has Mandate filter."
+msgstr "Talimatı Var filtresi için desteklenmeyen işleç."
+
+#. module: account_direct_debit
+#: model:mail.template,subject:account_direct_debit.mail_template_mandate_expiry_warning
+msgid "Upcoming Direct Debit Mandate Expiration: {{ object.name }}"
+msgstr "Yaklaşan Doğrudan Borçlandırma Talimatı Süre Bitişi: {{ object.name }}"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "Validate"
+msgstr "Doğrula"
+
+#. module: account_direct_debit
+#. odoo-python
+#: code:addons/account_direct_debit/models/direct_debit_mandate.py:0
+msgid ""
+"Validating a direct debit mandate requires the Validate Bank Accounts "
+"permission."
+msgstr "Bir doğrudan borçlandırma talimatını doğrulamak için Banka Hesaplarını Doğrula izni gerekir."
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_direct_debit_mandate_form
+msgid "Validity"
+msgstr "Geçerlilik"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.view_account_move_line_filter_mandate
+msgid "With mandate"
+msgstr "Talimatlı"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "day(s)"
+msgstr "gün"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "one-off"
+msgstr "tek seferlik"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid "recurrent"
+msgstr "yinelenen"
+
+#. module: account_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_direct_debit.mandate_form_document
+msgid ""
+"to submit collection orders to your bank\n"
+"                        and instruct your bank to debit your account accordingly, subject to the terms\n"
+"                        of your account agreement."
+msgstr ""
+", bankanıza tahsilat emirleri sunmasına\n"
+"                        ve hesap sözleşmenizin koşullarına tabi olarak hesabınızdan uygun şekilde borç tahsil etmesi için bankanıza talimat vermesine izin verirsiniz."
+
+#. module: account_direct_debit
+#: model:mail.template,subject:account_direct_debit.mail_template_mandate_send
+msgid "{{ object.partner_id.name }} Direct Debit Mandate"
+msgstr "{{ object.partner_id.name }} Doğrudan Borçlandırma Talimatı"

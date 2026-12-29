@@ -1,0 +1,183 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_inter_company_rules
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:28+0000\n"
+"PO-Revision-Date: 2026-12-29 17:45+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_inter_company_rules
+#: model:ir.module.module,description:base.module_account_inter_company_rules
+msgid ""
+"# Inter-Company Invoice & Bill Rules (`account_inter_company_rules`)\n"
+"\n"
+"Clean-room automated multi-company customer invoice and credit note mirroring engine for Complete Accounting.\n"
+"\n"
+"- **Dependencies:** `account`\n"
+"- **Auto-Install:** No (`application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Configures per-company **Inter-Company Transactions** in General Settings (**Create Vendor Bills**, target **Purchase Journal**, and **Create as** `Draft` or `Validated`).\n"
+"- Automatically mirrors posted Customer Invoices (`out_invoice`) and Credit Notes (`out_refund`) addressed to a sister company's partner into Vendor Bills (`in_invoice`) and Vendor Credit Notes (`in_refund`) in the target company with loop protection (`auto_generated`, `auto_invoice_id`).\n"
+"- Preserves exact source unit prices while recomputing destination purchase taxes via validated fiscal positions, mirrors payment reference, invoice origin, and shared payment terms, strips seller-private products and analytic accounts while merging destination default Analytic Distribution Models with shared analytic accounts, and automatically mirrors generated Send & Print PDF attachments onto the destination bill.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![General Settings Inter-Company Transactions](../../docs/assets/account_inter_company_rules/12-interco-general-settings.png)\n"
+"\n"
+"![Source Posted Inter-Company Customer Invoice](../../docs/assets/account_inter_company_rules/13-interco-source-invoice.png)\n"
+"\n"
+"![Mirrored Auto-Generated Vendor Bill with Payment Reference and PDF](../../docs/assets/account_inter_company_rules/14-interco-mirrored-bill.png)\n"
+msgstr ""
+"# Şirketler Arası Fatura ve Tedarikçi Faturası Kuralları (`account_inter_company_rules`)\n"
+"\n"
+"Complete Muhasebe için temiz oda otomatik çok firmalı müşteri faturası ve iade faturası aynalama motoru.\n"
+"\n"
+"- **Bağımlılıklar:** `account`\n"
+"- **Otomatik Yükleme:** Hayır (`application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Genel Ayarlar'da firma başına **Şirketler Arası İşlemler**'i yapılandırır (**Tedarikçi Faturaları Oluştur**, hedef **Satınalma Yevmiyesi** ve **Olarak oluştur** `Taslak` ya da `Doğrulandı`).\n"
+"- Kardeş firmanın carisine düzenlenmiş onaylanmış Müşteri Faturalarını (`out_invoice`) ve İade Faturalarını (`out_refund`), döngü korumasıyla (`auto_generated`, `auto_invoice_id`) hedef firmada Tedarikçi Faturalarına (`in_invoice`) ve Tedarikçi İade Faturalarına (`in_refund`) otomatik olarak aynalar.\n"
+"- Doğrulanmış mali koşullar üzerinden hedef satınalma vergilerini yeniden hesaplarken kaynak birim fiyatları aynen korur; ödeme referansını, fatura kaynağını ve paylaşılan ödeme koşullarını aynalar; satıcıya özel ürünleri ve analitik hesapları ayıklarken paylaşılan analitik hesaplarla hedefin varsayılan Analitik Dağılım Modellerini birleştirir ve oluşturulan Gönder ve Yazdır PDF eklerini hedef faturaya otomatik olarak aynalar.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Genel Ayarlar Şirketler Arası İşlemler](../../docs/assets/account_inter_company_rules/12-interco-general-settings.png)\n"
+"\n"
+"![Kaynak Onaylanmış Şirketler Arası Müşteri Faturası](../../docs/assets/account_inter_company_rules/13-interco-source-invoice.png)\n"
+"\n"
+"![Ödeme Referanslı ve PDF'li Aynalanmış Otomatik Oluşturulan Tedarikçi Faturası](../../docs/assets/account_inter_company_rules/14-interco-mirrored-bill.png)\n"
+
+#. module: account_inter_company_rules
+#. odoo-python
+#: code:addons/account_inter_company_rules/models/account_move.py:0
+msgid "%(company)s Invoice: %(name)s"
+msgstr "%(company)s Faturası: %(name)s"
+
+#. module: account_inter_company_rules
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_bank_statement_line__auto_generated
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_move__auto_generated
+msgid "Auto Generated Document"
+msgstr "Otomatik Oluşturulan Belge"
+
+#. module: account_inter_company_rules
+#: model:ir.module.module,summary:base.module_account_inter_company_rules
+msgid ""
+"Automatically mirror inter-company invoices and refunds into vendor bills"
+msgstr "Şirketler arası faturaları ve iadeleri tedarikçi faturalarına otomatik olarak aynalar"
+
+#. module: account_inter_company_rules
+#: model:ir.model,name:account_inter_company_rules.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_inter_company_rules
+#: model:ir.model,name:account_inter_company_rules.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: account_inter_company_rules
+#: model_terms:ir.ui.view,arch_db:account_inter_company_rules.res_config_settings_view_form
+msgid "Create Vendor Bills"
+msgstr "Tedarikçi Faturaları Oluştur"
+
+#. module: account_inter_company_rules
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_company__intercompany_document_state
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_config_settings__intercompany_document_state
+#: model_terms:ir.ui.view,arch_db:account_inter_company_rules.res_config_settings_view_form
+msgid "Create as"
+msgstr "Olarak oluştur"
+
+#. module: account_inter_company_rules
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_move_send__display_name
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_inter_company_rules
+#: model:ir.model.fields.selection,name:account_inter_company_rules.selection__res_company__intercompany_document_state__draft
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: account_inter_company_rules
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_company__intercompany_generate_bills_refund
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_config_settings__intercompany_generate_bills_refund
+msgid "Generate Bills and Refunds"
+msgstr "Tedarikçi Faturaları ve İadeleri Oluştur"
+
+#. module: account_inter_company_rules
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_move__id
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_move_send__id
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_company__id
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_inter_company_rules
+#: model:ir.module.module,shortdesc:base.module_account_inter_company_rules
+msgid "Inter-Company Invoice & Bill Rules"
+msgstr "Şirketler Arası Fatura ve Tedarikçi Faturası Kuralları"
+
+#. module: account_inter_company_rules
+#. odoo-python
+#: code:addons/account_inter_company_rules/models/account_move.py:0
+msgid ""
+"Inter-company bill automatically generated from customer invoice %(source)s "
+"of %(source_company)s."
+msgstr "%(source_company)s firmasının %(source)s müşteri faturasından otomatik olarak oluşturulan şirketler arası fatura."
+
+#. module: account_inter_company_rules
+#: model:ir.model,name:account_inter_company_rules.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_inter_company_rules
+#: model:ir.model,name:account_inter_company_rules.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: account_inter_company_rules
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_company__intercompany_purchase_journal_id
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_res_config_settings__intercompany_purchase_journal_id
+msgid "Purchase Journal"
+msgstr "Satınalma Yevmiyesi"
+
+#. module: account_inter_company_rules
+#: model:ir.model,name:account_inter_company_rules.model_account_move_send
+msgid "Shared Send Invoice Wizard Functions"
+msgstr "Paylaşılan Fatura Gönderimi Sihirbazı İşlevleri"
+
+#. module: account_inter_company_rules
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_bank_statement_line__auto_invoice_id
+#: model:ir.model.fields,field_description:account_inter_company_rules.field_account_move__auto_invoice_id
+msgid "Source Invoice"
+msgstr "Kaynak Fatura"
+
+#. module: account_inter_company_rules
+#: model:ir.model.fields.selection,name:account_inter_company_rules.selection__res_company__intercompany_document_state__posted
+msgid "Validated"
+msgstr "Doğrulandı"
+
+#. module: account_inter_company_rules
+#: model_terms:ir.ui.view,arch_db:account_inter_company_rules.res_config_settings_view_form
+msgid "in Journal"
+msgstr "Yevmiye"
