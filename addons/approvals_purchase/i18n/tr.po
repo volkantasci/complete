@@ -1,0 +1,272 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* approvals_purchase
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:26+0000\n"
+"PO-Revision-Date: 2026-12-29 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: approvals_purchase
+#: model:ir.module.module,description:base.module_approvals_purchase
+msgid ""
+"# Approvals - Purchase (`approvals_purchase`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Approvals** (`approvals`) with **Purchase** (`purchase`).\n"
+"\n"
+"- **Dependencies:** `approvals`, `purchase`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds the **Create RFQ's** (`create_rfq`) flag on approval categories, automatically enforcing **Product** and **Quantity** as read-only `Required`, plus the seeded `Create RFQ's` category (`approval_category_data_rfq`, sequence prefix `APPR`).\n"
+"- Filters request product lines to purchasable items, converts quantities into the supplier's unit of measure, resolves default supplier pricelists, and highlights lines missing a vendor in red (`decoration-danger`).\n"
+"- Guards submission (at least one product line), approval (catalog product on every line), and RFQ creation (vendor assigned on every line), merging lines into open draft RFQs by `(company, vendor, currency)` while appending approval references to `origin`.\n"
+"- Resolves each RFQ line name from the product purchase description in the vendor's language when the approval line description is untouched, keeping custom descriptions; existing draft RFQ lines are reused only when product, purchase unit of measure and line name all match.\n"
+"- Exposes **Print** and **Create RFQ's** actions on approved purchase requests and the **Purchase Orders** smart button once linked, posts purchase order state transitions back into the approval request chatter, and decrements/removes linked draft RFQ lines (or schedules a warning activity on confirmed purchase orders) upon approval cancellation.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Approval category with Create RFQ's enabled](../../docs/assets/approvals_purchase/01-approvals-purchase-category.png)\n"
+"\n"
+"![Approved purchase approval request ready to create RFQs](../../docs/assets/approvals_purchase/02-approvals-purchase-request-approved.png)\n"
+"\n"
+"![Purchase approval request linked to generated Purchase Orders](../../docs/assets/approvals_purchase/03-approvals-purchase-request-rfq-linked.png)\n"
+"\n"
+"![Approved purchase approval request in dark mode](../../docs/assets/approvals_purchase/21-approvals-purchase-request.dark.png)\n"
+"\n"
+"![Approved purchase approval request on mobile touch viewport](../../docs/assets/approvals_purchase/24-approvals-purchase-request.mobile.png)\n"
+msgstr ""
+"# Onaylar - Satınalma (`approvals_purchase`)\n"
+"\n"
+"**Onaylar** (`approvals`) ile **Satınalma** (`purchase`) modüllerini birbirine bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `approvals`, `purchase`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Onay kategorilerine **RFQ Oluştur** (`create_rfq`) bayrağını ekler, **Ürün** ve **Miktar** alanlarını otomatik olarak salt okunur `Zorunlu` hale getirir ve ayrıca tohumlanmış `RFQ Oluştur` kategorisini (`approval_category_data_rfq`, sıra öneki `APPR`) ekler.\n"
+"- Talep ürün satırlarını satın alınabilir kalemlerle sınırlar, miktarları tedarikçinin ölçü birimine dönüştürür, varsayılan tedarikçi fiyat listelerini çözer ve tedarikçisi eksik satırları kırmızıyla vurgular (`decoration-danger`).\n"
+"- Gönderimi (en az bir ürün satırı), onaylamayı (her satırda katalog ürünü) ve RFQ oluşturmayı (her satırda tedarikçi atanmış) korur; satırları `(firma, tedarikçi, para birimi)` bazında açık taslak RFQ'larla birleştirir ve onay referanslarını `origin` alanına ekler.\n"
+"- Onay satırı açıklamasına dokunulmadığında her RFQ satırı adını tedarikçinin dilindeki ürün satınalma açıklamasından çözer ve özel açıklamaları korur; mevcut taslak RFQ satırları yalnızca ürün, satınalma ölçü birimi ve satır adı tamamen eşleştiğinde yeniden kullanılır.\n"
+"- Onaylanmış satınalma taleplerinde **Yazdır** ve **RFQ Oluştur** eylemlerini, bağlandıktan sonra **Satınalma Siparişleri** akıllı düğmesini sunar; satınalma siparişi durum geçişlerini onay talebi sohbet kaydına geri yazar ve onay iptalinde bağlı taslak RFQ satırlarını azaltır/kaldırır (veya onaylanmış satınalma siparişlerinde uyarı etkinliği planlar).\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![RFQ Oluştur etkinleştirilmiş onay kategorisi](../../docs/assets/approvals_purchase/01-approvals-purchase-category.png)\n"
+"\n"
+"![RFQ oluşturmaya hazır onaylanmış satınalma onay talebi](../../docs/assets/approvals_purchase/02-approvals-purchase-request-approved.png)\n"
+"\n"
+"![Oluşturulan Satınalma Siparişlerine bağlı satınalma onay talebi](../../docs/assets/approvals_purchase/03-approvals-purchase-request-rfq-linked.png)\n"
+"\n"
+"![Koyu modda onaylanmış satınalma onay talebi](../../docs/assets/approvals_purchase/21-approvals-purchase-request.dark.png)\n"
+"\n"
+"![Mobil dokunmatik görünümde onaylanmış satınalma onay talebi](../../docs/assets/approvals_purchase/24-approvals-purchase-request.mobile.png)\n"
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Add at least one product line before generating RFQs."
+msgstr "RFQ oluşturmadan önce en az bir ürün satırı ekleyin."
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Add at least one product line before submitting a purchase approval."
+msgstr "Satınalma onayı göndermeden önce en az bir ürün satırı ekleyin."
+
+#. module: approvals_purchase
+#: model:ir.model.fields,help:approvals_purchase.field_approval_category__create_rfq
+#: model:ir.model.fields,help:approvals_purchase.field_approval_request__create_rfq
+msgid "Allow buyers to turn approved product lines in this category into draft RFQs."
+msgstr "Satın almacıların bu kategorideki onaylanmış ürün satırlarını taslak RFQ'lara dönüştürmesine izin verin."
+
+#. module: approvals_purchase
+#: model:ir.model,name:approvals_purchase.model_approval_category
+msgid "Approval Category"
+msgstr "Onay Kategorisi"
+
+#. module: approvals_purchase
+#: model:ir.model,name:approvals_purchase.model_approval_product_line
+msgid "Approval Product Line"
+msgstr "Onay Ürün Satırı"
+
+#. module: approvals_purchase
+#: model:ir.model,name:approvals_purchase.model_approval_request
+msgid "Approval Request"
+msgstr "Onay Talebi"
+
+#. module: approvals_purchase
+#: model_terms:ir.ui.view,arch_db:approvals_purchase.exception_approval_request_canceled
+msgid "Approval request"
+msgstr "Onay talebi"
+
+#. module: approvals_purchase
+#: model:ir.module.module,shortdesc:base.module_approvals_purchase
+msgid "Approvals - Purchase"
+msgstr "Onaylar - Satınalma"
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Assign a vendor on the approval line or product supplier list before generating RFQs for: %s."
+msgstr "Şunlar için RFQ oluşturmadan önce onay satırında veya ürün tedarikçi listesinde bir tedarikçi atayın: %s."
+
+#. module: approvals_purchase
+#: model:ir.model,name:approvals_purchase.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: approvals_purchase
+#: model:approval.category,name:approvals_purchase.approval_category_data_rfq
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_category__create_rfq
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_request__create_rfq
+#: model_terms:ir.ui.view,arch_db:approvals_purchase.approval_request_view_form_inherit_purchase
+msgid "Create RFQ's"
+msgstr "RFQ Oluştur"
+
+#. module: approvals_purchase
+#: model:ir.model,website_form_label:approvals_purchase.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: approvals_purchase
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_category__display_name
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_product_line__display_name
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_request__display_name
+#: model:ir.model.fields,field_description:approvals_purchase.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:approvals_purchase.field_res_partner__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Draft RFQ"
+msgstr "Taslak Teklif Talebi"
+
+#. module: approvals_purchase
+#: model:ir.module.module,summary:base.module_approvals_purchase
+msgid "Generate grouped draft Requests for Quotation from approved purchase requests"
+msgstr "Onaylanmış satınalma taleplerinden gruplanmış taslak Teklif Talepleri oluştur"
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Generated or updated draft Requests for Quotation:"
+msgstr "Oluşturulan veya güncellenen taslak Teklif Talepleri:"
+
+#. module: approvals_purchase
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_category__id
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_product_line__id
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_request__id
+#: model:ir.model.fields,field_description:approvals_purchase.field_purchase_order__id
+#: model:ir.model.fields,field_description:approvals_purchase.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Linked purchase orders already left Draft state and require manual review:"
+msgstr "Bağlı satınalma siparişleri zaten Taslak durumundan çıktı ve elle inceleme gerektiriyor:"
+
+#. module: approvals_purchase
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_product_line__has_no_seller
+msgid "Missing Vendor"
+msgstr "Eksik Tedarikçi"
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Only approved requests can generate draft RFQs."
+msgstr "Yalnızca onaylanmış talepler taslak RFQ oluşturabilir."
+
+#. module: approvals_purchase
+#: model_terms:ir.ui.view,arch_db:approvals_purchase.approval_request_view_form_inherit_purchase
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: approvals_purchase
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_product_line__product_template_id
+msgid "Product Template"
+msgstr "Ürün Şablonu"
+
+#. module: approvals_purchase
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_product_line__product_id
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: approvals_purchase
+#: model:ir.model,name:approvals_purchase.model_purchase_order
+msgid "Purchase Order"
+msgstr "Satınalma Siparişi"
+
+#. module: approvals_purchase
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_product_line__purchase_order_line_id
+msgid "Purchase Order Line"
+msgstr "Satınalma Sipariş Satırı"
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_request__purchase_order_count
+#: model_terms:ir.ui.view,arch_db:approvals_purchase.approval_request_view_form_inherit_purchase
+msgid "Purchase Orders"
+msgstr "Satınalma Siparişleri"
+
+#. module: approvals_purchase
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_product_line__po_uom_qty
+msgid "Purchase Quantity"
+msgstr "Satınalma Miktarı"
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Purchase order %(order)s moved from %(old)s to %(new)s for: %(items)s."
+msgstr "%(order)s satınalma siparişi şunlar için %(old)s durumundan %(new)s durumuna geçti: %(items)s."
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Removed approval quantities from draft Requests for Quotation:"
+msgstr "Taslak Teklif Taleplerinden onay miktarları kaldırıldı:"
+
+#. module: approvals_purchase
+#: model:approval.category,description:approvals_purchase.approval_category_data_rfq
+msgid "Request vendor quotes for purchasable items once approved"
+msgstr "Onaylandığında satın alınabilir kalemler için tedarikçi teklifleri isteyin"
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Select a catalog product on every line before approving this request."
+msgstr "Bu talebi onaylamadan önce her satırda bir katalog ürünü seçin."
+
+#. module: approvals_purchase
+#. odoo-python
+#: code:addons/approvals_purchase/models/purchase_approval.py:0
+msgid "Unnamed product"
+msgstr "Adsız ürün"
+
+#. module: approvals_purchase
+#: model:ir.model.fields,field_description:approvals_purchase.field_approval_product_line__seller_id
+msgid "Vendors"
+msgstr "Tedarikçiler"
+
+#. module: approvals_purchase
+#: model_terms:ir.ui.view,arch_db:approvals_purchase.exception_approval_request_canceled
+msgid ""
+"was canceled after this purchase order left draft state. Please review whether the\n"
+"                following lines still need to be fulfilled:"
+msgstr "Bu satınalma siparişi taslak durumundan çıktıktan sonra iptal edildi. Lütfen aşağıdaki satırların hâlâ karşılanması gerekip gerekmediğini inceleyin:"

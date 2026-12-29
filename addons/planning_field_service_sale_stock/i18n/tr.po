@@ -1,0 +1,453 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* planning_field_service_sale_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:26+0000\n"
+"PO-Revision-Date: 2026-12-29 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.module.module,description:base.module_planning_field_service_sale_stock
+msgid ""
+"# Field Service Sale Stock (`planning_field_service_sale_stock`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 bridge validating physical inventory consumption for materials added during field interventions.\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Introduces **Vehicle Warehouses** mapping service vans to technicians and synchronizing each technician's company default warehouse on create/write/unlink, with unique warehouse and one-vehicle-per-user-per-company constraints.\n"
+"- Adds the **Validate Lot/Serial Number** tracking wizard (`field.service.stock.tracking`) that synchronizes chosen lots with Sales Order Items, stock moves, and customer equipment.\n"
+"- Adds the **Deliveries / Done** stat button on interventions and automatically validates matching outgoing transfers when the intervention completes, updating customer equipment.\n"
+"- Adds `fsm_lot_id` on Sales Order Items, procurement/warehouse resolution from the technician vehicle, tracked product helpers (`serial_missing`, `action_assign_serial`), and keeps open Field Service orders unlocked.\n"
+"- Batch 045 (R25): materials preparation delegates the auto-delivery decision to the shared hook, excludes stock-delivered lines (`qty_delivered_method = stock_move`), and validates stock unless the non-cancelled, non-destination stock moves of the order's lines total more than the ordered quantity — in that case validation is skipped and the decrease of the ordered quantity is logged on the order.\n"
+"\n"
+"## Batch 045 delta (R25)\n"
+"\n"
+"- **Auto-delivery hook:** `planning.slot._can_auto_deliver_material` excludes lines whose delivered quantity comes from stock moves; a stock-delivered line takes its delivered quantity only from stock validation, never from the automatic write on completion.\n"
+"- **Stock validation skip (moves exceed ordered):** `planning.slot._prepare_materials_delivery` sums the non-cancelled, non-destination moves per stock-managed line (`_has_stock_overflow` / `_get_stock_move_total`); on overflow it logs the decreased ordered quantity (`_log_decreased_ordered_quantity`) and leaves validation skipped. Otherwise `_validate_stock()` runs and the moves' done quantities become the delivered quantities.\n"
+"- **Warranty:** the under-warranty material zero-price rule stays in force on a warranty intervention.\n"
+"- **Tests:** `tests/test_sale_stock.py` covers A22 (moves exceed vs. cover the ordered quantity, milestone service lines and stock-delivered lines not auto-delivered) and A25 material zero-price.\n"
+"- **Screenshots:** no new UI surface is introduced by this module's batch 045 delta (behaviour is computed on existing intervention and delivery surfaces); baseline captures remain under `docs/assets/planning_field_service/`.\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Spec package: `032-wave-d4-field-service` (`model.md` 3.6). See [docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=planning_field_service_sale_stock\n"
+"```\n"
+msgstr ""
+"# Saha Servisi Satış Stoğu (`planning_field_service_sale_stock`)\n"
+"\n"
+"Saha müdahaleleri sırasında eklenen malzemelerin fiziksel stok tüketimini doğrulayan temiz oda Odoo 20.0 AGPL-3 köprüsü.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Servis minibüslerini teknisyenlere eşleyen ve her teknisyenin firma varsayılan deposunu oluşturma/yazma/silme sırasında eşzamanlayan **Araç Depolarını** tanıtır; benzersiz depo ve kullanıcı başına firma başına tek araç kısıtlarıyla birlikte.\n"
+"- Seçilen lotları Satış Siparişi Satırları, stok hareketleri ve müşteri ekipmanıyla eşzamanlayan **Lot/Seri Numarasını Doğrula** takip sihirbazını (`field.service.stock.tracking`) ekler.\n"
+"- Müdahalelere **Teslimatlar / Tamamlanan** durum düğmesini ekler ve müdahale tamamlandığında eşleşen giden transferleri otomatik olarak doğrular; müşteri ekipmanını günceller.\n"
+"- Satış Siparişi Satırlarına `fsm_lot_id`, teknisyen aracından tedarik/depo çözümlemesi, takipli ürün yardımcıları (`serial_missing`, `action_assign_serial`) ekler ve açık Saha Servisi siparişlerini kilitsiz tutar.\n"
+"- Batch 045 (R25): malzeme hazırlığı otomatik teslimat kararını paylaşılan kancaya devreder, stokla teslim edilen satırları (`qty_delivered_method = stock_move`) hariç tutar ve sipariş satırlarının iptal edilmemiş, hedef olmayan stok hareketleri sipariş edilen miktarı aşmadıkça stoğu doğrular — bu durumda doğrulama atlanır ve sipariş edilen miktardaki azalma siparişe kaydedilir.\n"
+"\n"
+"## Batch 045 farkı (R25)\n"
+"\n"
+"- **Otomatik teslimat kancası:** `planning.slot._can_auto_deliver_material`, teslim edilen miktarı stok hareketlerinden gelen satırları hariç tutar; stokla teslim edilen bir satır teslim edilen miktarını yalnızca stok doğrulamasından alır, tamamlanmadaki otomatik yazmadan asla almaz.\n"
+"- **Stok doğrulamasını atlama (hareketler sipariş edilenden fazla):** `planning.slot._prepare_materials_delivery`, stok yönetimli satır başına iptal edilmemiş, hedef olmayan hareketleri toplar (`_has_stock_overflow` / `_get_stock_move_total`); taşma durumunda azalan sipariş edilen miktarı kaydeder (`_log_decreased_ordered_quantity`) ve doğrulamayı atlanmış bırakır. Aksi durumda `_validate_stock()` çalışır ve hareketlerin yapılan miktarları teslim edilen miktarlar olur.\n"
+"- **Garanti:** garanti kapsamındaki malzeme sıfır fiyat kuralı, garanti müdahalesinde de yürürlükte kalır.\n"
+"- **Testler:** `tests/test_sale_stock.py` A22'yi (hareketlerin sipariş edilen miktarı aşması ve kapsaması, kilometre taşı hizmet satırları ve stokla teslim edilen satırların otomatik teslim edilmemesi) ve A25 malzeme sıfır fiyatını kapsar.\n"
+"- **Ekran görüntüleri:** bu modülün batch 045 farkı yeni bir kullanıcı arayüzü yüzeyi getirmez (davranış mevcut müdahale ve teslimat yüzeylerinde hesaplanır); temel yakalamalar `docs/assets/planning_field_service/` altında kalır.\n"
+"\n"
+"## Köken\n"
+"\n"
+"Spec paketi: `032-wave-d4-field-service` (`model.md` 3.6). Bkz. [docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=planning_field_service_sale_stock\n"
+"```\n"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.planning_slot_dialog_form_inherit_fsm_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.planning_slot_form_inherit_fsm_sale_stock
+msgid "<i class=\"oi oi-fw o_button_icon\" data-icon=\"local_shipping\" title=\"Deliveries\"/>"
+msgstr "<i class=\"oi oi-fw o_button_icon\" data-icon=\"local_shipping\" title=\"Teslimatlar\"/>"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.planning_slot_form_inherit_fsm_sale_stock
+msgid "<span class=\"o_stat_text\">Deliveries</span>"
+msgstr "<span class=\"o_stat_text\">Teslimatlar</span>"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.field_service_product_catalog_kanban_stock_inherit
+msgid "<span> Available / </span>"
+msgstr "<span> Uygun / </span>"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.field_service_product_catalog_kanban_stock_inherit
+msgid "<span> On Hand</span>"
+msgstr "<span> Stokta</span>"
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/models/planning_slot.py:0
+msgid "Add the product to the intervention before assigning serials."
+msgstr "Seri numaraları atamadan önce ürünü müdahaleye ekleyin."
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/wizard/field_service_stock_tracking.py:0
+msgid "Add the product to the intervention before tracking its lots."
+msgstr "Lotlarını takip etmeden önce ürünü müdahaleye ekleyin."
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_vehicle_warehouse__user_ids
+msgid "Assigned to"
+msgstr "Atanan"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__company_id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__company_id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_vehicle_warehouse__company_id
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.planning_vehicle_warehouse_view_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__create_uid
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__create_uid
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_vehicle_warehouse__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__create_date
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__create_date
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_vehicle_warehouse__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_product_product__quantity_decreasable_sum
+msgid "Decreasable Count"
+msgstr "Azaltılabilir Sayı"
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/models/planning_slot.py:0
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_slot__deliveries_total
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.planning_slot_dialog_form_inherit_fsm_sale_stock
+msgid "Deliveries"
+msgstr "Teslimatlar"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_slot__deliveries_done
+msgid "Deliveries Done"
+msgstr "Tamamlanan Teslimatlar"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.field_service_stock_tracking_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_slot__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_vehicle_warehouse__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_product_product__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_project_project__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_res_users__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_sale_order__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_stock_move__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/models/planning_vehicle_warehouse.py:0
+msgid "Each user may only have one assigned vehicle per company. Conflicting users: %s."
+msgstr "Her kullanıcının firma başına en fazla bir atanmış aracı olabilir. Çakışan kullanıcılar: %s."
+
+#. module: planning_field_service_sale_stock
+#: model:ir.module.module,shortdesc:base.module_planning_field_service_sale_stock
+msgid "Field Service Sale Stock"
+msgstr "Saha Servisi Satış Stoğu"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_slot__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_vehicle_warehouse__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_product_product__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_project_project__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_res_users__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_sale_order__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_sale_order_line__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_stock_move__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_stock_warehouse__id
+msgid "ID"
+msgstr "ID"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__planning_slot_id
+msgid "Intervention"
+msgstr "Müdahale"
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/models/project_project.py:0
+msgid "Interventions"
+msgstr "Müdahaleler"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__write_uid
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__write_uid
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_vehicle_warehouse__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__write_date
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__write_date
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_vehicle_warehouse__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__tracking_line_ids
+msgid "Lines"
+msgstr "Satırlar"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__lot_id
+msgid "Lot/Serial Number"
+msgstr "Lot/Seri Numarası"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.actions.act_window,help:planning_field_service_sale_stock.planning_vehicle_warehouse_action
+msgid "Map technicians to vans so materials are taken from the right stock location."
+msgstr "Malzemelerin doğru stok konumundan alınması için teknisyenleri minibüslere eşleyin."
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__product_id
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__product_id
+msgid "Product"
+msgstr "Ürün"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_product_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_project_project
+msgid "Project"
+msgstr "Proje"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__quantity
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_product_product__quantity_decreasable
+msgid "Quantity Decreasable"
+msgstr "Azaltılabilir Miktar"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_sale_order
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__sale_order_line_id
+msgid "Sales Order Item"
+msgstr "Satış Sipariş Satırı"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Sipariş Satırı"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__is_same_warehouse
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__is_same_warehouse
+msgid "Same Warehouse"
+msgstr "Aynı Depo"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_product_product__serial_missing
+msgid "Serial Missing"
+msgstr "Eksik Seri Numarası"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_sale_order_line__fsm_lot_id
+msgid "Serial/Lot Number"
+msgstr "Seri/Lot Numarası"
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/models/sale_order_line.py:0
+msgid "Serial/Lot number %(lot)s does not belong to product %(product)s."
+msgstr "%(lot)s Seri/Lot numarası %(product)s ürününe ait değil."
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.actions.act_window,help:planning_field_service_sale_stock.planning_vehicle_warehouse_action
+msgid "Set up a warehouse for each service van"
+msgstr "Her servis minibüsü için bir depo kurun"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.res_config_settings_view_form_planning_vehicle_warehouse
+msgid "Set up vehicle warehouses"
+msgstr "Araç depolarını kurun"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_stock_move
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.res_config_settings_view_form_planning_vehicle_warehouse
+msgid "Stock by Vehicle"
+msgstr "Araca Göre Stok"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,help:planning_field_service_sale_stock.field_field_service_stock_tracking__tracking
+msgid "Technical field holding the tracking method. False on a storable product means it's tracked by quantity only."
+msgstr "İzleme yöntemini tutan teknik alan. Depolanabilir bir üründe False ise yalnızca miktarla izlenir."
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,help:planning_field_service_sale_stock.field_planning_vehicle_warehouse__company_id
+msgid "The company is automatically set from your user preferences."
+msgstr "Firma, kullanıcı tercihlerinizden otomatik olarak ayarlanır."
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/models/planning_slot.py:0
+msgid "The ordered quantity of the intervention materials exceeds the delivered stock moves; stock validation was skipped."
+msgstr "Müdahale malzemelerinin sipariş edilen miktarı teslim edilen stok hareketlerini aşıyor; stok doğrulaması atlandı."
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/models/planning_vehicle_warehouse.py:0
+#: model:ir.model.constraint,message:planning_field_service_sale_stock.constraint_planning_vehicle_warehouse_warehouse_unique
+msgid "This warehouse is already mapped to a vehicle warehouse record."
+msgstr "Bu depo zaten bir araç deposu kaydına eşlenmiş."
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_field_service_stock_tracking
+msgid "Track Stock"
+msgstr "Stok Takibi"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_field_service_stock_tracking_line
+msgid "Track Stock Line"
+msgstr "Stok Takip Satırı"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.res_config_settings_view_form_planning_vehicle_warehouse
+msgid "Track inventory stored in technicians' vehicles"
+msgstr "Teknisyen araçlarında saklanan stoğu takip edin"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__tracking
+msgid "Tracking"
+msgstr "İzleme"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.field_service_stock_tracking_view_form
+msgid "Validate"
+msgstr "Doğrula"
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/models/planning_slot.py:0
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.field_service_stock_tracking_view_form
+msgid "Validate Lot/Serial Number"
+msgstr "Lot/Seri Numarasını Doğrula"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__validated
+msgid "Validated"
+msgstr "Doğrulandı"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking__tracking_validated_line_ids
+msgid "Validated Lines"
+msgstr "Doğrulanmış Satırlar"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_stock_warehouse__vehicle_mapping_ids
+msgid "Vehicle Mappings"
+msgstr "Araç Eşlemeleri"
+
+#. module: planning_field_service_sale_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.planning_vehicle_warehouse_view_form
+msgid "Vehicle Warehouse"
+msgstr "Araç Deposu"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_planning_vehicle_warehouse
+msgid "Vehicle Warehouse Mapping"
+msgstr "Araç Deposu Eşlemesi"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.actions.act_window,name:planning_field_service_sale_stock.planning_vehicle_warehouse_action
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_res_users__vehicle_warehouse_ids
+#: model:ir.ui.menu,name:planning_field_service_sale_stock.planning_vehicle_warehouse_menu
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.planning_vehicle_warehouse_view_list
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_stock.planning_vehicle_warehouse_view_search
+msgid "Vehicle Warehouses"
+msgstr "Araç Depoları"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.module.module,summary:base.module_planning_field_service_sale_stock
+msgid "Vehicle warehouses, lot tracking wizard, and automatic delivery validation for interventions"
+msgstr "Müdahaleler için araç depoları, lot takip sihirbazı ve otomatik teslimat doğrulaması"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model,name:planning_field_service_sale_stock.model_stock_warehouse
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__warehouse_id
+msgid "Warehouse"
+msgstr "Depo"
+
+#. module: planning_field_service_sale_stock
+#. odoo-python
+#: code:addons/planning_field_service_sale_stock/models/planning_vehicle_warehouse.py:0
+msgid "Warehouse %s is already mapped to a vehicle."
+msgstr "%s deposu zaten bir araca eşlenmiş."
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_planning_vehicle_warehouse__warehouse_id
+msgid "Warehouse (Vehicle)"
+msgstr "Depo (Araç)"
+
+#. module: planning_field_service_sale_stock
+#: model:ir.model.fields,field_description:planning_field_service_sale_stock.field_field_service_stock_tracking_line__wizard_id
+msgid "Wizard"
+msgstr "Sihirbaz"

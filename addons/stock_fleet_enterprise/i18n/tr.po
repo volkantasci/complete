@@ -1,0 +1,174 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_fleet_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:26+0000\n"
+"PO-Revision-Date: 2026-12-29 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_fleet_enterprise
+#: model:ir.module.module,description:base.module_stock_fleet_enterprise
+msgid ""
+"# Stock Transport Enterprise (`stock_fleet_enterprise`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Map View** (`web_map`), **Gantt View** (`web_gantt`), and **Stock Transport** (`stock_fleet`).\n"
+"\n"
+"- **Dependencies:** `web_map`, `web_gantt`, `stock_fleet`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds the week-scale **Dispatches** Gantt timeline to Batch Transfers (light and dark mode) with vehicle-colored batch pills, a bottom **Total** bar row, and single-field `dock_id` / `user_id` grouping that retains empty rows observed within the trailing 30-day window.\n"
+"- Provides the simplified **Plan Batch** dialog launched from Gantt pill editing with the **Detailed Operations** tab placed first, date-range selector, read-only **Vehicle Category**, and direct **Map** button.\n"
+"- Scopes `action_picking_map_view()` strictly to the batch's `picking_ids` using `routing=\"optimized\"` with OpenStreetMap stop ordering and no optional routing-token upsell notice (`hide_routing_notice=True`), and restores baseline view modes via `uninstall_hook`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Batch Transfers Dispatches Gantt timeline (desktop light)](../../docs/assets/stock_fleet_enterprise/18-batch-transfers-dispatch-gantt.png)\n"
+"\n"
+"![Batch Transfer Plan Batch modal launched from Dispatches Gantt](../../docs/assets/stock_fleet_enterprise/19-batch-transfer-plan-modal.png)\n"
+"\n"
+"![Batch Transfer optimized Map stop view without routing-token upsell banner](../../docs/assets/stock_fleet_enterprise/20-batch-transfer-map-view.png)\n"
+"\n"
+"![Batch Transfers Dispatches Gantt timeline (desktop dark)](../../docs/assets/stock_fleet_enterprise/23-batch-transfers-dispatch-gantt.dark.png)\n"
+msgstr ""
+"# Stok Taşıma Kurumsal (`stock_fleet_enterprise`)\n"
+"\n"
+"**Harita Görünümü** (`web_map`), **Gantt Görünümü** (`web_gantt`) ve **Stok Taşıma** (`stock_fleet`) modüllerini birbirine bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `web_map`, `web_gantt`, `stock_fleet`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Toplu Transferlere hafta ölçekli **Gidenler** Gantt zaman çizelgesini (açık ve koyu mod) araç renkli toplu iş etiketleri, altta bir **Toplam** çubuğu satırı ve son 30 günlük pencerede gözlemlenen boş satırları koruyan tek alanlı `dock_id` / `user_id` gruplamasıyla ekler.\n"
+"- Gantt etiketi düzenlemesinden açılan, **Detaylı Operasyonlar** sekmesi ilk sıraya yerleştirilmiş, tarih aralığı seçicili, salt okunur **Araç Kategorisi** alanlı ve doğrudan **Harita** düğmeli sadeleştirilmiş **Toplu İşi Planla** penceresini sağlar.\n"
+"- `action_picking_map_view()` eylemini kesinlikle toplu işin `picking_ids` kayıtlarıyla sınırlar; `routing=\"optimized\"` ile OpenStreetMap durak sıralaması kullanır ve isteğe bağlı yönlendirme belirteci satış bildirimi göstermez (`hide_routing_notice=True`), ve `uninstall_hook` ile temel görünüm modlarını geri yükler.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Toplu Transferler Gidenler Gantt zaman çizelgesi (masaüstü açık)](../../docs/assets/stock_fleet_enterprise/18-batch-transfers-dispatch-gantt.png)\n"
+"\n"
+"![Gidenler Gantt'ından açılan Toplu Transfer Toplu İşi Planla penceresi](../../docs/assets/stock_fleet_enterprise/19-batch-transfer-plan-modal.png)\n"
+"\n"
+"![Yönlendirme belirteci satış başlığı olmadan optimize edilmiş Toplu Transfer Harita durak görünümü](../../docs/assets/stock_fleet_enterprise/20-batch-transfer-map-view.png)\n"
+"\n"
+"![Toplu Transferler Gidenler Gantt zaman çizelgesi (masaüstü koyu)](../../docs/assets/stock_fleet_enterprise/23-batch-transfers-dispatch-gantt.dark.png)\n"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.view_stock_picking_batch_gantt
+msgid "Batch"
+msgstr "Toplu İş"
+
+#. module: stock_fleet_enterprise
+#: model:ir.model,name:stock_fleet_enterprise.model_stock_picking_batch
+msgid "Batch Transfer"
+msgstr "Toplu Transfer"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_view_map
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_batch_view_form_plan_batch
+msgid "Detailed Operations"
+msgstr "Detaylı Operasyonlar"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_batch_view_form_plan_batch
+msgid "Discard"
+msgstr "Sil"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.view_stock_picking_batch_gantt
+msgid "Dispatches"
+msgstr "Gidenler"
+
+#. module: stock_fleet_enterprise
+#: model:ir.module.module,summary:base.module_stock_fleet_enterprise
+msgid "Dispatches Gantt timeline, Plan Batch modal, and Map view for Batches"
+msgstr "Gidenler Gantt zaman çizelgesi, Toplu İş Planlama penceresi ve Toplu Transferler için Harita görünümü"
+
+#. module: stock_fleet_enterprise
+#: model:ir.model.fields,field_description:stock_fleet_enterprise.field_stock_picking_batch__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.view_stock_picking_batch_gantt
+msgid "Dock"
+msgstr "Rıhtım"
+
+#. module: stock_fleet_enterprise
+#: model:ir.model.fields,field_description:stock_fleet_enterprise.field_stock_picking_batch__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_fleet_enterprise
+#: model:ir.actions.act_window,name:stock_fleet_enterprise.stock_picking_action_view_map
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_batch_form
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_batch_view_form_plan_batch
+msgid "Map"
+msgstr "Harita"
+
+#. module: stock_fleet_enterprise
+#. odoo-python
+#: code:addons/stock_fleet_enterprise/models/stock_picking_batch.py:0
+msgid "Plan Batch"
+msgstr "Toplu İşi Planla"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.view_stock_picking_batch_gantt
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_batch_view_form_plan_batch
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_view_map
+msgid "Scheduled Date"
+msgstr "Planlanan Tarih"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_view_map
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.view_stock_picking_batch_gantt
+msgid "Status"
+msgstr "Durum"
+
+#. module: stock_fleet_enterprise
+#: model:ir.module.module,shortdesc:base.module_stock_fleet_enterprise
+msgid "Stock Transport Enterprise"
+msgstr "Stok Taşıma Kurumsal"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_view_map
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.view_stock_picking_batch_gantt
+msgid "Vehicle"
+msgstr "Araç"
+
+#. module: stock_fleet_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_fleet_enterprise.stock_picking_batch_card
+msgid "View route on map"
+msgstr "Rotayı haritada görüntüle"
