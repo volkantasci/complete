@@ -415,7 +415,7 @@ class CompleteDocumentsDocument(models.Model):
         affected = (
             self.env["documents.document"].with_context(active_test=False).browse(list(target_ids))
         )
-        affected.write({"company_id": company_id})
+        affected.with_context(documents_company_syncing=True).write({"company_id": company_id})
         return affected
 
     @api.depends("name", "attachment_id.name")
@@ -453,14 +453,26 @@ class CompleteDocumentsDocument(models.Model):
 
     @api.depends("res_model", "res_id")
     def _calc_res_display(self):
+        linked = {}
         for rec in self:
             if rec.res_model and rec.res_id and rec.res_model in self.env:
-                target = self.env[rec.res_model].browse(rec.res_id).exists()
-                rec.res_name = target.display_name if target else False
-                model_obj = (
-                    self.env["ir.model"].sudo().search([("model", "=", rec.res_model)], limit=1)
-                )
-                rec.res_model_name = model_obj.name if model_obj else rec.res_model
+                linked.setdefault(rec.res_model, set()).add(rec.res_id)
+        names = {}
+        for model_name, res_ids in linked.items():
+            model = self.env[model_name]
+            records = model.browse(list(res_ids)).exists()
+            for target in records:
+                names[(model_name, target.id)] = target.display_name
+        model_labels = {
+            row.model: row.name
+            for row in self.env["ir.model"]
+            .sudo()
+            .search([("model", "in", list(linked))])
+        }
+        for rec in self:
+            if rec.res_model and rec.res_id and rec.res_model in self.env:
+                rec.res_name = names.get((rec.res_model, rec.res_id), False)
+                rec.res_model_name = model_labels.get(rec.res_model, rec.res_model)
             else:
                 rec.res_name = False
                 rec.res_model_name = False
@@ -586,6 +598,14 @@ class CompleteDocumentsDocument(models.Model):
     def _get_no_unlink_domain(self):
         return [("id", "=", 0)]
 
+    def _get_no_unlink_hierarchy_domain(self):
+        protected = self.sudo().with_context(active_test=False).search(
+            self._get_no_unlink_domain()
+        )
+        if not protected:
+            return [("id", "=", 0)]
+        return [("id", "parent_of", protected.ids)]
+
     def _raise_if_used_folder(self):
         folder_ids = self.filtered(lambda d: d.type == "folder").ids
         if not folder_ids:
@@ -598,7 +618,7 @@ class CompleteDocumentsDocument(models.Model):
                     "targets and cannot be deleted."
                 )
             )
-        no_unlink = self.sudo().filtered_domain(self._get_no_unlink_domain())
+        no_unlink = self.sudo().filtered_domain(self._get_no_unlink_hierarchy_domain())
         if no_unlink:
             names = ", ".join(no_unlink.mapped("name"))
             raise UserError(_("Protected folder(s) cannot be deleted: %s.", names))
@@ -738,7 +758,60 @@ class CompleteDocumentsDocument(models.Model):
                     )
         return records
 
+    def _copy_with_access_in_allowed_folder(self, default=None):
+        """Copy documents, keeping access settings; put copies in My Drive when the
+        user has no create right in the source folder."""
+        default = dict(default or {})
+        user = self.env.user
+        is_internal = not user.share and user.has_group("base.group_user")
+        if not is_internal:
+            raise AccessError(_("Only internal users can duplicate documents."))
+        is_manager = user.has_group("documents.group_documents_manager") or user.has_group(
+            "base.group_system"
+        )
+        if default.get("alias_name") and not is_manager:
+            raise AccessError(_("Only Documents Administrators can set an alias on a folder."))
+        if default.get("owner_id") and default["owner_id"] != user.id:
+            raise AccessError(_("You cannot copy a document to another owner."))
+        target_folder = default.get("folder_id") or default.get("user_folder_id")
+        copies = self.browse()
+        for rec in self:
+            rec_sudo = rec.sudo()
+            vals = dict(default)
+            source_folder = rec_sudo.folder_id
+            if target_folder:
+                folder = self.env["documents.document"].sudo().browse(
+                    target_folder.id if hasattr(target_folder, "id") else int(target_folder)
+                ).exists()
+                if not folder or folder.type != "folder" or folder.user_permission != "edit":
+                    raise AccessError(
+                        _("You do not have permission to copy documents into this folder.")
+                    )
+            elif source_folder and source_folder.user_permission != "edit":
+                vals["folder_id"] = False
+                vals["owner_id"] = user.id
+            if "owner_id" not in vals and not target_folder:
+                vals["owner_id"] = user.id
+            if rec_sudo.attachment_id:
+                att_sudo = rec_sudo.attachment_id.sudo()
+                att_sudo.check_access("read")
+                new_att = att_sudo.with_context(no_document=True).copy(
+                    {
+                        "name": att_sudo.name,
+                        "res_model": rec_sudo.res_model or False,
+                        "res_id": rec_sudo.res_id or 0,
+                    }
+                )
+                vals["attachment_id"] = new_att.id
+            copies |= super(CompleteDocumentsDocument, rec).copy(vals)
+        return copies
+
+    def copy(self, default=None):
+        return self._copy_with_access_in_allowed_folder(default=default)
+
     def write(self, vals):
+        if not self:
+            return super().write(vals)
         allowed_while_locked = {
             "lock_uid",
             "favorited_ids",
@@ -748,11 +821,106 @@ class CompleteDocumentsDocument(models.Model):
         }
         if not set(vals).issubset(allowed_while_locked):
             self._assert_not_locked("modify")
+        vals = dict(vals)
+        was_active = {rec.id: rec.active for rec in self}
+        old_folders = {rec.id: rec.folder_id for rec in self}
+        tracking_authors = {
+            rec.id: self._get_tracking_author_partner(rec) for rec in self
+        }
         if "active" in vals and not vals["active"]:
-            vals = dict(vals, trashed_date=fields.Datetime.now())
+            if "trashed_date" not in vals:
+                vals = dict(vals, trashed_date=fields.Datetime.now())
         elif "active" in vals and vals["active"]:
             vals = dict(vals, trashed_date=False)
-        return super().write(vals)
+        result = super().write(vals)
+        if "company_id" in vals and not self.env.context.get("documents_company_syncing"):
+            for rec in self:
+                rec._update_company(rec.company_id.id)
+        if "raw" in vals or "attachment_id" in vals or "type" in vals:
+            for rec in self:
+                rec_sudo = rec.sudo()
+                if rec_sudo.attachment_id:
+                    att = rec_sudo.attachment_id.sudo()
+                    if att.res_model != rec._name or att.res_id != rec.id:
+                        att.with_context(no_document=True).write(
+                            {"res_model": rec._name, "res_id": rec.id}
+                        )
+                    if rec_sudo.res_model and rec_sudo.res_id and rec_sudo.res_model in self.env:
+                        target = (
+                            self.env[rec_sudo.res_model]
+                            .sudo()
+                            .browse(rec_sudo.res_id)
+                            .exists()
+                        )
+                        if not target:
+                            super(CompleteDocumentsDocument, rec).write(
+                                {"res_model": False, "res_id": 0}
+                            )
+        if "res_model" in vals or "res_id" in vals:
+            for rec in self:
+                rec_sudo = rec.sudo()
+                if target := rec_sudo.res_id:
+                    if rec_sudo.res_model in self.env:
+                        if not self.env[rec_sudo.res_model].sudo().browse(target).exists():
+                            super(CompleteDocumentsDocument, rec).write(
+                                {"res_model": False, "res_id": 0}
+                            )
+        if "active" in vals and vals["active"]:
+            for rec in self:
+                if not was_active.get(rec.id):
+                    rec_sudo = rec.sudo()
+                    if rec_sudo.attachment_id:
+                        att = rec_sudo.attachment_id.sudo()
+                        if att.res_model != rec._name or att.res_id != rec.id:
+                            att.with_context(no_document=True).write(
+                                {"res_model": rec._name, "res_id": rec.id}
+                            )
+        if "folder_id" in vals:
+            self._post_folder_move_chatter(old_folders, tracking_authors)
+        return result
+
+    def _post_folder_move_chatter(self, old_folders, tracking_authors=None):
+        """Post per-author moved-in / moved-out chatter messages on the folders."""
+        tracking_authors = tracking_authors or {}
+        groups_in = {}
+        groups_out = {}
+        for rec in self:
+            old_folder = old_folders.get(rec.id)
+            new_folder = rec.folder_id
+            author = tracking_authors.get(rec.id) or self.env["res.partner"]
+            if old_folder and old_folder != new_folder and old_folder.type == "folder":
+                key = (old_folder.id, author.id if author else False)
+                entry = groups_out.setdefault(key, [old_folder, author, []])
+                entry[2].append(rec)
+            if new_folder and new_folder.type == "folder" and old_folder != new_folder:
+                key = (new_folder.id, author.id if author else False)
+                entry = groups_in.setdefault(key, [new_folder, author, []])
+                entry[2].append(rec)
+        for label, groups in (("Moved out: %s", groups_out), ("Moved in: %s", groups_in)):
+            for folder, author, docs in groups.values():
+                names = sorted(rec.sudo().name for rec in docs)
+                listing = ", ".join(names)
+                folder.sudo().message_post(
+                    body=_(label, listing),
+                    author_id=author.id if author else False,
+                    subtype_xmlid="mail.mt_note",
+                )
+
+    def _get_tracking_author_partner(self, rec):
+        """Return the partner recorded as tracking author for the document."""
+        rec_sudo = rec.sudo()
+        tracking = rec_sudo.message_ids.filtered(
+            lambda m: m.message_type == "tracking"
+            and any(tv.field_id.name == "folder_id" for tv in m.tracking_value_ids)
+        ).sorted(lambda m: m.id, reverse=True)
+        if not tracking:
+            return self.env["res.partner"]
+        author = tracking[:1].author_id
+        if not author:
+            return self.env["res.partner"]
+        if author == self.env.user.partner_id:
+            return self.env.user.partner_id
+        return author
 
     def unlink(self):
         self._assert_not_locked("delete")
@@ -794,7 +962,26 @@ class CompleteDocumentsDocument(models.Model):
 
     def action_archive(self):
         self._assert_not_locked("trash")
-        return self.write({"active": False, "trashed_date": fields.Datetime.now()})
+        folder_ids = self.filtered(lambda d: d.folder_id).mapped("folder_id").ids
+        result = self.write({"active": False, "trashed_date": fields.Datetime.now()})
+        if folder_ids:
+            self._post_trash_chatter(folder_ids)
+        return result
+
+    def _post_trash_chatter(self, folder_ids):
+        """Post one chatter message per folder listing the documents sent to the trash."""
+        by_folder = {}
+        for rec in self.sudo():
+            if rec.folder_id and rec.folder_id.id in folder_ids:
+                bucket = by_folder.setdefault(rec.folder_id.id, self.env["documents.document"])
+                by_folder[rec.folder_id.id] = bucket | rec
+        for folder_id, docs in by_folder.items():
+            folder = self.env["documents.document"].sudo().browse(folder_id)
+            listing = ", ".join(sorted(docs.mapped("name")))
+            folder.message_post(
+                body=_("Moved to the trash: %s", listing),
+                subtype_xmlid="mail.mt_note",
+            )
 
     def action_unarchive(self):
         return self.with_context(active_test=False).write({"active": True, "trashed_date": False})
@@ -818,6 +1005,8 @@ class CompleteDocumentsDocument(models.Model):
             "type": "binary",
             "name": filename or self.name,
         }
+        was_request = self.type == "request"
+        requestee = self.requestee_partner_id or self.partner_id
         if self.request_activity_id:
             self.request_activity_id.action_feedback(feedback=_("Requested document uploaded."))
             vals["request_activity_id"] = False
@@ -826,6 +1015,21 @@ class CompleteDocumentsDocument(models.Model):
             body=_("Uploaded new version: %s", filename or self.name),
             subtype_xmlid="mail.mt_note",
         )
+        if was_request and requestee:
+            requester = self.owner_id.partner_id if self.owner_id else self.env.user.partner_id
+            if requester and requester != self.env.user.partner_id:
+                self.message_post(
+                    body=_(
+                        "%(requester)s: the requested document '%(name)s' was uploaded by "
+                        "%(uploader)s.",
+                        requester=requester.display_name,
+                        name=filename or self.name,
+                        uploader=self.env.user.display_name,
+                    ),
+                    author_id=False,
+                    partner_ids=[requester.id],
+                    subtype_xmlid="mail.mt_note",
+                )
         return att
 
     def action_delete_from_history(self, attachment_id):
@@ -1064,6 +1268,7 @@ class CompleteDocumentsDocument(models.Model):
             raise UserError(_("No PDF attachment found to split."))
         split_atts = self.attachment_id._pdf_split(new_files=new_files)
         created = self.env["documents.document"]
+        owner_id = self.owner_id.id if self.owner_id else False
         for att in split_atts:
             created |= self.create(
                 {
@@ -1076,6 +1281,8 @@ class CompleteDocumentsDocument(models.Model):
                     "tag_ids": [(6, 0, self.tag_ids.ids)],
                 }
             )
+        if owner_id:
+            created.sudo().write({"owner_id": owner_id})
         return created
 
     @api.model
@@ -1097,7 +1304,19 @@ class CompleteDocumentsDocument(models.Model):
             ("active", "=", False),
             ("trashed_date", "!=", False),
             ("trashed_date", "<", cutoff),
+            ("id", "not in", self._get_no_unlink_hierarchy_domain_ids()),
         ]
+
+    @api.model
+    def _get_no_unlink_hierarchy_domain_ids(self):
+        protected = self.sudo().with_context(active_test=False).search(
+            self._get_no_unlink_domain()
+        )
+        if not protected:
+            return []
+        return self.sudo().with_context(active_test=False).search(
+            [("id", "parent_of", protected.ids)]
+        ).ids
 
     @api.model
     def _gc_clear_bin(self):

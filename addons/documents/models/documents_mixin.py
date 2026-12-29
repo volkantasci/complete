@@ -1,7 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 
 class CompleteDocumentsMixin(models.AbstractModel):
@@ -43,10 +43,41 @@ class CompleteDocumentsMixin(models.AbstractModel):
                     {"res_model": rec._name, "res_id": rec.id}
                 )
 
+    def _check_documents_folder_not_bridge_folder(self):
+        """Refuse binding a company bridge folder to a record folder field."""
+        field_name = self._documents_record_folder_field_name
+        if not field_name or field_name not in self._fields:
+            return
+        used_ids = set()
+        companies = (
+            self.env["res.company"].sudo().with_context(active_test=False).search([])
+        )
+        for company in companies:
+            company_fields = self.env["res.company"]._fields
+            for fname in company_fields:
+                field = company_fields[fname]
+                if field.type != "many2one" or field.comodel_name != "documents.document":
+                    continue
+                folder = company[fname]
+                if folder:
+                    used_ids.add(folder.id)
+        for rec in self:
+            folder = rec[field_name]
+            if folder and folder.id in used_ids:
+                raise ValidationError(
+                    _(
+                        "Folder '%(folder)s' is reserved for company documents "
+                        "settings and cannot be bound to '%(record)s'.",
+                        folder=folder.sudo().name,
+                        record=rec.display_name,
+                    )
+                )
+
     @api.model_create_multi
     def create(self, vals_list):
         records = super().create(vals_list)
         if records._documents_record_folder_field_name:
+            records._check_documents_folder_not_bridge_folder()
             records._documents_link_folders()
         return records
 
@@ -57,6 +88,7 @@ class CompleteDocumentsMixin(models.AbstractModel):
             old_folders = {rec.id: rec[field_name].sudo() for rec in self if rec[field_name]}
         res = super().write(vals)
         if field_name and field_name in vals and field_name in self._fields:
+            self._check_documents_folder_not_bridge_folder()
             for rec in self:
                 prev = old_folders.get(rec.id)
                 curr = rec[field_name].sudo()

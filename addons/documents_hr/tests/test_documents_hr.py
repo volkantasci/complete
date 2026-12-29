@@ -103,3 +103,106 @@ class TestHubDocumentsHr(TransactionCase):
             )
         own_act = emp_a.with_user(user_a).action_open_documents()
         self.assertEqual(own_act["context"]["search_default_no_shortcuts"], 1)
+
+    def test_r10_employee_document_count_reachable_folders_and_binding(self):
+        company = self.env.company
+        emp = self.env["hr.employee"].create({"name": "R10 Count Employee"})
+        root = emp.hr_employee_folder_id
+        self.assertTrue(root)
+        # New employee folders carry the employee record binding.
+        self.assertEqual(root.res_model, "hr.employee")
+        self.assertEqual(root.res_id, emp.id)
+
+        readable_sub = self.env["documents.document"].create(
+            {
+                "name": "R10 Readable",
+                "type": "folder",
+                "folder_id": root.id,
+                "access_internal": "view",
+            }
+        )
+        private_sub = self.env["documents.document"].create(
+            {
+                "name": "R10 Private",
+                "type": "folder",
+                "folder_id": readable_sub.id,
+                "access_internal": "none",
+                "access_via_link": "none",
+            }
+        )
+        private_child = self.env["documents.document"].create(
+            {
+                "name": "R10 Private Child",
+                "type": "folder",
+                "folder_id": private_sub.id,
+                "access_internal": "none",
+                "access_via_link": "none",
+            }
+        )
+        for folder in (root, readable_sub, private_sub, private_child):
+            self.env["documents.document"].create(
+                {
+                    "name": f"r10_{folder.id}.txt",
+                    "type": "binary",
+                    "folder_id": folder.id,
+                    "access_internal": "view",
+                    "access_via_link": "none",
+                    "raw": b"r10",
+                }
+            )
+        # An HR user can read the employee folder field and the readable root, but the
+        # private branch is neither counted nor traversed for them.
+        hr_user = self.env["res.users"].create(
+            {
+                "name": "R10 HR Reader",
+                "login": "r10_docs_hr_reader",
+                "email": "r10.hr.reader@example.test",
+                "company_id": company.id,
+                "company_ids": [Command.set([company.id])],
+                "group_ids": [
+                    Command.set(
+                        [
+                            self.env.ref("base.group_user").id,
+                            self.env.ref("hr.group_hr_user").id,
+                        ]
+                    )
+                ],
+            }
+        )
+        root.write({"access_internal": "view"})
+        readable_sub.write({"access_internal": "view"})
+        hr_counts = emp.with_user(hr_user)._get_document_counts()
+        self.assertEqual(hr_counts[emp.id], 2)
+        # A Documents Administrator with HR access sees and counts every folder in the
+        # sub-tree, including the private branch.
+        manager = self.env["res.users"].create(
+            {
+                "name": "R10 Docs Manager",
+                "login": "r10_docs_manager",
+                "email": "r10.manager@example.test",
+                "company_id": company.id,
+                "company_ids": [Command.set([company.id])],
+                "group_ids": [
+                    Command.set(
+                        [
+                            self.env.ref("base.group_user").id,
+                            self.env.ref("hr.group_hr_user").id,
+                            self.env.ref("documents.group_documents_manager").id,
+                        ]
+                    )
+                ],
+            }
+        )
+        self.assertEqual(emp.with_user(manager)._get_document_counts()[emp.id], 4)
+        # A regular internal user who cannot read the employee folder field gets no count.
+        other = self.env["res.users"].create(
+            {
+                "name": "R10 Other",
+                "login": "r10_docs_other",
+                "email": "r10.other@example.test",
+                "company_id": company.id,
+                "company_ids": [Command.set([company.id])],
+                "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+            }
+        )
+        self.assertEqual(emp.with_user(other)._get_document_counts()[emp.id], 0)

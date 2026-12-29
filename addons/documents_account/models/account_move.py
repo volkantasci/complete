@@ -221,7 +221,13 @@ class HubAccountAttachment(models.Model):
         if raw_pdf:
             return raw_pdf
         if len(self) == 1 and _is_xml_attachment(self):
-            embedded = extract_embedded_pdf_bytes(self.sudo().raw)
+            att_sudo = self.sudo()
+            embedded = extract_embedded_pdf_bytes(
+                self.env,
+                raw_payload=att_sudo.raw,
+                fname=att_sudo.name or "",
+                mimetype=att_sudo.mimetype or "",
+            )
             if embedded:
                 return embedded
         return raw_pdf

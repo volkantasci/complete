@@ -8,6 +8,9 @@
     "license": "AGPL-3",
     "author": "Complete contributors",
     "depends": ["documents_project", "sale_project"],
+    "demo": [
+        "demo/documents_project_sale_demo.xml",
+    ],
     "installable": True,
     "application": False,
     "auto_install": True,

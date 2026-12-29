@@ -5,6 +5,7 @@ Auto-installed bridge linking **Documents - Project** (`documents_project`) and 
 ## Capabilities
 
 - Deep-clones the project template's Documents folder subtree when sales order lines instantiate a new project from `project_template_id`, and assigns the sales order customer (`partner_id`) onto the provisioned project folder.
+- Ships demo data whose sale order is confirmed through the Community `_action_confirm_demo` helper so the template folder clone is exercised without sending emails.
 
 ## Screenshots
 

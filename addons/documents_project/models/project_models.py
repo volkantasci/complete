@@ -271,9 +271,16 @@ class HubProject(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         projects = super().create(vals_list)
-        if not self.env.context.get("no_create_folder"):
+        if not self.env.context.get("no_create_folder") and not self._disable_folder_creation():
             projects._create_missing_folders()
         return projects
+
+    @api.model
+    def _disable_folder_creation(self) -> bool:
+        """Return whether project documents folder creation is disabled by setting."""
+        return self.env["ir.config_parameter"].sudo().get_bool(
+            "documents_project.disable_folder_creation", False
+        )
 
     def write(self, vals):
         if self.env.context.get("skip_project_folder_write"):
@@ -316,13 +323,16 @@ class HubProject(models.Model):
 
     def copy(self, default=None):
         src_list = list(self)
+        allow_copy = not self.env.context.get("no_create_folder")
         copies = super(HubProject, self.with_context(no_create_folder=True)).copy(default=default)
         root_default = self.env.ref(
             "documents_project.document_project_folder", raise_if_not_found=False
         )
         for src, dup in zip(src_list, copies, strict=True):
             src_folder = src.sudo().documents_folder_id
-            if src_folder and not dup.sudo().documents_folder_id:
+            if not allow_copy or not src_folder:
+                continue
+            if not dup.sudo().documents_folder_id:
                 parent = (
                     dup.company_id.documents_project_folder_id
                     if dup.company_id and dup.company_id.documents_project_folder_id
@@ -332,8 +342,6 @@ class HubProject(models.Model):
                 dup.sudo().with_context(skip_project_folder_write=True).write(
                     {"documents_folder_id": cloned.id}
                 )
-            elif not dup.sudo().documents_folder_id:
-                dup._create_missing_folders()
         return copies
 
     @api.ondelete(at_uninstall=False)

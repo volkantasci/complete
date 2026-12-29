@@ -205,3 +205,99 @@ class TestDocumentsProject(TransactionCase):
         self.env["project.project"]._create_missing_folders()
         second_legacy.invalidate_recordset(["documents_folder_id"])
         self.assertEqual(second_legacy.documents_folder_id.folder_id, expected_parent)
+
+    def test_r13_folder_creation_setting_lifecycle_and_entry_points(self):
+        from lxml import etree
+
+        # System parameter disables folder creation on project create.
+        params = self.env["ir.config_parameter"].sudo()
+        params.set_bool("documents_project.disable_folder_creation", True)
+        try:
+            disabled_project = self.env["project.project"].create(
+                {"name": "R13 Disabled Folder"}
+            )
+            self.assertFalse(disabled_project.documents_folder_id)
+        finally:
+            params.set_bool("documents_project.disable_folder_creation", False)
+        # With the parameter unset and no suppression context a folder is created and
+        # bound to the project record.
+        project = self.env["project.project"].create({"name": "R13 Bound Folder"})
+        folder = project.documents_folder_id
+        self.assertTrue(folder)
+        self.assertEqual(folder.res_model, "project.project")
+        self.assertEqual(folder.res_id, project.id)
+        # Clearing the folder and updating the project does not recreate it.
+        project.write({"documents_folder_id": False})
+        project.write({"name": "R13 Bound Folder Renamed"})
+        project.invalidate_recordset(["documents_folder_id"])
+        self.assertFalse(project.documents_folder_id)
+        # Context suppression skips folder creation on create and copy.
+        suppressed = (
+            self.env["project.project"]
+            .with_context(no_create_folder=True)
+            .create({"name": "R13 Suppressed Folder"})
+        )
+        self.assertFalse(suppressed.documents_folder_id)
+        source = self.env["project.project"].create({"name": "R13 Copy Source"})
+        self.assertTrue(source.documents_folder_id)
+        suppressed_copy = source.with_context(no_create_folder=True).copy(
+            {"name": "R13 Suppressed Copy"}
+        )
+        self.assertFalse(suppressed_copy.documents_folder_id)
+        copied = source.copy({"name": "R13 Copy"})
+        self.assertTrue(copied.documents_folder_id)
+        self.assertNotEqual(copied.documents_folder_id, source.documents_folder_id)
+        self.assertEqual(copied.documents_folder_id.res_model, "project.project")
+        self.assertEqual(copied.documents_folder_id.res_id, copied.id)
+        # A copy of a project without a folder does not get one either.
+        no_folder_copy = suppressed.copy({"name": "R13 Copy Without Folder"})
+        self.assertFalse(no_folder_copy.documents_folder_id)
+        # Embedded documents actions restrict their records to projects with a folder.
+        for xmlid in (
+            "documents_project.project_embedded_action_documents",
+            "documents_project.project_embedded_action_documents_dashboard",
+        ):
+            action = self.env.ref(xmlid)
+            self.assertIn(("documents_folder_id", "!=", False), action.domain and [
+                tuple(part) if isinstance(part, (list, tuple)) else part
+                for part in eval(action.domain)
+            ])
+        # Form and card views hide the Documents entry when there is no folder or no
+        # permission; the smart button also requires documents.
+        form_view = self.env["project.project"].get_view(
+            self.env.ref("project.edit_project").id, "form"
+        )
+        form_arch = etree.fromstring(form_view["arch"])
+        button = form_arch.xpath("//button[@name='action_open_documents']")[0]
+        invisible = button.get("invisible")
+        self.assertIn("not documents_folder_id", invisible)
+        self.assertIn("documents_folder_user_permission == 'none'", invisible)
+        self.assertIn("document_count == 0", invisible)
+        card_view = self.env["project.project"].get_view(
+            self.env.ref("project.view_project_card").id, "kanban"
+        )
+        self.assertIn("documents_folder_id.raw_value", card_view["arch"])
+        # Attachment add-to-documents destination is the project folder when present,
+        # otherwise the user's My Drive fallback.
+        att = self.env["ir.attachment"].create(
+            {
+                "name": "r13_plan.pdf",
+                "raw": PLAN_PDF,
+                "mimetype": "application/pdf",
+                "res_model": "project.project",
+                "res_id": source.id,
+            }
+        )
+        self.assertEqual(
+            att.get_documents_operation_add_destination(), source.documents_folder_id.id
+        )
+        no_folder_att = self.env["ir.attachment"].create(
+            {
+                "name": "r13_plan_no_folder.pdf",
+                "raw": PLAN_PDF,
+                "mimetype": "application/pdf",
+                "res_model": "project.project",
+                "res_id": suppressed.id,
+            }
+        )
+        self.assertEqual(no_folder_att.get_documents_operation_add_destination(), "MY")

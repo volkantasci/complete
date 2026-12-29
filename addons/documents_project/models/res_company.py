@@ -50,3 +50,8 @@ class HubProjectConfigSettings(models.TransientModel):
         readonly=False,
         string="Default Project Folder",
     )
+    documents_project_disable_folder_creation = of.Boolean(
+        string="Disable Project Folder Creation",
+        config_parameter="documents_project.disable_folder_creation",
+        help="When set, creating projects does not create their documents folders.",
+    )

@@ -19,6 +19,10 @@
                             <label string="Folder" for="documents_project_folder_id" class="col-lg-3 o_light_label"/>
                             <field name="documents_project_folder_id" required="1"/>
                         </div>
+                        <div class="row mt8">
+                            <label string="Disable Folder Creation" for="documents_project_disable_folder_creation" class="col-lg-3 o_light_label"/>
+                            <field name="documents_project_disable_folder_creation"/>
+                        </div>
                     </div>
                 </setting>
             </xpath>

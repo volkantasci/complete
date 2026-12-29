@@ -14,6 +14,7 @@ export class DocumentsPreviewViewer extends Component {
         doc: t.object(),
         rightPanelOpen: t.boolean(),
         pinnedActions: t.array(),
+        isInternalUser: t.boolean().optional(),
         hasPrev: t.boolean(),
         hasNext: t.boolean(),
         onClose: t.function(),
