@@ -1,0 +1,2093 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:54+0000\n"
+"PO-Revision-Date: 2026-12-29 16:30+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "(x"
+msgstr "(x"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+msgid ", or"
+msgstr ", veya"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Actions & Print"
+msgstr "Aksiyonlar ve Yazdır"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Active location switched to %(loc)s."
+msgstr "Etkin konum %(loc)s olarak değiştirildi."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Add Product"
+msgstr "Ürün Ekle"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Add Unplanned Products"
+msgstr "Planlanmamış Ürünler Ekle"
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_put_in_pack__mandatory
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_scan_dest_location__mandatory
+msgid "After each product"
+msgstr "Her üründen sonra"
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_put_in_pack__optional
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_scan_dest_location__optional
+msgid "After group of products"
+msgstr "Ürün grubundan sonra"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__barcode_allow_extra_product
+msgid "Allow extra products"
+msgstr "Fazladan ürüne izin ver"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__barcode_validation_full
+msgid "Allow full picking validation"
+msgstr "Tam toplama doğrulamasına izin ver"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Alternative:"
+msgstr "Alternatif:"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Apply"
+msgstr "Uygula"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Apply Now"
+msgstr "Şimdi Uygula"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_cancel_barcode_operation_form
+msgid ""
+"Are you sure you want to cancel this warehouse operation? This action cannot"
+" be undone."
+msgstr ""
+"Bu depo operasyonunu iptal etmek istediğinizden emin misiniz? Bu işlem geri alınamaz."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/controllers/main.py:0
+msgid "Ask an inventory administrator to set up an internal operation type."
+msgstr "Bir dahili operasyon türü ayarlaması için bir stok yöneticisinden isteyin."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Available:"
+msgstr "Kullanılabilir:"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Back"
+msgstr "Geri"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Backorder"
+msgstr "Ön Teslimat"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_backorder_confirmation
+msgid "Backorder Confirmation"
+msgstr "Ön Teslimat Onayı"
+
+#. module: stock_barcode
+#: model:ir.actions.client,name:stock_barcode.stock_barcode_action_main_menu
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__product_barcode
+#: model:ir.module.module,shortdesc:base.module_stock_barcode
+#: model:ir.ui.menu,name:stock_barcode.stock_barcode_menu
+#: model:res.groups.privilege,name:stock_barcode.privilege_complete_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_picking_batch_form_barcode_stat_button
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_picking_form_barcode_stat_button
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_picking_type_form_barcode
+msgid "Barcode"
+msgstr "Barkod"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_picking_type_form_barcode
+msgid "Barcode App"
+msgstr "Barkod Uygulaması"
+
+#. module: stock_barcode
+#: model:ir.actions.client,name:stock_barcode.stock_barcode_picking_batch_client_action
+msgid "Barcode Batch Transfer Scanner"
+msgstr "Barkod Toplu Transfer Tarayıcısı"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_res_config_settings__barcode_nomenclature_id
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Barcode Nomenclature"
+msgstr "Barkod Kural Seti"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_location__barcode_img
+msgid "Barcode Preview"
+msgstr "Barkod Önizleme"
+
+#. module: stock_barcode
+#: model:ir.ui.menu,name:stock_barcode.menu_stock_barcode_logs
+msgid "Barcode Scan Logs"
+msgstr "Barkod Tarama Günlükleri"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Barcode Scanner"
+msgstr "Barkod Tarayıcı"
+
+#. module: stock_barcode
+#: model:ir.actions.client,name:stock_barcode.stock_barcode_picking_client_action
+msgid "Barcode Transfer Scanner"
+msgstr "Barkod Transfer Tarayıcısı"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Barcode..."
+msgstr "Barkod..."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Batch Receipts"
+msgstr "Toplu Teslimatlar"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_picking_batch
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__batch_id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__batch_name
+msgid "Batch Transfer"
+msgstr "Toplu Transfer"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Camera or manual barcode entry"
+msgstr "Kamera veya manuel barkod girişi"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_cancel_barcode_operation_form
+msgid "Cancel Batch Transfer"
+msgstr "Toplu Transferi İptal Et"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_cancel_barcode_operation_form
+msgid "Cancel Transfer"
+msgstr "Transferi İptal Et"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_picking_type_form_barcode
+msgid "Card Color"
+msgstr "Kart Rengi"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Choose a product before saving the line."
+msgstr "Satırı kaydetmeden önce bir ürün seçin."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Choose a product..."
+msgstr "Bir ürün seçin..."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__restrict_put_in_pack
+msgid "Choose when operators pack picked lines into a package."
+msgstr ""
+"Operatörlerin toplanan satırları ne zaman bir pakete paketleyeceğini seçin."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__restrict_scan_dest_location
+msgid "Choose when operators scan a destination location for picked items."
+msgstr ""
+"Operatörlerin toplanan öğeler için ne zaman bir hedef konumu tarayacağını seçin."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Clear counted status"
+msgstr "Sayılan durumu temizle"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__dummy_id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_quant__dummy_id
+msgid "Client Reference"
+msgstr "Müşteri Referansı"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_res_config_settings__barcode_rfid_batch_time
+msgid ""
+"Collection window in milliseconds for grouping rapid mobile reader reads."
+msgstr ""
+"Hızlı mobil okuyucu okumalarını gruplamak için milisaniye cinsinden toplama penceresi."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__group_lines_by_product
+msgid ""
+"Combine identical product lines at the same location during batch "
+"operations."
+msgstr "Toplu işlemler sırasında aynı konumdaki aynı ürün satırlarını birleştir."
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__complete_barcode_scan_log__matched_kind__command
+msgid "Command"
+msgstr "Komut"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Command %(cmd)s triggered."
+msgstr "%(cmd)s komutu tetiklendi."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__product_category_name
+msgid "Complete Name"
+msgstr "Tam Ad"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Configure Product Barcodes"
+msgstr "Ürün Barkodlarını Yapılandır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Confirm Inventory Adjustment"
+msgstr "Stok Düzeltmesini Onayla"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Confirm Scrap"
+msgstr "Hurdayı Onayla"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_barcode_cancel_operation
+msgid "Confirm cancellation of a warehouse barcode operation"
+msgstr "Bir depo barkod operasyonunun iptalini onayla"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/controllers/main.py:0
+msgid "Contact %(name)s currently has no pending transfers."
+msgstr "%(name)s kontağının bekleyen transferi yok."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__restrict_scan_tracking_number
+msgid ""
+"Control whether operators must scan tracking numbers for tracked products."
+msgstr ""
+"Operatörlerin izlenen ürünler için izleme numaralarını taraması gerekip gerekmediğini kontrol edin."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Count Entire Locations"
+msgstr "Tüm Konumları Say"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Count Inventory"
+msgstr "Stok Sayımı"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_quant__has_count_requested
+msgid "Count Requested"
+msgstr "İstenen Sayım"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Create Backorder"
+msgstr "Ön Teslimat Oluştur"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid ""
+"Create a backorder if the remaining quantities will be shipped later, or "
+"skip backorder to close the transfer as-is."
+msgstr ""
+"Kalan miktarlar daha sonra sevk edilecekse bir ön teslimat oluşturun veya transferi olduğu gibi kapatmak için ön teslimatı atlayın."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__create_uid
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__create_date
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__barcode_default_snln_generation
+msgid "Default Tracking Generation"
+msgstr "Varsayılan İzleme Oluşturma"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid ""
+"Delay window in milliseconds used to group consecutive reader scans before "
+"syncing."
+msgstr ""
+"Eşzamanlamadan önce ardışık okuyucu taramalarını gruplamak için milisaniye cinsinden gecikme penceresi."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Delete line"
+msgstr "Satırı sil"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__outermost_result_package_id
+msgid "Destination Container Package"
+msgstr "Hedef Konteyner Paketi"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__restrict_scan_dest_location
+msgid "Destination Location"
+msgstr "Hedef Konum"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Destination Package"
+msgstr "Hedef Paket"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__location_processed
+msgid "Destination Scanned"
+msgstr "Hedef Tarandı"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_cancel_barcode_operation_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Discard buffered tracked scan"
+msgstr "Tamponlanmış izlenen taramayı at"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Dismiss"
+msgstr "Yoksay"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Dismiss note"
+msgstr "Notu yoksay"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking__display_batch_button
+msgid "Display Batch Button"
+msgstr "Toplu Düğmeyi Göster"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_product_product__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_res_partner__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_backorder_confirmation__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_location__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_package__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_package_type__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_batch__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_quant__display_name
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__qty_done
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Done / To Do"
+msgstr "Yapıldı / Yapılacak"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Download printable"
+msgstr "Yazdırılabilir İndir"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Edit line"
+msgstr "Satırı düzenle"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Empty barcode scanned."
+msgstr "Boş barkod tarandı."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Enter a starting lot or serial number."
+msgstr "Başlangıç lot veya seri numarası girin."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+msgid "Enter barcode..."
+msgstr "Barkod girin..."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Enter or scan a barcode manually"
+msgstr "Bir barkodu elle girin veya tarayın"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Enter or scan lot / serial number..."
+msgstr "Lot / seri numarası girin veya tarayın..."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__matched_kind
+msgid "Entity Type"
+msgstr "Varlık Türü"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Every processed product must be placed in a package first."
+msgstr "İşlenen her ürün önce bir pakete yerleştirilmelidir."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+msgid "Filter transfers by scanning a"
+msgstr "Transferleri tarayarak filtreleyin: bir"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_picking_type_form_barcode
+msgid "Final Validation"
+msgstr "Son Doğrulama"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__barcode_validation_after_dest_location
+msgid "Force a destination for all products"
+msgstr "Tüm ürünler için bir hedef zorla"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__barcode_validation_all_product_packed
+msgid "Force all products to be packed"
+msgstr "Tüm ürünleri paketlemeye zorla"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__formatted_product_barcode
+msgid "Formatted Barcode"
+msgstr "Biçimlendirilmiş Barkod"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Generate"
+msgstr "Oluştur"
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__barcode_default_snln_generation__all
+msgid "Generate All"
+msgstr "Tümünü Oluştur"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Generate Lots / Serial Numbers"
+msgstr "Lot / Seri Numaraları Oluştur"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Generate lots or serial numbers"
+msgstr "Lot veya seri numaraları oluştur"
+
+#. module: stock_barcode
+#: model:res.groups,comment:stock_barcode.group_barcode_user
+msgid "Grants access to the fullscreen warehouse barcode interface."
+msgstr "Tam ekran depo barkod arayüzüne erişim sağlar."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__group_lines_by_product
+msgid "Group batch lines"
+msgstr "Toplu satırları grupla"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_product_product__has_image
+msgid "Has Image"
+msgstr "Görseli Var"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Hide Barcode Sheets Notice"
+msgstr "Barkod Sayfaları Bildirimini Gizle"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__hide_lot
+msgid "Hide Lot"
+msgstr "Lotu Gizle"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__hide_lot_name
+msgid "Hide Lot Name"
+msgstr "Lot Adını Gizle"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Home Menu"
+msgstr "Ana Menü"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__id
+#: model:ir.model.fields,field_description:stock_barcode.field_product_product__id
+#: model:ir.model.fields,field_description:stock_barcode.field_res_config_settings__id
+#: model:ir.model.fields,field_description:stock_barcode.field_res_partner__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_backorder_confirmation__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_location__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_lot__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_package__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_package_type__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_batch__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_quant__id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_warehouse__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__image_1920
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_quant__image_1920
+msgid "Image"
+msgstr "Görsel"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Incomplete Transfer"
+msgstr "Eksik Transfer"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Install Barcode App"
+msgstr "Barkod Uygulamasını Yükle"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__instructions_preview
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_picking_type_form_barcode
+msgid "Instructions Preview"
+msgstr "Talimat Önizlemesi"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__product_reference_code
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_quant__product_reference_code
+msgid "Internal Reference"
+msgstr "Dahili Referans"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid ""
+"Internal transfers with a mandatory source location scan cannot use grouped "
+"destination scanning. Pick either 'After each product' or 'No'."
+msgstr ""
+"Zorunlu kaynak konum taraması olan dahili transferler gruplanmış hedef taramayı kullanamaz. 'Her üründen sonra' veya 'Hayır' seçeneklerinden birini seçin."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_move_line__product_barcode
+msgid "International Article Number used for product identification."
+msgstr "Ürün tanımlaması için kullanılan Uluslararası Ürün Numarası."
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__complete_barcode_scan_log__matched_kind__inventory
+msgid "Inventory Count"
+msgstr "Stok Sayımı"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_location
+msgid "Inventory Location"
+msgstr "Stok Konumu"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Inventory Reason"
+msgstr "Stok Nedeni"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__is_barcode_picking_type
+msgid "Is Barcode Picking Type"
+msgstr "Barkod Toplama Türü Mü"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Items packed into %(pkg)s."
+msgstr "Öğeler %(pkg)s paketine yerleştirildi."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__write_uid
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__write_date
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__location_id
+#: model:ir.model.fields.selection,name:stock_barcode.selection__complete_barcode_scan_log__matched_kind__location
+msgid "Location"
+msgstr "Konum"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Location selected: %(loc)s"
+msgstr "Konum seçildi: %(loc)s"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Log out"
+msgstr "Çıkış"
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__complete_barcode_scan_log__matched_kind__lot
+msgid "Lot / Serial"
+msgstr "Lot / Seri"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Lot assigned: %(lot)s"
+msgstr "Lot atandı: %(lot)s"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Lot assigned: %(lot)s."
+msgstr "Lot atandı: %(lot)s."
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_lot
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__restrict_scan_tracking_number
+msgid "Lot/Serial"
+msgstr "Lot/Seri"
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_scan_source_location__mandatory
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_scan_tracking_number__mandatory
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_picking_type_form_barcode
+msgid "Mandatory Scan"
+msgstr "Zorunlu Tarama"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Mark counted as zero"
+msgstr "Sayılan olarak sıfır işaretle"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_res_config_settings__barcode_max_time_between_keys_in_ms
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Max time between each key"
+msgstr "Her tuş arasındaki maksimum süre"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/res_config_settings.py:0
+msgid "Max time between each key must be positive."
+msgstr "Her tuş arasındaki maksimum süre pozitif olmalıdır."
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Maximum interval in milliseconds between scanner keystrokes."
+msgstr "Tarayıcı tuş vuruşları arasındaki milisaniye cinsinden maksimum aralık."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_res_config_settings__barcode_separator_regex
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Multiscan Separator"
+msgstr "Çoklu Tarama Ayırıcısı"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_res_config_settings__stock_barcode_mute_sound_notifications
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Mute Barcode application sounds"
+msgstr "Barkod uygulaması seslerini sessize al"
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_put_in_pack__no
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_scan_dest_location__no
+#: model:res.groups.privilege,placeholder:stock_barcode.privilege_complete_barcode
+msgid "No"
+msgstr "Hayır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "No Backorder"
+msgstr "Ön Teslimat Yok"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_move_line.py:0
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/models/stock_quant.py:0
+msgid "No Barcode"
+msgstr "Barkod Yok"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "No due inventory counts found."
+msgstr "Vadesi gelen stok sayımı bulunamadı."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "No lines in this transfer yet. Scan a product or tap Add Product."
+msgstr "Bu transferde henüz satır yok. Bir ürün tarayın veya Ürün Ekle'ye dokunun."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "No matching transfer"
+msgstr "Eşleşen transfer yok"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "No open transfer matched '%(code)s'. Try scanning a %(kinds)s barcode."
+msgstr ""
+"'(%(code)s)' ile eşleşen açık transfer yok. %(kinds)s barkodu taramayı deneyin."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "No scrap location is configured for this company."
+msgstr "Bu firma için hurda konumu yapılandırılmamış."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/controllers/main.py:0
+msgid "No transfer or product matches barcode '%(code)s'."
+msgstr "'(%(code)s)' barkoduyla eşleşen transfer veya ürün yok."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/controllers/main.py:0
+msgid "No transfer, product, or storage location matches barcode '%(code)s'."
+msgstr "'(%(code)s)' barkoduyla eşleşen transfer, ürün veya depolama konumu yok."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "No warehouse operation type is available."
+msgstr "Kullanılabilir depo operasyon türü yok."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "No, I'll count them later"
+msgstr "Hayır, sonra sayacağım"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Only completed transfers can be returned."
+msgstr "Yalnızca tamamlanmış transferler iade edilebilir."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_quant.py:0
+msgid "Only storable products can be counted in Physical Inventory."
+msgstr "Fiziki Envanterde yalnızca depolanabilir ürünler sayılabilir."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+#: model:ir.actions.act_window,name:stock_barcode.stock_picking_action_kanban
+#: model:ir.actions.act_window,name:stock_barcode.stock_picking_type_action_kanban
+msgid "Operations"
+msgstr "Operasyonlar"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__user_id
+msgid "Operator"
+msgstr "Operatör"
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_scan_source_location__no
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__restrict_scan_tracking_number__optional
+msgid "Optional Scan"
+msgstr "İsteğe Bağlı Tarama"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_picking_type_form_barcode
+msgid "Options"
+msgstr "Seçenekler"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid ""
+"Other lots or serial numbers of the counted product(s) remain uncounted in "
+"the same location. Mark those uncounted records as missing (zero)?"
+msgstr ""
+"Sayılan ürün(ler)in diğer lot veya seri numaraları aynı konumda sayılmamış olarak kalır. Bu sayılmamış kayıtları eksik (sıfır) olarak işaretlensin mi?"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Owner"
+msgstr "Sahip"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Pack items into a destination package when ready"
+msgstr "Hazır olduğunda öğeleri bir hedef pakete paketle"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid ""
+"Pack the scanned items into a package before scanning the next one. Scan a "
+"destination package or press Put In Pack."
+msgstr ""
+"Tarama sırasındaki öğeleri bir sonrakini taramadan önce bir pakete paketleyin. Bir hedef paket tarayın veya Pakete Koy'a basın."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model:ir.model,name:stock_barcode.model_stock_package
+#: model:ir.model.fields.selection,name:stock_barcode.selection__complete_barcode_scan_log__matched_kind__package
+msgid "Package"
+msgstr "Paket"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Package scanned: %(pkg)s"
+msgstr "Paket tarandı: %(pkg)s"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Package scanned: %(pkg)s."
+msgstr "Paket tarandı: %(pkg)s."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__packaging_uom_id
+msgid "Packaging"
+msgstr "Paketleme"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__packaging_uom_qty
+msgid "Packaging Quantity"
+msgstr "Paketleme Miktarı"
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_move_line__packaging_uom_id
+msgid "Packaging unit from sale or purchase orders"
+msgstr "Satış veya satın alma siparişlerinden paketleme birimi"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__parent_location_id
+msgid "Parent Location"
+msgstr "Üst Konum"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__parent_location_dest_id
+msgid "Parent Location Dest"
+msgstr "Üst Konum Hedefi"
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_res_config_settings__barcode_separator_regex
+msgid "Pattern splitting a composite scan payload into sequential barcodes."
+msgstr "Birleşik bir tarama yükünü sıralı barkodlara ayıran desen."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__barcode_allow_extra_product
+msgid ""
+"Permit operators to add unreserved products while scanning a planned "
+"transfer."
+msgstr ""
+"Operatörlerin planlanmış bir transferi tararken ayırtılmamış ürün eklemesine izin ver."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__barcode_validation_full
+msgid ""
+"Permit validating a transfer even before individual items have been scanned."
+msgstr "Öğeler tek tek taranmadan önce bir transferin doğrulanmasına izin ver."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model:ir.actions.client,name:stock_barcode.stock_barcode_inventory_client_action
+msgid "Physical Inventory"
+msgstr "Fiziki Envanter"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_picking_type
+msgid "Picking Type"
+msgstr "Toplama Türü"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Print Batch Transfer"
+msgstr "Toplu Transferi Yazdır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Print Delivery Slip"
+msgstr "Teslimat Fişini Yazdır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Print Inventory"
+msgstr "Stok Sayımını Yazdır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Print Labels"
+msgstr "Etiketleri Yazdır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Print Packages"
+msgstr "Paketleri Yazdır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Print Picking Operations"
+msgstr "Toplama Operasyonlarını Yazdır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Print Product Labels"
+msgstr "Ürün Etiketlerini Yazdır"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Print barcode commands and operation types"
+msgstr "Barkod komutlarını ve operasyon türlerini yazdır"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Print barcode demo sheet"
+msgstr "Barkod demo sayfasını yazdır"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Print storage locations"
+msgstr "Depolama konumlarını yazdır"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Processing"
+msgstr "İşleniyor"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__product_id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__restrict_scan_product
+#: model:ir.model.fields.selection,name:stock_barcode.selection__complete_barcode_scan_log__matched_kind__product
+msgid "Product"
+msgstr "Ürün"
+
+#. module: stock_barcode
+#: model:ir.actions.act_window,name:stock_barcode.product_action_barcodes
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_product_barcodes_list
+msgid "Product Barcodes"
+msgstr "Ürün Barkodları"
+
+#. module: stock_barcode
+#: model:ir.actions.act_window,name:stock_barcode.stock_quant_action_locate
+msgid "Product Locations"
+msgstr "Ürün Konumları"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Hareketleri (Stok Hareket Satırı)"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_product_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__lot_properties
+msgid "Properties"
+msgstr "Özellikler"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Put In Pack"
+msgstr "Pakete Koy"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__restrict_put_in_pack
+msgid "Put in Pack"
+msgstr "Pakete Koy"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_quant
+msgid "Quant"
+msgstr "Miktar"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__quantity_delta
+msgid "Quantity Delta"
+msgstr "Miktar Farkı"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_move_line__product_stock_quant_ids
+msgid "Quantity in Stock"
+msgstr "Stoktaki Miktar"
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_move_line__packaging_uom_qty
+msgid "Quantity in the packaging unit"
+msgstr "Paketleme birimindeki miktar"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Quantity per lot"
+msgstr "Lot başına miktar"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_res_config_settings__barcode_rfid_batch_time
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "RFID Timer"
+msgstr "RFID Zamanlayıcısı"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/res_config_settings.py:0
+msgid "RFID Timer must be positive."
+msgstr "RFID Zamanlayıcısı pozitif olmalıdır."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__picking_name
+msgid "Reference"
+msgstr "Referans"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid ""
+"Regular expression that splits a single combined scan into separate barcode "
+"steps."
+msgstr "Tek bir birleşik taramayı ayrı barkod adımlarına bölen düzenli ifade."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid ""
+"Remove this printable sheet shortcut from the Barcode landing screen "
+"permanently? You can still print barcode sheets anytime from Inventory "
+"Settings."
+msgstr ""
+"Bu yazdırılabilir sayfa kısayolunu Barkod giriş ekranından kalıcı olarak kaldırılsın mı? Barkod sayfalarını yine de Stok Ayarları'ndan istediğiniz zaman yazdırabilirsiniz."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Remove unrequested zero line"
+msgstr "İstenmeyen sıfır satırını kaldır"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Repeat for additional tracked quantities"
+msgstr "Ek izlenen miktarlar için tekrarlayın"
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__barcode_validation_all_product_packed
+msgid ""
+"Require every processed line to belong to a destination package before "
+"validation."
+msgstr ""
+"İşlenen her satırın doğrulamadan önce bir hedef pakete ait olmasını zorunlu kıl."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__barcode_validation_after_dest_location
+msgid ""
+"Require every processed line to receive a scanned destination before "
+"validation."
+msgstr ""
+"İşlenen her satırın doğrulamadan önce taranmış bir hedef almasını zorunlu kıl."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__restrict_scan_product
+msgid ""
+"Require scanning a product barcode before editing or incrementing its line."
+msgstr ""
+"Bir satırı düzenlemeden veya artırmadan önce ürün barkodu taranmasını zorunlu kıl."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__restrict_scan_source_location
+msgid ""
+"Require scanning a source location before lines in that location can be "
+"picked."
+msgstr ""
+"Satırların toplanabilmesi için önce kaynak konumun taranmasını zorunlu kıl."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__message
+msgid "Result"
+msgstr "Sonuç"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Return Products"
+msgstr "Ürünleri İade Et"
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_stock_picking_type__show_reserved_sns
+msgid "Reveal pre-reserved tracking numbers on lines prior to scanning."
+msgstr "Taramadan önce satırlardaki önceden ayırtılmış izleme numaralarını göster."
+
+#. module: stock_barcode
+#: model:ir.actions.act_window,name:stock_barcode.action_complete_barcode_scan_log
+msgid "Scan Audit Log"
+msgstr "Tarama Denetim Günlüğü"
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.view_complete_barcode_scan_log_list
+msgid "Scan Logs"
+msgstr "Tarama Günlükleri"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/controllers/main.py:0
+msgid "Scan a barcode to continue."
+msgstr "Devam etmek için bir barkod tarayın."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Scan a destination location for every processed item first."
+msgstr "Önce işlenen her öğe için bir hedef konum tarayın."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Scan a destination package or tap Put In Pack"
+msgstr "Bir hedef paket tarayın veya Pakete Koy'a dokunun"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Scan a lot or serial number for tracked items"
+msgstr "İzlenen öğeler için bir lot veya seri numarası tarayın"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Scan a product"
+msgstr "Bir ürün tarayın"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Scan a valid barcode to filter transfers."
+msgstr "Transferleri filtrelemek için geçerli bir barkod tarayın."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+msgid "Scan an"
+msgstr "Bir"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Scan an existing package to move its contents"
+msgstr "İçeriğini taşımak için mevcut bir paketi tarayın"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Scan another source location"
+msgstr "Başka bir kaynak konum tarayın"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Scan at least one product before validating this transfer."
+msgstr "Bu transferi doğrulamadan önce en az bir ürün tarayın."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Scan or confirm at least one unpacked item before packing."
+msgstr "Paketlemeden önce en az bir paketlenmemiş öğeyi tarayın veya onaylayın."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+msgid "Scan or enter barcode"
+msgstr "Barkodu tarayın veya girin"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Scan or tap"
+msgstr "Tarayın veya dokunun"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Scan the destination location"
+msgstr "Hedef konumu tarayın"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Scan the source location"
+msgstr "Kaynak konumu tarayın"
+
+#. module: stock_barcode
+#: model:ir.module.module,summary:base.module_stock_barcode
+msgid ""
+"Scan-first warehouse interface for transfers, packages, and physical "
+"inventory"
+msgstr ""
+"Transferler, paketler ve fiziki envanter için tarama öncelikli depo arayüzü"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Scanned %(prod)s"
+msgstr "%(prod)s tarandı"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Scanned %(prod)s (+%(qty)g)."
+msgstr "%(prod)s tarandı (+%(qty)g)."
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__scan_date
+msgid "Scanned On"
+msgstr "Taranma Zamanı"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Scrap"
+msgstr "Hurda"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Scrap Product"
+msgstr "Hurda Ürün"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Search product name, reference, or barcode..."
+msgstr "Ürün adı, referansı veya barkodu ara..."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "See Allocation"
+msgstr "Tahsisata Bak"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Select a product and a positive quantity to scrap."
+msgstr "Hurdaya atmak için bir ürün ve pozitif bir miktar seçin."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Select a valid tracked line."
+msgstr "Geçerli bir izlenen satır seçin."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Serial/Lot Number"
+msgstr "Seri/Lot Numarası"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_res_config_settings__show_barcode_nomenclature
+msgid "Show Barcode Nomenclature"
+msgstr "Barkod Kural Setini Göster"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__show_barcode_validation
+msgid "Show Barcode Validation"
+msgstr "Barkod Doğrulamasını Göster"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__show_reserved_sns
+msgid "Show reserved lots/SN"
+msgstr "Ayrılmış lotları/SN'leri göster"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Sign"
+msgstr "İmzala"
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_res_config_settings__stock_barcode_mute_sound_notifications
+msgid ""
+"Silence success, notice, and error chimes inside the Barcode interface."
+msgstr "Barkod arayüzünde başarı, bildirim ve hata zillerini sessize al."
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__stock_picking_type__barcode_default_snln_generation__only_one
+msgid "Single Lot/Serial"
+msgstr "Tek Lot/Seri"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_picking_type__restrict_scan_source_location
+msgid "Source Location"
+msgstr "Kaynak Konum"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Source Package"
+msgstr "Kaynak Paket"
+
+#. module: stock_barcode
+#: model:ir.model.fields,field_description:stock_barcode.field_res_config_settings__stock_barcode_demo_active
+msgid "Stock Barcode Demo Active"
+msgstr "Stok Barkod Demosu Etkin"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_move
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_package_type
+msgid "Stock package type"
+msgstr "Stok paket türü"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Tap an internal stock location below to pick from it"
+msgstr "Toplamak için aşağıdaki dahili stok konumuna dokunun"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid ""
+"The scanned product(s) are not reserved on this transfer. Choose which items"
+" to add:"
+msgstr "Taranan ürün(ler) bu transferde ayırtılmamış. Eklenecek öğeleri seçin:"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_quant.py:0
+msgid "There are no counted lines to apply."
+msgstr "Uygulanacak sayılmış satır yok."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "This product is not planned for this transfer."
+msgstr "Bu ürün bu transfer için planlanmamış."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "This transfer has been cancelled."
+msgstr "Bu transfer iptal edildi."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "This transfer is already closed."
+msgstr "Bu transfer zaten kapatıldı."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "This transfer is already completed."
+msgstr "Bu transfer zaten tamamlandı."
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_picking
+#: model:ir.model.fields,field_description:stock_barcode.field_complete_barcode_scan_log__picking_id
+#: model:ir.model.fields,field_description:stock_barcode.field_stock_barcode_cancel_operation__picking_id
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Transfer not found."
+msgstr "Transfer bulunamadı."
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Transfer validated via command barcode."
+msgstr "Transfer komut barkoduyla doğrulandı."
+
+#. module: stock_barcode
+#: model_terms:ir.ui.view,arch_db:stock_barcode.res_config_settings_view_form_barcode
+msgid "Turn off audio feedback during warehouse scanning."
+msgstr "Depo taraması sırasında sesli geri bildirimi kapatın."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Type or scan barcode..."
+msgstr "Barkod yazın veya tarayın..."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Uncounted Tracked Stock"
+msgstr "Sayılmamış İzlenen Stok"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Units"
+msgstr "Adet"
+
+#. module: stock_barcode
+#: model:ir.model.fields.selection,name:stock_barcode.selection__complete_barcode_scan_log__matched_kind__unknown
+msgid "Unrecognized"
+msgstr "Tanınmadı"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Unrecognized barcode: %(code)s"
+msgstr "Tanınmayan barkod: %(code)s"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+msgid "Unrecognized barcode: %(code)s."
+msgstr "Tanınmayan barkod: %(code)s."
+
+#. module: stock_barcode
+#: model:ir.model.fields,help:stock_barcode.field_res_config_settings__barcode_max_time_between_keys_in_ms
+msgid "Upper limit in milliseconds between consecutive scanner keystrokes."
+msgstr "Ardışık tarayıcı tuş vuruşları arasındaki milisaniye cinsinden üst sınır."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Use a"
+msgstr "Bir"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "Use an"
+msgstr "Bir"
+
+#. module: stock_barcode
+#: model:res.groups,name:stock_barcode.group_barcode_user
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "Validate the completed transfer"
+msgstr "Tamamlanan transferi doğrula"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "View product image"
+msgstr "Ürün görselini görüntüle"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Wait a Review"
+msgstr "İncelemeyi Bekle"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_stock_warehouse
+msgid "Warehouse"
+msgstr "Depo"
+
+#. module: stock_barcode
+#: model:ir.model,name:stock_barcode.model_complete_barcode_scan_log
+msgid "Warehouse Barcode Scan Audit Log"
+msgstr "Depo Barkod Tarama Denetim Günlüğü"
+
+#. module: stock_barcode
+#: model:ir.module.module,description:base.module_stock_barcode
+msgid ""
+"Warehouse Barcode Scanner\n"
+"=========================\n"
+"\n"
+"AGPL-3.0-only Warehouse Barcode application for Odoo 20 Community. Supports HID keyboard\n"
+"barcode scanners and touch controls for receipts, deliveries, internal transfers,\n"
+"multi-barcode product matching, lot/serial/package/location scans, command barcodes\n"
+"(``O-CMD.VALIDATE``, ``O-CMD.PACK``), inventory counts, and scan audit logging.\n"
+"\n"
+"## Capabilities (Wave R1 barcode delta)\n"
+"\n"
+"- **Serialised saves (R27):** line edits, line creation, deletion, put-in-pack, validation and\n"
+"  inventory saves run one at a time through a single save queue, so quick scans cannot interleave\n"
+"  and overwrite a newer line list with an older one. Action results are checked for a type before\n"
+"  they are treated as an action, and a line split from a reserved source location keeps its\n"
+"  reserved lot and location.\n"
+"- **Receipt batch suggestion (R28/R29):** when a receipt uses reservations and the scanned product\n"
+"  has no line with remaining demand (a new product, or a scan beyond the reserved remainder), a\n"
+"  same-partner-side waiting receipt that expects the product opens the **Batch Receipts** dialog.\n"
+"  Choosing **Batch Receipts** joins that receipt to a batch (creating one when needed), splits the\n"
+"  other receipt's move line to keep its reservation for the remainder, sets the scanned quantity\n"
+"  on the split line and opens the batch session with the line selected. Choosing **Add Product**\n"
+"  adds a faulty selected extra line whose quantity increments on another scan; deleting it makes\n"
+"  the next scan show the dialog again. A receipt of another contact is never offered.\n"
+"- **Package data under tracking (R30):** loading a picking with package tracking also loads the\n"
+"  source packages and result packages of its lines, their parent packages and the destination\n"
+"  packages of destination packages (plus usable packages as before).\n"
+"- **Barcode users count inventory (R31/R34):** users holding the Barcode privilege join the\n"
+"  inventory-user groups used for count choices and assignment, and new count lines and due-quant\n"
+"  lookups use the current date in the user's time zone (falling back to the browser's local zone).\n"
+"- **Generate Lots dialog (R33):** compact dialog with side-by-side **Only One** / **All** mode\n"
+"  radios, fixed-width label/input rows, lot/serial wording that follows the product tracking and\n"
+"  mode, quantity received / number of serial numbers and quantity per lot fields, unit labels only\n"
+"  when Units of Measure is enabled, and the product's next serial read with the\n"
+"  `complete_next_serial` context flag.\n"
+"- **Scrap source location (R35):** the barcode scrap form uses the transfer's destination location\n"
+"  for a done transfer and its source location otherwise; a batch uses its first picking's source\n"
+"  when not done and the selected line's picking destination (else the reference picking's\n"
+"  destination) when done. A batch without pickings, and a draft batch, never offer Scrap.\n"
+"- **Validation refresh (R36):** validating a draft transfer refreshes the barcode data before\n"
+"  closing and only closes on done, so same-product moves merged during validation are not\n"
+"  post-processed after deletion.\n"
+"- **Put-in-pack guard (R38/R39):** with mandatory put-in-pack, scanning a product, source location\n"
+"  or destination location while the selected line has a done quantity and no result package shows\n"
+"  the package prompt; a selected line without a done quantity does not block scanning. Packing an\n"
+"  empty or tracked-unlot line does not crash and returns to the barcode menu when the sheet closes.\n"
+"- **Destination scan feedback (R37):** an accepted destination location scan plays the success\n"
+"  sound and stops the scan routine.\n"
+"- **Barcode list pager (R40/R45):** the fullscreen barcode list control panel keeps its standard\n"
+"  pager (`1-3 / 3`, `1-12 / 12`) on desktop and mobile.\n"
+"- **Batch cancel (R41):** the barcode cancel dialog cancels the batch when the operation runs on a\n"
+"  batch and the single transfer otherwise, without requiring the Batch Transfers group; the\n"
+"  Barcode User also receives access to `stock.picking.batch`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Complete's Odoo 20 Community / Barcode UI (`1600x900` desktop light/dark,\n"
+"`390x844` mobile, single-warehouse demo database) under `docs/assets/stock_barcode/`.\n"
+"\n"
+"Baseline captures:\n"
+"\n"
+"![Barcode Home (Dark)](../../docs/assets/stock_barcode/01-barcode-home-dark.png)\n"
+"\n"
+"![Barcode Home (Mobile)](../../docs/assets/stock_barcode/01-barcode-home.mobile.png)\n"
+"\n"
+"![Barcode Home](../../docs/assets/stock_barcode/01-barcode-home.png)\n"
+"\n"
+"![Operations](../../docs/assets/stock_barcode/02-operations.png)\n"
+"\n"
+"![Picking Scanner (Mobile)](../../docs/assets/stock_barcode/03-picking-scanner.mobile.png)\n"
+"\n"
+"![Picking Scanner](../../docs/assets/stock_barcode/03-picking-scanner.png)\n"
+"\n"
+"![Inventory Count](../../docs/assets/stock_barcode/04-inventory-count.png)\n"
+"\n"
+"Wave R1 refreshed states (S5):\n"
+"\n"
+"![Barcode Scanner home](../../docs/assets/stock_barcode/16-barcode-home.png)\n"
+"\n"
+"![Barcode Scanner home on mobile](../../docs/assets/stock_barcode/16-barcode-home.mobile.png)\n"
+"\n"
+"![Barcode Operations with pager and Receipts, Delivery Orders and Manufacturing cards](../../docs/assets/stock_barcode/17-barcode-operations.png)\n"
+"\n"
+"![Barcode Operations on mobile](../../docs/assets/stock_barcode/17-barcode-operations.mobile.png)\n"
+"\n"
+"![Receipts list with pager 1-12 / 12 and To Do / Ready filters](../../docs/assets/stock_barcode/18-barcode-receipts-list.png)\n"
+"\n"
+"![Receipts list on mobile](../../docs/assets/stock_barcode/18-barcode-receipts-list.mobile.png)\n"
+"\n"
+"![Active receipt R1B/IN/0001 with two line cards and Add Product, Validate and Quality Checks footer](../../docs/assets/stock_barcode/19-barcode-receipt-initial.png)\n"
+"\n"
+"![Active receipt on mobile](../../docs/assets/stock_barcode/19-barcode-receipt-initial.mobile.png)\n"
+"\n"
+"![Active receipt in dark mode](../../docs/assets/stock_barcode/20-barcode-receipt-dark.png)\n"
+"\n"
+"![Receipt actions sheet with Print and Operations sections](../../docs/assets/stock_barcode/21-barcode-actions-sheet.png)\n"
+"\n"
+"![Receipt actions sheet on mobile](../../docs/assets/stock_barcode/21-barcode-actions-sheet.mobile.png)\n"
+msgstr ""
+"Depo Barkod Tarayıcısı\n"
+"=========================\n"
+"\n"
+"Odoo 20 Topluluk için AGPL-3.0-only Depo Barkod uygulaması. Teslimatlar, sevkiyatlar, dahili transferler,\n"
+"çoklu barkodlu ürün eşleştirme, lot/seri/paket/konum taramaları, komut barkodları\n"
+"(``O-CMD.VALIDATE``, ``O-CMD.PACK``), stok sayımları ve tarama denetim günlüklemesi için HID klavye\n"
+"barkod tarayıcılarını ve dokunmatik kontrolleri destekler.\n"
+"\n"
+"## Yetenekler (R1 barkod dalgası farkı)\n"
+"\n"
+"- **Serileştirilmiş kaydetmeler (R27):** satır düzenlemeleri, satır oluşturma, silme, pakete koyma, doğrulama ve\n"
+"  stok kaydetmeleri tek bir kaydetme kuyruğu üzerinden tek tek çalışır; böylece hızlı taramalar birbirine karışıp\n"
+"  daha yeni bir satır listesini daha eski bir listeyle ezemez. Eylem sonuçları, bir eylem olarak\n"
+"  işlenmeden önce tür açısından kontrol edilir ve ayrılmış bir kaynak konumdan bölünen bir satır,\n"
+"  ayrılmış lotunu ve konumunu korur.\n"
+"- **Teslimat toplu önerisi (R28/R29):** bir teslimat rezervasyon kullanıyorsa ve taranan ürünün\n"
+"  kalan talebi olan bir satırı yoksa (yeni bir ürün veya ayrılmış kalanın ötesinde bir tarama),\n"
+"  aynı iş ortağı tarafındaki, bu ürünü bekleyen bir teslimat **Toplu Teslimatlar** iletişim kutusunu açar.\n"
+"  **Toplu Teslimatlar**'ı seçmek o teslimatı bir toplu işe katar (gerektiğinde oluşturur), diğer\n"
+"  teslimatın hareket satırını kalan miktar için rezervasyonunu koruyacak şekilde böler, taranan miktarı\n"
+"  bölünen satıra yazar ve toplu iş oturumunu satır seçili olarak açar. **Ürün Ekle**'yi seçmek\n"
+"  hatalı bir seçili ekstra satır ekler; miktarı bir sonraki taramada artar ve silindiğinde\n"
+"  bir sonraki tarama iletişim kutusunu yeniden gösterir. Başka bir kontağa ait teslimat asla önerilmez.\n"
+"- **İzleme altında paket verisi (R30):** paket izlemeli bir toplama yüklemesi, satırlarının\n"
+"  kaynak paketlerini ve sonuç paketlerini, üst paketlerini ve hedef paketlerin hedef\n"
+"  paketlerini de (o zamanki gibi kullanılabilir paketlerle birlikte) yükler.\n"
+"- **Barkod kullanıcıları stok sayar (R31/R34):** Barkod ayrıcalığına sahip kullanıcılar, sayım\n"
+"  seçimleri ve atamaları için kullanılan stok kullanıcısı gruplarına katılır; yeni sayım satırları\n"
+"  ve vadesi gelen miktar aramaları kullanıcının saat dilimindeki geçerli tarihi kullanır\n"
+"  (tarayıcının yerel saat dilimine geri düşerek).\n"
+"- **Lot Oluştur iletişim kutusu (R33):** yan yana **Yalnızca Bir** / **Tümü** mod\n"
+"  radyo düğmeleri, sabit genişlikli etiket/girdi satırları, ürün izlemeye ve moda uyan lot/seri\n"
+"  ifadeleri, alınan miktar / seri numarası sayısı ve lot başına miktar alanları, yalnızca\n"
+"  Ölçü Birimleri etkin olduğunda birim etiketleri ve ürünün sonraki seri numarasını\n"
+"  `complete_next_serial` bağlam bayrağıyla okuma.\n"
+"- **Hurda kaynak konumu (R35):** barkod hurda formu, tamamlanmış bir transfer için\n"
+"  transferin hedef konumunu, aksi durumda kaynak konumunu kullanır; bir toplu iş, tamamlanmadığında\n"
+"  ilk toplamasının kaynağını, tamamlandığında seçili satırın toplamasının hedefini (yoksa\n"
+"  referans toplamanın hedefini) kullanır. Toplaması olmayan bir toplu iş ve taslak bir toplu iş\n"
+"  asla Hurda önermez.\n"
+"- **Doğrulama yenilemesi (R36):** taslak bir transferi doğrulamak, kapatmadan önce barkod verilerini\n"
+"  yeniler ve yalnızca yapıldı durumunda kapanır; böylece doğrulama sırasında birleştirilen aynı ürünlü\n"
+"  hareketler silindikten sonra sonradan işlenmez.\n"
+"- **Pakete koyma koruması (R38/R39):** zorunlu pakete koyma açıkken seçili satırın yapılmış miktarı\n"
+"  olup sonuç paketi yokken bir ürün, kaynak konum veya hedef konum taranması paket istemini gösterir;\n"
+"  yapılmış miktarı olmayan seçili satır taramayı engellemez. Boş veya izlemesiz lotsuz bir satırı paketlemek\n"
+"  çökmez ve sayfa kapandığında barkod menüsüne döner.\n"
+"- **Hedef tarama geri bildirimi (R37):** kabul edilen bir hedef konum taraması başarı sesini çalar\n"
+"  ve tarama yordamını durdurur.\n"
+"- **Barkod listesi sayfalayıcısı (R40/R45):** tam ekran barkod listesi kontrol paneli, masaüstünde\n"
+"  ve mobilde standart sayfalayıcısını (`1-3 / 3`, `1-12 / 12`) korur.\n"
+"- **Toplu iptal (R41):** barkod iptal iletişim kutusu, işlem bir toplu iş üzerinde çalıştığında toplu işi,\n"
+"  aksi durumda tek transferi iptal eder ve Toplu Transferler grubunu gerektirmez; Barkod Kullanıcısı ayrıca\n"
+"  `stock.picking.batch` erişimini alır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Complete'in Odoo 20 Topluluk / Barkod arayüzünde (`1600x900` masaüstü açık/koyu,\n"
+"`390x844` mobil, tek depolu demo veritabanı) `docs/assets/stock_barcode/` altında yakalandı.\n"
+"\n"
+"Temel görüntüler:\n"
+"\n"
+"![Barkod Ana Ekranı (Koyu)](../../docs/assets/stock_barcode/01-barcode-home-dark.png)\n"
+"\n"
+"![Barkod Ana Ekranı (Mobil)](../../docs/assets/stock_barcode/01-barcode-home.mobile.png)\n"
+"\n"
+"![Barkod Ana Ekranı](../../docs/assets/stock_barcode/01-barcode-home.png)\n"
+"\n"
+"![Operasyonlar](../../docs/assets/stock_barcode/02-operations.png)\n"
+"\n"
+"![Toplama Tarayıcısı (Mobil)](../../docs/assets/stock_barcode/03-picking-scanner.mobile.png)\n"
+"\n"
+"![Toplama Tarayıcısı](../../docs/assets/stock_barcode/03-picking-scanner.png)\n"
+"\n"
+"![Stok Sayımı](../../docs/assets/stock_barcode/04-inventory-count.png)\n"
+"\n"
+"R1 dalgası yenilenmiş durumlar (S5):\n"
+"\n"
+"![Barkod Tarayıcı ana ekranı](../../docs/assets/stock_barcode/16-barcode-home.png)\n"
+"\n"
+"![Mobilde Barkod Tarayıcı ana ekranı](../../docs/assets/stock_barcode/16-barcode-home.mobile.png)\n"
+"\n"
+"![Sayfalayıcılı ve Teslimatlar, Sevkiyat Emirleri ile Üretim kartlı Barkod Operasyonları](../../docs/assets/stock_barcode/17-barcode-operations.png)\n"
+"\n"
+"![Mobilde Barkod Operasyonları](../../docs/assets/stock_barcode/17-barcode-operations.mobile.png)\n"
+"\n"
+"![1-12 / 12 sayfalayıcılı ve Yapılacak / Hazır filtreli Teslimatlar listesi](../../docs/assets/stock_barcode/18-barcode-receipts-list.png)\n"
+"\n"
+"![Mobilde Teslimatlar listesi](../../docs/assets/stock_barcode/18-barcode-receipts-list.mobile.png)\n"
+"\n"
+"![İki satır kartlı, Ürün Ekle, Doğrula ve Kalite Kontrolleri altbilgili etkin R1B/IN/0001 teslimatı](../../docs/assets/stock_barcode/19-barcode-receipt-initial.png)\n"
+"\n"
+"![Mobilde etkin teslimat](../../docs/assets/stock_barcode/19-barcode-receipt-initial.mobile.png)\n"
+"\n"
+"![Koyu modda etkin teslimat](../../docs/assets/stock_barcode/20-barcode-receipt-dark.png)\n"
+"\n"
+"![Yazdır ve Operasyonlar bölümlü teslimat eylem sayfası](../../docs/assets/stock_barcode/21-barcode-actions-sheet.png)\n"
+"\n"
+"![Mobilde teslimat eylem sayfası](../../docs/assets/stock_barcode/21-barcode-actions-sheet.mobile.png)\n"
+""
+
+#. module: stock_barcode
+#: model:res.groups.privilege,description:stock_barcode.privilege_complete_barcode
+msgid "Warehouse scanner access privilege"
+msgstr "Depo tarayıcı erişim ayrıcalığı"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "Yes"
+msgstr "Evet"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "barcode to browse their open shipments"
+msgstr "barkod, açık sevkiyatlarına göz atmaları için"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "barcode to create a new transfer"
+msgstr "barkod, yeni bir transfer oluşturmak için"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "barcode to inspect matching records"
+msgstr "barkod, eşleşen kayıtları incelemek için"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "barcode to start an internal move"
+msgstr "barkod, dahili bir hareket başlatmak için"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "barcode to view stock locations"
+msgstr "barkod, stok konumlarını görüntülemek için"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "barcodes"
+msgstr "barkodlar"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "command sheets"
+msgstr "komut sayfaları"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "contact"
+msgstr "kontak"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "e.g. SN0001"
+msgstr "örn. SN0001"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid ""
+"is expected on another waiting receipt. Batch those receipts together, or "
+"add it as an extra line on this receipt."
+msgstr ""
+"başka bir bekleyen teslimatta bekleniyor. Bu teslimatları birlikte toplayın veya bu teslimata ekstra satır olarak ekleyin."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "location"
+msgstr "konum"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+msgid "lot"
+msgstr "lot"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "operation type"
+msgstr "operasyon türü"
+
+#. module: stock_barcode
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking_type.py:0
+msgid "optional"
+msgstr "isteğe bağlı"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "or"
+msgstr "veya"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+msgid "or a"
+msgstr "veya bir"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+msgid "order"
+msgstr "sipariş"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "package"
+msgstr "paket"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "packaging"
+msgstr "paketleme"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "product"
+msgstr "ürün"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "reference to open it directly"
+msgstr "doğrudan açmak için referans"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "sample barcodes"
+msgstr "örnek barkodlar"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+msgid "to filter your records"
+msgstr "kayıtlarınızı filtrelemek için"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "to test warehouse scanning."
+msgstr "depo taramasını test etmek için."
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "tracking number"
+msgstr "izleme numarası"
+
+#. module: stock_barcode
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode/models/stock_picking.py:0
+#: code:addons/stock_barcode/static/src/xml/barcode_kanban.xml:0
+#: code:addons/stock_barcode/static/src/xml/main_menu.xml:0
+msgid "transfer"
+msgstr "transfer"
+
+#. module: stock_barcode
+#. odoo-javascript
+#: code:addons/stock_barcode/static/src/xml/barcode_client_action.xml:0
+msgid "x"
+msgstr "x"

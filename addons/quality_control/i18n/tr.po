@@ -1,0 +1,998 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:54+0000\n"
+"PO-Revision-Date: 2026-12-29 16:30+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: quality_control
+#: model:ir.module.module,description:base.module_quality_control
+msgid ""
+"# Quality (`quality_control`)\n"
+"\n"
+"Standalone clean-room Quality Control application for Complete on Odoo 20.0.\n"
+"Provides Quality Overview team dashboards, Control Points with Welford AVG/STD\n"
+"statistical process control, automatic stock transfer check generation and\n"
+"validation gating, multi-step inspection wizards with failure quarantine, and\n"
+"four-stage Quality Alerts.\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- **Control points and checks:** Control-point forms load the point's `sequence` as a hidden field (the visible layout is unchanged), while the control-points list keeps the drag-handle Sequence column and its ordering.\n"
+"- **Multi-check wizard:** The wizard walks the checks in deterministic sequence order (control-point sequence, then creation order), opens on the given current check or the first one, and moves to the next in that order after a pass or fail; launching from a check starts on that check.\n"
+"- **Per-transfer checks:** `_get_quality_checks_to_do` evaluates each transfer's own checks; a batch transfer collects its pickings' pending checks one transfer at a time, so a check of another transfer never runs against the current transfer's checkable products.\n"
+"- **Check generation:** Confirming moves groups them by transfer and excludes scrap moves (scrap flag or a scrap/inventory location end); scrap moves never generate checks.\n"
+"- **Quality worksheet report:** The `quality_control.report_quality_check` report reads the checks with the current user's rights, so a user without check access (a portal user) gets the standard access error; once read access exists, the checks and their related worksheet data are resolved with elevated access and the baseline content renders.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/quality_control/`. The Wave R1 S3 captures (10–12) come from the delivered Complete UI:\n"
+"\n"
+"![Control Points List (Wave R1)](../../docs/assets/quality_control/10-quality-points-list.png)\n"
+"\n"
+"![Control Points List, Mobile (Wave R1)](../../docs/assets/quality_control/10-quality-points-list.mobile.png)\n"
+"\n"
+"![Control Point Form (Wave R1)](../../docs/assets/quality_control/11-quality-point-form.png)\n"
+"\n"
+"![Quality Checks List (Wave R1)](../../docs/assets/quality_control/12-quality-checks-list.png)\n"
+"\n"
+"![Quality Checks List, Mobile (Wave R1)](../../docs/assets/quality_control/12-quality-checks-list.mobile.png)\n"
+"\n"
+"![Quality Overview](../../docs/assets/quality_control/01-quality-overview.png)\n"
+"\n"
+"![Control Point Form](../../docs/assets/quality_control/02-control-point-form.png)\n"
+"\n"
+"![Quality Checks List](../../docs/assets/quality_control/03-quality-checks-list.png)\n"
+"\n"
+"![Quality Check Form](../../docs/assets/quality_control/04-quality-check-form.png)\n"
+"\n"
+"![Quality Alerts Kanban (Dark)](../../docs/assets/quality_control/05-quality-alerts-kanban-dark.png)\n"
+"\n"
+"![Quality Alerts Kanban (Mobile)](../../docs/assets/quality_control/05-quality-alerts-kanban.mobile.png)\n"
+"\n"
+"![Quality Alerts Kanban](../../docs/assets/quality_control/05-quality-alerts-kanban.png)\n"
+msgstr ""
+"# Kalite (`quality_control`)\n"
+"\n"
+"Odoo 20.0 üzerinde Complete için bağımsız temiz oda Kalite Kontrol uygulaması.\n"
+"Kalite Genel Bakış ekip panoları, Welford AVG/STD istatistiksel süreç kontrolüne sahip\n"
+"Kontrol Noktaları, otomatik stok transferi kontrol oluşturma ve doğrulama kapılaması,\n"
+"başarısızlık karantinalı çok adımlı denetim sihirbazları ve dört aşamalı Kalite Uyarıları sunar.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- **Kontrol noktaları ve kontroller:** Kontrol noktası formları noktanın `sequence` değerini gizli bir alan olarak yükler (görünür düzen değişmez); kontrol noktaları listesi ise sürükleme tutamaçlı Sıra sütununu ve sıralamasını korur.\n"
+"- **Çoklu kontrol sihirbazı:** Sihirbaz kontrolleri belirlenimci sıra düzeninde (kontrol noktası sırası, ardından oluşturma sırası) gezinir, verilen geçerli kontrolde veya ilkinde açılır ve geçti ya da başarısız sonrasında bu sıradaki sonrakine ilerler; bir kontrolden başlatmak o kontrolde başlar.\n"
+"- **Transfer başına kontroller:** `_get_quality_checks_to_do` her transferin kendi kontrollerini değerlendirir; bir toplu transfer, toplamalarının bekleyen kontrollerini transfer başına toplar; böylece başka bir transferin kontrolü asla geçerli transferin kontrol edilebilir ürünlerine karşı çalışmaz.\n"
+"- **Kontrol oluşturma:** Hareketleri onaylamak onları transfer başına gruplar ve hurda hareketlerini hariç tutar (hurda bayrağı veya hurda/stok konumu ucu); hurda hareketleri asla kontrol oluşturmaz.\n"
+"- **Kalite çalışma sayfası raporu:** `quality_control.report_quality_check` raporu kontrolleri geçerli kullanıcının yetkileriyle okur; dolayısıyla kontrol erişimi olmayan bir kullanıcı (portal kullanıcısı) standart erişim hatasını alır; okuma erişimi olduğunda kontroller ve ilgili çalışma sayfası verileri yükseltilmiş erişimle çözülür ve temel içerik oluşturulur.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"`docs/assets/quality_control/` altında Odoo 20 Topluluk (`1600x900` masaüstü açık/koyu, `390x844` mobil) üzerinde yakalandı. R1 S3 dalgası görüntüleri (10–12) teslim edilen Complete arayüzünden gelir:\n"
+"\n"
+"![Kontrol Noktaları Listesi (R1 dalgası)](../../docs/assets/quality_control/10-quality-points-list.png)\n"
+"\n"
+"![Kontrol Noktaları Listesi, Mobil (R1 dalgası)](../../docs/assets/quality_control/10-quality-points-list.mobile.png)\n"
+"\n"
+"![Kontrol Noktası Formu (R1 dalgası)](../../docs/assets/quality_control/11-quality-point-form.png)\n"
+"\n"
+"![Kalite Kontrolleri Listesi (R1 dalgası)](../../docs/assets/quality_control/12-quality-checks-list.png)\n"
+"\n"
+"![Kalite Kontrolleri Listesi, Mobil (R1 dalgası)](../../docs/assets/quality_control/12-quality-checks-list.mobile.png)\n"
+"\n"
+"![Kalite Genel Bakış](../../docs/assets/quality_control/01-quality-overview.png)\n"
+"\n"
+"![Kontrol Noktası Formu](../../docs/assets/quality_control/02-control-point-form.png)\n"
+"\n"
+"![Kalite Kontrolleri Listesi](../../docs/assets/quality_control/03-quality-checks-list.png)\n"
+"\n"
+"![Kalite Kontrolü Formu](../../docs/assets/quality_control/04-quality-check-form.png)\n"
+"\n"
+"![Kalite Uyarıları Kanbanı (Koyu)](../../docs/assets/quality_control/05-quality-alerts-kanban-dark.png)\n"
+"\n"
+"![Kalite Uyarıları Kanbanı (Mobil)](../../docs/assets/quality_control/05-quality-alerts-kanban.mobile.png)\n"
+"\n"
+"![Kalite Uyarıları Kanbanı](../../docs/assets/quality_control/05-quality-alerts-kanban.png)\n"
+""
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.stock_picking_view_form_quality
+msgid ""
+"<span class=\"o_stat_text text-success\" invisible=\"quality_check_todo or quality_check_fail\">Quality Checks</span>\n"
+"                        <span class=\"o_stat_text text-danger\" invisible=\"not quality_check_fail\">Quality Checks</span>\n"
+"                        <span class=\"o_stat_text\" invisible=\"not quality_check_todo or quality_check_fail\">Quality Checks</span>"
+msgstr ""
+"<span class=\"o_stat_text text-success\" invisible=\"quality_check_todo or quality_check_fail\">Kalite Kontrolleri</span>\n"
+"                        <span class=\"o_stat_text text-danger\" invisible=\"not quality_check_fail\">Kalite Kontrolleri</span>\n"
+"                        <span class=\"o_stat_text\" invisible=\"not quality_check_todo or quality_check_fail\">Kalite Kontrolleri</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+msgid "<span class=\"o_stat_text\">Quality Check</span>"
+msgstr "<span class=\"o_stat_text\">Kalite Kontrolü</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.product_template_view_form_quality
+msgid "<span class=\"o_stat_text\">Quality Checks</span>"
+msgstr "<span class=\"o_stat_text\">Kalite Kontrolleri</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_form
+msgid "<span class=\"o_stat_text\">Spreadsheet</span>"
+msgstr "<span class=\"o_stat_text\">Hesap Tablosu</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "<span class=\"text-muted\">from</span>"
+msgstr "<span class=\"text-muted\">başlangıç</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "<span class=\"text-muted\">to</span>"
+msgstr "<span class=\"text-muted\">bitiş</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid ""
+"<span invisible=\"measure_frequency_type != 'random'\">%</span>\n"
+"                                <span invisible=\"measure_frequency_type != 'periodical'\">Every</span>"
+msgstr ""
+"<span invisible=\"measure_frequency_type != 'random'\">%</span>\n"
+"                                <span invisible=\"measure_frequency_type != 'periodical'\">Her</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_form
+msgid "<span invisible=\"not alias_domain\">@</span>"
+msgstr "<span invisible=\"not alias_domain\">@</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "<span invisible=\"not title\">:</span>"
+msgstr "<span invisible=\"not title\">:</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "<span>AVG:</span>"
+msgstr "<span>AVG:</span>"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "<span>STD:</span>"
+msgstr "<span>STD:</span>"
+
+#. module: quality_control
+#: model:ir.actions.act_window,name:quality_control.quality_alert_stage_action
+#: model:ir.ui.menu,name:quality_control.menu_quality_config_stages
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_stage_view_list
+msgid "Alert Stages"
+msgstr "Uyarı Aşamaları"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_form
+msgid "Alerts"
+msgstr "Uyarılar"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "All categories..."
+msgstr "Tüm kategoriler..."
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "All products..."
+msgstr "Tüm ürünler..."
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/models/stock_picking.py:0
+msgid "Assign a lot or serial number before inspecting or validating: %s."
+msgstr "Denetlemeden veya doğrulamadan önce bir lot veya seri numarası atayın: %s."
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_stock_picking_batch
+msgid "Batch Transfer"
+msgstr "Toplu Transfer"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_on_demand_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_stock_move_line__check_state
+msgid "Check State"
+msgstr "Kontrol Durumu"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_list
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Checked By"
+msgstr "Kontrol Eden"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_list
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+msgid "Checked Date"
+msgstr "Kontrol Tarihi"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__check_ids
+msgid "Checks"
+msgstr "Kontroller"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_kanban
+msgid "Checks In Progress"
+msgstr "İşlemdeki Kontroller"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_list
+msgid "Company"
+msgstr "Firma"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/models/stock_picking.py:0
+msgid "Complete all pending Quality Checks before validating transfer %s."
+msgstr ""
+"Transferi doğrulamadan önce tüm bekleyen Kalite Kontrollerini tamamlayın %s."
+
+#. module: quality_control
+#: model:ir.ui.menu,name:quality_control.menu_quality_config
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_kanban
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_failure_form
+msgid "Confirm Failure"
+msgstr "Başarısızlığı Onayla"
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Control Frequency"
+msgstr "Kontrol Sıklığı"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_on_demand__point_id
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+msgid "Control Point"
+msgstr "Kontrol Noktası"
+
+#. module: quality_control
+#: model:ir.actions.act_window,name:quality_control.quality_point_action
+#: model:ir.model.fields,field_description:quality_control.field_product_product__quality_control_point_qty
+#: model:ir.model.fields,field_description:quality_control.field_product_template__quality_control_point_qty
+#: model:ir.ui.menu,name:quality_control.menu_quality_control_points
+#: model_terms:ir.ui.view,arch_db:quality_control.product_template_view_form_quality
+msgid "Control Points"
+msgstr "Kontrol Noktaları"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Control point title..."
+msgstr "Kontrol noktası başlığı..."
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_failure_form
+msgid "Correct Measure"
+msgstr "Doğru Ölçüm"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+msgid "Corrective Actions"
+msgstr "Düzeltici Aksiyonlar"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_form
+msgid "Create Alert"
+msgstr "Uyarı Oluştur"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/models/stock_picking.py:0
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_on_demand_form
+msgid "Create On-Demand Quality Check"
+msgstr "Talep Üzerine Kalite Kontrolü Oluştur"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_on_demand_form
+msgid "Create Quality Check"
+msgstr "Kalite Kontrolü Oluştur"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_on_demand__create_uid
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_on_demand__create_date
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__current_check_id
+msgid "Current Check"
+msgstr "Geçerli Kontrol"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Describe inspection steps for operators..."
+msgstr "Operatörler için denetim adımlarını açıklayın..."
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+msgid "Describe the quality issue..."
+msgstr "Kalite sorununu açıklayın..."
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+msgid "Detailed issue description..."
+msgstr "Ayrıntılı sorun açıklaması..."
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_product_template__display_name
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_on_demand__display_name
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__display_name
+#: model:ir.model.fields,field_description:quality_control.field_report_quality_control_report_quality_check__display_name
+#: model:ir.model.fields,field_description:quality_control.field_res_partner__display_name
+#: model:ir.model.fields,field_description:quality_control.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:quality_control.field_stock_move__display_name
+#: model:ir.model.fields,field_description:quality_control.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking_batch__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_list
+msgid "Email Alias"
+msgstr "E-Posta Rumuzu"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_form
+msgid "Fail"
+msgstr "Başarısız"
+
+#. module: quality_control
+#: model:ir.model.fields.selection,name:quality_control.selection__stock_move_line__check_state__fail
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+msgid "Failed"
+msgstr "Başarısız"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_product_product__quality_fail_qty
+#: model:ir.model.fields,field_description:quality_control.field_product_template__quality_fail_qty
+msgid "Failed Checks"
+msgstr "Başarısız Kontroller"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking__quality_check_fail
+msgid "Failed Quality Checks"
+msgstr "Başarısız Kalite Kontrolleri"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__qty_failed
+msgid "Failed Quantity"
+msgstr "Başarısız Miktar"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__failure_message
+msgid "Failure Instructions"
+msgstr "Başarısızlık Talimatları"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__failure_location_id
+msgid "Failure Location"
+msgstr "Başarısızlık Konumu"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Guidance shown when a check fails..."
+msgstr "Bir kontrol başarısız olduğunda gösterilecek rehber..."
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_product_template__id
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_on_demand__id
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__id
+#: model:ir.model.fields,field_description:quality_control.field_report_quality_control_report_quality_check__id
+#: model:ir.model.fields,field_description:quality_control.field_res_partner__id
+#: model:ir.model.fields,field_description:quality_control.field_stock_lot__id
+#: model:ir.model.fields,field_description:quality_control.field_stock_move__id
+#: model:ir.model.fields,field_description:quality_control.field_stock_move_line__id
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking__id
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking_batch__id
+msgid "ID"
+msgstr "ID"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+msgid "Immediate containment and corrective steps..."
+msgstr "Anında izolasyon ve düzeltici adımlar..."
+
+#. module: quality_control
+#: model:ir.model.fields.selection,name:quality_control.selection__stock_move_line__check_state__in_progress
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Inspector Notes"
+msgstr "Denetçi Notları"
+
+#. module: quality_control
+#: model:ir.model.fields,help:quality_control.field_quality_check_wizard__additional_note
+msgid "Inspector remarks, deviations observed, or containment details."
+msgstr "Denetçi notları, gözlemlenen sapmalar veya izolasyon ayrıntıları."
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__note
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Instructions"
+msgstr "Talimatlar"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Internal control point rationale..."
+msgstr "Dahili kontrol noktası gerekçesi..."
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__is_last_check
+msgid "Is Last"
+msgstr "Son Mu"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_on_demand__write_uid
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_on_demand__write_date
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__qty_line
+msgid "Line Quantity"
+msgstr "Satır Miktarı"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+msgid "Long-term preventive measures..."
+msgstr "Uzun vadeli önleyici tedbirler..."
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_stock_lot
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_list
+msgid "Lot/Serial"
+msgstr "Lot/Seri"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__lot_name
+msgid "Lot/Serial Name"
+msgstr "Lot/Seri Adı"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Lot/Serial Number"
+msgstr "Lot/Seri Numarası"
+
+#. module: quality_control
+#: model:ir.ui.menu,name:quality_control.menu_quality_lots
+msgid "Lots/Serial Numbers"
+msgstr "Lotlar/Seri Numaraları"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__measure
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_form
+msgid "Measure"
+msgstr "Ölçüm"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Measured Value"
+msgstr "Ölçülen Değer"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/wizard/quality_check_wizard.py:0
+msgid ""
+"Measured value %(val).2f%(unit)s falls outside the allowed range "
+"(%(lo).2f%(unit)s to %(hi).2f%(unit)s)."
+msgstr ""
+"Ölçülen değer %(val).2f%(unit)s, izin verilen (%(lo).2f%(unit)s ila %(hi).2f%(unit)s) aralığının dışında."
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Message If Failure"
+msgstr "Başarısızlık Durumunda İleti"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+msgid "Miscellaneous"
+msgstr "Diğer"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+msgid "My Alerts"
+msgstr "Uyarılarım"
+
+#. module: quality_control
+#: model:ir.model.fields.selection,name:quality_control.selection__stock_move_line__check_state__no_checks
+msgid "No Checks"
+msgstr "Kontrol Yok"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Norm"
+msgstr "Norm"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__additional_note
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Notes"
+msgstr "Notlar"
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_quality_check_on_demand
+msgid "On-Demand Quality Check Wizard"
+msgstr "Talep Üzerine Kalite Kontrolü Sihirbazı"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+msgid "Open"
+msgstr "Açık"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_form
+msgid "Optional inspector notes..."
+msgstr "İsteğe bağlı denetçi notları..."
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_failure_form
+msgid "Optional quarantine location..."
+msgstr "İsteğe bağlı karantina konumu..."
+
+#. module: quality_control
+#: model:ir.ui.menu,name:quality_control.menu_quality_overview
+msgid "Overview"
+msgstr "Genel Bakış"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_form
+msgid "Pass"
+msgstr "Geçti"
+
+#. module: quality_control
+#: model:ir.model.fields.selection,name:quality_control.selection__stock_move_line__check_state__pass
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+msgid "Passed"
+msgstr "Geçti"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_product_product__quality_pass_qty
+#: model:ir.model.fields,field_description:quality_control.field_product_template__quality_pass_qty
+msgid "Passed Checks"
+msgstr "Geçen Kontroller"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking__quality_check_todo
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking_batch__quality_check_todo
+msgid "Pending Quality Checks"
+msgstr "Bekleyen Kalite Kontrolleri"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__picture
+msgid "Picture"
+msgstr "Resim"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+msgid "Preventive Actions"
+msgstr "Önleyici Aksiyonlar"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_form
+msgid "Previous"
+msgstr "Önceki"
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_product_template
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_on_demand__product_id
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__product_id
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_list
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Product"
+msgstr "Ürün"
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Hareketleri (Stok Hareket Satırı)"
+
+#. module: quality_control
+#: model:ir.ui.menu,name:quality_control.menu_quality_product_templates
+#: model:ir.ui.menu,name:quality_control.menu_quality_products
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: quality_control
+#: model:ir.module.module,shortdesc:base.module_quality_control
+#: model:ir.ui.menu,name:quality_control.menu_quality_root
+msgid "Quality"
+msgstr "Kalite"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/models/stock_picking.py:0
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.stock_picking_view_form_quality
+msgid "Quality Alert"
+msgstr "Kalite Uyarısı"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking__quality_alert_count
+msgid "Quality Alert Count"
+msgstr "Kalite Uyarısı Sayısı"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/models/stock_lot.py:0
+#: code:addons/quality_control/models/stock_picking.py:0
+#: model:ir.actions.act_window,name:quality_control.quality_alert_action_check
+#: model:ir.model.fields,field_description:quality_control.field_stock_lot__quality_alert_qty
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking__quality_alert_ids
+#: model:ir.ui.menu,name:quality_control.menu_quality_alerts
+#: model:ir.ui.menu,name:quality_control.menu_quality_report_alerts
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_kanban
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_activity
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_calendar
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_list
+#: model_terms:ir.ui.view,arch_db:quality_control.stock_lot_view_form_quality
+#: model_terms:ir.ui.view,arch_db:quality_control.stock_picking_view_form_quality
+msgid "Quality Alerts"
+msgstr "Kalite Uyarıları"
+
+#. module: quality_control
+#: model:ir.actions.act_window,name:quality_control.quality_alert_action_report
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_graph
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_pivot
+msgid "Quality Alerts Analysis"
+msgstr "Kalite Uyarıları Analizi"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_form
+msgid "Quality Check"
+msgstr "Kalite Kontrolü"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/wizard/quality_check_wizard.py:0
+msgid "Quality Check (%s / %s)"
+msgstr "Kalite Kontrolü (%s / %s)"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_res_partner__quality_check_count
+#: model:ir.model.fields,field_description:quality_control.field_res_users__quality_check_count
+msgid "Quality Check Count"
+msgstr "Kalite Kontrolü Sayısı"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/wizard/quality_check_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_failure_form
+msgid "Quality Check Failed"
+msgstr "Kalite Kontrolü Başarısız"
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_quality_check_wizard
+msgid "Quality Check Inspection Wizard"
+msgstr "Kalite Kontrolü Denetim Sihirbazı"
+
+#. module: quality_control
+#: model:ir.actions.report,name:quality_control.action_report_quality_check
+msgid "Quality Check Worksheet"
+msgstr "Kalite Kontrol Çalışma Sayfası"
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_report_quality_control_report_quality_check
+msgid "Quality Check Worksheet Report"
+msgstr "Kalite Kontrol Çalışma Sayfası Raporu"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/models/product.py:0
+#: code:addons/quality_control/models/stock_lot.py:0
+#: code:addons/quality_control/models/stock_picking.py:0
+#: model:ir.actions.act_window,name:quality_control.quality_check_action_main
+#: model:ir.model.fields,field_description:quality_control.field_stock_lot__quality_check_qty
+#: model:ir.model.fields,field_description:quality_control.field_stock_move_line__quality_check_ids
+#: model:ir.model.fields,field_description:quality_control.field_stock_picking__quality_check_ids
+#: model:ir.ui.menu,name:quality_control.menu_quality_checks
+#: model:ir.ui.menu,name:quality_control.menu_quality_report_checks
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_activity
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_calendar
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_list
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+#: model_terms:ir.ui.view,arch_db:quality_control.stock_lot_view_form_quality
+#: model_terms:ir.ui.view,arch_db:quality_control.stock_picking_view_form_quality
+msgid "Quality Checks"
+msgstr "Kalite Kontrolleri"
+
+#. module: quality_control
+#: model:ir.actions.act_window,name:quality_control.quality_check_action_report
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_graph
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_pivot
+msgid "Quality Checks Analysis"
+msgstr "Kalite Kontrolleri Analizi"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/models/res_partner.py:0
+msgid "Quality Checks — %s"
+msgstr "Kalite Kontrolleri — %s"
+
+#. module: quality_control
+#: model:ir.ui.menu,name:quality_control.menu_quality_control
+msgid "Quality Control"
+msgstr "Kalite Kontrol"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Quality Control Point"
+msgstr "Kalite Kontrol Noktası"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/models/product.py:0
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_list
+msgid "Quality Control Points"
+msgstr "Kalite Kontrol Noktaları"
+
+#. module: quality_control
+#: model:ir.module.module,summary:base.module_quality_control
+msgid "Quality Control Points, Inspections, SPC, and Quality Alerts"
+msgstr "Kalite Kontrol Noktaları, Denetimler, SPC ve Kalite Uyarıları"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Quality Inspection Report:"
+msgstr "Kalite Denetim Raporu:"
+
+#. module: quality_control
+#: model:ir.actions.act_window,name:quality_control.quality_alert_team_action
+msgid "Quality Overview"
+msgstr "Kalite Genel Bakışı"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_res_partner__quality_rate
+#: model:ir.model.fields,field_description:quality_control.field_res_users__quality_rate
+msgid "Quality Rate (%)"
+msgstr "Kalite Oranı (%)"
+
+#. module: quality_control
+#: model:ir.actions.act_window,name:quality_control.quality_tag_action
+#: model:ir.ui.menu,name:quality_control.menu_quality_config_tags
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_tag_view_list
+msgid "Quality Tags"
+msgstr "Kalite Etiketleri"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_form
+msgid "Quality Team"
+msgstr "Kalite Ekibi"
+
+#. module: quality_control
+#: model:ir.actions.act_window,name:quality_control.quality_alert_team_config_action
+#: model:ir.ui.menu,name:quality_control.menu_quality_config_teams
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_list
+msgid "Quality Teams"
+msgstr "Kalite Ekipleri"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_list
+msgid "Reference"
+msgstr "Referans"
+
+#. module: quality_control
+#: model:ir.ui.menu,name:quality_control.menu_quality_reporting
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_search
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+msgid "Root Cause"
+msgstr "Kök Neden"
+
+#. module: quality_control
+#: model:ir.actions.act_window,name:quality_control.quality_reason_action
+#: model:ir.ui.menu,name:quality_control.menu_quality_config_reasons
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_reason_view_list
+msgid "Root Causes"
+msgstr "Kök Nedenler"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_search
+msgid "Search Control Points"
+msgstr "Kontrol Noktaları Ara"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+msgid "Search Quality Alerts"
+msgstr "Kalite Uyarıları Ara"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+msgid "Search Quality Checks"
+msgstr "Kalite Kontrolleri Ara"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+msgid "Solved"
+msgstr "Çözüldü"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+msgid "Stage"
+msgstr "Aşama"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_list
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Status"
+msgstr "Durum"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__position_current_check
+msgid "Step"
+msgstr "Adım"
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_stock_move
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Suppliers"
+msgstr "Tedarikçiler"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_search
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_search
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Team"
+msgstr "Ekip"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_form
+msgid "Team Name"
+msgstr "Ekip Adı"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__test_type
+msgid "Technical Name"
+msgstr "Teknik Ad"
+
+#. module: quality_control
+#. odoo-python
+#: code:addons/quality_control/wizard/quality_check_wizard.py:0
+msgid "This quality inspection did not pass."
+msgstr "Bu kalite denetimi geçmedi."
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__title
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_check_view_list
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Title"
+msgstr "Başlık"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "Tolerance"
+msgstr "Tolerans"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__nb_checks
+msgid "Total Checks"
+msgstr "Toplam Kontrol"
+
+#. module: quality_control
+#: model:ir.model,name:quality_control.model_stock_picking
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_on_demand__picking_id
+#: model_terms:ir.ui.view,arch_db:quality_control.report_quality_check_document
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_search
+msgid "Type"
+msgstr "Tip"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_view_search
+msgid "Unassigned"
+msgstr "Atanmamış"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__norm_unit
+msgid "Unit"
+msgstr "Birim"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.view_quality_check_wizard_form
+msgid "Validate"
+msgstr "Doğrula"
+
+#. module: quality_control
+#: model:ir.model.fields,field_description:quality_control.field_quality_check_wizard__warning_message
+msgid "Warning"
+msgstr "Uyarı"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_form
+msgid "e.g. Incoming Inspection"
+msgstr "örn. Gelen Denetimi"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_point_view_form
+msgid "mm"
+msgstr "mm"
+
+#. module: quality_control
+#: model_terms:ir.ui.view,arch_db:quality_control.quality_alert_team_view_form
+msgid "quality-alerts"
+msgstr "quality-alerts"
