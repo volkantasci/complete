@@ -18,6 +18,29 @@ routes. Coexists cleanly alongside `oca/dms*`.
   `/documents/document/<id>/update_thumbnail` endpoint; failures are best-effort and keep the
   generic file icon.
 
+## Wave R1 delta (batch 043)
+
+- **Duplicate guard:** only internal users see the Duplicate action (workspace selection and
+  preview cards). Copying into a folder where the user is not an editor, or to another owner,
+  raises an access error; a copy without an explicit destination lands in the user's own drive
+  when the source folder is not editable. Copying an unreadable attachment and setting an
+  alias without Documents Manager rights are refused.
+- **Split PDF owner:** splitting another user's PDF keeps the original owner on the new
+  documents while the editor keeps edit permission.
+- **Trash protection hierarchy:** the protected-folder domain also keeps the ancestors of
+  protected folders (accounting journal sync folders); the trash cleanup and removable
+  parent-folder checks use the same hierarchy domain.
+- **Bridge folder constraint:** a record folder field (on models using `documents.mixin`) cannot
+  be bound to a company bridge folder (employee, project, recruitment, product, fleet,
+  approvals or accounting root folders); a validation error is raised.
+- **Write guards:** empty writes are no-ops; writing raw content binds its attachment and
+  clears a dangling record link; activating a document re-links its attachment; the company
+  update runs before request conversions.
+- **Folder move chatter:** moving documents posts one "moved in" / "moved out" message per
+  tracking author on the source and destination folders.
+- **UI affordances:** select-all appears only with records, drag is disabled on mobile and
+  in trash/filtered views, moved counts are reported, and URL cards fill the preview area.
+
 ## Screenshots
 
 Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/documents/`:
