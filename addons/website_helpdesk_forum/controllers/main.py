@@ -111,7 +111,7 @@ class WebsiteForumHelpdesk(HelpdeskCenterController):
             return rows
         slug_fn = request.env["ir.http"]._slug
         qweb = request.env["ir.qweb"]
-        for post in records:
+        for post in records.sudo():
             href = f"/forum/{slug_fn(post.forum_id)}/{slug_fn(post)}"
             author = post.create_uid.partner_id
             rendered = qweb._render(
