@@ -1,0 +1,97 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* analytic_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:28+0000\n"
+"PO-Revision-Date: 2026-12-29 17:45+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: analytic_enterprise
+#: model:ir.module.module,description:base.module_analytic_enterprise
+msgid ""
+"# Analytic Accounting Enterprise (`analytic_enterprise`)\n"
+"\n"
+"Auto-installed clean-room read-only fiscal-year Grid view extension for Analytic Reporting in Complete Accounting.\n"
+"\n"
+"- **Dependencies:** `web_grid`, `analytic`, `account`\n"
+"- **Auto-Install:** Yes (`application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds a read-only **Grid** view (`analytic_line_grid`) to both **Analytic Reporting** (`account.action_analytic_reporting`) and **Analytic Items** (`analytic.account_analytic_line_action_entries`) while preserving each action's default view mode.\n"
+"- Exposes `account.analytic.line.grid_compute_year_range(anchor)` and registers `CompleteAnalyticGridController` / `CompleteAnalyticGridModel` in `web.assets_backend_lazy` so the **Year** range renders monthly columns spanning the company's exact fiscal year (including non-calendar fiscal years) and promotes leading row groupings into collapsible sections.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Analytic Reporting Grid View in Fiscal Year mode](../../docs/assets/analytic_enterprise/22-analytic-grid-year.png)\n"
+"\n"
+"![Analytic Reporting Grid View in Month mode](../../docs/assets/analytic_enterprise/23-analytic-grid-month.png)\n"
+"\n"
+"![Analytic Reporting Grid View in Dark Mode](../../docs/assets/analytic_enterprise/26-dark-analytic-grid.png)\n"
+msgstr ""
+"# Analitik Muhasebe Kurumsal (`analytic_enterprise`)\n"
+"\n"
+"Complete Muhasebe'deki Analitik Raporlama için otomatik yüklenen, temiz oda, salt okunur mali yıl Tablo görünümü uzantısı.\n"
+"\n"
+"- **Bağımlılıklar:** `web_grid`, `analytic`, `account`\n"
+"- **Otomatik Yükleme:** Evet (`application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Her eylem için varsayılan görünüm kiplerini koruyarak hem **Analitik Raporlama** (`account.action_analytic_reporting`) hem de **Analitik Kayıtları** (`analytic.account_analytic_line_action_entries`) için salt okunur bir **Tablo** görünümü (`analytic_line_grid`) ekler.\n"
+"- `account.analytic.line.grid_compute_year_range(anchor)` yöntemini sunar ve `CompleteAnalyticGridController` / `CompleteAnalyticGridModel` sınıflarını `web.assets_backend_lazy` içine kaydeder; böylece **Yıl** aralığı firmanın tam mali yılını (takvim dışı mali yıllar dahil) kapsayan aylık sütunlar gösterir ve baştaki satır gruplamalarını katlanabilir bölümlere dönüştürür.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Mali Yıl kipinde Analitik Raporlama Tablo Görünümü](../../docs/assets/analytic_enterprise/22-analytic-grid-year.png)\n"
+"\n"
+"![Ay kipinde Analitik Raporlama Tablo Görünümü](../../docs/assets/analytic_enterprise/23-analytic-grid-month.png)\n"
+"\n"
+"![Koyu Modda Analitik Raporlama Tablo Görünümü](../../docs/assets/analytic_enterprise/26-dark-analytic-grid.png)\n"
+
+#. module: analytic_enterprise
+#: model:ir.module.module,shortdesc:base.module_analytic_enterprise
+msgid "Analytic Accounting Enterprise"
+msgstr "Analitik Muhasebe Kurumsal"
+
+#. module: analytic_enterprise
+#: model:ir.model,name:analytic_enterprise.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "Analitik Satır"
+
+#. module: analytic_enterprise
+#: model_terms:ir.ui.view,arch_db:analytic_enterprise.account_analytic_line_report_view_grid
+msgid "Analytic Reporting"
+msgstr "Analitik Raporlama"
+
+#. module: analytic_enterprise
+#: model:ir.model.fields,field_description:analytic_enterprise.field_account_analytic_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: analytic_enterprise
+#: model:ir.model.fields,field_description:analytic_enterprise.field_account_analytic_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: analytic_enterprise
+#: model_terms:ir.ui.view,arch_db:analytic_enterprise.account_analytic_line_report_view_grid
+msgid "Month"
+msgstr "Ay"
+
+#. module: analytic_enterprise
+#: model_terms:ir.ui.view,arch_db:analytic_enterprise.account_analytic_line_report_view_grid
+msgid "Year"
+msgstr "Yıl"
