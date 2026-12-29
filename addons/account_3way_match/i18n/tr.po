@@ -1,0 +1,169 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_3way_match
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_3way_match
+#: model:ir.module.module,description:base.module_account_3way_match
+msgid ""
+"# Vendor Bill: Release to Pay (`account_3way_match`)\n"
+"\n"
+"Clean-room three-way matching engine comparing Purchase Orders, Receipts, and Vendor Bills in Complete Accounting and Purchase.\n"
+"\n"
+"- **Dependencies:** `purchase`\n"
+"- **Auto-Install:** No (`application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Computes line-level `can_be_paid` and bill-level `release_to_pay` (`Yes`, `No`, `Exception`) across both **On received quantities** and **On ordered quantities** purchase control policies, using currency-converted unit price comparisons and `Product Unit` decimal precision.\n"
+"- Supports manual **Should Be Paid** overrides with automatic **Force Status** toggling (while keeping paid moves, non-bill moves, and empty bills cleanly at `No`).\n"
+"- Extends Vendor Bill search filters (**Bills to Validate**, **Bills to Pay**, **Bills in Exception**) without affecting Customer Invoices, and integrates natively with Odoo 20's `SQL` / `Query` Purchase Journal dashboard metrics.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Purchase Settings 3-way matching toggle](../../docs/assets/account_3way_match/08-3way-purchase-settings.png)\n"
+"\n"
+"![Vendor Bill Other Info showing Should Be Paid Yes](../../docs/assets/account_3way_match/09-3way-bill-yes.png)\n"
+"\n"
+"![Vendor Bill Other Info with inline Force Status override](../../docs/assets/account_3way_match/10-3way-bill-forced-override.png)\n"
+"\n"
+"![Vendor Bills search dropdown filters](../../docs/assets/account_3way_match/11-3way-bills-list-filters.png)\n"
+"\n"
+"![Vendor Bill Other Info on Mobile](../../docs/assets/account_3way_match/29-mobile-3way-bill.png)\n"
+""
+msgstr ""
+"# Satıcı Faturası: Ödemeye Serbest Bırak (`account_3way_match`)\n"
+"\n"
+"Complete Muhasebe ve Satınalma içinde Satınalma Siparişlerini, Teslimleri ve Satıcı Faturalarını karşılaştıran temiz oda üçlü eşleştirme motoru.\n"
+"\n"
+"- **Bağımlılıklar:** `purchase`\n"
+"- **Otomatik Kurulum:** Hayır (`application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Her iki **Teslim alınan miktarlar** ve **Sipariş edilen miktarlar** satınalma kontrol ilkeleri genelinde satır düzeyi `can_be_paid` ve fatura düzeyi `release_to_pay` (`Evet`, `Hayır`, `İstisna`) değerlerini, para birimi dönüştürülmüş birim fiyat karşılaştırmaları ve `Ürün Birimi` ondalık hassasiyetiyle hesaplar.\n"
+"- Otomatik **Durumu Zorla** değiştirmeyle el ile **Ödenmeli** geçersiz kılmalarını destekler (ödenmiş hareketleri, fatura olmayan hareketleri ve boş faturaları temiz şekilde `Hayır` olarak tutarken).\n"
+"- Müşteri Faturalarını etkilemeden Satıcı Faturası arama filtrelerini (**Onaylanacak Faturalar**, **Ödenecek Faturalar**, **İstisnadaki Faturalar**) genişletir ve Odoo 20'nin `SQL` / `Query` Satınalma Yevmiyesi gösterge paneli ölçümleriyle doğal olarak bütünleşir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Satınalma Ayarları üçlü eşleştirme anahtarı](../../docs/assets/account_3way_match/08-3way-purchase-settings.png)\n"
+"\n"
+"![Ödenmeli Evet gösteren Satıcı Faturası Diğer Bilgiler](../../docs/assets/account_3way_match/09-3way-bill-yes.png)\n"
+"\n"
+"![Satır içi Durumu Zorla geçersiz kılmalı Satıcı Faturası Diğer Bilgiler](../../docs/assets/account_3way_match/10-3way-bill-forced-override.png)\n"
+"\n"
+"![Satıcı Faturaları arama açılır filtreleri](../../docs/assets/account_3way_match/11-3way-bills-list-filters.png)\n"
+"\n"
+"![Mobilde Satıcı Faturası Diğer Bilgiler](../../docs/assets/account_3way_match/29-mobile-3way-bill.png)\n"
+""
+
+#. module: account_3way_match
+#: model_terms:ir.ui.view,arch_db:account_3way_match.account_invoice_filter_inherit_account_3way_match
+msgid "Bills in Exception"
+msgstr "İstisnadaki Faturalar"
+
+#. module: account_3way_match
+#: model_terms:ir.ui.view,arch_db:account_3way_match.account_invoice_filter_inherit_account_3way_match
+msgid "Bills to Pay"
+msgstr "Ödenecek Faturalar"
+
+#. module: account_3way_match
+#: model_terms:ir.ui.view,arch_db:account_3way_match.account_invoice_filter_inherit_account_3way_match
+msgid "Bills to Validate"
+msgstr "Onaylanacak Faturalar"
+
+#. module: account_3way_match
+#: model:ir.model.fields,field_description:account_3way_match.field_account_move_line__can_be_paid
+msgid "Can Be Paid"
+msgstr "Ödenebilir"
+
+#. module: account_3way_match
+#: model:ir.model.fields,field_description:account_3way_match.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_3way_match.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_3way_match.field_account_move_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_3way_match
+#: model:ir.model.fields.selection,name:account_3way_match.selection__account_move__release_to_pay__exception
+#: model:ir.model.fields.selection,name:account_3way_match.selection__account_move__release_to_pay_manual__exception
+#: model:ir.model.fields.selection,name:account_3way_match.selection__account_move_line__can_be_paid__exception
+msgid "Exception"
+msgstr "İstisna"
+
+#. module: account_3way_match
+#: model:ir.model.fields,field_description:account_3way_match.field_account_bank_statement_line__force_release_to_pay
+#: model:ir.model.fields,field_description:account_3way_match.field_account_move__force_release_to_pay
+#: model_terms:ir.ui.view,arch_db:account_3way_match.view_move_form_inherit_account_3way_match
+msgid "Force Status"
+msgstr "Durumu Zorla"
+
+#. module: account_3way_match
+#: model:ir.model.fields,field_description:account_3way_match.field_account_journal__id
+#: model:ir.model.fields,field_description:account_3way_match.field_account_move__id
+#: model:ir.model.fields,field_description:account_3way_match.field_account_move_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_3way_match
+#: model:ir.model,name:account_3way_match.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_3way_match
+#: model:ir.model,name:account_3way_match.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_3way_match
+#: model:ir.model,name:account_3way_match.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: account_3way_match
+#: model:ir.model.fields.selection,name:account_3way_match.selection__account_move__release_to_pay__no
+#: model:ir.model.fields.selection,name:account_3way_match.selection__account_move__release_to_pay_manual__no
+#: model:ir.model.fields.selection,name:account_3way_match.selection__account_move_line__can_be_paid__no
+msgid "No"
+msgstr "Hayır"
+
+#. module: account_3way_match
+#: model:ir.model.fields,field_description:account_3way_match.field_account_bank_statement_line__release_to_pay
+#: model:ir.model.fields,field_description:account_3way_match.field_account_move__release_to_pay
+msgid "Release to Pay"
+msgstr "Ödemeye Serbest Bırak"
+
+#. module: account_3way_match
+#: model:ir.model.fields,field_description:account_3way_match.field_account_bank_statement_line__release_to_pay_manual
+#: model:ir.model.fields,field_description:account_3way_match.field_account_move__release_to_pay_manual
+#: model_terms:ir.ui.view,arch_db:account_3way_match.view_move_form_inherit_account_3way_match
+msgid "Should Be Paid"
+msgstr "Ödenmeli"
+
+#. module: account_3way_match
+#: model:ir.module.module,shortdesc:base.module_account_3way_match
+msgid "Vendor Bill: Release to Pay"
+msgstr "Satıcı Faturası: Ödemeye Serbest Bırak"
+
+#. module: account_3way_match
+#: model:ir.model.fields.selection,name:account_3way_match.selection__account_move__release_to_pay__yes
+#: model:ir.model.fields.selection,name:account_3way_match.selection__account_move__release_to_pay_manual__yes
+#: model:ir.model.fields.selection,name:account_3way_match.selection__account_move_line__can_be_paid__yes
+msgid "Yes"
+msgstr "'Evet'"
