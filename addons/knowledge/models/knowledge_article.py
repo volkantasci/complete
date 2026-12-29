@@ -1018,7 +1018,7 @@ class KnowledgeArticle(models.Model):
             if True in vals and False in vals:
                 return [(1, "=", 1)] if operator == "in" else [(0, "=", 1)]
         want = _want_true(operator, value)
-        if self.env.su or self.env.user.has_group("base.group_system"):
+        if self.env.user.has_group("base.group_system"):
             return [(1, "=", 1)] if want else [(0, "=", 1)]
         perm_map = self._query_user_effective_permissions()
         allowed_ids = [aid for aid, perm in perm_map.items() if perm in ("read", "write")]
@@ -1030,7 +1030,7 @@ class KnowledgeArticle(models.Model):
             if True in vals and False in vals:
                 return [(1, "=", 1)] if operator == "in" else [(0, "=", 1)]
         want = _want_true(operator, value)
-        if self.env.su or self.env.user.has_group("base.group_system"):
+        if self.env.user.has_group("base.group_system"):
             return [(1, "=", 1)] if want else [(0, "=", 1)]
         perm_map = self._query_user_effective_permissions()
         allowed_ids = [aid for aid, perm in perm_map.items() if perm == "write"]
@@ -1282,6 +1282,8 @@ class KnowledgeArticle(models.Model):
             records.check_access("create")
         else:
             records = super().create(vals_list)
+        if not self.env.context.get("knowledge_skip_visible_sync"):
+            records.sudo()._enforce_workspace_only_visibility()
         return records
 
     def write(self, vals):
@@ -1336,20 +1338,6 @@ class KnowledgeArticle(models.Model):
             self.env["knowledge.cover"].browse(
                 int(write_vals["cover_image_id"])
             ).check_access("read")
-
-        if (
-            "is_article_visible_by_everyone" in write_vals
-            and write_vals["is_article_visible_by_everyone"]
-            and not self.env.context.get("knowledge_skip_visible_sync")
-        ):
-            # Visibility to everyone is a Workspace-only flag.
-            if any(
-                (a.category or "workspace") != "workspace"
-                or (not a.parent_id and "internal_permission" in write_vals)
-                for a in self
-            ):
-                write_vals = dict(write_vals)
-                write_vals["is_article_visible_by_everyone"] = False
 
         res = super().write(write_vals)
 

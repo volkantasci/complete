@@ -44,12 +44,3 @@ class WebsiteMenuHelpdesk(models.Model):
             if not teams:
                 continue
             menu.is_visible = True if is_internal else any(teams.mapped("is_published"))
-
-
-class WebsitePageHelpdesk(models.Model):
-    _inherit = "website.page"
-
-    def _allow_to_use_cache(self, request):
-        if (self.url or "").rstrip("/") == "/your-ticket-has-been-submitted":
-            return False
-        return super()._allow_to_use_cache(request)

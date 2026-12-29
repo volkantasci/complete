@@ -10,6 +10,7 @@ Auto-installed bridge linking **Knowledge** and **Website**.
 - **Share to web** switch and quick **Copy Link** action directly inside the Knowledge Share popover.
 - Website-wide search scope covering published non-template articles.
 - Portal home counter scoping so web-published articles without direct membership are excluded.
+- Internal users may read a Knowledge cover when at least one linked article is published on the website (base cover access rules still apply alongside, and write/create/delete rules are unchanged).
 
 ## Screenshots
 

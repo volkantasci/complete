@@ -4,6 +4,7 @@
 from . import (
     test_install,
     test_knowledge_assets_and_views,
+    test_knowledge_cover_access,
     test_knowledge_models_and_portal,
     test_knowledge_permissions,
     test_knowledge_templates_and_sidebar,

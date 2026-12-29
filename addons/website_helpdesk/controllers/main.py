@@ -7,8 +7,9 @@ from markupsafe import Markup, escape
 from odoo import SUPERUSER_ID, http
 from odoo.addons.website.controllers.form import WebsiteForm
 from odoo.addons.website.controllers.main import Website
+from odoo.exceptions import ValidationError
 from odoo.http import request
-from odoo.tools import html2plaintext
+from odoo.tools import email_normalize, html2plaintext
 
 TEAM_SLUG_URL_RE = re.compile(r"^/helpdesk/[^/]+-\d+/?$")
 MAX_AUTOCOMPLETE = 10
@@ -354,6 +355,14 @@ class HelpdeskWebsiteForm(WebsiteForm):
         if model_sudo.model != "helpdesk.ticket":
             return super().insert_record(req, model_sudo, values, custom, meta=meta)
         env_su = req.env(user=SUPERUSER_ID)
+        raw_email = (values.get("partner_email") or "").strip()
+        if raw_email:
+            normalized_email = email_normalize(raw_email, strict=True)
+            if not normalized_email:
+                raise ValidationError(
+                    req.env._("Please enter a valid email address.")
+                )
+            values["partner_email"] = normalized_email
         team_id = int(values.get("team_id") or 0)
         team = (
             env_su["helpdesk.team"].browse(team_id).exists() if team_id else env_su["helpdesk.team"]
@@ -369,6 +378,14 @@ class HelpdeskWebsiteForm(WebsiteForm):
         partner = self._resolve_ticket_partner(env_su, values, team)
         if partner and not values.get("partner_id"):
             values["partner_id"] = partner.id
+
+        form_user = req.env.user
+        is_internal_user = not form_user._is_public() and form_user._is_internal()
+        if not is_internal_user:
+            # Visitors must not alter the linked partner through inverse/related
+            # fields exposed by the public form.
+            values.pop("partner_phone", None)
+            values.pop("partner_company_name", None)
 
         base_desc = values.get("description") or ""
         extra_markup = self._format_extra_block(custom or "", meta or "")
