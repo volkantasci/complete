@@ -1,0 +1,97 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* stock_barcode_fleet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:06+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_barcode_fleet
+#: model:ir.module.module,description:base.module_stock_barcode_fleet
+msgid ""
+"# Stock Barcode Fleet (`stock_barcode_fleet`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Barcode** (`stock_barcode`) with **Stock Transport** (`stock_fleet`).\n"
+"\n"
+"- **Dependencies:** `stock_barcode`, `stock_fleet`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Exposes `stock.picking.action_print_cmr()` and `stock.picking.batch.action_print_cmr_batch()` returning the Fleet CMR (`stock_fleet.action_report_cmr`) and consolidated Batch CMR (`stock_fleet.action_report_cmr_batch`) PDF report actions with configuration prompts disabled and auto-close on download.\n"
+"- Appends the **Print CMR** button (`o_print_cmr` / `o_print_cmr_batch`) inside the Barcode Actions & Print sheet strictly for outgoing deliveries and outgoing batch transfers (`picking_type_code == \"outgoing\"`), omitting it on incoming receipts and internal transfers.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Outgoing delivery Actions & Print sheet with Print CMR button](../../docs/assets/stock_barcode_fleet/12-barcode-fleet-actions-cmr.png)\n"
+"\n"
+"![Outgoing batch transfer Actions & Print sheet with consolidated Print CMR button](../../docs/assets/stock_barcode_fleet/13-barcode-fleet-batch-cmr.png)\n"
+""
+msgstr ""
+"# Stok Barkod Filo (`stock_barcode_fleet`)\n"
+"\n"
+"**Barkod** (`stock_barcode`) ile **Stok Taşıma** (`stock_fleet`) modüllerini bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `stock_barcode`, `stock_fleet`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- `stock.picking.action_print_cmr()` ve `stock.picking.batch.action_print_cmr_batch()` yöntemlerini sunar; bunlar Filo CMR (`stock_fleet.action_report_cmr`) ve birleştirilmiş Toplu CMR (`stock_fleet.action_report_cmr_batch`) PDF rapor eylemlerini yapılandırma istemleri kapalı ve indirmede otomatik kapanacak şekilde döndürür.\n"
+"- Barkod Eylemler ve Yazdır sayfasında **CMR Yazdır** düğmesini (`o_print_cmr` / `o_print_cmr_batch`) yalnızca giden teslimatlar ve giden toplu transferler (`picking_type_code == \"outgoing\"`) için ekler; gelen alımlarda ve dahili transferlerde göstermez.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![CMR Yazdır düğmeli giden teslimat Eylemler ve Yazdır sayfası](../../docs/assets/stock_barcode_fleet/12-barcode-fleet-actions-cmr.png)\n"
+"\n"
+"![Birleştirilmiş CMR Yazdır düğmeli giden toplu transfer Eylemler ve Yazdır sayfası](../../docs/assets/stock_barcode_fleet/13-barcode-fleet-batch-cmr.png)\n"
+""
+
+#. module: stock_barcode_fleet
+#: model:ir.model,name:stock_barcode_fleet.model_stock_picking_batch
+msgid "Batch Transfer"
+msgstr "Toplu Transfer"
+
+#. module: stock_barcode_fleet
+#: model:ir.model.fields,field_description:stock_barcode_fleet.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:stock_barcode_fleet.field_stock_picking_batch__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: stock_barcode_fleet
+#: model:ir.model.fields,field_description:stock_barcode_fleet.field_stock_picking__id
+#: model:ir.model.fields,field_description:stock_barcode_fleet.field_stock_picking_batch__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_barcode_fleet
+#. odoo-python
+#: code:addons/stock_barcode_fleet/models/transport_cmr.py:0
+msgid "Print CMR"
+msgstr "CMR Yazdır"
+
+#. module: stock_barcode_fleet
+#: model:ir.module.module,summary:base.module_stock_barcode_fleet
+msgid "Print CMR consignment notes for outgoing transfers and batches in Barcode"
+msgstr "Barkodda giden transferler ve toplu işlemler için CMR taşıma senetleri yazdırın"
+
+#. module: stock_barcode_fleet
+#: model:ir.module.module,shortdesc:base.module_stock_barcode_fleet
+msgid "Stock Barcode Fleet"
+msgstr "Stok Barkod Filo"
+
+#. module: stock_barcode_fleet
+#: model:ir.model,name:stock_barcode_fleet.model_stock_picking
+msgid "Transfer"
+msgstr "Aktarım"
+

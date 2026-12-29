@@ -1,0 +1,116 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* account_bank_statement_import_ofx
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:06+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_bank_statement_import_ofx
+#: model:ir.module.module,description:base.module_account_bank_statement_import_ofx
+msgid ""
+"# Import OFX Bank Statement (`account_bank_statement_import_ofx`)\n"
+"\n"
+"Clean-room OFX v1 (SGML), OFX v2 (XML) and QFX bank-statement parser\n"
+"attached to Complete's shipped OCA statement-import framework (Q3 Option A).\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Pure-Python clean-room OFX/QFX parser (no external `ofxparse` dependency).\n"
+"- Format detection/delegation into OCA `account_statement_import_file`\n"
+"  with no duplicate import wizard.\n"
+"- Statement account/currency/balance and transaction extraction, partner\n"
+"  matching and deduplication-friendly transaction identifiers.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`account_statement_import_file` (auto-install).\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Bank Journal OFX/QIF Config](../../docs/assets/account_bank_statement_import_ofx/bank_journal_config.png)\n"
+"- [Bank Statement OFX/QIF Import](../../docs/assets/account_bank_statement_import_ofx/bank_statement_import.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 038-wave-d10-compliance-imports-saas\n"
+"from the locked slice specification.\n"
+""
+msgstr ""
+"# OFX Banka Hesap Ekstresi İçe Aktarma (`account_bank_statement_import_ofx`)\n"
+"\n"
+"Complete'in gönderdiği OCA ekstre içe aktarma çerçevesine (Q3 Seçenek A)\n"
+"bağlı temiz oda OFX v1 (SGML), OFX v2 (XML) ve QFX banka hesap ekstresi\n"
+"ayrıştırıcısı.\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Saf Python temiz oda OFX/QFX ayrıştırıcısı (harici `ofxparse` bağımlılığı yok).\n"
+"- OCA `account_statement_import_file` modülüne biçim algılama/yönlendirme;\n"
+"  yinelenen içe aktarma sihirbazı yok.\n"
+"- Ekstre hesabı/para birimi/bakiye ve işlem çıkarımı, cari eşleştirmesi ve\n"
+"  yinelenenleri ayıklamaya uygun işlem kimlikleri.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`account_statement_import_file` (otomatik kurulum).\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Banka Yevmiyesi OFX/QIF Yapılandırması](../../docs/assets/account_bank_statement_import_ofx/bank_journal_config.png)\n"
+"- [Banka Hesap Ekstresi OFX/QIF İçe Aktarma](../../docs/assets/account_bank_statement_import_ofx/bank_statement_import.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"038-wave-d10-compliance-imports-saas dilimi için kilitli dilim\n"
+"belirtiminden temiz oda uygulaması.\n"
+""
+
+#. module: account_bank_statement_import_ofx
+#: model:ir.model.fields,field_description:account_bank_statement_import_ofx.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_bank_statement_import_ofx.field_account_statement_import__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_bank_statement_import_ofx
+#: model:ir.model.fields,field_description:account_bank_statement_import_ofx.field_account_journal__id
+#: model:ir.model.fields,field_description:account_bank_statement_import_ofx.field_account_statement_import__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_bank_statement_import_ofx
+#: model:ir.model,name:account_bank_statement_import_ofx.model_account_statement_import
+msgid "Import Bank Statement Files"
+msgstr "Banka Hesap Ekstresi Dosyalarını İçe Aktar"
+
+#. module: account_bank_statement_import_ofx
+#: model:ir.module.module,shortdesc:base.module_account_bank_statement_import_ofx
+msgid "Import OFX Bank Statement"
+msgstr "OFX Banka Hesap Ekstresi İçe Aktar"
+
+#. module: account_bank_statement_import_ofx
+#: model:ir.module.module,summary:base.module_account_bank_statement_import_ofx
+msgid "Import OFX v1/v2 and QFX bank statements with a clean-room parser"
+msgstr "Temiz oda ayrıştırıcısıyla OFX v1/v2 ve QFX banka hesap ekstrelerini içe aktarın"
+
+#. module: account_bank_statement_import_ofx
+#: model:ir.model,name:account_bank_statement_import_ofx.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_bank_statement_import_ofx
+#. odoo-python
+#: code:addons/account_bank_statement_import_ofx/wizard/account_statement_import.py:0
+msgid "The OFX bank statement could not be read: %s"
+msgstr "OFX banka hesap ekstresi okunamadı: %s"
+

@@ -1,0 +1,115 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* stock_barcode_mrp_subcontracting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:06+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_barcode_mrp_subcontracting
+#: model:ir.module.module,description:base.module_stock_barcode_mrp_subcontracting
+msgid ""
+"# Subcontract with Barcode (`stock_barcode_mrp_subcontracting`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Barcode** (`stock_barcode`) with **MRP Subcontracting** (`mrp_subcontracting`).\n"
+"\n"
+"- **Dependencies:** `stock_barcode`, `mrp_subcontracting`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Flags open subcontracted receipt lines (`is_subcontract_stock_barcode`) in Barcode payloads and adds the upper-right `account_tree` trigger (`show_subcontract_details`) opening the linked subcontracting Manufacturing Order directly from fullscreen Barcode with breadcrumb navigation back to the receipt.\n"
+"- Enforces existing-lot selection mode (`hide_lot = False`, `hide_lot_name = True`) on tracked subcontracted lines, resolves or creates persisted `stock.lot` records on `lot_name` writes, and aligns newly created move lines to the parent subcontract move's source location.\n"
+"- Preserves and resynchronizes linked subcontracting Manufacturing Orders across partial receipt splits (`split_uncompleted_moves`, `_clean_merged`, and `_subcontracted_produce`) without cancelling or discarding lot-assigned orders.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Barcode subcontracted incoming receipt with subcontract details action button (desktop light)](../../docs/assets/stock_barcode_mrp_subcontracting/08-barcode-subcontract-receipt.png)\n"
+"\n"
+"![Subcontracting Manufacturing Order component recording form opened from Barcode](../../docs/assets/stock_barcode_mrp_subcontracting/09-barcode-subcontract-details.png)\n"
+"\n"
+"![Barcode subcontracted incoming receipt in dark mode](../../docs/assets/stock_barcode_mrp_subcontracting/21-barcode-subcontract-receipt.dark.png)\n"
+""
+msgstr ""
+"# Barkodla Fason (`stock_barcode_mrp_subcontracting`)\n"
+"\n"
+"**Barkod** (`stock_barcode`) ile **MRP Fason** (`mrp_subcontracting`) modüllerini bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `stock_barcode`, `mrp_subcontracting`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Barkod yüklerinde açık fason alım satırlarını (`is_subcontract_stock_barcode`) işaretler ve sağ üstteki `account_tree` tetikleyicisini (`show_subcontract_details`) ekler; bu tetikleyici tam ekran Barkoddan bağlantılı fason Üretim Emrini açar ve kırıntı gezinmesiyle alıma geri döner.\n"
+"- İzlenen fason satırlarda mevcut lot seçim kipini (`hide_lot = False`, `hide_lot_name = True`) zorunlu kılar, `lot_name` yazımlarında kalıcı `stock.lot` kayıtlarını çözer veya oluşturur ve yeni oluşturulan hareket satırlarını üst fason hareketinin kaynak konumuyla hizalar.\n"
+"- Kısmi alım bölmeleri boyunca (`split_uncompleted_moves`, `_clean_merged` ve `_subcontracted_produce`) bağlantılı fason Üretim Emirlerini korur ve yeniden eşitler; lot atanmış emirleri iptal etmez veya atmaz.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Fason ayrıntıları eylem düğmeli Barkod fason gelen alımı (masaüstü açık)](../../docs/assets/stock_barcode_mrp_subcontracting/08-barcode-subcontract-receipt.png)\n"
+"\n"
+"![Barkoddan açılan Fason Üretim Emri bileşen kayıt formu](../../docs/assets/stock_barcode_mrp_subcontracting/09-barcode-subcontract-details.png)\n"
+"\n"
+"![Koyu modda Barkod fason gelen alımı](../../docs/assets/stock_barcode_mrp_subcontracting/21-barcode-subcontract-receipt.dark.png)\n"
+""
+
+#. module: stock_barcode_mrp_subcontracting
+#: model:ir.model.fields,field_description:stock_barcode_mrp_subcontracting.field_stock_move__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp_subcontracting.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp_subcontracting.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: stock_barcode_mrp_subcontracting
+#: model:ir.model.fields,field_description:stock_barcode_mrp_subcontracting.field_stock_move__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp_subcontracting.field_stock_move_line__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp_subcontracting.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_barcode_mrp_subcontracting
+#: model:ir.model,name:stock_barcode_mrp_subcontracting.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Hareketleri (Stok Hareket Satırı)"
+
+#. module: stock_barcode_mrp_subcontracting
+#: model:ir.module.module,summary:base.module_stock_barcode_mrp_subcontracting
+msgid "Record subcontracting components and safeguard split receipts in Barcode"
+msgstr "Barkodda fason bileşenleri kaydedin ve bölünmüş alımları güvenceye alın"
+
+#. module: stock_barcode_mrp_subcontracting
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp_subcontracting/static/src/subcontract_line_patch.xml:0
+msgid "Show subcontract details"
+msgstr "Fason ayrıntılarını göster"
+
+#. module: stock_barcode_mrp_subcontracting
+#: model:ir.model,name:stock_barcode_mrp_subcontracting.model_stock_move
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: stock_barcode_mrp_subcontracting
+#: model:ir.model.fields,field_description:stock_barcode_mrp_subcontracting.field_stock_move_line__is_subcontract_stock_barcode
+msgid "Subcontract Barcode Eligible"
+msgstr "Fason Barkod Uygun"
+
+#. module: stock_barcode_mrp_subcontracting
+#: model:ir.module.module,shortdesc:base.module_stock_barcode_mrp_subcontracting
+msgid "Subcontract with Barcode"
+msgstr "Barkodla Fason"
+
+#. module: stock_barcode_mrp_subcontracting
+#: model:ir.model,name:stock_barcode_mrp_subcontracting.model_stock_picking
+msgid "Transfer"
+msgstr "Aktarım"
+

@@ -1,0 +1,99 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* approvals_purchase_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:06+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: approvals_purchase_stock
+#: model:ir.module.module,description:base.module_approvals_purchase_stock
+msgid ""
+"# Approvals - Purchase - Stock (`approvals_purchase_stock`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Approvals - Purchase** (`approvals_purchase`) with **Purchase Stock** (`purchase_stock`).\n"
+"\n"
+"- **Dependencies:** `approvals_purchase`, `purchase_stock`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds a company-scoped **Warehouse** (`warehouse_id`) selector per approval product line (visible to multi-warehouse users when location selection is active on RFQ categories).\n"
+"- Extends RFQ consolidation domains and header values with the warehouse's incoming receipt operation type (`picking_type_id`), splitting draft RFQs automatically per `(company, vendor, currency, picking_type_id)`.\n"
+"- Automatically hides the header **Location** field on RFQ approval requests when multi-warehouse routing is active (`hide_location`).\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Draft RFQ routed to the selected destination warehouse receipt operation type](../../docs/assets/approvals_purchase_stock/04-approvals-purchase-stock-rfq.png)\n"
+""
+msgstr ""
+"# Onaylar - Satınalma - Stok (`approvals_purchase_stock`)\n"
+"\n"
+"**Onaylar - Satınalma** (`approvals_purchase`) ile **Satınalma Stok** (`purchase_stock`) modüllerini bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `approvals_purchase`, `purchase_stock`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Onay ürün satırı başına firmaya özgü bir **Depo** (`warehouse_id`) seçici ekler (RFQ kategorilerinde konum seçimi etkinken çok depolu kullanıcılara görünür).\n"
+"- RFQ birleştirme filtrelerini ve başlık değerlerini deponun gelen alım operasyon türüyle (`picking_type_id`) genişletir; taslak RFQ'ları otomatik olarak `(company, vendor, currency, picking_type_id)` başına böler.\n"
+"- Çok depolu yönlendirme etkinken RFQ onay taleplerinde başlıktaki **Konum** alanını otomatik olarak gizler (`hide_location`).\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Seçilen hedef depo alım operasyon türüne yönlendirilen taslak RFQ](../../docs/assets/approvals_purchase_stock/04-approvals-purchase-stock-rfq.png)\n"
+""
+
+#. module: approvals_purchase_stock
+#: model:ir.model,name:approvals_purchase_stock.model_approval_product_line
+msgid "Approval Product Line"
+msgstr "Onay Ürün Satırı"
+
+#. module: approvals_purchase_stock
+#: model:ir.model,name:approvals_purchase_stock.model_approval_request
+msgid "Approval Request"
+msgstr "Onay Talebi"
+
+#. module: approvals_purchase_stock
+#: model:ir.module.module,shortdesc:base.module_approvals_purchase_stock
+msgid "Approvals - Purchase - Stock"
+msgstr "Onaylar - Satınalma - Stok"
+
+#. module: approvals_purchase_stock
+#: model:ir.model.fields,field_description:approvals_purchase_stock.field_approval_product_line__display_name
+#: model:ir.model.fields,field_description:approvals_purchase_stock.field_approval_request__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: approvals_purchase_stock
+#: model:ir.model.fields,field_description:approvals_purchase_stock.field_approval_request__hide_location
+msgid "Hide Location"
+msgstr "Konumu Gizle"
+
+#. module: approvals_purchase_stock
+#: model:ir.model.fields,field_description:approvals_purchase_stock.field_approval_product_line__id
+#: model:ir.model.fields,field_description:approvals_purchase_stock.field_approval_request__id
+msgid "ID"
+msgstr "ID"
+
+#. module: approvals_purchase_stock
+#: model:ir.module.module,summary:base.module_approvals_purchase_stock
+msgid "Route approval-generated RFQs to per-line warehouse receipt operations"
+msgstr "Onayların oluşturduğu RFQ'ları satır başına depo alım operasyonlarına yönlendir"
+
+#. module: approvals_purchase_stock
+#: model:ir.model.fields,field_description:approvals_purchase_stock.field_approval_product_line__warehouse_id
+msgid "Warehouse"
+msgstr "Depo"
+
