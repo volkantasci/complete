@@ -1,0 +1,797 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_appraisal_survey
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 09:00+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_appraisal_survey
+#: model:ir.module.module,description:base.module_hr_appraisal_survey
+msgid ""
+"# Appraisal - Survey (`hr_appraisal_survey`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Appraisals** (`hr_appraisal`) with **Surveys** (`survey`).\n"
+"\n"
+"- **Dependencies:** `hr_appraisal`, `survey`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds **Ask Feedback** header and inline guidance triggers, the **Feedbacks** (`completed / total`) smart button, and appraisal template scoping for `survey_type = 'appraisal'` questionnaires, together with seeded `360 Feedback` and `Employee Appraisal Form` templates.\n"
+"- Provides the **Ask Feedback** wizard (`appraisal.ask.feedback`) with past-deadline validation, idempotent resend support, automatic internal officer To-Do activity scheduling, and **Choose Survey** (`appraisal.select.survey`) picker when multiple feedback surveys exist on an appraisal.\n"
+"- Displays a dedicated simplified **360 Feedback** kanban/form management view, a **Feedback Surveys** inputs list (`See results`, `Resend`, `See Answers`), chatter completion notes (`mt_360_feedback`), and the confidentiality-enforced `/appraisal/<id>/results` summary page (blocking the appraisee with HTTP `403 Forbidden` while permitting assigned managers to inspect past-deadline responses).\n"
+"- **Privacy and selector guarantees (batch 044):** the appraisee never reads the feedback survey answers or answer lines about their own appraisal, whatever appraisal group they hold (officer and manager record rules exclude the appraisee user); the **Ask Feedback** survey selector only offers active appraisal surveys that contain at least one non-page question (both the configured template path and the fallback path); `Send` validates the chosen survey first and refuses an empty survey without creating records; the officer To-Do activity is assigned to the user of the recipient's employee record (no To-Do when the recipient has no employee record or its employee has no user).\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Appraisal form with Ask Feedback trigger and Feedbacks smart button](../../docs/assets/hr_appraisal_survey/15-hr-appraisal-survey-form.png)\n"
+"\n"
+"![Ask Feedback modal wizard](../../docs/assets/hr_appraisal_survey/16-hr-appraisal-survey-ask-wizard.png)\n"
+"\n"
+"![360 Feedback simplified surveys kanban](../../docs/assets/hr_appraisal_survey/17-hr-appraisal-survey-360-list.png)\n"
+"\n"
+"![Feedback Surveys participation inputs list](../../docs/assets/hr_appraisal_survey/18-hr-appraisal-survey-inputs.png)\n"
+"\n"
+"![Appraisal 360 feedback results and statistics page](../../docs/assets/hr_appraisal_survey/19-hr-appraisal-survey-results-page.png)\n"
+"\n"
+"![Ask Feedback modal wizard on mobile touch viewport](../../docs/assets/hr_appraisal_survey/26-hr-appraisal-survey-ask-wizard.mobile.png)\n"
+""
+msgstr ""
+"# Değerlendirme - Anket (`hr_appraisal_survey`)\n"
+"\n"
+"**Değerlendirmeler** (`hr_appraisal`) ile **Anketler** (`survey`) arasında bağlantı kuran otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `hr_appraisal`, `survey`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- **Geri Bildirim İste** başlığı ve satır içi yönlendirme tetikleyicileri, **Geri Bildirimler** (`tamamlanan / toplam`) akıllı düğmesi ve `survey_type = 'appraisal'` anketleri için değerlendirme şablonu kapsamı ekler; ayrıca tohumlanmış `360 Geri Bildirim` ve `Çalışan Değerlendirme Formu` şablonlarını sağlar.\n"
+"- Geçmiş tarih doğrulaması, idempotent yeniden gönderme desteği, otomatik dahili sorumlu Yapılacak aktivite planlaması ve bir değerlendirmede birden çok geri bildirim anketi olduğunda **Anket Seç** (`appraisal.select.survey`) seçicisi ile **Geri Bildirim İste** sihirbazını (`appraisal.ask.feedback`) sağlar.\n"
+"- Özel, sadeleştirilmiş bir **360 Geri Bildirim** kanban/form yönetim görünümü, bir **Geri Bildirim Anketleri** girdi listesi (`Sonuçları gör`, `Yeniden Gönder`, `Yanıtları Gör`), sohbet tamamlanma notları (`mt_360_feedback`) ve gizliliği zorunlu kılan `/appraisal/<id>/results` özet sayfası (değerlendirileni HTTP `403 Forbidden` ile engellerken atanmış yöneticilerin süresi geçmiş yanıtları incelemesine izin verir) sunar.\n"
+"- **Gizlilik ve seçici garantileri (toplu 044):** değerlendirilen, hangi değerlendirme grubuna sahip olursa olsun kendi değerlendirmesi hakkındaki geri bildirim anketi yanıtlarını veya yanıt satırlarını asla okuyamaz (sorumlu ve yönetici kayıt kuralları değerlendirilen kullanıcıyı dışlar); **Geri Bildirim İste** anket seçicisi yalnızca en az bir sayfa dışı sorusu olan etkin değerlendirme anketlerini sunar (hem yapılandırılmış şablon yolu hem de yedek yol); `Gönder` önce seçilen anketi doğrular ve kayıt oluşturmadan boş bir anketi reddeder; sorumlu Yapılacak aktivitesi alıcının çalışan kaydının kullanıcısına atanır (alıcının çalışan kaydı yoksa veya çalışanının kullanıcısı yoksa Yapılacak oluşturulmaz).\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Ask Feedback tetikleyicisi ve Feedbacks akıllı düğmesiyle değerlendirme formu](../../docs/assets/hr_appraisal_survey/15-hr-appraisal-survey-form.png)\n"
+"\n"
+"![Ask Feedback modal sihirbazı](../../docs/assets/hr_appraisal_survey/16-hr-appraisal-survey-ask-wizard.png)\n"
+"\n"
+"![360 Geri Bildirim sadeleştirilmiş anketler kanban görünümü](../../docs/assets/hr_appraisal_survey/17-hr-appraisal-survey-360-list.png)\n"
+"\n"
+"![Geri Bildirim Anketleri katılım girdileri listesi](../../docs/assets/hr_appraisal_survey/18-hr-appraisal-survey-inputs.png)\n"
+"\n"
+"![Değerlendirme 360 geri bildirim sonuç ve istatistik sayfası](../../docs/assets/hr_appraisal_survey/19-hr-appraisal-survey-results-page.png)\n"
+"\n"
+"![Mobil dokunma görünümünde Ask Feedback modal sihirbazı](../../docs/assets/hr_appraisal_survey/26-hr-appraisal-survey-ask-wizard.mobile.png)\n"
+""
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "%(person)s submitted the '%(survey)s' 360 feedback questionnaire."
+msgstr "%(person)s, '%(survey)s' 360 geri bildirim anketini gönderdi."
+
+#. module: hr_appraisal_survey
+#: model:ir.actions.act_window,name:hr_appraisal_survey.survey_survey_action_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal_template__survey_template_ids
+#: model:ir.ui.menu,name:hr_appraisal_survey.menu_hr_appraisal_surveys
+#: model:mail.message.subtype,name:hr_appraisal_survey.mt_360_feedback
+#: model:survey.survey,title:hr_appraisal_survey.appraisal_360_feedback_template
+msgid "360 Feedback"
+msgstr "360 Geri Bildirim"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/wizard/appraisal_survey_wizards.py:0
+msgid "360 Feedback Request"
+msgstr "360 Geri Bildirim Talebi"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+msgid "360 Feedback Survey"
+msgstr "360 Geri Bildirim Anketi"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.res_config_settings_view_form_appraisal_survey
+msgid "360 Feedback Surveys"
+msgstr "360 Geri Bildirim Anketleri"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_fill_form_start_appraisal
+msgid "360 Feedback for"
+msgstr "Şunun için 360 Geri Bildirim"
+
+#. module: hr_appraisal_survey
+#: model:mail.template,body_html:hr_appraisal_survey.mail_template_appraisal_ask_feedback
+msgid ""
+"<div>\n"
+"                    <p>Hello <t t-out=\"object.partner_id.name or 'Colleague'\"></t>,</p>\n"
+"                    <p>\n"
+"                        <t t-out=\"object.requested_by.name or 'Your manager'\"></t> invited you to share\n"
+"                        confidential feedback for\n"
+"                        <strong t-out=\"object.appraisal_id.employee_id.name or 'a team member'\"></strong>.\n"
+"                    </p>\n"
+"                    <p t-if=\"object.deadline\">\n"
+"                        Please submit your responses before <strong t-out=\"object.deadline\"></strong>.\n"
+"                    </p>\n"
+"                    <p>\n"
+"                        <a t-att-href=\"object.get_start_url()\">Complete Feedback Survey</a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<div>\n"
+"                    <p>Merhaba <t t-out=\"object.partner_id.name or 'İş Arkadaşı'\"></t>,</p>\n"
+"                    <p>\n"
+"                        <t t-out=\"object.requested_by.name or 'Yöneticiniz'\"></t> sizi\n"
+"                        <strong t-out=\"object.appraisal_id.employee_id.name or 'bir ekip üyesi'\"></strong> için\n"
+"                        gizli geri bildirim paylaşmaya davet etti.\n"
+"                    </p>\n"
+"                    <p t-if=\"object.deadline\">\n"
+"                        Lütfen yanıtlarınızı <strong t-out=\"object.deadline\"></strong> tarihinden önce gönderin.\n"
+"                    </p>\n"
+"                    <p>\n"
+"                        <a t-att-href=\"object.get_start_url()\">Geri Bildirim Anketini Tamamla</a>\n"
+"                    </p>\n"
+"                </div>\n"
+"            "
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_page_statistics_header_appraisal
+msgid "<i class=\"oi me-1\" data-icon=\"arrow_back\"/>Back to Appraisal"
+msgstr "<i class=\"oi me-1\" data-icon=\"arrow_back\"/>Değerlendirmeye Dön"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_button_form_view_appraisal
+msgid "<i class=\"oi oi-fw\" data-icon=\"east\"/>Back to 360 Feedback"
+msgstr "<i class=\"oi oi-fw\" data-icon=\"east\"/>360 Geri Bildirime Dön"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_view_form_inherit_survey
+msgid "<i data-icon=\"edit_square\" class=\"oi o_button_icon\" title=\"Feedbacks\"/>"
+msgstr "<i data-icon=\"edit_square\" class=\"oi o_button_icon\" title=\"Geri Bildirimler\"/>"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_template_view_form_inherit_survey
+msgid "<span class=\"fw-medium small\">360 Feedback</span>"
+msgstr "<span class=\"fw-medium small\">360 Geri Bildirim</span>"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_view_form_inherit_survey
+msgid "<span class=\"o_stat_text text-nowrap\">Feedbacks</span>"
+msgstr "<span class=\"o_stat_text text-nowrap\">Geri Bildirimler</span>"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_page_statistics_header_appraisal
+msgid "<span class=\"text-muted me-2\">Completed responses:</span>"
+msgstr "<span class=\"text-muted me-2\">Tamamlanan yanıtlar:</span>"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "A colleague"
+msgstr "Bir iş arkadaşı"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/wizard/appraisal_survey_wizards.py:0
+msgid "Add at least one recipient to request feedback."
+msgstr "Geri bildirim istemek için en az bir alıcı ekleyin."
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_ask_feedback_form
+msgid "Add brief context or focus areas for the respondent..."
+msgstr "Yanıtlayan için kısa bir bağlam veya odak alanları ekleyin..."
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_template_view_form_inherit_survey
+msgid "All appraisal surveys"
+msgstr "Tüm değerlendirme anketleri"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__allowed_survey_template_ids
+msgid "Allowed Surveys"
+msgstr "İzin Verilen Anketler"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__deadline
+msgid "Answer Deadline"
+msgstr "Yanıt Son Tarihi"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__appraisal_id
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_user_input__appraisal_id
+#: model:ir.model.fields.selection,name:hr_appraisal_survey.selection__survey_survey__survey_type__appraisal
+msgid "Appraisal"
+msgstr "Değerlendirme"
+
+#. module: hr_appraisal_survey
+#: model:ir.module.module,shortdesc:base.module_hr_appraisal_survey
+msgid "Appraisal - Survey"
+msgstr "Değerlendirme - Anket"
+
+#. module: hr_appraisal_survey
+#: model:ir.model,name:hr_appraisal_survey.model_hr_appraisal_template
+msgid "Appraisal Feedback Template"
+msgstr "Değerlendirme Geri Bildirim Şablonu"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_survey__appraisal_manager_user_ids
+msgid "Appraisal Managers"
+msgstr "Değerlendirme Yöneticileri"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_page_print_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_page_statistics_header_appraisal
+msgid "Appraisal of"
+msgstr "Değerlendirmesi:"
+
+#. module: hr_appraisal_survey
+#: model:mail.template,name:hr_appraisal_survey.mail_template_appraisal_ask_feedback
+msgid "Appraisal: Request 360 Feedback"
+msgstr "Değerlendirme: 360 Geri Bildirim İste"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_kanban_appraisal
+msgid "Archive"
+msgstr "Arşivle"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+msgid "Archived"
+msgstr "Arşivlenmiş"
+
+#. module: hr_appraisal_survey
+#: model:ir.model,name:hr_appraisal_survey.model_appraisal_ask_feedback
+msgid "Ask 360 Appraisal Feedback Wizard"
+msgstr "360 Değerlendirme Geri Bildirimi İste Sihirbazı"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_view_form_inherit_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_ask_feedback_form
+msgid "Ask Feedback"
+msgstr "Geri Bildirim İste"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_ask_feedback_form
+msgid "Attach files"
+msgstr "Dosya ekle"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__attachment_ids
+msgid "Attachments"
+msgstr "Ekler"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__author_id
+msgid "Author"
+msgstr "Yazar"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_select_survey__allowed_survey_template_ids
+msgid "Available Surveys"
+msgstr "Kullanılabilir Anketler"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__body_has_template_value
+msgid "Body content is the same as the template"
+msgstr "Gövde içeriği şablonla aynı"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__can_edit_body
+msgid "Can Edit Body"
+msgstr "Gövdeyi Düzenleyebilir"
+
+#. module: hr_appraisal_survey
+#: model:ir.model,name:hr_appraisal_survey.model_appraisal_select_survey
+msgid "Choose Appraisal Feedback Survey"
+msgstr "Değerlendirme Geri Bildirim Anketi Seç"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_select_survey_form
+msgid "Choose Survey"
+msgstr "Anket Seç"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/wizard/appraisal_survey_wizards.py:0
+msgid "Choose an answer deadline on or after today."
+msgstr "Bugün veya sonrası için bir yanıt son tarihi seçin."
+
+#. module: hr_appraisal_survey
+#: model:survey.question,title:hr_appraisal_survey.q_360_page_collab
+msgid "Collaboration & Delivery"
+msgstr "İş Birliği ve Teslimat"
+
+#. module: hr_appraisal_survey
+#: model:ir.module.module,summary:base.module_hr_appraisal_survey
+msgid "Collect confidential 360-degree feedback surveys linked to employee appraisals"
+msgstr "Çalışan değerlendirmelerine bağlı gizli 360 derece geri bildirim anketleri toplayın"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_kanban_appraisal
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal__completed_survey_count
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_view_list_inherit_survey
+msgid "Completed Feedbacks"
+msgstr "Tamamlanan Geri Bildirimler"
+
+#. module: hr_appraisal_survey
+#: model:mail.message.subtype,description:hr_appraisal_survey.mt_360_feedback
+msgid "Completed colleague 360 feedback questionnaire notification"
+msgstr "Tamamlanan iş arkadaşı 360 geri bildirim anketi bildirimi"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__body
+msgid "Contents"
+msgstr "İçerikler"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_select_survey__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_select_survey__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/wizard/appraisal_survey_wizards.py:0
+msgid "Custom 360 Feedback Invitation"
+msgstr "Özel 360 Geri Bildirim Daveti"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+msgid "Deadline"
+msgstr "Son Tarih"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_ask_feedback_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_select_survey_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_select_survey__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal_template__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_question_answer__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_survey__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_user_input__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_kanban_appraisal
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__employee_id
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_appraisal_survey
+#: model:ir.model,name:hr_appraisal_survey.model_hr_appraisal
+msgid "Employee Appraisal"
+msgstr "Çalışan Değerlendirmesi"
+
+#. module: hr_appraisal_survey
+#: model:survey.survey,title:hr_appraisal_survey.appraisal_feedback_template
+msgid "Employee Appraisal Form"
+msgstr "Çalışan Değerlendirme Formu"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "Employees cannot access confidential 360 feedback results for their own appraisal."
+msgstr "Çalışanlar kendi değerlendirmelerine ait gizli 360 geri bildirim sonuçlarına erişemez."
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal__employee_feedback_ids
+msgid "Feedback Participations"
+msgstr "Geri Bildirim Katılımları"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_select_survey__survey_input_ids
+msgid "Feedback Responses"
+msgstr "Geri Bildirim Yanıtları"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal__survey_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+msgid "Feedback Surveys"
+msgstr "Geri Bildirim Anketleri"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/wizard/appraisal_survey_wizards.py:0
+msgid "Feedback request for %s"
+msgstr "%s için geri bildirim talebi"
+
+#. module: hr_appraisal_survey
+#: model:mail.template,subject:hr_appraisal_survey.mail_template_appraisal_ask_feedback
+msgid "Feedback request for {{ object.appraisal_id.employee_id.name or 'your colleague' }}"
+msgstr "Geri bildirim talebi: {{ object.appraisal_id.employee_id.name or 'your colleague' }}"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_ask_feedback_form
+msgid "Feedback request subject..."
+msgstr "Geri bildirim talebi konusu..."
+
+#. module: hr_appraisal_survey
+#: model:survey.question,title:hr_appraisal_survey.q_360_communication
+msgid "How clearly and reliably does this colleague communicate across teams?"
+msgstr "Bu iş arkadaşı ekipler arasında ne kadar açık ve güvenilir iletişim kuruyor?"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__id
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_select_survey__id
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal__id
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal_template__id
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_question_answer__id
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_survey__id
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_user_input__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+msgid "Introduce the goal of this feedback form..."
+msgstr "Bu geri bildirim formunun amacını tanıtın..."
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal__partner_feedback_ids
+msgid "Invited Respondents"
+msgstr "Davet Edilen Yanıtlayanlar"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__is_mail_template_editor
+msgid "Is Editor"
+msgstr "Düzenleyici mi"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__lang
+msgid "Language"
+msgstr "Dil"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_select_survey__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_select_survey__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,help:hr_appraisal_survey.field_hr_appraisal_template__survey_template_ids
+msgid "Leave blank to allow selecting any active appraisal feedback survey."
+msgstr "Etkin herhangi bir değerlendirme geri bildirim anketinin seçilmesine izin vermek için boş bırakın."
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__template_id
+msgid "Mail Template"
+msgstr "E-Posta Şablonu"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_view_form_inherit_survey
+msgid "Mark as Done"
+msgstr "Yapıldı Olarak İşaretle"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/wizard/appraisal_survey_wizards.py:0
+msgid "No appraisal is linked to the selected responses."
+msgstr "Seçilen yanıtlara bağlı hiçbir değerlendirme yok."
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_page_statistics_header_appraisal
+msgid "No completed responses are available yet for this survey."
+msgstr "Bu anket için henüz tamamlanmış yanıt yok."
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "No feedback responses have been requested for this appraisal yet."
+msgstr "Bu değerlendirme için henüz geri bildirim yanıtı istenmedi."
+
+#. module: hr_appraisal_survey
+#: model:survey.question,title:hr_appraisal_survey.q_emp_highlights
+msgid "Notable milestones and suggestions for the upcoming period"
+msgstr "Önümüzdeki dönem için önemli kilometre taşları ve öneriler"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "Only assigned appraisers or appraisal officers can manage 360 feedback."
+msgstr "Yalnızca atanmış değerlendiriciler veya değerlendirme sorumluları 360 geri bildirimi yönetebilir."
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__user_body
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_ask_feedback_form
+msgid "Optional comment"
+msgstr "İsteğe bağlı yorum"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,help:hr_appraisal_survey.field_appraisal_ask_feedback__lang
+msgid "Optional translation language (ISO code) to select when sending out an email. If not set, the main partner's language will be used. This should usually be a placeholder expression that provides the appropriate language, e.g. {{ object.partner_id.lang }}."
+msgstr "E-posta gönderirken seçilecek isteğe bağlı çeviri dili (ISO kodu). Ayarlanmazsa ana carinin dili kullanılır. Bu genellikle uygun dili sağlayan bir yer tutucu ifade olmalıdır, örn. {{ object.partner_id.lang }}."
+
+#. module: hr_appraisal_survey
+#: model:survey.question,title:hr_appraisal_survey.q_emp_execution
+msgid "Overall ownership of planned deliverables"
+msgstr "Planlanan çıktıların genel sahipliği"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+msgid "Partner"
+msgstr "Cari"
+
+#. module: hr_appraisal_survey
+#: model:survey.question,title:hr_appraisal_survey.q_emp_page_overview
+msgid "Performance Overview"
+msgstr "Performans Genel Bakışı"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "Please select feedback responses linked to a single appraisal."
+msgstr "Lütfen tek bir değerlendirmeye bağlı geri bildirim yanıtlarını seçin."
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/wizard/appraisal_survey_wizards.py:0
+msgid "Provide 360 feedback for %s"
+msgstr "%s için 360 geri bildirim sağlayın"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_kanban_appraisal
+msgid "Questions"
+msgstr "Sorular"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__partner_ids
+msgid "Recipients"
+msgstr "Alıcılar"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__render_model
+msgid "Rendering Model"
+msgstr "İşleme Modeli"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_user_input__requested_by
+msgid "Requested By"
+msgstr "Talep Eden"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_view_list_inherit_survey
+msgid "Requested Feedbacks"
+msgstr "İstenen Geri Bildirimler"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+msgid "Required"
+msgstr "Zorunlu"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+msgid "Resend"
+msgstr "Yeniden Gönder"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+msgid "Resend all"
+msgstr "Tümünü Yeniden Gönder"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+msgid "See Answers"
+msgstr "Yanıtları Gör"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_select_survey_form
+msgid "See results"
+msgstr "Sonuçları gör"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "Select at least one pending invitation to resend."
+msgstr "Yeniden göndermek için en az bir bekleyen davet seçin."
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_ask_feedback_form
+msgid "Select colleagues to request feedback from..."
+msgstr "Geri bildirim istemek için iş arkadaşları seçin..."
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/wizard/appraisal_survey_wizards.py:0
+msgid "Selected survey template is not enabled on this appraisal template."
+msgstr "Seçilen anket şablonu bu değerlendirme şablonunda etkin değil."
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.view_appraisal_ask_feedback_form
+msgid "Send"
+msgstr "Gönder"
+
+#. module: hr_appraisal_survey
+#: model_terms:survey.survey,description:hr_appraisal_survey.appraisal_360_feedback_template
+msgid "Share concise, constructive observations about working with your colleague during this review cycle."
+msgstr "Bu değerlendirme döngüsünde iş arkadaşınızla çalışmakla ilgili kısa ve yapıcı gözlemlerinizi paylaşın."
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+msgid "Status"
+msgstr "Durum"
+
+#. module: hr_appraisal_survey
+#: model_terms:survey.survey,description:hr_appraisal_survey.appraisal_feedback_template
+msgid "Structured review questionnaire capturing key outcomes, teamwork ratings, and upcoming priorities."
+msgstr "Temel sonuçları, ekip çalışması değerlendirmelerini ve yaklaşan öncelikleri kaydeden yapılandırılmış değerlendirme anketi."
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__subject
+msgid "Subject"
+msgstr "Konu"
+
+#. module: hr_appraisal_survey
+#: model:ir.model,name:hr_appraisal_survey.model_survey_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_select_survey__survey_template_id
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_question_answer__survey_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
+msgid "Survey"
+msgstr "Anket"
+
+#. module: hr_appraisal_survey
+#: model:ir.model,name:hr_appraisal_survey.model_survey_question_answer
+msgid "Survey Label"
+msgstr "Anket Etiketi"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_appraisal_ask_feedback__survey_template_id
+msgid "Survey Template"
+msgstr "Anket Şablonu"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+msgid "Survey Title"
+msgstr "Anket Başlığı"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_survey_survey__survey_type
+msgid "Survey Type"
+msgstr "Anket Türü"
+
+#. module: hr_appraisal_survey
+#: model:ir.model,name:hr_appraisal_survey.model_survey_user_input
+msgid "Survey User Input"
+msgstr "Anket Kullanıcı Girişi"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+msgid "Test"
+msgstr "Test"
+
+#. module: hr_appraisal_survey
+#: model:ir.model.fields,field_description:hr_appraisal_survey.field_hr_appraisal__total_survey_count
+msgid "Total Feedbacks"
+msgstr "Toplam Geri Bildirim"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_kanban_appraisal
+msgid "Unarchive"
+msgstr "Arşivden geri al"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "View response"
+msgstr "Yanıtı görüntüle"
+
+#. module: hr_appraisal_survey
+#: model:survey.question,title:hr_appraisal_survey.q_360_growth
+msgid "What single habit or skill would further increase their impact next cycle?"
+msgstr "Sonraki döngüde etkilerini artıracak tek bir alışkanlık veya beceri ne olurdu?"
+
+#. module: hr_appraisal_survey
+#: model:survey.question,title:hr_appraisal_survey.q_360_strengths
+msgid "Which strengths had the most positive effect on shared goals?"
+msgstr "Hangi güçlü yönler ortak hedefler üzerinde en olumlu etkiyi yarattı?"
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "You can only resend feedback invitations for one appraisal at a time."
+msgstr "Geri bildirim davetlerini aynı anda yalnızca bir değerlendirme için yeniden gönderebilirsiniz."
+
+#. module: hr_appraisal_survey
+#. odoo-python
+#: code:addons/hr_appraisal_survey/models/appraisal_survey.py:0
+msgid "You can only resend feedback invitations sharing the same survey template."
+msgstr "Geri bildirim davetlerini yalnızca aynı anket şablonunu paylaşanlar için yeniden gönderebilirsiniz."
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_view_form_inherit_survey
+msgid "You may also"
+msgstr "Ayrıca"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_view_form_inherit_survey
+msgid "ask feedback"
+msgstr "geri bildirim isteyebilirsiniz"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_page_statistics_header_appraisal
+msgid "at the request of"
+msgstr "isteği üzerine"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
+msgid "e.g. Peer Collaboration Review"
+msgstr "örn. Akran İş Birliği Değerlendirmesi"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_view_form_inherit_survey
+msgid "from colleagues."
+msgstr "iş arkadaşlarından."
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_page_statistics_header_appraisal
+msgid "on"
+msgstr "tarihinde"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_page_print_appraisal
+msgid "· Respondent:"
+msgstr "· Yanıtlayan:"
+
+#. module: hr_appraisal_survey
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_fill_form_start_appraisal
+msgid "— requested by"
+msgstr "— talep eden"
