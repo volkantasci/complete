@@ -146,6 +146,21 @@ class SaleOrder(models.Model):
                 columns.append(st)
         return columns
 
+    def write(self, vals):
+        res = super().write(vals)
+        if "plan_id" in vals or "start_date" in vals:
+            for order in self:
+                if order.subscription_state == ST_UPSELL and order.state in ("draft", "sent"):
+                    order.order_line._recompute_subscription_upsell_discount()
+        return res
+
+    def _track_log_get_default_subtype(self, track_init_values):
+        """End-date tracking only emails followers while the subscription is running (R33)."""
+        self.ensure_one()
+        if "end_date" in track_init_values and self.subscription_state in OPEN_SUB_STATES:
+            return self.env.ref("mail.mt_comment")
+        return super()._track_log_get_default_subtype(track_init_values)
+
     @api.depends("plan_id", "order_line.recurring_invoice", "subscription_state")
     def _calc_is_subscription(self):
         for sub in self:
@@ -385,7 +400,13 @@ class SaleOrder(models.Model):
             if sub.subscription_state == ST_RENEWAL and sub.subscription_id:
                 prev_sub = sub.subscription_id
                 old_mrr = prev_sub.recurring_monthly
-                prev_sub.write({"subscription_state": ST_RENEWED})
+                renewed_reason = self.env.ref(
+                    "sale_subscription.close_reason_renewed", raise_if_not_found=False
+                )
+                parent_vals = {"subscription_state": ST_RENEWED}
+                if renewed_reason:
+                    parent_vals["close_reason_id"] = renewed_reason.id
+                prev_sub.write(parent_vals)
                 sub.write(
                     {
                         "subscription_state": ST_PROGRESS,
@@ -788,6 +809,7 @@ class SaleOrder(models.Model):
                 continue
             if automatic and sub.subscription_state != ST_PROGRESS:
                 continue
+            billed_dt = sub.next_invoice_date or now_day
             if sub.invoice_status == "to invoice":
                 moves = sub._create_invoices()
             else:
@@ -800,7 +822,6 @@ class SaleOrder(models.Model):
                 if mail_tpl:
                     for mv in moves:
                         mail_tpl.send_mail(mv.id, force_send=False)
-            billed_dt = sub.next_invoice_date or now_day
             sub.write(
                 {
                     "last_invoice_date": billed_dt,

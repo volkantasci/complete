@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from . import (
     account_move,
+    payment_transaction,
     product,
     res_config_settings,
     sale_order,
