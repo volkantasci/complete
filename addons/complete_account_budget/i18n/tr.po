@@ -1,0 +1,392 @@
+# Turkish translation of complete_account_budget.
+# This file contains the translation of the following modules:
+# 	* complete_account_budget
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 01:45+0000\n"
+"PO-Revision-Date: 2026-12-30 01:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_account_budget
+msgid ""
+"# Analytic Budgets and Purchase Commitments (Bütçe ve Taahhütler)\n"
+"\n"
+"Original Complete module `complete_account_budget`: analytic-account budgets with a\n"
+"revision workflow, achieved actuals from posted analytic lines and committed amounts\n"
+"from confirmed purchase orders. It is **not** an Enterprise parity clone and does not\n"
+"replace the existing OCA `mis_builder_budget` (MIS-report budgets by KPI/GL account) or\n"
+"Complete `account_reports` Financial Budgets (`account.report.budget`).\n"
+"\n"
+"## What ships\n"
+"\n"
+"| Surface | Where | What it does |\n"
+"|---|---|---|\n"
+"| Analytic budget | Invoicing/Accounting > Budgets > **Analytic Budgets** | Header (name, analytic plan, analytic accounts/scope, company, date range, note, state) and lines (analytic account, planned amount, note). |\n"
+"| Workflow | Budget form buttons | draft -> **Open**; **Revise** copies the lines into a new draft and marks the original Revised; open -> **Done**; open/revised -> **Cancel** then **Reset to Draft**. Open or done budgets cannot be edited or deleted; a budget already revised cannot be revised again. |\n"
+"| Achieved | Budget/line `achieved_amount` | Sum of `account.analytic.line.amount` for the account inside the budget date range and company, only when the linked journal item is posted (`move_line_id.parent_state = 'posted'`) or the line is a manual analytic line with no move line. |\n"
+"| Committed | Budget/line `committed_amount` | Signed sum of confirmed (`state = purchase`) purchase order lines whose `analytic_distribution` contains the analytic account, dated by `date_approve`/`date_order` inside the budget range, converted to the budget currency. Sign follows the budget line planned direction: planned &lt; 0 -&gt; negative commitment (cost/savings plan), planned &gt;= 0 -&gt; positive commitment. |\n"
+"| Over-budget | `is_above_budget` on budget, line, PO and PO line; `budget_commitment` on PO/PO line | Active when achieved + committed exceeds the planned amount in the planned direction (planned &gt; 0: total &gt; planned; planned &lt; 0: total &lt; planned; planned = 0: any non-zero total). PO/PO-line `budget_commitment` carries the signed commitment of matching budget lines. PO list views get a red `decoration-danger=\"is_above_budget\"`; PO lines show commitment and flag. |\n"
+"| PO smart button | Purchase order form button box | **Budget** stat button (`action_open_budget_report`) opens the Budget Report filtered to the PO analytic accounts; hidden when no budget matches. |\n"
+"| Budget Report | Budgets > **Budget Report** (graph, pivot, list, form) | Stored rows per budget line with planned, achieved, committed, total, variance and above-budget flag, filterable and groupable by analytic account, plan and budget; **Refresh Budget Report** menu/action rebuilds rows for the current companies. |\n"
+"\n"
+"## Dependencies and engine reuse\n"
+"\n"
+"`account`, `analytic`, `purchase`, `mail`. The module reuses the CE analytic\n"
+"distribution mixin on `purchase.order.line`, CE `account.analytic.line` posting\n"
+"semantics, and CE `purchase.order` states/date_approve; it does not duplicate any\n"
+"budget engine. `mis_builder_budget` and `account.report.budget` are left untouched.\n"
+"\n"
+"## Formulas\n"
+"\n"
+"- `achieved = SUM(account.analytic.line.amount)` for the line analytic account, company and date range, with `move_line_id.parent_state = 'posted'` or `move_line_id IS NULL`.\n"
+"- `committed = direction_sign * SUM(po_line.price_subtotal * pct / 100)` for confirmed PO lines with the analytic account in `analytic_distribution`, PO date inside range, currency converted to budget currency; `direction_sign = -1` when the budget line `planned_amount &lt; 0`, else `+1`. A cost/savings plan (`planned = -1000`) therefore gets negative committed (`-600` for a confirmed PO 600) and negative achieved from posted expenses (`-300`), total `-900`.\n"
+"- `total = achieved + committed`; `variance = planned - total`; `is_above_budget` when total exceeds planned in the planned direction.\n"
+"- **Positive planned cost budget caveat:** posted expense moves produce negative analytic amounts in Odoo (signed analytics, same as CE and `account.report.budget`), so with a positive plan (e.g. `planned = +1000`) an expense actual of `-300` reduces `achieved` to `-300` and makes the total `-300`; a positive expense budget will not be flagged by achieved actuals. Plan cost/savings budgets with negative amounts if actuals should drive the over-budget flag; commitment-driven over-budget flagging works with positive plans (a confirmed PO adds positive committed to `+1000`).\n"
+"\n"
+"## Views and security\n"
+"\n"
+"- Menus: Invoicing/Accounting > **Budgets** > Analytic Budgets, Budget Report, Refresh Budget Report for `account.group_account_readonly` and `account.group_account_invoice`.\n"
+"- Budget, line and report access in `security/ir.access.csv`: managers `crud`; invoicing and readonly read-only; company restriction `[('company_id', 'in', company_ids)]` (CE `ir.access` rules).\n"
+"- PO/PO line commitments need no new access rights; they inherit `purchase.order` access.\n"
+"\n"
+"## Limitations / next\n"
+"\n"
+"- Achieved and committed are computed from stored budget lines and recomputed on demand (no SQL materialization); the Budget Report rows are a stored snapshot refreshed manually via **Refresh Budget Report**, so call it after posting new analytic lines, confirming/cancelling POs or revising budgets.\n"
+"- `is_above_budget` on PO/PO lines reads matching budget lines in `open`/`done`/`revised` state; draft or cancelled budgets do not flag POs.\n"
+"- Revisions are single-step per budget (a budget may be revised once; revise the latest revision to continue).\n"
+"- No multi-currency budget planning (budget is in company currency; commitments are converted at the PO date).\n"
+"- Multi-company: budgets are company-scoped; `company_ids` rule restricts records per allowed companies.\n"
+"\n"
+"## Tests\n"
+"\n"
+"`make test MODULES=complete_account_budget` — 13 tests on a fresh database: workflow\n"
+"guards, revision copy, achieved from posted analytic lines, committed from confirmed\n"
+"POs, over-budget flip, report refresh/read_group, access groups and report/menu,\n"
+"PO budget button, duplicate/date validation, negative-plan signed commitment."
+msgstr ""
+"# Analitik Bütçeler ve Satın Alma Taahhütleri (Bütçe ve Taahhütler)\n"
+"\n"
+"Özgün Complete modülü `complete_account_budget`: revizyon iş akışına sahip analitik hesap\n"
+"bütçeleri, gönderilmiş analitik satırlardan gerçekleşen tutarlar ve onaylanmış satın alma\n"
+"siparişlerinden taahhüt edilen tutarlar. Bu bir Enterprise parite kopyası **değildir** ve\n"
+"mevcut OCA `mis_builder_budget` (KPI/genel hesap bazında MIS rapor bütçeleri) veya\n"
+"Complete `account_reports` Finansal Bütçeler (`account.report.budget`) yerine geçmez.\n"
+"\n"
+"## Neler sağlar\n"
+"\n"
+"| Yüzey | Yer | Ne yapar |\n"
+"|---|---|---|\n"
+"| Analitik bütçe | Faturalama/Muhasebe > Bütçeler > **Analitik Bütçeler** | Başlık (ad, analitik plan, analitik hesaplar/kapsam, şirket, tarih aralığı, not, durum) ve satırlar (analitik hesap, planlanan tutar, not). |\n"
+"| İş akışı | Bütçe formu düğmeleri | taslak -> **Aç**; **Revize Et** satırları yeni bir taslağa kopyalar ve orijinali Revize Edildi yapar; açık -> **Tamamla**; açık/revize -> **İptal Et** ardından **Taslağa Döndür**. Açık veya tamamlanmış bütçeler düzenlenemez veya silinemez; zaten revize edilmiş bir bütçe tekrar revize edilemez. |\n"
+"| Gerçekleşen | Bütçe/satır `achieved_amount` | Hesap için bütçe tarih aralığı ve şirket içindeki `account.analytic.line.amount` toplamı; yalnızca bağlı muhasebe kaydı gönderilmişse (`move_line_id.parent_state = 'posted'`) veya satır hareket satırı olmayan manuel analitik satırsa. |\n"
+"| Taahhüt Edilen | Bütçe/satır `committed_amount` | `analytic_distribution` içinde analitik hesabı bulunan onaylanmış (`state = purchase`) satın alma siparişi satırlarının işaretli toplamı; bütçe aralığındaki `date_approve`/`date_order` tarihine göre, bütçe para birimine çevrilerek. İşaret bütçe satırı planlanan yönünü izler: planlanan tutar sıfırdan küçükse negatif taahhüt (maliyet/tasarruf planı), sıfır veya büyükse pozitif taahhüt. |\n"
+"| Bütçe aşımı | Bütçe, satır, PO ve PO satırında `is_above_budget`; PO/PO satırında `budget_commitment` | Gerçekleşen + taahhüt edilen planlanan tutarı planlanan yönde aştığında etkin (planlanan sıfırdan büyükse toplam planlanandan büyük; planlanan sıfırdan küçükse toplam planlanandan küçük; planlanan sıfırsa sıfır olmayan toplam). PO/PO satırı `budget_commitment` eşleşen bütçe satırlarının işaretli taahhüdünü taşır. PO liste görünümleri kırmızı `decoration-danger=\"is_above_budget\"` alır; PO satırları taahhüt ve bayrağı gösterir. |\n"
+"| PO akıllı düğmesi | Satın alma siparişi formu düğme kutusu | **Bütçe** istatistik düğmesi (`action_open_budget_report`) PO analitik hesaplarına göre filtrelenmiş Bütçe Raporunu açar; eşleşen bütçe yoksa gizlenir. |\n"
+"| Bütçe Raporu | Bütçeler > **Bütçe Raporu** (grafik, pivot, liste, form) | Bütçe satırı başına planlanan, gerçekleşen, taahhüt edilen, toplam, fark ve bütçe aşımı bayrağı içeren saklı satırlar; analitik hesap, plan ve bütçeye göre filtrelenebilir ve gruplanabilir; **Bütçe Raporunu Yenile** menüsü/eylemi geçerli şirketler için satırları yeniden oluşturur. |\n"
+"\n"
+"## Bağımlılıklar ve motor yeniden kullanımı\n"
+"\n"
+"`account`, `analytic`, `purchase`, `mail`. Modül, `purchase.order.line` üzerindeki CE analitik\n"
+"dağıtım mixin'ini, CE `account.analytic.line` gönderim semantiğini ve CE `purchase.order`\n"
+"durumları/date_approve alanını yeniden kullanır; herhangi bir bütçe motorunu kopyalamaz.\n"
+"`mis_builder_budget` ve `account.report.budget` dokunulmadan bırakılmıştır.\n"
+"\n"
+"## Formüller\n"
+"\n"
+"- `achieved = SUM(account.analytic.line.amount)` satır analitik hesabı, şirket ve tarih aralığı için; `move_line_id.parent_state = 'posted'` veya `move_line_id IS NULL` ile.\n"
+"- `committed = direction_sign * SUM(po_line.price_subtotal * pct / 100)` analitik hesabı `analytic_distribution` içinde olan onaylanmış PO satırları için; PO tarihi aralıkta, para birimi bütçe para birimine çevrilir; bütçe satırı planlanan tutarı sıfırdan küçükse `direction_sign = -1`, yoksa `+1`. Maliyet/tasarruf planı (`planned = -1000`) böylece negatif taahhüt (`600` onaylı PO için `-600`) ve gönderilmiş giderlerden negatif gerçekleşen (`-300`) alır, toplam `-900`.\n"
+"- `total = achieved + committed`; `variance = planned - total`; `is_above_budget` toplam planlananı planlanan yönde aştığında.\n"
+"- **Pozitif planlı maliyet bütçesi uyarısı:** Odoo'da gönderilmiş gider hareketleri negatif analitik tutar üretir (CE ve `account.report.budget` ile aynı işaretli analitikler); bu nedenle pozitif planda (örn. `planned = +1000`) `-300` gider gerçekleşeni `-300`e düşürür ve toplam `-300` olur; pozitif gider bütçesi gerçekleşenlerle bayraklanmaz. Gerçekleşenlerin bütçe aşımı bayrağını tetiklemesi için maliyet/tasarruf bütçelerini negatif planlayın; taahhüt kaynaklı bayraklama pozitif planlarda çalışır (onaylı PO `+1000` planına pozitif taahhüt ekler).\n"
+"\n"
+"## Görünümler ve güvenlik\n"
+"\n"
+"- Menüler: Faturalama/Muhasebe > **Bütçeler** > Analitik Bütçeler, Bütçe Raporu, Bütçe Raporunu Yenile; `account.group_account_readonly` ve `account.group_account_invoice` için.\n"
+"- Bütçe, satır ve rapor erişimi `security/ir.access.csv` içinde: yöneticiler `crud`; faturalama ve salt okunur yalnızca okuma; şirket kısıtı `[('company_id', 'in', company_ids)]` (CE `ir.access` kuralları).\n"
+"- PO/PO satırı taahhütleri yeni bir erişim hakkı gerektirmez; `purchase.order` erişimini devralır.\n"
+"\n"
+"## Sınırlamalar / sonraki\n"
+"\n"
+"- Gerçekleşen ve taahhüt edilen, saklı bütçe satırlarından hesaplanır ve istendiğinde yeniden hesaplanır (SQL materyalizasyonu yok); Bütçe Raporu satırları **Bütçe Raporunu Yenile** ile elle yenilenen saklı bir anlık görüntüdür; bu nedenle yeni analitik satırlar gönderildikten, PO onaylandıktan/iptal edildikten veya bütçe revize edildikten sonra çağırın.\n"
+"- PO/PO satırlarındaki `is_above_budget`, `open`/`done`/`revised` durumundaki eşleşen bütçe satırlarını okur; taslak veya iptal edilmiş bütçeler PO'yu işaretlemez.\n"
+"- Revizyonlar bütçe başına tek adımdır (bir bütçe bir kez revize edilebilir; devam etmek için en son revizyonu revize edin).\n"
+"- Çoklu para birimi bütçe planlaması yoktur (bütçe şirket para birimindedir; taahhütler PO tarihinde çevrilir).\n"
+"- Çoklu şirket: bütçeler şirket kapsamlıdır; `company_ids` kuralı kayıtları izin verilen şirketlerle sınırlar.\n"
+"- Pozitif planlı maliyet bütçeleri, gider gerçekleşenleriyle bütçe aşımına düşmez çünkü Odoo gider analitik satırları negatiftir (işaretli analitikler); gerçekleşen kaynaklı maliyet/tasarruf kontrolü için negatif planlanan tutarlar kullanın ya da pozitif planlarda taahhüt kaynaklı bayraklamaya güvenin.\n"
+"\n"
+"## Testler\n"
+"\n"
+"`make test MODULES=complete_account_budget` — yeni veritabanında 13 test: iş akışı korumaları,\n"
+"revizyon kopyası, gönderilmiş analitik satırlardan gerçekleşen, onaylanmış PO'lardan taahhüt edilen,\n"
+"bütçe aşımı geçişi, rapor yenileme/read_group, erişim grupları ve rapor/menü, PO bütçe düğmesi,\n"
+"yinelenen/tarih doğrulaması, negatif planlı işaretli taahhüt."
+
+#. module: complete_account_budget
+msgid "%s (revised)"
+msgstr "%s (revize)"
+
+#. module: complete_account_budget
+msgid ""
+"A matching analytic budget line already exceeds its planned amount."
+msgstr ""
+"Eşleşen bir analitik bütçe satırı planlanan tutarı zaten aşıyor."
+
+#. module: complete_account_budget
+msgid "Above Budget"
+msgstr "Bütçe Aşımı"
+
+#. module: complete_account_budget
+msgid "Achieved"
+msgstr "Gerçekleşen"
+
+#. module: complete_account_budget
+msgid "Achieved + Committed"
+msgstr "Gerçekleşen + Taahhüt Edilen"
+
+#. module: complete_account_budget
+msgid "Add at least one budget line before opening."
+msgstr "Açmadan önce en az bir bütçe satırı ekleyin."
+
+#. module: complete_account_budget
+msgid "Analytic Account"
+msgstr "Analitik Hesap"
+
+#. module: complete_account_budget
+msgid "Analytic Accounts"
+msgstr "Analitik Hesaplar"
+
+#. module: complete_account_budget
+msgid "Analytic Budget"
+msgstr "Analitik Bütçe"
+
+#. module: complete_account_budget
+msgid "Analytic Budget Line"
+msgstr "Analitik Bütçe Satırı"
+
+#. module: complete_account_budget
+msgid "Analytic Budget Report"
+msgstr "Analitik Bütçe Raporu"
+
+#. module: complete_account_budget
+msgid "Analytic Budgets"
+msgstr "Analitik Bütçeler"
+
+#. module: complete_account_budget
+msgid "Analytic Budgets and Purchase Commitments"
+msgstr "Analitik Bütçeler ve Satın Alma Taahhütleri"
+
+#. module: complete_account_budget
+msgid "Analytic Plan"
+msgstr "Analitik Plan"
+
+#. module: complete_account_budget
+msgid ""
+"Analytic budgets with revision workflow, achieved actuals and purchase commitments"
+msgstr ""
+"Revizyon iş akışı, gerçekleşen tutarlar ve satın alma taahhütleriyle analitik bütçeler"
+
+#. module: complete_account_budget
+msgid "Budget Commitment"
+msgstr "Bütçe Taahhüdü"
+
+#. module: complete_account_budget
+msgid "Budget Currency"
+msgstr "Bütçe Para Birimi"
+
+#. module: complete_account_budget
+msgid "Budget Lines"
+msgstr "Bütçe Satırları"
+
+#. module: complete_account_budget
+msgid "Budget Report"
+msgstr "Bütçe Raporu"
+
+#. module: complete_account_budget
+msgid "Budget Revisions"
+msgstr "Bütçe Revizyonları"
+
+#. module: complete_account_budget
+msgid "Budget Status"
+msgstr "Bütçe Durumu"
+
+#. module: complete_account_budget
+msgid "Budgets that are open or done cannot be deleted."
+msgstr "Açık veya tamamlanmış bütçeler silinemez."
+
+#. module: complete_account_budget
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: complete_account_budget
+msgid "Change the budget status with its workflow buttons."
+msgstr "Bütçe durumunu iş akışı düğmeleriyle değiştirin."
+
+#. module: complete_account_budget
+msgid "Committed"
+msgstr "Taahhüt Edilen"
+
+#. module: complete_account_budget
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: complete_account_budget
+msgid "Done"
+msgstr "Tamamlandı"
+
+#. module: complete_account_budget
+msgid "Done budgets cannot be cancelled."
+msgstr "Tamamlanmış bütçeler iptal edilemez."
+
+#. module: complete_account_budget
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: complete_account_budget
+msgid "Each analytic account can appear only once in a budget."
+msgstr ""
+"Her analitik hesap bir bütçede yalnızca bir kez yer alabilir."
+
+#. module: complete_account_budget
+msgid ""
+"Empty means all analytic accounts of the plan for the budget company."
+msgstr ""
+"Boş bırakılırsa bütçe şirketi için plandaki tüm analitik hesaplar kullanılır."
+
+#. module: complete_account_budget
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: complete_account_budget
+msgid "In Budget"
+msgstr "Bütçede"
+
+#. module: complete_account_budget
+msgid "Only cancelled budgets can be reset to draft."
+msgstr "Yalnızca iptal edilmiş bütçeler taslağa döndürülebilir."
+
+#. module: complete_account_budget
+msgid "Only draft budgets can be opened."
+msgstr "Yalnızca taslak bütçeler açılabilir."
+
+#. module: complete_account_budget
+msgid "Only open budgets can be closed."
+msgstr "Yalnızca açık bütçeler kapatılabilir."
+
+#. module: complete_account_budget
+msgid "Only open or done budgets can be revised."
+msgstr "Yalnızca açık veya tamamlanmış bütçeler revize edilebilir."
+
+#. module: complete_account_budget
+msgid "Open"
+msgstr "Açık"
+
+#. module: complete_account_budget
+msgid ""
+"Open or done budgets cannot be modified; revise them instead."
+msgstr ""
+"Açık veya tamamlanmış bütçeler değiştirilemez; bunun yerine revize edin."
+
+#. module: complete_account_budget
+msgid "Planned"
+msgstr "Planlanan"
+
+#. module: complete_account_budget
+msgid "Refresh Budget Report"
+msgstr "Bütçe Raporunu Yenile"
+
+#. module: complete_account_budget
+msgid "Revised"
+msgstr "Revize Edildi"
+
+#. module: complete_account_budget
+msgid "Revised From"
+msgstr "Revize Kaynağı"
+
+#. module: complete_account_budget
+msgid "Revisions"
+msgstr "Revizyonlar"
+
+#. module: complete_account_budget
+msgid ""
+"Signed amount of this line counted as committed in matching analytic budgets (follows each budget line planned direction, company currency)."
+msgstr ""
+"Eşleşen analitik bütçelerde bu satırın işaretli taahhüt tutarı (her bütçe satırının planlanan yönünü izler, şirket para birimi)."
+
+#. module: complete_account_budget
+msgid ""
+"Signed sum of confirmed order line commitments in matching analytic budgets (follows each budget line planned direction, company currency)."
+msgstr ""
+"Eşleşen analitik bütçelerde onaylanmış sipariş satırı taahhütlerinin işaretli toplamı (her bütçe satırının planlanan yönünü izler, şirket para birimi)."
+
+#. module: complete_account_budget
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: complete_account_budget
+msgid "Status"
+msgstr "Durum"
+
+#. module: complete_account_budget
+msgid ""
+"The analytic account must belong to the budget analytic plan."
+msgstr "Analitik hesap bütçenin analitik planına ait olmalıdır."
+
+#. module: complete_account_budget
+msgid "The analytic account must belong to the budget company."
+msgstr "Analitik hesap bütçe şirketine ait olmalıdır."
+
+#. module: complete_account_budget
+msgid "The budget end date must be after its start date."
+msgstr "Bütçe bitiş tarihi başlangıç tarihinden sonra olmalıdır."
+
+#. module: complete_account_budget
+msgid "This budget already has a revision; revise the latest one."
+msgstr ""
+"Bu bütçenin zaten bir revizyonu var; en sonuncuyu revize edin."
+
+#. module: complete_account_budget
+msgid "Variance (Planned - Achieved - Committed)"
+msgstr "Fark (Planlanan - Gerçekleşen - Taahhüt Edilen)"
+
+#. module: complete_account_budget
+msgid ""
+"action = env['complete.account.budget.report'].action_open_refreshed_report()"
+msgstr ""
+"action = env['complete.account.budget.report'].action_open_refreshed_report()"
+
+#. module: complete_account_budget
+msgid "analytic-budget-report"
+msgstr "analytic-budget-report"
+
+#. module: complete_account_budget
+msgid "analytic-budgets"
+msgstr "analytic-budgets"
+
+#. module: complete_account_budget
+msgid "code"
+msgstr "code"
+
+#. module: complete_account_budget
+msgid "graph,pivot,list,form"
+msgstr "graph,pivot,list,form"
+
+#. module: complete_account_budget
+msgid "is_above_budget"
+msgstr "is_above_budget"
+
+#. module: complete_account_budget
+msgid "list,form"
+msgstr "list,form"
+
+#. module: complete_account_budget
+msgid "{\"search_default_filter_date\": 1}"
+msgstr "{\"search_default_filter_date\": 1}"
+

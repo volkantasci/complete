@@ -1,0 +1,82 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id='account_budget_report_view_list' model='ir.ui.view'>
+        <field name='name'>complete.account.budget.report.list</field>
+        <field name='model'>complete.account.budget.report</field>
+        <field name='arch' type='xml'>
+            <list string='Budget Report' create='false' edit='false' delete='false' decoration-danger='is_above_budget'>
+                <field name='budget_id'/>
+                <field name='plan_id'/>
+                <field name='analytic_account_id'/>
+                <field name='date_from'/>
+                <field name='date_to'/>
+                <field name='state'/>
+                <field name='planned_amount' sum='Total Planned'/>
+                <field name='achieved_amount' sum='Total Achieved'/>
+                <field name='committed_amount' sum='Total Committed'/>
+                <field name='total_amount' sum='Total Achieved + Committed'/>
+                <field name='variance_amount' sum='Total Variance'/>
+                <field name='is_above_budget'/>
+                <field name='currency_id' column_invisible='1'/>
+                <field name='company_id' groups='base.group_multi_company' column_invisible='1'/>
+            </list>
+        </field>
+    </record>
+    <record id='account_budget_report_view_form' model='ir.ui.view'>
+        <field name='name'>complete.account.budget.report.form</field>
+        <field name='model'>complete.account.budget.report</field>
+        <field name='arch' type='xml'>
+            <form string='Budget Report'>
+                <sheet>
+                    <group>
+                        <field name='budget_id'/>
+                        <field name='plan_id'/>
+                        <field name='analytic_account_id'/>
+                        <field name='date_from'/>
+                        <field name='date_to'/>
+                        <field name='state'/>
+                        <field name='planned_amount'/>
+                        <field name='achieved_amount'/>
+                        <field name='committed_amount'/>
+                        <field name='total_amount'/>
+                        <field name='variance_amount'/>
+                        <field name='is_above_budget'/>
+                        <field name='currency_id' invisible='1'/>
+                        <field name='company_id' invisible='1'/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id='account_budget_report_view_search' model='ir.ui.view'>
+        <field name='name'>complete.account.budget.report.search</field>
+        <field name='model'>complete.account.budget.report</field>
+        <field name='arch' type='xml'>
+            <search string='Budget Report'>
+                <field name='budget_id'/>
+                <field name='analytic_account_id'/>
+                <field name='plan_id'/>
+                <filter name='filter_date' date='date_from' default_period='year'/>
+                <separator/>
+                <filter name='group_analytic_account' string='Analytic Account' context='{&quot;group_by&quot;: &quot;analytic_account_id&quot;}'/>
+                <filter name='group_budget' string='Budget' context='{&quot;group_by&quot;: &quot;budget_id&quot;}'/>
+                <filter name='group_plan' string='Analytic Plan' context='{&quot;group_by&quot;: &quot;plan_id&quot;}'/>
+            </search>
+        </field>
+    </record>
+    <record id='action_account_budget_report' model='ir.actions.act_window'>
+        <field name='name'>Budget Report</field>
+        <field name='res_model'>complete.account.budget.report</field>
+        <field name='path'>analytic-budget-report</field>
+        <field name='view_mode'>graph,pivot,list,form</field>
+        <field name='search_view_id' ref='account_budget_report_view_search'/>
+        <field name='context'>{&quot;search_default_filter_date&quot;: 1}</field>
+    </record>
+    <record id='action_account_budget_report_refresh' model='ir.actions.server'>
+        <field name='name'>Refresh Budget Report</field>
+        <field name='model_id' ref='model_complete_account_budget_report'/>
+        <field name='state'>code</field>
+        <field name='code'>action = env['complete.account.budget.report'].action_open_refreshed_report()</field>
+    </record>
+</odoo>
