@@ -56,6 +56,10 @@ class PayrollDocsPayslipExtension(odoo_models.Model):  # doc-pay
 
     def _check_create_documents(self):  # doc-pay
         self.ensure_one()
+        # Draft prints stay attached to the payslip messages; the employee
+        # document is only filed once the payslip is validated or paid.
+        if self.state not in ("validated", "paid"):
+            return False
         employee = self.employee_id.sudo()  # doc-pay
         if employee and not employee.hr_employee_payroll_folder_id:  # doc-pay
             employee._generate_employee_documents_folders()  # doc-pay
@@ -82,6 +86,14 @@ class PayrollDocsPayslipExtension(odoo_models.Model):  # doc-pay
         )
         return {partner.id: "view"} if partner else {}  # doc-pay
 
+    def action_payslip_done(self):  # doc-pay
+        """Archive the validated payslip PDF once validation completes."""
+        outcome = super().action_payslip_done()
+        for slip in self:  # doc-pay
+            if slip.state in ("validated", "paid") and not slip._get_payslip_document():
+                slip._generate_pdf()
+        return outcome
+
     def _pdf_post_create(self, pdf_content=None, filename=None):  # doc-pay
         """Archive the payslip PDF in the Payroll folder and create My Drive shortcuts.
 
@@ -93,6 +105,10 @@ class PayrollDocsPayslipExtension(odoo_models.Model):  # doc-pay
         outcome = super()._pdf_post_create(pdf_content, filename)  # doc-pay
         doc_model = self.env["documents.document"].sudo()  # doc-pay
         for slip in self.sudo():
+            if slip.state not in ("validated", "paid"):
+                # A draft-state print only attaches the PDF to the payslip; the
+                # employee document is filed after validation.
+                continue
             employee = slip.employee_id
             if not employee:
                 continue
