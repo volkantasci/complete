@@ -415,7 +415,7 @@ class CompleteDocumentsDocument(models.Model):
         affected = (
             self.env["documents.document"].with_context(active_test=False).browse(list(target_ids))
         )
-        affected.write({"company_id": company_id})
+        affected.with_context(documents_company_syncing=True).write({"company_id": company_id})
         return affected
 
     @api.depends("name", "attachment_id.name")
@@ -832,7 +832,7 @@ class CompleteDocumentsDocument(models.Model):
         elif "active" in vals and vals["active"]:
             vals = dict(vals, trashed_date=False)
         result = super().write(vals)
-        if "company_id" in vals:
+        if "company_id" in vals and not self.env.context.get("documents_company_syncing"):
             for rec in self:
                 rec._update_company(rec.company_id.id)
         if "raw" in vals or "attachment_id" in vals or "type" in vals:

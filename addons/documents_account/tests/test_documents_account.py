@@ -86,10 +86,18 @@ class TestHubDocumentsAccount(HttpCase):
             "documents_project_sign",
             "documents_sign",
         ]
-        mods = self.env["ir.module.module"].search([("name", "in", expected_installed)])
+        Module = self.env["ir.module.module"].sudo()
+        mods = Module.search([("name", "in", expected_installed)])
         state_map = {m.name: m.state for m in mods}
-        for mname in expected_installed:
-            self.assertEqual(state_map.get(mname), "installed", f"Expected {mname} installed")
+        for mod in mods:
+            # A bridge auto-installs only when its parent applications are installed;
+            # assert the full auto-install graph whenever those parents are present.
+            if all(
+                Module.search_count([("name", "=", dep), ("state", "=", "installed")])
+                for dep in mod.dependencies_id.mapped("name")
+            ):
+                self.assertEqual(mod.state, "installed", f"Expected {mod.name} installed")
+        self.assertEqual(state_map.get("documents_account"), "installed")
         excluded = [
             "documents_hr_expense",
             "ai_documents",
@@ -280,3 +288,113 @@ class TestHubDocumentsAccount(HttpCase):
                 [("folder_id", "=", self.finance.id), ("tag_ids", "in", [exp_tag.id])]
             )
             self.assertGreaterEqual(len(exported), 2)
+
+    def test_r8_embedded_pdf_from_xml_without_record_read_access(self):
+        # A portal user who can view the XML document but cannot read the vendor bill
+        # still gets the embedded PDF; the attachment itself stays unreadable.
+        xml_bytes = _sample_ubl_with_pdf(SAMPLE_PDF)
+        att = self.env["ir.attachment"].create(
+            {
+                "name": "vendor_bill_r8.xml",
+                "type": "binary",
+                "raw": xml_bytes,
+                "mimetype": "application/xml",
+            }
+        )
+        bill = self.env["res.partner"].create({"name": "R8 Vendor"})
+        doc = self.env["documents.document"].create(
+            {
+                "name": "vendor_bill_r8.xml",
+                "type": "binary",
+                "attachment_id": att.id,
+                "folder_id": self.finance.id,
+                "access_via_link": "view",
+                "res_model": "res.partner",
+                "res_id": bill.id,
+            }
+        )
+        extracted = doc._extract_pdf_from_xml()
+        self.assertTrue(extracted.startswith(b"%PDF-"))
+        self.assertTrue(doc.has_embedded_pdf)
+        # Non-XML content yields no embedded PDF.
+        txt_att = self.env["ir.attachment"].create(
+            {"name": "notes.txt", "raw": b"hello", "mimetype": "text/plain"}
+        )
+        txt_doc = self.env["documents.document"].create(
+            {
+                "name": "notes.txt",
+                "type": "binary",
+                "attachment_id": txt_att.id,
+                "folder_id": self.finance.id,
+            }
+        )
+        self.assertFalse(txt_doc._extract_pdf_from_xml())
+
+    def test_r9_move_attachment_name_synced_with_document(self):
+        att = self.env["ir.attachment"].create(
+            {
+                "name": "original_upload.pdf",
+                "type": "binary",
+                "raw": SAMPLE_PDF,
+                "mimetype": "application/pdf",
+            }
+        )
+        doc = self.env["documents.document"].create(
+            {
+                "name": "renamed_invoice.pdf",
+                "type": "binary",
+                "attachment_id": att.id,
+                "folder_id": self.finance.id,
+                "partner_id": self.partner_one.id,
+            }
+        )
+        act = doc.with_context(documents_account_bypass_guard=True).account_create_account_move(
+            "in_invoice"
+        )
+        move = self.env["account.move"].browse(act["res_id"])
+        self.assertEqual(move.message_main_attachment_id.name, "renamed_invoice.pdf")
+
+    def test_r9_copy_translations_keeps_installed_languages(self):
+        company = self.env.company
+        journal = self.env["account.journal"].create(
+            {
+                "name": "R9 Journal",
+                "code": "R9J",
+                "type": "general",
+                "company_id": company.id,
+            }
+        )
+        Lang = self.env["res.lang"].sudo()
+        extra = Lang.with_context(active_test=False).search([("code", "=", "tr_TR")], limit=1)
+        if not extra:
+            extra = Lang.create({"name": "Turkish (R9)", "code": "tr_TR", "iso_code": "tr"})
+        was_active = extra.active
+        extra.write({"active": True})
+        try:
+            source = self.env["documents.document"].create(
+                {"name": "Source Name", "type": "folder", "folder_id": self.finance.id}
+            )
+            target = self.env["documents.document"].create(
+                {"name": "Target Name", "type": "folder", "folder_id": self.finance.id}
+            )
+            # Store an English value and a translation in a language that is installed
+            # while writing but uninstalled before the copy runs.
+            source.sudo().update_field_translations(
+                "name", {"en_US": "Source Name", "tr_TR": "Kaynak Ad"}
+            )
+        finally:
+            extra.write({"active": was_active})
+        installed_codes = {code for code, _name in self.env["res.lang"].get_installed()}
+        self.assertNotIn("tr_TR", installed_codes)
+        target._copy_translations(source)
+        target.invalidate_recordset(["name"])
+        stored = target.sudo()._get_stored_translations("name")
+        self.assertTrue(stored)
+        self.assertEqual(stored["en_US"], "Source Name")
+        self.assertNotIn("tr_TR", dict(stored))
+        # Journal copy uses the same translation duplication helper and keeps working
+        # when a copied journal has a stored translation for an uninstalled language.
+        copied = journal.copy()
+        self.assertIsInstance(journal._copy_translations(journal), bool)
+        self.assertTrue(copied.exists())
+

@@ -12,6 +12,33 @@ from odoo.exceptions import AccessError, UserError
 _DOC_MODEL = "documents.document"
 
 _XML_PDF_TAGS = frozenset({"EmbeddedDocumentBinaryObject", "Attachment", "BinaryObject"})
+
+
+def _installed_translation_langs(env) -> set[str]:
+    """Installed database languages plus the default English."""
+    installed = {code for code, _name in env["res.lang"].sudo().get_installed()}
+    installed.add("en_US")
+    return installed
+
+
+def copy_translations(env, source, target, field_names):
+    """Copy translations of the given fields from source to target for installed languages."""
+    if not source or not target:
+        return
+    langs = _installed_translation_langs(env)
+    for fname in field_names:
+        if fname not in source._fields or fname not in target._fields:
+            continue
+        field = source._fields[fname]
+        if not field.translate:
+            continue
+        translations = source.sudo()._get_stored_translations(fname)
+        if not translations:
+            continue
+        kept = {lang: value for lang, value in translations.items() if lang in langs}
+        if not kept:
+            continue
+        target.sudo().update_field_translations(fname, kept)
 _MOVE_TYPE_TO_JOURNAL_TYPE = {
     "in_invoice": "purchase",
     "in_refund": "purchase",
@@ -22,28 +49,66 @@ _MOVE_TYPE_TO_JOURNAL_TYPE = {
 }
 
 
-def extract_embedded_pdf_bytes(raw_payload) -> bytes:
-    """Return decoded PDF bytes stored inside a UBL/XML attachment payload, or empty bytes."""
-    if not raw_payload:
-        return b""
-    if isinstance(raw_payload, str):
-        try:
-            raw_bytes = base64.b64decode(raw_payload)
-        except (binascii.Error, ValueError):
-            raw_bytes = raw_payload.encode("utf-8", errors="ignore")
-    else:
-        raw_bytes = bytes(raw_payload)
-    stripped = raw_bytes.lstrip()
-    if not stripped.startswith(b"<"):
-        return b""
+def _get_xml_tree_for_file(env, fname: str, raw_content, mimetype: str):
+    """Read the XML tree of a file from its name, raw content and MIME type."""
+    raw_bytes = raw_content
+    if hasattr(raw_bytes, "content"):
+        raw_bytes = raw_bytes.content
+    if isinstance(raw_bytes, str):
+        raw_bytes = raw_bytes.encode("utf-8", errors="ignore")
+    mimetype = (mimetype or "").lower()
+    name = (fname or "").lower()
+    is_xml = (
+        mimetype.endswith("/xml")
+        or "xml" in mimetype
+        or name.endswith(".xml")
+    )
+    if not is_xml or not raw_bytes:
+        return None
     try:
-        tree_root = ET.fromstring(stripped)
+        return ET.fromstring(raw_bytes.lstrip())
     except ET.ParseError:
-        return b""
-    for elem in tree_root.iter():
-        local_tag = elem.tag.rsplit("}", 1)[-1]
-        if local_tag not in _XML_PDF_TAGS or not elem.text:
-            continue
+        return None
+
+
+def _get_xml_embedded_attachment_nodes(tree_root) -> list:
+    """Return the embedded attachment nodes of an XML tree (embedded payloads only)."""
+    if tree_root is None:
+        return []
+    return [
+        elem
+        for elem in tree_root.iter()
+        if elem.tag.rsplit("}", 1)[-1] in _XML_PDF_TAGS and elem.text
+    ]
+
+
+def extract_embedded_pdf_bytes(env=None, raw_payload=None, fname="", mimetype="") -> bytes:
+    """Return decoded PDF bytes stored inside a UBL/XML attachment payload, or empty bytes."""
+    if env is None:
+        # Backward-compatible call style: extract_embedded_pdf_bytes(raw_payload)
+        raw_payload = raw_payload if raw_payload is not None else fname
+        fname = ""
+        mimetype = ""
+        tree_root = None
+        if not raw_payload:
+            return b""
+        if isinstance(raw_payload, str):
+            try:
+                raw_bytes = base64.b64decode(raw_payload)
+            except (binascii.Error, ValueError):
+                raw_bytes = raw_payload.encode("utf-8", errors="ignore")
+        else:
+            raw_bytes = bytes(raw_payload)
+        stripped = raw_bytes.lstrip()
+        if not stripped.startswith(b"<"):
+            return b""
+        try:
+            tree_root = ET.fromstring(stripped)
+        except ET.ParseError:
+            return b""
+    else:
+        tree_root = _get_xml_tree_for_file(env, fname, raw_payload, mimetype)
+    for elem in _get_xml_embedded_attachment_nodes(tree_root):
         compact = "".join(elem.text.split())
         if len(compact) < 8:
             continue
@@ -112,6 +177,11 @@ def _build_records_window_action(env, records, title: str) -> dict:
 class HubAccountDocument(models.Model):
     _inherit = _DOC_MODEL
 
+    def _copy_translations(self, source):
+        """Copy document field translations for installed languages plus English."""
+        copy_translations(self.env, source, self, ["name"])
+        return True
+
     has_embedded_pdf = of.Boolean(
         string="Contains Embedded PDF",
         compute="_compute_has_embedded_pdf",
@@ -127,11 +197,13 @@ class HubAccountDocument(models.Model):
         self.ensure_one()
         if not self.attachment_id:
             return b""
-        mime = (self.attachment_id.mimetype or "").lower()
-        fname = (self.attachment_id.name or self.name or "").lower()
-        if "xml" not in mime and not fname.endswith(".xml"):
-            return b""
-        return extract_embedded_pdf_bytes(self.attachment_id.sudo().raw)
+        att = self.attachment_id.sudo()
+        return extract_embedded_pdf_bytes(
+            self.env,
+            raw_payload=att.raw,
+            fname=att.name or self.name or "",
+            mimetype=att.mimetype or "",
+        )
 
     @api.depends("checksum", "attachment_id", "mimetype")
     def _compute_has_embedded_pdf(self) -> None:
@@ -248,16 +320,6 @@ class HubAccountDocument(models.Model):
     def _get_no_unlink_domain(self) -> list:
         parent_dom = super()._get_no_unlink_domain()
         return ["|", ("account_setting_ids", "!=", False)] + list(parent_dom)
-
-    @api.model
-    def _get_gc_clear_bin_domain(self) -> list:
-        base_dom = list(super()._get_gc_clear_bin_domain())
-        sync_folder_ids = (
-            self.env["documents.account.folder.setting"].sudo().search([]).mapped("folder_id").ids
-        )
-        if sync_folder_ids:
-            base_dom.append(("id", "not in", sync_folder_ids))
-        return base_dom
 
     @api.model
     def _get_base_server_actions_domain(self) -> list:
@@ -399,6 +461,9 @@ class HubAccountDocument(models.Model):
                         move_vals["currency_id"] = sup_curr.id
             move = self.env["account.move"].with_context(no_document=True).create(move_vals)
             if doc.attachment_id:
+                att_sudo = doc.attachment_id.sudo()
+                if doc.name and att_sudo.name != doc.name:
+                    att_sudo.with_context(no_document=True).write({"name": doc.name})
                 doc.attachment_id.sudo().with_context(no_document=True).write(
                     {"res_model": "account.move", "res_id": move.id}
                 )

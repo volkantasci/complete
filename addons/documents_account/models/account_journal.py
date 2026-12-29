@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import api, models
 
+from .documents_document import copy_translations
+
 _DOC_MODEL = "documents.document"
 
 _JOURNAL_SUBFOLDER_META = {
@@ -30,6 +32,17 @@ _JOURNAL_SUBFOLDER_META = {
 
 class HubAccountJournal(models.Model):
     _inherit = "account.journal"
+
+    def _copy_translations(self, source):
+        """Copy journal field translations for installed languages plus English."""
+        copy_translations(self.env, source, self, ["name"])
+        return True
+
+    def copy(self, default=None):
+        copies = super().copy(default=default)
+        for source, target in zip(self, copies, strict=True):
+            target._copy_translations(source)
+        return copies
 
     def _documents_configure_sync(self) -> None:
         """Ensure folder, tag, mapping rule, and pinned server actions exist for each journal."""

@@ -221,9 +221,9 @@ class CompleteDocumentsCompany(models.Model):
         ]
         if not folder_field_names:
             return [("id", "=", 0)]
-        domain = []
-        for fname in folder_field_names:
-            domain = ["|"] + [(fname, "in", list(folder_ids))] + domain
+        domain = [(folder_field_names[0], "in", list(folder_ids))]
+        for fname in folder_field_names[1:]:
+            domain = ["|", (fname, "in", list(folder_ids))] + domain
         return domain
 
 
