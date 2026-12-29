@@ -1,0 +1,2056 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_workorder
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:11+0000\n"
+"PO-Revision-Date: 2026-12-29 16:30+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "1 Units"
+msgstr "1 Adet"
+
+#. module: mrp_workorder
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_check__product_label_format__2x7
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__product_label_format__2x7
+msgid "2 x 7"
+msgstr "2 x 7"
+
+#. module: mrp_workorder
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_check__product_label_format__4x12
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__product_label_format__4x12
+msgid "4 x 12"
+msgstr "4 x 12"
+
+#. module: mrp_workorder
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_check__lot_label_format__4x12_lots
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__lot_label_format__4x12_lots
+msgid "4 x 12 (One per lot/SN)"
+msgstr "4 x 12 (Lot/Seri başına bir)"
+
+#. module: mrp_workorder
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_check__lot_label_format__4x12_units
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__lot_label_format__4x12_units
+msgid "4 x 12 (One per unit)"
+msgstr "4 x 12 (Birim başına bir)"
+
+#. module: mrp_workorder
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_check__product_label_format__4x7
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__product_label_format__4x7
+msgid "4 x 7"
+msgstr "4 x 7"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_bom_form
+msgid "<span class=\"o_stat_text\">Instructions</span>"
+msgstr "<span class=\"o_stat_text\">Talimatlar</span>"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_workorder_form
+msgid "<span class=\"o_stat_text\">Open Shop Floor</span>"
+msgstr "<span class=\"o_stat_text\">Üretim Alanını Aç</span>"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_bom_form
+msgid "<span class=\"o_stat_text\">Operations</span>"
+msgstr "<span class=\"o_stat_text\">Operasyonlar</span>"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_production_form
+msgid "<span class=\"o_stat_text\">Shop Floor</span>"
+msgstr "<span class=\"o_stat_text\">Üretim Alanı</span>"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_res_groups
+msgid "Access Groups"
+msgstr "Erişim Grupları"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Activate your Work Centers"
+msgstr "İş Merkezlerinizi Etkinleştirin"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production__employee_ids
+msgid "Active Operators"
+msgstr "Etkin Operatörler"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Add"
+msgstr "Ekle"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_mrp_production_additional_workorder
+msgid "Add Additional Work Order to Manufacturing Order"
+msgstr "Üretim Emrine Ek İş Emri Ekle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Add By-product"
+msgstr "Yan Ürün Ekle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Add Component"
+msgstr "Bileşen Ekle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Add Note"
+msgstr "Not Ekle"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_check_add_step_form
+msgid "Add Step"
+msgstr "Adım Ekle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_production.py:0
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_additional_workorder_form
+msgid "Add Work Order"
+msgstr "İş Emri Ekle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Add Workcenter"
+msgstr "İş Merkezi Ekle"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__propose_change__change_type__set_picture
+msgid "Add a New Picture"
+msgstr "Yeni Fotoğraf Ekle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Add a New picture"
+msgstr "Yeni fotoğraf ekle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_check_add_step_form
+msgid "Add a Step"
+msgstr "Adım Ekle"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_production_view_form_log_note
+msgid "Add production notes visible to Shop Floor operators..."
+msgstr "Üretim Alanı operatörlerine görünür üretim notları ekleyin..."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Add/Modify Step"
+msgstr "Adım Ekle/Değiştir"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Adjust your search filters or switch tabs to display active manufacturing work."
+msgstr "Etkin üretim işlerini görmek için arama filtrelerinizi ayarlayın veya sekmeleri değiştirin."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__all_employees_allowed
+msgid "All Employees Allowed"
+msgstr "Tüm Çalışanlar İzinli"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_mrp_production__picking_type_auto_close
+#: model:ir.model.fields,help:mrp_workorder.field_stock_picking_type__auto_close_production
+msgid "Allow operators to close the entire manufacturing order directly from Overview cards or the final work order."
+msgstr "Operatörlerin tüm üretim emrini doğrudan Genel Bakış kartlarından veya son iş emrinden kapatmasına izin verin."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter__employee_ids
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__allowed_employees
+msgid "Allowed Employees"
+msgstr "İzin Verilen Çalışanlar"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Apply"
+msgstr "Uygula"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Assemble main frame"
+msgstr "Ana çerçeveyi monte et"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/quality_steps.py:0
+msgid "Assign a lot or serial number to the finished product before printing lot labels."
+msgstr "Lot etiketlerini yazdırmadan önce mamul ürüne bir lot veya seri numarası atayın."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__employee_assigned_ids
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_workorder_form
+msgid "Assigned Operators"
+msgstr "Atanmış Operatörler"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/quality_steps.py:0
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__worksheet_document
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_routing_workcenter_form
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_point_form
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__worksheet_filename
+msgid "Attachment Filename"
+msgstr "Ek Dosya Adı"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_point_worksheet_preview
+msgid "Attachment Preview"
+msgstr "Ek Önizleme"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__available_packaging_ids
+msgid "Available Packaging"
+msgstr "Mevcut Ambalaj"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Back"
+msgstr "Geri"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Backspace"
+msgstr "Geri Sil"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__component_barcode
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move__product_barcode
+msgid "Barcode"
+msgstr "Barkod"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_mrp_bom
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__bom_id
+msgid "Bill of Material"
+msgstr "Ürün Reçetesi"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Blocked"
+msgstr "Engellendi"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__byproduct_id
+msgid "By-Product To Register"
+msgstr "Kaydedilecek Yan Ürün"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "C"
+msgstr "C"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "Cannot start a finished or cancelled work order."
+msgstr "Tamamlanmış veya iptal edilmiş bir iş emri başlatılamaz."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_res_config_settings__wo_shop_floor_maximum_card_count
+msgid "Cap how many manufacturing orders load per Shop Floor page."
+msgstr "Üretim Alanı sayfası başına yüklenecek üretim emri sayısını sınırlayın."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Captured photo"
+msgstr "Çekilen fotoğraf"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__change_type
+msgid "Change Type"
+msgstr "Değişiklik Türü"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Choose Operator"
+msgstr "Operatör Seç"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Clear"
+msgstr "Temizle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_point_worksheet_preview
+msgid "Close"
+msgstr "Kapat"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production__picking_type_auto_close
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_picking_type__auto_close_production
+msgid "Close Manufacturing Orders"
+msgstr "Üretim Emirlerini Kapat"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__columns
+msgid "Columns"
+msgstr "Sütunlar"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "Complete all mandatory work order checks before finishing: %s."
+msgstr "Bitirmeden önce tüm zorunlu iş emri kontrollerini tamamlayın: %s."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__component_id
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "Component"
+msgstr "Bileşen"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__bom_line_id
+msgid "Component To Register"
+msgstr "Kaydedilecek Bileşen"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__component_tracking
+msgid "Component Tracking"
+msgstr "Bileşen İzleme"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__component_uom_id
+msgid "Component Unit"
+msgstr "Bileşen Birimi"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/controllers/main.py:0
+msgid "Component line not found."
+msgstr "Bileşen satırı bulunamadı."
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/controllers/main.py:0
+msgid "Component move not found."
+msgstr "Bileşen hareketi bulunamadı."
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Configure later"
+msgstr "Daha sonra yapılandır"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_propose_change_form
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Confirmed"
+msgstr "Onaylandı"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__custom_quantity
+msgid "Copies"
+msgstr "Kopyalar"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Create Employee"
+msgstr "Çalışan Oluştur"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Create new work center"
+msgstr "Yeni iş merkezi oluştur"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__create_uid
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__create_uid
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__create_date
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__create_date
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter_productivity__currency_id
+msgid "Currency"
+msgstr "Kur"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__current_quality_check_id
+msgid "Current Step"
+msgstr "Geçerli Adım"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__product_description_variants
+msgid "Custom Description"
+msgstr "Özel Açıklama"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__date_start
+msgid "Date Start"
+msgstr "Başlangıç Tarihi"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_mrp_workcenter__employee_costs_hour
+msgid "Default hourly labor cost per operator when an employee has no individual hourly cost configured."
+msgstr "Bir çalışanın bireysel saatlik maliyeti yapılandırılmadığında operatör başına varsayılan saatlik işçilik maliyeti."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__propose_change__change_type__remove_step
+msgid "Delete a Step"
+msgstr "Adımı Sil"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_check_add_step_form
+msgid "Describe the step guidance..."
+msgstr "Adım rehberini açıklayın..."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_production_view_form_log_note
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_additional_workorder_form
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_propose_change_form
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_check_add_step_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Dismiss banner"
+msgstr "Bildirimi kapat"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_bom__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_backorder__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_routing_workcenter__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter_productivity__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_publisher_warranty_contract__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_res_groups__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_picking_type__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_stock_picking_type__prefill_shop_floor_lots
+msgid "Display reserved component lot or serial lines immediately inside Shop Floor so they can be confirmed in one click."
+msgstr "Ayrılmış bileşen lot veya seri satırlarını Üretim Alanı içinde hemen gösterin, böylece tek tıkla onaylanabilir."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mrp_workorder/models/quality_steps.py:0
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Duration"
+msgstr "Süre"
+
+#. module: mrp_workorder
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_check__product_label_format__dymo
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__product_label_format__dymo
+msgid "Dymo"
+msgstr "Dymo"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Edit Quantity"
+msgstr "Miktarı Düzenle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Edit note"
+msgstr "Notu düzenle"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_hr_employee
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__employee_assigned_ids
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter_productivity__employee_id
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_routing_workcenter__employee_ratio
+msgid "Employee Capacity"
+msgstr "Çalışan Kapasitesi"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__employee_costs_hour
+msgid "Employee Cost Snapshot"
+msgstr "Çalışan Maliyet Anlık Görüntüsü"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter__employee_costs_hour
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter_productivity__employee_cost
+msgid "Employee Hourly Cost"
+msgstr "Çalışan Saatlik Maliyeti"
+
+#. module: mrp_workorder
+#: model:res.groups,comment:mrp_workorder.group_mrp_wo_shop_floor
+msgid "Enable the fullscreen Shop Floor workspace and quick links on manufacturing forms."
+msgstr "Tam ekran Üretim Alanı çalışma alanını ve üretim formlarındaki hızlı bağlantıları etkinleştirin."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Enter a valid duration such as 12m 30s or 01:15."
+msgstr "12m 30s veya 01:15 gibi geçerli bir süre girin."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Enter operator PIN"
+msgstr "Operatör PIN'i girin"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Enter shop floor production notes..."
+msgstr "Üretim alanı üretim notlarını girin..."
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_workcenter_form
+msgid "Everyone"
+msgstr "Herkes"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__duration_expected
+msgid "Expected Duration"
+msgstr "Öngörülen Süre"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_propose_change_form
+msgid "Explain why this instruction update is recommended..."
+msgstr "Bu talimat güncellemesinin neden önerildiğini açıklayın..."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__extra_html
+msgid "Extra Content"
+msgstr "Ekstra İçerik"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Fail"
+msgstr "Başarısız"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/quality_steps.py:0
+msgid "Failed"
+msgstr "Başarısız"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__quality_check_fail
+msgid "Failed Steps"
+msgstr "Başarısız Adımlar"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Favorites"
+msgstr "Yıldızlı"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Feedback Loop"
+msgstr "Geri Bildirim Döngüsü"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__finished_product_sequence
+msgid "Finished Product Sequence"
+msgstr "Mamul Ürün Sırası"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__print_format
+msgid "Format"
+msgstr "Biçim"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Formatted duration:"
+msgstr "Biçimlendirilmiş süre:"
+
+#. module: mrp_workorder
+#: model:ir.module.module,summary:base.module_mrp_workorder
+msgid "Fullscreen touch kiosk for manufacturing orders, work orders, live operator timers, and step instructions"
+msgstr "Üretim emirleri, iş emirleri, canlı operatör zamanlayıcıları ve adım talimatları için tam ekran dokunmatik kiosk"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Hide Demo Notice"
+msgstr "Demo Bildirimini Gizle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid ""
+"Hide the barcode testing notice permanently for Shop Floor users?\n"
+"                        You can still print both sheets anytime from Manufacturing Settings."
+msgstr ""
+"Barkod test bildirimi Üretim Alanı kullanıcıları için kalıcı olarak gizlensin mi?\n"
+"                        Her iki sayfayı da Üretim Ayarları'ndan istediğiniz zaman yazdırabilirsiniz."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_hr_employee__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_bom__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_backorder__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_routing_workcenter__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter_productivity__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_publisher_warranty_contract__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_res_config_settings__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_res_groups__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move_line__id
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_picking_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__blocked_by_workorder_id
+msgid "Insert after operation"
+msgstr "Operasyondan sonra ekle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Inspect component kit"
+msgstr "Bileşen kitini incele"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Install App"
+msgstr "Uygulamayı Yükle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Instruction Worksheet PDF"
+msgstr "Talimat Çalışma Sayfası PDF"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/controllers/main.py:0
+msgid "Instruction step not found."
+msgstr "Talimat adımı bulunamadı."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_bom__quality_point_count
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_routing_workcenter__quality_point_ids
+#: model:quality.point.test_type,name:mrp_workorder.test_type_instructions
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_routing_workcenter_form
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_point_form
+msgid "Instructions"
+msgstr "Talimatlar"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_routing_workcenter__quality_point_count
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__quality_point_count
+msgid "Instructions Count"
+msgstr "Talimat Sayısı"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_quality_check__component_barcode
+#: model:ir.model.fields,help:mrp_workorder.field_stock_move__product_barcode
+msgid "International Article Number used for product identification."
+msgstr "Ürün tanımlama için kullanılan Uluslararası Makale Numarası."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__is_workorder_step
+msgid "Is Workorder Step"
+msgstr "İş Emri Adımı"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__is_last_unfinished_wo
+msgid "Last Unfinished Work Order"
+msgstr "Son Tamamlanmamış İş Emri"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__write_uid
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__write_uid
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__write_date
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__write_date
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Load All Manufacturing Orders"
+msgstr "Tüm Üretim Emirlerini Yükle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Load Samples"
+msgstr "Örnekleri Yükle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Log Note"
+msgstr "Kayıt Notu"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__lot_label_format
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__lot_label_format
+msgid "Lot/SN Label Format"
+msgstr "Lot/Seri Etiket Biçimi"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "MO Filters"
+msgstr "MO Filtreleri"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "MO Pending"
+msgstr "Bekleyen MO"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "MO Ready"
+msgstr "Hazır MO"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_res_config_settings_form
+msgid "Manage and execute manufacturing orders from the dedicated Shop Floor workspace"
+msgstr "Üretim emirlerini özel Üretim Alanı çalışma alanından yönetin ve yürütün"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_routing_workcenter__default_picking_type_ids
+msgid "Manufacturing Operation Types"
+msgstr "Üretim Operasyon Türleri"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_mrp_production
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__production_id
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__production_id
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/stock_picking_type.py:0
+#: model:ir.actions.server,name:mrp_workorder.action_view_mrp_overview
+msgid "Manufacturing Overview"
+msgstr "Üretim Genel Bakışı"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/controllers/main.py:0
+msgid "Manufacturing order not found."
+msgstr "Üretim emri bulunamadı."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_res_config_settings__wo_shop_floor_maximum_card_count
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_res_config_settings_form
+msgid "Maximum number of cards per page"
+msgstr "Sayfa başına maksimum kart sayısı"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/res_config_settings.py:0
+msgid "Maximum number of cards per page must be a positive integer."
+msgstr "Sayfa başına maksimum kart sayısı pozitif bir tamsayı olmalıdır."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Menu"
+msgstr "Menü"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Modify Routing"
+msgstr "Rotayı Değiştir"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "More Work Centers"
+msgstr "Diğer İş Merkezleri"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__move_ids
+msgid "Move"
+msgstr "Hareket"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Move to work center"
+msgstr "İş merkezine taşı"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "My WO"
+msgstr "İş Emirlerim"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__note
+msgid "New Instructions"
+msgstr "Yeni Talimatlar"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Next Page"
+msgstr "Sonraki Sayfa"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__next_check_id
+msgid "Next Step"
+msgstr "Sonraki Adım"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "No available stock quants found in source location. Enter a lot or serial number above to register one directly."
+msgstr "Kaynak konumda kullanılabilir stok miktarı bulunamadı. Doğrudan kaydetmek için yukarıya bir lot veya seri numarası girin."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "No employee profiles exist in this company yet. Create an employee to assign operators in Shop Floor."
+msgstr "Bu firmada henüz çalışan profili yok. Üretim Alanı'nda operatör atamak için bir çalışan oluşturun."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "No operators are signed in yet. Add and select an operator to start processing work orders."
+msgstr "Henüz oturum açmış operatör yok. İş emirlerini işlemeye başlamak için bir operatör ekleyip seçin."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "No orders match this view"
+msgstr "Bu görünümle eşleşen sipariş yok"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/quality_steps.py:0
+msgid "No product is linked to this label printing step."
+msgstr "Bu etiket yazdırma adımına bağlı ürün yok."
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "No productivity loss record with category 'Productive' exists. Define one under Manufacturing Configuration before finishing work orders."
+msgstr "'Üretken' kategorisinde verimlilik kaybı kaydı yok. İş emirlerini bitirmeden önce Üretim Yapılandırması altında bir kayıt tanımlayın."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "No work centers are configured yet. Create your first work center or configure tabs later."
+msgstr "Henüz iş merkezi yapılandırılmadı. İlk iş merkezinizi oluşturun veya sekmeleri daha sonra yapılandırın."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_production.py:0
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_production_view_form_log_note
+msgid "Notes"
+msgstr "Notlar"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_mrp_routing_workcenter__employee_ratio
+msgid "Number of operators concurrently expected to run this operation."
+msgstr "Bu operasyonu eşzamanlı yürütmesi beklenen operatör sayısı."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Open Manufacturing Order"
+msgstr "Üretim Emrini Aç"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_workcenter_kanban
+msgid "Open in Shop Floor"
+msgstr "Üretim Alanında Aç"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Open the"
+msgstr "Taramayı test etmek için"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__operation_id
+msgid "Operation"
+msgstr "Operasyon"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_point_form
+msgid "Operation Step"
+msgstr "Operasyon Adımı"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production__check_ids
+msgid "Operation Steps"
+msgstr "Operasyon Adımları"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "Operation Type"
+msgstr "Operasyon Türü"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_additional_workorder_form
+msgid "Operation name..."
+msgstr "Operasyon adı..."
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_routing_bom.py:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_workcenter_form
+msgid "Operations"
+msgstr "Operasyonlar"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_bom__operation_count
+msgid "Operations Count"
+msgstr "Operasyon Sayısı"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__employee_id
+msgid "Operator"
+msgstr "Operatör"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "Operator %(emp)s is not authorized to run operations at %(wc)s."
+msgstr "%(emp)s operatörünün %(wc)s iş merkezinde operasyon yürütme yetkisi yok."
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "Operator not found."
+msgstr "Operatör bulunamadı."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Operators"
+msgstr "Operatörler"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Options"
+msgstr "Seçenekler"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model:ir.ui.menu,name:mrp_workorder.menu_mrp_dashboard
+msgid "Overview"
+msgstr "Genel Bakış"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__packaging_id
+msgid "Packaging"
+msgstr "Paketleme"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Pass"
+msgstr "Geçti"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__quality_check_todo
+msgid "Pending Steps"
+msgstr "Bekleyen Adımlar"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move__move_line_ids_picked
+msgid "Picked Move Lines"
+msgstr "Seçilen Hareket Satırları"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_stock_picking_type
+msgid "Picking Type"
+msgstr "Toplama Türü"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__picture
+msgid "Picture"
+msgstr "Fotoğraf"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/quality_steps.py:0
+msgid "Please upload or capture an image before completing this picture step."
+msgstr "Bu fotoğraf adımını tamamlamadan önce lütfen bir görsel yükleyin veya çekin."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move__picking_type_prefill_shop_floor_lots
+msgid "Pre-fill Shop Floor Lots"
+msgstr "Üretim Alanı Lotlarını Önceden Doldur"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_picking_type__prefill_shop_floor_lots
+msgid "Pre-fill lot/serial numbers"
+msgstr "Lot/seri numaralarını önceden doldur"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Previous Page"
+msgstr "Önceki Sayfa"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__previous_check_id
+msgid "Previous Step"
+msgstr "Önceki Adım"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__pricelist_id
+msgid "Pricelist"
+msgstr "Fiyat Listesi"
+
+#. module: mrp_workorder
+#: model:quality.point.test_type,name:mrp_workorder.test_type_print_lot_label
+msgid "Print Lot/SN Label"
+msgstr "Lot/Seri Etiketi Yazdır"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__print_packaging
+msgid "Print Packaging"
+msgstr "Ambalaj Yazdır"
+
+#. module: mrp_workorder
+#: model:quality.point.test_type,name:mrp_workorder.test_type_print_product_label
+msgid "Print Product Label"
+msgstr "Ürün Etiketi Yazdır"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_res_config_settings_form
+msgid "Print Shop Floor demo sheet"
+msgstr "Üretim Alanı demo sayfasını yazdır"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__with_price
+msgid "Print With Price"
+msgstr "Fiyatla Birlikte Yazdır"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_res_config_settings_form
+msgid "Print barcode commands"
+msgstr "Barkod komutlarını yazdır"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Print finish label"
+msgstr "Bitiş etiketi yazdır"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_quality_check_label_layout__print_packaging
+msgid "Print labels with each delivery order line's packaging."
+msgstr "Her teslimat siparişi satırının ambalajıyla etiket yazdırın."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Produce"
+msgstr "Üret"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "Producing quantity must be greater than zero before recording production."
+msgstr "Üretim kaydedilmeden önce üretilecek miktar sıfırdan büyük olmalıdır."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__product_ids
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "Product"
+msgstr "Ürün"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__product_label_format
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__product_label_format
+msgid "Product Label Format"
+msgstr "Ürün Etiket Biçimi"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Hareketleri (Stok Hareket Satırı)"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__product_tmpl_ids
+msgid "Product Tmpl"
+msgstr "Ürün Şablonu"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__product_uom_ids
+msgid "Product Uom"
+msgstr "Ürün Ölçü Birimi"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/wizard/propose_change.py:0
+msgid "Proposed attaching a new picture to step '%s'"
+msgstr "'%s' adımına yeni fotoğraf eklenmesi önerildi"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/wizard/propose_change.py:0
+msgid "Proposed removing step '%s'"
+msgstr "'%s' adımının kaldırılması önerildi"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_publisher_warranty_contract
+msgid "Publisher Warranty Contract"
+msgstr "Yayıncı Garanti Sözleşmesi"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Quality Checks"
+msgstr "Kalite Kontrolleri"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Quality Control"
+msgstr "Kalite Kontrol"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_quality_point
+msgid "Quality Inspection Control Point"
+msgstr "Kalite Denetim Kontrol Noktası"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_quality_check
+msgid "Quality Inspection Record"
+msgstr "Kalite Denetim Kaydı"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Quantity Produced"
+msgstr "Üretilen Miktar"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__move_quantity
+msgid "Quantity to print"
+msgstr "Yazdırılacak miktar"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__comment
+msgid "Reason / Comment"
+msgstr "Neden / Yorum"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "Recorded on completion: %s"
+msgstr "Tamamlandığında kaydedildi: %s"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_routing_workcenter_form
+msgid "Reference"
+msgstr "Referans"
+
+#. module: mrp_workorder
+#: model:quality.point.test_type,name:mrp_workorder.test_type_register_byproducts
+msgid "Register By-products"
+msgstr "Yan Ürünleri Kaydet"
+
+#. module: mrp_workorder
+#: model:quality.point.test_type,name:mrp_workorder.test_type_register_consumed_materials
+msgid "Register Consumed Materials"
+msgstr "Tüketilen Malzemeleri Kaydet"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Register Materials"
+msgstr "Malzemeleri Kaydet"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+#: model:quality.point.test_type,name:mrp_workorder.test_type_register_production
+msgid "Register Production"
+msgstr "Üretim Kaydet"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Register Production:"
+msgstr "Üretim Kaydet:"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Register Quantity / Lot"
+msgstr "Miktar / Lot Kaydet"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Reload Data"
+msgstr "Verileri Yeniden Yükle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Remove"
+msgstr "Kaldır"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_mrp_workcenter__employee_ids
+#: model:ir.model.fields,help:mrp_workorder.field_mrp_workorder__allowed_employees
+msgid "Restrict Shop Floor execution at this work center to selected operators. Leave empty to allow everyone."
+msgstr "Bu iş merkezindeki Üretim Alanı yürütmesini seçili operatörlerle sınırlayın. Herkese izin vermek için boş bırakın."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__result
+msgid "Result"
+msgstr "Sonuç"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__rows
+msgid "Rows"
+msgstr "Satırlar"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_res_config_settings__group_mrp_wo_shop_floor
+msgid "Run manufacturing operations from the fullscreen Shop Floor workspace."
+msgstr "Üretim operasyonlarını tam ekran Üretim Alanı çalışma alanından yürütün."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "START"
+msgstr "BAŞLAT"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_production.py:0
+msgid "Sample orders can only be created when no manufacturing orders exist."
+msgstr "Örnek siparişler yalnızca hiç üretim emri yokken oluşturulabilir."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_production_view_form_log_note
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Save favorite..."
+msgstr "Favori kaydet..."
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/stock_move.py:0
+msgid "Scan or enter a non-empty lot or serial number."
+msgstr "Boş olmayan bir lot veya seri numarası tarayın veya girin."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Scan or enter lot / serial number..."
+msgstr "Lot / seri numarası tarayın veya girin..."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Scrap"
+msgstr "Hurda"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Search By"
+msgstr "Arama Ölçütü"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Search Component for:"
+msgstr "Bileşen ara:"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Search Manufacturing Order for:"
+msgstr "Üretim Emri ara:"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Search Product for:"
+msgstr "Ürün ara:"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Search Work Center for:"
+msgstr "İş Merkezi ara:"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Select Operator"
+msgstr "Operatör Seç"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Select Operators"
+msgstr "Operatörleri Seç"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Select Stock Quant:"
+msgstr "Stok Miktarı Seç:"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "Select and log in an active operator before working on this operation."
+msgstr "Bu operasyon üzerinde çalışmadan önce etkin bir operatör seçip oturum açın."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Select or type..."
+msgstr "Seçin veya yazın..."
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/stock_move.py:0
+msgid "Selected stock quant was not found."
+msgstr "Seçilen stok miktarı bulunamadı."
+
+#. module: mrp_workorder
+#: model:ir.actions.client,name:mrp_workorder.action_mrp_display
+#: model:ir.model.fields,field_description:mrp_workorder.field_res_config_settings__group_mrp_wo_shop_floor
+#: model:ir.module.module,shortdesc:base.module_mrp_workorder
+#: model:ir.ui.menu,name:mrp_workorder.menu_mrp_workorder_root
+#: model:ir.ui.menu,name:mrp_workorder.menu_shop_floor
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_picking_type_form
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_res_config_settings_form
+msgid "Shop Floor"
+msgstr "Üretim Alanı"
+
+#. module: mrp_workorder
+#: model:ir.module.module,description:base.module_mrp_workorder
+msgid ""
+"Shop Floor (`mrp_workorder`)\n"
+"============================\n"
+"\n"
+"AGPL-3.0-only Manufacturing Shop Floor application for Odoo 20 Community, built under\n"
+"Track A-UX (`004-mrp-shop-floor`) for full visual and workflow parity across desktop,\n"
+"tablet landscape, mobile, and dark theme.\n"
+"\n"
+"Capabilities\n"
+"------------\n"
+"- Fullscreen Shop Floor workspace (`/odoo/shop-floor`) with first-load workcenter\n"
+"  onboarding, Overview (All MO), My WO, color-coded workcenter tabs (with blocked\n"
+"  danger status and automatic overflow `+` dropdown), search bar with MO/WO filter\n"
+"  facets and favorites, pagination, and scoped PWA installation.\n"
+"- Server-session operator sidebar & mobile drawer with PIN keypad validation,\n"
+"  Select Operators dialog, live per-workcenter elapsed minutes, and workcenter\n"
+"  Allowed Employees access enforcement.\n"
+"- Doubly-linked operation instruction steps (`quality.point` / `quality.check`):\n"
+"  Register Production (with lot/serial generation), Take a Picture, Register Consumed\n"
+"  Materials (with Stock Quant picker and indented tree sub-rows), Instructions\n"
+"  (fullscreen HTML + embedded PDF viewer), Register By-products, Print Product Label,\n"
+"  and Print Lot/SN Label.\n"
+"- Card Options (`⋮`) touch grid: Register Quantity / Lot, Scrap, Modify Routing\n"
+"  (Move to Work Center / Add Work Order), Add Component, Add By-product, Open\n"
+"  Manufacturing Order, Update Instructions (feedback loop to BOM chatter), Update\n"
+"  Employee Time Spent, and Workcenter Block / Unblock.\n"
+"- Hardware barcode scanner bus dispatch (`PAUS`, `NEXT`, `PRPL`, `CLWO`, `CLMO`,\n"
+"  MO/WO/Employee/Workcenter/Product/Lot scans) and dynamic Code128 PDF reference sheets.\n"
+"\n"
+"Wave R1 (046) deltas\n"
+"--------------------\n"
+"- **Gantt undo/rollback exact dates:** `mrp.workorder._web_gantt_get_undo_vals` drops only\n"
+"  the planned-date payloads that differ from the stored value by one second or less; any\n"
+"  non-date key is kept, and when nothing differs the original value set is written back.\n"
+"  `gantt_undo_drag_drop` and `action_rollback_scheduling` apply the helper per work order\n"
+"  (string or integer keys).\n"
+"- **Copied work-order check joins the chain:** `quality.check.copy` inserts the copy right\n"
+"  after the original whenever the original belongs to a work order or has a chain neighbour;\n"
+"  deleting the copy repairs the chain as before.\n"
+"- **Next sequence for new operation steps:** `quality.point.default_get` (with the operation\n"
+"  context) assigns the highest sequence of the operation plus 10, or 10 when the operation\n"
+"  has no step yet.\n"
+"- **Overview Produce footer:** the **Produce** footer button is shown only on manufacturing\n"
+"  order cards without work orders and with an auto-closing operation type; work-order cards\n"
+"  keep the baseline Produce / Mark as Done rules.\n"
+"- **Menu closes before its action:** the Shop Floor menu closes before a backend action\n"
+"  opens and reloads its state when the action closes.\n"
+"- **Quality step dialogs keep their record context:** the component exposes the step's check\n"
+"  record (`stepCheckRecord`, `moveCheckRecord`, `getStepCheckRecord`) and passes it to the\n"
+"  custom step/move hooks; rows without a check do not open a check dialog.\n"
+"- **Search dropdown anchoring:** the dropdown is anchored under its search toggle on desktop,\n"
+"  stacks vertically full-width on small screens, and the WO Filters container takes the full\n"
+"  row on the 390px viewport.\n"
+"- **Demo-sheet link visibility:** the **Print Shop Floor demo sheet** link in Manufacturing\n"
+"  Settings follows the computed `show_shopfloor_demo_sheet` flag (work orders enabled and\n"
+"  demo data present).\n"
+"- **Publisher activity filter:** the publisher warranty activity filters include the\n"
+"  work-order assigned-employees relation.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/mrp_workorder/`:\n"
+"\n"
+"![Shop Floor (Dark)](../../docs/assets/mrp_workorder/01-shop-floor-dark.png)\n"
+"\n"
+"![Shop Floor (Mobile)](../../docs/assets/mrp_workorder/01-shop-floor.mobile.png)\n"
+"\n"
+"![Shop Floor](../../docs/assets/mrp_workorder/01-shop-floor.png)\n"
+"\n"
+"![Work Centers Overview](../../docs/assets/mrp_workorder/02-work-centers-overview.png)\n"
+"\n"
+"![Shop Floor Overview with Produce only on the no-work-order card](../../docs/assets/mrp_workorder/03-shop-floor-overview-produce.png)\n"
+"\n"
+"![Shop Floor Overview (Mobile)](../../docs/assets/mrp_workorder/03-shop-floor-overview-produce.mobile.png)\n"
+"\n"
+"![Shop Floor Search Menu](../../docs/assets/mrp_workorder/04-shop-floor-search-menu.png)\n"
+"\n"
+"![Shop Floor Search Menu (Mobile)](../../docs/assets/mrp_workorder/04-shop-floor-search-menu.mobile.png)\n"
+"\n"
+"![Shop Floor Search Menu (Dark)](../../docs/assets/mrp_workorder/04-shop-floor-search-menu-dark.png)\n"
+"\n"
+"![Manufacturing Settings demo-sheet link](../../docs/assets/mrp_workorder/05-manufacturing-settings-demo-sheet.png)\n"
+msgstr ""
+"Üretim Alanı (`mrp_workorder`)\n"
+"==============================\n"
+"\n"
+"Odoo 20 Topluluk için AGPL-3.0-only Üretim Alanı uygulaması; Track A-UX\n"
+"(`004-mrp-shop-floor`) kapsamında masaüstü, tablet yatay, mobil ve koyu temada\n"
+"tam görsel ve iş akışı eşitliği için geliştirildi.\n"
+"\n"
+"Yetenekler\n"
+"-----------\n"
+"- Tam ekran Üretim Alanı çalışma alanı (`/odoo/shop-floor`): ilk yüklemede iş merkezi\n"
+"  başlangıcı, Genel Bakış (Tüm ÜE), İş Emirlerim, renk kodlu iş merkezi sekmeleri\n"
+"  (engellenmiş tehlike durumu ve otomatik taşma `+` açılır menüsü ile), ÜE/İE filtre\n"
+"  ölçütleri ve yıldızlılar içeren arama çubuğu, sayfalama ve kapsamlı PWA yüklemesi.\n"
+"- Sunucu oturumlu operatör kenar çubuğu ve mobil çekmece; PIN tuş takımı doğrulaması,\n"
+"  Operatör Seç iletişim kutusu, iş merkezi başına canlı geçen dakikalar ve iş merkezi\n"
+"  İzin Verilen Çalışanlar erişim zorlaması.\n"
+"- Çift bağlantılı operasyon talimatı adımları (`quality.point` / `quality.check`):\n"
+"  Üretim Kaydet (lot/seri üretimi ile), Fotoğraf Çek, Tüketilen Malzemeleri Kaydet\n"
+"  (Stok Miktarı seçici ve girintili ağaç alt satırları ile), Talimatlar (tam ekran\n"
+"  HTML + gömülü PDF görüntüleyici), Yan Ürünleri Kaydet, Ürün Etiketi Yazdır ve\n"
+"  Lot/Seri Etiketi Yazdır.\n"
+"- Kart Seçenekleri (`⋮`) dokunmatik ızgarası: Miktar / Lot Kaydet, Hurda, Rotayı\n"
+"  Değiştir (İş Merkezine Taşı / İş Emri Ekle), Bileşen Ekle, Yan Ürün Ekle, Üretim\n"
+"  Emrini Aç, Talimatları Güncelle (ürün reçetesi sohbetine geri bildirim döngüsü),\n"
+"  Çalışan Süresini Güncelle ve İş Merkezini Engelle / Engeli Kaldır.\n"
+"- Donanım barkod tarayıcı veri yolu gönderimi (`PAUS`, `NEXT`, `PRPL`, `CLWO`, `CLMO`,\n"
+"  ÜE/İE/Çalışan/İş Merkezi/Ürün/Lot taramaları) ve dinamik Code128 PDF başvuru sayfaları.\n"
+"\n"
+"Dalga R1 (046) farkları\n"
+"------------------------\n"
+"- **Gantt geri alma/geri yükleme tam tarihler:** `mrp.workorder._web_gantt_get_undo_vals`\n"
+"  yalnızca saklanan değerden bir saniye veya daha az farklı planlı tarih verilerini\n"
+"  çıkarır; tarih olmayan her anahtar korunur ve hiçbir şey farklı değilse özgün değer\n"
+"  kümesi geri yazılır. `gantt_undo_drag_drop` ve `action_rollback_scheduling` bu\n"
+"  yardımcıyı iş emri başına uygular (metin veya tamsayı anahtarlar).\n"
+"- **Kopyalanan iş emri denetimi zincire katılır:** `quality.check.copy`, özgün kayıt bir\n"
+"  iş emrine aitse veya zincir komşusu varsa kopyayı hemen özgün kaydın ardına ekler;\n"
+"  kopyayı silmek zinciri önceki gibi onarır.\n"
+"- **Yeni operasyon adımları için sonraki sıra:** `quality.point.default_get` (operasyon\n"
+"  bağlamı ile) operasyonun en yüksek sırasına 10 ekler, operasyonun henüz adımı yoksa 10\n"
+"  atar.\n"
+"- **Genel Bakış Üret alt bilgisi:** **Üret** alt bilgi düğmesi yalnızca iş emri olmayan\n"
+"  ve otomatik kapanan operasyon türüne sahip üretim emri kartlarında gösterilir; iş emri\n"
+"  kartları temel Üret / Yapıldı Olarak İşaretle kurallarını korur.\n"
+"- **Menü işleminden önce kapanır:** Üretim Alanı menüsü bir arka uç işlemi açılmadan\n"
+"  önce kapanır ve işlem kapandığında durumunu yeniden yükler.\n"
+"- **Kalite adımı iletişim kutuları kayıt bağlamını korur:** bileşen adımın denetim kaydını\n"
+"  (`stepCheckRecord`, `moveCheckRecord`, `getStepCheckRecord`) sunar ve bunu özel\n"
+"  adım/hareket kancalarına geçirir; denetimi olmayan satırlar denetim iletişim kutusu açmaz.\n"
+"- **Arama açılır menüsü sabitleme:** açılır menü masaüstünde arama düğmesinin altına\n"
+"  sabitlenir, küçük ekranlarda tam genişlikte dikey istiflenir ve İE Filtreleri\n"
+"  kapsayıcısı 390px görünüm alanında tüm satırı kaplar.\n"
+"- **Demo sayfası bağlantısı görünürlüğü:** Üretim Ayarları'ndaki **Üretim Alanı demo\n"
+"  sayfasını yazdır** bağlantısı hesaplanan `show_shopfloor_demo_sheet` bayrağını izler\n"
+"  (iş emirleri etkin ve demo verisi var).\n"
+"- **Yayıncı etkinlik filtresi:** yayıncı garanti etkinlik filtreleri, iş emrine atanmış\n"
+"  çalışanlar ilişkisini içerir.\n"
+"\n"
+"## Ekran görüntüleri\n"
+"\n"
+"Odoo 20 Topluluk üzerinde yakalandı (`1600x900` masaüstü açık/koyu, `390x844` mobil), `docs/assets/mrp_workorder/` altında:\n"
+"\n"
+"![Üretim Alanı (Koyu)](../../docs/assets/mrp_workorder/01-shop-floor-dark.png)\n"
+"\n"
+"![Üretim Alanı (Mobil)](../../docs/assets/mrp_workorder/01-shop-floor.mobile.png)\n"
+"\n"
+"![Üretim Alanı](../../docs/assets/mrp_workorder/01-shop-floor.png)\n"
+"\n"
+"![İş Merkezleri Genel Bakışı](../../docs/assets/mrp_workorder/02-work-centers-overview.png)\n"
+"\n"
+"![Yalnızca iş emri olmayan kartta Üret bulunan Üretim Alanı Genel Bakışı](../../docs/assets/mrp_workorder/03-shop-floor-overview-produce.png)\n"
+"\n"
+"![Üretim Alanı Genel Bakışı (Mobil)](../../docs/assets/mrp_workorder/03-shop-floor-overview-produce.mobile.png)\n"
+"\n"
+"![Üretim Alanı Arama Menüsü](../../docs/assets/mrp_workorder/04-shop-floor-search-menu.png)\n"
+"\n"
+"![Üretim Alanı Arama Menüsü (Mobil)](../../docs/assets/mrp_workorder/04-shop-floor-search-menu.mobile.png)\n"
+"\n"
+"![Üretim Alanı Arama Menüsü (Koyu)](../../docs/assets/mrp_workorder/04-shop-floor-search-menu-dark.png)\n"
+"\n"
+"![Üretim Ayarları demo sayfası bağlantısı](../../docs/assets/mrp_workorder/05-manufacturing-settings-demo-sheet.png)\n"
+
+#. module: mrp_workorder
+#: model:res.groups,name:mrp_workorder.group_mrp_wo_shop_floor
+msgid "Shop Floor Application"
+msgstr "Üretim Alanı Uygulaması"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_picking_type_form
+msgid "Shop Floor Behaviour"
+msgstr "Üretim Alanı Davranışı"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_propose_change
+msgid "Shop Floor Instruction Change Proposal"
+msgstr "Üretim Alanı Talimat Değişikliği Önerisi"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "Shop Floor Search"
+msgstr "Üretim Alanı Araması"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_quality_check_label_layout
+msgid "Shop Floor Step Product Label Layout"
+msgstr "Üretim Alanı Adımı Ürün Etiket Düzeni"
+
+#. module: mrp_workorder
+#: model:res.groups,name:mrp_workorder.group_mrp_wo_tablet_timer
+msgid "Shop Floor Work Order Timer"
+msgstr "Üretim Alanı İş Emri Zamanlayıcısı"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Shop Floor Workstation Overview"
+msgstr "Üretim Alanı İstasyon Genel Bakışı"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_res_config_settings__show_shopfloor_demo_sheet
+msgid "Show Shop Floor Demo Sheet Link"
+msgstr "Üretim Alanı Demo Sayfası Bağlantısını Göster"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_res_config_settings__group_mrp_wo_tablet_timer
+msgid "Show live elapsed duration timers on Shop Floor work order cards."
+msgstr "Üretim Alanı iş emri kartlarında canlı geçen süre zamanlayıcılarını gösterin."
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_res_config_settings_form
+msgid "Show live elapsed duration timers on work order cards in Shop Floor"
+msgstr "Üretim Alanı'ndaki iş emri kartlarında canlı geçen süre zamanlayıcılarını gösterin"
+
+#. module: mrp_workorder
+#: model:res.groups,comment:mrp_workorder.group_mrp_wo_tablet_timer
+msgid "Show live ticking elapsed duration counters on Shop Floor work order cards."
+msgstr "Üretim Alanı iş emri kartlarında canlı ilerleyen geçen süre sayaçlarını gösterin."
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "Source Document"
+msgstr "Kaynak Belge"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production__state_color
+msgid "State Color"
+msgstr "Durum Rengi"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move__note
+msgid "Step Instructions"
+msgstr "Adım Talimatları"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__quality_point_ids
+msgid "Step Templates"
+msgstr "Adım Şablonları"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/controllers/main.py:0
+msgid "Step not found."
+msgstr "Adım bulunamadı."
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_check_add_step_form
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_point_form
+msgid "Step title..."
+msgstr "Adım başlığı..."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__step_id
+msgid "Step to Update"
+msgstr "Güncellenecek Adım"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__check_ids
+msgid "Steps"
+msgstr "Adımlar"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_stock_move
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/wizard/propose_change.py:0
+msgid "Submitted instruction feedback for %s"
+msgstr "%s için talimat geri bildirimi gönderildi"
+
+#. module: mrp_workorder
+#: model:quality.point.test_type,name:mrp_workorder.test_type_picture
+msgid "Take a Picture"
+msgstr "Fotoğraf Çek"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_quality_check__component_tracking
+#: model:ir.model.fields,help:mrp_workorder.field_quality_check__product_tracking
+msgid "Technical field holding the tracking method. False on a storable product means it's tracked by quantity only."
+msgstr "İzleme yöntemini tutan teknik alan. Depolanabilir bir üründe False ise yalnızca miktarla izlenir."
+
+#. module: mrp_workorder
+#: model:ir.model.constraint,message:mrp_workorder.constraint_res_config_settings_positive_shop_floor_card_limit
+msgid "The Shop Floor per-page card limit must be greater than zero."
+msgstr "Üretim Alanı sayfa başına kart sınırı sıfırdan büyük olmalıdır."
+
+#. module: mrp_workorder
+#: model:ir.model.fields,help:mrp_workorder.field_res_config_settings__show_shopfloor_demo_sheet
+msgid "The demo sheet link is shown when work orders are enabled and demo data exists."
+msgstr "Demo sayfası bağlantısı, iş emirleri etkin ve demo verisi varken gösterilir."
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "This Station"
+msgstr "Bu İstasyon"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Time Clock"
+msgstr "Zaman Saati"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_res_config_settings__group_mrp_wo_tablet_timer
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_res_config_settings_form
+msgid "Timer"
+msgstr "Zamanlayıcı"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__name
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__title
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_routing_workcenter_form
+msgid "Title"
+msgstr "Başlık"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "To Do"
+msgstr "Yapılacak"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter_productivity__total_cost
+msgid "Total Labor Cost"
+msgstr "Toplam İşçilik Maliyeti"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__product_tracking
+msgid "Tracking Method"
+msgstr "İzleme Yöntemi"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__barcode_format
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_routing_workcenter_form
+msgid "Type"
+msgstr "Tip"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Undo"
+msgstr "Geri Al"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/controllers/main.py:0
+msgid "Unknown Shop Floor action: %s"
+msgstr "Bilinmeyen Üretim Alanı işlemi: %s"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Update Duration"
+msgstr "Süreyi Güncelle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Update Employee Time Spent"
+msgstr "Çalışan Harcanan Süreyi Güncelle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__propose_change__change_type__update_step
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_propose_change_form
+msgid "Update Instructions"
+msgstr "Talimatları Güncelle"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Update Time Spent"
+msgstr "Harcanan Süreyi Güncelle"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/wizard/propose_change.py:0
+msgid "Updated instructions for step '%s'"
+msgstr "'%s' adımının talimatları güncellendi"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Urgent"
+msgstr "Acil"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Use Lot/SN"
+msgstr "Lot/Seri Kullan"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Validate"
+msgstr "Doğrula"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "Variant Attributes"
+msgstr "Varyant Öznitelikleri"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "WH/MO/00001"
+msgstr "WH/MO/00001"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "WO"
+msgstr "WO"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "WO Filters"
+msgstr "WO Filtreleri"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_mrp_production_backorder
+msgid "Wizard to mark as done or create back order"
+msgstr "Tamamlandı olarak işaretleme veya ön teslimat oluşturma sihirbazı"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_mrp_workcenter
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__workcenter_id
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__workcenter_id
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_mrp_production_filter_shop_floor
+msgid "Work Center"
+msgstr "İş Merkezi"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_mrp_routing_workcenter
+msgid "Work Center Usage"
+msgstr "İş Merkezi Kullanımı"
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__workorder_id
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__workorder_id
+msgid "Work Order"
+msgstr "İş Emri"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move__check_id
+msgid "Work Order Steps"
+msgstr "İş Emri Adımları"
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/controllers/main.py:0
+msgid "Work order not found."
+msgstr "İş emri bulunamadı."
+
+#. module: mrp_workorder
+#: model:ir.model,name:mrp_workorder.model_mrp_workcenter_productivity
+msgid "Workcenter Productivity Log"
+msgstr "İş Merkezi Verimlilik Kaydı"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__employee_ids
+msgid "Working Operators"
+msgstr "Çalışan Operatörler"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__worksheet_document
+#: model:ir.model.fields,field_description:mrp_workorder.field_stock_move__worksheet_document
+msgid "Worksheet Document"
+msgstr "Çalışma Sayfası Belgesi"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "Workshop Assembly Item"
+msgstr "Atölye Montaj Kalemi"
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_quality_point_form
+msgid "Write clear operator instructions..."
+msgstr "Net operatör talimatları yazın..."
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "Your user account is not linked to an employee. Contact an administrator to link one."
+msgstr "Kullanıcı hesabınız bir çalışana bağlı değil. Bağlaması için bir yöneticiyle iletişime geçin."
+
+#. module: mrp_workorder
+#. odoo-python
+#: code:addons/mrp_workorder/models/mrp_workorder.py:0
+msgid "Your user account must be linked to an employee profile before tracking work order time."
+msgstr "İş emri süresini izlemeden önce kullanıcı hesabınız bir çalışan profiline bağlı olmalıdır."
+
+#. module: mrp_workorder
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_check__lot_label_format__zpl_lots
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__lot_label_format__zpl_lots
+msgid "ZPL (One per lot/SN)"
+msgstr "ZPL (Lot/Seri başına bir)"
+
+#. module: mrp_workorder
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_check__lot_label_format__zpl_units
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__lot_label_format__zpl_units
+msgid "ZPL (One per unit)"
+msgstr "ZPL (Birim başına bir)"
+
+#. module: mrp_workorder
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_check__product_label_format__zpl
+#: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__product_label_format__zpl
+msgid "ZPL Labels"
+msgstr "ZPL Etiketleri"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__zpl_preview
+msgid "ZPL Preview"
+msgstr "ZPL Önizleme"
+
+#. module: mrp_workorder
+#: model:ir.model.fields,field_description:mrp_workorder.field_quality_check_label_layout__zpl_template
+msgid "ZPL Template"
+msgstr "ZPL Şablonu"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "barcodes"
+msgstr "barkodları"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "demo data sheet"
+msgstr "demo veri sayfasını"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "e.g. 12m 30s"
+msgstr "örn. 12m 30s"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "for workstation commands."
+msgstr "istasyon komutları için yazdırın."
+
+#. module: mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp_workorder.view_sf_mrp_workcenter_form
+msgid "per employee"
+msgstr "çalışan başına"
+
+#. module: mrp_workorder
+#. odoo-javascript
+#: code:addons/mrp_workorder/static/src/xml/shop_floor_templates.xml:0
+msgid "to test scanning, or print"
+msgstr "açın veya"
