@@ -1,0 +1,599 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_iso20022
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_iso20022
+#: model:ir.module.module,description:base.module_account_iso20022
+msgid ""
+"# SEPA Credit Transfer / ISO20022 (`account_iso20022`)\n"
+"\n"
+"Clean-room ISO 20022 (`pain.001.001.09` and `pain.001.001.03`) and SEPA Credit Transfer outbound batch payment engine for Complete Accounting.\n"
+"\n"
+"- **Dependencies:** `account_batch_payment`\n"
+"- **Auto-Install:** No (`application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Registers five outbound bank payment methods: **SEPA Credit Transfer** (`sepa_ct`), generic **ISO20022** (`iso20022`), **Swedish ISO20022** (`iso20022_se`), **Swiss ISO20022** (`iso20022_ch`), and **U.S. ISO20022** (`iso20022_us`) with automatic currency-aware method assignment.\n"
+"- Generates authentic UTF-8 ISO 20022 XML files (`SCT-<CODE>-*.xml` / `PAIN-<CODE>-*.xml`) validated offline against the bundled official ISO 20022 `pain.001.001.09.xsd` and `pain.001.001.03.xsd` schemas, supporting `PmtInf` grouping, UUID4 `UETR`, and EPC Latin sanitization.\n"
+"- SEPA Credit Transfer with pain version 09 keeps its dedicated structured postal elements (`StrtNm`, `BldgNb`, `PstCd`, `TwnNm`, `Ctry` with `XI -> GB`). Every other variant, including pain version 03 SEPA files, uses the shared generic address builder that emits `PstCd` (when a postal code exists), `TwnNm`, `Ctry` and one `AdrLine` joining street and second street line; source lengths are capped before EPC sanitisation so transliterated text can exceed those caps.\n"
+"- For Swedish ISO 20022 (`iso20022_se`), only addresses with both country and city qualify for creditor or debtor postal blocks; an employee address still wins when it qualifies. When no address qualifies for a party, its postal address block is omitted and payment file generation still succeeds, and a Swedish party with no country configured raises the missing-country validation error instead of being skipped.\n"
+"- Supports structured creditor references (Belgian `SCOR`/`BBA`, Swiss 27-character zero-padded `QRR`, ISO 11649 `RF` `SCOR`/`ISO`, and Nordic `SCOR`), Belgian third-party beneficiary substitution, and regional profiles (German `NOTPROVIDED`, Austrian issuer omission, Swiss debtor ID strip, Swedish `BANK`/`CUST`, and U.S. `CCD` / `CHID` / `USABA` / character stripping).\n"
+"- Enforces batch validation guards (journal debtor IBAN, creditor IBAN, 8/11-character BIC check, EUR currency for SEPA, single-payment amount caps, uniform XML version/method line) and surfaces a live missing-address creditor warning banner with direct drill-down.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Accounting Settings ISO 20022 company identification](../../docs/assets/account_iso20022/01-iso20022-settings.png)\n"
+"\n"
+"![Bank Journal Outgoing Payments and Credit Transfer settings](../../docs/assets/account_iso20022/02-iso20022-journal-outgoing.png)\n"
+"\n"
+"![Outbound ISO 20022 Payment form](../../docs/assets/account_iso20022/03-iso20022-payment-form.png)\n"
+"\n"
+"![Draft SEPA Batch Payment with missing creditor address banner](../../docs/assets/account_iso20022/04-iso20022-batch-draft-warning.png)\n"
+"\n"
+"![Sent SEPA Batch Payment with attached pain.001 XML](../../docs/assets/account_iso20022/05-iso20022-batch-sent-xml.png)\n"
+"\n"
+"![Partner Bank Account with Belgian Third-Party Beneficiary](../../docs/assets/account_iso20022/06-iso20022-partner-bank-third-party.png)\n"
+"\n"
+"![Vendor Batch Payments list](../../docs/assets/account_iso20022/07-iso20022-vendor-batches-list.png)\n"
+"\n"
+"![Sent SEPA Batch Payment in Dark Mode](../../docs/assets/account_iso20022/24-dark-iso20022-batch-sent.png)\n"
+"\n"
+"![Sent SEPA Batch Payment on Mobile](../../docs/assets/account_iso20022/27-mobile-iso20022-batch.png)\n"
+""
+msgstr ""
+"# SEPA Havale / ISO20022 (`account_iso20022`)\n"
+"\n"
+"Complete Muhasebe için temiz oda ISO 20022 (`pain.001.001.09` ve `pain.001.001.03`) ve SEPA Havale giden toplu ödeme motoru.\n"
+"\n"
+"- **Bağımlılıklar:** `account_batch_payment`\n"
+"- **Otomatik Kurulum:** Hayır (`application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Beş giden banka ödeme yöntemi kaydeder: **SEPA Havale** (`sepa_ct`), genel **ISO20022** (`iso20022`), **İsveç ISO20022** (`iso20022_se`), **İsviçre ISO20022** (`iso20022_ch`) ve **ABD ISO20022** (`iso20022_us`) ile otomatik para birimine duyarlı yöntem ataması.\n"
+"- Paketlenmiş resmi ISO 20022 `pain.001.001.09.xsd` ve `pain.001.001.03.xsd` şemalarına karşı çevrimdışı doğrulanan, UTF-8 ISO 20022 XML dosyaları (`SCT-<CODE>-*.xml` / `PAIN-<CODE>-*.xml`) üretir; `PmtInf` gruplaması, UUID4 `UETR` ve EPC Latin sadeleştirmesini destekler.\n"
+"- Pain sürümü 09 ile SEPA Havale kendi özel yapılandırılmış posta öğelerini (`StrtNm`, `BldgNb`, `PstCd`, `TwnNm`, `Ctry` ile `XI -> GB`) korur. Pain sürümü 03 SEPA dosyaları dahil diğer tüm varyantlar, `PstCd` (posta kodu varsa), `TwnNm`, `Ctry` ve cadde ile ikinci cadde satırını birleştiren bir `AdrLine` üreten paylaşılan genel adres oluşturucuyu kullanır; kaynak uzunlukları EPC sadeleştirmesinden önce sınırlandırılır, böylece başka yazıya çevrilen metin bu sınırları aşabilir.\n"
+"- İsveç ISO 20022 (`iso20022_se`) için yalnızca hem ülke hem şehri olan adresler alacaklı veya borçlu posta bloklarına uygundur; uygun olduğunda çalışan adresi yine önceliklidir. Bir taraf için uygun adres yoksa posta adresi bloğu atlanır ve ödeme dosyası oluşturma yine de başarılı olur; ülkesi yapılandırılmamış İsveç tarafı, atlanmak yerine eksik ülke doğrulama hatası verir.\n"
+"- Yapılandırılmış alacaklı referanslarını (Belçika `SCOR`/`BBA`, İsviçre 27 karakterlik sıfır dolgulu `QRR`, ISO 11649 `RF` `SCOR`/`ISO` ve Nordik `SCOR`), Belçika üçüncü taraf yararlanıcı ikamesini ve bölgesel profilleri (Alman `NOTPROVIDED`, Avusturya düzenleyici çıkarması, İsviçre borçlu kimliği ayıklaması, İsveç `BANK`/`CUST` ve ABD `CCD` / `CHID` / `USABA` / karakter ayıklama) destekler.\n"
+"- Toplu doğrulama korumalarını (yevmiye borçlu IBAN'ı, alacaklı IBAN'ı, 8/11 karakterlik BIC denetimi, SEPA için EUR para birimi, tek ödeme tutar sınırları, tek biçimli XML sürümü/yöntem satırı) uygular ve doğrudan incelemeye açılan canlı eksik adresli alacaklı uyarı bandını gösterir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Muhasebe Ayarları ISO 20022 firma kimliği](../../docs/assets/account_iso20022/01-iso20022-settings.png)\n"
+"\n"
+"![Banka Yevmiyesi Giden Ödemeler ve Havale ayarları](../../docs/assets/account_iso20022/02-iso20022-journal-outgoing.png)\n"
+"\n"
+"![Giden ISO 20022 Ödeme formu](../../docs/assets/account_iso20022/03-iso20022-payment-form.png)\n"
+"\n"
+"![Eksik alacaklı adresi bandı olan Taslak SEPA Toplu Ödeme](../../docs/assets/account_iso20022/04-iso20022-batch-draft-warning.png)\n"
+"\n"
+"![Ekli pain.001 XML ile Gönderilen SEPA Toplu Ödeme](../../docs/assets/account_iso20022/05-iso20022-batch-sent-xml.png)\n"
+"\n"
+"![Belçika Üçüncü Taraf Yararlanıcılı İş Ortağı Banka Hesabı](../../docs/assets/account_iso20022/06-iso20022-partner-bank-third-party.png)\n"
+"\n"
+"![Satıcı Toplu Ödemeler listesi](../../docs/assets/account_iso20022/07-iso20022-vendor-batches-list.png)\n"
+"\n"
+"![Koyu Modda Gönderilen SEPA Toplu Ödeme](../../docs/assets/account_iso20022/24-dark-iso20022-batch-sent.png)\n"
+"\n"
+"![Mobilde Gönderilen SEPA Toplu Ödeme](../../docs/assets/account_iso20022/27-mobile-iso20022-batch.png)\n"
+""
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "A debtor bank account is required on the journal '%(journal)s' to send SEPA Credit Transfers."
+msgstr "SEPA Havale göndermek için '%(journal)s' yevmiyesinde bir borçlu banka hesabı gerekir."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "A recipient bank account is required on the payment '%(payment)s'."
+msgstr "'%(payment)s' ödemesinde bir alıcı banka hesabı gerekir."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "A valid creditor IBAN is required on the payment '%(payment)s'."
+msgstr "'%(payment)s' ödemesinde geçerli bir alacaklı IBAN'ı gerekir."
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_setup_bank_manual_config__partner_name
+#: model:ir.model.fields,field_description:account_iso20022.field_res_partner_bank__partner_name
+msgid "Account Holder Name"
+msgstr "Hesap Sahibi Adı"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment__available_iso20022_priority
+msgid "Available Iso20022 Priority"
+msgstr "Kullanılabilir Iso20022 Önceliği"
+
+#. module: account_iso20022
+#: model:ir.model,name:account_iso20022.model_res_partner_bank
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment_method_line__bank_account_id
+msgid "Bank Account"
+msgstr "Banka Hesabı"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_batch_payment__iso20022_batch_booking
+msgid "Batch Booking"
+msgstr "Toplu Kayıt"
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_account_setup_bank_manual_config__third_party_beneficiary_id
+#: model:ir.model.fields,help:account_iso20022.field_res_partner_bank__third_party_beneficiary_id
+msgid "Beneficiary partner when the account holder is a third party."
+msgstr "Hesap sahibi üçüncü taraf olduğunda yararlanıcı iş ortağı."
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_journal__iso20022_charge_bearer__debt
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment__iso20022_charge_bearer__debt
+msgid "Borrower"
+msgstr "Borçlu"
+
+#. module: account_iso20022
+#: model:ir.model,name:account_iso20022.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_iso20022
+#: model:ir.model,name:account_iso20022.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: account_iso20022
+#: model:ir.model,name:account_iso20022.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: account_iso20022
+#: model_terms:ir.ui.view,arch_db:account_iso20022.view_account_journal_form_inherit_iso20022
+msgid "Credit Transfer"
+msgstr "Havale"
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_account_batch_payment__invalid_sct_partners_ids
+msgid "Creditors whose commercial partner has no complete address (city and country) for a SEPA Credit Transfer."
+msgstr "SEPA Havale için ticari iş ortağının tam adresi (şehir ve ülke) olmayan alacaklılar."
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_journal__iso20022_default_priority
+#: model_terms:ir.ui.view,arch_db:account_iso20022.view_account_journal_form_inherit_iso20022
+msgid "Default Priority"
+msgstr "Varsayılan Öncelik"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_batch_payment__display_name
+#: model:ir.model.fields,field_description:account_iso20022.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment__display_name
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment_method__display_name
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment_method_line__display_name
+#: model:ir.model.fields,field_description:account_iso20022.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_iso20022.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:account_iso20022.field_res_partner__display_name
+#: model:ir.model.fields,field_description:account_iso20022.field_res_partner_bank__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_journal__iso20022_charge_bearer__slev
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment__iso20022_charge_bearer__slev
+msgid "Following service level"
+msgstr "Hizmet düzeyine uygun"
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_journal__iso20022_default_priority__high
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment__iso20022_priority__high
+msgid "HIGH - High"
+msgstr "HIGH - Yüksek"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_journal__has_iso20022_payment_method
+msgid "Has Iso20022 Payment Method"
+msgstr "Iso20022 Ödeme Yöntemi Var"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_journal__has_sepa_ct_payment_method
+msgid "Has Sepa Ct Payment Method"
+msgstr "Sepa Ct Ödeme Yöntemi Var"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_batch_payment__id
+#: model:ir.model.fields,field_description:account_iso20022.field_account_journal__id
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment__id
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment_method__id
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment_method_line__id
+#: model:ir.model.fields,field_description:account_iso20022.field_res_company__id
+#: model:ir.model.fields,field_description:account_iso20022.field_res_config_settings__id
+#: model:ir.model.fields,field_description:account_iso20022.field_res_partner__id
+#: model:ir.model.fields,field_description:account_iso20022.field_res_partner_bank__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_journal__iso20022_charge_bearer
+#: model_terms:ir.ui.view,arch_db:account_iso20022.view_account_journal_form_inherit_iso20022
+msgid "ISO 20022 Charge Bearer"
+msgstr "ISO 20022 Masraf Taşıyan"
+
+#. module: account_iso20022
+#: model:account.payment.method,name:account_iso20022.account_payment_method_iso20022
+msgid "ISO20022"
+msgstr "ISO20022"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment__iso20022_charge_bearer
+msgid "ISO20022 Charge Bearer"
+msgstr "ISO20022 Masraf Taşıyan"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment__iso20022_priority
+msgid "ISO20022 Priority"
+msgstr "ISO20022 Önceliği"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_res_company__iso20022_orgid_id
+#: model:ir.model.fields,field_description:account_iso20022.field_res_config_settings__iso20022_orgid_id
+msgid "Identification"
+msgstr "Tanımlama"
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_account_batch_payment__iso20022_batch_booking
+msgid "If the batch is booked, the individual payments will be booked as well when the file is processed by the bank."
+msgstr "Toplu ödeme kaydedilirse, dosya banka tarafından işlendiğinde tek tek ödemeler de kaydedilir."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_journal.py:0
+msgid "Invalid BIC code '%s'. A valid BIC must have 8 or 11 characters."
+msgstr "Geçersiz BIC kodu '%s'. Geçerli bir BIC 8 veya 11 karakter olmalıdır."
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_batch_payment__invalid_sct_partners_ids
+msgid "Invalid SCT Partners"
+msgstr "Geçersiz SCT İş Ortakları"
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "Invalid SEPA Partners"
+msgstr "Geçersiz SEPA İş Ortakları"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_batch_payment__payment_method_is_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment__payment_method_is_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment_method__is_iso20022
+msgid "Is Iso20022"
+msgstr "Iso20022 Mı"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment_method_line__is_sepa_ct_payment_method
+msgid "Is Sepa Ct Payment Method"
+msgstr "Sepa Ct Ödeme Yöntemi Mı"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_res_company__iso20022_orgid_issr
+#: model:ir.model.fields,field_description:account_iso20022.field_res_config_settings__iso20022_orgid_issr
+msgid "Issuer"
+msgstr "Düzenleyen"
+
+#. module: account_iso20022
+#: model:ir.model,name:account_iso20022.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_res_company__iso20022_lei
+#: model:ir.model.fields,field_description:account_iso20022.field_res_partner__iso20022_lei
+#: model:ir.model.fields,field_description:account_iso20022.field_res_users__iso20022_lei
+msgid "LEI"
+msgstr "LEI"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_res_partner__iso20022_lei_fallback
+#: model:ir.model.fields,field_description:account_iso20022.field_res_users__iso20022_lei_fallback
+msgid "LEI (fallback storage)"
+msgstr "LEI (yedek depolama)"
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_res_company__iso20022_lei
+#: model:ir.model.fields,help:account_iso20022.field_res_partner__iso20022_lei
+#: model:ir.model.fields,help:account_iso20022.field_res_users__iso20022_lei
+msgid "Legal Entity Identifier used for ISO20022 credit transfers."
+msgstr "ISO20022 havaleleri için kullanılan Tüzel Kişi Tanımlayıcısı."
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_journal__iso20022_charge_bearer__cred
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment__iso20022_charge_bearer__cred
+msgid "Lender"
+msgstr "Alacaklı"
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_journal__iso20022_default_priority__norm
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment__iso20022_priority__norm
+msgid "NORM - Normal"
+msgstr "NORM - Normal"
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_res_company__iso20022_initiating_party_name
+#: model:ir.model.fields,help:account_iso20022.field_res_config_settings__iso20022_initiating_party_name
+msgid "Name of the party initiating the credit transfer. Limited to EPC latin characters."
+msgstr "Havaleyi başlatan tarafın adı. EPC latin karakterleriyle sınırlıdır."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_journal.py:0
+msgid "No payments to export."
+msgstr "Dışa aktarılacak ödeme yok."
+
+#. module: account_iso20022
+#: model:ir.model,name:account_iso20022.model_account_payment
+msgid "Payment"
+msgstr "Ödeme"
+
+#. module: account_iso20022
+#: model:ir.model,name:account_iso20022.model_account_batch_payment
+msgid "Payment Batch"
+msgstr "Ödeme Toplusu"
+
+#. module: account_iso20022
+#: model:ir.model,name:account_iso20022.model_account_payment_method
+msgid "Payment Method"
+msgstr "Ödeme Yöntemi"
+
+#. module: account_iso20022
+#: model:ir.model,name:account_iso20022.model_account_payment_method_line
+msgid "Payment Method Line"
+msgstr "Ödeme Yöntemi Satırı"
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "Reduce the amount of the listed payments or split them into another batch."
+msgstr "Listelenen ödemelerin tutarını azaltın veya bunları başka bir toplu ödemeye bölün."
+
+#. module: account_iso20022
+#: model_terms:ir.ui.view,arch_db:account_iso20022.view_account_payment_search_inherit_iso20022
+msgid "SEPA / ISO20022"
+msgstr "SEPA / ISO20022"
+
+#. module: account_iso20022
+#: model:account.payment.method,name:account_iso20022.account_payment_method_sepa_ct
+msgid "SEPA Credit Transfer"
+msgstr "SEPA Havale"
+
+#. module: account_iso20022
+#: model:ir.module.module,shortdesc:base.module_account_iso20022
+msgid "SEPA Credit Transfer / ISO20022"
+msgstr "SEPA Havale / ISO20022"
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+#: code:addons/account_iso20022/models/account_payment.py:0
+msgid "SEPA Credit Transfers can only be executed in EUR."
+msgstr "SEPA Havale yalnızca EUR ile gerçekleştirilebilir."
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment__sepa_pain_version
+msgid "SEPA pain.001 Version"
+msgstr "SEPA pain.001 Sürümü"
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_journal__iso20022_default_priority__svda
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment__iso20022_priority__svda
+msgid "SVDA - Same day"
+msgstr "SVDA - Aynı gün"
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "Set a valid bank account on each payment before validating the batch."
+msgstr "Toplu ödemeyi doğrulamadan önce her ödemede geçerli bir banka hesabı ayarlayın."
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_journal__iso20022_charge_bearer__shar
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment__iso20022_charge_bearer__shar
+msgid "Shared"
+msgstr "Paylaşılan"
+
+#. module: account_iso20022
+#: model_terms:ir.ui.view,arch_db:account_iso20022.view_batch_payment_form_inherit_iso20022
+msgid ""
+"Some creditors have no complete address (city and country)\n"
+"                    for a SEPA Credit Transfer."
+msgstr ""
+"Bazı alacaklıların SEPA Havale için\n"
+"                    tam adresi (şehir ve ülke) yok."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "Some payments exceed the maximum allowed amount %(amount)s for the method %(code)s."
+msgstr "Bazı ödemeler %(code)s yöntemi için izin verilen en yüksek tutar olan %(amount)s tutarını aşıyor."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "Some payments have no recipient bank account configured."
+msgstr "Bazı ödemelerde alıcı banka hesabı yapılandırılmamış."
+
+#. module: account_iso20022
+#: model:account.payment.method,name:account_iso20022.account_payment_method_iso20022_se
+msgid "Swedish ISO20022"
+msgstr "İsveç ISO20022"
+
+#. module: account_iso20022
+#: model:account.payment.method,name:account_iso20022.account_payment_method_iso20022_ch
+msgid "Swiss ISO20022"
+msgstr "İsviçre ISO20022"
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_res_partner__iso20022_lei_fallback
+#: model:ir.model.fields,help:account_iso20022.field_res_users__iso20022_lei_fallback
+msgid "Technical persistence of the LEI when the localization additional identifier helpers are not available."
+msgstr "Yerelleştirme ek tanımlayıcı yardımcıları kullanılamadığında LEI'nin teknik olarak saklanması."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "The Organization Identification (OrgId) is required on the company for Swedish ISO20022 credit transfers."
+msgstr "İsveç ISO20022 havaleleri için firmada Kuruluş Kimliği (OrgId) gereklidir."
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_account_setup_bank_manual_config__is_third_party
+#: model:ir.model.fields,help:account_iso20022.field_res_partner_bank__is_third_party
+msgid "The bank account holder is a third party, not the partner owning the bank account."
+msgstr "Banka hesabı sahibi, banka hesabına sahip iş ortağı değil üçüncü bir taraftır."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_payment.py:0
+msgid "The bank account of the journal '%(journal)s' must be an IBAN to use the SEPA Credit Transfer method."
+msgstr "SEPA Havale yöntemini kullanmak için '%(journal)s' yevmiyesinin banka hesabı bir IBAN olmalıdır."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "The batch has no payments to export."
+msgstr "Toplu ödemede dışa aktarılacak ödeme yok."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_journal.py:0
+msgid "The company partner '%(partner)s' has no country configured. Set a country on the company address before generating ISO 20022 files."
+msgstr "'%(partner)s' firma iş ortağında ülke yapılandırılmamış. ISO 20022 dosyalarını oluşturmadan önce firma adresinde bir ülke ayarlayın."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "The currency of the payment '%(payment)s' does not match the batch currency."
+msgstr "'%(payment)s' ödemesinin para birimi toplu ödeme para birimiyle eşleşmiyor."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "The debtor bank account of the journal '%(journal)s' must be a valid IBAN to send SEPA Credit Transfers."
+msgstr "SEPA Havale göndermek için '%(journal)s' yevmiyesinin borçlu banka hesabı geçerli bir IBAN olmalıdır."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_journal.py:0
+msgid "The individual employee contact '%(partner)s' has no country configured. Set a country on the contact or employee address before generating ISO 20022 files."
+msgstr "'%(partner)s' bireysel çalışan kontağında ülke yapılandırılmamış. ISO 20022 dosyalarını oluşturmadan önce kontak veya çalışan adresinde bir ülke ayarlayın."
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_account_payment__sepa_pain_version
+#: model:ir.model.fields,help:account_iso20022.field_account_payment_method_line__sepa_pain_version
+msgid "The version of the SEPA pain.001 xml document to generate."
+msgstr "Oluşturulacak SEPA pain.001 xml belgesinin sürümü."
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_setup_bank_manual_config__is_third_party
+#: model:ir.model.fields,field_description:account_iso20022.field_res_partner_bank__is_third_party
+msgid "Third-Party Account"
+msgstr "Üçüncü Taraf Hesabı"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_setup_bank_manual_config__third_party_beneficiary_id
+#: model:ir.model.fields,field_description:account_iso20022.field_res_partner_bank__third_party_beneficiary_id
+msgid "Third-Party Beneficiary"
+msgstr "Üçüncü Taraf Yararlanıcı"
+
+#. module: account_iso20022
+#: model:account.payment.method,name:account_iso20022.account_payment_method_iso20022_us
+msgid "U.S. ISO20022"
+msgstr "ABD ISO20022"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment__iso20022_uetr
+msgid "UETR"
+msgstr "UETR"
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_journal__iso20022_default_priority__urgp
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment__iso20022_priority__urgp
+msgid "URGP - Critical urgency"
+msgstr "URGP - Kritik aciliyet"
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_account_payment__iso20022_uetr
+msgid "Unique End to End Transaction Reference. Automatically generated for generic ISO20022 payments."
+msgstr "Benzersiz Uçtan Uca İşlem Referansı. Genel ISO20022 ödemeleri için otomatik olarak oluşturulur."
+
+#. module: account_iso20022
+#: model:ir.model.fields,help:account_iso20022.field_res_company__iso20022_orgid_id
+#: model:ir.model.fields,help:account_iso20022.field_res_config_settings__iso20022_orgid_id
+msgid "Unique and unambiguous identification of the originator of the credit transfer."
+msgstr "Havaleyi başlatanın benzersiz ve belirsizlik içermeyen kimliği."
+
+#. module: account_iso20022
+#: model_terms:ir.ui.view,arch_db:account_iso20022.view_batch_payment_form_inherit_iso20022
+msgid "View invalid partners"
+msgstr "Geçersiz iş ortaklarını görüntüle"
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_account_payment_method_line__sepa_pain_version
+#: model_terms:ir.ui.view,arch_db:account_iso20022.view_account_journal_form_inherit_iso20022
+msgid "XML Version"
+msgstr "XML Sürümü"
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "You cannot mix payments using different payment method lines in the same batch."
+msgstr "Aynı toplu ödemede farklı ödeme yöntemi satırlarını kullanan ödemeleri karıştıramazsınız."
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "You cannot mix payments with different SEPA pain.001 versions in the same batch."
+msgstr "Aynı toplu ödemede farklı SEPA pain.001 sürümlerine sahip ödemeleri karıştıramazsınız."
+
+#. module: account_iso20022
+#: model:ir.model.fields,field_description:account_iso20022.field_res_company__iso20022_initiating_party_name
+#: model:ir.model.fields,field_description:account_iso20022.field_res_config_settings__iso20022_initiating_party_name
+msgid "Your Company Name"
+msgstr "Firma Adınız"
+
+#. module: account_iso20022
+#. odoo-python
+#: code:addons/account_iso20022/models/account_batch_payment.py:0
+msgid "journal"
+msgstr "yevmiye"
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment_method_line__sepa_pain_version__pain_001_001_03
+msgid "pain.001.001.03"
+msgstr "pain.001.001.03"
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment_method_line__sepa_pain_version__pain_001_001_03_austrian_004
+msgid "pain.001.001.03 austrian.004"
+msgstr "pain.001.001.03 austrian.004"
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment_method_line__sepa_pain_version__pain_001_001_03_de
+msgid "pain.001.001.03 de"
+msgstr "pain.001.001.03 de"
+
+#. module: account_iso20022
+#: model:ir.model.fields.selection,name:account_iso20022.selection__account_payment_method_line__sepa_pain_version__pain_001_001_09
+msgid "pain.001.001.09"
+msgstr "pain.001.001.09"
