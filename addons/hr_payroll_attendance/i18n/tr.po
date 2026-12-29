@@ -1,0 +1,190 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_payroll_attendance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:27+0000\n"
+"PO-Revision-Date: 2026-12-29 18:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_payroll_attendance
+#: model:ir.module.module,description:base.module_hr_payroll_attendance
+msgid ""
+"# Payroll - Attendance\n"
+"\n"
+"Auto-install bridge between Complete Payroll and Attendances (slice `033-wave-d5-hr-payroll`, section 3.4).\n"
+"\n"
+"- **Payroll Options** (`category_options_ids`) on Attendance records carrying Premium Pay categories.\n"
+"- **Attendance Based** flag on employees and contract versions (System / HR Manager / Payroll Assistant).\n"
+"- **has_attendance_worked_time()** on contract versions: true when the version's worked time comes from recorded attendances (the attendance-based flag).\n"
+"- **Attendances** smart button on payslips and **Payslip** link on attendances.\n"
+"- Start Pay Run **Attendances to Review** warning selects versions whose worked time is not driven by recorded attendance (the negative of `has_attendance_worked_time()`); it lists draft or open attendances overlapping the pay run period, keeps its body and offers the **Record Time** action.\n"
+"- Payslip attendance counts and linkage are built in one grouped pass per employee over validated attendances whose check-in day falls inside the payslip period, with the same result as the per-payslip period search.\n"
+"- Time rules propagate premium pay categories onto generated attendance intervals.\n"
+"- Seeds the Payroll Dashboard warning `hr_payroll_warning_attendance_discrepancies`.\n"
+"\n"
+"Dependencies: `hr_attendance_gantt`, `hr_holidays_attendance`, `hr_payroll`. License: AGPL-3.\n"
+msgstr ""
+"# Bordro - Katılım\n"
+"\n"
+"Complete Bordro ile Katılımlar arasında otomatik kurulan köprü (`033-wave-d5-hr-payroll` dilimi, bölüm 3.4).\n"
+"\n"
+"- Katılım kayıtlarında Ek Ücret kategorilerini taşıyan **Bordro Seçenekleri** (`category_options_ids`).\n"
+"- Çalışanlarda ve sözleşme sürümlerinde **Katılım Tabanlı** bayrağı (Sistem / İK Yöneticisi / Bordro Asistanı).\n"
+"- Sözleşme sürümlerinde **has_attendance_worked_time()**: sürümün çalışılan süresi kayıtlı katılımlardan geldiğinde doğrudur (katılım tabanlı bayrağı).\n"
+"- Bordrolarda **Katılımlar** akıllı düğmesi ve katılımlarda **Bordro** bağlantısı.\n"
+"- Bordro Dönemi Başlat **İncelenecek Katılımlar** uyarısı, çalışılan süresi kayıtlı katılımlarla yönetilmeyen sürümleri seçer (`has_attendance_worked_time()` değerinin tersi); bordro dönemiyle çakışan taslak veya açık katılımları listeler, gövdesini korur ve **Süre Kaydet** işlemini sunar.\n"
+"- Bordro katılım sayıları ve bağlantısı, giriş günü bordro dönemine düşen doğrulanmış katılımlar üzerinde çalışan başına tek gruplu geçişte oluşturulur ve bordro başına dönem aramasıyla aynı sonucu verir.\n"
+"- Zaman kuralları, ek ücret kategorilerini oluşturulan katılım aralıklarına aktarır.\n"
+"- Bordro Gösterge Paneli `hr_payroll_warning_attendance_discrepancies` uyarısını tohumlar.\n"
+"\n"
+"Bağımlılıklar: `hr_attendance_gantt`, `hr_holidays_attendance`, `hr_payroll`. Lisans: AGPL-3.\n"
+
+#. module: hr_payroll_attendance
+#. odoo-python
+#: code:addons/hr_payroll_attendance/models/hr_payslip_run.py:0
+msgid "%(count)s draft attendance(s) overlap the pay run period for employees whose worked time follows their schedule. Review them or record the worked time before validating the payslips."
+msgstr "%(count)s taslak katılım, çalışma süresi çizelgesini izleyen çalışanların bordro dönemiyle çakışıyor. Bordroları doğrulamadan önce bunları inceleyin veya çalışılan süreyi kaydedin."
+
+#. module: hr_payroll_attendance
+#: model:ir.model,name:hr_payroll_attendance.model_hr_attendance
+msgid "Attendance"
+msgstr "Katılım"
+
+#. module: hr_payroll_attendance
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_employee__attendance_based
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_payslip__attendance_based
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_version__attendance_based
+#: model_terms:ir.ui.view,arch_db:hr_payroll_attendance.hr_attendance_view_filter_hr_payroll_attendance
+msgid "Attendance Based"
+msgstr "Katılım Tabanlı"
+
+#. module: hr_payroll_attendance
+#: model:hr.payroll.warning,name:hr_payroll_attendance.hr_payroll_warning_attendance_discrepancies
+msgid "Attendance Discrepancies"
+msgstr "Katılım Tutarsızlıkları"
+
+#. module: hr_payroll_attendance
+#: model:hr.payroll.warning,description:hr_payroll_attendance.hr_payroll_warning_attendance_discrepancies
+msgid "Attendance-based employees have draft attendances without check-out or unapproved time entries. Review the attendances before validating the payslips of the period."
+msgstr "Katılım tabanlı çalışanların çıkışı olmayan veya onaylanmamış zaman kayıtları bulunan taslak katılımları var. Dönemin bordrolarını doğrulamadan önce katılımları inceleyin."
+
+#. module: hr_payroll_attendance
+#: model:ir.module.module,summary:base.module_hr_payroll_attendance
+msgid "Attendance-to-payroll bridge: payroll options, attendance-based employees, and pay run warnings"
+msgstr "Katılım-bordro köprüsü: bordro seçenekleri, katılım tabanlı çalışanlar ve bordro dönemi uyarıları"
+
+#. module: hr_payroll_attendance
+#. odoo-python
+#: code:addons/hr_payroll_attendance/models/hr_payslip.py:0
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_payslip__attendance_count
+#: model_terms:ir.ui.view,arch_db:hr_payroll_attendance.view_hr_payslip_form_hr_payroll_attendance
+msgid "Attendances"
+msgstr "Katılımlar"
+
+#. module: hr_payroll_attendance
+#. odoo-python
+#: code:addons/hr_payroll_attendance/models/hr_payslip_run.py:0
+msgid "Attendances to Review"
+msgstr "İncelenecek Katılımlar"
+
+#. module: hr_payroll_attendance
+#: model:ir.model.fields,help:hr_payroll_attendance.field_hr_payslip__attendance_based
+#: model:ir.model.fields,help:hr_payroll_attendance.field_hr_version__attendance_based
+msgid "Compute this contract version salary from recorded attendances."
+msgstr "Bu sözleşme sürümünün maaşını kayıtlı katılımlardan hesaplayın."
+
+#. module: hr_payroll_attendance
+#: model:ir.model.fields,help:hr_payroll_attendance.field_hr_employee__attendance_based
+msgid "Compute this employee salary from recorded attendances instead of a fixed wage."
+msgstr "Bu çalışanın maaşını sabit ücret yerine kayıtlı katılımlardan hesaplayın."
+
+#. module: hr_payroll_attendance
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_attendance__display_name
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_payslip_run__display_name
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_time_rule__display_name
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_version__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_payroll_attendance
+#: model:ir.model,name:hr_payroll_attendance.model_hr_employee
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_payroll_attendance
+#: model:ir.model,name:hr_payroll_attendance.model_hr_version
+msgid "Employee Contract"
+msgstr "Personel Sözleşmesi"
+
+#. module: hr_payroll_attendance
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_attendance__id
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_payslip__id
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_payslip_run__id
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_time_rule__id
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_version__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_payroll_attendance
+#. odoo-python
+#: code:addons/hr_payroll_attendance/models/hr_attendance.py:0
+msgid "No validated payslip covers this attendance period."
+msgstr "Bu katılım dönemini kapsayan doğrulanmış bordro yok."
+
+#. module: hr_payroll_attendance
+#: model:ir.model,name:hr_payroll_attendance.model_hr_payslip_run
+msgid "Pay Run"
+msgstr "Bordro Dönemi"
+
+#. module: hr_payroll_attendance
+#: model:ir.module.module,shortdesc:base.module_hr_payroll_attendance
+msgid "Payroll - Attendance"
+msgstr "Bordro - Katılım"
+
+#. module: hr_payroll_attendance
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_attendance__category_options_ids
+#: model_terms:ir.ui.view,arch_db:hr_payroll_attendance.hr_attendance_view_form_hr_payroll_attendance
+msgid "Payroll Options"
+msgstr "Bordro Seçenekleri"
+
+#. module: hr_payroll_attendance
+#. odoo-python
+#: code:addons/hr_payroll_attendance/models/hr_attendance.py:0
+#: model:ir.model,name:hr_payroll_attendance.model_hr_payslip
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_attendance__payslip_id
+msgid "Payslip"
+msgstr "Bordro"
+
+#. module: hr_payroll_attendance
+#: model:ir.model.fields,help:hr_payroll_attendance.field_hr_attendance__category_options_ids
+msgid "Premium pay categories applied to this attendance when computing payslips."
+msgstr "Bordrolar hesaplanırken bu katılıma uygulanan ek ücret kategorileri."
+
+#. module: hr_payroll_attendance
+#. odoo-python
+#: code:addons/hr_payroll_attendance/models/hr_payslip_run.py:0
+msgid "Record Time"
+msgstr "Süre Kaydet"
+
+#. module: hr_payroll_attendance
+#: model:ir.model.fields,field_description:hr_payroll_attendance.field_hr_attendance__show_payroll_options
+msgid "Show Payroll Options"
+msgstr "Bordro Seçeneklerini Göster"
+
+#. module: hr_payroll_attendance
+#: model:ir.model,name:hr_payroll_attendance.model_hr_time_rule
+msgid "Time Rule"
+msgstr "Zaman Kuralı"
