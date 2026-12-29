@@ -111,8 +111,8 @@ class FollowupReminderWizard(models.TransientModel):
             for line in lines:
                 move = line.move_id
                 rows.append(
-                    "<tr><td>%s</td><td>%s</td><td>%s</td><td class='text-end'>%s</td></tr>"
-                    % (
+                    "<tr><td>{}</td><td>{}</td><td>{}</td>"
+                    "<td class='text-end'>{}</td></tr>".format(
                         move.name or "",
                         move.invoice_date or "",
                         line.date_maturity or "",
@@ -122,9 +122,8 @@ class FollowupReminderWizard(models.TransientModel):
             if rows:
                 wiz.preview = (
                     "<table class='table table-sm'><thead><tr>"
-                    "<th>%s</th><th>%s</th><th>%s</th><th class='text-end'>%s</th>"
-                    "</tr></thead><tbody>%s</tbody></table>"
-                    % (
+                    "<th>{}</th><th>{}</th><th>{}</th><th class='text-end'>{}</th>"
+                    "</tr></thead><tbody>{}</tbody></table>".format(
                         self.env._("Invoice"),
                         self.env._("Invoice Date"),
                         self.env._("Due Date"),
@@ -133,8 +132,8 @@ class FollowupReminderWizard(models.TransientModel):
                     )
                 )
             else:
-                wiz.preview = "<p>%s</p>" % self.env._(
-                    "No overdue invoices for the selected partners."
+                wiz.preview = "<p>{}</p>".format(
+                    self.env._("No overdue invoices for the selected partners.")
                 )
 
     def action_send(self):
@@ -200,8 +199,9 @@ class FollowupReminderWizard(models.TransientModel):
         elif attachments_by_move:
             return {
                 "type": "ir.actions.act_url",
-                "url": "/web/content/%s?download=true"
-                % ",".join(str(a.id) for a in attachments_by_move.values()),
+                "url": "/web/content/{}?download=true".format(
+                    ",".join(str(a.id) for a in attachments_by_move.values())
+                ),
                 "target": "self",
             }
         self._register_credit_lines(lines, moves)
@@ -217,7 +217,7 @@ class FollowupReminderWizard(models.TransientModel):
             if not policy and partner.credit_policy_id:
                 policy = partner.credit_policy_id
         level = (
-            policy.level_ids.filtered(lambda l: l.channel == "email")[:1]
+            policy.level_ids.filtered(lambda lv: lv.channel == "email")[:1]
             or policy.level_ids[:1]
         )
         if not level:

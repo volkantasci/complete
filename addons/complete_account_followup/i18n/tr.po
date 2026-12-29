@@ -1,0 +1,561 @@
+# Turkish translation of complete_account_followup.
+# This file contains the translation of the following modules:
+# 	* complete_account_followup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 21:00+0000\n"
+"PO-Revision-Date: 2026-12-29 21:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_account_followup
+msgid "'Cari Hesap Mutabakat Formu - %s' % (', '.join(docs.mapped('name')))"
+msgstr "'Cari Hesap Mutabakat Formu - %s' % (', '.join(docs.mapped('name')))"
+
+#. module: complete_account_followup
+msgid "'Payment Reminder - %s' % (', '.join(docs.mapped('name')))"
+msgstr "'Hatırlatma - %s' % (', '.join(docs.mapped('name')))"
+
+#. module: complete_account_followup
+msgid "[('customer_rank', '>', 0)]"
+msgstr "[('customer_rank', '>', 0)]"
+
+#. module: complete_account_followup
+msgid ""
+"# Customer Follow-up (Cari Hesap Takibi)\n"
+"\n"
+"Original Complete module `complete_account_followup`: partner follow-up totals, an\n"
+"invoice **Send Reminder** action and batch reminder wizard, a Turkish\n"
+"**Cari Hesap Mutabakat Formu** (balance confirmation, TTK m. 94) PDF and an optional\n"
+"daily reminder cron. It is thin on top of the existing OCA\n"
+"`account_credit_control` engine (policies, levels, runs, letters and emails) and\n"
+"Complete `account_reports`; it does **not** implement a second dunning engine.\n"
+"\n"
+"## What ships\n"
+"\n"
+"| Surface | Where | What it does |\n"
+"|---|---|---|\n"
+"| Partner follow-up totals | Partner form **Follow-up** page, **Customer Follow-up** list | Total due, total overdue, overdue invoice count, last reminder date and follow-up status (No Follow-up / Up to date / Overdue). Partners with the `No follow` credit control policy are excluded (total 0, status No Follow-up). |\n"
+"| Send Reminder (invoice) | Customer invoice form header button and **Action** menu | Opens the reminder wizard for the selected posted customer invoices. |\n"
+"| Send Reminder (batch) | Partner/invoice **Action** menu, wizard | Previews overdue invoices and amount, sends email reminders (with optional balance confirmation PDF attachment) or prints reminder letters; registers a sent `credit.control.line` per invoice so a second click does not duplicate. |\n"
+"| Cari Hesap Mutabakat Formu | Partner **Print** menu | Turkish balance confirmation PDF listing open receivable items with TTK m. 94 30-day wording; attached to reminders when the company country is Türkiye. Refused for non-TR companies. |\n"
+"| Automatic reminders (optional) | Settings > Invoicing > **Automatic payment reminders**, cron | Runs the company credit control policy once per day per company through `credit.control.run` (one run per date, no duplicate lines) and sends ready emails. |\n"
+"\n"
+"## Dependencies and engine reuse\n"
+"\n"
+"`account`, `mail`, `account_credit_control` (OCA), `account_reports` (Complete).\n"
+"The module reuses:\n"
+"\n"
+"- OCA `credit.control.policy` / `credit.control.policy.level` / `credit.control.run`\n"
+"  for policy levels, the duplicate-prevention rule (move line × level) and\n"
+"  `credit.control.line` for last-reminder and invoice reminder counts;\n"
+"- OCA `credit.control.communication` email templates for the cron channel action;\n"
+"- Complete `account_reports` `account.report.send` / Customer Statement / Open Items\n"
+"  where partners need a full statement (the reminder wizard attaches the concise\n"
+"  reminder PDF and the mutabakat form instead of duplicating statement reports).\n"
+"\n"
+"## Views and security\n"
+"\n"
+"- Partner form **Follow-up** page and a **Customer Follow-up** list under\n"
+"  Invoicing > Customer Follow-up; the list is visible to\n"
+"  `account.group_account_invoice` and `account.group_account_readonly`.\n"
+"- Invoice **Send Reminder** button for `account.group_account_invoice`.\n"
+"- Wizard access for invoicing/readonly/manager groups in `security/ir.access.csv`.\n"
+"- The mutabakat report is bound to `res.partner` and prints in Turkish on companies\n"
+"  whose country is Türkiye.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=complete_account_followup\n"
+"```\n"
+"\n"
+"Covers partner totals and no-follow exclusion, the invoice Send Reminder action,\n"
+"the batch wizard (email, HTML preview, letter attachment, duplicate prevention,\n"
+"no-overdue error), TR mutabakat HTML/PDF (30-day and TTK wording, attachment,\n"
+"non-TR refusal), invoice reminder PDF, and the daily cron (one run per date and\n"
+"level, disabled company skipped).\n"
+"\n"
+"## Limitations\n"
+"\n"
+"- The reminder wizard registers a sent credit control line at the first policy\n"
+"  level of the company's policy; it does not advance levels itself. Level\n"
+"  advancement runs through the OCA engine (manual `credit.control.run` or the\n"
+"  optional cron).\n"
+"- The mutabakat PDF is gated on the company country being Türkiye; it is not a\n"
+"  digital signature flow.\n"
+"- No SMS sending is performed; the Turkish reminder strings are available in\n"
+"  `i18n/tr.po` for the views and PDF."
+msgstr ""
+"# Cari Hesap Takibi (Customer Follow-up)\n"
+"\n"
+"Özgün Complete modülü `complete_account_followup`: cari takip toplamları, müşteri\n"
+"faturalarında **Hatırlatma Gönder** eylemi ve toplu hatırlatma sihirbazı, Türkçe\n"
+"**Cari Hesap Mutabakat Formu** (TTK m. 94) PDF'si ve isteğe bağlı günlük hatırlatma\n"
+"cron'u. Mevcut OCA `account_credit_control` motoru (politikalar, seviyeler, çalıştırmalar,\n"
+"mektuplar ve e-postalar) ile Complete `account_reports` üzerine ince bir katmandır;\n"
+"ikinci bir ihtar motoru **uygulamaz**.\n"
+"\n"
+"## Neler gelir\n"
+"\n"
+"| Yüzey | Yer | Ne yapar |\n"
+"|---|---|---|\n"
+"| Cari takip toplamları | Cari formu **Takip** sayfası, **Cari Hesap Takibi** listesi | Toplam borç, toplam gecikmiş, gecikmiş fatura sayısı, son hatırlatma tarihi ve takip durumu (Takip Yok / Güncel / Gecikmiş). `No follow` alacak takip politikası olan cariler hariç tutulur (toplam 0, durum Takip Yok). |\n"
+"| Hatırlatma Gönder (fatura) | Müşteri faturası formu başlık düğmesi ve **Eylem** menüsü | Seçili onaylı müşteri faturaları için hatırlatma sihirbazını açar. |\n"
+"| Hatırlatma Gönder (toplu) | Cari/fatura **Eylem** menüsü, sihirbaz | Gecikmiş faturaları ve tutarı önizler, e-posta hatırlatmaları gönderir (isteğe bağlı mutabakat PDF eki ile) veya hatırlatma mektupları yazdırır; her fatura için gönderilmiş bir `credit.control.line` kaydı oluşturur, böylece ikinci tıklama yineleme yapmaz. |\n"
+"| Cari Hesap Mutabakat Formu | Cari **Yazdır** menüsü | TTK m. 94 30 gün ibareli, açık alacak kalemlerini ve mutabakat bakiyesini içeren Türkçe mutabakat PDF'si; şirket ülkesi Türkiye ise hatırlatmalara eklenir. TR olmayan şirketlerde reddedilir. |\n"
+"| Otomatik hatırlatmalar (isteğe bağlı) | Ayarlar > Faturalama > **Otomatik ödeme hatırlatmaları**, cron | Şirketin alacak takip politikasını günde bir kez şirket başına `credit.control.run` ile çalıştırır (tarih başına bir çalıştırma, yinelenen satır yok) ve hazır e-postaları gönderir. |\n"
+"\n"
+"## Bağımlılıklar ve motor kullanımı\n"
+"\n"
+"`account`, `mail`, `account_credit_control` (OCA), `account_reports` (Complete).\n"
+"Modül şunları yeniden kullanır:\n"
+"\n"
+"- Politika seviyeleri, yineleme önleme kuralı (satır × seviye) ve son hatırlatma/fatura\n"
+"  hatırlatma sayıları için OCA `credit.control.policy` / `credit.control.policy.level` /\n"
+"  `credit.control.run` / `credit.control.line`;\n"
+"- Cron kanal eylemi için OCA `credit.control.communication` e-posta şablonları;\n"
+"- Tam ekstre gereken cariler için Complete `account_reports` `account.report.send` /\n"
+"  Customer Statement / Open Items.\n"
+"\n"
+"## Görünümler ve güvenlik\n"
+"\n"
+"- Cari formu **Takip** sayfası ve Faturalama > Cari Hesap Takibi altında **Cari Hesap\n"
+"  Takibi** listesi; liste `account.group_account_invoice` ve `account.group_account_readonly`\n"
+"  gruplarına açıktır.\n"
+"- Fatura **Hatırlatma Gönder** düğmesi `account.group_account_invoice` için.\n"
+"- Sihirbaz erişimi `security/ir.access.csv` içinde fatura/okuma/yönetici gruplarına verilir.\n"
+"- Mutabakat raporu `res.partner` modeline bağlıdır ve ülkesi Türkiye olan şirketlerde\n"
+"  Türkçe yazdırılır.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=complete_account_followup\n"
+"```\n"
+"\n"
+"Cari toplamları ve takip dışı bırakma, fatura Hatırlatma Gönder eylemi, toplu sihirbaz\n"
+"(e-posta, HTML önizleme, mektup eki, yineleme önleme, gecikmiş fatura yok hatası),\n"
+"TR mutabakat HTML/PDF (30 gün ve TTK ibaresi, ek, TR olmayan şirket reddi), fatura\n"
+"hatırlatma PDF'si ve günlük cron'u (tarih ve seviye başına bir çalıştırma, devre dışı\n"
+"şirket atlanır) kapsar.\n"
+"\n"
+"## Sınırlamalar\n"
+"\n"
+"- Hatırlatma sihirbazı, şirketin politikasının ilk seviyesinde gönderilmiş bir alacak\n"
+"  takip satırı kaydeder; seviyeleri kendisi ilerletmez. Seviye ilerletme OCA motoruyla\n"
+"  (elle `credit.control.run` veya isteğe bağlı cron) yapılır.\n"
+"- Mutabakat PDF'si şirket ülkesinin Türkiye olmasına bağlıdır; dijital imza akışı değildir.\n"
+"- SMS gönderimi yapılmaz; Türkçe hatırlatma metinleri görünümler ve PDF için `i18n/tr.po`\n"
+"  içinde bulunur."
+
+#. module: complete_account_followup
+msgid "30 gün"
+msgstr "30 gün"
+
+#. module: complete_account_followup
+msgid "6762 sayılı Türk Ticaret Kanunu"
+msgstr "6762 sayılı Türk Ticaret Kanunu"
+
+#. module: complete_account_followup
+msgid "Accounting: Payment Reminder"
+msgstr "Muhasebe: Ödeme Hatırlatması"
+
+#. module: complete_account_followup
+msgid "action = records.action_followup_send_reminder()"
+msgstr "action = records.action_followup_send_reminder()"
+
+#. module: complete_account_followup
+msgid ""
+"action = records[:1].action_followup_send_reminder() if records else False"
+msgstr ""
+"action = records[:1].action_followup_send_reminder() if records else False"
+
+#. module: complete_account_followup
+msgid "Adres / Address:"
+msgstr "Adres / Address:"
+
+#. module: complete_account_followup
+msgid "Amount Due:"
+msgstr "Vadesi Gelen Tutar:"
+
+#. module: complete_account_followup
+msgid "Attach Balance Confirmation Form"
+msgstr "Mutabakat Formunu Ekle"
+
+#. module: complete_account_followup
+msgid "Attach the Turkish Cari Hesap Mutabakat Formu to the email."
+msgstr "E-postaya Türkçe Cari Hesap Mutabakat Formu'nu ekle."
+
+#. module: complete_account_followup
+msgid "Automatic payment reminders"
+msgstr "Otomatik ödeme hatırlatmaları"
+
+#. module: complete_account_followup
+msgid "Automatic Payment Reminders"
+msgstr "Otomatik Ödeme Hatırlatmaları"
+
+#. module: complete_account_followup
+msgid "Bakiye / Balance"
+msgstr "Bakiye / Balance"
+
+#. module: complete_account_followup
+msgid "Belge / Reference"
+msgstr "Belge / Reference"
+
+#. module: complete_account_followup
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: complete_account_followup
+msgid "Cari Hesap Mutabakat Formu"
+msgstr "Cari Hesap Mutabakat Formu"
+
+#. module: complete_account_followup
+msgid "code"
+msgstr "code"
+
+#. module: complete_account_followup
+msgid "Customer Follow-up"
+msgstr "Cari Hesap Takibi"
+
+#. module: complete_account_followup
+msgid "Customer Follow-up: run credit control policies and send reminders"
+msgstr ""
+"Cari Hesap Takibi: alacak takip politikalarını çalıştır ve hatırlatmaları gönder"
+
+#. module: complete_account_followup
+msgid "Customer:"
+msgstr "Müşteri:"
+
+#. module: complete_account_followup
+msgid "Date of the latest credit control line sent to the partner."
+msgstr "Cariye gönderilen en son alacak takip satırının tarihi."
+
+#. module: complete_account_followup
+msgid "Date:"
+msgstr "Tarih:"
+
+#. module: complete_account_followup
+msgid "days"
+msgstr "days"
+
+#. module: complete_account_followup
+msgid "Dear"
+msgstr "Sayın"
+
+#. module: complete_account_followup
+msgid "Due Date"
+msgstr "Vade Tarihi"
+
+#. module: complete_account_followup
+msgid "Due Date:"
+msgstr "Vade Tarihi:"
+
+#. module: complete_account_followup
+msgid "Email"
+msgstr "E-posta"
+
+#. module: complete_account_followup
+msgid "Fatura / Invoice"
+msgstr "Fatura / Invoice"
+
+#. module: complete_account_followup
+msgid "Firma / Company:"
+msgstr "Firma / Company:"
+
+#. module: complete_account_followup
+msgid "Firmamız / Our Company"
+msgstr "Firmamız / Our Company"
+
+#. module: complete_account_followup
+msgid "Follow-up"
+msgstr "Takip"
+
+#. module: complete_account_followup
+msgid "Follow-up Currency"
+msgstr "Takip Para Birimi"
+
+#. module: complete_account_followup
+msgid "Follow-up Status"
+msgstr "Takip Durumu"
+
+#. module: complete_account_followup
+msgid "Follow-up Total Due"
+msgstr "Takip Toplam Borcu"
+
+#. module: complete_account_followup
+msgid "Follow-up Total Overdue"
+msgstr "Takip Toplam Gecikmişi"
+
+#. module: complete_account_followup
+msgid ""
+"içinde\n"
+"                            kontrol ederek onaylamanızı, mutabık değilseniz farkı belirten\n"
+"                            açıklamayı yazılı olarak bildirmenizi rica ederiz."
+msgstr ""
+"içinde\n"
+"                            kontrol ederek onaylamanızı, mutabık değilseniz farkı belirten\n"
+"                            açıklamayı yazılı olarak bildirmenizi rica ederiz."
+
+#. module: complete_account_followup
+msgid ""
+"içinde tarafımızca\n"
+"                            saklanacak olup, işbu formun onaylanması halinde söz konusu bakiyenin\n"
+"                            kesin mutabakatını teşkil edecektir."
+msgstr ""
+"içinde tarafımızca\n"
+"                            saklanacak olup, işbu formun onaylanması halinde söz konusu bakiyenin\n"
+"                            kesin mutabakatını teşkil edecektir."
+
+#. module: complete_account_followup
+msgid "If you have already paid, please disregard this notice."
+msgstr "Ödemeyi yaptıysanız bu bildirimi dikkate almayın."
+
+#. module: complete_account_followup
+msgid "Invoice"
+msgstr "Fatura"
+
+#. module: complete_account_followup
+msgid "Invoice Date"
+msgstr "Fatura Tarihi"
+
+#. module: complete_account_followup
+msgid "Invoice Date:"
+msgstr "Fatura Tarihi:"
+
+#. module: complete_account_followup
+msgid "Invoice Payment Reminder"
+msgstr "Fatura Ödeme Hatırlatması"
+
+#. module: complete_account_followup
+msgid "Invoice:"
+msgstr "Fatura:"
+
+#. module: complete_account_followup
+msgid "Invoices"
+msgstr "Faturalar"
+
+#. module: complete_account_followup
+msgid "Issued by"
+msgstr "Düzenleyen"
+
+#. module: complete_account_followup
+msgid "Kaşe / İmza (Stamp / Signature): ____________________"
+msgstr "Kaşe / İmza (Stamp / Signature): ____________________"
+
+#. module: complete_account_followup
+msgid "Last Reminder"
+msgstr "Son Hatırlatma"
+
+#. module: complete_account_followup
+msgid "Letter"
+msgstr "Mektup"
+
+#. module: complete_account_followup
+msgid "list,form"
+msgstr "list,form"
+
+#. module: complete_account_followup
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: complete_account_followup
+msgid "Müşteri / Tedarikçi / Customer / Vendor"
+msgstr "Müşteri / Tedarikçi / Customer / Vendor"
+
+#. module: complete_account_followup
+msgid "Mutabakat Bakiyesi / Confirmed Balance"
+msgstr "Mutabakat Bakiyesi / Confirmed Balance"
+
+#. module: complete_account_followup
+msgid "No Follow-up"
+msgstr "Takip Yok"
+
+#. module: complete_account_followup
+msgid "No overdue invoice was found for the selected partners."
+msgstr "Seçili cariler için gecikmiş fatura bulunamadı."
+
+#. module: complete_account_followup
+msgid "No overdue invoices for the selected partners."
+msgstr "Seçili cariler için gecikmiş fatura yok."
+
+#. module: complete_account_followup
+msgid "Number of credit control lines generated for this invoice."
+msgstr "Bu fatura için üretilen alacak takip satırı sayısı."
+
+#. module: complete_account_followup
+msgid ""
+"Open receivable amount of the partner, excluding partners with a no-follow credit control policy."
+msgstr ""
+"Takip dışı alacak politikasına sahip cariler hariç, carinin açık alacak tutarı."
+
+#. module: complete_account_followup
+msgid "Open receivable amount whose due date has passed."
+msgstr "Vadesi geçmiş açık alacak tutarı."
+
+#. module: complete_account_followup
+msgid "Open receivable line whose due date has passed."
+msgstr "Vadesi geçmiş açık alacak satırı."
+
+#. module: complete_account_followup
+msgid ""
+"Our records show overdue invoices on your account. Please find the\n"
+"                   statement of open amounts attached and settle them at your earliest\n"
+"                   convenience."
+msgstr ""
+"Kayıtlarımız hesabınızda gecikmiş faturalar olduğunu gösteriyor. Açık tutarların\n"
+"                   ekstresini ekte bulabilirsiniz; lütfen en kısa sürede ödeyin."
+
+#. module: complete_account_followup
+msgid "Overdue"
+msgstr "Gecikmiş"
+
+#. module: complete_account_followup
+msgid "Overdue Amount"
+msgstr "Gecikmiş Tutar"
+
+#. module: complete_account_followup
+msgid "Overdue Invoices"
+msgstr "Gecikmiş Faturalar"
+
+#. module: complete_account_followup
+msgid ""
+"Overdue when the partner has an open receivable past its due date and is not excluded by a no-follow policy."
+msgstr ""
+"Cari, vadesi geçmiş açık alacağa sahipse ve takip dışı politika ile hariç tutulmadıysa gecikmiş sayılır."
+
+#. module: complete_account_followup
+msgid ""
+"Partner follow-up totals, invoice reminders and TR balance confirmation on OCA credit control and Complete reports"
+msgstr ""
+"OCA alacak takibi ve Complete raporları üzerinde cari takip toplamları, fatura hatırlatmaları ve TR mutabakatı"
+
+#. module: complete_account_followup
+msgid "Partners"
+msgstr "Cariler"
+
+#. module: complete_account_followup
+msgid "Payment Reminder"
+msgstr "Ödeme Hatırlatması"
+
+#. module: complete_account_followup
+msgid "PDF download"
+msgstr "PDF indir"
+
+#. module: complete_account_followup
+msgid "Preview"
+msgstr "Önizleme"
+
+#. module: complete_account_followup
+msgid "qweb-pdf"
+msgstr "qweb-pdf"
+
+#. module: complete_account_followup
+msgid "Received by"
+msgstr "Teslim Alan"
+
+#. module: complete_account_followup
+msgid "Reminders"
+msgstr "Hatırlatmalar"
+
+#. module: complete_account_followup
+msgid "Reminders can only be sent for posted customer invoices."
+msgstr ""
+"Hatırlatmalar yalnızca onaylanmış müşteri faturaları için gönderilebilir."
+
+#. module: complete_account_followup
+msgid "report"
+msgstr "report"
+
+#. module: complete_account_followup
+msgid ""
+"Run the company credit control policy once a day, create the reminders and send the ready emails."
+msgstr ""
+"Şirketin alacak takip politikasını günde bir kez çalıştırır, hatırlatmaları oluşturur ve hazır e-postaları gönderir."
+
+#. module: complete_account_followup
+msgid "Run the credit control policy daily and send the ready reminders."
+msgstr ""
+"Alacak takip politikasını günlük çalıştırır ve hazır hatırlatmaları gönderir."
+
+#. module: complete_account_followup
+msgid "Sayın / To:"
+msgstr "Sayın / To:"
+
+#. module: complete_account_followup
+msgid "Sayın yetkili,"
+msgstr "Sayın yetkili,"
+
+#. module: complete_account_followup
+msgid "Send by"
+msgstr "Gönderim yöntemi"
+
+#. module: complete_account_followup
+msgid "Send Payment Reminder"
+msgstr "Ödeme Hatırlatması Gönder"
+
+#. module: complete_account_followup
+msgid "Send Reminder"
+msgstr "Hatırlatma Gönder"
+
+#. module: complete_account_followup
+msgid "Subject"
+msgstr "Konu"
+
+#. module: complete_account_followup
+msgid "Tarih / Date"
+msgstr "Tarih / Date"
+
+#. module: complete_account_followup
+msgid "Tarih / Date:"
+msgstr "Tarih / Date:"
+
+#. module: complete_account_followup
+msgid ""
+"The balance confirmation form is only available for companies in Türkiye."
+msgstr "Mutabakat formu yalnızca Türkiye'deki şirketler için kullanılabilir."
+
+#. module: complete_account_followup
+msgid "The selected partners have no email address."
+msgstr "Seçili carilerin e-posta adresi yok."
+
+#. module: complete_account_followup
+msgid "Tutar / Amount"
+msgstr "Tutar / Amount"
+
+#. module: complete_account_followup
+msgid "Up to date"
+msgstr "Güncel"
+
+#. module: complete_account_followup
+msgid "Vade / Due Date"
+msgstr "Vade / Due Date"
+
+#. module: complete_account_followup
+msgid ""
+"ve\n"
+"                            ilgili mevzuat hükümleri uyarınca, firmamız ile aranızdaki cari\n"
+"                            hesap mutabakatını teyit etmek üzere bu formu tarafınıza\n"
+"                            sunuyoruz. Aşağıdaki bakiyeyi"
+msgstr ""
+"ve\n"
+"                            ilgili mevzuat hükümleri uyarınca, firmamız ile aranızdaki cari\n"
+"                            hesap mutabakatını teyit etmek üzere bu formu tarafınıza\n"
+"                            sunuyoruz. Aşağıdaki bakiyeyi"
+
+#. module: complete_account_followup
+msgid "Vergi No / Tax ID:"
+msgstr "Vergi No / Tax ID:"
+
+#. module: complete_account_followup
+msgid "Yukarıda belirtilen bakiye"
+msgstr "Yukarıda belirtilen bakiye"

@@ -1,0 +1,29 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_account_followup
+track: original
+design_doc: docs/modules/accounting/account_followup.md
+public_sources:
+- 'Owner R2 requirement 050a: customer follow-up gap (partner follow-up totals, invoice
+  Send Reminder/batch wizard, TR Cari Hesap Mutabakat Formu PDF, optional cron) on
+  existing OCA account_credit_control and Complete account_reports engines (original
+  Complete feature, not EE parity)'
+- 'OCA account_credit_control 20.0 public source: credit.control.policy, policy.level,
+  credit.control.run, credit.control.line, credit.control.communication, email/letter
+  channels and duplicate-prevention rules'
+- 'OCA partner_statement and report_xlsx public source; Complete account_reports
+  Customer Statement/Open Items handlers and account.report.send wizard'
+- 'Türk Ticaret Kanunu m. 94 (cari hesap mutabakatı, 30-day balance confirmation wording)'
+implementer_sessions:
+- accf9482-1658-4f88-bd75-bd1554066b20
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2026-12-29'
+  verified: '2026-12-29'
+approvals:
+- 'owner: R2 program and 050a follow-up scope approved (2026-12-29)'
+- 'implementer: original module thin on OCA account_credit_control and Complete account_reports; no EE source or spec package read; mutabakat wording from TTK m. 94 public text'
+- 'tests: PASS — 18/18 complete_account_followup tests on a fresh DB (make test MODULES=complete_account_followup; 0 failed, 0 errors; includes 2 real wkhtmltopdf PDF tests)'

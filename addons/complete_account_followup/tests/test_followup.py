@@ -1,6 +1,5 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from datetime import timedelta
 
 from odoo import fields
 from odoo.exceptions import UserError
@@ -57,7 +56,10 @@ class TestFollowupTotals(FollowupCommon):
         self.assertTrue(any(m.email_to == self.partner.email for m in mails))
         invoice.invalidate_recordset()
         self.assertEqual(invoice.followup_reminder_count, 1)
-        self.assertEqual(invoice.followup_last_reminder_date, fields.Date.context_today(self.env.user))
+        self.assertEqual(
+            invoice.followup_last_reminder_date,
+            fields.Date.context_today(self.env.user),
+        )
         self.partner.invalidate_recordset()
         self.assertEqual(
             self.partner.followup_last_reminder_date,
@@ -73,7 +75,10 @@ class TestFollowupTotals(FollowupCommon):
             }
         )
         wiz.action_send()
-        self.assertEqual(invoice.credit_control_line_ids.filtered(lambda l: l.state == "sent").ids.__len__(), 1)
+        sent_lines = invoice.credit_control_line_ids.filtered(
+            lambda line: line.state == "sent"
+        )
+        self.assertEqual(len(sent_lines), 1)
         wiz2 = self.env["complete.followup.reminder.wizard"].create(
             {
                 "partner_ids": [(6, 0, self.partner.ids)],
@@ -82,7 +87,12 @@ class TestFollowupTotals(FollowupCommon):
         )
         wiz2.action_send()
         self.assertEqual(
-            len(invoice.credit_control_line_ids.filtered(lambda l: l.state == "sent")), 1
+            len(
+                invoice.credit_control_line_ids.filtered(
+                    lambda line: line.state == "sent"
+                )
+            ),
+            1,
         )
 
     def test_06_no_overdue_raises(self):
