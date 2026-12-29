@@ -1,0 +1,191 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_sale_subscription
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:26+0000\n"
+"PO-Revision-Date: 2026-12-29 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_sale_subscription
+#. odoo-python
+#: code:addons/website_sale_subscription/controllers/cart.py:0
+msgid "'%(item)s' does not match the '%(plan)s' subscription cycle currently in your cart. Checkout separately or empty your cart first."
+msgstr "'%(item)s', sepetinizdeki '%(plan)s' abonelik döngüsüyle eşleşmiyor. Ayrı olarak ödeme yapın veya önce sepetinizi boşaltın."
+
+#. module: website_sale_subscription
+#. odoo-python
+#: code:addons/website_sale_subscription/models/sale_order.py:0
+msgid "'%(item)s' has no pricing matching the '%(plan)s' cycle in your cart."
+msgstr "'%(item)s' için sepetinizdeki '%(plan)s' döngüsüyle eşleşen bir fiyat yok."
+
+#. module: website_sale_subscription
+#. odoo-python
+#: code:addons/website_sale_subscription/controllers/cart.py:0
+msgid "'%(item)s' is only sold as a recurring subscription and cannot share a cart with a one-time item. Finish checkout separately or clear your cart."
+msgstr "'%(item)s' yalnızca yinelenen abonelik olarak satılır ve tek seferlik bir ürünle aynı sepeti paylaşamaz. Ödemeyi ayrı olarak tamamlayın veya sepetinizi boşaltın."
+
+#. module: website_sale_subscription
+#. odoo-python
+#: code:addons/website_sale_subscription/models/sale_order.py:0
+msgid "'%(item)s' requires a recurring plan and cannot be combined with a one-time purchase already in your cart. Place separate orders or empty your cart."
+msgstr "'%(item)s' yinelenen bir plan gerektirir ve sepetinizde zaten bulunan tek seferlik bir alışverişle birleştirilemez. Ayrı siparişler verin veya sepetinizi boşaltın."
+
+#. module: website_sale_subscription
+#: model_terms:ir.ui.view,arch_db:website_sale_subscription.subscription_one_time_sale
+msgid "<span class=\"o_sub_plan_name\">Buy Once</span>"
+msgstr "<span class=\"o_sub_plan_name\">Bir Kez Al</span>"
+
+#. module: website_sale_subscription
+#. odoo-javascript
+#: code:addons/website_sale_subscription/static/src/xml/subscription_pricing_table.xml:0
+msgid "Buy Once"
+msgstr "Bir Kez Al"
+
+#. module: website_sale_subscription
+#: model:ir.module.module,description:base.module_website_sale_subscription
+msgid "Connects eCommerce with Subscriptions to display multi-plan radio tables, Buy Once versus recurring delivery controls, baseline savings percentages, single-plan cart validation, recurring donation options, portal website assignment, and backend columns."
+msgstr "e-Ticaret'i Aboneliklerle bağlar; çok planlı radyo tabloları, Bir Kez Al ile yinelenen teslimat denetimleri, temel tasarruf yüzdeleri, tek planlı sepet doğrulaması, yinelenen bağış seçenekleri, portal web sitesi ataması ve arka uç sütunlarını gösterir."
+
+#. module: website_sale_subscription
+#: model:ir.model,name:website_sale_subscription.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: website_sale_subscription
+#: model:ir.model,website_form_label:website_sale_subscription.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: website_sale_subscription
+#: model:ir.model.fields,field_description:website_sale_subscription.field_product_template__display_name
+#: model:ir.model.fields,field_description:website_sale_subscription.field_res_partner__display_name
+#: model:ir.model.fields,field_description:website_sale_subscription.field_sale_order__display_name
+#: model:ir.model.fields,field_description:website_sale_subscription.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_sale_subscription
+#. odoo-javascript
+#: code:addons/website_sale_subscription/static/src/xml/donation_recurrence.xml:0
+msgid "Donation frequency"
+msgstr "Bağış sıklığı"
+
+#. module: website_sale_subscription
+#: model:ir.model.fields,field_description:website_sale_subscription.field_product_template__id
+#: model:ir.model.fields,field_description:website_sale_subscription.field_res_partner__id
+#: model:ir.model.fields,field_description:website_sale_subscription.field_sale_order__id
+#: model:ir.model.fields,field_description:website_sale_subscription.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_sale_subscription
+#: model_terms:ir.ui.view,arch_db:website_sale_subscription.sale_order_list_view_ecommerce
+msgid "MRR"
+msgstr "MRR"
+
+#. module: website_sale_subscription
+#. odoo-python
+#: code:addons/website_sale_subscription/models/sale_order.py:0
+msgid "No active subscription pricing matches the selected cycle for '%(item)s'."
+msgstr "'%(item)s' için seçilen döngüyle eşleşen etkin bir abonelik fiyatı yok."
+
+#. module: website_sale_subscription
+#. odoo-python
+#: code:addons/website_sale_subscription/models/sale_order.py:0
+msgid "No subscription pricing rule is configured for '%(item)s'."
+msgstr "'%(item)s' için yapılandırılmış bir abonelik fiyatlandırma kuralı yok."
+
+#. module: website_sale_subscription
+#. odoo-javascript
+#: code:addons/website_sale_subscription/static/src/xml/donation_recurrence.xml:0
+msgid "Once"
+msgstr "Bir kez"
+
+#. module: website_sale_subscription
+#: model:ir.module.module,summary:base.module_website_sale_subscription
+msgid "Online recurring plan selection, savings pills, and cart plan lock."
+msgstr "Çevrimiçi yinelenen plan seçimi, tasarruf etiketleri ve sepet planı kilidi."
+
+#. module: website_sale_subscription
+#. odoo-python
+#: code:addons/website_sale_subscription/models/product_template.py:0
+msgid "Optional recurring product '%(opt)s' must share at least one billing plan with '%(main)s'."
+msgstr "İsteğe bağlı yinelenen ürün '%(opt)s', '%(main)s' ile en az bir faturalama planını paylaşmalıdır."
+
+#. module: website_sale_subscription
+#: model:ir.model,name:website_sale_subscription.model_product_template
+msgid "Product"
+msgstr "Ürün"
+
+#. module: website_sale_subscription
+#: model_terms:ir.ui.view,arch_db:website_sale_subscription.sale_order_list_view_ecommerce
+msgid "Recurring"
+msgstr "Yinelenen"
+
+#. module: website_sale_subscription
+#: model:product.template,name:website_sale_subscription.product_recurring_donation
+msgid "Recurring Donation"
+msgstr "Yinelenen Bağış"
+
+#. module: website_sale_subscription
+#: model_terms:ir.ui.view,arch_db:website_sale_subscription.sale_order_list_view_ecommerce
+msgid "Recurring Plan"
+msgstr "Yinelenen Plan"
+
+#. module: website_sale_subscription
+#: model:ir.model,name:website_sale_subscription.model_sale_order
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: website_sale_subscription
+#: model:ir.model,name:website_sale_subscription.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Sipariş Satırı"
+
+#. module: website_sale_subscription
+#: model_terms:ir.ui.view,arch_db:website_sale_subscription.sale_order_list_view_ecommerce
+msgid "Subscription Status"
+msgstr "Abonelik Durumu"
+
+#. module: website_sale_subscription
+#. odoo-javascript
+#: code:addons/website_sale_subscription/static/src/xml/subscription_pricing_table.xml:0
+#: model_terms:ir.ui.view,arch_db:website_sale_subscription.sale_subscription_product_price
+msgid "Subscription billing plans"
+msgstr "Abonelik faturalama planları"
+
+#. module: website_sale_subscription
+#. odoo-python
+#: code:addons/website_sale_subscription/models/sale_order.py:0
+msgid "Switch to a separate checkout or clear your one-time item before starting a recurring billing cycle."
+msgstr "Yinelenen bir faturalama döngüsü başlatmadan önce ayrı bir ödemeye geçin veya tek seferlik ürününüzü temizleyin."
+
+#. module: website_sale_subscription
+#: model_terms:ir.ui.view,arch_db:website_sale_subscription.product_template_message
+msgid ""
+"This recurring item cannot share a cart with your current selection.\n"
+"                Complete checkout separately or clear your cart before adding it."
+msgstr ""
+"Bu yinelenen ürün mevcut seçiminizle aynı sepeti paylaşamaz.\n"
+"                Eklemek için ödemeyi ayrı olarak tamamlayın veya sepetinizi boşaltın."
+
+#. module: website_sale_subscription
+#. odoo-python
+#: code:addons/website_sale_subscription/models/sale_order.py:0
+msgid "Your cart is already tied to the '%(plan)s' billing cycle. Order other subscription plans separately or clear your cart."
+msgstr "Sepetiniz zaten '%(plan)s' faturalama döngüsüne bağlı. Diğer abonelik planlarını ayrı olarak sipariş edin veya sepetinizi boşaltın."
+
+#. module: website_sale_subscription
+#: model:ir.module.module,shortdesc:base.module_website_sale_subscription
+msgid "eCommerce Subscription"
+msgstr "e-Ticaret Aboneliği"

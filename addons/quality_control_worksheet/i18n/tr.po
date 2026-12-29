@@ -1,0 +1,246 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* quality_control_worksheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:26+0000\n"
+"PO-Revision-Date: 2026-12-29 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: quality_control_worksheet
+#: model:ir.module.module,description:base.module_quality_control_worksheet
+msgid ""
+"# Worksheet for Quality Control (`quality_control_worksheet`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 module extending Quality Control Points, Quality Checks, the Receipt Quality Check validation modal, and Quality Check reports with property-based worksheet templates from `worksheet`.\n"
+"\n"
+"## Features\n"
+"\n"
+"- Seeds the `Worksheet` quality check test type (`quality_control_worksheet.test_type_worksheet`).\n"
+"- Adds template selection and `Success Conditions` (using `quality_domain_field`) on `quality.point`.\n"
+"- Inherits the configured worksheet template automatically on `quality.check` and auto-passes or auto-fails on **Validate** based on the success condition domain.\n"
+"- Integrates multi-step modal validation (**Validate**, **Previous**, **Next**, **Discard**) via the `worksheet_validation` form controller.\n"
+"- Appends the shared formatted worksheet summary to `quality_control.report_quality_check_document`.\n"
+"- **Wave R1:** the multi-check wizard opens its checks in deterministic sequence order (control-point sequence, then creation order) — the extension's `action_open_quality_check_wizard` override uses the sorted check order and the given current check, and the step navigation keeps the worksheet-opening branch for worksheet-type checks.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile touch) under `docs/assets/quality_control_worksheet/`:\n"
+"\n"
+"- **Quality Control Point & Quality Check Worksheet**\n"
+"\n"
+"  ![Quality Point Worksheet Form](../../docs/assets/quality_control_worksheet/quality-point-worksheet-form.png)\n"
+"\n"
+"  ![Quality Check Worksheet Form (Light)](../../docs/assets/quality_control_worksheet/quality-check-worksheet-form.png)\n"
+"\n"
+"  ![Quality Check Worksheet Form (Dark)](../../docs/assets/quality_control_worksheet/quality-check-worksheet-form-dark.png)\n"
+"\n"
+"  ![Quality Check Worksheet Form (Mobile)](../../docs/assets/quality_control_worksheet/quality-check-worksheet-form.mobile.png)\n"
+"\n"
+"- **Validation Wizard & Report**\n"
+"\n"
+"  ![Quality Check Worksheet Wizard](../../docs/assets/quality_control_worksheet/quality-check-worksheet-wizard.png)\n"
+"\n"
+"  ![Quality Worksheet Report (HTML)](../../docs/assets/quality_control_worksheet/quality-worksheet-report-html.png)\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Kalite Kontrol için Çalışma Sayfası (`quality_control_worksheet`)\n"
+"\n"
+"Kalite Kontrol Noktalarını, Kalite Kontrollerini, Alım Kalite Kontrolü doğrulama penceresini ve Kalite Kontrol raporlarını `worksheet` modülünden gelen özellik tabanlı çalışma sayfası şablonlarıyla genişleten temiz oda Odoo 20.0 AGPL-3 modülü.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- `Worksheet` kalite kontrolü test türünü (`quality_control_worksheet.test_type_worksheet`) tohumlar.\n"
+"- `quality.point` üzerinde şablon seçimi ve `Success Conditions` (`quality_domain_field` kullanarak) ekler.\n"
+"- Yapılandırılmış çalışma sayfası şablonunu `quality.check` üzerinde otomatik olarak kalıtır ve başarı koşulu etki alanına göre **Doğrula** üzerinde otomatik geçirir veya otomatik başarısız yapar.\n"
+"- `worksheet_validation` form denetleyicisi aracılığıyla çok adımlı pencere doğrulamasını (**Doğrula**, **Önceki**, **Sonraki**, **Sil**) bütünleştirir.\n"
+"- Paylaşılan biçimlendirilmiş çalışma sayfası özetini `quality_control.report_quality_check_document` raporuna ekler.\n"
+"- **Wave R1:** çoklu kontrol sihirbazı kontrollerini belirlenimci sıra düzeninde (kontrol noktası sırası, ardından oluşturma sırası) açar — uzantının `action_open_quality_check_wizard` geçersiz kılması sıralanmış kontrol sırasını ve verilen geçerli kontrolü kullanır ve adım gezinmesi çalışma sayfası türü kontroller için çalışma sayfası açma dalını korur.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil dokunmatik) `docs/assets/quality_control_worksheet/` altında yakalandı:\n"
+"\n"
+"- **Kalite Kontrol Noktası ve Kalite Kontrol Çalışma Sayfası**\n"
+"\n"
+"  ![Kalite Noktası Çalışma Sayfası Formu](../../docs/assets/quality_control_worksheet/quality-point-worksheet-form.png)\n"
+"\n"
+"  ![Kalite Kontrol Çalışma Sayfası Formu (Açık)](../../docs/assets/quality_control_worksheet/quality-check-worksheet-form.png)\n"
+"\n"
+"  ![Kalite Kontrol Çalışma Sayfası Formu (Koyu)](../../docs/assets/quality_control_worksheet/quality-check-worksheet-form-dark.png)\n"
+"\n"
+"  ![Kalite Kontrol Çalışma Sayfası Formu (Mobil)](../../docs/assets/quality_control_worksheet/quality-check-worksheet-form.mobile.png)\n"
+"\n"
+"- **Doğrulama Sihirbazı ve Rapor**\n"
+"\n"
+"  ![Kalite Kontrol Çalışma Sayfası Sihirbazı](../../docs/assets/quality_control_worksheet/quality-check-worksheet-wizard.png)\n"
+"\n"
+"  ![Kalite Çalışma Sayfası Raporu (HTML)](../../docs/assets/quality_control_worksheet/quality-worksheet-report-html.png)\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+
+#. module: quality_control_worksheet
+#: model_terms:ir.actions.act_window,help:quality_control_worksheet.quality_worksheet_template_action
+msgid "Create a quality worksheet template"
+msgstr "Bir kalite çalışma sayfası şablonu oluşturun"
+
+#. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_check__currency_id
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_point__currency_id
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: quality_control_worksheet
+#: model_terms:ir.actions.act_window,help:quality_control_worksheet.quality_worksheet_template_action
+msgid "Design structured checklists and inspection inputs for your quality control checks."
+msgstr "Kalite kontrol kontrolleriniz için yapılandırılmış kontrol listeleri ve denetim girdileri tasarlayın."
+
+#. module: quality_control_worksheet
+#. odoo-javascript
+#: code:addons/quality_control_worksheet/static/src/worksheet_validation_controller.xml:0
+msgid "Discard"
+msgstr "Sil"
+
+#. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_check__display_name
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_check_wizard__display_name
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_point__display_name
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_worksheet_template__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_check__id
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_check_wizard__id
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_point__id
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_worksheet_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: quality_control_worksheet
+#. odoo-javascript
+#: code:addons/quality_control_worksheet/static/src/worksheet_validation_controller.xml:0
+msgid "Next"
+msgstr "Sonraki"
+
+#. module: quality_control_worksheet
+#. odoo-python
+#: code:addons/quality_control_worksheet/models/quality_check.py:0
+msgid "Please select and fill out a worksheet before validating this check."
+msgstr "Bu kontrolü doğrulamadan önce lütfen bir çalışma sayfası seçip doldurun."
+
+#. module: quality_control_worksheet
+#. odoo-javascript
+#: code:addons/quality_control_worksheet/static/src/worksheet_validation_controller.xml:0
+msgid "Previous"
+msgstr "Önceki"
+
+#. module: quality_control_worksheet
+#: model:ir.module.module,summary:base.module_quality_control_worksheet
+msgid "Property-based worksheets and validation dialogs for quality checks"
+msgstr "Kalite kontrolleri için özellik tabanlı çalışma sayfaları ve doğrulama pencereleri"
+
+#. module: quality_control_worksheet
+#. odoo-python
+#: code:addons/quality_control_worksheet/models/worksheet_template.py:0
+msgid "Quality Check"
+msgstr "Kalite Kontrolü"
+
+#. module: quality_control_worksheet
+#: model:ir.model,name:quality_control_worksheet.model_quality_check_wizard
+msgid "Quality Check Inspection Wizard"
+msgstr "Kalite Kontrolü Denetim Sihirbazı"
+
+#. module: quality_control_worksheet
+#: model_terms:ir.ui.view,arch_db:quality_control_worksheet.quality_check_view_form_validate_worksheet
+msgid "Quality Check Worksheet"
+msgstr "Kalite Kontrol Çalışma Sayfası"
+
+#. module: quality_control_worksheet
+#. odoo-python
+#: code:addons/quality_control_worksheet/models/worksheet_template.py:0
+msgid "Quality Control Point"
+msgstr "Kalite Kontrol Noktası"
+
+#. module: quality_control_worksheet
+#: model:ir.model,name:quality_control_worksheet.model_quality_point
+msgid "Quality Inspection Control Point"
+msgstr "Kalite Denetim Kontrol Noktası"
+
+#. module: quality_control_worksheet
+#: model:ir.model,name:quality_control_worksheet.model_quality_check
+msgid "Quality Inspection Record"
+msgstr "Kalite Denetim Kaydı"
+
+#. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_check__worksheet_template_id
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_check_wizard__worksheet_template_id
+#: model_terms:ir.ui.view,arch_db:quality_control_worksheet.quality_check_view_form_inherit_worksheet
+msgid "Quality Template"
+msgstr "Kalite Şablonu"
+
+#. module: quality_control_worksheet
+#. odoo-python
+#: code:addons/quality_control_worksheet/models/quality_check.py:0
+msgid "Quality Worksheet"
+msgstr "Kalite Çalışma Sayfası"
+
+#. module: quality_control_worksheet
+#: model:ir.actions.act_window,name:quality_control_worksheet.quality_worksheet_template_action
+#: model:ir.ui.menu,name:quality_control_worksheet.menu_quality_worksheet_template
+msgid "Quality Worksheet Templates"
+msgstr "Kalite Çalışma Sayfası Şablonları"
+
+#. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_point__worksheet_success_conditions
+#: model_terms:ir.ui.view,arch_db:quality_control_worksheet.quality_point_view_form_inherit_worksheet
+msgid "Success Conditions"
+msgstr "Başarı Koşulları"
+
+#. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_point__worksheet_template_id
+#: model_terms:ir.ui.view,arch_db:quality_control_worksheet.quality_point_view_form_inherit_worksheet
+msgid "Template"
+msgstr "Şablon"
+
+#. module: quality_control_worksheet
+#. odoo-javascript
+#: code:addons/quality_control_worksheet/static/src/worksheet_validation_controller.xml:0
+#: model_terms:ir.ui.view,arch_db:quality_control_worksheet.quality_check_view_form_inherit_worksheet
+msgid "Validate"
+msgstr "Doğrula"
+
+#. module: quality_control_worksheet
+#: model:quality.point.test_type,name:quality_control_worksheet.test_type_worksheet
+#: model_terms:ir.ui.view,arch_db:quality_control_worksheet.quality_check_view_form_inherit_worksheet
+msgid "Worksheet"
+msgstr "Çalışma Sayfası"
+
+#. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.field_quality_check__worksheet_properties
+msgid "Worksheet Properties"
+msgstr "Çalışma Sayfası Özellikleri"
+
+#. module: quality_control_worksheet
+#: model:ir.model,name:quality_control_worksheet.model_worksheet_template
+msgid "Worksheet Template"
+msgstr "Çalışma Sayfası Şablonu"
+
+#. module: quality_control_worksheet
+#: model:ir.module.module,shortdesc:base.module_quality_control_worksheet
+msgid "Worksheet for Quality Control"
+msgstr "Kalite Kontrol için Çalışma Sayfası"
