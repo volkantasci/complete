@@ -1,0 +1,1929 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* equity
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:29+0000\n"
+"PO-Revision-Date: 2026-12-29 14:44+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: equity
+#: model:ir.module.module,description:base.module_equity
+msgid ""
+"# Equity (`equity`)\n"
+"\n"
+"Corporate governance and cap-table application: share classes, securities\n"
+"transactions, valuations, beneficial ownership (UBO) and a tokenized\n"
+"shareholder portal. Depends on `portal` and is a standalone application.\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Securities classes (shares and options), issuance/transfer/exercise/cancel\n"
+"  transactions, valuation history and a SQL-backed dynamic Cap Table with\n"
+"  company/security/holder drill-downs.\n"
+"- UBO compliance lifecycle: partner beneficial-owner inline list, send/request\n"
+"  UBO form activity, tokenized `/my/ubo` and `/my/equity/<company>` portal\n"
+"  routes, document upload and PDF UBO report.\n"
+"- Valuation chart widgets, clean-room SVG artwork, portal templates,\n"
+"  multi-company security and backend/portal dark and mobile styles.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`portal`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Equity Dashboard](../../docs/assets/equity/equity_dashboard.png)\n"
+"- [Cap Table](../../docs/assets/equity/equity_cap_table.png)\n"
+"- [Transaction Form](../../docs/assets/equity/equity_transaction_form.png)\n"
+"- [Portal Company](../../docs/assets/equity/equity_portal_company.png)\n"
+"- [Cap Table Dark](../../docs/assets/equity/equity_cap_table_dark.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 037-wave-d9-equity-esg from the slice\n"
+"specification (`complete-specs/slices/037-wave-d9-equity-esg`).\n"
+msgstr ""
+"# Özkaynak (`equity`)\n"
+"\n"
+"Kurumsal yönetişim ve sermaye tablosu uygulaması: pay sınıfları, menkul kıymet\n"
+"işlemleri, değerlemeler, faydalı mülkiyet (UBO) ve token'lı hissedar portalı.\n"
+"`portal` modülüne bağlıdır ve bağımsız bir uygulamadır.\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Menkul kıymet sınıfları (paylar ve opsiyonlar), ihraç/devir/kullanım/iptal\n"
+"  işlemleri, değerleme geçmişi ve firma/güvenlik/sahip detaylarına inebilen\n"
+"  SQL destekli dinamik Sermaye Tablosu.\n"
+"- UBO uyum yaşam döngüsü: cari faydalı sahip satır içi listesi, UBO formu\n"
+"  faaliyeti gönderme/talep etme, token'lı `/my/ubo` ve `/my/equity/<company>`\n"
+"  portal yolları, belge yükleme ve PDF UBO raporu.\n"
+"- Değerleme grafik bileşenleri, temiz oda SVG çizimleri, portal şablonları,\n"
+"  çok firmalı güvenlik ve arka uç/portal koyu ve mobil stilleri.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`portal`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Özkaynak Panosu](../../docs/assets/equity/equity_dashboard.png)\n"
+"- [Sermaye Tablosu](../../docs/assets/equity/equity_cap_table.png)\n"
+"- [İşlem Formu](../../docs/assets/equity/equity_transaction_form.png)\n"
+"- [Portal Firması](../../docs/assets/equity/equity_portal_company.png)\n"
+"- [Sermaye Tablosu Koyu](../../docs/assets/equity/equity_cap_table_dark.png)\n"
+"\n"
+"## Provenans\n"
+"\n"
+"037-wave-d9-equity-esg dilimi için kilitli dilim belirtiminden\n"
+"(`complete-specs/slices/037-wave-d9-equity-esg`) temiz oda uygulaması.\n"
+""
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "# Securities"
+msgstr "# Menkul Kıymetler"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "%(count)s day(s) remaining"
+msgstr "%(count)s gün kaldı"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "%(count)s month(s) remaining"
+msgstr "%(count)s ay kaldı"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "%(count)s year(s) remaining"
+msgstr "%(count)s yıl kaldı"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_ubo.py:0
+msgid "%(holder)s belongs to a company outside the scope of %(company)s."
+msgstr "%(holder)s, %(company)s kapsamı dışındaki bir firmaya ait."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_ubo.py:0
+msgid "%(holder)s is already listed as a beneficial owner of this company."
+msgstr "%(holder)s bu firmanın faydalı sahibi olarak zaten listelenmiş."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "%(party)s belongs to a company outside the scope of %(company)s."
+msgstr "%(party)s, %(company)s kapsamı dışındaki bir firmaya ait."
+
+#. module: equity
+#: model:ir.actions.report,print_report_name:equity.action_equity_ubo_report
+msgid "'UBO Report - %s' % (object.name or '').replace('/', '-')"
+msgstr "'UBO Raporu - %s' % (object.name or '').replace('/', '-')"
+
+#. module: equity
+#: model:mail.template,body_html:equity.equity_ubo_form_email_template
+msgid ""
+"<div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #212529; line-height: 1.5;\">\n"
+"    <p>Hello,</p>\n"
+"    <p>Please review the beneficial owners of <strong t-out=\"object.name or ''\"></strong> and submit the disclosure form through the secure Equity portal page.</p>\n"
+"    <p>\n"
+"        <a t-att-href=\"ctx.get('equity_button_url')\" style=\"display: inline-block; padding: 10px 18px; border-radius: 6px; background-color: #714B67; color: #ffffff; text-decoration: none; font-weight: 600;\">\n"
+"            <t t-out=\"ctx.get('equity_button_text') or 'Open UBO Form'\"></t>\n"
+"        </a>\n"
+"    </p>\n"
+"    <p>If the button is not visible, copy this address into your browser: <t t-out=\"ctx.get('equity_button_url') or ''\"></t></p>\n"
+"    <p>Regards,<br><t t-out=\"object.name or ''\"></t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #212529; line-height: 1.5;\">\n"
+"    <p>Merhaba,</p>\n"
+"    <p><strong t-out=\"object.name or ''\"></strong> firmasının faydalı sahiplerini inceleyip açıklama formunu güvenli Özkaynak portalı sayfası üzerinden gönderin.</p>\n"
+"    <p>\n"
+"        <a t-att-href=\"ctx.get('equity_button_url')\" style=\"display: inline-block; padding: 10px 18px; border-radius: 6px; background-color: #714B67; color: #ffffff; text-decoration: none; font-weight: 600;\">\n"
+"            <t t-out=\"ctx.get('equity_button_text') or 'UBO Formunu Aç'\"></t>\n"
+"        </a>\n"
+"    </p>\n"
+"    <p>Düğme görünmüyorsa bu adresi tarayıcınıza kopyalayın: <t t-out=\"ctx.get('equity_button_url') or ''\"></t></p>\n"
+"    <p>Saygılarımızla,<br><t t-out=\"object.name or ''\"></t></p>\n"
+"</div>\n"
+"        "
+
+#. module: equity
+#: model:mail.template,body_html:equity.equity_shareholder_email_template
+msgid ""
+"<div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #212529; line-height: 1.5;\">\n"
+"    <p>Hello,</p>\n"
+"    <p>The shareholder records of <strong t-out=\"object.partner_id.name or ''\"></strong> are available in the Equity portal, including holdings, current valuation and transaction history.</p>\n"
+"    <p>\n"
+"        <a t-att-href=\"ctx.get('equity_button_url')\" style=\"display: inline-block; padding: 10px 18px; border-radius: 6px; background-color: #714B67; color: #ffffff; text-decoration: none; font-weight: 600;\">\n"
+"            <t t-out=\"ctx.get('equity_button_text') or 'Open Equity Portal'\"></t>\n"
+"        </a>\n"
+"    </p>\n"
+"    <p>If the button is not visible, copy this address into your browser: <t t-out=\"ctx.get('equity_button_url') or ''\"></t></p>\n"
+"    <p>Regards,<br><t t-out=\"object.partner_id.name or ''\"></t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #212529; line-height: 1.5;\">\n"
+"    <p>Merhaba,</p>\n"
+"    <p><strong t-out=\"object.partner_id.name or ''\"></strong> firmasının hissedar kayıtları Özkaynak portalında mevcut; paylar, güncel değerleme ve işlem geçmişi dahil.</p>\n"
+"    <p>\n"
+"        <a t-att-href=\"ctx.get('equity_button_url')\" style=\"display: inline-block; padding: 10px 18px; border-radius: 6px; background-color: #714B67; color: #ffffff; text-decoration: none; font-weight: 600;\">\n"
+"            <t t-out=\"ctx.get('equity_button_text') or 'Özkaynak Portalını Aç'\"></t>\n"
+"        </a>\n"
+"    </p>\n"
+"    <p>Düğme görünmüyorsa bu adresi tarayıcınıza kopyalayın: <t t-out=\"ctx.get('equity_button_url') or ''\"></t></p>\n"
+"    <p>Saygılarımızla,<br><t t-out=\"object.partner_id.name or ''\"></t></p>\n"
+"</div>\n"
+"        "
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_kanban
+msgid "<span class=\"mx-1\">-&gt;</span>"
+msgstr "<span class=\"mx-1\">-&gt;</span>"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "<strong>Total</strong>"
+msgstr "<strong>Toplam</strong>"
+
+#. module: equity
+#: model:ir.model.constraint,message:equity.constraint_equity_ubo_unique_partner_holder
+msgid "A beneficial owner can only be registered once per company."
+msgstr "Faydalı sahip firma başına yalnızca bir kez kaydedilebilir."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_ubo.py:0
+msgid "A beneficial owner must be an individual contact, not a company."
+msgstr "Faydalı sahip bir firma değil, bireysel bir kontak olmalıdır."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "A cancellation requires a subscriber."
+msgstr "İptal için bir abone gerekir."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "A destination class can only be set on an option exercise."
+msgstr "Hedef sınıf yalnızca bir opsiyon kullanımında belirlenebilir."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "A seller can only be recorded on a transfer transaction."
+msgstr "Satıcı yalnızca devir işleminde kaydedilebilir."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid ""
+"A share transaction requires a subscriber. Use an options class without a "
+"subscriber to represent an unallocated option pool."
+msgstr "Pay işlemi bir abone gerektirir. Tahsis edilmemiş opsiyon havuzunu temsil etmek için abonesiz bir opsiyon sınıfı kullanın."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "A transfer requires both a seller and a subscriber."
+msgstr "Devir hem satıcı hem de abone gerektirir."
+
+#. module: equity
+#: model:ir.module.category,description:equity.module_category_equity
+msgid "Access rights for corporate governance and shareholder records"
+msgstr "Kurumsal yönetişim ve hissedar kayıtları için erişim hakları"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_needaction
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_needaction
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Add Beneficial Owner"
+msgstr "Faydalı Sahip Ekle"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/wizard/equity_mail_compose_message.py:0
+msgid "Add at least one recipient to send this email."
+msgstr "Bu e-postayı göndermek için en az bir alıcı ekleyin."
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_form
+msgid "Add context, vesting notes or references"
+msgstr "Bağlam, hak ediş notları veya referanslar ekleyin"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__partner_ids_all_have_email
+msgid "All Recipients Have Email"
+msgstr "Tüm Alıcıların E-postası Var"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "All transactions for a company must use the same equity currency."
+msgstr "Bir firmanın tüm işlemleri aynı özkaynak para birimini kullanmalıdır."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "An option exercise requires a destination share class."
+msgstr "Bir opsiyon kullanımı hedef pay sınıfı gerektirir."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "An option exercise requires a subscriber."
+msgstr "Bir opsiyon kullanımı bir abone gerektirir."
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_attachment_count
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_attachment_count
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__attachment_expiration_date
+msgid "Attachment Expiration Date"
+msgstr "Ek Bitiş Tarihi"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__attachment_ids
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__attachment_ids
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_form
+msgid "Attachments"
+msgstr "Ekler"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_valuation__event__audit
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_search
+msgid "Audit"
+msgstr "Denetim"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__auth_rep_role__auditor
+msgid "Auditor"
+msgstr "Denetçi"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__author_id
+msgid "Author"
+msgstr "Yazar"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__auth_rep_role
+msgid "Authorized Representative Role"
+msgstr "Yetkili Temsilci Rolü"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Authorized Role"
+msgstr "Yetkili Rol"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_submitted
+msgid "Back to My Account"
+msgstr "Hesabıma Dön"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_ubo.py:0
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__holder_id
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_ubo_form
+msgid "Beneficial Owner"
+msgstr "Faydalı Sahip"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Beneficial Owner Details"
+msgstr "Faydalı Sahip Ayrıntıları"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_fsm_location__ubo_owner_ids
+#: model:ir.model.fields,field_description:equity.field_fsm_person__ubo_owner_ids
+#: model:ir.model.fields,field_description:equity.field_res_partner__ubo_owner_ids
+#: model:ir.model.fields,field_description:equity.field_res_users__ubo_owner_ids
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_ubo_list
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_ubo_search
+#: model_terms:ir.ui.view,arch_db:equity.view_partner_form_equity
+msgid "Beneficial Owners"
+msgstr "Faydalı Sahipler"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Beneficial owner details"
+msgstr "Faydalı sahip ayrıntıları"
+
+#. module: equity
+#: model:mail.activity.type,summary:equity.equity_ubo_form_mail_activity
+msgid "Beneficial ownership disclosure"
+msgstr "Faydalı mülkiyet açıklaması"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_form
+msgid "Beneficial ownership disclosure form"
+msgstr "Faydalı mülkiyet açıklama formu"
+
+#. module: equity
+#: model:mail.template,subject:equity.equity_ubo_form_email_template
+msgid "Beneficial ownership form for {{ object.name }}"
+msgstr "{{ object.name }} için faydalı mülkiyet formu"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_submitted
+msgid "Beneficial ownership form submitted"
+msgstr "Faydalı mülkiyet formu gönderildi"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_fsm_location__birth_date
+#: model:ir.model.fields,field_description:equity.field_fsm_person__birth_date
+#: model:ir.model.fields,field_description:equity.field_res_partner__birth_date
+#: model:ir.model.fields,field_description:equity.field_res_users__birth_date
+msgid "Birth Date"
+msgstr "Doğum Tarihi"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_fsm_location__ubo_birth_place
+#: model:ir.model.fields,field_description:equity.field_fsm_person__ubo_birth_place
+#: model:ir.model.fields,field_description:equity.field_res_partner__ubo_birth_place
+#: model:ir.model.fields,field_description:equity.field_res_users__ubo_birth_place
+msgid "Birth Place"
+msgstr "Doğum Yeri"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__auth_rep_role__board_member
+msgid "Board Member"
+msgstr "Yönetim Kurulu Üyesi"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__body_has_template_value
+msgid "Body content is the same as the template"
+msgstr "Gövde içeriği şablonla aynı"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Born:"
+msgstr "Doğum:"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__equity_button
+msgid "Button"
+msgstr "Düğme"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__equity_button_text
+msgid "Button Text"
+msgstr "Düğme Metni"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__equity_button_url
+msgid "Button URL"
+msgstr "Düğme URL'si"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__can_change_currency
+msgid "Can Change Currency"
+msgstr "Para Birimini Değiştirebilir"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__can_edit_body
+msgid "Can Edit Body"
+msgstr "Gövdeyi Düzenleyebilir"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_mail_compose_message_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_transaction__transaction_type__cancellation
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_search
+msgid "Cancellation"
+msgstr "İptal"
+
+#. module: equity
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+#: model:ir.actions.client,name:equity.action_equity_cap_table
+#: model:ir.ui.menu,name:equity.menu_equity_cap_table
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_cap_table_list
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_cap_table_pivot
+msgid "Cap Table"
+msgstr "Sermaye Tablosu"
+
+#. module: equity
+#: model:ir.actions.act_window,name:equity.action_equity_cap_table_pivot
+#: model:ir.ui.menu,name:equity.menu_equity_cap_table_pivot
+msgid "Cap Table Pivot"
+msgstr "Sermaye Tablosu Pivot"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__auth_rep_role__chairman
+msgid "Chairman"
+msgstr "Başkan"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__auth_rep_role__ceo
+msgid "Chief Executive Officer"
+msgstr "İcra Kurulu Başkanı"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Choose the date when"
+msgstr "Tarihi seçin:"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "Class"
+msgstr "Sınıf"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_list
+msgid "Companies where you hold securities will appear here."
+msgstr "Menkul kıymet sahibi olduğunuz firmalar burada görünecek."
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__company_id
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__partner_id
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__company_id
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__partner_id
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__company_id
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__partner_id
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__company_id
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__partner_id
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_search
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_ubo_search
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_form
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__control_method__co_1
+msgid "Company - Category 1: Capital ownership or voting rights"
+msgstr "Firma - Kategori 1: Sermaye sahipliği veya oy hakları"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__control_method__co_2
+msgid "Company - Category 2: Indirect ownership or control"
+msgstr "Firma - Kategori 2: Dolaylı mülkiyet veya kontrol"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__control_method__co_3
+msgid "Company - Category 3: Executive officer or management"
+msgstr "Firma - Kategori 3: Yönetici veya idare"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+msgid ""
+"Complete the beneficial ownership disclosure form using the tokenized link "
+"sent to the company contact."
+msgstr "Faydalı mülkiyet açıklama formunu firma kontağına gönderilen token'lı bağlantıyı kullanarak tamamlayın."
+
+#. module: equity
+#: model:ir.ui.menu,name:equity.menu_equity_configuration
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: equity
+#: model:ir.model,name:equity.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__body
+msgid "Contents"
+msgstr "İçerikler"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Control End"
+msgstr "Kontrol Bitişi"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__end_date
+msgid "Control End Date"
+msgstr "Kontrol Bitiş Tarihi"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__control_method
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_ubo_search
+msgid "Control Method"
+msgstr "Kontrol Yöntemi"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Control Start"
+msgstr "Kontrol Başlangıcı"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__start_date
+msgid "Control Start Date"
+msgstr "Kontrol Başlangıç Tarihi"
+
+#. module: equity
+#: model:ir.model,website_form_label:equity.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__create_uid
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__create_uid
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__create_uid
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__create_uid
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__create_date
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__create_date
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__create_date
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__create_date
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: equity
+#: model:ir.ui.menu,name:equity.menu_equity_dashboard
+msgid "Dashboard"
+msgstr "Pano"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__date
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__date
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_search
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_search
+msgid "Date"
+msgstr "Tarih"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__destination_class_id
+msgid "Destination Class"
+msgstr "Hedef Sınıf"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__display_name
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__display_name
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__display_name
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__display_name
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__display_name
+#: model:ir.model.fields,field_description:equity.field_res_partner__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__dividend_payout
+msgid "Dividend Payout"
+msgstr "Temettü Ödemesi"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__dividend_payout
+msgid "Dividend Payout %"
+msgstr "Temettü Ödemesi %"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Document Expiration Date"
+msgstr "Belge Bitiş Tarihi"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Email"
+msgstr "E-posta"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: equity
+#: model:ir.module.category,name:equity.module_category_equity
+#: model:ir.module.module,shortdesc:base.module_equity
+#: model:ir.ui.menu,name:equity.menu_equity
+#: model:portal.entry,name:equity.equity_portal_entry
+#: model:res.groups.privilege,name:equity.res_groups_privilege_equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_list
+msgid "Equity"
+msgstr "Özkaynak"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_access_token
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_access_token
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_access_token
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_access_token
+msgid "Equity Access Token"
+msgstr "Özkaynak Erişim Anahtarı"
+
+#. module: equity
+#: model:ir.model,name:equity.model_equity_cap_table
+msgid "Equity Cap Table"
+msgstr "Özkaynak Sermaye Tablosu"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__equity_currency_id
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__equity_currency_id
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_currency_id
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_currency_id
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_currency_id
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_currency_id
+msgid "Equity Currency"
+msgstr "Özkaynak Para Birimi"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+#: model:ir.actions.server,name:equity.action_equity_dashboard_res_partner
+msgid "Equity Dashboard"
+msgstr "Özkaynak Panosu"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_kanban_dashboard_graph
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_kanban_dashboard_graph
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_kanban_dashboard_graph
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_kanban_dashboard_graph
+msgid "Equity Dashboard Graph"
+msgstr "Özkaynak Panosu Grafiği"
+
+#. module: equity
+#: model:ir.model,name:equity.model_equity_mail_compose_message
+msgid "Equity Mail Composer"
+msgstr "Özkaynak E-posta Oluşturucu"
+
+#. module: equity
+#: model:ir.model,name:equity.model_equity_security_class
+msgid "Equity Security Class"
+msgstr "Özkaynak Menkul Kıymet Sınıfı"
+
+#. module: equity
+#: model:mail.template,name:equity.equity_shareholder_email_template
+msgid "Equity Shareholder Invitation"
+msgstr "Özkaynak Hissedar Daveti"
+
+#. module: equity
+#: model:ir.model,name:equity.model_equity_transaction
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_form
+msgid "Equity Transaction"
+msgstr "Özkaynak İşlemi"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_transaction_count
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_transaction_ids
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_transaction_count
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_transaction_ids
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_transaction_count
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_transaction_ids
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_transaction_count
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_transaction_ids
+msgid "Equity Transactions"
+msgstr "Özkaynak İşlemleri"
+
+#. module: equity
+#: model:mail.template,name:equity.equity_ubo_form_email_template
+msgid "Equity UBO Form Request"
+msgstr "Özkaynak UBO Formu Talebi"
+
+#. module: equity
+#: model:ir.model,name:equity.model_equity_valuation
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_form
+msgid "Equity Valuation"
+msgstr "Özkaynak Değerlemesi"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_valuation_ids
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_valuation_ids
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_valuation_ids
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_valuation_ids
+msgid "Equity Valuations"
+msgstr "Özkaynak Değerlemeleri"
+
+#. module: equity
+#: model:mail.template,subject:equity.equity_shareholder_email_template
+msgid ""
+"Equity portal invitation for {{ object.partner_id.name or 'your company' }}"
+msgstr "{{ object.partner_id.name or 'your company' }} için Özkaynak portalı daveti"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__event
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_search
+msgid "Event"
+msgstr "Olay"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__expiration_diff
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_form
+msgid "Expiration"
+msgstr "Geçerlilik"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__expiration_date
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "Expiration Date"
+msgstr "Bitiş Tarihi"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "Expired"
+msgstr "Süresi Doldu"
+
+#. module: equity
+#: model:portal.entry,description:equity.equity_portal_entry
+msgid "Follow your shareholdings, valuations and equity transactions."
+msgstr "Hisse sahipliklerinizi, değerlemelerinizi ve özkaynak işlemlerinizi takip edin."
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_follower_ids
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_follower_ids
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_partner_ids
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_partner_ids
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_formation_date
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_formation_date
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_formation_date
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_formation_date
+msgid "Formation Date"
+msgstr "Kuruluş Tarihi"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Formation Date:"
+msgstr "Kuruluş Tarihi:"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__email_from
+msgid "From"
+msgstr "Başlangıç"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Full Name"
+msgstr "Tam Adı"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Full name"
+msgstr "Tam ad"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+msgid "Fully Diluted"
+msgstr "Tam Seyreltilmiş"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__dilution
+msgid "Fully Diluted %"
+msgstr "Tam Seyreltilmiş %"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__has_auth_rep_role
+msgid "Has Authorized Representative Role"
+msgstr "Yetkili Temsilci Rolü Var"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__has_message
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__has_message
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__has_percentages
+msgid "Has Ownership Percentages"
+msgstr "Sahiplik Yüzdeleri Var"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__ubo_owned_company_ids
+#: model:ir.model.fields,field_description:equity.field_fsm_person__ubo_owned_company_ids
+#: model:ir.model.fields,field_description:equity.field_res_partner__ubo_owned_company_ids
+#: model:ir.model.fields,field_description:equity.field_res_users__ubo_owned_company_ids
+#: model_terms:ir.ui.view,arch_db:equity.view_partner_form_equity
+msgid "Holdings"
+msgstr "Paylar"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_list
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_form
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_submitted
+msgid "Home"
+msgstr "Ana Sayfa"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__id
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__id
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__id
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__id
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__id
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__id
+#: model:ir.model.fields,field_description:equity.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "ID Number"
+msgstr "Kimlik Numarası"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "ID:"
+msgstr "ID:"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_ubo.py:0
+msgid "Identity Document"
+msgstr "Kimlik Belgesi"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__attachment_ids
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_ubo_form
+msgid "Identity Documents"
+msgstr "Kimlik Belgeleri"
+
+#. module: equity
+#: model:ir.model.fields,help:equity.field_equity_transaction__message_needaction
+#: model:ir.model.fields,help:equity.field_equity_ubo__message_needaction
+#: model:ir.model.fields,help:equity.field_equity_valuation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: equity
+#: model:ir.model.fields,help:equity.field_equity_transaction__message_has_error
+#: model:ir.model.fields,help:equity.field_equity_transaction__message_has_sms_error
+#: model:ir.model.fields,help:equity.field_equity_ubo__message_has_error
+#: model:ir.model.fields,help:equity.field_equity_ubo__message_has_sms_error
+#: model:ir.model.fields,help:equity.field_equity_valuation__message_has_error
+#: model:ir.model.fields,help:equity.field_equity_valuation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__is_mail_template_editor
+msgid "Is Editor"
+msgstr "İş Düzenleyicisi"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_is_follower
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_is_follower
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_transaction__transaction_type__issuance
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_search
+msgid "Issuance"
+msgstr "İhraç"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__lang
+msgid "Language"
+msgstr "Dil"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__write_uid
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__write_uid
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__write_uid
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__write_uid
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__write_date
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__write_date
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__write_date
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__write_date
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_last_valuation
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_last_valuation
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_last_valuation
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_last_valuation
+msgid "Last Valuation"
+msgstr "Son Değerleme"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_legal_form
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_legal_form
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_legal_form
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_legal_form
+msgid "Legal Form"
+msgstr "Hukuki Şekil"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_form
+msgid "Legal Form:"
+msgstr "Hukuki Şekil:"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__auth_rep_role__liquidator
+msgid "Liquidator"
+msgstr "Tasfiye Memuru"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+msgid "Loading cap table..."
+msgstr "Sermaye tablosu yükleniyor..."
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "Loading chart..."
+msgstr "Grafik yükleniyor..."
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_form
+msgid "Loading the beneficial ownership form..."
+msgstr "Faydalı mülkiyet formu yükleniyor..."
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/valuation_chart_backend/valuation_chart.xml:0
+msgid "Loading valuation history..."
+msgstr "Değerleme geçmişi yükleniyor..."
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__template_id
+msgid "Mail Template"
+msgstr "E-posta Şablonu"
+
+#. module: equity
+#: model:res.groups,name:equity.group_equity_manager
+msgid "Manager"
+msgstr "Yönetici"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__auth_rep_role__managing_director
+msgid "Managing Director"
+msgstr "Genel Müdür"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_has_error
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_has_error
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_ids
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_ids
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__model
+msgid "Model"
+msgstr "Model"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__control_method__ngo_1
+msgid "NGO - Category 1: Capital ownership or voting rights"
+msgstr "STK - Kategori 1: Sermaye sahipliği veya oy hakları"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__control_method__ngo_2
+msgid "NGO - Category 2: Executive officer or management"
+msgstr "STK - Kategori 2: Yönetici veya idare"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__control_method__ngo_3
+msgid "NGO - Category 3: Partnership or association"
+msgstr "STK - Kategori 3: Ortaklık veya dernek"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__control_method__ngo_4
+msgid "NGO - Category 4: Other influence or control"
+msgstr "STK - Kategori 4: Diğer etki veya kontrol"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__control_method__ngo_5
+msgid "NGO - Category 5: Legal representative"
+msgstr "STK - Kategori 5: Yasal temsilci"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__control_method__ngo_6
+msgid "NGO - Category 6: Founder or beneficiary"
+msgstr "STK - Kategori 6: Kurucu veya yararlanıcı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__ubo_national_identifier
+#: model:ir.model.fields,field_description:equity.field_fsm_person__ubo_national_identifier
+#: model:ir.model.fields,field_description:equity.field_res_partner__ubo_national_identifier
+#: model:ir.model.fields,field_description:equity.field_res_users__ubo_national_identifier
+msgid "National Identifier"
+msgstr "Ulusal Kimlik Numarası"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+msgid "New Transaction"
+msgstr "Yeni İşlem"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_form
+msgid "New Valuation"
+msgstr "Yeni Değerleme"
+
+#. module: equity
+#: model:res.groups.privilege,placeholder:equity.res_groups_privilege_equity
+msgid "No"
+msgstr "Hayır"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid ""
+"No beneficial owners are listed yet. Add each owner with their control "
+"details and identity documents."
+msgstr "Henüz faydalı sahip listelenmedi. Her sahibi kontrol ayrıntıları ve kimlik belgeleriyle ekleyin."
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "No beneficial owners are recorded for this company."
+msgstr "Bu firma için kayıtlı faydalı sahip yok."
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_list
+msgid "No equity records yet"
+msgstr "Henüz özkaynak kaydı yok"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_form
+msgid ""
+"No supporting documents are attached yet. Add them in the chatter before "
+"sending."
+msgstr "Henüz destekleyici belge eklenmedi. Göndermeden önce sohbete ekleyin."
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "No transactions involve this holder yet."
+msgstr "Bu sahibi içeren henüz işlem yok."
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__notes
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_form
+msgid "Notes"
+msgstr "Notlar"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_needaction_counter
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_needaction_counter
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__attachment_number
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__attachment_number
+msgid "Number of Attachments"
+msgstr "Ek Sayısı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_has_error_counter
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_has_error_counter
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata adedi"
+
+#. module: equity
+#: model:ir.model.fields,help:equity.field_equity_transaction__message_needaction_counter
+#: model:ir.model.fields,help:equity.field_equity_ubo__message_needaction_counter
+#: model:ir.model.fields,help:equity.field_equity_valuation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "İşlem gerektiren mesaj sayısı"
+
+#. module: equity
+#: model:ir.model.fields,help:equity.field_equity_transaction__message_has_error_counter
+#: model:ir.model.fields,help:equity.field_equity_ubo__message_has_error_counter
+#: model:ir.model.fields,help:equity.field_equity_valuation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat hatası olan mesaj adedi"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid ""
+"Only %(available)s securities of this class are available for %(holder)s; "
+"%(requested)s were requested."
+msgstr "Bu sınıftan %(holder)s için yalnızca %(available)s menkul kıymet mevcut; %(requested)s talep edildi."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+msgid "Open Equity Portal"
+msgstr "Özkaynak Portalını Aç"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+msgid "Open UBO Form"
+msgstr "UBO Formunu Aç"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_ubo_search
+msgid "Open-ended"
+msgstr "Açık Uçlu"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_transaction__transaction_type__exercise
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_search
+msgid "Option Exercise"
+msgstr "Opsiyon Kullanımı"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_form
+msgid "Option Pool"
+msgstr "Opsiyon Havuzu"
+
+#. module: equity
+#: model:ir.model.fields,help:equity.field_equity_mail_compose_message__lang
+msgid ""
+"Optional translation language (ISO code) to select when sending out an "
+"email. If not set, the main partner's language will be used. This should "
+"usually be a placeholder expression that provides the appropriate language, "
+"e.g. {{ object.partner_id.lang }}."
+msgstr "E-posta gönderirken seçilecek isteğe bağlı çeviri dili (ISO kodu). Ayarlanmazsa ana carinin dili kullanılır. Bu genellikle uygun dili sağlayan bir yer tutucu ifade olmalıdır, örn. {{ object.partner_id.lang }}."
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_security_class__class_type__options
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_security_class_search
+msgid "Options"
+msgstr "Seçenekler"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "Options can only be exercised from an options security class."
+msgstr "Opsiyonlar yalnızca bir opsiyon menkul kıymet sınıfından kullanılabilir."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "Options must be exercised into a share security class."
+msgstr "Opsiyonlar bir pay menkul kıymet sınıfına dönüştürülerek kullanılmalıdır."
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: code:addons/equity/static/src/components/valuation_chart_portal/valuation_chart.xml:0
+#: model:ir.ui.menu,name:equity.menu_equity_ownership
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_list
+msgid "Ownership"
+msgstr "Sahiplik"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__ownership
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__ownership
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Ownership %"
+msgstr "Sahiplik %"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__ubo_pep
+#: model:ir.model.fields,field_description:equity.field_fsm_person__ubo_pep
+#: model:ir.model.fields,field_description:equity.field_res_partner__ubo_pep
+#: model:ir.model.fields,field_description:equity.field_res_users__ubo_pep
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "PEP"
+msgstr "PEP"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Politically exposed person"
+msgstr "Politik olarak maruz kalan kişi"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Position in the company"
+msgstr "Firmadaki pozisyon"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__security_price
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__security_price
+msgid "Price per Security"
+msgstr "Menkul Kıymet Başına Fiyat"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__share_price
+msgid "Price per Share"
+msgstr "Pay Başına Fiyat"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__rating_ids
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__rating_ids
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__partner_ids
+msgid "Recipients"
+msgstr "Alıcılar"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__res_ids
+msgid "Record IDs"
+msgstr "Kayıt ID'leri"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Remove"
+msgstr "Kaldır"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__render_model
+msgid "Rendering Model"
+msgstr "İşleme Modeli"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Report Date:"
+msgstr "Rapor Tarihi:"
+
+#. module: equity
+#: model:ir.ui.menu,name:equity.menu_equity_reporting
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Representative Name"
+msgstr "Temsilci Adı"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Representative Position"
+msgstr "Temsilci Pozisyonu"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Representative Signature"
+msgstr "Temsilci İmzası"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Representative signature"
+msgstr "Temsilci imzası"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+#: model:ir.actions.server,name:equity.action_equity_request_ubo_form
+msgid "Request UBO Form"
+msgstr "UBO Formu Talep Et"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Role"
+msgstr "Rol"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__message_has_sms_error
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__message_has_sms_error
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslimat Hatası"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/valuation_chart_backend/valuation_chart.xml:0
+msgid "Sample data"
+msgstr "Örnek veriler"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+msgid "Sample data is displayed until a company has transactions."
+msgstr "Bir firmanın işlemleri olana kadar örnek veriler gösterilir."
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__auth_rep_role__secretary
+msgid "Secretary"
+msgstr "Sekreter"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__securities
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__securities
+msgid "Securities"
+msgstr "Menkul Kıymetler"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__security_class_id
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__security_class_id
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_security_class_form
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_search
+msgid "Security Class"
+msgstr "Menkul Kıymet Sınıfı"
+
+#. module: equity
+#: model:ir.actions.act_window,name:equity.action_equity_security_class
+#: model:ir.ui.menu,name:equity.menu_equity_security_classes
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_security_class_list
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_security_class_search
+msgid "Security Classes"
+msgstr "Menkul Kıymet Sınıfları"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "Security Price"
+msgstr "Menkul Kıymet Fiyatı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__seller_id
+msgid "Seller"
+msgstr "Satıcı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__seller_name
+msgid "Seller Name"
+msgstr "Satıcı Adı"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_mail_compose_message_form
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_form
+msgid "Send"
+msgstr "Gönder"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_mail_compose_message_form
+msgid "Send Equity Email"
+msgstr "Özkaynak E-postası Gönder"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+msgid "Send Equity Invitation"
+msgstr "Özkaynak Daveti Gönder"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Set End Date"
+msgstr "Bitiş Tarihi Ayarla"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Set control end date"
+msgstr "Kontrol bitiş tarihini ayarla"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__holder_id
+msgid "Shareholder"
+msgstr "Hissedar"
+
+#. module: equity
+#: model:ir.module.module,summary:base.module_equity
+msgid ""
+"Shareholder registry, live cap table, valuations, UBO compliance and portals"
+msgstr "Hissedar kaydı, canlı sermaye tablosu, değerlemeler, UBO uyumu ve portallar"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_fsm_location__equity_shareholders_count
+#: model:ir.model.fields,field_description:equity.field_fsm_person__equity_shareholders_count
+#: model:ir.model.fields,field_description:equity.field_res_partner__equity_shareholders_count
+#: model:ir.model.fields,field_description:equity.field_res_users__equity_shareholders_count
+#: model_terms:ir.ui.view,arch_db:equity.view_partner_equity_kanban
+#: model_terms:ir.ui.view,arch_db:equity.view_partner_form_equity
+msgid "Shareholders"
+msgstr "Hissedarlar"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_security_class__class_type__shares
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_security_class_search
+msgid "Shares"
+msgstr "Paylar"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_mail_compose_message__subject
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_mail_compose_message_form
+msgid "Subject"
+msgstr "Konu"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Submit UBO Form"
+msgstr "UBO Formunu Gönder"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "Submitting..."
+msgstr "Gönderiliyor..."
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__subscriber_id
+msgid "Subscriber"
+msgstr "Abone"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__subscriber_name
+msgid "Subscriber Name"
+msgstr "Abone Adı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__subscriber_id_placeholder
+msgid "Subscriber Placeholder"
+msgstr "Abone Yer Tutucusu"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "Supporting Documents"
+msgstr "Destekleyici Belgeler"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Tax ID:"
+msgstr "Vergi Kimliği:"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_submitted
+msgid "Thank you. The signed UBO report for"
+msgstr "Teşekkürler. İmzalı UBO raporu şu firma için:"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_ubo.py:0
+msgid "The company for this UBO form could not be found."
+msgstr "Bu UBO formunun firması bulunamadı."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid ""
+"The equity currency of a company is locked once it has more than one "
+"transaction."
+msgstr "Bir firmanın özkaynak para birimi, birden fazla işlemi olduğunda kilitlenir."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/wizard/equity_mail_compose_message.py:0
+msgid "The following recipients have no email address: %s"
+msgstr "Aşağıdaki alıcıların e-posta adresi yok: %s"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "The number of securities must be greater than zero."
+msgstr "Menkul kıymet sayısı sıfırdan büyük olmalıdır."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_ubo.py:0
+msgid "The selected holder contact could not be found."
+msgstr "Seçili sahip kontağı bulunamadı."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/wizard/equity_mail_compose_message.py:0
+msgid "The selected records no longer exist."
+msgstr "Seçili kayıtlar artık mevcut değil."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_transaction.py:0
+msgid "The seller and the subscriber of a transfer must be different."
+msgstr "Bir devrin satıcısı ve abonesi farklı olmalıdır."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_security_class.py:0
+msgid ""
+"The type of a security class cannot be changed once transactions reference "
+"it."
+msgstr "Bir menkul kıymet sınıfının türü, işlemler ona başvurduktan sonra değiştirilemez."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/wizard/equity_mail_compose_message.py:0
+msgid "There is no document to send."
+msgstr "Gönderilecek belge yok."
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_ubo.py:0
+msgid "This beneficial owner record does not belong to the company."
+msgstr "Bu faydalı sahip kaydı firmaya ait değil."
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__transfer_amount
+msgid "Total"
+msgstr "Toplam"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__securities
+msgid "Total Securities"
+msgstr "Toplam Menkul Kıymet"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__shares
+msgid "Total Shares"
+msgstr "Toplam Pay"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_valuation__event__transaction
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_search
+msgid "Transaction"
+msgstr "İşlem"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "Transaction History"
+msgstr "İşlem Geçmişi"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "Transaction Price"
+msgstr "İşlem Fiyatı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__transaction_type
+msgid "Transaction Type"
+msgstr "İşlem Türü"
+
+#. module: equity
+#: model:ir.actions.act_window,name:equity.action_equity_transaction
+#: model:ir.ui.menu,name:equity.menu_equity_transactions
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_list
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_search
+#: model_terms:ir.ui.view,arch_db:equity.view_partner_equity_kanban
+msgid "Transactions"
+msgstr "İşlemler"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_transaction__transaction_type__transfer
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_search
+msgid "Transfer"
+msgstr "Devir"
+
+#. module: equity
+#: model:ir.model.fields.selection,name:equity.selection__equity_ubo__auth_rep_role__treasurer
+msgid "Treasurer"
+msgstr "Sayman"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__securities_type
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__class_type
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__securities_type
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_security_class_search
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_search
+msgid "Type"
+msgstr "Tür"
+
+#. module: equity
+#: model:ir.actions.act_window,name:equity.action_equity_ubo
+#: model:ir.ui.menu,name:equity.menu_equity_ubos
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_form
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_submitted
+#: model_terms:ir.ui.view,arch_db:equity.view_partner_form_equity
+msgid "UBO"
+msgstr "UBO"
+
+#. module: equity
+#: model:ir.actions.report,name:equity.action_equity_ubo_report
+msgid "UBO Report"
+msgstr "UBO Raporu"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_ubo.py:0
+msgid "UBO form submitted through the portal for %s."
+msgstr "Portal üzerinden %s için UBO formu gönderildi."
+
+#. module: equity
+#: model:ir.model,name:equity.model_equity_ubo
+msgid "Ultimate Beneficial Owner"
+msgstr "Nihai Faydalı Sahip"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Ultimate Beneficial Owner Report"
+msgstr "Nihai Faydalı Sahip Raporu"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/equity_cap_table.py:0
+#: code:addons/equity/models/equity_security_class.py:0
+msgid "Unassigned"
+msgstr "Atanmamış"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_transaction_form
+msgid "Upload Files"
+msgstr "Dosyaları Yükle"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+#: model:mail.activity.type,name:equity.equity_ubo_form_mail_activity
+msgid "Upload UBO Form"
+msgstr "UBO Formunu Yükle"
+
+#. module: equity
+#: model:res.groups,name:equity.group_equity_viewer
+msgid "User: Read Only"
+msgstr "Kullanıcı: Salt Okunur"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_transaction__invalid_securities_error
+msgid "Validation Error"
+msgstr "Doğrulama Hatası"
+
+#. module: equity
+#. odoo-javascript
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+#: code:addons/equity/static/src/components/valuation_chart_backend/valuation_chart.xml:0
+#: code:addons/equity/static/src/components/valuation_chart_portal/valuation_chart.xml:0
+#: model:ir.actions.client,name:equity.action_equity_valuation_graph
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__valuation
+#: model:ir.model.fields,field_description:equity.field_equity_valuation__valuation
+#: model:ir.ui.menu,name:equity.menu_equity_valuation
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_list
+#: model_terms:ir.ui.view,arch_db:equity.view_partner_equity_kanban
+msgid "Valuation"
+msgstr "Değerleme"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/valuation_chart_portal/valuation_chart.xml:0
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "Valuation History"
+msgstr "Değerleme Geçmişi"
+
+#. module: equity
+#. odoo-python
+#: code:addons/equity/models/res_partner.py:0
+#: model:ir.actions.act_window,name:equity.action_equity_valuation
+#: model:ir.ui.menu,name:equity.menu_equity_valuations
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_list
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_valuation_search
+msgid "Valuations"
+msgstr "Değerlemeler"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.view_partner_form_equity
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__votes
+msgid "Votes"
+msgstr "Oy Sayısı"
+
+#. module: equity
+#: model:ir.model.fields,field_description:equity.field_equity_security_class__share_votes
+msgid "Votes per Share"
+msgstr "Pay Başına Oy"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/cap_table/cap_table.xml:0
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: code:addons/equity/static/src/components/valuation_chart_portal/valuation_chart.xml:0
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+msgid "Voting Rights"
+msgstr "Oy Hakları"
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+#: model:ir.model.fields,field_description:equity.field_equity_cap_table__voting_rights
+#: model:ir.model.fields,field_description:equity.field_equity_ubo__voting_rights
+#: model_terms:ir.ui.view,arch_db:equity.equity_ubo_report
+msgid "Voting Rights %"
+msgstr "Oy Hakları %"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_mail_compose_message_form
+msgid "Write your message"
+msgstr "Mesajınızı yazın"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_list
+msgid "Your value"
+msgstr "Değeriniz"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_company
+#: model_terms:ir.ui.view,arch_db:equity.portal_equity_list
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_form
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_submitted
+msgid "breadcrumb"
+msgstr "gezinme izi"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.view_equity_security_class_form
+msgid "e.g. Common Shares"
+msgstr "örn. Adi Paylar"
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_submitted
+msgid "has been attached to the company record."
+msgstr "firma kaydına eklendi."
+
+#. module: equity
+#. odoo-javascript
+#: code:addons/equity/static/src/components/ubo_form/ubo_form.xml:0
+msgid "stopped being a beneficial owner."
+msgstr "faydalı sahip olmayı bıraktı."
+
+#. module: equity
+#: model_terms:ir.ui.view,arch_db:equity.portal_ubo_form
+msgid ""
+"·\n"
+"                        Formation Date:"
+msgstr ""
+"·\n"
+"                        Kuruluş Tarihi:"
