@@ -1,0 +1,2065 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_contract_salary
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 09:00+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_contract_salary
+#: model:ir.module.module,description:base.module_hr_contract_salary
+msgid ""
+"# Salary Configurator\n"
+"\n"
+"Salary offers, a token-protected public salary configurator, and a gross-to-net\n"
+"salary calculator for Payroll and Recruitment.\n"
+"\n"
+"## Features\n"
+"\n"
+"- **Salary Offers** anchored to Contract Templates and Sign Templates, with ordered\n"
+"  signatories and contract amendment support.\n"
+"- **Public Salary Configurator** served at\n"
+"  `/salary_package/simulation/offer/<offer_id>?token=...` with live Gross, Net,\n"
+"  Benefits, and Employer Cost simulation.\n"
+"- **Configurable Benefits** supporting sliders, dropdowns, radio groups, manual\n"
+"  inputs, and post-signature follow-up activities or sign requests.\n"
+"- **Personal Information Fields** mapped to employees, employee versions, or bank\n"
+"  accounts, with required validation and conditional child fields.\n"
+"- **Salary Summary Sidebar** configured through resume categories and rows.\n"
+"- **Offer Lifecycle** through In Progress, Partially Signed, Fully Signed, Expired,\n"
+"  Refused, and Cancelled states, with refusal reasons and scheduled expiration and\n"
+"  simulation cleanup crons.\n"
+"- **Offer Analysis** SQL report with status counters for in-progress, partially\n"
+"  signed, fully signed, refused, expired, and cancelled offers.\n"
+"- **Sign Integration** linking signature requests to salary offers and updating the\n"
+"  offer state as signers complete their signatures.\n"
+"- **Gross-Net Salary Calculator** client action available from the Payroll\n"
+"  Employees menu.\n"
+"- **Access and validation (batch 044):** the public configurator redirects a\n"
+"  logged-out visitor to `/web/login` with the original path as `redirect` when\n"
+"  the offer's employee has a user (applicant offers stay public); a submit with\n"
+"  an IBAN-shaped personal-info bank account is validated through the partner\n"
+"  bank account-type lookup (skipped when the accounting module is unavailable);\n"
+"  offers without an employee clear the employee version and fall back to the\n"
+"  default structure and company calendar; recruiters manage signatories of\n"
+"  offers linked to applicants only; payroll officers without Sign rights see\n"
+"  the sign-template upload hint without an access error; signing or submitting\n"
+"  logs the contract change against the new version.\n"
+"- **Simulation and configurator detail (batch 044):** simulation uses the first\n"
+"  day of max(today, version date) and simulates flexible calendars on the\n"
+"  company calendar at the hours-per-week ratio in the employee time zone; the\n"
+"  salary summary maps `TAXABLE_SALARY_TOTAL` like the other total codes; the\n"
+"  extra-time-off yearly cost sacrifice ratio counts the version calendar's\n"
+"  working days in the contract year (leaves included); folded benefits restore\n"
+"  the server checked state on start and on browser back; the select menu\n"
+"  template inherits from the web select menu in primary mode.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`hr_sign`, `http_routing`, `hr_recruitment`, `sign`, `hr_payroll`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Salary Configurator Portal](../../docs/assets/hr_contract_salary/salary_configurator.png)\n"
+"- [Mobile Salary Configurator](../../docs/assets/hr_contract_salary/salary_configurator_mobile.png)\n"
+""
+msgstr ""
+"# Maaş Yapılandırıcı\n"
+"\n"
+"Bordro ve İşe Alım için maaş teklifleri, belirteç korumalı herkese açık bir maaş yapılandırıcı ve brütten nete maaş hesaplayıcı.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- **Maaş Teklifleri**, Sözleşme Şablonlarına ve İmza Şablonlarına bağlanır; sıralı imzacılar ve sözleşme değişikliği desteği sunar.\n"
+"- `/salary_package/simulation/offer/<offer_id>?token=...` adresinde sunulan **Herkese Açık Maaş Yapılandırıcı**; canlı Brüt, Net, Yan Haklar ve İşveren Maliyeti simülasyonu.\n"
+"- Kaydırıcıları, açılır menüleri, radyo gruplarını, manuel girişleri ve imza sonrası takip aktivitelerini veya imza taleplerini destekleyen **Yapılandırılabilir Yan Haklar**.\n"
+"- Çalışanlara, çalışan sürümlerine veya banka hesaplarına eşlenen, zorunlu doğrulama ve koşullu alt alanlar içeren **Kişisel Bilgi Alanları**.\n"
+"- Resume kategorileri ve satırlarıyla yapılandırılan **Maaş Özeti Kenar Çubuğu**.\n"
+"- **Teklif Yaşam Döngüsü**: İşlemde, Kısmen İmzalandı, Tamamen İmzalandı, Süresi Doldu, Reddedildi ve İptal Edildi durumları; red nedenleri ve planlı süre sonu ve simülasyon temizleme zamanlanmış görevleri.\n"
+"- İşlemde, kısmen imzalanmış, tamamen imzalanmış, reddedilmiş, süresi dolmuş ve iptal edilmiş teklifler için durum sayaçlarıyla **Teklif Analizi** SQL raporu.\n"
+"- **İmza Entegrasyonu**: imza taleplerini maaş tekliflerine bağlar ve imzalayanlar imzalarını tamamladıkça teklif durumunu günceller.\n"
+"- Bordro Çalışanlar menüsünden kullanılabilen **Brüt-Net Maaş Hesaplayıcı** istemci eylemi.\n"
+"- **Erişim ve doğrulama (toplu 044):** herkese açık yapılandırıcı, teklifin çalışanının bir kullanıcısı varsa oturumu kapatmış ziyaretçiyi özgün yolu `redirect` olarak `/web/login` adresine yönlendirir (aday teklifleri herkese açık kalır); IBAN biçimli kişisel bilgi banka hesabıyla gönderim, cari banka hesap türü aramasıyla doğrulanır (muhasebe modülü yoksa atlanır); çalışanı olmayan teklifler çalışan sürümünü temizler ve varsayılan yapıya ve şirket takvimine geri döner; işe alım uzmanları yalnızca adaylara bağlı tekliflerin imzacılarını yönetir; İmza hakkı olmayan bordro sorumluları erişim hatası olmadan imza şablonu yükleme ipucunu görür; imzalama veya gönderme, sözleşme değişikliğini yeni sürüme göre kaydeder.\n"
+"- **Simülasyon ve yapılandırıcı ayrıntısı (toplu 044):** simülasyon max(bugün, sürüm tarihi) değerinin ilk gününü kullanır ve esnek takvimleri çalışan saat diliminde haftalık saat oranıyla şirket takvimi üzerinde simüle eder; maaş özeti `TAXABLE_SALARY_TOTAL` değerini diğer toplam kodları gibi eşler; ek izin yıllık maliyet feda oranı, sürüm takviminin sözleşme yılındaki çalışma günlerini sayar (izinler dahil); katlanmış yan haklar başlangıçta ve tarayıcı geri dönüşünde sunucu işaretli durumunu geri yükler; seçim menüsü şablonu web seçim menüsünden birincil modda devralır.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`hr_sign`, `http_routing`, `hr_recruitment`, `sign`, `hr_payroll`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Maaş Yapılandırıcı Portalı](../../docs/assets/hr_contract_salary/salary_configurator.png)\n"
+"- [Mobil Maaş Yapılandırıcı](../../docs/assets/hr_contract_salary/salary_configurator_mobile.png)\n"
+""
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+msgid "/ month"
+msgstr "/ ay"
+
+#. module: hr_contract_salary
+#: model:mail.template,body_html:hr_contract_salary.email_template_employee_salary_package
+msgid ""
+"<p>Hello,</p>\n"
+"            <p>Please review your new contract and salary package using the link below:</p>\n"
+"            <p><a t-att-href=\"object.url\" t-out=\"object.url\"></a></p>\n"
+"        "
+msgstr ""
+"<p>Merhaba,</p>\n"
+"            <p>Yeni sözleşmenizi ve maaş paketinizi aşağıdaki bağlantıdan inceleyin:</p>\n"
+"            <p><a t-att-href=\"object.url\" t-out=\"object.url\"></a></p>\n"
+"        "
+
+#. module: hr_contract_salary
+#: model:mail.template,body_html:hr_contract_salary.email_template_salary_offer
+msgid ""
+"<p>Hello,</p>\n"
+"            <p>Your salary package is ready for review. Open the configurator to adjust benefits and complete your personal information:</p>\n"
+"            <p><a t-att-href=\"object.url\" t-out=\"object.url\"></a></p>\n"
+"            <p>This link expires on <t t-out=\"object.offer_end_date\"></t>.</p>\n"
+"        "
+msgstr ""
+"<p>Merhaba,</p>\n"
+"            <p>Maaş paketiniz incelemeye hazır. Yan hakları ayarlamak ve kişisel bilgilerinizi tamamlamak için yapılandırıcıyı açın:</p>\n"
+"            <p><a t-att-href=\"object.url\" t-out=\"object.url\"></a></p>\n"
+"            <p>Bu bağlantının süresi <t t-out=\"object.offer_end_date\"></t> tarihinde dolar.</p>\n"
+"        "
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid ""
+"<span class=\"o_salary_metric_label\">Benefits</span>\n"
+"                                    <span class=\"o_salary_metric_value\" data-metric=\"benefits\">0</span>"
+msgstr ""
+"<span class=\"o_salary_metric_label\">Yan Haklar</span>\n"
+"                                    <span class=\"o_salary_metric_value\" data-metric=\"benefits\">0</span>"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid ""
+"<span class=\"o_salary_metric_label\">Employer Cost</span>\n"
+"                                    <span class=\"o_salary_metric_value\" data-metric=\"employer_cost\">0</span>\n"
+"                                    <span class=\"o_salary_metric_yearly\" data-metric=\"yearly_employer_cost\">0</span>"
+msgstr ""
+"<span class=\"o_salary_metric_label\">İşveren Maliyeti</span>\n"
+"                                    <span class=\"o_salary_metric_value\" data-metric=\"employer_cost\">0</span>\n"
+"                                    <span class=\"o_salary_metric_yearly\" data-metric=\"yearly_employer_cost\">0</span>"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid ""
+"<span class=\"o_salary_metric_label\">Gross</span>\n"
+"                                    <span class=\"o_salary_metric_value\" data-metric=\"gross\">0</span>"
+msgstr ""
+"<span class=\"o_salary_metric_label\">Brüt</span>\n"
+"                                    <span class=\"o_salary_metric_value\" data-metric=\"gross\">0</span>"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid ""
+"<span class=\"o_salary_metric_label\">Net</span>\n"
+"                                    <span class=\"o_salary_metric_value\" data-metric=\"net\">0</span>"
+msgstr ""
+"<span class=\"o_salary_metric_label\">Net</span>\n"
+"                                    <span class=\"o_salary_metric_value\" data-metric=\"net\">0</span>"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "<span>Open Configurator</span>"
+msgstr "<span>Yapılandırıcıyı Aç</span>"
+
+#. module: hr_contract_salary
+#: model:ir.model.constraint,message:hr_contract_salary.constraint_hr_contract_salary_benefit_fold_res_field_required
+msgid "A folded benefit must define the field used to collapse it."
+msgstr "Katlanmış bir yan hak, onu katlamak için kullanılan alanı tanımlamalıdır."
+
+#. module: hr_contract_salary
+#: model:hr.contract.salary.offer.refusal.reason,name:hr_contract_salary.offer_refusal_reason_other_offer
+msgid "Accepted another offer"
+msgstr "Başka bir teklifi kabul etti"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__access_token
+msgid "Access Token"
+msgstr "Erişim Anahtarı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__active
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer_refusal_reason__active
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__active
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__active
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__active
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__active
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__activity_responsible_id
+msgid "Activity Responsible"
+msgstr "Aktivite Sorumlusu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__activity_creation_type
+msgid "Activity Responsible Mode"
+msgstr "Aktivite Sorumlusu Modu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__note
+msgid "Additional Information"
+msgstr "Ek Bilgi"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Additional information"
+msgstr "Ek bilgi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__activity_creation__on_refused
+msgid "After Refusal"
+msgstr "Reddin Ardından"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__activity_creation__on_signed
+msgid "After Signing"
+msgstr "İmzalamanın Ardından"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__always_show_description
+msgid "Always Show Description"
+msgstr "Açıklamayı Her Zaman Göster"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__display_type__always
+msgid "Always Visible"
+msgstr "Her Zaman Görünür"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__has_any_template
+msgid "Any Sign Template Available"
+msgstr "Herhangi Bir İmza Şablonu Var"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_applicant
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__applicant_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__applicant_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__applicant_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__applicant_id
+msgid "Applicant"
+msgstr "Aday"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__applicant_name
+msgid "Applicant Name"
+msgstr "Aday Adı"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_search
+msgid "Applicant Offers"
+msgstr "Aday Teklifleri"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__applies_on
+msgid "Applies On"
+msgstr "Şunlara Uygulanır"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/xml/brut2net_modal.xml:0
+msgid "Apply"
+msgstr "Uygula"
+
+#. module: hr_contract_salary
+#: model:ir.model,website_form_label:hr_contract_salary.model_hr_applicant
+msgid "Apply for a Job"
+msgstr "İş Başvurusu Yap"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_benefit_view_form
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_personal_info_view_form
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.view_hr_contract_salary_personal_info_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__value_ids
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_benefit_view_form
+msgid "Available Values"
+msgstr "Kullanılabilir Değerler"
+
+#. module: hr_contract_salary
+#: model:hr.contract.salary.personal.info.type,name:hr_contract_salary.personal_info_type_bank
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__applies_on__bank_account
+msgid "Bank Account"
+msgstr "Banka Hesabı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__benefit_id
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_benefit_view_form
+msgid "Benefit"
+msgstr "Yan Hak"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_benefit_view_form
+msgid "Benefit name"
+msgstr "Yan hak adı"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+#: code:addons/hr_contract_salary/static/src/xml/resume_sidebar.xml:0
+#: model:hr.contract.salary.resume,name:hr_contract_salary.resume_row_benefits
+#: model:hr.contract.salary.resume.category,name:hr_contract_salary.resume_category_benefits
+#: model:ir.actions.act_window,name:hr_contract_salary.action_hr_contract_salary_benefit
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__benefit_ids
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_benefit_view_list
+msgid "Benefits"
+msgstr "Yan Haklar"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/xml/brut2net_modal.xml:0
+msgid "Budget"
+msgstr "Bütçe"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__budget_type
+msgid "Budget Type"
+msgstr "Bütçe Türü"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+msgid "Budget mode"
+msgstr "Bütçe modu"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__cancelled
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_recruitment_report__offer_state__cancelled
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_offer__state__cancelled
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_res_config_settings__access_token_validity
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.res_config_settings_view_form_hr_contract_salary
+msgid "Candidate Offer Link Validity (Days)"
+msgstr "Aday Teklif Bağlantısı Geçerliliği (Gün)"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/res_config_settings.py:0
+msgid "Candidate offer link validity must be greater than zero."
+msgstr "Aday teklif bağlantısı geçerliliği sıfırdan büyük olmalıdır."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__category_id
+msgid "Category"
+msgstr "Kategori"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__display_type__checkbox
+msgid "Checkbox"
+msgstr "Onay Kutusu"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+#: code:addons/hr_contract_salary/static/src/xml/brut2net_modal.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__code
+msgid "Code"
+msgstr "Kod"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__company_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: hr_contract_salary
+#: model:hr.contract.salary.resume,name:hr_contract_salary.resume_row_employer_cost
+msgid "Company Cost"
+msgstr "Şirket Maliyeti"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+msgid "Company cost"
+msgstr "Şirket maliyeti"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__child_ids
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_personal_info_view_form
+msgid "Conditional Fields"
+msgstr "Koşullu Alanlar"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__is_configurable_benefit
+msgid "Configurable Benefit"
+msgstr "Yapılandırılabilir Yan Hak"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Configurator Link"
+msgstr "Yapılandırıcı Bağlantısı"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+msgid "Configure Benefits"
+msgstr "Yan Hakları Yapılandır"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.res_config_settings_view_form_hr_contract_salary
+msgid "Configure how long public salary package links remain valid."
+msgstr "Herkese açık maaş paketi bağlantılarının ne kadar geçerli kalacağını yapılandırın."
+
+#. module: hr_contract_salary
+#: model:hr.contract.salary.personal.info.type,name:hr_contract_salary.personal_info_type_contact
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__is_contract_amendment
+msgid "Contract Amendment"
+msgstr "Sözleşme Değişikliği"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__contract_end_date
+msgid "Contract End Date"
+msgstr "Sözleşme Bitiş Tarihi"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_employee.py:0
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_employee_view_form_salary_offer
+msgid "Contract Reviews"
+msgstr "Sözleşme İncelemeleri"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__contract_reviews_count
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee_public__contract_reviews_count
+msgid "Contract Reviews Count"
+msgstr "Sözleşme İnceleme Sayısı"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_signatory
+msgid "Contract Signatory"
+msgstr "Sözleşme İmzacısı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__contract_start_date
+msgid "Contract Start Date"
+msgstr "Sözleşme Başlangıç Tarihi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__contract_template_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__contract_template_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_job__contract_template_id
+msgid "Contract Template"
+msgstr "Sözleşme Şablonu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_template__contract_template_count
+msgid "Contract Templates"
+msgstr "Sözleşme Şablonları"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__contract_update_template_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__contract_update_template_id
+msgid "Contract Update Sign Template"
+msgstr "Sözleşme Güncelleme İmza Şablonu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__update_contract_template_id
+msgid "Contract Update Template"
+msgstr "Sözleşme Güncelleme Şablonu"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/hr_contract_salary_widgets.xml:0
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+msgid "Copy Link"
+msgstr "Bağlantıyı Kopyala"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__sign_copy_partner_id
+msgid "Copy Partner"
+msgstr "Kopya Carisi"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/hr_contract_salary_widgets.xml:0
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__dropdown_selection__country
+msgid "Countries"
+msgstr "Ülkeler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__country_id
+msgid "Country"
+msgstr "Ülke"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__activity_creation
+msgid "Create Activity"
+msgstr "Aktivite Oluştur"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__create_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__create_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer_refusal_reason__create_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__create_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__create_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__create_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__create_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__create_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__create_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__create_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__create_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer_refusal_reason__create_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__create_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__create_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__create_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__create_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__create_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__create_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__currency_id
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__uom__currency
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_resume__uom__currency
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__display_type__date
+msgid "Date"
+msgstr "Tarih"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__uom__days
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_resume__uom__days
+msgid "Days"
+msgstr "Günler"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Decline"
+msgstr "Reddet"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Decline Offer"
+msgstr "Teklifi Reddet"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__default_value
+msgid "Default Value"
+msgstr "Varsayılan Değer"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__department_id
+msgid "Department"
+msgstr "Departman"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__description
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__description
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__description
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_benefit_view_form
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.refuse_offer_wizard_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_applicant__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer_refusal_reason__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_sign_document_wizard__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_job__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_payroll_headcount_line__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_item__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_request__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_request_item__display_name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_template__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__display_type
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__display_type
+msgid "Display Type"
+msgstr "Görünüm Türü"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__activity_creation__none
+msgid "Do Not Create"
+msgstr "Oluşturma"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__display_type__document
+msgid "Document"
+msgstr "Belge"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__activity_creation_type__responsible
+msgid "Document Responsible"
+msgstr "Belge Sorumlusu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__display_type__dropdown
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__display_type__dropdown
+msgid "Dropdown"
+msgstr "Açılır menü"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__display_type__dropdown-group
+msgid "Dropdown Group"
+msgstr "Açılır Menü Grubu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__dropdown_selection
+msgid "Dropdown Source"
+msgstr "Açılır Menü Kaynağı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__display_type__email
+msgid "Email"
+msgstr "E-posta"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_signatory.py:0
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+#: model:ir.model,name:hr_contract_salary.model_hr_employee
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__employee_id
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__applies_on__employee
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_signatory__signatory__employee
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_version
+msgid "Employee Contract"
+msgstr "Personel Sözleşmesi"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_search
+msgid "Employee Offers"
+msgstr "Çalışan Teklifleri"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_res_config_settings__employee_salary_simulator_link_validity
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.res_config_settings_view_form_hr_contract_salary
+msgid "Employee Salary Simulator Link Validity (Days)"
+msgstr "Çalışan Maaş Simülatörü Bağlantısı Geçerliliği (Gün)"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_sign_document_wizard
+msgid "Employee Signature Request Wizard"
+msgstr "Çalışan İmza Talebi Sihirbazı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__value_type__version
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__applies_on__version_personal
+msgid "Employee Version"
+msgstr "Çalışan Sürümü"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_resume__value_type__version
+msgid "Employee Version Field"
+msgstr "Çalışan Sürümü Alanı"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/res_config_settings.py:0
+msgid "Employee salary simulator link validity must be greater than zero."
+msgstr "Çalışan maaş simülatörü bağlantısı geçerliliği sıfırdan büyük olmalıdır."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__activity_creation_type__employee
+msgid "Employee's Manager"
+msgstr "Çalışanın Yöneticisi"
+
+#. module: hr_contract_salary
+#: model:mail.template,name:hr_contract_salary.email_template_employee_salary_package
+msgid "Employee: Contract And Salary Package"
+msgstr "Çalışan: Sözleşme ve Maaş Paketi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__final_yearly_costs
+msgid "Employer Budget"
+msgstr "İşveren Bütçesi"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/xml/brut2net_modal.xml:0
+#: code:addons/hr_contract_salary/static/src/xml/resume_sidebar.xml:0
+#: model:hr.contract.salary.resume.category,name:hr_contract_salary.resume_category_employer
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_payroll_headcount_line__employer_cost
+msgid "Employer Cost"
+msgstr "İşveren Maliyeti"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Enter a value"
+msgstr "Bir değer girin"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__sign_frenquency__yearly
+msgid "Every Year"
+msgstr "Her Yıl"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__expired
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_recruitment_report__offer_state__expired
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_offer__state__expired
+msgid "Expired"
+msgstr "Süresi Doldu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__name
+msgid "Field Label"
+msgstr "Alan Etiketi"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_personal_info_type_view_form
+msgid "Fields"
+msgstr "Alanlar"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/hr_contract_salary_widgets.xml:0
+msgid "File attached"
+msgstr "Dosya eklendi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__value_type__fixed
+msgid "Fixed"
+msgstr "Sabit"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__activity_creation_type__fixed
+msgid "Fixed Responsible"
+msgstr "Sabit Sorumlu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__fixed_value
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_resume__value_type__fixed
+msgid "Fixed Value"
+msgstr "Sabit Değer"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__fold_res_field_id
+msgid "Fold Field"
+msgstr "Katla Alanı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__fold_label
+msgid "Fold Label"
+msgstr "Katla Etiketi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__folded
+msgid "Folded"
+msgstr "Katlanmış"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_benefit_view_form
+msgid "Follow-up"
+msgstr "Takip"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__activity_type_id
+msgid "Follow-up Activity"
+msgstr "Takip Aktivitesi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__sign_template_id
+msgid "Follow-up Sign Template"
+msgstr "Takip İmza Şablonu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__fully_signed
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_recruitment_report__offer_state__full_signed
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_offer__state__full_signed
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_search
+msgid "Fully Signed"
+msgstr "Tamamen İmzalandı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__future_version_date
+msgid "Future Version Date"
+msgstr "Gelecek Sürüm Tarihi"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_applicant_view_form_salary_offer
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_employee_view_form_salary_offer
+msgid "Generate Offer"
+msgstr "Teklif Oluştur"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/xml/brut2net_modal.xml:0
+#: code:addons/hr_contract_salary/static/src/xml/resume_sidebar.xml:0
+#: model:hr.contract.salary.resume,name:hr_contract_salary.resume_row_gross
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__gross_wage
+msgid "Gross"
+msgstr "Brüt"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+msgid "Gross (100%)"
+msgstr "Brüt (%100)"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/xml/brut2net_modal.xml:0
+msgid "Gross to Net Simulator"
+msgstr "Brütten Nete Simülatörü"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+msgid "Gross-Net Salary Calculator"
+msgstr "Brüt-Net Maaş Hesaplayıcı"
+
+#. module: hr_contract_salary
+#: model:ir.module.module,summary:base.module_hr_contract_salary
+msgid "Gross-net salary calculator, salary offers, and the public salary configurator portal"
+msgstr "Brüt-net maaş hesaplayıcı, maaş teklifleri ve herkese açık maaş yapılandırıcı portalı"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_signatory.py:0
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_signatory__signatory__hr
+msgid "HR Responsible"
+msgstr "İK Sorumlusu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__hash_token
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__hash_token
+msgid "Hash Token"
+msgstr "Karma Anahtarı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__description
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__description
+msgid "Helper Text"
+msgstr "Yardım Metni"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_applicant__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer_refusal_reason__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_sign_document_wizard__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_job__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_payroll_headcount_line__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_res_config_settings__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_item__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_request__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_request_item__id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__icon
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_offer__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösterecek simge."
+
+#. module: hr_contract_salary
+#: model:hr.contract.salary.personal.info.type,name:hr_contract_salary.personal_info_type_identity
+msgid "Identity"
+msgstr "Kimlik"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_offer__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_offer__message_has_error
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_offer__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__impacts_monthly_total
+msgid "Impacts Monthly Total"
+msgstr "Aylık Toplamı Etkiler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__impacts_net_salary
+msgid "Impacts Net Salary"
+msgstr "Net Maaşı Etkiler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__in_progress
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_recruitment_report__offer_state__open
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_offer__state__open
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_search
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__benefit_ids
+msgid "Included Benefits"
+msgstr "Dahil Edilen Yan Haklar"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__display_type__integer
+msgid "Integer"
+msgstr "Tamsayı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__job_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__employee_job_id
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_search
+msgid "Job"
+msgstr "İş"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_job
+msgid "Job Position"
+msgstr "İş Pozisyonu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__job_title
+msgid "Job Title"
+msgstr "İş Ünvanı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__name
+msgid "Label"
+msgstr "Etiket"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__dropdown_selection__lang
+msgid "Languages"
+msgstr "Diller"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__write_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__write_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer_refusal_reason__write_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__write_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__write_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__write_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__write_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__write_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__write_uid
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__write_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__write_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer_refusal_reason__write_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__write_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__write_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__write_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__write_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__write_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__write_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__res_field_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__res_field_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__res_field_id
+msgid "Linked Field"
+msgstr "Bağlı Alan"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__manual_res_field_id
+msgid "Manual Field"
+msgstr "Manuel Alan"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__display_type__manual
+msgid "Manual Input"
+msgstr "Manuel Giriş"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_offer__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, örn. checklist"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__uom__length_metric_system
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_resume__uom__length_metric_system
+msgid "Metric Length"
+msgstr "Metrik Uzunluk"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__monthly_benefits
+msgid "Monthly Benefits"
+msgstr "Aylık Yan Haklar"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__monthly_employer_cost
+msgid "Monthly Company Cost"
+msgstr "Aylık Şirket Maliyeti"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_offer__budget_type__monthly_gross
+msgid "Monthly Gross"
+msgstr "Aylık Brüt"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_offer__budget_type__monthly_net
+msgid "Monthly Net"
+msgstr "Aylık Net"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__value_type__monthly_total
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_resume__value_type__monthly_total
+msgid "Monthly Total"
+msgstr "Aylık Toplam"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__name
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+#: code:addons/hr_contract_salary/static/src/xml/brut2net_modal.xml:0
+#: code:addons/hr_contract_salary/static/src/xml/resume_sidebar.xml:0
+#: model:hr.contract.salary.resume,name:hr_contract_salary.resume_row_net
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__net_wage
+msgid "Net"
+msgstr "Net"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "New Employee"
+msgstr "Yeni Çalışan"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "No reason provided"
+msgstr "Neden belirtilmedi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_offer__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_offer__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__display_name
+msgid "Offer"
+msgstr "Teklif"
+
+#. module: hr_contract_salary
+#: model:ir.actions.act_window,name:hr_contract_salary.action_hr_contract_recruitment_report
+#: model:ir.ui.menu,name:hr_contract_salary.menu_hr_contract_salary_report
+#: model:ir.ui.menu,name:hr_contract_salary.menu_hr_contract_salary_report_payroll
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_graph
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_list
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_pivot
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_search
+msgid "Offer Analysis"
+msgstr "Teklif Analizi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__offer_create_date
+msgid "Offer Create Date"
+msgstr "Teklif Oluşturma Tarihi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__offer_create_date
+msgid "Offer Date"
+msgstr "Teklif Tarihi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__offer_end_date
+msgid "Offer Expiration"
+msgstr "Teklif Bitiş Tarihi"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_refusal_reason_view_form
+msgid "Offer Refusal Reason"
+msgstr "Teklif Red Nedeni"
+
+#. module: hr_contract_salary
+#: model:ir.actions.act_window,name:hr_contract_salary.action_hr_contract_salary_refusal_reason
+#: model:ir.ui.menu,name:hr_contract_salary.menu_hr_contract_salary_refusal_reason
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_refusal_reason_view_list
+msgid "Offer Refusal Reasons"
+msgstr "Teklif Red Nedenleri"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__offer_state
+msgid "Offer Status"
+msgstr "Teklif Durumu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__validity_days_count
+msgid "Offer Validity (Days)"
+msgstr "Teklif Geçerliliği (Gün)"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "Offer declined: %s"
+msgstr "Teklif reddedildi: %s"
+
+#. module: hr_contract_salary
+#: model:ir.actions.act_window,name:hr_contract_salary.action_hr_contract_salary_offer
+#: model:ir.ui.menu,name:hr_contract_salary.menu_hr_contract_salary_offers
+msgid "Offers"
+msgstr "Teklifler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__sign_frenquency__once
+msgid "Once"
+msgstr "Bir kez"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__order
+msgid "Order"
+msgstr "Sıra"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__origin_version_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__origin_version_id
+msgid "Origin Version"
+msgstr "Kaynak Sürüm"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__originated_offer_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__originated_offer_id
+msgid "Originated Salary Offer"
+msgstr "Kaynak Maaş Teklifi"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Our Offer"
+msgstr "Teklifimiz"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__parent_id
+msgid "Parent Field"
+msgstr "Üst Alan"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__partially_signed
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_recruitment_report__offer_state__half_signed
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_offer__state__half_signed
+msgid "Partially Signed"
+msgstr "Kısmen İmzalandı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__partner_id
+msgid "Partner"
+msgstr "Cari"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__structure_id
+msgid "Pay Structure"
+msgstr "Ücret Yapısı"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_payroll_headcount_line
+msgid "Payroll Headcount Line"
+msgstr "Bordro Kadro Satırı"
+
+#. module: hr_contract_salary
+#: model:ir.actions.server,name:hr_contract_salary.ir_cron_remove_simulation_offers_ir_actions_server
+msgid "Payroll Salary Configurator: Remove Simulation Offers"
+msgstr "Bordro Maaş Yapılandırıcısı: Simülasyon Tekliflerini Kaldır"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__value_type__payslip
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_resume__value_type__payslip
+msgid "Payslip Line"
+msgstr "Bordro Fişi Satırı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__uom__percent
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_resume__uom__percent
+msgid "Percent"
+msgstr "Yüzde"
+
+#. module: hr_contract_salary
+#: model:ir.actions.act_window,name:hr_contract_salary.action_hr_contract_salary_personal_info
+#: model:ir.ui.menu,name:hr_contract_salary.menu_hr_contract_salary_personal_info
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_personal_info_view_list
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.view_hr_contract_salary_personal_info_search
+msgid "Personal Info"
+msgstr "Kişisel Bilgiler"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_salary_personal_info_value
+msgid "Personal Info Dropdown Value"
+msgstr "Kişisel Bilgi Açılır Menü Değeri"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__personal_info_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_item__salary_package_personal_info_id
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_personal_info_view_form
+msgid "Personal Info Field"
+msgstr "Kişisel Bilgi Alanı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__info_ids
+msgid "Personal Info Fields"
+msgstr "Kişisel Bilgi Alanları"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_personal_info_type_view_form
+msgid "Personal Info Section"
+msgstr "Kişisel Bilgi Bölümü"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_salary_personal_info_type
+msgid "Personal Info Section Type"
+msgstr "Kişisel Bilgi Bölüm Türü"
+
+#. module: hr_contract_salary
+#: model:ir.actions.act_window,name:hr_contract_salary.action_hr_contract_salary_personal_info_type
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_personal_info_type_view_list
+msgid "Personal Info Sections"
+msgstr "Kişisel Bilgi Bölümleri"
+
+#. module: hr_contract_salary
+#: model:hr.contract.salary.offer.refusal.reason,name:hr_contract_salary.offer_refusal_reason_personal
+msgid "Personal reasons"
+msgstr "Kişisel nedenler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__placeholder
+msgid "Placeholder"
+msgstr "Yer Tutucu"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "Please complete the required personal information: %s."
+msgstr "Lütfen gerekli kişisel bilgileri tamamlayın: %s."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__employee_version_id
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Proposed Contract"
+msgstr "Önerilen Sözleşme"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_applicant.py:0
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_applicant__proposed_contracts
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_applicant_view_form_salary_offer
+msgid "Proposed Contracts"
+msgstr "Önerilen Sözleşmeler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_applicant__proposed_contracts_count
+msgid "Proposed Contracts Count"
+msgstr "Önerilen Sözleşme Sayısı"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Herkese Açık Personel"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__display_type__radio
+msgid "Radio"
+msgstr "Radyo Düğmesi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__display_type__radio
+msgid "Radio Buttons"
+msgstr "Radyo Düğmeleri"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer_refusal_reason__name
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Reason"
+msgstr "Neden"
+
+#. module: hr_contract_salary
+#: model:mail.template,name:hr_contract_salary.email_template_salary_offer
+msgid "Recruitment: Your Salary Package"
+msgstr "İşe Alım: Maaş Paketiniz"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Refusal"
+msgstr "Red"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__refusal_date
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__refusal_date
+msgid "Refusal Date"
+msgstr "Red Tarihi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__refusal_reason
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__refusal_reason_id
+msgid "Refusal Reason"
+msgstr "Red Nedeni"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.refuse_offer_wizard_view_form
+msgid "Refuse Offer"
+msgstr "Teklifi Reddet"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_refuse_offer_wizard
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.refuse_offer_wizard_view_form
+msgid "Refuse Salary Offer"
+msgstr "Maaş Teklifini Reddet"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__refused
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_recruitment_report__offer_state__refused
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_offer__state__refused
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_search
+msgid "Refused"
+msgstr "Reddedildi"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Regenerate Link"
+msgstr "Bağlantıyı Yeniden Oluştur"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__requested_documents_field_ids
+msgid "Requested Documents"
+msgstr "İstenen Belgeler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__is_required
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.view_hr_contract_salary_personal_info_search
+msgid "Required"
+msgstr "Zorunlu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+#: model:hr.contract.salary.resume.category,name:hr_contract_salary.resume_category_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__salary_amount
+msgid "Salary"
+msgstr "Maaş"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_salary_benefit
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_item__salary_package_benefit_id
+msgid "Salary Benefit"
+msgstr "Maaş Yan Hakkı"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_salary_benefit_value
+msgid "Salary Benefit Value"
+msgstr "Maaş Yan Hak Değeri"
+
+#. module: hr_contract_salary
+#: model:ir.actions.client,name:hr_contract_salary.action_salary_calculator
+#: model:ir.ui.menu,name:hr_contract_salary.menu_hr_contract_salary_calculator
+msgid "Salary Calculator"
+msgstr "Maaş Hesaplayıcı"
+
+#. module: hr_contract_salary
+#: model:ir.module.module,shortdesc:base.module_hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_benefit_view_form
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Salary Configurator"
+msgstr "Maaş Yapılandırıcı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__url
+msgid "Salary Configurator Link"
+msgstr "Maaş Yapılandırıcı Bağlantısı"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.res_config_settings_view_form_hr_contract_salary
+msgid "Salary Configurator Links"
+msgstr "Maaş Yapılandırıcı Bağlantıları"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_salary_personal_info
+msgid "Salary Configurator Personal Info Field"
+msgstr "Maaş Yapılandırıcı Kişisel Bilgi Alanı"
+
+#. module: hr_contract_salary
+#: model:ir.actions.server,name:hr_contract_salary.ir_cron_update_offer_state_ir_actions_server
+msgid "Salary Configurator: Update Offer State"
+msgstr "Maaş Yapılandırıcı: Teklif Durumunu Güncelle"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_salary_offer
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_recruitment_report__offer_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_sign_document_wizard__salary_offer_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__offer_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_refuse_offer_wizard__offer_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_request__salary_offer_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_request_item__salary_offer_id
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Salary Offer"
+msgstr "Maaş Teklifi"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_recruitment_report
+msgid "Salary Offer Analysis"
+msgstr "Maaş Teklifi Analizi"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_salary_offer_refusal_reason
+msgid "Salary Offer Refusal Reason"
+msgstr "Maaş Teklifi Red Nedeni"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_applicant.py:0
+#: code:addons/hr_contract_salary/models/hr_employee.py:0
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_applicant__salary_offer_ids
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__salary_offer_ids
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__salary_offer_ids
+#: model:ir.model.fields,field_description:hr_contract_salary.field_sign_template__salary_offer_count
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_applicant_view_form_salary_offer
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_list
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_search
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_employee_view_form_salary_offer
+msgid "Salary Offers"
+msgstr "Maaş Teklifleri"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_applicant__salary_offers_count
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__salary_offers_count
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee_public__salary_offers_count
+msgid "Salary Offers Count"
+msgstr "Maaş Teklifi Sayısı"
+
+#. module: hr_contract_salary
+#: model:ir.ui.menu,name:hr_contract_salary.menu_hr_contract_salary_config
+msgid "Salary Package Configurator"
+msgstr "Maaş Paketi Yapılandırıcı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__salary_rule_id
+msgid "Salary Rule"
+msgstr "Maaş Kuralı"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Salary Simulation Preview"
+msgstr "Maaş Simülasyonu Önizlemesi"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/xml/resume_sidebar.xml:0
+#: model:ir.actions.act_window,name:hr_contract_salary.action_hr_contract_salary_resume
+#: model:ir.ui.menu,name:hr_contract_salary.menu_hr_contract_salary_resume
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Salary Summary"
+msgstr "Maaş Özeti"
+
+#. module: hr_contract_salary
+#: model:ir.actions.act_window,name:hr_contract_salary.action_hr_contract_salary_resume_category
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_resume_category_view_list
+msgid "Salary Summary Categories"
+msgstr "Maaş Özeti Kategorileri"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_salary_resume_category
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_resume_category_view_form
+msgid "Salary Summary Category"
+msgstr "Maaş Özeti Kategorisi"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_hr_contract_salary_resume
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_resume_view_form
+msgid "Salary Summary Row"
+msgstr "Maaş Özeti Satırı"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_resume_view_list
+msgid "Salary Summary Rows"
+msgstr "Maaş Özeti Satırları"
+
+#. module: hr_contract_salary
+#: model:hr.contract.salary.offer.refusal.reason,name:hr_contract_salary.offer_refusal_reason_salary
+msgid "Salary below expectations"
+msgstr "Maaş beklentilerin altında"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "Salary offer sent to the recipient."
+msgstr "Maaş teklifi alıcıya gönderildi."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__type_id
+msgid "Section"
+msgstr "Bölüm"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Select a reason"
+msgstr "Bir neden seçin"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+msgid "Select a structure"
+msgstr "Bir yapı seçin"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+msgid "Select an employee"
+msgstr "Bir çalışan seçin"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Select an option"
+msgstr "Bir seçenek seçin"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Send By Email"
+msgstr "E-posta ile Gönder"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__sequence
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer_refusal_reason__sequence
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__sequence
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_type__sequence
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__sequence
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__sequence
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__show_name
+msgid "Show Name"
+msgstr "Adı Göster"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__sign_role_id
+msgid "Sign Role"
+msgstr "İmza Rolü"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__sign_template_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__sign_template_id
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__sign_template_id
+msgid "Sign Template"
+msgstr "İmza Şablonu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__has_sign_template
+msgid "Sign Template Available"
+msgstr "İmza Şablonu Mevcut"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Sign in"
+msgstr "Giriş"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__sign_template_signatories_ids
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__sign_template_signatories_ids
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__sign_template_signatories_ids
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_template_form_view_salary
+msgid "Signatories"
+msgstr "İmzacılar"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__name
+msgid "Signatory"
+msgstr "İmzacı"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_sign_item
+msgid "Signature Field"
+msgstr "İmza Alanı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__sign_frenquency
+msgid "Signature Frequency"
+msgstr "İmza Sıklığı"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_sign_request
+msgid "Signature Request"
+msgstr "İmza Talebi"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_sign_request_item
+msgid "Signature Request Signer"
+msgstr "İmza Talebi İmzalayanı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__sign_request_ids
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Signature Requests"
+msgstr "İmza Talepleri"
+
+#. module: hr_contract_salary
+#: model:ir.model,name:hr_contract_salary.model_sign_template
+msgid "Signature Template"
+msgstr "İmza Şablonu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_signatory__signatory
+msgid "Signer Type"
+msgstr "İmzalayan Türü"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__is_simulation_offer
+msgid "Simulation Offer"
+msgstr "Simülasyon Teklifi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__display_type__slider
+msgid "Slider"
+msgstr "Kaydırıcı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__slider_max
+msgid "Slider Maximum"
+msgstr "Kaydırıcı Maksimumu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__slider_min
+msgid "Slider Minimum"
+msgstr "Kaydırıcı Minimumu"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__slider_step
+msgid "Slider Step"
+msgstr "Kaydırıcı Adımı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_signatory__signatory__partner
+msgid "Specific Partner"
+msgstr "Belirli Cari"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info__value_ids
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__dropdown_selection__specific
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_personal_info_view_form
+msgid "Specific Values"
+msgstr "Belirli Değerler"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__state
+msgid "State"
+msgstr "Durum"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__dropdown_selection__state
+msgid "States"
+msgstr "İller"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_offer__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere dayalı durum\n"
+"Vadesi Geçmiş: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecekteki aktiviteler."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__structure_type_id
+msgid "Structure Type"
+msgstr "Yapı Türü"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Submit"
+msgstr "Sun"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__value_type__sum
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_resume__value_type__sum
+msgid "Sum of Benefits"
+msgstr "Yan Haklar Toplamı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume_category__resume_ids
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_resume_category_view_form
+msgid "Summary Rows"
+msgstr "Özet Satırları"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_benefit__display_type__text
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_personal_info__display_type__text
+msgid "Text"
+msgstr "Metin"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_thank_you
+msgid "Thank You"
+msgstr "Teşekkürler"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "The bank account number %s is not a valid IBAN."
+msgstr "%s banka hesap numarası geçerli bir IBAN değil."
+
+#. module: hr_contract_salary
+#: model:ir.model.constraint,message:hr_contract_salary.constraint_hr_contract_salary_offer_check_dates_validity
+msgid "The contract end date must be absent or later than the contract start date."
+msgstr "Sözleşme bitiş tarihi boş olmalı veya sözleşme başlangıç tarihinden sonra olmalıdır."
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "This salary configurator link is not valid."
+msgstr "Bu maaş yapılandırıcı bağlantısı geçerli değil."
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "This salary offer has expired."
+msgstr "Bu maaş teklifinin süresi doldu."
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "This salary offer is no longer available."
+msgstr "Bu maaş teklifi artık kullanılamıyor."
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "This salary package is no longer available."
+msgstr "Bu maaş paketi artık kullanılamıyor."
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_recruitment_report_view_list
+msgid "Total"
+msgstr "Toplam"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_offer__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__uom
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__uom
+msgid "Unit of Measure"
+msgstr "Ölçü Birimi"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_employee__contract_update_signatories_ids
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_version__contract_update_signatories_ids
+msgid "Update Signatories"
+msgstr "İmzacıları Güncelle"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
+msgid "Upload a sign template in the Sign app to send this offer for signature."
+msgstr "Bu teklifi imzaya göndermek için İmza uygulamasında bir imza şablonu yükleyin."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_signatory__partner_id
+msgid "Used when the signer type is a specific partner."
+msgstr "İmzalayan türü belirli bir cari olduğunda kullanılır."
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit_value__value
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_personal_info_value__value
+msgid "Value"
+msgstr "Değer"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_benefit__value_type
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_resume__value_type
+msgid "Value Type"
+msgstr "Değer Türü"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_benefit_view_form
+msgid "Values and Dependencies"
+msgstr "Değerler ve Bağımlılıklar"
+
+#. module: hr_contract_salary
+#. odoo-javascript
+#: code:addons/hr_contract_salary/static/src/backend/salary_calculator_form_view.xml:0
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__resource_calendar_id
+msgid "Working Schedule"
+msgstr "Çalışma Program"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__work_time_rate
+msgid "Working Time Rate"
+msgstr "Çalışma Süresi Oranı"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__yearly_benefits
+msgid "Yearly Benefits"
+msgstr "Yıllık Yan Haklar"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields,field_description:hr_contract_salary.field_hr_contract_salary_offer__yearly_employer_cost
+msgid "Yearly Company Cost"
+msgstr "Yıllık Şirket Maliyeti"
+
+#. module: hr_contract_salary
+#: model:ir.model.fields.selection,name:hr_contract_salary.selection__hr_contract_salary_offer__budget_type__yearly_employer
+msgid "Yearly Employer Cost"
+msgstr "Yıllık İşveren Maliyeti"
+
+#. module: hr_contract_salary
+#: model:mail.template,subject:hr_contract_salary.email_template_employee_salary_package
+msgid "Your Contract And Salary Package"
+msgstr "Sözleşmeniz ve Maaş Paketiniz"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_portal
+msgid "Your Personal Information"
+msgstr "Kişisel Bilgileriniz"
+
+#. module: hr_contract_salary
+#: model:mail.template,subject:hr_contract_salary.email_template_salary_offer
+msgid "Your Salary Package"
+msgstr "Maaş Paketiniz"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_thank_you
+msgid "Your response for"
+msgstr "Yanıtınız:"
+
+#. module: hr_contract_salary
+#. odoo-python
+#: code:addons/hr_contract_salary/models/hr_contract_salary_offer.py:0
+msgid "Your salary package"
+msgstr "Maaş paketiniz"
+
+#. module: hr_contract_salary
+#: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_thank_you
+msgid "has been recorded."
+msgstr "kaydedildi."

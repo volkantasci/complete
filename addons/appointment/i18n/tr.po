@@ -1,0 +1,3797 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* appointment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 09:00+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__rating_count
+msgid "# Ratings"
+msgstr "# Değerlendirme"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "%(d)d days"
+msgstr "%(d)d gün"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "%(d)dd %(h)dh"
+msgstr "%(d)d gün %(h)d sa"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "%(h)d hours"
+msgstr "%(h)d saat"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "%(h)dh %(m)02dm"
+msgstr "%(h)d sa %(m)02d dk"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "%(m)d min"
+msgstr "%(m)d dk"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "%(user)s - Let's meet"
+msgstr "%(user)s - Tanışalım"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/appointment.py:0
+msgid "%(user)s - My Availabilities"
+msgstr "%(user)s - Uygunluklarım"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "(<i class=\"oi o_inline_icon\" data-icon=\"schedule\"/>"
+msgstr "(<i class=\"oi o_inline_icon\" data-icon=\"schedule\"/>"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+msgid ") differs from your timezone."
+msgstr ") saat diliminizden farklı."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+msgid "+ Add"
+msgstr "+ Ekle"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "+ Add Guests"
+msgstr "+ Misafir Ekle"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "1 hour"
+msgstr "1 saat"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "2 hours"
+msgstr "2 saat"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "30 min"
+msgstr "30 dk"
+
+#. module: appointment
+#: model:mail.template,body_html:appointment.appointment_booking_mail_template
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 13px; color: #2b2f36;\">\n"
+"    <div style=\"font-size: 16px; font-weight: 700; margin-bottom: 6px;\">\n"
+"        <t t-if=\"object.appointment_status == 'booked'\">Booking confirmed</t>\n"
+"        <t t-else=\"\">Booking request received</t>\n"
+"    </div>\n"
+"    <p style=\"margin: 0 0 12px 0;\">\n"
+"        <t t-out=\"object.appointment_booker_id.name or object.partner_id.name or 'A visitor'\"></t> scheduled\n"
+"        <strong><t t-out=\"object.appointment_type_id.name or object.name\"></t></strong>\n"
+"        <t t-if=\"object.user_id\"> with <t t-out=\"object.user_id.name\"></t></t>.\n"
+"    </p>\n"
+"    <div style=\"margin: 12px 0;\">\n"
+"        <a t-if=\"object.videocall_redirection\" t-att-href=\"object.videocall_redirection\" style=\"background-color: #714b67; color: #ffffff; padding: 6px 14px; border-radius: 4px; text-decoration: none; margin-right: 8px; display: inline-block;\">\n"
+"            Join\n"
+"        </a>\n"
+"        <a t-if=\"object.access_token\" t-attf-href=\"{{ object.get_base_url() }}/calendar/view/{{ object.access_token }}\" style=\"background-color: #e9ecef; color: #2b2f36; padding: 6px 14px; border-radius: 4px; text-decoration: none; display: inline-block;\">\n"
+"            View\n"
+"        </a>\n"
+"    </div>\n"
+"    <table style=\"border-collapse: collapse; margin: 10px 0; width: 100%;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 3px 12px 3px 0; color: #6c757d; width: 110px;\">Date &amp; Time</td>\n"
+"            <td style=\"padding: 3px 0;\"><strong><t t-out=\"format_datetime(object.start, tz=object.appointment_type_id.appointment_tz or 'UTC', dt_format='full')\"></t></strong></td>\n"
+"        </tr>\n"
+"        <tr>\n"
+"            <td style=\"padding: 3px 12px 3px 0; color: #6c757d;\">Duration</td>\n"
+"            <td style=\"padding: 3px 0;\"><t t-out=\"object.appointment_type_id.appointment_duration_formatted or ''\"></t></td>\n"
+"        </tr>\n"
+"        <tr t-if=\"object.location\">\n"
+"            <td style=\"padding: 3px 12px 3px 0; color: #6c757d;\">Location</td>\n"
+"            <td style=\"padding: 3px 0;\"><t t-out=\"object.location\"></t></td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 13px; color: #2b2f36;\">\n"
+"    <div style=\"font-size: 16px; font-weight: 700; margin-bottom: 6px;\">\n"
+"        <t t-if=\"object.appointment_status == 'booked'\">Rezervasyon onaylandı</t>\n"
+"        <t t-else=\"\">Rezervasyon talebi alındı</t>\n"
+"    </div>\n"
+"    <p style=\"margin: 0 0 12px 0;\">\n"
+"        <t t-out=\"object.appointment_booker_id.name or object.partner_id.name or 'Bir ziyaretçi'\"></t>\n"
+"        <strong><t t-out=\"object.appointment_type_id.name or object.name\"></t></strong> randevusunu planladı\n"
+"        <t t-if=\"object.user_id\">, <t t-out=\"object.user_id.name\"></t> ile</t>.\n"
+"    </p>\n"
+"    <div style=\"margin: 12px 0;\">\n"
+"        <a t-if=\"object.videocall_redirection\" t-att-href=\"object.videocall_redirection\" style=\"background-color: #714b67; color: #ffffff; padding: 6px 14px; border-radius: 4px; text-decoration: none; margin-right: 8px; display: inline-block;\">\n"
+"            Katıl\n"
+"        </a>\n"
+"        <a t-if=\"object.access_token\" t-attf-href=\"{{ object.get_base_url() }}/calendar/view/{{ object.access_token }}\" style=\"background-color: #e9ecef; color: #2b2f36; padding: 6px 14px; border-radius: 4px; text-decoration: none; display: inline-block;\">\n"
+"            Görüntüle\n"
+"        </a>\n"
+"    </div>\n"
+"    <table style=\"border-collapse: collapse; margin: 10px 0; width: 100%;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 3px 12px 3px 0; color: #6c757d; width: 110px;\">Tarih ve Saat</td>\n"
+"            <td style=\"padding: 3px 0;\"><strong><t t-out=\"format_datetime(object.start, tz=object.appointment_type_id.appointment_tz or 'UTC', dt_format='full')\"></t></strong></td>\n"
+"        </tr>\n"
+"        <tr>\n"
+"            <td style=\"padding: 3px 12px 3px 0; color: #6c757d;\">Süre</td>\n"
+"            <td style=\"padding: 3px 0;\"><t t-out=\"object.appointment_type_id.appointment_duration_formatted or ''\"></t></td>\n"
+"        </tr>\n"
+"        <tr t-if=\"object.location\">\n"
+"            <td style=\"padding: 3px 12px 3px 0; color: #6c757d;\">Konum</td>\n"
+"            <td style=\"padding: 3px 0;\"><t t-out=\"object.location\"></t></td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"            "
+
+#. module: appointment
+#: model:mail.template,body_html:appointment.appointment_feedback_mail_template
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #2b2f36;\">\n"
+"    <p>Hello <t t-out=\"object.appointment_booker_id.name or ''\"></t>,</p>\n"
+"    <p>Thank you for attending <strong><t t-out=\"object.appointment_type_id.name or object.name\"></t></strong>. We would appreciate a quick rating of your experience:</p>\n"
+"    <t t-set=\"access_token\" t-value=\"object._rating_get_access_token()\"></t>\n"
+"    <table style=\"margin: 14px 0; border-spacing: 12px 0;\">\n"
+"        <tr>\n"
+"            <td><a t-attf-href=\"/rate/{{ access_token }}/5\" style=\"text-decoration: none; color: #198754; font-weight: 700;\">Satisfied</a></td>\n"
+"            <td><a t-attf-href=\"/rate/{{ access_token }}/3\" style=\"text-decoration: none; color: #d97706; font-weight: 700;\">Neutral</a></td>\n"
+"            <td><a t-attf-href=\"/rate/{{ access_token }}/1\" style=\"text-decoration: none; color: #dc3545; font-weight: 700;\">Dissatisfied</a></td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #2b2f36;\">\n"
+"    <p>Merhaba <t t-out=\"object.appointment_booker_id.name or ''\"></t>,</p>\n"
+"    <p><strong><t t-out=\"object.appointment_type_id.name or object.name\"></t></strong> randevusuna katıldığınız için teşekkürler. Deneyiminizi kısaca değerlendirmeniz bizim için değerli:</p>\n"
+"    <t t-set=\"access_token\" t-value=\"object._rating_get_access_token()\"></t>\n"
+"    <table style=\"margin: 14px 0; border-spacing: 12px 0;\">\n"
+"        <tr>\n"
+"            <td><a t-attf-href=\"/rate/{{ access_token }}/5\" style=\"text-decoration: none; color: #198754; font-weight: 700;\">Memnunum</a></td>\n"
+"            <td><a t-attf-href=\"/rate/{{ access_token }}/3\" style=\"text-decoration: none; color: #d97706; font-weight: 700;\">Kararsızım</a></td>\n"
+"            <td><a t-attf-href=\"/rate/{{ access_token }}/1\" style=\"text-decoration: none; color: #dc3545; font-weight: 700;\">Memnun değilim</a></td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"            "
+
+#. module: appointment
+#: model:mail.template,body_html:appointment.attendee_invitation_mail_template
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #2b2f36;\">\n"
+"    <p>Hello <t t-out=\"object.common_name or ''\"></t>,</p>\n"
+"    <p>Your appointment <strong><t t-out=\"object.event_id.name\"></t></strong> is scheduled.</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 12px 0;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 4px 12px 4px 0; color: #6c757d;\">Date &amp; Time</td>\n"
+"            <td style=\"padding: 4px 0;\"><strong><t t-out=\"format_datetime(object.event_id.start, tz=object.mail_tz, dt_format='full')\"></t></strong></td>\n"
+"        </tr>\n"
+"        <tr t-if=\"object.event_id.location\">\n"
+"            <td style=\"padding: 4px 12px 4px 0; color: #6c757d;\">Location</td>\n"
+"            <td style=\"padding: 4px 0;\"><t t-out=\"object.event_id.location\"></t></td>\n"
+"        </tr>\n"
+"        <tr t-if=\"object.event_id.videocall_redirection\">\n"
+"            <td style=\"padding: 4px 12px 4px 0; color: #6c757d;\">Online Link</td>\n"
+"            <td style=\"padding: 4px 0;\"><a t-att-href=\"object.event_id.videocall_redirection\">Join online meeting</a></td>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p t-if=\"object.event_id.access_token\" style=\"margin: 16px 0;\">\n"
+"        <a t-attf-href=\"{{ object.event_id.get_base_url() }}/calendar/view/{{ object.event_id.access_token }}\" style=\"background-color: #714b67; color: #ffffff; padding: 8px 16px; border-radius: 4px; text-decoration: none; display: inline-block;\">\n"
+"            Manage Appointment\n"
+"        </a>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #2b2f36;\">\n"
+"    <p>Merhaba <t t-out=\"object.common_name or ''\"></t>,</p>\n"
+"    <p><strong><t t-out=\"object.event_id.name\"></t></strong> randevunuz planlandı.</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 12px 0;\">\n"
+"        <tr>\n"
+"            <td style=\"padding: 4px 12px 4px 0; color: #6c757d;\">Tarih ve Saat</td>\n"
+"            <td style=\"padding: 4px 0;\"><strong><t t-out=\"format_datetime(object.event_id.start, tz=object.mail_tz, dt_format='full')\"></t></strong></td>\n"
+"        </tr>\n"
+"        <tr t-if=\"object.event_id.location\">\n"
+"            <td style=\"padding: 4px 12px 4px 0; color: #6c757d;\">Konum</td>\n"
+"            <td style=\"padding: 4px 0;\"><t t-out=\"object.event_id.location\"></t></td>\n"
+"        </tr>\n"
+"        <tr t-if=\"object.event_id.videocall_redirection\">\n"
+"            <td style=\"padding: 4px 12px 4px 0; color: #6c757d;\">Çevrim İçi Bağlantı</td>\n"
+"            <td style=\"padding: 4px 0;\"><a t-att-href=\"object.event_id.videocall_redirection\">Çevrim içi toplantıya katıl</a></td>\n"
+"        </tr>\n"
+"    </table>\n"
+"    <p t-if=\"object.event_id.access_token\" style=\"margin: 16px 0;\">\n"
+"        <a t-attf-href=\"{{ object.event_id.get_base_url() }}/calendar/view/{{ object.event_id.access_token }}\" style=\"background-color: #714b67; color: #ffffff; padding: 8px 16px; border-radius: 4px; text-decoration: none; display: inline-block;\">\n"
+"            Randevuyu Yönet\n"
+"        </a>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+
+#. module: appointment
+#: model:mail.template,body_html:appointment.appointment_canceled_mail_template
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #2b2f36;\">\n"
+"    <p>Hello,</p>\n"
+"    <p>The appointment <strong><t t-out=\"object.name\"></t></strong> scheduled for\n"
+"       <strong><t t-out=\"format_datetime(object.start, tz=object.appointment_type_id.appointment_tz or 'UTC', dt_format='full')\"></t></strong>\n"
+"       has been cancelled.</p>\n"
+"    <p t-if=\"object.appointment_type_id\">You may schedule another time whenever convenient.</p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #2b2f36;\">\n"
+"    <p>Merhaba,</p>\n"
+"    <p><strong><t t-out=\"object.name\"></t></strong> randevusu\n"
+"       <strong><t t-out=\"format_datetime(object.start, tz=object.appointment_type_id.appointment_tz or 'UTC', dt_format='full')\"></t></strong>\n"
+"       için iptal edildi.</p>\n"
+"    <p t-if=\"object.appointment_type_id\">Uygun olduğunuzda başka bir zaman planlayabilirsiniz.</p>\n"
+"</div>\n"
+"            "
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid "<i class=\"oi d-md-none o_appointment_mobile_cal_icon\" data-icon=\"calendar_today\" title=\"Upcoming\"/>"
+msgstr "<i class=\"oi d-md-none o_appointment_mobile_cal_icon\" data-icon=\"calendar_today\" title=\"Yaklaşan\"/>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<i class=\"oi me-1\" data-icon=\"add\"/>Add Video"
+msgstr "<i class=\"oi me-1\" data-icon=\"add\"/>Video Ekle"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_kanban_appointment
+msgid "<i class=\"oi me-1\" data-icon=\"schedule\" title=\"Start time\"/>"
+msgstr "<i class=\"oi me-1\" data-icon=\"schedule\" title=\"Başlangıç saati\"/>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid "<i class=\"oi o_appointment_duration_icon\" data-icon=\"schedule\" title=\"Duration\"/>"
+msgstr "<i class=\"oi o_appointment_duration_icon\" data-icon=\"schedule\" title=\"Süre\"/>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid ""
+"<i class=\"oi text-muted\" data-icon=\"videocam\"/>\n"
+"                                    <span class=\"fw-medium\">Online Meeting</span>"
+msgstr ""
+"<i class=\"oi text-muted\" data-icon=\"videocam\"/>\n"
+"                                    <span class=\"fw-medium\">Çevrim İçi Toplantı</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid ""
+"<i class=\"oi text-primary\" data-icon=\"event\"/>\n"
+"                                    <span>Add to iCal/Outlook</span>"
+msgstr ""
+"<i class=\"oi text-primary\" data-icon=\"event\"/>\n"
+"                                    <span>iCal/Outlook'a Ekle</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid ""
+"<i class=\"oi text-success\" data-icon=\"calendar_month\"/>\n"
+"                                    <span>Add to Google Calendar</span>"
+msgstr ""
+"<i class=\"oi text-success\" data-icon=\"calendar_month\"/>\n"
+"                                    <span>Google Takvim'e Ekle</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid ""
+"<i class=\"oi\" data-icon=\"videocam\"/>\n"
+"                                    <span>Copy Meeting link</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"videocam\"/>\n"
+"                                    <span>Toplantı bağlantısını kopyala</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span class=\"ms-1\">of total capacity</span>"
+msgstr "<span class=\"ms-1\">toplam kapasitenin</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid "<span class=\"o_appointment_kpi_label lh-sm\">to<br/>confirm</span>"
+msgstr "<span class=\"o_appointment_kpi_label lh-sm\">onay<br/>bekliyor</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid ""
+"<span class=\"o_appointment_kpi_num fw-bold\">0</span>\n"
+"                                        <span class=\"o_appointment_kpi_label lh-sm\">to<br/>confirm</span>"
+msgstr ""
+"<span class=\"o_appointment_kpi_num fw-bold\">0</span>\n"
+"                                        <span class=\"o_appointment_kpi_label lh-sm\">onay<br/>bekliyor</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span class=\"o_stat_text\">Rating</span>"
+msgstr "<span class=\"o_stat_text\">Değerlendirme</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "<span id=\"o_appointment_date_label\">Today</span>"
+msgstr "<span id=\"o_appointment_date_label\">Bugün</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid ""
+"<span invisible=\"schedule_based_on != 'users'\">simultaneous appointment(s) per user</span>\n"
+"                                <span invisible=\"schedule_based_on != 'resources'\">simultaneous appointment(s) per resource</span>"
+msgstr ""
+"<span invisible=\"schedule_based_on != 'users'\">kullanıcı başına eşzamanlı randevu</span>\n"
+"                                <span invisible=\"schedule_based_on != 'resources'\">kaynak başına eşzamanlı randevu</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span>Allow up to</span>"
+msgstr "<span>En fazla izin ver</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+msgid "<span>Already have an account?</span>"
+msgstr "<span>Zaten bir hesabınız var mı?</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid ""
+"<span>Cancelled.</span>\n"
+"                                    <i class=\"oi text-danger\" data-icon=\"cancel\"/>"
+msgstr ""
+"<span>İptal edildi.</span>\n"
+"                                    <i class=\"oi text-danger\" data-icon=\"cancel\"/>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid ""
+"<span>Confirmed!</span>\n"
+"                                    <i class=\"oi text-success\" data-icon=\"check_circle\"/>"
+msgstr ""
+"<span>Onaylandı!</span>\n"
+"                                    <i class=\"oi text-success\" data-icon=\"check_circle\"/>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid ""
+"<span>Reserved!</span>\n"
+"                                    <i class=\"oi text-info\" data-icon=\"thumb_up\"/>"
+msgstr ""
+"<span>Rezerve edildi!</span>\n"
+"                                    <i class=\"oi text-info\" data-icon=\"thumb_up\"/>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "<span>This appointment type needs assigned staff/resources and opening hours before visitors can book.</span>"
+msgstr "<span>Ziyaretçiler rezervasyon yapmadan önce bu randevu türüne atanmış personel/kaynak ve açılış saatleri gerekir.</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span>at least</span>"
+msgstr "<span>en az</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span>attendee(s) per slot</span>"
+msgstr "<span>yuva başına katılımcı</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span>before start time</span>"
+msgstr "<span>başlangıç saatinden önce</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span>before the booking</span>"
+msgstr "<span>randevudan önce</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span>by visitor</span>"
+msgstr "<span>ziyaretçi tarafından</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span>days,</span>"
+msgstr "<span>gün,</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span>guests per slot</span>"
+msgstr "<span>yuva başına misafir</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "<span>up to</span>"
+msgstr "<span>en fazla</span>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "<strong>Missing Seats:</strong>"
+msgstr "<strong>Eksik Koltuklar:</strong>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid ""
+"<strong>Too close to start time.</strong>\n"
+"                        Online cancellation or rescheduling is no longer available within"
+msgstr ""
+"<strong>Başlangıç saatine çok yakın.</strong>\n"
+"                        Çevrim içi iptal veya yeniden planlama artık şu süre içinde kullanılamaz:"
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_appointment_question_check_default_is_reusable
+msgid "A default question must also be marked as reusable."
+msgstr "Varsayılan bir soru da yeniden kullanılabilir olarak işaretlenmelidir."
+
+#. module: appointment
+#: model:mail.message.subtype,description:appointment.mt_calendar_event_requested
+msgid "A new appointment request awaits confirmation."
+msgstr "Yeni bir randevu talebi onay bekliyor."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__access_token
+msgid "Access Token"
+msgstr "Erişim Anahtarı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_needaction
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__active
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__active
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__active
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Add"
+msgstr "Ekle"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.js:0
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_controller.js:0
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_controller.xml:0
+msgid "Add Closing Day"
+msgstr "Kapanış Günü Ekle"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Add Weekday"
+msgstr "Hafta Günü Ekle"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Add an introduction message shown to visitors before booking..."
+msgstr "Rezervasyondan önce ziyaretçilere gösterilen bir tanıtım mesajı ekleyin..."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_form
+msgid "Add details visible to visitors when choosing this resource..."
+msgstr "Bu kaynağı seçerken ziyaretçilere görünen ayrıntıları ekleyin..."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/calendar.py:0
+msgid "Adding guests is not permitted for this appointment."
+msgstr "Bu randevu için misafir eklemeye izin verilmiyor."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__extra_resource_count
+msgid "Additional Resource Count"
+msgstr "Ek Kaynak Sayısı"
+
+#. module: appointment
+#: model:res.groups,name:appointment.group_appointment_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+msgid "All"
+msgstr "Tümü"
+
+#. module: appointment
+#: model:ir.actions.act_window,name:appointment.calendar_event_action_all_appointments_reporting
+msgid "All Appointments"
+msgstr "Tüm Randevular"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__allday
+msgid "All day"
+msgstr "Tüm gün"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_form
+msgid "All matching appointments"
+msgstr "Eşleşen tüm randevular"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_resource_ids
+msgid "Allocated Resources"
+msgstr "Tahsis Edilen Kaynaklar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__category_time_display
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Allow Bookings"
+msgstr "Rezervasyonlara İzin Ver"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__allow_guests
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Allow guests"
+msgstr "Misafirlere izin ver"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_question__is_reusable
+msgid "Allow selecting this question across multiple appointment types."
+msgstr "Bu sorunun birden çok randevu türünde seçilmesine izin ver."
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_resource__shareable
+msgid "Allow separate bookings to share remaining seats on this resource."
+msgstr "Ayrı rezervasyonların bu kaynaktaki kalan koltukları paylaşmasına izin ver."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__country_ids
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_tree
+msgid "Allowed Countries"
+msgstr "İzin Verilen Ülkeler"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__is_always_confirm
+msgid "Always Auto-Confirmed"
+msgstr "Her Zaman Otomatik Onaylı"
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_appointment_answer_input_check_answer_value_present
+msgid "An answer input must contain either a selected option or non-empty text."
+msgstr "Bir yanıt girişi, seçilmiş bir seçenek veya boş olmayan metin içermelidir."
+
+#. module: appointment
+#: model:mail.message.subtype,description:appointment.mt_calendar_event_canceled
+msgid "An appointment has been cancelled."
+msgstr "Bir randevu iptal edildi."
+
+#. module: appointment
+#: model:mail.message.subtype,description:appointment.mt_calendar_event_booked
+msgid "An appointment has been confirmed."
+msgstr "Bir randevu onaylandı."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer__name
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+msgid "Answer"
+msgstr "Yanıt"
+
+#. module: appointment
+#: model:ir.actions.act_window,name:appointment.appointment_answer_input_action
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_graph
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_pivot
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Answer Breakdown"
+msgstr "Yanıt Dağılımı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__question_type
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Answer Type"
+msgstr "Yanıt Türü"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__answer_ids
+#: model:ir.ui.menu,name:appointment.menu_appointment_reporting_answers
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Answers"
+msgstr "Yanıtlar"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_invite__resources_resource_choice__all_assigned_resources
+msgid "Any Resource"
+msgstr "Herhangi Bir Kaynak"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_invite__resources_choice__all_assigned_resources
+msgid "Any User"
+msgstr "Herhangi Bir Kullanıcı"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.js:0
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.xml:0
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_type_id
+#: model:res.groups.privilege,name:appointment.res_groups_privilege_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "Appointment"
+msgstr "Randevu"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_appointment_answer_input
+msgid "Appointment Answer Input"
+msgstr "Randevu Yanıt Girişi"
+
+#. module: appointment
+#: model:mail.message.subtype,name:appointment.mt_appointment_type_booked
+#: model:mail.message.subtype,name:appointment.mt_calendar_event_booked
+msgid "Appointment Booked"
+msgstr "Randevu Rezerve Edildi"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_appointment_booking_line
+msgid "Appointment Booking Line"
+msgstr "Randevu Rezervasyon Satırı"
+
+#. module: appointment
+#: model:mail.message.subtype,name:appointment.mt_appointment_type_canceled
+#: model:mail.message.subtype,name:appointment.mt_calendar_event_canceled
+msgid "Appointment Canceled"
+msgstr "Randevu İptal Edildi"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_appointment_leave
+msgid "Appointment Closing Day"
+msgstr "Randevu Kapanış Günü"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__appointment_count
+msgid "Appointment Count"
+msgstr "Randevu Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_invite_id
+msgid "Appointment Invite"
+msgstr "Randevu Daveti"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_appointment_invite
+msgid "Appointment Invite Link"
+msgstr "Randevu Davet Bağlantısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_type_manage_capacity
+msgid "Appointment Manages Capacity"
+msgstr "Randevu Kapasiteyi Yönetir"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_appointment_answer
+msgid "Appointment Predefined Answer"
+msgstr "Randevu Ön Tanımlı Yanıtı"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_appointment_question
+msgid "Appointment Question"
+msgstr "Randevu Sorusu"
+
+#. module: appointment
+#: model:mail.message.subtype,name:appointment.mt_appointment_type_requested
+#: model:mail.message.subtype,name:appointment.mt_calendar_event_requested
+msgid "Appointment Requested"
+msgstr "Randevu Talep Edildi"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_appointment_resource
+msgid "Appointment Resource"
+msgstr "Randevu Kaynağı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Appointment Resources"
+msgstr "Randevu Kaynakları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_type_schedule_based_on
+#: model:ir.model.fields,field_description:appointment.field_rating_rating__appointment_schedule_based_on
+msgid "Appointment Schedule Mode"
+msgstr "Randevu Çizelge Modu"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_appointment_slot
+msgid "Appointment Slot"
+msgstr "Randevu Yuvası"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_type_staff_user_ids
+msgid "Appointment Staff Users"
+msgstr "Randevu Personel Kullanıcıları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_status
+msgid "Appointment Status"
+msgstr "Randevu Durumu"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__name
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_tree
+msgid "Appointment Title"
+msgstr "Randevu Başlığı"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_appointment_type
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__appointment_type_id
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__appointment_type_id
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__appointment_type_id
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+msgid "Appointment Type"
+msgstr "Randevu Türü"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__appointment_type_count
+msgid "Appointment Type Count"
+msgstr "Randevu Türü Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__appointment_type_domain
+msgid "Appointment Type Domain"
+msgstr "Randevu Türü Alanı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__appointment_type_info_msg
+msgid "Appointment Type Info"
+msgstr "Randevu Türü Bilgisi"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_question.py:0
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__appointment_type_ids
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__appointment_type_ids
+#: model:ir.model.fields,field_description:appointment.field_res_users__appointment_type_ids
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_tree
+msgid "Appointment Types"
+msgstr "Randevu Türleri"
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_calendar_event_check_appointment_not_draft
+msgid "Appointment bookings cannot remain in draft state."
+msgstr "Randevu rezervasyonları taslak durumunda kalamaz."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/calendar_event.py:0
+msgid "Appointment cancelled by %(name)s."
+msgstr "Randevu %(name)s tarafından iptal edildi."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/calendar_event.py:0
+msgid "Appointment cancelled."
+msgstr "Randevu iptal edildi."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Appointment duration must be strictly positive."
+msgstr "Randevu süresi kesinlikle pozitif olmalıdır."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/calendar.py:0
+msgid "Appointment not found."
+msgstr "Randevu bulunamadı."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/calendar_event.py:0
+msgid "Appointment re-booked."
+msgstr "Randevu yeniden rezerve edildi."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/appointment.py:0
+msgid "Appointment rescheduled."
+msgstr "Randevu yeniden planlandı."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/calendar_event.py:0
+msgid "Appointment resources cannot be assigned without an Appointment Type."
+msgstr "Randevu türü olmadan randevu kaynakları atanamaz."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/calendar_event.py:0
+msgid "Appointment scheduled."
+msgstr "Randevu planlandı."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/calendar_event.py:0
+msgid "Appointment status cannot be set on a meeting without an Appointment Type."
+msgstr "Randevu türü olmayan bir toplantıda randevu durumu ayarlanamaz."
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+msgid "Appointment timezone ("
+msgstr "Randevu saat dilimi ("
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "Appointment-scoped closing days cannot specify resources or users."
+msgstr "Randevu kapsamlı kapanış günleri kaynak veya kullanıcı belirtemez."
+
+#. module: appointment
+#: model:mail.template,name:appointment.appointment_booking_mail_template
+msgid "Appointment: Appointment Booking"
+msgstr "Randevu: Randevu Rezervasyonu"
+
+#. module: appointment
+#: model:mail.template,name:appointment.appointment_canceled_mail_template
+msgid "Appointment: Appointment Canceled"
+msgstr "Randevu: Randevu İptal Edildi"
+
+#. module: appointment
+#: model:mail.template,name:appointment.attendee_invitation_mail_template
+msgid "Appointment: Attendee Invitation"
+msgstr "Randevu: Katılımcı Daveti"
+
+#. module: appointment
+#: model:mail.template,name:appointment.appointment_feedback_mail_template
+msgid "Appointment: Feedback Request"
+msgstr "Randevu: Geri Bildirim İsteği"
+
+#. module: appointment
+#: model:ir.actions.server,name:appointment.ir_cron_appointment_send_feedback_emails_ir_actions_server
+msgid "Appointment: Send Feedback Emails"
+msgstr "Randevu: Geri Bildirim E-postaları Gönder"
+
+#. module: appointment
+#: model:ir.actions.act_window,name:appointment.appointment_type_action
+#: model:ir.actions.act_window,name:appointment.calendar_event_action_view_bookings_reporting
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__appointment_type_ids
+#: model:ir.model.fields,field_description:appointment.field_calendar_alarm__appointment_type_ids
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_leave__leave_type__appointments
+#: model:ir.module.module,shortdesc:base.module_appointment
+#: model:ir.ui.menu,name:appointment.calendar_menu_appointments
+#: model:ir.ui.menu,name:appointment.main_menu_appointments
+#: model:ir.ui.menu,name:appointment.menu_appointment_types
+#: model:portal.entry,name:appointment.portal_appointment_entry
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_graph_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_pivot_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_home_menu_appointment
+msgid "Appointments"
+msgstr "Randevular"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__assignment_method
+msgid "Assign"
+msgstr "Ata"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__is_auto_assign
+msgid "Assign Automatically"
+msgstr "Otomatik Ata"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__resources_resource_choice
+msgid "Assign Resource"
+msgstr "Kaynak Ata"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__resources_choice
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_form
+msgid "Assign to"
+msgstr "Atanan"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_attachment_count
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "Attended"
+msgstr "Katıldı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Attendees"
+msgstr "Katılımcılar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__user_capacity
+msgid "Attendees per Slot"
+msgstr "Yuva Başına Katılımcı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__auto_confirm
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Auto Confirm"
+msgstr "Otomatik Onayla"
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_appointment_type_check_manual_confirmation_pct
+msgid "Auto-confirmation capacity percentage must be between 0% and 100%."
+msgstr "Otomatik onay kapasite yüzdesi %0 ile %100 arasında olmalıdır."
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__assignment_method__auto
+msgid "Automatically"
+msgstr "Otomatik"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__auto_confirm
+msgid "Automatically confirm new bookings while usage remains within the threshold."
+msgstr "Kullanım eşik içinde kaldığı sürece yeni rezervasyonları otomatik onayla."
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_question__is_default
+msgid "Automatically include this question on newly created appointment types."
+msgstr "Bu soruyu yeni oluşturulan randevu türlerine otomatik olarak dahil et."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__slot_ids
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Availabilities"
+msgstr "Uygunluklar"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_slot_view_tree
+msgid "Availability Slots"
+msgstr "Uygunluk Yuvaları"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.js:0
+msgid "Available"
+msgstr "Uygun"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_search
+msgid "Available In"
+msgstr "Şurada Kullanılabilir"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__appointment_type_ids
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_tree
+msgid "Available in"
+msgstr "Şurada kullanılabilir"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__avatar_1920
+msgid "Avatar"
+msgstr "Avatar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__avatar_1024
+msgid "Avatar 1024"
+msgstr "Avatar 1024"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__avatar_128
+msgid "Avatar 128"
+msgstr "Avatar 128"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__avatar_256
+msgid "Avatar 256"
+msgstr "Avatar 256"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__avatar_512
+msgid "Avatar 512"
+msgstr "Avatar 512"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__rating_avg
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__rating_avg
+msgid "Average Rating"
+msgstr "Ortalama puanı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__rating_avg_percentage
+msgid "Average Rating (%)"
+msgstr "Ortalama Değerlendirme (%)"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "BOOKED"
+msgstr "REZERVE"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__base_book_url
+msgid "Base Link URL"
+msgstr "Temel Bağlantı URL'si"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__schedule_based_on
+msgid "Book"
+msgstr "Rezervasyon"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Book a Resource"
+msgstr "Kaynak Rezerve Et"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.js:0
+msgid "Book an Appointment"
+msgstr "Randevu Al"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Book another appointment"
+msgstr "Başka bir randevu al"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.js:0
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+#: model:ir.model.fields.selection,name:appointment.selection__calendar_event__appointment_status__booked
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "Booked"
+msgstr "Rezerve Edildi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_digest_digest__kpi_nbr_of_online_appointment
+msgid "Booked Appointments"
+msgstr "Rezerve Edilen Randevular"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_digest_digest__kpi_nbr_of_online_appointment_value
+msgid "Booked Appointments Value"
+msgstr "Rezerve Edilen Randevu Değeri"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Booked Capacity"
+msgstr "Rezerve Edilen Kapasite"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__calendar_event_ids
+msgid "Booked Meetings"
+msgstr "Rezerve Edilen Toplantılar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__appointment_resource_id
+msgid "Booked Resource"
+msgstr "Rezerve Edilen Kaynak"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__resource_ids
+#: model:ir.model.fields,field_description:appointment.field_rating_rating__appointment_resource_ids
+msgid "Booked Resources"
+msgstr "Rezerve Edilen Kaynaklar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__appointment_user_id
+msgid "Booked Staff User"
+msgstr "Rezerve Edilen Personel Kullanıcısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_booker_id
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Booked by"
+msgstr "Rezerve Eden"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__booked_mail_template_id
+msgid "Booking Email"
+msgstr "Rezervasyon E-postası"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__end_datetime
+msgid "Booking End Date"
+msgstr "Rezervasyon Bitiş Tarihi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__calendar_event_id
+msgid "Booking Event"
+msgstr "Rezervasyon Etkinliği"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__booking_line_ids
+msgid "Booking Lines"
+msgstr "Rezervasyon Satırları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__calendar_event_id
+msgid "Booking Meeting"
+msgstr "Rezervasyon Toplantısı"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+msgid "Booking Pages"
+msgstr "Rezervasyon Sayfaları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__start_datetime
+msgid "Booking Start Date"
+msgstr "Rezervasyon Başlangıç Tarihi"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_invite.py:0
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__meeting_ids
+#: model:ir.ui.menu,name:appointment.menu_appointment_reporting_bookings
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Bookings"
+msgstr "Rezervasyonlar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__calendar_event_count
+msgid "Bookings Count"
+msgstr "Rezervasyon Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__assignment_method__manual
+msgid "By visitor"
+msgstr "Ziyaretçi tarafından"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "CANCELLED"
+msgstr "İPTAL EDİLDİ"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "CHECKED IN"
+msgstr "GİRİŞ YAPTI"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "CONFIRMATION PAGE"
+msgstr "ONAY SAYFASI"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_calendar_attendee
+msgid "Calendar Attendee Information"
+msgstr "Takvim Katılımcı Bilgisi"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_calendar_event
+msgid "Calendar Event"
+msgstr "Takvim Etkinliği"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_calendar_event_archive_or_unlink_wizard
+msgid "Calendar Event Archive Or Unlink Wizard"
+msgstr "Takvim Etkinliği Arşivleme veya Bağlantıyı Kaldırma Sihirbazı"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_calendar_event_multi_archive_or_unlink_wizard
+msgid "Calendar Event Multi Archive Or Unlink Wizard"
+msgstr "Takvim Etkinliği Çoklu Arşivleme veya Bağlantıyı Kaldırma Sihirbazı"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__category__anytime
+msgid "Calendar Link"
+msgstr "Takvim Bağlantısı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+msgid "Calendar Links"
+msgstr "Takvim Bağlantıları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_fields_can_edit
+msgid "Can Edit Appointment Fields"
+msgstr "Randevu Alanlarını Düzenleyebilir"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__user_can_manage_slots
+msgid "Can Manage Slots"
+msgstr "Yuvaları Yönetebilir"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+msgid "Cancel booking"
+msgstr "Rezervasyonu iptal et"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__min_cancellation_hours
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Cancellation"
+msgstr "İptal"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__canceled_mail_template_id
+msgid "Cancellation Email"
+msgstr "İptal E-postası"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.js:0
+#: model:ir.model.fields.selection,name:appointment.selection__calendar_event__appointment_status__cancelled
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: appointment
+#: model:mail.template,subject:appointment.appointment_canceled_mail_template
+msgid "Cancelled: {{ object.name }}"
+msgstr "İptal edildi: {{ object.name }}"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__capacity
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_tree
+msgid "Capacity"
+msgstr "Kapasite"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__manual_confirmation_percentage
+msgid "Capacity Percentage"
+msgstr "Kapasite Yüzdesi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__capacity_reserved
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Capacity Reserved"
+msgstr "Rezerve Edilen Kapasite"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__capacity_used
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Capacity Used"
+msgstr "Kullanılan Kapasite"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+msgid "Capacity reserved:"
+msgstr "Rezerve edilen kapasite:"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__category
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+msgid "Category"
+msgstr "Kategori"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+msgid "Check In"
+msgstr "Giriş Yap"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Check in"
+msgstr "Giriş yap"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_question__question_type__checkbox
+msgid "Checkboxes (multiple answers)"
+msgstr "Onay Kutuları (birden çok yanıt)"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.js:0
+#: model:ir.model.fields.selection,name:appointment.selection__calendar_event__appointment_status__attended
+msgid "Checked-In"
+msgstr "Giriş Yaptı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+msgid "Checked-in"
+msgstr "Giriş yaptı"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_question.py:0
+msgid "Choice question \"%(name)s\" requires at least one predefined answer."
+msgstr "Seçim sorusu \"%(name)s\" en az bir ön tanımlı yanıt gerektirir."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Choose Resource"
+msgstr "Kaynak Seç"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Choose Staff"
+msgstr "Personel Seç"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Choose a new date and time to reschedule"
+msgstr "Yeniden planlamak için yeni bir tarih ve saat seçin"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/kanban/appointment_type_kanban_controller.xml:0
+msgid "Choose a scheduling setup below to create your first bookable page right away."
+msgstr "Hemen ilk rezerve edilebilir sayfanızı oluşturmak için aşağıdan bir çizelge kurulumu seçin."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointments_list_layout
+msgid "Choose your appointment"
+msgstr "Randevunuzu seçin"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Close"
+msgstr "Kapat"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_form
+msgid "Closing Day"
+msgstr "Kapanış Günü"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+#: model:ir.actions.act_window,name:appointment.appointment_leave_action
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_leave_ids
+#: model:ir.ui.menu,name:appointment.menu_appointment_config_leaves
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Closing Days"
+msgstr "Kapanış Günleri"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_leave_count
+msgid "Closing Days Count"
+msgstr "Kapanış Günü Sayısı"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "Closing day end date must be after start date."
+msgstr "Kapanış günü bitiş tarihi başlangıç tarihinden sonra olmalıdır."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Communication"
+msgstr "İletişim"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: appointment
+#: model:ir.ui.menu,name:appointment.menu_appointment_configuration
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid "Configure"
+msgstr "Yapılandır"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.js:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form_insert_in_calendar
+msgid "Configure Appointment"
+msgstr "Randevuyu Yapılandır"
+
+#. module: appointment
+#: model_terms:ir.actions.act_window,help:appointment.rating_rating_action_appointment
+msgid "Configure a Feedback Email template on your appointment types to collect satisfaction ratings after checked-in bookings."
+msgstr "Giriş yapılan rezervasyonlardan sonra memnuniyet değerlendirmeleri toplamak için randevu türlerinizde bir Geri Bildirim E-postası şablonu yapılandırın."
+
+#. module: appointment
+#: model_terms:ir.actions.act_window,help:appointment.appointment_resource_action
+msgid "Configure tables, meeting rooms, courts, or equipment with individual capacities and combinable links."
+msgstr "Tekil kapasiteleri ve birleştirilebilir bağlantılarıyla masaları, toplantı odalarını, kortları veya ekipmanı yapılandırın."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+msgid "Confirm Appointment"
+msgstr "Randevuyu Onayla"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_confirmation
+msgid "Confirmation Page"
+msgstr "Onay Sayfası"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__connectors_displayed
+msgid "Connectors Displayed"
+msgstr "Bağlantılar Gösteriliyor"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Contact Details"
+msgstr "İletişim Bilgileri"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Continue"
+msgstr "Devam Et"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/copy_link_close_button.xml:0
+msgid "Copy Link & Close"
+msgstr "Bağlantıyı Kopyala ve Kapat"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+msgid "Copy Video Link"
+msgstr "Video Bağlantısını Kopyala"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Create Slots"
+msgstr "Yuvalar Oluştur"
+
+#. module: appointment
+#: model:ir.model,website_form_label:appointment.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_form
+msgid "Create a Share Link"
+msgstr "Paylaşım Bağlantısı Oluştur"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/kanban/appointment_template_picker_dialog.js:0
+msgid "Create an Appointment"
+msgstr "Randevu Oluştur"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/kanban/appointment_template_picker_dialog.xml:0
+msgid "Create from scratch"
+msgstr "Sıfırdan oluştur"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__slot_creation_interval
+msgid "Create slot every"
+msgstr "Her aralıkta yuva oluştur"
+
+#. module: appointment
+#: model_terms:ir.actions.act_window,help:appointment.appointment_resource_action
+msgid "Create your first bookable resource"
+msgstr "İlk rezerve edilebilir kaynağınızı oluşturun"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer__create_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__create_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__create_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__create_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__create_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__create_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__create_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__create_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__create_uid
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_tree
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer__create_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__create_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__create_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__create_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__create_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__create_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__create_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__create_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__create_date
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_tree
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__partner_id
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_search
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__select_first__date
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "Date"
+msgstr "Tarih"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__category__punctual
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+msgid "Date-limited"
+msgstr "Tarih Sınırlı"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Date-limited appointment types require both start and end datetimes."
+msgstr "Tarih sınırlı randevu türleri hem başlangıç hem bitiş tarih-saatini gerektirir."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Date-limited end datetime must be after start datetime."
+msgstr "Tarih sınırlı bitiş tarih-saati başlangıç tarih-saatinden sonra olmalıdır."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_form
+msgid "Dates"
+msgstr "Tarihler"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__is_default
+msgid "Default Question"
+msgstr "Varsayılan Soru"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_search
+msgid "Default Questions"
+msgstr "Varsayılan Sorular"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_resource__resource_calendar_id
+msgid "Define the working schedule of the resource. Assign a flexible calendar for fully flexible working hours."
+msgstr "Kaynağın çalışma çizelgesini tanımlayın. Tamamen esnek çalışma saatleri için esnek bir takvim atayın."
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__description
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_form
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__destination_resource_ids
+msgid "Destination Linked Resources"
+msgstr "Hedef Bağlı Kaynaklar"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_digest_digest
+msgid "Digest"
+msgstr "Özet"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__disable_save_button
+msgid "Disable Save Button"
+msgstr "Kaydet Düğmesini Devre Dışı Bırak"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.xml:0
+#: code:addons/appointment/static/src/views/kanban/appointment_template_picker_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form_insert_in_calendar
+msgid "Discard"
+msgstr "Sil"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer__display_name
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__display_name
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__display_name
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__display_name
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__display_name
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__display_name
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__display_name
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__display_name
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__display_name
+#: model:ir.model.fields,field_description:appointment.field_calendar_alarm__display_name
+#: model:ir.model.fields,field_description:appointment.field_calendar_attendee__display_name
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__display_name
+#: model:ir.model.fields,field_description:appointment.field_calendar_event_archive_or_unlink_wizard__display_name
+#: model:ir.model.fields,field_description:appointment.field_calendar_event_multi_archive_or_unlink_wizard__display_name
+#: model:ir.model.fields,field_description:appointment.field_digest_digest__display_name
+#: model:ir.model.fields,field_description:appointment.field_rating_rating__display_name
+#: model:ir.model.fields,field_description:appointment.field_res_partner__display_name
+#: model:ir.model.fields,field_description:appointment.field_res_users__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__show_avatars
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Display pictures"
+msgstr "Resimleri göster"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__category_slot_scheduling__flexible
+msgid "Does not repeat"
+msgstr "Tekrarlanmaz"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_question__question_type__select
+msgid "Dropdown (one answer)"
+msgstr "Açılır Menü (tek yanıt)"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_duration
+msgid "Duration"
+msgstr "Süre"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "EMAILS"
+msgstr "E-POSTALAR"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+msgid "Edit Appointment"
+msgstr "Randevuyu Düzenle"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+msgid "Email*"
+msgstr "E-posta*"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "End"
+msgstr "Bitiş"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__date_to
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_tree
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__end_datetime
+msgid "End Datetime"
+msgstr "Bitiş Tarih-Saati"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+msgid "Enter guest email addresses separated by lines or commas (up to 10)"
+msgstr "Misafir e-posta adreslerini satır veya virgülle ayırarak girin (en fazla 10)"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_calendar_alarm
+msgid "Event Alarm"
+msgstr "Etkinlik Alarmı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__event_start
+msgid "Event Start"
+msgstr "Etkinlik Başlangıcı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__event_stop
+msgid "Event Stop"
+msgstr "Etkinlik Bitişi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__weekday
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Every"
+msgstr "Her"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__extra_comment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+msgid "Extra Comment"
+msgstr "Ek Yorum"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__feedback_mail_template_id
+msgid "Feedback Email"
+msgstr "Geri Bildirim E-postası"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__require_appointment_feedback_mail
+msgid "Feedback Email Pending"
+msgstr "Geri Bildirim E-postası Bekliyor"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__category__custom
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+msgid "Flexible Schedule"
+msgstr "Esnek Çizelge"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_slot.py:0
+msgid "Flexible slot end date/time must be after start date/time."
+msgstr "Esnek yuva bitiş tarih/saati başlangıç tarih/saatinden sonra olmalıdır."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_slot.py:0
+msgid "Flexible slots require both a start and end date/time."
+msgstr "Esnek yuvalar hem başlangıç hem bitiş tarih/saati gerektirir."
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_appointment_slot_check_unique_datetimes
+msgid "Flexible slots require valid start and end datetimes with start before end."
+msgstr "Esnek yuvalar, başlangıcı bitişten önce olan geçerli başlangıç ve bitiş tarih-saatleri gerektirir."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_follower_ids
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_partner_ids
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_duration_formatted
+msgid "Formatted Duration"
+msgstr "Biçimlendirilmiş Süre"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Fri"
+msgstr "Cum"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_slot__weekday__5
+msgid "Friday"
+msgstr "Cuma"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__start_hour
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "From"
+msgstr "Başlangıç"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+msgid "Full name*"
+msgstr "Tam ad*"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_gantt_color
+msgid "Gantt Color Index"
+msgstr "Gantt Renk Dizini"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__manage_capacity
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Group Bookings"
+msgstr "Grup Rezervasyonları"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Guests"
+msgstr "Misafirler"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__has_message
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__hide_duration
+msgid "Hide Duration"
+msgstr "Süreyi Gizle"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__hide_timezone
+msgid "Hide Time Zone"
+msgstr "Saat Dilimini Gizle"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer__id
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__id
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__id
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__id
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__id
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__id
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__id
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__id
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__id
+#: model:ir.model.fields,field_description:appointment.field_calendar_alarm__id
+#: model:ir.model.fields,field_description:appointment.field_calendar_attendee__id
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__id
+#: model:ir.model.fields,field_description:appointment.field_calendar_event_archive_or_unlink_wizard__id
+#: model:ir.model.fields,field_description:appointment.field_calendar_event_multi_archive_or_unlink_wizard__id
+#: model:ir.model.fields,field_description:appointment.field_digest_digest__id
+#: model:ir.model.fields,field_description:appointment.field_rating_rating__id
+#: model:ir.model.fields,field_description:appointment.field_res_partner__id
+#: model:ir.model.fields,field_description:appointment.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "INTRODUCTION PAGE"
+msgstr "TANITIM SAYFASI"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösterecek simge."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__identical_config_id
+msgid "Identical Existing Link"
+msgstr "Birebir Aynı Mevcut Bağlantı"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__message_needaction
+#: model:ir.model.fields,help:appointment.field_calendar_event__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__message_has_error
+#: model:ir.model.fields,help:appointment.field_appointment_type__message_has_sms_error
+#: model:ir.model.fields,help:appointment.field_calendar_event__message_has_error
+#: model:ir.model.fields,help:appointment.field_calendar_event__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_resource__active
+msgid "If the active field is set to False, it will allow you to hide the resource record without removing it."
+msgstr "Etkin alanı False olarak ayarlanırsa, kaynak kaydını kaldırmadan gizlemenize izin verir."
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_booking_line__active
+msgid "If the active field is set to false, it will allow you to hide the event alarm information without removing it."
+msgstr "Etkin alanı false olarak ayarlanırsa, etkinlik alarmı bilgisini kaldırmadan gizlemenize izin verir."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__image_1920
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__image_1920
+msgid "Image"
+msgstr "Görsel"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__image_1024
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__image_1024
+msgid "Image 1024"
+msgstr "Görsel 1024"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__image_128
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__image_128
+msgid "Image 128"
+msgstr "Görsel 128"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__image_256
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__image_256
+msgid "Image 256"
+msgstr "Görsel 256"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__image_512
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__image_512
+msgid "Image 512"
+msgstr "Görsel 512"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "In-person consultation or office visit with a team member."
+msgstr "Bir ekip üyesiyle yüz yüze danışma veya ofis ziyareti."
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.js:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_form_insert_link
+msgid "Insert Appointment Link"
+msgstr "Randevu Bağlantısı Ekle"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.xml:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_form_insert_link
+msgid "Insert Link"
+msgstr "Bağlantı Ekle"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.js:0
+msgid "Insert a shareable booking link"
+msgstr "Paylaşılabilir bir rezervasyon bağlantısı ekle"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_intro
+msgid "Introduction Page"
+msgstr "Tanıtım Sayfası"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_tree
+msgid "Invitation Links"
+msgstr "Davet Bağlantıları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_is_follower
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/calendar_event.py:0
+msgid "Join online appointment"
+msgstr "Çevrim içi randevuya katıl"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Join your online appointment"
+msgstr "Çevrim içi randevunuza katılın"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer__write_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__write_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__write_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__write_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__write_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__write_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__write_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__write_uid
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer__write_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__write_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_booking_line__write_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__write_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__write_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__write_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__write_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__write_date
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Leave empty to skip post-visit feedback emails"
+msgstr "Ziyaret sonrası geri bildirim e-postalarını atlamak için boş bırakın"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__allow_guests
+msgid "Let visitors invite additional guests when booking or managing their appointment."
+msgstr "Ziyaretçilerin randevu alırken veya randevularını yönetirken ek misafir davet etmesine izin ver."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_form
+msgid "Link"
+msgstr "Bağlantı"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.xml:0
+msgid "Link Text"
+msgstr "Bağlantı Metni"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/copy_link_close_button.js:0
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.js:0
+msgid "Link copied to clipboard!"
+msgstr "Bağlantı panoya kopyalandı!"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__linked_resource_ids
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_tree
+msgid "Linked Resource"
+msgstr "Bağlı Kaynak"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__location_id
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_tree
+msgid "Location"
+msgstr "Konum"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__location
+msgid "Location Address"
+msgstr "Konum Adresi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__question_required
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Mandatory"
+msgstr "Zorunlu"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, örn. checklist"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__slot_interval_capacity
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Max slot capacity"
+msgstr "Maks yuva kapasitesi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__max_schedule_days
+msgid "Maximum Schedule Days"
+msgstr "Maksimum Çizelge Günü"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/calendar.py:0
+msgid "Maximum guest limit reached for this booking."
+msgstr "Bu rezervasyon için maksimum misafir sınırına ulaşıldı."
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_invite__resources_choice__current_user
+msgid "Me"
+msgstr "Ben"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Meeting"
+msgstr "Toplantı"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.js:0
+msgid "Meeting link copied to clipboard!"
+msgstr "Toplantı bağlantısı panoya kopyalandı!"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_has_error
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_ids
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__min_schedule_hours
+msgid "Minimum Notice Hours"
+msgstr "Minimum Bildirim Saati"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__total_capacity_unassigned
+msgid "Missing Seats"
+msgstr "Eksik Koltuklar"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+msgid "Missing Seats:"
+msgstr "Eksik Koltuklar:"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Mon"
+msgstr "Pzt"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_slot__weekday__1
+msgid "Monday"
+msgstr "Pazartesi"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form_insert_in_calendar
+msgid "More Options"
+msgstr "Diğer Seçenekler"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_question__question_type__text
+msgid "Multi-line text"
+msgstr "Çok satırlı metin"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+msgid "My Appointments"
+msgstr "Randevularım"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.js:0
+msgid "My Availabilities"
+msgstr "Uygunluklarım"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+msgid "My Calendar Link"
+msgstr "Takvim Bağlantım"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_search
+msgid "My Links"
+msgstr "Bağlantılarım"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+msgid "My availabilities"
+msgstr "Uygunluklarım"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "NO SHOW"
+msgstr "GELMEDİ"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_tree
+msgid "Name"
+msgstr "Adı"
+
+#. module: appointment
+#. odoo-javascript
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+msgid "New Appointment"
+msgstr "Yeni Randevu"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Next month"
+msgstr "Sonraki ay"
+
+#. module: appointment
+#: model:res.groups.privilege,placeholder:appointment.res_groups_privilege_appointment
+msgid "No"
+msgstr "Hayır"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "No Preference"
+msgstr "Tercih Yok"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.js:0
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+#: model:ir.model.fields.selection,name:appointment.selection__calendar_event__appointment_status__no_show
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "No Show"
+msgstr "Gelmedi"
+
+#. module: appointment
+#: model_terms:ir.actions.act_window,help:appointment.rating_rating_action_appointment
+msgid "No appointment ratings yet"
+msgstr "Henüz randevu değerlendirmesi yok"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointments_list_layout
+msgid "No appointments are currently available for online booking."
+msgstr "Şu anda çevrim içi rezervasyon için uygun randevu yok."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "No open time slots can accommodate this party size. Try selecting a smaller group size above."
+msgstr "Bu grup büyüklüğünü karşılayabilecek açık zaman yuvası yok. Yukarıdan daha küçük bir grup boyutu seçmeyi deneyin."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "No show"
+msgstr "Gelmedi"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "No time slots are currently available for booking. Please check back later."
+msgstr "Şu anda rezervasyon için uygun zaman yuvası yok. Lütfen daha sonra tekrar kontrol edin."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+msgid "None"
+msgstr "Hiçbiri"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_search
+msgid "Not Reusable"
+msgstr "Yeniden Kullanılamaz"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_needaction_counter
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_has_error_counter
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__message_needaction_counter
+#: model:ir.model.fields,help:appointment.field_calendar_event__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__message_has_error_counter
+#: model:ir.model.fields,help:appointment.field_calendar_event__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__event_videocall_source__discuss
+msgid "Odoo Discuss"
+msgstr "Odoo Discuss"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__category_time_display__punctual_fields
+msgid "On specific dates"
+msgstr "Belirli Tarihlerde"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_slot__slot_type__unique
+msgid "One Shot"
+msgstr "Tek Seferlik"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__slot_creation_mode__single
+msgid "One by one"
+msgstr "Tek tek"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_form
+msgid "One or more selected appointment types use a different timezone than your profile. Closing hours will be applied in UTC across their schedules."
+msgstr "Seçilen bir veya daha fazla randevu türü, profilinizden farklı bir saat dilimi kullanıyor. Kapanış saatleri çizelgeleri boyunca UTC olarak uygulanacak."
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+msgid "One-time link"
+msgstr "Tek kullanımlık bağlantı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form_insert_in_calendar
+msgid "Online Meeting"
+msgstr "Çevrim İçi Toplantı"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Online appointment with an instant Discuss video link."
+msgstr "Anında Discuss video bağlantısıyla çevrim içi randevu."
+
+#. module: appointment
+#: model:ir.module.module,summary:base.module_appointment
+msgid "Online scheduling, booking pages, staff and resource capacity management"
+msgstr "Çevrim içi planlama, rezervasyon sayfaları, personel ve kaynak kapasitesi yönetimi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__resource_calendar_id
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_tree
+msgid "Opening Hours"
+msgstr "Açılış Saatleri"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+msgid "Optional guidance shown below this question on the booking form..."
+msgstr "Rezervasyon formunda bu sorunun altında gösterilen isteğe bağlı yönlendirme..."
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Options"
+msgstr "Seçenekler"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Organizer"
+msgstr "Düzenleyen"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+msgid "Other"
+msgstr "Diğer"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Party size"
+msgstr "Grup büyüklüğü"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Party size:"
+msgstr "Grup büyüklüğü:"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+msgid "Past"
+msgstr "Geçmiş"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__rating_percentage_satisfaction
+msgid "Percentage of happy ratings"
+msgstr "Mutlu değerlendirme yüzdesi"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_question__question_type__phone
+msgid "Phone Number"
+msgstr "Telefon Numarası"
+
+#. module: appointment
+#: model:appointment.question,name:appointment.appointment_question_phone
+msgid "Phone number"
+msgstr "Telefon numarası"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Pick a Time"
+msgstr "Bir Saat Seç"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/kanban/appointment_template_picker_dialog.xml:0
+msgid "Pick a ready-made booking template to get started quickly, or build one from scratch."
+msgstr "Hızlı başlamak için hazır bir rezervasyon şablonu seçin veya sıfırdan oluşturun."
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.js:0
+msgid "Pick your availabilities."
+msgstr "Uygunluklarınızı seçin."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__placeholder
+msgid "Placeholder"
+msgstr "Yer Tutucu"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Please contact"
+msgstr "Lütfen iletişime geçin"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/calendar.py:0
+msgid "Please enter at least one valid email address."
+msgstr "Lütfen en az bir geçerli e-posta adresi girin."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid "Preview"
+msgstr "Önizle"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Previous month"
+msgstr "Önceki ay"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__first_resource_color
+msgid "Primary Resource Color"
+msgstr "Birincil Kaynak Rengi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__first_resource_initial
+msgid "Primary Resource Initial"
+msgstr "Birincil Kaynak Baş Harfi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__first_resource_label
+msgid "Primary Resource Label"
+msgstr "Birincil Kaynak Etiketi"
+
+#. module: appointment
+#: model:ir.module.module,description:base.module_appointment
+msgid "Publish online appointment booking pages, coordinate staff and physical resource availability, manage capacities and closing days, share short invitation links from Calendar, and track bookings across Gantt, Calendar, Kanban, List, and Pivot views."
+msgstr "Çevrim içi randevu rezervasyon sayfaları yayınlayın, personel ve fiziksel kaynak uygunluğunu koordine edin, kapasiteleri ve kapanış günlerini yönetin, Takvimden kısa davet bağlantıları paylaşın ve rezervasyonları Gantt, Takvim, Kanban, Liste ve Pivot görünümlerinde takip edin."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__is_published
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Published"
+msgstr "Yayımlandı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer__question_id
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__question_id
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__name
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Question"
+msgstr "Soru"
+
+#. module: appointment
+#: model:ir.actions.act_window,name:appointment.appointment_question_action
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__question_ids
+#: model:ir.ui.menu,name:appointment.menu_appointment_config_questions
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Questions"
+msgstr "Sorular"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__slot_duration
+msgid "Quick Slot Duration"
+msgstr "Hızlı Yuva Süresi"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "REQUEST"
+msgstr "TALEP"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_question__question_type__radio
+msgid "Radio (one answer)"
+msgstr "Radyo Düğmesi (tek yanıt)"
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_rating_rating
+msgid "Rating"
+msgstr "Değerlendirme"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__rating_avg_text
+msgid "Rating Avg Text"
+msgstr "Değerlendirme Ort Metni"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__rating_last_feedback
+msgid "Rating Last Feedback"
+msgstr "Son Geribildirim Değerlendirmesi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__rating_last_image
+msgid "Rating Last Image"
+msgstr "Son Resmin Değerlendirmesi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__rating_last_value
+msgid "Rating Last Value"
+msgstr "Değerlendirme Son Değer"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__rating_percentage_satisfaction
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__rating_percentage_satisfaction
+msgid "Rating Satisfaction"
+msgstr "Değerlendirme Memnuniyeti"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__rating_last_text
+msgid "Rating Text"
+msgstr "Değerlendirme Metni"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__rating_count
+msgid "Rating count"
+msgstr "Değerlendirme sayısı"
+
+#. module: appointment
+#: model:ir.actions.act_window,name:appointment.rating_rating_action_appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__rating_ids
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__rating_ids
+#: model:ir.ui.menu,name:appointment.menu_appointment_reporting_ratings
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__leave_reason
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_tree
+msgid "Reason"
+msgstr "Neden"
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_appointment_slot_check_recurring_hours
+msgid "Recurring slot hours must be within 00:00-24:00 with end time after start time."
+msgstr "Yinelenen yuva saatleri 00:00-24:00 arasında olmalı ve bitiş saati başlangıç saatinden sonra gelmelidir."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Recurring slot on weekday %(day)s is shorter than the appointment duration."
+msgstr "%(day)s hafta günündeki yinelenen yuva randevu süresinden kısa."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__redirect_url
+msgid "Redirect URL"
+msgstr "Yönlendirme URL'si"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_slot__slot_type__recurring
+msgid "Regular"
+msgstr "Düzenli"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__reminder_ids
+#: model:ir.ui.menu,name:appointment.menu_appointment_config_reminders
+msgid "Reminders"
+msgstr "Hatırlatmalar"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Repeat Slot"
+msgstr "Yuvayı Tekrarla"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__category_slot_scheduling__weekly
+msgid "Repeats Weekly"
+msgstr "Haftalık Tekrarlar"
+
+#. module: appointment
+#: model:ir.ui.menu,name:appointment.calendar_menu_reporting
+#: model:ir.ui.menu,name:appointment.menu_appointment_reporting
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.js:0
+#: model:ir.model.fields.selection,name:appointment.selection__calendar_event__appointment_status__request
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "Request"
+msgstr "Talep"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+msgid "Requests"
+msgstr "Talepler"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Reschedule"
+msgstr "Yeniden Planla"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Reserve capacity-managed tables with group sizing and combinations."
+msgstr "Grup boyutlandırma ve kombinasyonlarla kapasite yönetimli masaları rezerve edin."
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_appointment_booking_line_check_capacity_reserved_non_negative
+msgid "Reserved capacity cannot be negative."
+msgstr "Rezerve edilen kapasite negatif olamaz."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__resource_id
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Resource"
+msgstr "Kaynak"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_booking_line.py:0
+msgid "Resource \"%(res)s\" is not assigned to appointment type \"%(app)s\"."
+msgstr "Kaynak \"%(res)s\", \"%(app)s\" randevu türüne atanmamış."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Resource 1"
+msgstr "Kaynak 1"
+
+#. module: appointment
+#: model:ir.actions.act_window,name:appointment.calendar_event_action_view_bookings_resources
+msgid "Resource Bookings"
+msgstr "Kaynak Rezervasyonları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__resource_domain
+msgid "Resource Domain"
+msgstr "Kaynak Alanı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__name
+msgid "Resource Name"
+msgstr "Kaynak Adı"
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_appointment_resource_check_capacity_positive
+msgid "Resource capacity must be at least 1."
+msgstr "Kaynak kapasitesi en az 1 olmalıdır."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "Resource-scoped closing days cannot also target users."
+msgstr "Kaynak kapsamlı kapanış günleri kullanıcıları da hedefleyemez."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "Resource-scoped closing days require at least one resource."
+msgstr "Kaynak kapsamlı kapanış günleri en az bir kaynak gerektirir."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+#: model:ir.actions.act_window,name:appointment.appointment_resource_action
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__resource_ids
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__resource_ids
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__resource_ids
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_leave__leave_type__resources
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__schedule_based_on__resources
+#: model:ir.model.fields.selection,name:appointment.selection__rating_rating__appointment_schedule_based_on__resources
+#: model:ir.ui.menu,name:appointment.menu_appointment_config_resources
+#: model:ir.ui.menu,name:appointment.menu_appointment_schedule_resources
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_gantt_booking
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+msgid "Resources"
+msgstr "Kaynaklar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__resource_count
+msgid "Resources Count"
+msgstr "Kaynak Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_resource__linked_resource_ids
+msgid "Resources that may be combined with this one to accommodate larger groups."
+msgstr "Daha büyük grupları karşılamak için bu kaynakla birleştirilebilecek kaynaklar."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__responsible_id
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__restrict_to_resource_ids
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Restrict to Resources"
+msgstr "Kaynaklarla Sınırla"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__restrict_to_user_ids
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Restrict to Users"
+msgstr "Kullanıcılarla Sınırla"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__is_reusable
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_search
+msgid "Reusable"
+msgstr "Yeniden Kullanılabilir"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__message_has_sms_error
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Sat"
+msgstr "Cts"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_slot__weekday__6
+msgid "Saturday"
+msgstr "Cumartesi"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form_insert_in_calendar
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+msgid "Save & copy URL"
+msgstr "Kaydet ve URL'yi kopyala"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__category_slot_scheduling
+#: model:ir.ui.menu,name:appointment.menu_appointment_schedule
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Schedule"
+msgstr "Planla"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__schedule_based_on
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__schedule_based_on
+msgid "Schedule Mode"
+msgstr "Çizelge Modu"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.js:0
+msgid "Schedule an Appointment"
+msgstr "Randevu Planla"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Schedule rooms, courts, or equipment by dedicated time slot."
+msgstr "Odaları, kortları veya ekipmanı özel zaman yuvasına göre planlayın."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__leave_type
+msgid "Scope"
+msgstr "Kapsam"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_search
+msgid "Search Answers"
+msgstr "Yanıtları Ara"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+msgid "Search Appointments"
+msgstr "Randevuları Ara"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+msgid "Search Bookings"
+msgstr "Rezervasyonları Ara"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_search
+msgid "Search Closing Days"
+msgstr "Kapanış Günlerini Ara"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_search
+msgid "Search Invitation Links"
+msgstr "Davet Bağlantılarını Ara"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_search
+msgid "Search Questions"
+msgstr "Soruları Ara"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_search
+msgid "Search Resources"
+msgstr "Kaynakları Ara"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+msgid "Search in All"
+msgstr "Tümünde Ara"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+msgid "Search in Description"
+msgstr "Açıklamada Ara"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+msgid "Search in Name"
+msgstr "Adında Ara"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+msgid "Search in Responsible"
+msgstr "Sorumlusunda Ara"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+msgid "Select an option..."
+msgstr "Bir seçenek belirleyin..."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__value_answer_id
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Selected Answer"
+msgstr "Seçilen Yanıt"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "Selected appointment types must be resource-based."
+msgstr "Seçilen randevu türleri kaynak tabanlı olmalıdır."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "Selected appointment types must be user-based."
+msgstr "Seçilen randevu türleri kullanıcı tabanlı olmalıdır."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "Selected resources must belong to the chosen appointment types."
+msgstr "Seçilen kaynaklar seçilen randevu türlerine ait olmalıdır."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "Selected users must belong to the chosen appointment types."
+msgstr "Seçilen kullanıcılar seçilen randevu türlerine ait olmalıdır."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_search
+msgid "Selection Questions"
+msgstr "Seçim Soruları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer__sequence
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__sequence
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__sequence
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+#: code:addons/appointment/static/src/views/kanban/appointment_type_kanban_controller.xml:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_tree
+msgid "Share"
+msgstr "Paylaş"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__book_url
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_tree
+msgid "Share Link"
+msgstr "Paylaşım Bağlantısı"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__manual_confirmation_percentage
+msgid "Share of total capacity up to which bookings are auto-confirmed (0 to 1)."
+msgstr "Rezervasyonların otomatik onaylanacağı toplam kapasite payı (0 ile 1 arası)."
+
+#. module: appointment
+#: model:mail.template,subject:appointment.appointment_feedback_mail_template
+msgid "Share your feedback on {{ object.appointment_type_id.name or object.name }}"
+msgstr "{{ object.appointment_type_id.name or object.name }} hakkındaki geri bildiriminizi paylaşın"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__shareable
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_tree
+msgid "Shareable"
+msgstr "Paylaşılabilir"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+#: model:ir.actions.act_window,name:appointment.appointment_invite_action
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_invite_ids
+#: model:ir.ui.menu,name:appointment.menu_appointment_shared_links
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Shared Links"
+msgstr "Paylaşılan Bağlantılar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_invite_count
+msgid "Shared Links Count"
+msgstr "Paylaşılan Bağlantı Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__short_code
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_tree
+msgid "Short Code"
+msgstr "Kısa Kod"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__short_code_format_warning
+msgid "Short Code Format Warning"
+msgstr "Kısa Kod Biçim Uyarısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__short_code_unique_warning
+msgid "Short Code Unique Warning"
+msgstr "Kısa Kod Teklik Uyarısı"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_invite.py:0
+msgid "Short codes may only contain letters, digits, hyphens, and underscores."
+msgstr "Kısa kodlar yalnızca harf, rakam, tire ve alt çizgi içerebilir."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+msgid "Sign in"
+msgstr "Giriş"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__max_bookings
+msgid "Simultaneous Bookings"
+msgstr "Eşzamanlı Rezervasyonlar"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_question__question_type__char
+msgid "Single line text"
+msgstr "Tek satırlı metin"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__slot_creation_mode
+msgid "Slot Creation Mode"
+msgstr "Yuva Oluşturma Modu"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__duration
+msgid "Slot Duration"
+msgstr "Yuva Süresi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__slot_type
+msgid "Slot Kind"
+msgstr "Yuva Türü"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_slot.py:0
+msgid "Slot end hour must be between 00:00 and 23:59 (00:00 = midnight)."
+msgstr "Yuva bitiş saati 00:00 ile 23:59 arasında olmalıdır (00:00 = gece yarısı)."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_slot.py:0
+msgid "Slot end time cannot be earlier than start time."
+msgstr "Yuva bitiş saati başlangıç saatinden önce olamaz."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_slot.py:0
+msgid "Slot start hour must be between 00:00 and 23:59."
+msgstr "Yuva başlangıç saati 00:00 ile 23:59 arasında olmalıdır."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__source_resource_ids
+msgid "Source Linked Resources"
+msgstr "Kaynak Bağlı Kaynaklar"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_invite__resources_resource_choice__specific_resources
+msgid "Specific Resources"
+msgstr "Belirli Kaynaklar"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_invite__resources_choice__specific_resources
+msgid "Specific Users"
+msgstr "Belirli Kullanıcılar"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__slot_creation_mode__split
+msgid "Split into slots"
+msgstr "Yuvalara böl"
+
+#. module: appointment
+#: model:ir.ui.menu,name:appointment.menu_appointment_schedule_staff
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_gantt_booking_users
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+msgid "Staff"
+msgstr "Personel"
+
+#. module: appointment
+#: model:ir.actions.act_window,name:appointment.calendar_event_action_view_bookings_users
+msgid "Staff Bookings"
+msgstr "Personel Rezervasyonları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__staff_user_count
+msgid "Staff Count"
+msgstr "Personel Sayısı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Start"
+msgstr "Başla"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__date_from
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_tree
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__start_datetime
+msgid "Start Datetime"
+msgstr "Başlangıç Tarih-Saati"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__is_date_first
+msgid "Start With Date"
+msgstr "Tarihle Başla"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Start and end date limits are only allowed on date-limited appointment types."
+msgstr "Başlangıç ve bitiş tarihi sınırları yalnızca tarih sınırlı randevu türlerinde kullanılabilir."
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_booking_line__event_start
+msgid "Start date of an event, without time for full days events"
+msgstr "Bir etkinliğin başlangıç tarihi; tüm gün etkinliklerinde saat olmadan"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/kanban/appointment_type_kanban_controller.xml:0
+msgid "Start with an Appointment Template"
+msgstr "Bir Randevu Şablonuyla Başla"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__select_first
+msgid "Starts with"
+msgstr "Şununla başlar"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_search_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "Status"
+msgstr "Durum"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere dayalı durum\n"
+"Vadesi Geçmiş: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecekteki aktiviteler."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Stop"
+msgstr "Durdur"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_booking_line__event_stop
+msgid "Stop date of an event, without time for full days events"
+msgstr "Bir etkinliğin bitiş tarihi; tüm gün etkinliklerinde saat olmadan"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Subject"
+msgstr "Konu"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_form
+msgid "Submitted Answer"
+msgstr "Gönderilen Yanıt"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_question__answer_input_ids
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__appointment_answer_input_ids
+msgid "Submitted Answers"
+msgstr "Gönderilen Yanıtlar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__suggested_resource_count
+msgid "Suggested Resource Count"
+msgstr "Önerilen Kaynak Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__suggested_resource_ids
+msgid "Suggested Resources"
+msgstr "Önerilen Kaynaklar"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__suggested_staff_user_count
+msgid "Suggested Staff Count"
+msgstr "Önerilen Personel Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__suggested_staff_user_ids
+msgid "Suggested Staff Users"
+msgstr "Önerilen Personel Kullanıcıları"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Sun"
+msgstr "Paz"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_slot__weekday__7
+msgid "Sunday"
+msgstr "Pazar"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Table 1"
+msgstr "Masa 1"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Table 2"
+msgstr "Masa 2"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Table Booking"
+msgstr "Masa Rezervasyonu"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__value_text_box
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Text Answer"
+msgstr "Metin Yanıtı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_answer_input_view_search
+msgid "Text Questions"
+msgstr "Metin Soruları"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_form
+msgid "That short code is already taken by another share link. Please choose a different code."
+msgstr "Bu kısa kod başka bir paylaşım bağlantısı tarafından alınmış. Lütfen farklı bir kod seçin."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "That time slot was just reserved by someone else. Please pick another available time below."
+msgstr "Bu zaman yuvası az önce başka biri tarafından rezerve edildi. Lütfen aşağıdan başka bir uygun saat seçin."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_slot.py:0
+msgid "The slot length (%(length).2fh) cannot be shorter than the appointment duration (%(dur).2fh)."
+msgstr "Yuva uzunluğu (%(length).2f sa) randevu süresinden (%(dur).2f sa) kısa olamaz."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "This appointment type is not publicly available for self-service rescheduling."
+msgstr "Bu randevu türü, self-servis yeniden planlama için herkese açık değil."
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_resource__tz
+msgid "This field is used in order to define in which timezone the resources will work."
+msgstr "Bu alan, kaynakların hangi saat diliminde çalışacağını tanımlamak için kullanılır."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+msgid "This question is shared across"
+msgstr "Bu soru şunlar arasında paylaşılır:"
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_appointment_invite_short_code_unique
+msgid "This short code is already used by another invitation link."
+msgstr "Bu kısa kod başka bir davet bağlantısı tarafından zaten kullanılıyor."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Thu"
+msgstr "Per"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_slot__weekday__4
+msgid "Thursday"
+msgstr "Perşembe"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/calendar/appointment_calendar_controller.xml:0
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Time Slots"
+msgstr "Zaman Yuvaları"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__slot_count
+msgid "Time Slots Count"
+msgstr "Zaman Yuvası Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_resource__tz
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_tz
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_tree
+msgid "Timezone"
+msgstr "Saat Dilimi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__has_appointment_type_tz_mismatch
+msgid "Timezone Mismatch"
+msgstr "Saat Dilimi Uyuşmazlığı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Timezone:"
+msgstr "Saat dilimi:"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_slot__end_hour
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "To"
+msgstr "Bitiş"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_count_request
+msgid "To Confirm Count"
+msgstr "Onaylanacak Sayısı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_count
+msgid "Total Bookings"
+msgstr "Toplam Rezervasyon"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_tree
+msgid "Total Capacity"
+msgstr "Toplam Kapasite"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__total_capacity_reserved
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Total Capacity Reserved"
+msgstr "Toplam Rezerve Kapasite"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__total_capacity_used
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Total Capacity Used"
+msgstr "Toplam Kullanılan Kapasite"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Total Reserved"
+msgstr "Toplam Rezerve"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__resource_total_capacity
+msgid "Total Resource Capacity"
+msgstr "Toplam Kaynak Kapasitesi"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_tree_appointment
+msgid "Total Used"
+msgstr "Toplam Kullanılan"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Total:"
+msgstr "Toplam:"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__manage_capacity
+#: model:ir.model.fields,help:appointment.field_calendar_event__appointment_type_manage_capacity
+msgid "Track attendee counts against total resource or staff capacity."
+msgstr "Katılımcı sayılarını toplam kaynak veya personel kapasitesine göre takip et."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Tue"
+msgstr "Sal"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_slot__weekday__2
+msgid "Tuesday"
+msgstr "Salı"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_answer_input__question_type
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_tree
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "Type"
+msgstr "Tür"
+
+#. module: appointment
+#: model:ir.model.fields,help:appointment.field_appointment_type__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: appointment
+#. odoo-javascript
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_controller.js:0
+msgid "Unassigned"
+msgstr "Atanmamış"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__unavailable_resource_ids
+msgid "Unavailable Resources"
+msgstr "Kullanılamayan Kaynaklar"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "Up to"
+msgstr "'a Kadar"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/portal.py:0
+msgid "Upcoming"
+msgstr "Yaklaşan"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_fsm_location__upcoming_appointment_ids
+#: model:ir.model.fields,field_description:appointment.field_fsm_person__upcoming_appointment_ids
+#: model:ir.model.fields,field_description:appointment.field_res_partner__upcoming_appointment_ids
+#: model:ir.model.fields,field_description:appointment.field_res_users__upcoming_appointment_ids
+msgid "Upcoming Appointments"
+msgstr "Yaklaşan Randevular"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__appointment_count_upcoming
+msgid "Upcoming Count"
+msgstr "Yaklaşan Sayısı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_invite_view_form
+msgid "Use only letters, numbers, hyphens, or underscores in the short code."
+msgstr "Kısa kodda yalnızca harf, rakam, tire veya alt çizgi kullanın."
+
+#. module: appointment
+#: model:ir.model,name:appointment.model_res_users
+#: model:res.groups,name:appointment.group_appointment_user
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "User \"%(user)s\" already has an active personal Calendar Link appointment type."
+msgstr "\"%(user)s\" kullanıcısının zaten etkin bir kişisel Takvim Bağlantısı randevu türü var."
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__select_first__user_resource
+msgid "User / Resource"
+msgstr "Kullanıcı / Kaynak"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__user_domain
+msgid "User Domain"
+msgstr "Kullanıcı Alanı"
+
+#. module: appointment
+#: model:ir.model.constraint,message:appointment.constraint_appointment_type_check_capacities_positive
+msgid "User capacity and simultaneous bookings must be at least 1."
+msgstr "Kullanıcı kapasitesi ve eşzamanlı rezervasyonlar en az 1 olmalıdır."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "User-scoped closing days cannot also target resources."
+msgstr "Kullanıcı kapsamlı kapanış günleri kaynakları da hedefleyemez."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_leave.py:0
+msgid "User-scoped closing days require at least one staff user."
+msgstr "Kullanıcı kapsamlı kapanış günleri en az bir personel kullanıcısı gerektirir."
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_invite__staff_user_ids
+#: model:ir.model.fields,field_description:appointment.field_appointment_leave__user_ids
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__staff_user_ids
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_leave__leave_type__users
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__schedule_based_on__users
+#: model:ir.model.fields.selection,name:appointment.selection__rating_rating__appointment_schedule_based_on__users
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_search
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_tree
+msgid "Users"
+msgstr "Kullanıcılar"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/appointment_type.py:0
+msgid "Video Call"
+msgstr "Video Görüşmesi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_calendar_event__videocall_redirection
+msgid "Video Call Redirection"
+msgstr "Video Görüşmesi Yönlendirmesi"
+
+#. module: appointment
+#: model:ir.model.fields,field_description:appointment.field_appointment_type__event_videocall_source
+msgid "Video Link"
+msgstr "Video Bağlantısı"
+
+#. module: appointment
+#: model:portal.entry,description:appointment.portal_appointment_entry
+msgid "View and manage your scheduled appointments"
+msgstr "Planlanmış randevularınızı görüntüleyin ve yönetin"
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/appointment.py:0
+msgid "Visitor"
+msgstr "Ziyaretçi"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "We will review your request and confirm it shortly."
+msgstr "Talebinizi inceleyip kısa süre içinde onaylayacağız."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "Wed"
+msgstr "Çar"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_slot__weekday__3
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__category__recurring
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
+msgid "Weekly Schedule"
+msgstr "Haftalık Çizelge"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_info
+msgid "With"
+msgstr "İle"
+
+#. module: appointment
+#: model:ir.model.fields.selection,name:appointment.selection__appointment_type__category_time_display__recurring_fields
+msgid "Within the next"
+msgstr "Önümüzdeki"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "You do not have any appointments matching the selected filters."
+msgstr "Seçilen filtrelere uyan randevunuz yok."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/models/calendar_event.py:0
+msgid "You do not have permission to overbook beyond capacity."
+msgstr "Kapasitenin üzerinde rezervasyon yapma izniniz yok."
+
+#. module: appointment
+#. odoo-python
+#: code:addons/appointment/controllers/appointment.py:0
+msgid "You may invite at most 10 guest email addresses."
+msgstr "En fazla 10 misafir e-posta adresi davet edebilirsiniz."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Your Details"
+msgstr "Bilgileriniz"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "Your appointment has been updated to the new time."
+msgstr "Randevunuz yeni saate güncellendi."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_form
+msgid "Your details"
+msgstr "Bilgileriniz"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.js:0
+msgid "appointment"
+msgstr "randevu"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+msgid "appointment types. Changes apply to all of them."
+msgstr "randevu türü. Değişiklikler hepsine uygulanır."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "attendee(s) per slot"
+msgstr "yuva başına katılımcı"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.js:0
+msgid "booking"
+msgstr "rezervasyon"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid "bookings"
+msgstr "rezervasyon"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.js:0
+msgid "calendar"
+msgstr "takvim"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "e.g. Dental Care"
+msgstr "örn. Diş Bakımı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+msgid "e.g. Describe any relevant notes..."
+msgstr "örn. İlgili notları açıklayın..."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_leave_view_form
+msgid "e.g. Public Holiday or Maintenance"
+msgstr "örn. Resmi Tatil veya Bakım"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form_insert_in_calendar
+msgid "e.g. Quick Sync"
+msgstr "örn. Hızlı Görüşme"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_resource_view_form
+msgid "e.g. Table 1"
+msgstr "örn. Masa 1"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
+msgid "e.g. Thank you for scheduling with us, we look forward to seeing you!"
+msgstr "örn. Bizimle randevu aldığınız için teşekkürler, sizi görmeyi sabırsızlıkla bekliyoruz!"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_question_view_form
+msgid "e.g. Visit Reason"
+msgstr "örn. Ziyaret Nedeni"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "guest@example.com"
+msgstr "misafir@example.com"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "hour(s) of the booking."
+msgstr "saatinde."
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid "meetings"
+msgstr "toplantı"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_validated
+msgid "or call"
+msgstr "veya arayın"
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/components/appointment_powerbox_plugin.js:0
+msgid "schedule"
+msgstr "planla"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.calendar_event_view_form_appointment
+msgid "seat(s) are currently unassigned to a resource."
+msgstr "koltuk şu anda bir kaynağa atanmamış."
+
+#. module: appointment
+#. odoo-javascript
+#: code:addons/appointment/static/src/views/gantt/appointment_booking_gantt_popover.xml:0
+msgid "unassigned seat(s)"
+msgstr "atanmamış koltuk"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid "upcoming"
+msgstr "yaklaşan"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
+msgid "upcoming<br/>"
+msgstr "yaklaşan<br/>"
+
+#. module: appointment
+#: model_terms:ir.ui.view,arch_db:appointment.portal_my_appointments
+msgid "with"
+msgstr "ile"
+
+#. module: appointment
+#: model:mail.template,subject:appointment.appointment_booking_mail_template
+msgid "{{ 'Appointment Booked' if object.appointment_status == 'booked' else 'Appointment Requested' }}: {{ object.appointment_type_id.name or object.name }}"
+msgstr "{{ 'Appointment Booked' if object.appointment_status == 'booked' else 'Appointment Requested' }}: {{ object.appointment_type_id.name or object.name }}"
+
+#. module: appointment
+#: model:mail.template,subject:appointment.attendee_invitation_mail_template
+msgid "{{ object.event_id.name }} - {{ object.event_id.appointment_type_id.name or 'Appointment' }}"
+msgstr "{{ object.event_id.name }} - {{ object.event_id.appointment_type_id.name or 'Appointment' }}"

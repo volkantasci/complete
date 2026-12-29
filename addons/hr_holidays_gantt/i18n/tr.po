@@ -1,0 +1,605 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_holidays_gantt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 09:00+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_avatar_card.js:0
+msgid "%(amount)s day"
+msgstr "%(amount)s gün"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_avatar_card.js:0
+msgid "%(amount)s days"
+msgstr "%(amount)s gün"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_avatar_card.js:0
+msgid "%(amount)s hour"
+msgstr "%(amount)s saat"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_avatar_card.js:0
+msgid "%(amount)s hours"
+msgstr "%(amount)s saat"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_avatar_card.js:0
+msgid "%(hours)s h / Week"
+msgstr "Haftada %(hours)s sa"
+
+#. module: hr_holidays_gantt
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hr_leave_gantt_multi_create_view
+msgid "<i class=\"o_hhg_pop_icon oi oi-lg align-self-center\" data-icon=\"label\" title=\"Time Off Type\"/>"
+msgstr "<i class=\"o_hhg_pop_icon oi oi-lg align-self-center\" data-icon=\"label\" title=\"İzin Türü\"/>"
+
+#. module: hr_holidays_gantt
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hr_leave_gantt_multi_create_view
+msgid "<i class=\"o_hhg_pop_icon oi oi-lg oi-filled align-self-center\" data-icon=\"edit\" title=\"Description\"/>"
+msgstr "<i class=\"o_hhg_pop_icon oi oi-lg oi-filled align-self-center\" data-icon=\"edit\" title=\"Açıklama\"/>"
+
+#. module: hr_holidays_gantt
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hr_leave_gantt_multi_create_view
+msgid "<i class=\"o_hhg_pop_icon oi oi-lg\" data-icon=\"schedule\" title=\"Dates\"/>"
+msgstr "<i class=\"o_hhg_pop_icon oi oi-lg\" data-icon=\"schedule\" title=\"Tarihler\"/>"
+
+#. module: hr_holidays_gantt
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hr_leave_gantt_multi_create_view
+msgid "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"To\"/>"
+msgstr "<i class=\"oi\" data-icon=\"east\" aria-label=\"bitiş\" title=\"Bitiş\"/>"
+
+#. module: hr_holidays_gantt
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hr_leave_gantt_multi_create_view
+msgid "<span class=\"text-nowrap\">day(s)</span>"
+msgstr "<span class=\"text-nowrap\">gün</span>"
+
+#. module: hr_holidays_gantt
+#: model:ir.module.module,description:base.module_hr_holidays_gantt
+msgid ""
+"=================\n"
+"Time Off Timeline\n"
+"=================\n"
+"\n"
+"The bridge between the Time Off application and the Gantt view: the time off of\n"
+"the employees on a timeline, one row per employee, one pill per request.\n"
+"\n"
+"User documentation: ``docs/modules/time_off_gantt.md``. The employee rows come\n"
+"from ``hr_gantt`` (``docs/modules/employee_gantt.md``).\n"
+"\n"
+"Installation\n"
+"============\n"
+"\n"
+"The module installs by itself once Time Off, Import and the Employees timeline\n"
+"bridge are installed. It is not an application and adds no menu, group,\n"
+"access right, record rule or setting.\n"
+"\n"
+"What the module adds\n"
+"====================\n"
+"\n"
+"- **Two Gantt views.** The leave view shows time off requests; the report view\n"
+"  shows the Community's time-off report. The Overview menu opens the leave view\n"
+"  for Officers and Administrators, and the report view for every other user with\n"
+"  a Time Off group. Management > Time Off gets the leave view as its last view.\n"
+"- **Pills.** An Officer reads the type's code and the duration; others read the\n"
+"  duration. A request of one day or less reads its duration alone on the Month\n"
+"  and Quarter ranges, whatever the search holds.\n"
+"- **Rows.** A search on employees lists every matching employee of the user's\n"
+"  current companies, also one without a leave, when the employee field is the last\n"
+"  grouping level; this holds with several grouping levels (for example Department\n"
+"  then Employee), the employee rows carrying their parent group values. A search on\n"
+"  the requests lists only the employees who have matching requests; a condition on\n"
+"  the report's department, which is copied from the request, disables the employee\n"
+"  helper. A search on the report's job position or company is mapped to the current\n"
+"  employee first.\n"
+"- **Unavailable days.** Approved leaves grey their days, also for flexible\n"
+"  schedules, by the request's unit (half day, hours, days). The attendance views\n"
+"  take the same leaves into account and subtract them from the hours expected of\n"
+"  fixed schedules.\n"
+"- **The hours label.** For a fixed schedule the hours to work in the period,\n"
+"  less leave; for a flexible schedule the hours of approved leave. Approved time off\n"
+"  whose type counts as working time counts as worked time: it is the only worked\n"
+"  time of a fully flexible employee (its hours shared over the calendar days inside\n"
+"  the window), and for a scheduled employee only the hours exceeding the scheduled\n"
+"  hours over the same window are added. So a 4-hour working-time leave on a\n"
+"  non-working day of a 40-hour week reads 44 hours.\n"
+"- **The employee card** with a leave band: the schedule button for everyone, the\n"
+"  leave lines and the pencil for Employees officers.\n"
+"- **Import and Export** in the gear of the leave view.\n"
+"\n"
+"- **The leave popover.** A click or a tap on a pill opens a popover with the\n"
+"  request's type, dates, number of days, allocation warning and description. Its\n"
+"  buttons follow the state and what the Community allows: Edit, Save, Approve,\n"
+"  Refuse, Discard and Delete. The report view's popover offers Delete alone.\n"
+"  Expand opens the request's form; a double click opens its dialog.\n"
+"- **Moves, resizes and copies** in the leave view, through the Community's own\n"
+"  checks, with Undo. Second Approval and Approved pills are locked; a copy is\n"
+"  refused except for a Refused or Cancelled request.\n"
+"- **The split tool.** Officers and Administrators split a request at a day border\n"
+"  with a click and join the parts again with Undo; each Approved part keeps its own\n"
+"  leave.\n"
+"- **The phone.** A tap opens the popover as the Gantt view's bottom sheet, with no\n"
+"  split tool.\n"
+"- **The New button and dialog.** The leave view's New button (plain text, primary,\n"
+"  the ``c`` access key, no icon) opens the Community dashboard's New Time Off form\n"
+"  in a medium dialog; its own cancel/save controls are kept, and cancelling a\n"
+"  request reloads the Gantt. A user with no employee in the current company and no\n"
+"  default employee in the context gets the UserError alert instead. The report\n"
+"  view stays read-only and shows no New button.\n"
+"- **Pill title.** The leave and report pill titles are kept on one line (nowrap) with\n"
+"  one step of horizontal padding, and carry the full pill display name as tooltip so\n"
+"  a truncated title can be read on hover. The deferred-request warning marker stays\n"
+"  as in the baseline (its own Payroll marks remain deferred with Payroll).\n"
+"- **Hourly full-day requests.** An hourly request created with the full, morning or\n"
+"  afternoon duration resolves its start and end hours from the employee's schedule\n"
+"  in the leave creation, so an employee with only the time-off employee group can\n"
+"  create it; the schedule lookup uses the system's access and the written values\n"
+"  keep the creator's rights.\n"
+"\n"
+"Creating leaves from the cells, and the hourly multi-create across employees\n"
+"(duration kept for an employee other than the dialog's one), follow in a later\n"
+"release with the multi-create slice: until then a click, a double click or a drag on\n"
+"an empty cell does nothing, and the New button's multi-selection behaviour waits for\n"
+"the same slice.\n"
+"\n"
+"For developers\n"
+"==============\n"
+"\n"
+"The client variants are ``hr_holidays_gantt_manager_hr_leave`` (leave view) and\n"
+"``hr_holidays_report_gantt`` (report view). The renderer's ``hhgInputs`` getter\n"
+"switches the pill inputs on and the cell inputs off for the next release. The popover\n"
+"is built on the form ``hr_holidays_gantt.hr_leave_gantt_multi_create_view``. The\n"
+"server side is in ``models/``: ``get_gantt_data``, ``_gantt_unavailability`` and\n"
+"``_gantt_progress_bar`` are overridden on ``hr.leave``, and ``get_gantt_data`` on\n"
+"``hr.leave.report.calendar``; ``create`` on ``hr.leave`` resolves the hours of an\n"
+"hourly full/am/pm request; ``hhg_cut_request`` and ``hhg_rejoin_request`` split a\n"
+"request and undo the split. The New button and its dialog live in\n"
+"``static/src/time_off_controller.js``; the leave view names the dashboard's\n"
+"new-time-off form view in ``form_view_id``.\n"
+"\n"
+"Reads with system rights\n"
+"========================\n"
+"\n"
+"Two values are read with the rights of the system, because the user may lack a\n"
+"right on the record behind them:\n"
+"\n"
+"- the request unit of a flexible leave, in ``resource_calendar.py``: the\n"
+"  schedule's intervals are computed for every employee in a batch, and the\n"
+"  request behind a leave may not be readable by the user who looks at it;\n"
+"- the hours per week of the schedule on the employee card, in\n"
+"  ``hr_employee_public.py``: the card reads the public record of the employee,\n"
+"  and the schedule button is for everyone, so the number comes from the\n"
+"  employee's schedule, which the public record does not hold.\n"
+"\n"
+"Nothing else is returned from them: a number, or a unit that decides an\n"
+"interval.\n"
+"\n"
+"Uninstall\n"
+"=========\n"
+"\n"
+"The uninstall hook gives the Overview menu the Community dashboard action, and\n"
+"the dashboard and management actions their Community view modes.\n"
+""
+msgstr ""
+"=================\n"
+"İzin Zaman Çizelgesi\n"
+"====================\n"
+"\n"
+"İzin uygulaması ile Gantt görünümü arasındaki köprü: çalışanların izinleri\n"
+"bir zaman çizelgesinde, çalışan başına bir satır ve talep başına bir etiketle gösterilir.\n"
+"\n"
+"Kullanıcı belgeleri: ``docs/modules/time_off_gantt.md``. Çalışan satırları\n"
+"``hr_gantt`` modülünden gelir (``docs/modules/employee_gantt.md``).\n"
+"\n"
+"Kurulum\n"
+"=======\n"
+"\n"
+"Modül, İzin, İçe Aktarma ve Çalışanlar zaman çizelgesi köprüsü yüklendiğinde\n"
+"kendiliğinden kurulur. Bir uygulama değildir ve menü, grup, erişim hakkı,\n"
+"kayıt kuralı veya ayar eklemez.\n"
+"\n"
+"Modülün ekledikleri\n"
+"===================\n"
+"\n"
+"- **İki Gantt görünümü.** İzin görünümü izin taleplerini; rapor görünümü\n"
+"  Community'nin izin raporunu gösterir. Genel Bakış menüsü, izin görünümünü\n"
+"  Sorumlular ve Yöneticiler için, rapor görünümünü ise İzin grubu olan diğer tüm\n"
+"  kullanıcılar için açar. Yönetim > İzin, izin görünümünü son görünümü olarak alır.\n"
+"- **Etiketler.** Bir Sorumlu türün kodunu ve süresini okur; diğerleri süreyi okur.\n"
+"  Bir gün veya daha kısa bir talep, aramada ne olursa olsun, Ay ve Çeyrek\n"
+"  aralıklarında yalnızca süresini gösterir.\n"
+"- **Satırlar.** Çalışanlar üzerinde bir arama, kullanıcının geçerli şirketlerindeki\n"
+"  eşleşen her çalışanı, izni olmayan biri dahil, çalışan alanı son gruplama\n"
+"  düzeyi olduğunda listeler; bu, birkaç gruplama düzeyinde de geçerlidir (örneğin\n"
+"  önce Departman sonra Çalışan), çalışan satırları üst grup değerlerini taşır.\n"
+"  Talepler üzerinde bir arama yalnızca eşleşen talepleri olan çalışanları listeler;\n"
+"  talepten kopyalanan raporun departmanı üzerindeki bir koşul çalışan yardımcısını\n"
+"  devre dışı bırakır. Raporun iş pozisyonu veya şirketi üzerindeki bir arama önce\n"
+"  geçerli çalışana eşlenir.\n"
+"- **Kullanılamayan günler.** Onaylanmış izinler, esnek çizelgeler için de, talebin\n"
+"  birimine göre (yarım gün, saat, gün) günlerini grileştirir. Katılım görünümleri\n"
+"  aynı izinleri hesaba katar ve sabit çizelgelerin beklenen saatlerinden düşer.\n"
+"- **Saat etiketi.** Sabit bir çizelge için dönemde çalışılacak saatler eksi izin;\n"
+"  esnek bir çizelge için onaylanmış iznin saatleri. Türü çalışma zamanı sayılan\n"
+"  onaylanmış izin, çalışılmış zaman sayılır: tamamen esnek bir çalışanın tek\n"
+"  çalışılmış zamanıdır (saatleri penceredeki takvim günlerine dağıtılır) ve\n"
+"  çizelgeli bir çalışan için yalnızca aynı pencerede çizelgelenen saatleri aşan\n"
+"  saatler eklenir. Böylece 40 saatlik bir haftanın çalışılmayan gününde 4 saatlik\n"
+"  bir çalışma-zamanı izni 44 saat olarak okunur.\n"
+"- **Çalışan kartı** bir izin şeridiyle: herkes için çizelge düğmesi, İzin\n"
+"  sorumluları için izin satırları ve kalem.\n"
+"- **İçe ve Dışa Aktarma**, izin görünümünün dişli menüsünde.\n"
+"\n"
+"- **İzin açılır penceresi.** Bir etikete tıklamak veya dokunmak, talebin türü,\n"
+"  tarihleri, gün sayısı, tahsis uyarısı ve açıklamasıyla bir açılır pencere açar.\n"
+"  Düğmeleri duruma ve Community'nin izin verdiğine göre değişir: Düzenle, Kaydet,\n"
+"  Onayla, Reddet, Vazgeç ve Sil. Rapor görünümünün açılır penceresi yalnızca Sil\n"
+"  sunar. Genişlet, talebin formunu açar; çift tıklama iletişim kutusunu açar.\n"
+"- **Taşıma, yeniden boyutlandırma ve kopyalama** izin görünümünde, Community'nin\n"
+"  kendi denetimleriyle ve Geri Al ile. İkinci Onay ve Onaylandı etiketleri\n"
+"  kilitlidir; Reddedildi veya İptal Edildi dışındaki bir talebin kopyası reddedilir.\n"
+"- **Bölme aracı.** Sorumlular ve Yöneticiler bir talebi bir gün sınırında\n"
+"  tıklayarak böler ve parçaları Geri Al ile yeniden birleştirir; her Onaylandı\n"
+"  parçası kendi iznini korur.\n"
+"- **Telefon.** Bir dokunma, açılır pencereyi Gantt görünümünün alt sayfası olarak\n"
+"  açar; bölme aracı yoktur.\n"
+"- **Yeni düğmesi ve iletişim kutusu.** İzin görünümünün Yeni düğmesi (düz metin,\n"
+"  birincil, ``c`` erişim tuşu, simge yok) Community panosunun Yeni İzin formunu\n"
+"  orta boy bir iletişim kutusunda açar; kendi iptal/kaydet denetimleri korunur ve\n"
+"  bir talebi iptal etmek Gantt'ı yeniden yükler. Geçerli şirkette çalışanı olmayan\n"
+"  ve bağlamda varsayılan çalışanı olmayan bir kullanıcı bunun yerine UserError\n"
+"  uyarısını alır. Rapor görünümü salt okunur kalır ve Yeni düğmesi göstermez.\n"
+"- **Etiket başlığı.** İzin ve rapor etiket başlıkları tek satırda (nowrap) ve tek\n"
+"  adım yatay boşlukla tutulur; kesilmiş bir başlık üzerine gelindiğinde okunabilsin\n"
+"  diye tam etiket görünen adını ipucu olarak taşırlar. Ertelenmiş talep uyarı\n"
+"  işareti temel çizgideki gibi kalır (kendi Bordro işaretleri Bordro ile ertelenmiş\n"
+"  kalır).\n"
+"- **Saatlik tam gün talepleri.** Tam, sabah veya öğleden sonra süresiyle\n"
+"  oluşturulan saatlik bir talep, başlangıç ve bitiş saatlerini izin oluşturulurken\n"
+"  çalışanın çizelgesinden çözer; böylece yalnızca izin çalışan grubuna sahip bir\n"
+"  çalışan da oluşturabilir; çizelge araması sistemin erişimini kullanır ve yazılan\n"
+"  değerler oluşturanın haklarını korur.\n"
+"\n"
+"Hücrelerden izin oluşturma ve çalışanlar arası saatlik çoklu oluşturma (iletişim\n"
+"kutusundaki çalışandan başka bir çalışan için süre korunur), sonraki bir sürümde\n"
+"çoklu oluşturma dilimiyle gelir: o zamana kadar boş bir hücreye tıklama, çift\n"
+"tıklama veya sürükleme hiçbir şey yapmaz ve Yeni düğmesinin çoklu seçim davranışı\n"
+"aynı dilimi bekler.\n"
+"\n"
+"Geliştiriciler için\n"
+"===================\n"
+"\n"
+"İstemci varyantları ``hr_holidays_gantt_manager_hr_leave`` (izin görünümü) ve\n"
+"``hr_holidays_report_gantt`` (rapor görünümü) şeklindedir. Oluşturucunun ``hhgInputs``\n"
+"alıcısı bir sonraki sürüm için etiket girdilerini açar ve hücre girdilerini kapatır.\n"
+"Açılır pencere ``hr_holidays_gantt.hr_leave_gantt_multi_create_view`` formu üzerine\n"
+"kurulur. Sunucu tarafı ``models/`` içindedir: ``get_gantt_data``,\n"
+"``_gantt_unavailability`` ve ``_gantt_progress_bar`` metotları ``hr.leave`` üzerinde,\n"
+"``get_gantt_data`` ise ``hr.leave.report.calendar`` üzerinde geçersiz kılınır;\n"
+"``hr.leave`` üzerindeki ``create``, saatlik tam/öğleden önce/öğleden sonra talebinin\n"
+"saatlerini çözer; ``hhg_cut_request`` ve ``hhg_rejoin_request`` bir talebi böler ve\n"
+"bölmeyi geri alır. Yeni düğmesi ve iletişim kutusu\n"
+"``static/src/time_off_controller.js`` içinde yaşar; izin görünümü panonun yeni izin\n"
+"form görünümünü ``form_view_id`` içinde adlandırır.\n"
+"\n"
+"Sistem haklarıyla okumalar\n"
+"==========================\n"
+"\n"
+"İki değer sistemin haklarıyla okunur, çünkü kullanıcının arkasındaki kayıt üzerinde\n"
+"hakkı olmayabilir:\n"
+"\n"
+"- esnek bir iznin talep birimi, ``resource_calendar.py`` içinde: çizelgenin\n"
+"  aralıkları bir toplu işte her çalışan için hesaplanır ve bir iznin arkasındaki\n"
+"  talep, ona bakan kullanıcı tarafından okunamayabilir;\n"
+"- çalışan kartındaki çizelgenin haftalık saatleri, ``hr_employee_public.py``\n"
+"  içinde: kart çalışanın herkese açık kaydını okur ve çizelge düğmesi herkes\n"
+"  içindir, bu yüzden sayı, herkese açık kaydın tutmadığı çalışanın çizelgesinden\n"
+"  gelir.\n"
+"\n"
+"Onlardan başka hiçbir şey döndürülmez: bir sayı veya bir aralığa karar veren bir\n"
+"birim.\n"
+"\n"
+"Kaldırma\n"
+"========\n"
+"\n"
+"Kaldırma kancası, Genel Bakış menüsüne Community pano eylemini, pano ve yönetim\n"
+"eylemlerine ise Community görünüm modlarını verir.\n"
+""
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/hr_leave_split.py:0
+msgid "A part was divided again: join its parts first, then this one."
+msgstr "Bir parça yeniden bölündü: önce onun parçalarını birleştirin, sonra bunu."
+
+#. module: hr_holidays_gantt
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hr_leave_gantt_multi_create_view
+msgid "Add a note if you like"
+msgstr "İsterseniz bir not ekleyin"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_popover.js:0
+msgid "Approve"
+msgstr "Onayla"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_popover.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: hr_holidays_gantt
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hr_leave_gantt_view
+msgid "Days"
+msgstr "Günler"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_popover.js:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_popover.js:0
+msgid "Discard"
+msgstr "Sil"
+
+#. module: hr_holidays_gantt
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hhg_gantt_rows__display_name
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_leave__display_name
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_leave_report_calendar__display_name
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_resource_calendar__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_holidays_gantt
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_leave__hhg_split_source_id
+msgid "Divided from"
+msgstr "Şuradan bölündü"
+
+#. module: hr_holidays_gantt
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_leave__hhg_split_record
+msgid "Divisions made"
+msgstr "Yapılan bölmeler"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_popover.js:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_cog_items.js:0
+#: code:addons/hr_holidays_gantt/static/src/time_off_popover.js:0
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_popover.xml:0
+msgid "Expand"
+msgstr "Genişlet"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_cog_items.xml:0
+msgid "Export"
+msgstr "Dışa Aktar"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_cog_items.js:0
+msgid "External ID (update only)"
+msgstr "Harici Kimlik (yalnızca güncelleme)"
+
+#. module: hr_holidays_gantt
+#: model:ir.module.module,summary:base.module_hr_holidays_gantt
+msgid "Gantt views of time off requests and of the time-off report"
+msgstr "İzin taleplerinin ve izin raporunun Gantt görünümleri"
+
+#. module: hr_holidays_gantt
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_employee_public__avatar_hours_per_week
+msgid "Hours per Week of the Card"
+msgstr "Kartın Haftalık Saatleri"
+
+#. module: hr_holidays_gantt
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hhg_gantt_rows__id
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_leave__id
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_leave_report_calendar__id
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_resource_calendar__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_holidays_gantt
+#: model:ir.model.fields,field_description:hr_holidays_gantt.field_hr_employee_public__avatar_leave_summary
+msgid "Leave Summary of the Card"
+msgstr "Kartın İzin Özeti"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_avatar_card.xml:0
+msgid "New Employee Record"
+msgstr "Yeni Çalışan Kaydı"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_controller.js:0
+msgid "New Time Off"
+msgstr "Yeni İzin"
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/hr_leave_split.py:0
+msgid "No division of this request is recorded for these parts."
+msgstr "Bu parçalar için bu talebin hiçbir bölümü kayıtlı değil."
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/hr_leave_split.py:0
+msgid "Only a Time Off officer may divide a request or join it again."
+msgstr "Yalnızca bir İzin sorumlusu bir talebi bölebilir veya yeniden birleştirebilir."
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/hr_leave_split.py:0
+msgid "Only the parts cut from this request can be removed."
+msgstr "Yalnızca bu talepten kesilen parçalar kaldırılabilir."
+
+#. module: hr_holidays_gantt
+#: model:ir.actions.server,name:hr_holidays_gantt.action_hr_holidays_overview
+msgid "Overview"
+msgstr "Genel Bakış"
+
+#. module: hr_holidays_gantt
+#: model:ir.model,name:hr_holidays_gantt.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Herkese Açık Personel"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_popover.js:0
+msgid "Refuse"
+msgstr "Reddet"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_cog_items.js:0
+msgid "Request End Date"
+msgstr "Talep Bitiş Tarihi"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_cog_items.js:0
+msgid "Request Start Date"
+msgstr "Talep Başlama Tarihi"
+
+#. module: hr_holidays_gantt
+#: model:ir.model,name:hr_holidays_gantt.model_resource_calendar
+msgid "Resource Working Time"
+msgstr "Kaynak Çalışma Süresi"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_popover.js:0
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/gantt_rows.py:0
+msgid "The data call needs the period it is made for."
+msgstr "Veri çağrısı, hangi dönem için yapıldığını belirten dönemi gerektirir."
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/hr_leave_split.py:0
+msgid "The day to divide at is not a date."
+msgstr "Bölme günü bir tarih değil."
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/hr_leave_split.py:0
+msgid "The day to divide at must be given as YYYY-MM-DD."
+msgstr "Bölme günü YYYY-MM-DD biçiminde verilmelidir."
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/hr_leave_split.py:0
+msgid "The end given is not the one this request had before it was divided."
+msgstr "Verilen bitiş, bu talebin bölünmeden önce sahip olduğu bitiş değil."
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/hr_leave_split.py:0
+msgid "The former end day is not a date."
+msgstr "Önceki bitiş günü bir tarih değil."
+
+#. module: hr_holidays_gantt
+#. odoo-python
+#: code:addons/hr_holidays_gantt/models/hr_leave_split.py:0
+msgid "The former end day must be given as YYYY-MM-DD."
+msgstr "Önceki bitiş günü YYYY-MM-DD biçiminde verilmelidir."
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_editor.js:0
+msgid "The two parts are one request again."
+msgstr "İki parça yeniden tek bir talep oldu."
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_controller.js:0
+msgid "This operation is not allowed as you are not linked to an employee in the current company."
+msgstr "Geçerli şirkette bir çalışana bağlı olmadığınız için bu işleme izin verilmiyor."
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_editor.js:0
+msgid "This split could not be undone."
+msgstr "Bu bölme geri alınamadı."
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_avatar_card.js:0
+#: model:ir.actions.act_window,name:hr_holidays_gantt.action_hr_payroll_time_off_gantt
+#: model:ir.model,name:hr_holidays_gantt.model_hr_leave
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hhg_report_gantt_view
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hr_leave_gantt_multi_create_view
+#: model_terms:ir.ui.view,arch_db:hr_holidays_gantt.hr_leave_gantt_view_payroll
+msgid "Time Off"
+msgstr "İzin"
+
+#. module: hr_holidays_gantt
+#: model:ir.model,name:hr_holidays_gantt.model_hr_leave_report_calendar
+msgid "Time Off Calendar"
+msgstr "İzin Takvimi"
+
+#. module: hr_holidays_gantt
+#: model:ir.model,name:hr_holidays_gantt.model_hhg_gantt_rows
+msgid "Time Off Gantt Rows"
+msgstr "İzin Gantt Satırları"
+
+#. module: hr_holidays_gantt
+#: model:ir.module.module,shortdesc:base.module_hr_holidays_gantt
+msgid "Time Off Timeline"
+msgstr "İzin Zaman Çizelgesi"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_cog_items.js:0
+msgid "Time Type/External ID"
+msgstr "İzin Türü/Harici Kimlik"
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_editor.js:0
+msgid "Time off split in two."
+msgstr "İzin ikiye bölündü."
+
+#. module: hr_holidays_gantt
+#. odoo-javascript
+#: code:addons/hr_holidays_gantt/static/src/time_off_controller.js:0
+msgid "UserError"
+msgstr "UserError"
