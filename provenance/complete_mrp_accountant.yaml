@@ -1,0 +1,36 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_mrp_accountant
+track: original
+design_doc: docs/modules/accounting/mrp_accountant.md
+public_sources:
+- 'Owner R2 requirement: 050a complete_mrp_accountant settings bridge — expose CE Manufacturing WIP accounts on res.config.settings, add Inventory Valuation/locations shortcut, and open the existing CE WIP wizard (original Complete feature; not EE parity)'
+- 'Odoo 20 Community public source: stock_account res.company account_production_wip_account_id / account_production_wip_overhead_account_id; mrp_account wizard mrp.account.wip.accounting and action_wip_accounting; stock action_prod_inv_location_form and stock.location search filters inventory/prod_inv_location; product.product_category_action_form and product.category valuation fields'
+implementer_sessions:
+- f2949f57-27bd-46c6-a0e1-583aad41306e
+overlap:
+  ratio: 0.0184
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_mrp_accountant/models/res_config_settings.py
+    line: 23
+    reason: required CE res.company field name exposed as a related settings field (name fixed by CE stock_account)
+  - file: addons/complete_mrp_accountant/models/res_config_settings.py
+    line: 32
+    reason: required CE res.company field name exposed as a related settings field (name fixed by CE stock_account)
+  - file: addons/complete_mrp_accountant/models/res_config_settings.py
+    line: 39
+    reason: required public action method name action_stock_open_valued_locations (050a requirement)
+  - file: addons/complete_mrp_accountant/tests/test_mrp_accountant.py
+    line: 130
+    reason: generic unittest assertEqual(len(...), 1) boilerplate
+  - file: addons/complete_mrp_accountant/views/res_config_settings_views.xml
+    line: 7
+    reason: standard Odoo XML field inherit_id element for mrp.res_config_settings_view_form
+dates:
+  implemented: '2026-12-29'
+  verified: '2026-12-29'
+approvals:
+- 'owner: R2 program and 050a complete_mrp_accountant settings bridge scope approved (2026-12-29)'
+- 'odoo_tests: complete_mrp_accountant suite 11/11 on Odoo 20 Community (2026-12-29)'
+- 'supervisor: overlap provenance_check on EE 20261223/CE 20261223 = 5/272 lines, ratio 0.0184, longest_run 1 (PASS); make test MODULES=complete_mrp_accountant,mrp_account,mrp_account_enterprise,stock_account = 0 failed, 0 errors of 336 tests (complete_mrp_accountant 15, mrp_account 69, mrp_account_enterprise 9, stock_account 281, web 6); make gate 781 passed; ruff clean (2026-12-29)'
