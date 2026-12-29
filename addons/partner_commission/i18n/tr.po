@@ -1,0 +1,557 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* partner_commission
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: partner_commission
+#: model:ir.module.module,description:base.module_partner_commission
+msgid ""
+"# Reseller Commissions (`partner_commission`)\n"
+"\n"
+"Reseller commission plans, partner grades, sale and purchase commission\n"
+"tracking. Depends on `purchase`, `partnership`, `sale_subscription` and\n"
+"`website_crm_partner_assign`.\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Commission Plans (`commission.plan`) and ordered Commission Rules\n"
+"  (`commission.rule`) with product category, optional product, optional sale\n"
+"  order template, optional pricelist, rate, capped flag and maximum\n"
+"  commission. Plans open from CRM -> Commission Plans.\n"
+"- Partner Grade extension with a Default Commission Plan selector, and a\n"
+"  partner-level Commission Plan selector in the Partner Assignment tab.\n"
+"- CRM lead, sale order, sale order line, account move, account move line and\n"
+"  purchase order commission tracking, including credit-note reversal and\n"
+"  capped commission handling.\n"
+"- Sale, subscription, order-log and commission report models, a commission\n"
+"  plan data product, access groups and views for plans, grades, partners,\n"
+"  orders, reports and settings.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`purchase`, `partnership`, `sale_subscription`, `website_crm_partner_assign`.\n"
+"The five OCA `*_commission*_oca` modules in this repository are used as\n"
+"reference implementations only and are not modified or replaced.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Commission Plans](../../docs/assets/partner_commission/commission_plans.png)\n"
+"- [Commission Plan Form](../../docs/assets/partner_commission/commission_plan_form.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 036-wave-d8-hr-referral-reports from the\n"
+"slice specification (`complete-specs/slices/036-wave-d8-hr-referral-reports`).\n"
+msgstr ""
+"# Bayi Komisyonları (`partner_commission`)\n"
+"\n"
+"Bayi komisyon planları, cari sınıfları, satış ve satınalma komisyonu\n"
+"takibi. `purchase`, `partnership`, `sale_subscription` ve\n"
+"`website_crm_partner_assign` modüllerine bağımlıdır.\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Ürün kategorisi, isteğe bağlı ürün, isteğe bağlı satış siparişi şablonu,\n"
+"  isteğe bağlı fiyat listesi, oran, üst sınır bayrağı ve azami komisyon içeren\n"
+"  Komisyon Planları (`commission.plan`) ve sıralı Komisyon Kuralları\n"
+"  (`commission.rule`). Planlar CRM -> Komisyon Planları menüsünden açılır.\n"
+"- Varsayılan Komisyon Planı seçici ile Cari Sınıfı uzantısı ve Cari Atama\n"
+"  sekmesinde cari düzeyinde Komisyon Planı seçici.\n"
+"- CRM adayı, satış siparişi, satış sipariş satırı, muhasebe hareketi, muhasebe\n"
+"  hareket satırı ve satınalma siparişi komisyon takibi; iade faturası geri alımı\n"
+"  ve üst sınırlı komisyon işleme dahil.\n"
+"- Satış, abonelik, sipariş günlüğü ve komisyon rapor modelleri, bir komisyon\n"
+"  planı veri ürünü, erişim grupları ve planlar, sınıflar, cariler, siparişler,\n"
+"  raporlar ve ayarlar için görünümler.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`purchase`, `partnership`, `sale_subscription`, `website_crm_partner_assign`.\n"
+"Bu depodaki beş OCA `*_commission*_oca` modülü yalnızca referans uygulama\n"
+"olarak kullanılır; değiştirilmez veya yerine konmaz.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Komisyon Planları](../../docs/assets/partner_commission/commission_plans.png)\n"
+"- [Komisyon Planı Formu](../../docs/assets/partner_commission/commission_plan_form.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"036-wave-d8-hr-referral-reports dilimi için dilim belirtiminden\n"
+"(`complete-specs/slices/036-wave-d8-hr-referral-reports`) temiz oda uygulaması.\n"
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/account_move.py:0
+msgid "%s: base %s, rate %s%%"
+msgstr "%s: taban %s, oran %s%%"
+
+#. module: partner_commission
+#: model:ir.model.constraint,message:partner_commission.constraint_commission_rule_check_rate
+msgid "A commission rate must stay within the 0 to 100 range."
+msgstr "Komisyon oranı 0 ile 100 aralığında olmalıdır."
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: partner_commission
+#: model_terms:ir.ui.view,arch_db:partner_commission.commission_plan_search_view
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_res_company__commission_automatic_po_frequency
+#: model:ir.model.fields,field_description:partner_commission.field_res_config_settings__commission_automatic_po_frequency
+#: model_terms:ir.ui.view,arch_db:partner_commission.res_config_settings_view_form
+msgid "Automatic PO frequency"
+msgstr "Otomatik Satınalma Siparişi Sıklığı"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__is_capped
+msgid "Capped"
+msgstr "Üst Sınırlı"
+
+#. module: partner_commission
+#: model_terms:ir.ui.view,arch_db:partner_commission.res_config_settings_view_form
+msgid "Choose how often draft reseller commission POs are confirmed automatically."
+msgstr "Taslak bayi komisyonu satınalma siparişlerinin ne sıklıkla otomatik olarak onaylanacağını seçin."
+
+#. module: partner_commission
+#: model:ir.model.fields.selection,name:partner_commission.selection__purchase_order__purchase_type__commission
+#: model:product.template,name:partner_commission.product_commission_product_template
+msgid "Commission"
+msgstr "Komisyon"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_commission_plan
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__plan_id
+#: model:ir.model.fields,field_description:partner_commission.field_fsm_location__commission_plan_id
+#: model:ir.model.fields,field_description:partner_commission.field_fsm_person__commission_plan_id
+#: model:ir.model.fields,field_description:partner_commission.field_res_partner__commission_plan_id
+#: model:ir.model.fields,field_description:partner_commission.field_res_users__commission_plan_id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order__commission_plan_id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order_log_report__commission_plan_id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_report__commission_plan_id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_subscription_report__commission_plan_id
+#: model_terms:ir.ui.view,arch_db:partner_commission.commission_plan_form_view
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_order_log_search
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_order_view_search_inherit_partner_commission
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_report_search
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_subscription_report_search
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_subscription_view_search_inherit_partner_commission
+msgid "Commission Plan"
+msgstr "Komisyon Planı"
+
+#. module: partner_commission
+#: model:ir.actions.act_window,name:partner_commission.action_commission_plans
+#: model:ir.ui.menu,name:partner_commission.menu_commission_plans
+#: model_terms:ir.ui.view,arch_db:partner_commission.commission_plan_search_view
+#: model_terms:ir.ui.view,arch_db:partner_commission.commission_plan_tree_view
+msgid "Commission Plans"
+msgstr "Komisyon Planları"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_account_bank_statement_line__commission_po_line_id
+#: model:ir.model.fields,field_description:partner_commission.field_account_move__commission_po_line_id
+msgid "Commission Purchase Order Line"
+msgstr "Komisyon Satınalma Sipariş Satırı"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_commission_rule
+msgid "Commission Rule"
+msgstr "Komisyon Kuralı"
+
+#. module: partner_commission
+#: model_terms:ir.ui.view,arch_db:partner_commission.commission_plan_form_view
+#: model_terms:ir.ui.view,arch_db:partner_commission.commission_rule_tree_view
+msgid "Commission Rules"
+msgstr "Komisyon Kuralları"
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/account_move.py:0
+msgid "Commission line added for invoice %s: %s %s."
+msgstr "%s faturası için komisyon satırı eklendi: %s %s."
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/account_move.py:0
+msgid "Commission reversal for credit note %s (reverses invoice %s)"
+msgstr "%s iade faturası için komisyon iptali (%s faturasını geri alır)"
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/account_move.py:0
+msgid "Commission reversed for credit note %s: %s %s."
+msgstr "%s iade faturası için komisyon geri alındı: %s %s."
+
+#. module: partner_commission
+#: model:res.groups.privilege,name:partner_commission.res_groups_privilege_commissions
+msgid "Commissions"
+msgstr "Komisyonlar"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_res_company
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__company_id
+#: model_terms:ir.ui.view,arch_db:partner_commission.commission_plan_search_view
+msgid "Company"
+msgstr "Firma"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: partner_commission
+#: model:ir.model,website_form_label:partner_commission.model_crm_lead
+msgid "Create an Opportunity"
+msgstr "Fırsat Oluştur"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__create_uid
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__create_date
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_res_partner_grade__default_commission_plan_id
+msgid "Default Commission Plan"
+msgstr "Varsayılan Komisyon Planı"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_account_move__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_res_company__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_res_partner__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_res_partner_grade__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order_log_report__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_sale_report__display_name
+#: model:ir.model.fields,field_description:partner_commission.field_sale_subscription_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: partner_commission
+#: model:ir.model.constraint,message:partner_commission.constraint_commission_rule_check_combination_unique_index
+msgid "Each plan accepts only one rule for a given category, product, template, and pricelist combination."
+msgstr "Her plan, belirli bir kategori, ürün, şablon ve fiyat listesi birleşimi için yalnızca bir kural kabul eder."
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order__commission_plan_frozen
+msgid "Freeze Plan"
+msgstr "Planı Dondur"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_account_move__id
+#: model:ir.model.fields,field_description:partner_commission.field_account_move_line__id
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__id
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__id
+#: model:ir.model.fields,field_description:partner_commission.field_crm_lead__id
+#: model:ir.model.fields,field_description:partner_commission.field_purchase_order__id
+#: model:ir.model.fields,field_description:partner_commission.field_res_company__id
+#: model:ir.model.fields,field_description:partner_commission.field_res_config_settings__id
+#: model:ir.model.fields,field_description:partner_commission.field_res_partner__id
+#: model:ir.model.fields,field_description:partner_commission.field_res_partner_grade__id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order__id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order_line__id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order_log_report__id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_report__id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_subscription_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/account_move.py:0
+msgid "Invoice %s - %s - untaxed %s %s"
+msgstr "Fatura %s - %s - vergisiz %s %s"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__write_uid
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__write_date
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_crm_lead
+msgid "Lead"
+msgstr "Aday"
+
+#. module: partner_commission
+#: model:ir.model.fields.selection,name:partner_commission.selection__res_company__commission_automatic_po_frequency__manually
+msgid "Manually"
+msgstr "Manuel Olarak"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__max_commission
+msgid "Max Commission"
+msgstr "Azami Komisyon"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_res_company__commission_po_minimum
+#: model:ir.model.fields,field_description:partner_commission.field_res_config_settings__commission_po_minimum
+#: model_terms:ir.ui.view,arch_db:partner_commission.res_config_settings_view_form
+msgid "Minimum PO amount total"
+msgstr "Asgari Satınalma Siparişi Tutarı Toplamı"
+
+#. module: partner_commission
+#: model:ir.model.fields.selection,name:partner_commission.selection__res_company__commission_automatic_po_frequency__monthly
+msgid "Monthly"
+msgstr "Aylık"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: partner_commission
+#: model:res.groups.privilege,placeholder:partner_commission.res_groups_privilege_commissions
+msgid "No"
+msgstr "Hayır"
+
+#. module: partner_commission
+#: model:res.groups,name:partner_commission.group_commission_manager
+msgid "Partner Commissions: All Documents"
+msgstr "Cari Komisyonları: Tüm Belgeler"
+
+#. module: partner_commission
+#: model:ir.actions.server,name:partner_commission.cron_confirm_purchase_orders_ir_actions_server
+msgid "Partner Commissions: Confirm Due Purchase Orders"
+msgstr "Cari Komisyonları: Vadesi Gelen Satınalma Siparişlerini Onayla"
+
+#. module: partner_commission
+#: model:res.groups,name:partner_commission.group_commission_user
+msgid "Partner Commissions: Own Documents Only"
+msgstr "Cari Komisyonları: Yalnızca Kendi Belgeleri"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_res_partner_grade
+msgid "Partner Grade"
+msgstr "Cari Sınıfı"
+
+#. module: partner_commission
+#: model_terms:ir.ui.view,arch_db:partner_commission.res_config_settings_view_form
+msgid "Partners Commissions"
+msgstr "Cari Komisyonları"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__pricelist_id
+msgid "Pricelist"
+msgstr "Fiyat Listesi"
+
+#. module: partner_commission
+#: model:ir.model.fields.selection,name:partner_commission.selection__purchase_order__purchase_type__procurement
+msgid "Procurement"
+msgstr "Tedarik"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__product_id
+msgid "Product"
+msgstr "Ürün"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__category_id
+msgid "Product Category"
+msgstr "Ürün Kategorisi"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__product_id
+msgid "Purchase Default Product"
+msgstr "Varsayılan Satınalma Ürünü"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_purchase_order
+msgid "Purchase Order"
+msgstr "Satınalma Siparişi"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_purchase_order__purchase_type
+msgid "Purchase Type"
+msgstr "Satınalma Türü"
+
+#. module: partner_commission
+#: model:ir.model.fields.selection,name:partner_commission.selection__res_company__commission_automatic_po_frequency__quarterly
+msgid "Quarterly"
+msgstr "Üç Aylık"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__rate
+msgid "Rate"
+msgstr "Oran"
+
+#. module: partner_commission
+#: model:res.groups,comment:partner_commission.group_commission_user
+msgid "Read access to commission plans and rules, and to commission purchase orders where the user is the salesperson or a follower."
+msgstr "Komisyon planları ve kurallarına ve kullanıcının satış temsilcisi veya takipçisi olduğu komisyon satınalma siparişlerine okuma erişimi."
+
+#. module: partner_commission
+#: model:res.groups,comment:partner_commission.group_commission_manager
+msgid "Read access to every commission purchase order in the allowed companies."
+msgstr "İzin verilen firmalardaki tüm komisyon satınalma siparişlerine okuma erişimi."
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_account_bank_statement_line__referrer_id
+#: model:ir.model.fields,field_description:partner_commission.field_account_move__referrer_id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order__referrer_id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order_log_report__referrer_id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_report__referrer_id
+#: model:ir.model.fields,field_description:partner_commission.field_sale_subscription_report__referrer_id
+#: model_terms:ir.ui.view,arch_db:partner_commission.account_move_view_search_inherit_partner_commission
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_order_log_search
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_order_view_search_inherit_partner_commission
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_report_search
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_subscription_report_search
+#: model_terms:ir.ui.view,arch_db:partner_commission.sale_subscription_view_search_inherit_partner_commission
+msgid "Referrer"
+msgstr "Yönlendiren"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_sale_order__commission
+msgid "Referrer Commission"
+msgstr "Yönlendiren Komisyonu"
+
+#. module: partner_commission
+#: model:ir.module.module,summary:base.module_partner_commission
+msgid "Reseller commission plans, referrer attribution, automatic POs, and reports."
+msgstr "Bayi komisyon planları, yönlendiren atfı, otomatik satınalma siparişleri ve raporlar."
+
+#. module: partner_commission
+#: model:ir.module.module,shortdesc:base.module_partner_commission
+msgid "Resellers Commissions For Subscription"
+msgstr "Abonelik İçin Bayi Komisyonları"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_plan__commission_rule_ids
+#: model_terms:ir.ui.view,arch_db:partner_commission.commission_plan_form_view
+msgid "Rules"
+msgstr "Kurallar"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__template_id
+msgid "Sale Order Template"
+msgstr "Satış Siparişi Şablonu"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_sale_report
+msgid "Sales Analysis Report"
+msgstr "Satış Analizi Raporu"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_sale_order
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Sipariş Satırı"
+
+#. module: partner_commission
+#: model:ir.model.fields,field_description:partner_commission.field_commission_rule__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: partner_commission
+#: model_terms:ir.ui.view,arch_db:partner_commission.res_config_settings_view_form
+msgid "Smallest commission purchase order total the scheduler may confirm."
+msgstr "Zamanlayıcının onaylayabileceği en küçük komisyon satınalma siparişi toplamı."
+
+#. module: partner_commission
+#: model:ir.actions.act_window,name:partner_commission.action_view_customer_invoices
+#: model:ir.model.fields,field_description:partner_commission.field_purchase_order__invoice_commission_count
+#: model_terms:ir.ui.view,arch_db:partner_commission.purchase_order_form_inherit_partner_commission
+msgid "Source Invoices"
+msgstr "Kaynak Faturalar"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_sale_order_log_report
+msgid "Subscription MRR Log Analysis"
+msgstr "Abonelik MRR Günlük Analizi"
+
+#. module: partner_commission
+#: model:ir.model,name:partner_commission.model_sale_subscription_report
+msgid "Subscriptions Analysis Report"
+msgstr "Abonelik Analizi Raporu"
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/commission_plan.py:0
+msgid "The selected product belongs to a different product category than the rule."
+msgstr "Seçilen ürün, kuraldan farklı bir ürün kategorisine aittir."
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/account_move.py:0
+msgid "This credit note was reset to draft while draft commission purchase order(s) %s exist for %s. Review them for duplicate refund lines."
+msgstr "Bu iade faturası taslağa sıfırlandı, ancak %s için %s taslak komisyon satınalma siparişi/siparişleri mevcut. Yinelenen iade satırları için bunları inceleyin."
+
+#. module: partner_commission
+#: model:ir.model.fields.selection,name:partner_commission.selection__res_company__commission_automatic_po_frequency__weekly
+msgid "Weekly"
+msgstr "Haftalık"
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/account_move.py:0
+msgid "deferred %s to %s (%s months)"
+msgstr "%s tarihinden %s tarihine ertelendi (%s ay)"
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/account_move.py:0
+msgid "order %s"
+msgstr "sipariş %s"
+
+#. module: partner_commission
+#. odoo-python
+#: code:addons/partner_commission/models/account_move.py:0
+msgid "subscription %s to %s"
+msgstr "abonelik %s ile %s arası"
