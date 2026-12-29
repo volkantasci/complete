@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from __future__ import annotations
 
+import calendar
 import logging
 from datetime import datetime, time, timedelta
 from uuid import uuid4
@@ -472,7 +473,7 @@ class MarketingCampaign(models.Model):
 
     @api.onchange("enroll_type")
     def _onchange_enroll_type_reset_reenroll(self) -> None:
-        if self.enroll_type in ("domain", "on_demand"):
+        if self.enroll_type == "domain":
             self.enroll_multiple = False
 
     # ------------------------------------------------------------------
@@ -845,6 +846,7 @@ class MarketingCampaign(models.Model):
         *,
         is_test: bool = False,
         anniversary_dt: datetime | None = None,
+        manual: bool = False,
     ):
         """Enroll target record IDs applying deduplication and re-enrollment rules."""
         self.ensure_one()
@@ -857,11 +859,21 @@ class MarketingCampaign(models.Model):
             return self.env["marketing.participant"]
 
         if not is_test:
-            existing_parts = self.env["marketing.participant"].sudo().search([
+            manual_re_enroll = bool(
+                manual and self.enroll_multiple and self.enroll_type != "domain"
+            )
+            existing_dom = [
                 ("campaign_id", "=", self.id),
                 ("is_test", "=", False),
-            ])
-            if not self.enroll_multiple:
+            ]
+            if manual:
+                if not manual_re_enroll:
+                    existing_dom.append(("state", "in", ("running", "completed", "rejected")))
+                else:
+                    existing_dom.append(("state", "=", "running"))
+            existing_parts = self.env["marketing.participant"].sudo().search(existing_dom)
+            block_ids = (not manual_re_enroll) if manual else (not self.enroll_multiple)
+            if block_ids:
                 seen_ids = set(existing_parts.mapped("res_id"))
                 valid_records = valid_records.filtered(lambda r: r.id not in seen_ids)
                 if self.enroll_unique_field_id and valid_records:
@@ -885,11 +897,16 @@ class MarketingCampaign(models.Model):
                             seen_vals.add(cval)
                         filtered |= cand
                     valid_records = filtered
+            elif manual:
+                seen_ids = set(existing_parts.mapped("res_id"))
+                valid_records = valid_records.filtered(lambda r: r.id not in seen_ids)
             elif anniversary_dt is not None:
-                year_now = anniversary_dt.year
+                year_start = datetime(anniversary_dt.year, 1, 1)
+                next_year_start = datetime(anniversary_dt.year + 1, 1, 1)
                 already_this_year = set(
                     existing_parts.filtered(
-                        lambda p: p.anniversary_dt and p.anniversary_dt.year == year_now
+                        lambda p: p.anniversary_dt
+                        and year_start <= p.anniversary_dt < next_year_start
                     ).mapped("res_id")
                 )
                 valid_records = valid_records.filtered(lambda r: r.id not in already_this_year)
@@ -911,7 +928,40 @@ class MarketingCampaign(models.Model):
         self._create_initial_traces(created)
         return created
 
-    def _compute_matching_record_ids(self, now: datetime, limit: int | None = None) -> list[int]:
+    def _enroll_reference_datetime(self, now: datetime) -> datetime:
+        """Return the date reference for Date/Anniversary enrollment.
+
+        The delay before enrollment is added to now; the delay after enrollment is
+        subtracted from now (the baseline offset table).
+        """
+        reverse = self.enroll_date_delay_order != "before"
+        return plan_schedule_datetime(
+            now,
+            self.enroll_date_delay_number or 0,
+            self.enroll_date_delay_type or "hours",
+            reverse=reverse,
+        )
+
+    @staticmethod
+    def _anniversary_day_month_matches(rec_date, ref_date) -> bool:
+        """Match the record month/day against the reference month/day.
+
+        A 29 February record matches a 1 March reference in a non-leap year; in a leap
+        year only the 29 February reference matches it.
+        """
+        if not rec_date:
+            return False
+        if (rec_date.month, rec_date.day) == (ref_date.month, ref_date.day):
+            return True
+        return (
+            (rec_date.month, rec_date.day) == (2, 29)
+            and (ref_date.month, ref_date.day) == (3, 1)
+            and not calendar.isleap(ref_date.year)
+        )
+
+    def _compute_matching_record_ids(
+        self, now: datetime, limit: int | None = None, ref_dt: datetime | None = None
+    ) -> list[int]:
         """Evaluate enrollment criteria for Filter, Date, or Anniversary campaigns."""
         self.ensure_one()
         target_model = self.env[self.model_name].sudo()
@@ -923,13 +973,7 @@ class MarketingCampaign(models.Model):
         if self.enroll_type in ("date", "anniversary") and self.enroll_date_field_id:
             fname = self.enroll_date_field_id.name
             ftype = self.enroll_date_field_id.ttype
-            reverse = self.enroll_date_delay_order != "before"
-            ref_dt = plan_schedule_datetime(
-                now,
-                self.enroll_date_delay_number or 0,
-                self.enroll_date_delay_type or "hours",
-                reverse=reverse,
-            )
+            ref_dt = ref_dt or self._enroll_reference_datetime(now)
             ref_date = ref_dt.date()
 
             if self.enroll_type == "date":
@@ -941,13 +985,13 @@ class MarketingCampaign(models.Model):
                     dom = [*base_dom, (fname, "=", ref_date)]
                 return target_model.search(dom, limit=limit).ids
 
-            # Anniversary: match month & day across stored dates
+            # Anniversary: match the record month/day against the reference month/day
             candidates = target_model.search([*base_dom, (fname, "!=", False)])
             matched: list[int] = []
             for rec in candidates:
                 val = rec[fname]
                 rec_date = val.date() if isinstance(val, datetime) else val
-                if rec_date and (rec_date.month, rec_date.day) == (ref_date.month, ref_date.day):
+                if self._anniversary_day_month_matches(rec_date, ref_date):
                     matched.append(rec.id)
                     if limit and len(matched) >= limit:
                         break
@@ -999,8 +1043,12 @@ class MarketingCampaign(models.Model):
                         rejected_parts.action_set_rejected()
 
             # 2. Enroll newly matching candidates
-            matching_ids = camp._compute_matching_record_ids(now, limit=limit)
-            ann_dt = now if camp.enroll_type == "anniversary" else None
+            ann_dt = (
+                camp._enroll_reference_datetime(now)
+                if camp.enroll_type == "anniversary"
+                else None
+            )
+            matching_ids = camp._compute_matching_record_ids(now, limit=limit, ref_dt=ann_dt)
             created = camp._enroll_record_ids(matching_ids, anniversary_dt=ann_dt)
             enrolled_total += len(created)
             camp.write({"last_sync_date": now, "cron_enroll_failure_dt": False})
@@ -1014,7 +1062,8 @@ class MarketingCampaign(models.Model):
         total = 0
         for camp in self:
             total += camp.marketing_activity_ids.execute(batch_size=batch_size)
-            camp.write({"cron_activities_failure_dt": False})
+            if camp.cron_activities_failure_dt:
+                camp.write({"cron_activities_failure_dt": False})
         return total
 
     def execute_activities(self, batch_size: int | None = None) -> int:
@@ -1148,7 +1197,7 @@ class MarketingCampaign(models.Model):
             )
         else:
             eligible_ids = list(record_ids)
-        created = self._enroll_record_ids(eligible_ids)
+        created = self._enroll_record_ids(eligible_ids, manual=True)
         return {
             "enrolled_count": len(created),
             "participant_ids": created.ids,
@@ -1161,27 +1210,43 @@ class MarketingCampaign(models.Model):
 
     @api.model
     def _cron_synchronize_participants(self, batch_size: int | None = None) -> int:
-        cutoff = fields.Datetime.now() - timedelta(hours=1)
-        campaigns = self.search([
-            ("active", "=", True),
-            ("state", "=", "running"),
-            ("enroll_type", "in", ("domain", "date", "anniversary")),
-            ("marketing_activity_ids", "!=", False),
-            "|",
-            ("cron_enroll_failure_dt", "=", False),
-            ("cron_enroll_failure_dt", "<=", cutoff),
-        ])
+        now = fields.Datetime.now()
+        cutoff = now - timedelta(hours=1)
+        delay_hours = max(
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_int("marketing_automation.cron_sync_delay_hours", default=6),
+            0,
+        )
+        write_cutoff = now - timedelta(hours=delay_hours)
+        campaigns = self.search(
+            [
+                ("active", "=", True),
+                ("state", "=", "running"),
+                ("enroll_type", "in", ("domain", "date", "anniversary")),
+                ("marketing_activity_ids", "!=", False),
+                "|",
+                ("cron_enroll_failure_dt", "=", False),
+                ("cron_enroll_failure_dt", "<=", cutoff),
+                "|",
+                ("last_sync_date", "=", False),
+                ("write_date", "<=", write_cutoff),
+            ],
+            order="write_date asc, id asc",
+        )
         auto_commit = not modules.module.current_test
         total = 0
         for camp in campaigns:
             try:
+                camp.write({"cron_enroll_failure_dt": fields.Datetime.now()})
+                if auto_commit:
+                    self.env.cr.commit()
                 with self.env.cr.savepoint():
                     total += camp.action_synchronize_participants(batch_size=batch_size)
                 if auto_commit:
                     self.env.cr.commit()
             except Exception as exc:  # noqa: BLE001
                 _logger.exception("Participant sync failed for campaign %s", camp.id)
-                camp.write({"cron_enroll_failure_dt": fields.Datetime.now()})
                 camp.message_post(
                     body=self.env._("Participant synchronization failed: %(err)s", err=str(exc))
                 )
@@ -1517,6 +1582,7 @@ class MarketingCampaign(models.Model):
                     "is_modal": True,
                     "default_model_id": self.model_id.id,
                     "mkauto_activity_id": act.id,
+                    "canExpand": False,
                 },
             }
 
@@ -1537,10 +1603,9 @@ class MarketingCampaign(models.Model):
         ctx = {
             "default_campaign_id": self.id,
             "mkauto_step_type": resolved,
+            "canExpand": False,
             **(extra_context or {}),
         }
-        if resolved in ("delay", "log_note", "subscribe_to_list", "action"):
-            ctx.setdefault("dialog_size", "medium")
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Create Step"),

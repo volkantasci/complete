@@ -5,6 +5,23 @@ Odoo 20 Community, built on top of `mass_mailing` and `resource`.
 
 ## Capabilities
 
+- **Re-enrollment & Synchronization:** A completed or rejected participant blocks manual
+  enrollment unless the campaign allows re-enrollment and is not a Filter campaign
+  (Filter campaigns ignore the re-enroll flag); a running participant is never duplicated.
+  The participant-sync cron selects never-synchronized campaigns and campaigns written
+  more than `marketing_automation.cron_sync_delay_hours` hours ago (default 6), processes
+  the oldest-written first, writes the failure timestamp before syncing and clears it on
+  success. The activities cron writes the execution-failure timestamp back only when it
+  was set.
+- **Anniversary Matching:** Anniversary campaigns match the record month/day against the
+  delay-shifted reference date (29 February matches 1 March in non-leap years and only
+  29 February in leap years), and the existing-participant year filter uses the
+  anniversary year as a UTC range stored on the participant.
+- **Step Dialogs:** Create Step opens with the expand-to-full-screen toggle disabled; the
+  activity step forms open at medium dialog size from their own form arch (delay, log
+  note, server action, subscribe, trigger) and the Update server-action form opens at
+  large size with the flexible update-path field.
+
 - **Horizontal Flow Editor:** Pan-and-zoom dotted-grid canvas with draggable
   nodes, cubic Bezier SVG connectors, circular `+` edge insertion buttons,
   three-category step palette (**Communicate**, **Flow Rules**, **Actions**),

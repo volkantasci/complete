@@ -13,9 +13,12 @@ import {
     useProps,
     useSubEnv,
 } from "@odoo/owl";
+import "@mail/core/web/action_dialog_patch";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
+import { patch } from "@web/core/utils/patch";
 import { useService } from "@web/core/utils/hooks";
+import { ActionDialog } from "@web/webclient/actions/action_dialog";
 import { FormController } from "@web/views/form/form_controller";
 import { formView } from "@web/views/form/form_view";
 import {
@@ -29,6 +32,17 @@ import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 import { AddStepMenu } from "./add_step_popover";
 import { CampaignTemplateDialog } from "./campaign_template_dialog";
 import { buildFlowGraph, computeGraphBounds, X_STEP } from "./flow_layout";
+
+// The campaign flow opens its step dialogs with the expand-to-full-screen flag disabled.
+patch(ActionDialog.prototype, {
+    get canExpand() {
+        const actionProps = this.actionProps.actionProps || {};
+        if (actionProps.context?.canExpand === false) {
+            return false;
+        }
+        return super.canExpand;
+    },
+});
 
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 4.0;

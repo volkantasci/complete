@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 from odoo import _, fields, http
 from odoo.exceptions import UserError
 from odoo.http import Response, request
+from odoo.http.session import logout
 from odoo.tools import consteq
 from reportlab.graphics import renderSVG
 from reportlab.graphics.barcode.qr import QrCodeWidget
@@ -104,7 +105,7 @@ class FrontdeskKioskController(http.Controller):
     def kiosk_desktop_page(self, frontdesk_id, token, lang=None, **kwargs):
         station = self._get_station_by_permanent_token(frontdesk_id, token)
         if request.session.uid and not request.env.user._is_public():
-            request.session.logout(keep_db=True)
+            logout(request.session, keep_db=True)
         env = request.env
         installed = {code for code, _name in env["res.lang"].sudo().get_installed()}
         active_lang = lang if lang in installed else (env.lang or "en_US")

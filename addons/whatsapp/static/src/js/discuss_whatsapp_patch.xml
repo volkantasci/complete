@@ -5,14 +5,20 @@
     <t t-inherit="mail.DiscussContent" t-inherit-mode="extension">
         <xpath expr="//t[@name='thread']" position="before">
             <div t-if="this.thread.channel?.channel_type === 'whatsapp' and this.thread.channel.whatsapp_channel_blocked"
-                 class="o_whatsapp_expired_banner alert alert-warning rounded-2 border-0 py-2 px-3 mx-1 mb-2 fw-semibold small"
+                 class="o_whatsapp_expired_banner d-flex align-items-center flex-shrink-0 flex-nowrap text-nowrap overflow-hidden border border-warning fw-bold small mx-1 mb-2"
+                 t-att-class="{ 'rounded-4': !this.env.inChatWindow }"
                  role="status">
-                This contact is blocked on WhatsApp. Unblock the number before sending new messages.
+                <div class="alert alert-warning flex-grow-1 rounded-start-0 border-start-0 mb-0 py-2 px-3">
+                    This contact is blocked on WhatsApp. Unblock the number before sending new messages.
+                </div>
             </div>
             <div t-elif="this.thread.channel?.channel_type === 'whatsapp' and !this.thread.channel.whatsapp_channel_active"
-                 class="o_whatsapp_expired_banner alert alert-warning rounded-2 border-0 py-2 px-3 mx-1 mb-2 fw-semibold small"
+                 class="o_whatsapp_expired_banner d-flex align-items-center flex-shrink-0 flex-nowrap text-nowrap overflow-hidden border border-warning fw-bold small mx-1 mb-2"
+                 t-att-class="{ 'rounded-4': !this.env.inChatWindow }"
                  role="status">
-                This conversation has been closed as more than 24 hours have passed since the last message received.
+                <div class="alert alert-warning flex-grow-1 rounded-start-0 border-start-0 mb-0 py-2 px-3">
+                    This conversation has been closed as more than 24 hours have passed since the last message received.
+                </div>
             </div>
         </xpath>
     </t>

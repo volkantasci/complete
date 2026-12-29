@@ -9,9 +9,9 @@
         <field type="xml" name="arch">
             <form string="Create Step">
                 <sheet class="p-3">
-                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
+                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 flex-grow-1 mb-3">
                         <span class="o_mkauto_modal_icon"><i class="oi" data-icon="mail" title="Send Email"/></span>
-                        <field class="fs-2 fw-normal flex-grow-1" placeholder="Send Email" name="name"/>
+                        <field class="fs-2 fw-normal flex-grow-1 w-100" placeholder="Send Email" name="name"/>
                     </div>
                     <group>
                         <field invisible="1" name="campaign_id"/>
@@ -42,7 +42,7 @@
         <field name="model">marketing.activity</field>
         <field eval="22" name="priority"/>
         <field type="xml" name="arch">
-            <form string="Create Step">
+            <form string="Create Step" dialog_size="md">
                 <sheet class="p-3">
                     <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
                         <span class="o_mkauto_modal_icon"><i class="oi" data-icon="hourglass_empty" title="Delay"/></span>
@@ -82,7 +82,8 @@
                     <group invisible="trigger_type_category != 'interaction'">
                         <field invisible="1" name="triggering_activity_allowed_ids"/>
                         <field invisible="1" name="allowed_trigger_type_ui"/>
-                        <field options="{'no_create': True, 'no_open': True}" required="trigger_type_category == 'interaction'" string="Triggering Activity" name="triggering_activity_id"/>
+                        <field invisible="1" name="trigger_category"/>
+                        <field options="{'no_create': True, 'no_open': True}" required="trigger_category" string="Triggering Activity" name="triggering_activity_id"/>
                         <field options="{'allowed_selection_field': 'allowed_trigger_type_ui'}" string="On" widget="badges_selection" name="trigger_type_ui"/>
                     </group>
                     <group invisible="trigger_type_category != 'domain'">
@@ -105,7 +106,7 @@
         <field name="model">marketing.activity</field>
         <field eval="26" name="priority"/>
         <field type="xml" name="arch">
-            <form string="Create Step">
+            <form string="Create Step" dialog_size="md">
                 <sheet class="p-3">
                     <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-2">
                         <span class="o_mkauto_modal_icon"><i class="oi" data-icon="pause_circle" title="Condition Delay"/></span>
@@ -118,7 +119,8 @@
                     <group invisible="trigger_type_category != 'interaction'">
                         <field invisible="1" name="triggering_activity_allowed_ids"/>
                         <field invisible="1" name="allowed_trigger_type_ui"/>
-                        <field options="{'no_create': True, 'no_open': True}" required="trigger_type_category == 'interaction'" string="Triggering Activity" name="triggering_activity_id"/>
+                        <field invisible="1" name="trigger_category"/>
+                        <field options="{'no_create': True, 'no_open': True}" required="trigger_category" string="Triggering Activity" name="triggering_activity_id"/>
                         <field options="{'allowed_selection_field': 'allowed_trigger_type_ui'}" string="On" widget="badges_selection" name="trigger_type_ui"/>
                     </group>
                     <group invisible="trigger_type_category != 'domain'">
@@ -150,7 +152,7 @@
         <field name="model">marketing.activity</field>
         <field eval="28" name="priority"/>
         <field type="xml" name="arch">
-            <form string="Create Step">
+            <form string="Create Step" dialog_size="md">
                 <sheet class="p-3">
                     <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
                         <span class="o_mkauto_modal_icon"><i class="oi" data-icon="edit_square" title="Log Note"/></span>
@@ -175,7 +177,7 @@
         <field name="model">marketing.activity</field>
         <field eval="30" name="priority"/>
         <field type="xml" name="arch">
-            <form string="Create Step">
+            <form string="Create Step" dialog_size="md">
                 <sheet class="p-3">
                     <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
                         <span class="o_mkauto_modal_icon"><i class="oi" data-icon="contact_mail" title="Update Subscription"/></span>
@@ -201,11 +203,11 @@
         <field name="model">marketing.activity</field>
         <field eval="32" name="priority"/>
         <field type="xml" name="arch">
-            <form string="Create Step">
+            <form string="Create Step" dialog_size="md">
                 <sheet class="p-3">
-                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
+                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 flex-grow-1 mb-3">
                         <span class="o_mkauto_modal_icon"><i class="oi" data-icon="settings" title="Server Action"/></span>
-                        <h2 class="mb-0 fw-normal">Server Action</h2>
+                        <field class="fs-2 fw-normal flex-grow-1 w-100" placeholder="Server Action" name="name"/>
                     </div>
                     <group>
                         <field invisible="1" name="model_id"/>
@@ -229,6 +231,9 @@
         <field eval="50" name="priority"/>
         <field ref="mail.view_server_action_form_template" name="inherit_id"/>
         <field type="xml" name="arch">
+            <xpath expr="//form" position="attributes">
+                <attribute name="dialog_size">lg</attribute>
+            </xpath>
             <xpath expr="//div[@name='button_box']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
@@ -245,6 +250,24 @@
             </xpath>
             <xpath expr="//notebook" position="attributes">
                 <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='update_path']" position="attributes">
+                <attribute name="class">oe_inline o_ma_update_path</attribute>
+            </xpath>
+            <xpath expr="//label[@for='activity_date_deadline_range']/.." position="attributes">
+                <attribute name="colspan">2</attribute>
+            </xpath>
+            <xpath expr="//field[@name='activity_user_type']" position="attributes">
+                <attribute name="class">oe_inline</attribute>
+            </xpath>
+            <xpath expr="//field[@name='activity_user_id']" position="attributes">
+                <attribute name="class">oe_inline</attribute>
+            </xpath>
+            <xpath expr="//field[@name='activity_role_id']" position="attributes">
+                <attribute name="class">oe_inline</attribute>
+            </xpath>
+            <xpath expr="//field[@name='activity_user_field_name']" position="attributes">
+                <attribute name="class">oe_inline</attribute>
             </xpath>
             <xpath expr="//chatter" position="replace"/>
             <xpath expr="//sheet" position="after">

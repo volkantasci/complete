@@ -190,6 +190,9 @@ class CompleteSocialAccount(models.Model):
         domain = []
         if media_type:
             domain.append(("media_type", "=", media_type))
+        selected_account_ids = self.env.context.get("selected_social_account_ids")
+        if selected_account_ids is not None:
+            domain.append(("id", "in", list(selected_account_ids)))
         accounts = self.search(domain, limit=15)
         suggestions = []
         for account in accounts:
@@ -216,6 +219,8 @@ class CompleteSocialAccount(models.Model):
             {"id": -3, "name": "Scandi Design Journal", "handle": "@scandidesign"},
             {"id": -4, "name": "Studio Ceramicists", "handle": "@studioceramics"},
         ]
+        if selected_account_ids is not None:
+            sandbox_directory = []
         existing_handles = {item["handle"].lower() for item in suggestions}
         for entry in sandbox_directory:
             if (

@@ -8,6 +8,7 @@
             <field name="theme">light</field>
             <field name="responsible_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
             <field name="host_selection" eval="True"/>
+            <field name="host_ids" eval="[(6, 0, [ref('hr.employee_mit'), ref('hr.employee_ngh'), ref('hr.employee_qdp')])]"/>
             <field name="self_check_in" eval="True"/>
             <field name="authenticate_guest" eval="True"/>
             <field name="ask_email" eval="True"/>
@@ -16,9 +17,13 @@
             <field name="notify_email" eval="True"/>
             <field name="notify_discuss" eval="True"/>
             <field name="mail_template_id" ref="frontdesk.frontdesk_visitor_mail_template"/>
-            <field name="auto_checkout_hours">8.0</field>
-            <field name="privacy_notice">Visitor details are collected solely for building security and host notification.</field>
-            <field name="privacy_notice_details">Your name, contact details, and visit timestamps are stored securely for reception logs and emergency muster records, and are retained only as required by company policy.</field>
+            <field name="auto_checkout_hours">1.0</field>
+            <field name="privacy_notice">We record your visit only to welcome you and keep the building safe.</field>
+            <field name="privacy_notice_details">Your visit details are kept only for reception and safety purposes.
+
+Name, contact information and arrival and departure times are stored in the building access log.
+
+Emergency responders may use this information to confirm who is on site. Records are removed according to our retention schedule, and you can ask the reception team about them at any time.</field>
             <field name="description" type="html">
                 <div>
                     <h4 class="fw-semibold mb-3">Guest Wi-Fi Access</h4>

@@ -13,7 +13,7 @@
                 <filter domain="[('state', '=', 'stopped')]" string="Stopped" name="filter_stopped"/>
                 <separator/>
                 <filter domain="[('active', '=', False)]" string="Archived" name="filter_archived"/>
-                <filter domain="[('cron_enroll_failure_dt', '!=', False), ('cron_activities_failure_dt', '!=', False)]" string="Failed Cron" name="filter_failed_cron"/>
+                <filter domain="['|', ('cron_enroll_failure_dt', '!=', False), ('cron_activities_failure_dt', '!=', False)]" string="Failed Cron" name="filter_failed_cron"/>
                 <group>
                     <filter context="{'group_by': 'model_id'}" string="Target" name="group_by_target"/>
                 </group>
@@ -241,7 +241,7 @@
                         </page>
                         <page name="options" string="Options">
                             <group class="o_mkauto_trigger_group">
-                                <field invisible="enroll_type in ('domain', 'on_demand')" string="Participants can re-enroll" name="enroll_multiple"/>
+                                <field invisible="enroll_type == 'domain'" string="Participants can re-enroll" name="enroll_multiple"/>
                                 <field invisible="enroll_multiple" options="{'no_create': True, 'no_open': True}" placeholder="Record ID only" string="Deduplication via" name="enroll_unique_field_id"/>
                                 <field options="{'no_create': True, 'no_open': True}" placeholder="Standard 7-day week" string="Use Calendar" name="scheduling_calendar_id"/>
                             </group>
