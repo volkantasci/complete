@@ -59,7 +59,7 @@ class FrontdeskStation(models.Model):
     )
     ask_phone = fields.Boolean(string="Phone", default=True)
     ask_email = fields.Boolean(string="Email", default=False)
-    ask_company = fields.Boolean(string="Organization", default=False)
+    ask_company = fields.Boolean(string="Visitor Company", default=False)
     notify_email = fields.Boolean(
         string="Notify by Email",
         default=False,

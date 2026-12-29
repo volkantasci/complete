@@ -7,6 +7,19 @@ public kiosk and mobile QR self check-in application supporting light and dark t
 
 License: AGPL-3.0-only.
 
+## Behaviour notes
+
+- The station settings label the visitor-company option **Visitor Company** in the
+  model and **Company** on the form; **Notify by Email** keeps its own field label.
+  The **Responsibles** help text explains that those users receive a Discuss notice for
+  every check-in at the station, whether or not a host is chosen.
+- The kiosk privacy-notice panel renders the **Privacy Notice Details** text with
+  whitespace preserved (pre-wrap), so line and paragraph breaks typed by an
+  administrator stay visible; the details text remains plain text.
+- The built-in demo station ships three hosts (Anita Oliver, Jeffrey Kelly, Marc Demo),
+  a one-hour automatic-checkout delay, a short privacy notice and a multi-paragraph
+  privacy-notice details text.
+
 ## Screenshots
 
 Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/frontdesk/`:
