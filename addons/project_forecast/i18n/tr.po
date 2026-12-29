@@ -1,0 +1,340 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* project_forecast
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: project_forecast
+#: model:ir.module.module,description:base.module_project_forecast
+msgid ""
+"# Project Planning (`project_forecast`)\n"
+"\n"
+"Clean-room integration connecting Projects and Tasks to Complete Planning shifts, shift templates, capacity views, and project-scoped schedule analysis.\n"
+"\n"
+"- **Dependencies:** `project`, `planning`\n"
+"- **Auto-Install:** No (`application: False`, `uninstall_hook: _uninstall_hook`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds **Project** and **Task** dimensions to Planning shifts (`planning.slot`), shift templates (`planning.slot.template`), search filters, and Planning Analysis SQL views with strict company consistency and non-private-task database constraints.\n"
+"- Provides **Planning -> Schedule -> By Project** (hierarchical **Project > Resources** grouping), project-aware **Schedule -> By Resource**, **Planned** hours smart buttons on Projects, **Scheduled** date smart buttons on Tasks, embedded project Planning tabs, and project-scoped shift template access rules.\n"
+"- Restores base Planning's Schedule by Resource menu action and permissive shift-template rule cleanly on uninstall.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Project Form with Planned and Timesheets Stat Buttons](../../docs/assets/project_forecast/10-project-form-forecast-stat.png)\n"
+"\n"
+"![Planning Schedule by Project (Project > Resources)](../../docs/assets/project_forecast/11-planning-by-project-gantt.png)\n"
+"\n"
+"![Planning Schedule by Resource with Project Progress](../../docs/assets/project_forecast/12-planning-by-resource-project-progress.png)\n"
+"\n"
+"![Shift Template Form with Project and Task](../../docs/assets/project_forecast/14-planning-shift-template-project.png)\n"
+"\n"
+"![Planning Schedule by Project Dark Mode](../../docs/assets/project_forecast/23-planning-by-project-gantt-dark.png)\n"
+"\n"
+"![Planning Schedule by Project Mobile Calendar](../../docs/assets/project_forecast/27-planning-by-project-mobile.png)\n"
+msgstr ""
+"# Proje Planlaması (`project_forecast`)\n"
+"\n"
+"Projeleri ve Görevleri Complete Planlama vardiyalarına, vardiya şablonlarına, kapasite görünümlerine ve proje kapsamlı çizelge analizine bağlayan temiz oda entegrasyonu.\n"
+"\n"
+"- **Bağımlılıklar:** `project`, `planning`\n"
+"- **Otomatik Kurulum:** Hayır (`application: False`, `uninstall_hook: _uninstall_hook`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Planlama vardiyalarına (`planning.slot`), vardiya şablonlarına (`planning.slot.template`), arama filtrelerine ve Planlama Analizi SQL görünümlerine **Proje** ve **Görev** boyutlarını ekler; katı firma tutarlılığı ve özel olmayan görev veritabanı kısıtlamaları içerir.\n"
+"- **Planlama -> Çizelge -> Projeye Göre** (hiyerarşik **Proje > Kaynaklar** gruplaması), proje duyarlı **Çizelge -> Kaynağa Göre**, Projelerde **Planlanan** saat akıllı düğmeleri, Görevlerde **Planlandı** tarih akıllı düğmeleri, projeye gömülü Planlama sekmeleri ve proje kapsamlı vardiya şablonu erişim kuralları sağlar.\n"
+"- Kaldırma sırasında temel Planlamanın Kaynağa Göre Planla menü eylemini ve izinli vardiya şablonu kuralını temiz şekilde geri yükler.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Planlanan ve Zaman Çizelgeleri İstatistik Düğmeleriyle Proje Formu](../../docs/assets/project_forecast/10-project-form-forecast-stat.png)\n"
+"\n"
+"![Projeye Göre Planlama Çizelgesi (Proje > Kaynaklar)](../../docs/assets/project_forecast/11-planning-by-project-gantt.png)\n"
+"\n"
+"![Proje İlerlemesiyle Kaynağa Göre Planlama Çizelgesi](../../docs/assets/project_forecast/12-planning-by-resource-project-progress.png)\n"
+"\n"
+"![Proje ve Görevli Vardiya Şablonu Formu](../../docs/assets/project_forecast/14-planning-shift-template-project.png)\n"
+"\n"
+"![Koyu Modda Projeye Göre Planlama Çizelgesi](../../docs/assets/project_forecast/23-planning-by-project-gantt-dark.png)\n"
+"\n"
+"![Projeye Göre Planlama Çizelgesi Mobil Takvim](../../docs/assets/project_forecast/27-planning-by-project-mobile.png)\n"
+
+#. module: project_forecast
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_task_view_form_inherit_project_forecast
+msgid "<i class=\"oi oi-fw o_button_icon\" data-icon=\"event_available\" title=\"Scheduled\"/>"
+msgstr "<i class=\"oi oi-fw o_button_icon\" data-icon=\"event_available\" title=\"Planlandı\"/>"
+
+#. module: project_forecast
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_view_form_inherit_project_forecast
+msgid "<i class=\"oi oi-fw o_button_icon\" data-icon=\"schedule\" title=\"Planned\"/>"
+msgstr "<i class=\"oi oi-fw o_button_icon\" data-icon=\"schedule\" title=\"Planlanan\"/>"
+
+#. module: project_forecast
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_forecast_planning_slot_kanban
+msgid "<i class=\"oi text-muted\" data-icon=\"checklist\" style=\"font-size: 14px;\" title=\"Task\"/>"
+msgstr "<i class=\"oi text-muted\" data-icon=\"checklist\" style=\"font-size: 14px;\" title=\"Görev\"/>"
+
+#. module: project_forecast
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_forecast_planning_slot_kanban
+msgid "<i class=\"oi text-muted\" data-icon=\"work\" style=\"font-size: 14px;\" title=\"Project\"/>"
+msgstr "<i class=\"oi text-muted\" data-icon=\"work\" style=\"font-size: 14px;\" title=\"Proje\"/>"
+
+#. module: project_forecast
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_view_form_inherit_project_forecast
+msgid "<span class=\"o_stat_text\">Planned</span>"
+msgstr "<span class=\"o_stat_text\">Planlanan</span>"
+
+#. module: project_forecast
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_task_view_form_inherit_project_forecast
+msgid "<span class=\"o_stat_text\">Scheduled</span>"
+msgstr "<span class=\"o_stat_text\">Planlandı</span>"
+
+#. module: project_forecast
+#: model:ir.model.constraint,message:project_forecast.constraint_planning_slot_check_project_set_if_task_set
+msgid "A shift linked to a task must also carry that task's project."
+msgstr "Bir göreve bağlanan vardiya, o görevin projesini de taşımalıdır."
+
+#. module: project_forecast
+#: model_terms:ir.actions.act_window,help:project_forecast.project_forecast_action_schedule_by_employee
+msgid "Assign resources across the week, publish schedules, and detect conflicts."
+msgstr "Hafta boyunca kaynak atayın, çizelgeleri yayınlayın ve çakışmaları algılayın."
+
+#. module: project_forecast
+#: model:ir.ui.menu,name:project_forecast.planning_menu_schedule_by_project
+msgid "By Project"
+msgstr "Projeye Göre"
+
+#. module: project_forecast
+#: model:ir.model,website_form_label:project_forecast.model_project_task
+msgid "Create a Task"
+msgstr "Görev Oluştur"
+
+#. module: project_forecast
+#: model:ir.model.fields,field_description:project_forecast.field_planning_analysis_report__display_name
+#: model:ir.model.fields,field_description:project_forecast.field_planning_slot__display_name
+#: model:ir.model.fields,field_description:project_forecast.field_planning_slot_template__display_name
+#: model:ir.model.fields,field_description:project_forecast.field_project_project__display_name
+#: model:ir.model.fields,field_description:project_forecast.field_project_task__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: project_forecast
+#: model:ir.model.fields,help:project_forecast.field_project_task__scheduled_datetime
+msgid "Earliest upcoming shift start across this task and its sub-tasks."
+msgstr "Bu görev ve alt görevleri genelinde yaklaşan en erken vardiya başlangıcı."
+
+#. module: project_forecast
+#: model_terms:ir.actions.act_window,help:project_forecast.planning_action_schedule_by_project
+msgid "Group shifts by project, watch project capacity, and publish the schedule."
+msgstr "Vardiyaları projeye göre gruplayın, proje kapasitesini izleyin ve çizelgeyi yayınlayın."
+
+#. module: project_forecast
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_view_form_inherit_project_forecast
+msgid "Hours"
+msgstr "Saat"
+
+#. module: project_forecast
+#: model:ir.model.fields,field_description:project_forecast.field_planning_analysis_report__id
+#: model:ir.model.fields,field_description:project_forecast.field_planning_slot__id
+#: model:ir.model.fields,field_description:project_forecast.field_planning_slot_template__id
+#: model:ir.model.fields,field_description:project_forecast.field_project_project__id
+#: model:ir.model.fields,field_description:project_forecast.field_project_task__id
+msgid "ID"
+msgstr "ID"
+
+#. module: project_forecast
+#: model:ir.module.module,summary:base.module_project_forecast
+msgid "Link projects and tasks to workforce planning shifts, templates and schedules"
+msgstr "Projeleri ve görevleri iş gücü planlama vardiyalarına, şablonlarına ve çizelgelerine bağlar"
+
+#. module: project_forecast
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_forecast_planning_tpl_search
+msgid "My Projects"
+msgstr "Projelerim"
+
+#. module: project_forecast
+#. odoo-python
+#: code:addons/project_forecast/models/planning_slot.py:0
+msgid "Open Shifts"
+msgstr "Açık Vardiyalar"
+
+#. module: project_forecast
+#: model_terms:ir.actions.act_window,help:project_forecast.planning_action_schedule_by_project
+msgid "Plan shifts project by project"
+msgstr "Vardiyaları proje proje planlayın"
+
+#. module: project_forecast
+#: model:ir.model.fields,field_description:project_forecast.field_project_project__total_forecast_time
+msgid "Planned Hours"
+msgstr "Planlanan Saatler"
+
+#. module: project_forecast
+#: model:ir.actions.act_window,name:project_forecast.planning_action_schedule_project
+#: model:ir.actions.act_window,name:project_forecast.project_forecast_action_from_project
+#: model:ir.embedded.actions,name:project_forecast.project_embedded_action_planning
+#: model:ir.embedded.actions,name:project_forecast.project_embedded_action_planning_dashboard
+msgid "Planning"
+msgstr "Planlama"
+
+#. module: project_forecast
+#. odoo-python
+#: code:addons/project_forecast/models/planning_slot.py:0
+msgid "Planning Schedule"
+msgstr "Planlama Çizelgesi"
+
+#. module: project_forecast
+#: model:ir.model,name:project_forecast.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: project_forecast
+#: model:ir.model.fields,field_description:project_forecast.field_project_project__planning_slot_ids
+msgid "Planning Shifts"
+msgstr "Planlama Vardiyaları"
+
+#. module: project_forecast
+#: model:ir.model,name:project_forecast.model_project_project
+#: model:ir.model.fields,field_description:project_forecast.field_planning_analysis_report__project_id
+#: model:ir.model.fields,field_description:project_forecast.field_planning_slot__project_id
+#: model:ir.model.fields,field_description:project_forecast.field_planning_slot_template__project_id
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_forecast_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_forecast_planning_slot_search
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_forecast_planning_tpl_search
+msgid "Project"
+msgstr "Proje"
+
+#. module: project_forecast
+#: model:ir.module.module,shortdesc:base.module_project_forecast
+msgid "Project Planning"
+msgstr "Proje Planlaması"
+
+#. module: project_forecast
+#: model:ir.model.fields,help:project_forecast.field_planning_slot__project_id
+msgid "Project this shift contributes to; kept in sync with the linked task."
+msgstr "Bu vardiyanın katkıda bulunduğu proje; bağlı görevle eşit tutulur."
+
+#. module: project_forecast
+#: model:ir.model.fields,help:project_forecast.field_planning_slot_template__project_id
+msgid "Project this template pre-fills on generated shifts."
+msgstr "Bu şablonun oluşturulan vardiyalarda önceden doldurduğu proje."
+
+#. module: project_forecast
+#: model:ir.model,name:project_forecast.model_planning_slot_template
+msgid "Reusable Shift Template"
+msgstr "Yeniden Kullanılabilir Vardiya Şablonu"
+
+#. module: project_forecast
+#: model:ir.model.fields,help:project_forecast.field_project_project__total_forecast_time
+msgid "Rounded total of allocated hours across the project's dated planning shifts."
+msgstr "Projenin tarihli planlama vardiyaları genelinde ayrılan saatlerin yuvarlanmış toplamı."
+
+#. module: project_forecast
+#: model:ir.actions.act_window,name:project_forecast.planning_action_schedule_by_project
+msgid "Schedule by Project"
+msgstr "Projeye Göre Planla"
+
+#. module: project_forecast
+#: model:ir.actions.act_window,name:project_forecast.project_forecast_action_schedule_by_employee
+msgid "Schedule by Resource"
+msgstr "Kaynağa Göre Planla"
+
+#. module: project_forecast
+#: model_terms:ir.actions.act_window,help:project_forecast.project_forecast_action_schedule_by_employee
+msgid "Schedule your first shift"
+msgstr "İlk vardiyanızı planlayın"
+
+#. module: project_forecast
+#: model:ir.model.fields,field_description:project_forecast.field_project_task__scheduled_datetime
+msgid "Scheduled"
+msgstr "Planlandı"
+
+#. module: project_forecast
+#. odoo-python
+#: code:addons/project_forecast/models/planning_slot.py:0
+msgid "Select a valid week or month period before printing."
+msgstr "Yazdırmadan önce geçerli bir hafta veya ay dönemi seçin."
+
+#. module: project_forecast
+#: model:ir.model,name:project_forecast.model_planning_analysis_report
+msgid "Shift Allocation Analysis"
+msgstr "Vardiya Tahsis Analizi"
+
+#. module: project_forecast
+#: model:ir.model,name:project_forecast.model_project_task
+#: model:ir.model.fields,field_description:project_forecast.field_planning_analysis_report__task_id
+#: model:ir.model.fields,field_description:project_forecast.field_planning_slot__task_id
+#: model:ir.model.fields,field_description:project_forecast.field_planning_slot_template__task_id
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_forecast_planning_analysis_search
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_forecast_planning_slot_search
+#: model_terms:ir.ui.view,arch_db:project_forecast.project_forecast_planning_tpl_search
+msgid "Task"
+msgstr "Görev"
+
+#. module: project_forecast
+#: model:ir.model.fields,help:project_forecast.field_planning_slot__task_id
+msgid "Task this shift contributes to; its project is filled automatically."
+msgstr "Bu vardiyanın katkıda bulunduğu görev; projesi otomatik olarak doldurulur."
+
+#. module: project_forecast
+#: model:ir.model.fields,help:project_forecast.field_planning_slot_template__task_id
+msgid "Task this template pre-fills on generated shifts."
+msgstr "Bu şablonun oluşturulan vardiyalarda önceden doldurduğu görev."
+
+#. module: project_forecast
+#. odoo-python
+#: code:addons/project_forecast/models/planning_slot.py:0
+msgid "There are no shifts to print in this period."
+msgstr "Bu dönemde yazdırılacak vardiya yok."
+
+#. module: project_forecast
+#. odoo-python
+#: code:addons/project_forecast/models/planning_slot.py:0
+msgid "Undefined Role"
+msgstr "Tanımsız Rol"
+
+#. module: project_forecast
+#: model:ir.model.fields,help:project_forecast.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Yeni görevler oluşturmak için başlıkta şu anahtar sözcükleri kullanın:\n"
+"\n"
+"        30h Göreve 30 saat ayır\n"
+"        #tags Göreve etiket ekle\n"
+"        @user Görevi bir kullanıcıya ata\n"
+"        ! Görevi orta öncelikli yap\n"
+"        !! Görevi yüksek öncelikli yap\n"
+"        !!! Görevi acil öncelikli yap\n"
+"\n"
+"        Doğru biçimi ve sırayı kullandığınızdan emin olun, örn. Yapılandırma ekranını iyileştir 5h #feature #v16 @Mitchell !"
+
+#. module: project_forecast
+#. odoo-python
+#: code:addons/project_forecast/models/project_project.py:0
+msgid "You cannot change the company of this project because planning shifts linked to it belong to another company. Reassign or align those shifts first."
+msgstr "Bu projenin firmasını değiştiremezsiniz çünkü ona bağlı planlama vardiyaları başka bir firmaya aittir. Önce o vardiyaları yeniden atayın veya hizalayın."

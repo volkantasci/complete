@@ -1,0 +1,285 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* quality_mrp_workorder
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.view_sf_quality_point_form_inherit_quality
+msgid "<span class=\"text-muted\">from</span>"
+msgstr "<span class=\"text-muted\">başlangıç</span>"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.view_sf_quality_point_form_inherit_quality
+msgid "<span class=\"text-muted\">to</span>"
+msgstr "<span class=\"text-muted\">bitiş</span>"
+
+#. module: quality_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_point__bom_active
+msgid "Active BoM"
+msgstr "Etkin Ürün Reçetesi"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_check_view_form_inherit_wo
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: quality_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_mrp_production__check_ids
+msgid "Checks"
+msgstr "Kontroller"
+
+#. module: quality_mrp_workorder
+#. odoo-javascript
+#: code:addons/quality_mrp_workorder/static/src/shop_floor_quality.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: quality_mrp_workorder
+#. odoo-javascript
+#: code:addons/quality_mrp_workorder/static/src/shop_floor_quality.js:0
+msgid "Create a Quality Alert"
+msgstr "Kalite Uyarısı Oluştur"
+
+#. module: quality_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_mrp_workorder__quality_state
+msgid "Current Step Status"
+msgstr "Geçerli Adım Durumu"
+
+#. module: quality_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_mrp_workorder__test_type
+msgid "Current Step Type"
+msgstr "Geçerli Adım Türü"
+
+#. module: quality_mrp_workorder
+#. odoo-javascript
+#: code:addons/quality_mrp_workorder/static/src/shop_floor_quality.xml:0
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_alert_view_form_inherit_wo
+msgid "Discard"
+msgstr "Sil"
+
+#. module: quality_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_mrp_workorder__display_name
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_product_product__display_name
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_product_template__display_name
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_alert__display_name
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_alert_team__display_name
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_check__display_name
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_point__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.mrp_production_workorder_tree_inherit_quality
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: quality_mrp_workorder
+#. odoo-javascript
+#: code:addons/quality_mrp_workorder/static/src/shop_floor_quality.js:0
+msgid "Enter a valid numeric measurement."
+msgstr "Geçerli bir sayısal ölçüm girin."
+
+#. module: quality_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_mrp_production__id
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_mrp_workorder__id
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_product_product__id
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_product_template__id
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_alert__id
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_alert_team__id
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_check__id
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_point__id
+msgid "ID"
+msgstr "ID"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.view_sf_quality_point_form_inherit_quality
+msgid "Instructions displayed when this step fails..."
+msgstr "Bu adım başarısız olduğunda gösterilen talimatlar..."
+
+#. module: quality_mrp_workorder
+#: model:ir.model,name:quality_mrp_workorder.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_check_view_search_inherit_wo
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_point_view_search_inherit_wo
+msgid "Manufacturing Steps"
+msgstr "Üretim Adımları"
+
+#. module: quality_mrp_workorder
+#. odoo-javascript
+#: code:addons/quality_mrp_workorder/static/src/shop_floor_quality.js:0
+#: code:addons/quality_mrp_workorder/static/src/shop_floor_quality.xml:0
+msgid "Measure"
+msgstr "Ölçüm"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.view_sf_quality_point_form_inherit_quality
+msgid "Message If Failure"
+msgstr "Başarısızlık Durumunda İleti"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.view_sf_quality_point_form_inherit_quality
+msgid "Norm"
+msgstr "Norm"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_alert_view_search_inherit_wo
+msgid "Operation"
+msgstr "Operasyon"
+
+#. module: quality_mrp_workorder
+#: model:ir.model,name:quality_mrp_workorder.model_product_template
+msgid "Product"
+msgstr "Ürün"
+
+#. module: quality_mrp_workorder
+#: model:ir.model,name:quality_mrp_workorder.model_product_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: quality_mrp_workorder
+#. odoo-python
+#: code:addons/quality_mrp_workorder/controllers/main.py:0
+msgid "Provide a valid numeric measurement."
+msgstr "Geçerli bir sayısal ölçüm sağlayın."
+
+#. module: quality_mrp_workorder
+#. odoo-python
+#: code:addons/quality_mrp_workorder/models/quality_wo_models.py:0
+msgid "Quality Alert"
+msgstr "Kalite Uyarısı"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_check_view_search_inherit_wo
+msgid "Quality Checks"
+msgstr "Kalite Kontrolleri"
+
+#. module: quality_mrp_workorder
+#: model:ir.model,name:quality_mrp_workorder.model_quality_point
+msgid "Quality Inspection Control Point"
+msgstr "Kalite Denetim Kontrol Noktası"
+
+#. module: quality_mrp_workorder
+#: model:ir.model,name:quality_mrp_workorder.model_quality_check
+msgid "Quality Inspection Record"
+msgstr "Kalite Denetim Kaydı"
+
+#. module: quality_mrp_workorder
+#: model:ir.model,name:quality_mrp_workorder.model_quality_alert
+msgid "Quality Issue Alert"
+msgstr "Kalite Sorunu Uyarısı"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_point_view_search_inherit_wo
+msgid "Quality Points"
+msgstr "Kalite Noktaları"
+
+#. module: quality_mrp_workorder
+#: model:ir.model,name:quality_mrp_workorder.model_quality_alert_team
+msgid "Quality Team"
+msgstr "Kalite Ekibi"
+
+#. module: quality_mrp_workorder
+#. odoo-python
+#: code:addons/quality_mrp_workorder/controllers/main.py:0
+msgid "Quality check record not found."
+msgstr "Kalite kontrolü kaydı bulunamadı."
+
+#. module: quality_mrp_workorder
+#: model:ir.module.module,summary:base.module_quality_mrp_workorder
+msgid "Quality inspection steps, alerts, filters, and barcode commands for Shop Floor"
+msgstr "Üretim Alanı için kalite denetim adımları, uyarılar, filtreler ve barkod komutları"
+
+#. module: quality_mrp_workorder
+#: model:ir.module.module,shortdesc:base.module_quality_mrp_workorder
+msgid "Quality steps for Manufacturing Work Orders"
+msgstr "Üretim İş Emirleri için kalite adımları"
+
+#. module: quality_mrp_workorder
+#. odoo-javascript
+#: code:addons/quality_mrp_workorder/static/src/shop_floor_quality.xml:0
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_alert_view_form_inherit_wo
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: quality_mrp_workorder
+#: model:ir.module.module,description:base.module_quality_mrp_workorder
+msgid "Separates work-order routing steps from order-level quality counts and lists, adds inline pass/fail and measurement handling with failure popups and PASS/FAIL barcode commands in Shop Floor, filters printable worksheet lots to the inspected product, and exposes work-order quality alerts."
+msgstr "İş emri rotalama adımlarını sipariş düzeyindeki kalite sayımlarından ve listelerinden ayırır, satır içi geçti/kaldı ve ölçüm işlemeyi başarısızlık açılır pencereleri ve Üretim Alanında GEÇTİ/KALDI barkod komutlarıyla birlikte ekler, yazdırılabilir çalışma sayfası lotlarını denetlenen ürüne göre filtreler ve iş emri kalite uyarılarını açığa çıkarır."
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.view_sf_quality_point_form_inherit_quality
+msgid "Tolerance"
+msgstr "Tolerans"
+
+#. module: quality_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_alert__workcenter_id
+msgid "Work Center"
+msgstr "İş Merkezi"
+
+#. module: quality_mrp_workorder
+#: model:ir.model,name:quality_mrp_workorder.model_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_alert__workorder_id
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.report_quality_check_document_inherit_wo
+msgid "Work Order"
+msgstr "İş Emri"
+
+#. module: quality_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_check__operation_id
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_check_view_form_inherit_wo
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.quality_check_view_list_inherit_wo
+msgid "Work Order Operation"
+msgstr "İş Emri Operasyonu"
+
+#. module: quality_mrp_workorder
+#: model:ir.actions.act_window,name:quality_mrp_workorder.quality_check_action_wo
+msgid "Work Order Quality Checks"
+msgstr "İş Emri Kalite Kontrolleri"
+
+#. module: quality_mrp_workorder
+#. odoo-python
+#: code:addons/quality_mrp_workorder/models/quality_wo_models.py:0
+msgid "Work-order routing instructions cannot use 'On-demand' control frequency."
+msgstr "İş emri rotalama talimatları 'Talep üzerine' kontrol sıklığını kullanamaz."
+
+#. module: quality_mrp_workorder
+#: model:ir.model.fields,field_description:quality_mrp_workorder.field_quality_check__worksheet_document
+msgid "Worksheet Document"
+msgstr "Çalışma Sayfası Belgesi"
+
+#. module: quality_mrp_workorder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/quality_mrp_workorder/models/quality_wo_models.py:0
+#: code:addons/quality_mrp_workorder/static/src/shop_floor_quality.js:0
+msgid "failed"
+msgstr "başarısız"
+
+#. module: quality_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:quality_mrp_workorder.view_sf_quality_point_form_inherit_quality
+msgid "mm"
+msgstr "mm"
+
+#. module: quality_mrp_workorder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/quality_mrp_workorder/models/quality_wo_models.py:0
+#: code:addons/quality_mrp_workorder/static/src/shop_floor_quality.js:0
+msgid "passed"
+msgstr "geçti"

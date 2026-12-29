@@ -1,0 +1,288 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* worksheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: worksheet
+#: model:ir.module.module,description:base.module_worksheet
+msgid ""
+"# Worksheets (`worksheet`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 reusable property-based worksheet template framework built natively on `fields.PropertiesDefinition` and `fields.Properties` (no Studio dependency).\n"
+"\n"
+"## Features\n"
+"\n"
+"- `worksheet.template` with ordered property definitions, optional multi-company restriction checks against host consumer models, host model validation, computed currency, and usage counting. The currency field declares both the record computation and its SQL counterpart (`_compute_sql_currency_id`), so SQL consumers (search, ordering, grouping) return the template company currency coalesced with the environment company currency. A separator property without an explicit value and without a `fold_by_default` key is treated as unfolded by `format_props` instead of raising a key error (slice 047 R28, extending slice 023 R13/R14).\n"
+"- Always-editable `worksheet_properties_definition` OWL widget showing each field's type icon and label, with dark-theme icon adaptation.\n"
+"- `worksheet_properties` OWL widget exposing an inline desktop **Add Property** prompt and a mobile layout hint when a template has zero properties.\n"
+"- `worksheet_template_form`, `worksheet_template_list`, and `worksheet_template_kanban` controllers warning users before deleting templates with active worksheets.\n"
+"- Shared `worksheet.worksheet_template_properties_display` QWeb template and `worksheet_portal.scss` report styles.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile touch) under `docs/assets/worksheet/`:\n"
+"\n"
+"- **Worksheet Templates Views (List, Kanban & Mobile)**\n"
+"\n"
+"  ![Worksheet Templates List](../../docs/assets/worksheet/worksheet-templates-list.png)\n"
+"\n"
+"  ![Worksheet Templates Kanban](../../docs/assets/worksheet/worksheet-templates-kanban.png)\n"
+"\n"
+"  ![Worksheet Templates Kanban (Mobile)](../../docs/assets/worksheet/worksheet-templates-kanban.mobile.png)\n"
+"\n"
+"- **Worksheet Template Builder (Light, Dark & Mobile)**\n"
+"\n"
+"  ![Worksheet Template Form (Light)](../../docs/assets/worksheet/worksheet-template-form.png)\n"
+"\n"
+"  ![Worksheet Template Form (Dark)](../../docs/assets/worksheet/worksheet-template-form-dark.png)\n"
+"\n"
+"  ![Worksheet Template Form (Mobile)](../../docs/assets/worksheet/worksheet-template-form.mobile.png)\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Çalışma Sayfaları (`worksheet`)\n"
+"\n"
+"Yerel olarak `fields.PropertiesDefinition` ve `fields.Properties` üzerine kurulu (Studio bağımlılığı olmadan) temiz oda Odoo 20.0 AGPL-3 yeniden kullanılabilir özellik tabanlı çalışma sayfası şablonu çerçevesi.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- Sıralı özellik tanımları, ana tüketici modellere karşı isteğe bağlı çoklu firma kısıtlama denetimleri, ana model doğrulaması, hesaplanan para birimi ve kullanım sayımı içeren `worksheet.template`. Para birimi alanı hem kayıt hesaplamasını hem de SQL karşılığını (`_compute_sql_currency_id`) tanımlar; böylece SQL tüketicileri (arama, sıralama, gruplama) şablon firma para birimini ortam firma para birimiyle birleştirilmiş olarak döndürür. Açık bir değeri ve `fold_by_default` anahtarı olmayan bir ayırıcı özellik, `format_props` tarafından anahtar hatası yükseltmek yerine katlanmamış olarak ele alınır (dilim 047 R28, dilim 023 R13/R14'ü genişletir).\n"
+"- Her alanın tür simgesini ve etiketini gösteren, koyu tema simge uyarlamasına sahip her zaman düzenlenebilir `worksheet_properties_definition` OWL bileşeni.\n"
+"- Bir şablonun sıfır özelliği olduğunda satır içi masaüstü **Özellik Ekle** istemini ve mobil düzen ipucunu gösteren `worksheet_properties` OWL bileşeni.\n"
+"- Etkin çalışma sayfası olan şablonları silmeden önce kullanıcıları uyaran `worksheet_template_form`, `worksheet_template_list` ve `worksheet_template_kanban` denetleyicileri.\n"
+"- Paylaşılan `worksheet.worksheet_template_properties_display` QWeb şablonu ve `worksheet_portal.scss` rapor stilleri.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil dokunmatik) `docs/assets/worksheet/` altında yakalanmıştır:\n"
+"\n"
+"- **Çalışma Sayfası Şablonları Görünümleri (Liste, Kanban ve Mobil)**\n"
+"\n"
+"  ![Çalışma Sayfası Şablonları Listesi](../../docs/assets/worksheet/worksheet-templates-list.png)\n"
+"\n"
+"  ![Çalışma Sayfası Şablonları Kanban](../../docs/assets/worksheet/worksheet-templates-kanban.png)\n"
+"\n"
+"  ![Çalışma Sayfası Şablonları Kanban (Mobil)](../../docs/assets/worksheet/worksheet-templates-kanban.mobile.png)\n"
+"\n"
+"- **Çalışma Sayfası Şablonu Oluşturucu (Açık, Koyu ve Mobil)**\n"
+"\n"
+"  ![Çalışma Sayfası Şablonu Formu (Açık)](../../docs/assets/worksheet/worksheet-template-form.png)\n"
+"\n"
+"  ![Çalışma Sayfası Şablonu Formu (Koyu)](../../docs/assets/worksheet/worksheet-template-form-dark.png)\n"
+"\n"
+"  ![Çalışma Sayfası Şablonu Formu (Mobil)](../../docs/assets/worksheet/worksheet-template-form.mobile.png)\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: worksheet
+#. odoo-javascript
+#: code:addons/worksheet/static/src/components/worksheet_properties_definition_field.xml:0
+#: code:addons/worksheet/static/src/components/worksheet_properties_field.xml:0
+msgid "Add Property"
+msgstr "Özellik Ekle"
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_form
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__company_id
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__currency_id
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_form
+msgid "Define sections and typed inputs below to structure worksheets using this template."
+msgstr "Bu şablonu kullanarak çalışma sayfalarını yapılandırmak için aşağıda bölümleri ve yazılı girdileri tanımlayın."
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_kanban
+msgid "Delete"
+msgstr "Sil"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_kanban
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__res_model
+msgid "Host Model"
+msgstr "Ana Model"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__name
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_list
+msgid "Name"
+msgstr "Ad"
+
+#. module: worksheet
+#. odoo-javascript
+#: code:addons/worksheet/static/src/views/worksheet_template_views.js:0
+msgid "One or more selected templates are already used by existing worksheets. Removing a template will also remove the worksheet data tied to it. Continue?"
+msgstr "Seçilen bir veya daha fazla şablon mevcut çalışma sayfaları tarafından zaten kullanılıyor. Bir şablonun kaldırılması ona bağlı çalışma sayfası verilerini de kaldırır. Devam edilsin mi?"
+
+#. module: worksheet
+#. odoo-javascript
+#: code:addons/worksheet/static/src/components/worksheet_properties_definition_field.js:0
+msgid "Property 1"
+msgstr "Özellik 1"
+
+#. module: worksheet
+#: model:ir.module.module,summary:base.module_worksheet
+msgid "Reusable property-based worksheet templates and printable summaries"
+msgstr "Yeniden kullanılabilir özellik tabanlı çalışma sayfası şablonları ve yazdırılabilir özetler"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_form
+msgid "Shared across companies"
+msgstr "Firmalar arasında paylaşılır"
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_properties_display
+msgid "Signature"
+msgstr "İmza"
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_search
+msgid "Template"
+msgstr "Şablon"
+
+#. module: worksheet
+#. odoo-python
+#: code:addons/worksheet/models/worksheet_template.py:0
+msgid "Template '%(tpl)s' cannot be limited to company '%(comp)s' because %(qty)s %(kind)s record(s) from another company reference it."
+msgstr "'%(tpl)s' şablonu '%(comp)s' firmasıyla sınırlandırılamaz çünkü başka bir firmadan %(qty)s %(kind)s kaydı ona başvuruyor."
+
+#. module: worksheet
+#. odoo-javascript
+#: code:addons/worksheet/static/src/components/worksheet_properties_definition_field.js:0
+msgid "Text"
+msgstr "Metin"
+
+#. module: worksheet
+#. odoo-python
+#: code:addons/worksheet/models/worksheet_template.py:0
+msgid "The specified host model '%s' is not registered in this database."
+msgstr "Belirtilen ana model '%s' bu veritabanında kayıtlı değil."
+
+#. module: worksheet
+#. odoo-javascript
+#: code:addons/worksheet/static/src/components/worksheet_properties_field.xml:0
+msgid "This template has no fields yet. Open this worksheet on a desktop browser to configure its layout."
+msgstr "Bu şablonun henüz alanı yok. Düzenini yapılandırmak için bu çalışma sayfasını masaüstü tarayıcıda açın."
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_properties_display
+msgid "Worksheet"
+msgstr "Çalışma Sayfası"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__worksheet_count
+msgid "Worksheet Count"
+msgstr "Çalışma Sayfası Sayısı"
+
+#. module: worksheet
+#: model:ir.model.fields,field_description:worksheet.field_worksheet_template__worksheet_properties_definition
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_form
+msgid "Worksheet Fields"
+msgstr "Çalışma Sayfası Alanları"
+
+#. module: worksheet
+#. odoo-javascript
+#: code:addons/worksheet/static/src/components/worksheet_properties_field.js:0
+msgid "Worksheet Properties"
+msgstr "Çalışma Sayfası Özellikleri"
+
+#. module: worksheet
+#. odoo-javascript
+#: code:addons/worksheet/static/src/components/worksheet_properties_definition_field.js:0
+msgid "Worksheet Properties Definition"
+msgstr "Çalışma Sayfası Özellikleri Tanımı"
+
+#. module: worksheet
+#: model:ir.model,name:worksheet.model_worksheet_template
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_form
+msgid "Worksheet Template"
+msgstr "Çalışma Sayfası Şablonu"
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_list
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_search
+msgid "Worksheet Templates"
+msgstr "Çalışma Sayfası Şablonları"
+
+#. module: worksheet
+#: model:ir.module.module,shortdesc:base.module_worksheet
+msgid "Worksheets"
+msgstr "Çalışma Sayfaları"
+
+#. module: worksheet
+#: model_terms:ir.ui.view,arch_db:worksheet.worksheet_template_view_form
+msgid "e.g. Incoming Inspection Sheet"
+msgstr "ör. Gelen Muayene Formu"
