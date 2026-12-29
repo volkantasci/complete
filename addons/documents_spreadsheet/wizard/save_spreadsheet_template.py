@@ -8,7 +8,7 @@ from odoo.addons.spreadsheet_edition.models.spreadsheet_mixin import (
     _decode_binary_text,
     _strip_comments_from_json_data,
 )
-from odoo.tools import BinaryBytes
+from odoo.tools import BinaryBytes, clean_context
 
 _WIZ_MODEL = "save.spreadsheet.template"
 _TPL_MODEL = "spreadsheet.template"
@@ -35,11 +35,13 @@ class SaveWorkbookAsTemplateWizard(models.TransientModel):
         vals = {
             "name": (self.template_name or "").strip() or _("Untitled template"),
             "spreadsheet_binary_data": BinaryBytes(cleaned),
-            "thumbnail": self.thumbnail or False,
         }
         if self.display_thumbnail:
             vals["display_thumbnail"] = self.display_thumbnail
-        created = self.env[_TPL_MODEL].create(vals)
+        # Save the template with a cleaned context so no transient/action context
+        # values leak into the created template record.
+        env = self.env(context=clean_context(self.env.context))
+        created = env[_TPL_MODEL].create(vals)
         created._delete_comments_from_data()
         return {
             "type": "ir.actions.client",

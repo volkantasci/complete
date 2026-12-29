@@ -787,3 +787,91 @@ class TestDocumentsSpreadsheetSuite(HttpCase):
             login="admin",
             ready="document.readyState === 'complete'",
         )
+
+    def test_r14_root_relationship_file_extracted(self) -> None:
+        buf = io.BytesIO(_build_xlsx_archive(sheet_count=1, include_image=False))
+        with zipfile.ZipFile(buf, "a", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr(
+                "_rels/.rels",
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/'
+                'relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+            )
+        att = self.env["ir.attachment"].create(
+            {"name": "root_rels.xlsx", "raw": buf.getvalue(), "mimetype": _XLSX_MIME}
+        )
+        doc = self.env[_DOC_MODEL].create(
+            {
+                "name": "root_rels.xlsx",
+                "type": "binary",
+                "folder_id": self.work_folder.id,
+                "attachment_id": att.id,
+            }
+        )
+        unzipped, _images = doc._unzip_xlsx()
+        self.assertIn("_rels/.rels", unzipped)
+        self.assertIn("xl/workbook.xml", unzipped)
+        self.assertIn("xl/_rels/workbook.xml.rels", unzipped)
+        self.assertIsInstance(unzipped["_rels/.rels"], str)
+        # Non-whitelisted files stay ignored.
+        buf2 = io.BytesIO(
+            _build_xlsx_archive(sheet_count=1, include_image=False, extra_file="xl/notes.exe")
+        )
+        att2 = self.env["ir.attachment"].create(
+            {"name": "root_rels2.xlsx", "raw": buf2.getvalue(), "mimetype": _XLSX_MIME}
+        )
+        doc2 = self.env[_DOC_MODEL].create(
+            {
+                "name": "root_rels2.xlsx",
+                "type": "binary",
+                "folder_id": self.work_folder.id,
+                "attachment_id": att2.id,
+            }
+        )
+        unzipped2, _images2 = doc2._unzip_xlsx()
+        self.assertNotIn("xl/notes.exe", unzipped2)
+
+    def test_r15_save_template_stores_display_thumbnail_and_clean_context(self) -> None:
+        thumb_b64 = base64.b64encode(_TINY_PNG).decode("ascii")
+        wiz = (
+            self.env[_SAVE_WIZ]
+            .with_user(self.doc_user_a)
+            .with_context(
+                default_template_name="R15 Template",
+                default_thumbnail=thumb_b64,
+                default_display_thumbnail=thumb_b64,
+                default_spreadsheet_data=json.dumps(_sample_workbook("R15")),
+                active_model="ir.actions.actions",
+                active_id=1,
+                search_default_mine=1,
+                bin_size=True,
+                default_sequence=999,
+            )
+            .create({})
+        )
+        wiz.save_template()
+        tpl = (
+            self.env[_TPL_MODEL]
+            .sudo()
+            .search([("name", "=", "R15 Template")], order="id desc", limit=1)
+        )
+        self.assertTrue(tpl)
+        # The shared thumbnail field stays empty; the creator's per-user display
+        # thumbnail carries the supplied image.
+        self.assertFalse(tpl.thumbnail)
+        self.assertTrue(tpl.display_thumbnail)
+        thumb_att = self.env["ir.attachment"].sudo().search(
+            [
+                ("res_field", "=", "display_thumbnail"),
+                ("res_model", "=", _TPL_MODEL),
+                ("res_id", "=", tpl.id),
+                ("create_uid", "=", self.doc_user_a.id),
+            ]
+        )
+        self.assertTrue(thumb_att)
+        # The template is created with a cleaned context: a context default on an
+        # unrelated field does not leak into the created template record.
+        self.assertEqual(tpl.sequence, 100)
+        # The template data (name and comment stripping) is unchanged.
+        self.assertEqual(tpl.name, "R15 Template")
+        self.assertNotIn("comments", json.loads(tpl.spreadsheet_data)["sheets"][0])
