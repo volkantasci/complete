@@ -67,10 +67,15 @@ class TestMrpAccountantSettings(TransactionCase):
             {"company_id": company.id}
         )
 
+    def _admin_env(self):
+        """A superuser environment with the admin/settings groups, independent of
+        whatever other tests in the suite changed on the default test user."""
+        admin = self.env.ref("base.user_admin")
+        return self.env(user=admin, su=True, context=dict(self.env.context))
+
     def _view_arch(self):
-        return self.env["res.config.settings"].get_views([(False, "form")])["views"]["form"][
-            "arch"
-        ]
+        env = self._admin_env()
+        return env["res.config.settings"].get_views([(False, "form")])["views"]["form"]["arch"]
 
     def test_01_fields_are_exposed_and_have_help(self):
         fields = self.env["res.config.settings"]._fields
