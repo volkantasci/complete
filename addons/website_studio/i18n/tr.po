@@ -1,0 +1,283 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_studio
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "<i class=\"oi o_button_icon\" data-icon=\"public\" title=\"Open published page on website\"/>"
+msgstr "<i class=\"oi o_button_icon\" data-icon=\"public\" title=\"Yayımlanan sayfayı web sitesinde aç\"/>"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.listing_layout_switcher
+msgid ""
+"<i class=\"oi\" data-icon=\"grid_view\"/>\n"
+"                <span class=\"d-none d-sm-inline\">Grid</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"grid_view\"/>\n"
+"                <span class=\"d-none d-sm-inline\">Izgara</span>"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.listing_layout_switcher
+msgid ""
+"<i class=\"oi\" data-icon=\"view_list\"/>\n"
+"                <span class=\"o_wstudio_layout_lbl d-none d-sm-inline\">List</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"view_list\"/>\n"
+"                <span class=\"o_wstudio_layout_lbl d-none d-sm-inline\">Liste</span>"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid ""
+"<span class=\"o_stat_text\">Go to</span>\n"
+"                                <span class=\"o_stat_text\">Website</span>"
+msgstr ""
+"<span class=\"o_stat_text\">Git</span>\n"
+"                                <span class=\"o_stat_text\">Web Sitesi</span>"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.default_form_field_name
+msgid "<span class=\"s_website_form_mark\"> *</span>"
+msgstr "<span class=\"s_website_form_mark\"> *</span>"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "<span class=\"text-muted\">/model/</span>"
+msgstr "<span class=\"text-muted\">/model/</span>"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.default_record_page
+msgid "Breadcrumb"
+msgstr "İçerik Haritası"
+
+#. module: website_studio
+#. odoo-javascript
+#: code:addons/website_studio/static/src/builder/studio_form_option_plugin.js:0
+msgid "Choose Target Model"
+msgstr "Hedef Model Seç"
+
+#. module: website_studio
+#: model:ir.module.module,description:base.module_website_studio
+msgid "Connects Studio with Website so designers can scaffold model listing and detail pages directly from the Studio editor and bind Website Builder forms to concrete non-transient models."
+msgstr "Tasarımcıların model listeleme ve ayrıntı sayfalarını doğrudan Studio düzenleyicisinden oluşturmasını ve Website Oluşturucu formlarını geçici olmayan somut modellere bağlamasını sağlamak için Studio ile Website modüllerini birbirine bağlar."
+
+#. module: website_studio
+#. odoo-javascript
+#. odoo-python
+#: code:addons/website_studio/controllers/main.py:0
+#: code:addons/website_studio/static/src/builder/studio_form_option_plugin.js:0
+msgid "Create %s"
+msgstr "Oluştur %s"
+
+#. module: website_studio
+#: model:ir.model.fields,field_description:website_studio.field_website_controller_page__auto_single_page
+msgid "Create Single Page"
+msgstr "Tek Sayfa Oluştur"
+
+#. module: website_studio
+#: model:ir.model.fields,field_description:website_studio.field_website_controller_page__use_menu
+msgid "Create Website Menu"
+msgstr "Web Sitesi Menüsü Oluştur"
+
+#. module: website_studio
+#: model:ir.model.fields,field_description:website_studio.field_website_controller_page__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "Domain"
+msgstr "Filtre"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "Exposed model"
+msgstr "Sunulan model"
+
+#. module: website_studio
+#. odoo-javascript
+#: code:addons/website_studio/static/src/builder/studio_form_option_plugin.xml:0
+msgid "Form Access"
+msgstr "Form Erişimi"
+
+#. module: website_studio
+#: model:ir.module.module,summary:base.module_website_studio
+msgid "Generate adaptive Website Model Pages and expose any model in Website Form Builder"
+msgstr "Uyarlanabilir Website Model Sayfaları oluşturun ve herhangi bir modeli Website Form Oluşturucu'da sunun"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.listing_layout_switcher
+msgid "Grid view"
+msgstr "Izgara görünümü"
+
+#. module: website_studio
+#: model:ir.model.fields,field_description:website_studio.field_website_controller_page__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.listing_layout_switcher
+msgid "List view"
+msgstr "Liste Görünümü"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.listing_layout_switcher
+msgid "Listing layout"
+msgstr "Liste düzeni"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.select_simple_ir_model
+msgid "Model Name"
+msgstr "Model Adı"
+
+#. module: website_studio
+#: model:ir.model,name:website_studio.model_website_controller_page
+msgid "Model Page"
+msgstr "Model Sayfası"
+
+#. module: website_studio
+#. odoo-javascript
+#: code:addons/website_studio/static/src/studio/model_page_tab.js:0
+msgid "Model Pages"
+msgstr "Model Sayfaları"
+
+#. module: website_studio
+#. odoo-javascript
+#: code:addons/website_studio/static/src/studio/model_page_tab.js:0
+msgid "Model pages are unavailable for abstract models."
+msgstr "Model sayfaları soyut modeller için kullanılamaz."
+
+#. module: website_studio
+#. odoo-javascript
+#: code:addons/website_studio/static/src/studio/model_page_tab.js:0
+msgid "Model pages are unavailable for database SQL-view models."
+msgstr "Model sayfaları veritabanı SQL görünüm modelleri için kullanılamaz."
+
+#. module: website_studio
+#. odoo-javascript
+#: code:addons/website_studio/static/src/studio/model_page_tab.js:0
+msgid "Model pages are unavailable for temporary wizard models."
+msgstr "Model sayfaları geçici sihirbaz modelleri için kullanılamaz."
+
+#. module: website_studio
+#. odoo-javascript
+#: code:addons/website_studio/static/src/builder/studio_form_option_plugin.xml:0
+msgid "More models..."
+msgstr "Daha fazla model..."
+
+#. module: website_studio
+#. odoo-python
+#: code:addons/website_studio/controllers/main.py:0
+msgid "Name"
+msgstr "Adı"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.default_listing
+msgid "No matching records are available yet."
+msgstr "Henüz eşleşen kayıt yok."
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "Page"
+msgstr "Sayfa"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "Page Title"
+msgstr "Sayfa Başlığı"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "Published"
+msgstr "Yayımlandı"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "Records & Options"
+msgstr "Kayıtlar ve Seçenekler"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.default_listing
+msgid "Search"
+msgstr "Arama"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.default_listing
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.select_simple_ir_model
+msgid "Select Model"
+msgstr "Model Seç"
+
+#. module: website_studio
+#. odoo-javascript
+#: code:addons/website_studio/static/src/studio/model_page_tab.js:0
+msgid "Select a stored model to configure website pages."
+msgstr "Web sitesi sayfalarını yapılandırmak için saklanan bir model seçin."
+
+#. module: website_studio
+#. odoo-python
+#: code:addons/website_studio/controllers/main.py:0
+msgid "Studio administrator privileges are required for this operation."
+msgstr "Bu işlem için Studio yöneticisi ayrıcalıkları gerekir."
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.select_simple_ir_model
+msgid "Technical Name"
+msgstr "Teknik Ad"
+
+#. module: website_studio
+#: model:ir.model.fields,field_description:website_studio.field_website_controller_page__name
+msgid "The name is used to generate the URL and is shown in the browser title bar"
+msgstr "Ad, URL oluşturmak ve tarayıcı başlık çubuğunda görüntülenmek için kullanılır."
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "URL"
+msgstr "URL"
+
+#. module: website_studio
+#. odoo-python
+#: code:addons/website_studio/models/website_controller_page.py:0
+msgid "Website Description"
+msgstr "Web Sitesi Açıklaması"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "Website Model Page"
+msgstr "Website Model Sayfası"
+
+#. module: website_studio
+#: model:ir.module.module,shortdesc:base.module_website_studio
+msgid "Website Studio"
+msgstr "Website Studio"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "auto-generated"
+msgstr "otomatik oluşturulur"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.website_controller_page_form_dialog
+msgid "e.g. Product Catalog"
+msgstr "örn. Ürün Kataloğu"
+
+#. module: website_studio
+#: model_terms:ir.ui.view,arch_db:website_studio.default_listing
+msgid "item(s) available"
+msgstr "öğe mevcut"
