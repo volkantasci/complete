@@ -648,6 +648,83 @@ class TestKnowledgeHttpAndPortal(HttpCase):
             timeout=120,
         )
 
+    def test_options_toggle_template_gallery_saves_before_write(self):
+        """R30/A24: options toggle saves the dirty form, writes by resId, reloads, notifies."""
+        Article = self.env["knowledge.article"]
+        article = Article.create(
+            {
+                "name": "Template Toggle Article",
+                "internal_permission": "write",
+                "body": "<h1>Template Toggle Article</h1><p>Draft body.</p>",
+            }
+        )
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 25000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    // Dirty the form through the title input (in-line save on blur).
+    const titleInput = await waitFor(
+        () => document.querySelector(".o_knowledge_bc_title_input"),
+        "inline title input"
+    );
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        "value"
+    ).set;
+    nativeSetter.call(titleInput, "Template Toggle Article Renamed");
+    titleInput.dispatchEvent(new Event("input", { bubbles: true }));
+    await waitFor(
+        () => document.querySelector(".o_knowledge_save_btn") || document.querySelector(".o_knowledge_bc_title_input").value.includes("Renamed"),
+        "dirty form state"
+    );
+    // Open the options dropdown and toggle Add to Templates.
+    document.querySelector(".o_knowledge_options_btn").click();
+    const addItem = await waitFor(() => {
+        const items = [...document.querySelectorAll(".o_knowledge_options_menu .o-dropdown-item, .o_knowledge_options_menu .dropdown-item")];
+        return items.find((el) => (el.textContent || "").includes("Add to Templates"));
+    }, "Add to Templates menu item");
+    addItem.click();
+    await waitFor(
+        () => [...document.querySelectorAll(".o_notification")].some((el) => (el.textContent || "").includes("Article added to Shared Templates")),
+        "template added notification"
+    );
+    // After save + reload the form should no longer be dirty and the menu
+    // should now offer removing it from templates.
+    await waitFor(
+        () => document.querySelector(".o_knowledge_bc_title_input").value === "Template Toggle Article Renamed",
+        "saved renamed title reloaded"
+    );
+    await new Promise((r) => setTimeout(r, 400));
+    document.querySelector(".o_knowledge_options_btn").click();
+    const removeItem = await waitFor(() => {
+        const items = [...document.querySelectorAll(".o_knowledge_options_menu .o-dropdown-item, .o_knowledge_options_menu .dropdown-item")];
+        return items.find((el) => (el.textContent || "").includes("Remove from Templates"));
+    }, "Remove from Templates menu item after reload");
+    removeItem.click();
+    await waitFor(
+        () => [...document.querySelectorAll(".o_notification")].some((el) => (el.textContent || "").includes("Article removed from Shared Templates")),
+        "template removed notification"
+    );
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/odoo/action-knowledge.knowledge_article_action_form/{article.id}",
+            code,
+            login="admin",
+            timeout=120,
+        )
+        article.invalidate_recordset(["name", "is_listed_in_templates_gallery"])
+        self.assertEqual(article.name, "Template Toggle Article Renamed")
+        self.assertFalse(article.is_listed_in_templates_gallery)
+
 @tagged("post_install", "-at_install")
 class TestKnowledgeMobileUi(HttpCase):
     """Issue #6: the mobile Knowledge workspace never overflows horizontally and its drawers

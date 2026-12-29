@@ -206,3 +206,65 @@ class TestWebsiteKnowledge(HttpCase):
         self.assertIn(cover.attachment_url, page.text)
         cover_resp = self.url_open(cover.attachment_url)
         self.assertEqual(cover_resp.status_code, 200)
+
+    def test_published_shared_article_readable_but_not_in_sidebar_tree(self):
+        """R27: a published Shared/Private article stays readable but is not sidebar-listed."""
+        Users = self.env["res.users"].with_context(
+            no_reset_password=True,
+            knowledge_skip_onboarding_article=True,
+        )
+        Group = [
+            (6, 0, [self.env.ref("base.group_user").id, self.env.ref("base.group_user_regular").id])
+        ]
+        owner = Users.create(
+            {
+                "name": "Published Owner",
+                "login": "published_owner_wk",
+                "email": "published_owner_wk@example.test",
+                "group_ids": Group,
+            }
+        )
+        peer = Users.create(
+            {
+                "name": "Published Peer",
+                "login": "published_peer_wk",
+                "email": "published_peer_wk@example.test",
+                "group_ids": Group,
+            }
+        )
+        Article = self.env["knowledge.article"]
+        shared = Article.with_user(owner).create(
+            {
+                "name": "Published Shared Guide",
+                "body": "<h1>Published Shared Guide</h1>",
+                "internal_permission": "none",
+                "article_member_ids": [
+                    (0, 0, {"partner_id": owner.partner_id.id, "permission": "write"}),
+                    (0, 0, {"partner_id": peer.partner_id.id, "permission": "read"}),
+                ],
+            }
+        )
+        self.assertEqual(shared.category, "shared")
+        shared.write({"website_published": True})
+        outsider = Users.create(
+            {
+                "name": "Published Outsider",
+                "login": "published_outsider_wk",
+                "email": "published_outsider_wk@example.test",
+                "group_ids": Group,
+            }
+        )
+        self.assertEqual(shared.category, "shared")
+        # Published shared article is readable by an internal non-member through
+        # the website publication rule, but is not listed in their sidebar.
+        shared.with_user(outsider).check_access("read")
+        self.assertFalse(shared.with_user(outsider).user_has_access)
+        sidebar = Article.with_user(outsider).get_sidebar_articles()
+        self.assertNotIn(
+            shared.id,
+            {
+                node["id"]
+                for section in ("shared", "private", "workspace")
+                for node in sidebar[section]
+            },
+        )
