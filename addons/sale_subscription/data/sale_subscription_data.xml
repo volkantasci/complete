@@ -51,6 +51,12 @@
         <field eval="False" name="visible_in_portal"/>
         <field eval="True" name="is_protected"/>
     </record>
+    <record model="sale.order.close.reason" id="close_reason_renewed">
+        <field name="name">Renewed</field>
+        <field name="sequence">95</field>
+        <field eval="False" name="visible_in_portal"/>
+        <field eval="True" name="is_protected"/>
+    </record>
 
     <!-- Email Templates -->
     <record model="mail.template" id="mail_template_payment_reminder">
