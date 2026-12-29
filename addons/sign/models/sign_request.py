@@ -774,18 +774,15 @@ class SignRequest(models.Model):
         ref = self.reference_doc
         if not ref or not ref.exists():
             return False
-        # Prefer contextual window actions bound to the linked record's form,
-        # ignoring actions whose context or domain depends on the active record
-        # id so a list filtered by the current record is never picked (R19).
-        model_rec = (
-            self.env["ir.model"].sudo().search([("model", "=", ref._name)], limit=1)
-        )
-        candidates = self.env["ir.actions.act_window"].sudo()
-        if model_rec:
-            candidates = candidates.search(
+        # Candidate window actions of the linked record's model, ignoring any
+        # whose context or domain depends on the active record id so a list
+        # filtered by the current record is never picked (R19).
+        candidates = (
+            self.env["ir.actions.act_window"]
+            .sudo()
+            .search(
                 [
-                    ("binding_model_id", "=", model_rec.id),
-                    ("binding_view_types", "ilike", "form"),
+                    ("res_model", "=", ref._name),
                     ("context", "not ilike", "active_id"),
                     "|",
                     ("domain", "=", False),
@@ -794,6 +791,7 @@ class SignRequest(models.Model):
                 order="id asc",
                 limit=1,
             )
+        )
         if candidates:
             action = candidates._get_action_dict()
             action.update(

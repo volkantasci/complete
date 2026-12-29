@@ -11,7 +11,7 @@
                     name="open_applicant_sign_requests"
                     type="object"
                     class="oe_stat_button"
-                    groups="sign.group_sign_user"
+                    groups="sign.group_sign_user,hr_recruitment.group_hr_recruitment_user"
                     invisible="sign_request_count == 0"
                 >
                     <i data-icon="edit" class="oi oi-filled o_button_icon"/>

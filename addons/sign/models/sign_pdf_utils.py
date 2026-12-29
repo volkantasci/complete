@@ -11,7 +11,7 @@ import os
 from datetime import UTC, datetime
 
 from odoo.exceptions import ValidationError
-from odoo.tools.pdf import PdfFileReader, PdfFileWriter
+from odoo.tools.pdf import NameObject, PdfFileReader, PdfFileWriter
 from odoo.tools.pdf.incremental_pdf_merge import IncrementalPdfMerge
 from odoo.tools.pdf.signature import PdfSigner
 from PIL import Image
@@ -148,7 +148,7 @@ def lock_pdf_acroform(pdf_bytes: bytes) -> bytes:
                 annot = annot_ref.get_object()
                 if annot.get("/Subtype") == "/Widget" and annot.get("/FT") != "/Sig":
                     ff = int(annot.get("/Ff", 0))
-                    annot["/Ff"] = type(annot.get("/Ff", 0))(ff | 1)
+                    annot[NameObject("/Ff")] = type(annot.get("/Ff", 0))(ff | 1)
         out = io.BytesIO()
         writer.write(out)
         return out.getvalue()

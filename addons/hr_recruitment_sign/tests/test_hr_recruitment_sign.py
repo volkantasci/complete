@@ -97,3 +97,77 @@ class TestHrRecruitmentSign(TransactionCase):
         action = applicant.create_employee_from_applicant()
         employee = self.env["hr.employee"].browse(action["res_id"])
         self.assertIn(req, employee.sign_request_ids)
+
+    def test_r21_applicant_sign_button_group_or_condition(self):
+        from lxml import etree
+
+        raw_view = self.env.ref("hr_recruitment_sign.hr_applicant_sign_view_form")
+        raw_button = etree.fromstring(raw_view.arch).xpath(
+            "//button[@name='open_applicant_sign_requests']"
+        )
+        self.assertEqual(len(raw_button), 1)
+        groups = (raw_button[0].get("groups") or "").split(",")
+        self.assertEqual(
+            set(groups),
+            {"sign.group_sign_user", "hr_recruitment.group_hr_recruitment_user"},
+            "The signature button must require Sign User OR Recruitment User",
+        )
+        self.assertEqual(raw_button[0].get("type"), "object")
+        self.assertEqual(raw_button[0].get("invisible"), "sign_request_count == 0")
+
+        base_user_group = self.env.ref("base.group_user")
+        recruitment_group = self.env.ref("hr_recruitment.group_hr_recruitment_user")
+        sign_group = self.env.ref("sign.group_sign_user")
+
+        def _make_user(login, groups):
+            return self.env["res.users"].create(
+                {
+                    "name": login,
+                    "login": login,
+                    "email": f"{login}@example.test",
+                    "group_ids": [Command.set([g.id for g in groups])],
+                }
+            )
+
+        # Recruitment user (implies Sign User) sees the button with its count field.
+        recruiter = _make_user("r21_recruiter", [base_user_group, recruitment_group])
+        self.assertTrue(recruiter.has_group("hr_recruitment.group_hr_recruitment_user"))
+        recruiter_arch = self.env["hr.applicant"].with_user(recruiter).get_view(
+            view_type="form"
+        )["arch"]
+        recruiter_buttons = etree.fromstring(recruiter_arch).xpath(
+            "//button[@name='open_applicant_sign_requests']"
+        )
+        self.assertEqual(len(recruiter_buttons), 1)
+        button = recruiter_buttons[0]
+        self.assertEqual(button.get("type"), "object")
+        self.assertEqual(button.xpath(".//i/@data-icon"), ["edit"])
+        self.assertEqual(button.get("invisible"), "sign_request_count == 0")
+        statinfo = button.xpath(".//field[@name='sign_request_count']")
+        self.assertEqual(len(statinfo), 1)
+        self.assertEqual(statinfo[0].get("widget"), "statinfo")
+        self.assertEqual(statinfo[0].get("string"), "Signature Requests")
+
+        # A user holding neither group does not see the button at all.
+        plain_user = _make_user("r21_plain", [base_user_group])
+        self.assertFalse(plain_user.has_group("hr_recruitment.group_hr_recruitment_user"))
+        self.assertFalse(plain_user.has_group("sign.group_sign_user"))
+        plain_arch = self.env["hr.applicant"].with_user(plain_user).get_view(
+            view_type="form"
+        )["arch"]
+        self.assertFalse(
+            etree.fromstring(plain_arch).xpath(
+                "//button[@name='open_applicant_sign_requests']"
+            ),
+            "A user without Sign User or Recruitment User must not see the signature button",
+        )
+
+        # A Sign User without Recruitment User still sees the button.
+        sign_user = _make_user("r21_sign", [base_user_group, sign_group])
+        self.assertFalse(sign_user.has_group("hr_recruitment.group_hr_recruitment_user"))
+        sign_arch = self.env["hr.applicant"].with_user(sign_user).get_view(
+            view_type="form"
+        )["arch"]
+        self.assertTrue(
+            etree.fromstring(sign_arch).xpath("//button[@name='open_applicant_sign_requests']")
+        )
