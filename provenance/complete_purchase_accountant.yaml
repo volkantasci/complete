@@ -1,0 +1,37 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_purchase_accountant
+track: original
+design_doc: docs/modules/accounting/purchase_accountant.md
+public_sources:
+- 'Owner R2 requirement: purchase accountant accrual bridge (050a) — open the accrual wizard from purchase order lines and show the accrual entries on the purchase order (original Complete feature; not EE parity)'
+- 'Odoo 20 Community public source: account.accrued.orders.wizard accrual engine, purchase.action_accrued_expense_entry_purchase_order_line server action, purchase.order.line accrual fields and purchase.order form button box'
+- 'Complete account_reports public source: account_reports.action_view_account_accrual_entries list action and account.move._get_active_accrual_domain'
+implementer_sessions:
+- 9bfb5647-e9ca-4538-8a19-47a31404a3d2
+- ae17975e-8222-42fa-97a9-87ae7b4e2070
+overlap:
+  ratio: 0.0318
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_purchase_accountant/models/purchase_order.py
+    line: 38
+    reason: required 050a work-order method name action_open_accrual_moves on purchase.order
+  - file: addons/complete_purchase_accountant/models/purchase_order_line.py
+    line: 42
+    reason: required CE server-action method name action_open_accrual_wizard and generic method boilerplate
+  - file: addons/complete_purchase_accountant/models/purchase_order_line.py
+    line: 50
+    reason: generic ir.actions.act_window dictionary keys and the CE wizard view name 'Make Accrual Entries'
+  - file: addons/complete_purchase_accountant/tests/test_purchase_accountant.py
+    line: 31
+    reason: generic Odoo account.account liability_current lookup boilerplate
+  - file: addons/complete_purchase_accountant/tests/test_purchase_accountant.py
+    line: 67
+    reason: generic ir.actions.act_window test assertions boilerplate
+dates:
+  implemented: '2026-12-29'
+  verified: '2026-12-29'
+approvals:
+- 'owner: R2 program and 050a purchase accountant scope approved (2026-12-29)'
+- 'supervisor: fresh-DB Odoo test run complete_purchase_accountant 0 failed, 0 error(s) of 6 tests (complete_purchase_accountant: 8 tests); overlap provenance_check on EE 20261223/CE 20261223 = 5/157 lines, ratio 0.0318, longest_run 1 (PASS); make gate and ruff checked (2026-12-29)'

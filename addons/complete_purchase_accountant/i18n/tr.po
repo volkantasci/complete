@@ -1,0 +1,37 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_purchase_accountant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 22:50+0000\n"
+"PO-Revision-Date: 2026-12-29 22:50+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: complete_purchase_accountant
+#: model:ir.module.module,shortdesc:base.module_complete_purchase_accountant
+msgid "Purchase Accountant"
+msgstr "Satınalma Muhasebesi"
+
+#. module: complete_purchase_accountant
+#: model:ir.module.module,summary:base.module_complete_purchase_accountant
+msgid "Purchase accrual entry point: accrual wizard from purchase order lines and accrual smart button on purchase orders"
+msgstr "Satınalma tahakkuk giriş noktası: satınalma siparişi satırlarından tahakkuk sihirbazı ve satınalma siparişlerinde tahakkuk akıllı düğmesi"
+
+#. module: complete_purchase_accountant
+#: model:ir.model.fields,field_description:complete_purchase_accountant.field_purchase_order__accrual_move_count
+msgid "Accrual Entries"
+msgstr "Tahakkuk Kayıtları"
+
+#. module: complete_purchase_accountant
+#: code:addons/complete_purchase_accountant/models/purchase_order_line.py:0
+msgid "Make Accrual Entries"
+msgstr "Tahakkuk Girişleri Yap"
