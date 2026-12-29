@@ -1,0 +1,77 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_subcontracting_quality
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: mrp_subcontracting_quality
+#: model:ir.module.module,description:base.module_mrp_subcontracting_quality
+msgid ""
+"# MRP Subcontracting Quality (`mrp_subcontracting_quality`)\n"
+"\n"
+"Auto-installed runtime bridge (`auto_install: True`) linking **Quality Control** (`quality_control`) and **MRP Subcontracting** (`mrp_subcontracting`).\n"
+"\n"
+"- **Dependencies:** `quality_control`, `mrp_subcontracting`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Allows authenticated subcontractor portal users editing subcontracted component move lines to remove pending linked quality checks via tightly scoped `sudo()` elevation without leaking elevated rights beyond the unlink operation.\n"
+"- Keeps non-subcontractor portal users strictly blocked with `AccessError`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"This addon is a runtime-only portal access-control bridge with no standalone screens.\n"
+msgstr ""
+"# MRP Fason Kalite (`mrp_subcontracting_quality`)\n"
+"\n"
+"**Kalite Kontrol** (`quality_control`) ve **MRP Fason** (`mrp_subcontracting`) modüllerini birbirine bağlayan otomatik kurulan çalışma zamanı köprüsü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `quality_control`, `mrp_subcontracting`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Fason bileşen hareket satırlarını düzenleyen kimliği doğrulanmış fason portal kullanıcılarının, yükseltilmiş hakları silme işleminin ötesine sızdırmadan, sıkı kapsamlı `sudo()` yükseltmesiyle bekleyen bağlı kalite kontrollerini kaldırmasına izin verir.\n"
+"- Fason olmayan portal kullanıcılarını `AccessError` ile kesin olarak engeller.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Bu eklenti bağımsız ekranı olmayan, yalnızca çalışma zamanında portal erişim denetimi sağlayan bir köprüdür.\n"
+
+#. module: mrp_subcontracting_quality
+#: model:ir.model.fields,field_description:mrp_subcontracting_quality.field_stock_move_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: mrp_subcontracting_quality
+#: model:ir.model.fields,field_description:mrp_subcontracting_quality.field_stock_move_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_subcontracting_quality
+#: model:ir.module.module,shortdesc:base.module_mrp_subcontracting_quality
+msgid "MRP Subcontracting Quality"
+msgstr "MRP Fason Kalite"
+
+#. module: mrp_subcontracting_quality
+#: model:ir.model,name:mrp_subcontracting_quality.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Hareketleri (Stok Hareket Satırı)"
+
+#. module: mrp_subcontracting_quality
+#: model:ir.module.module,summary:base.module_mrp_subcontracting_quality
+msgid "Safe quality-check cleanup when subcontractor portal users edit component lines"
+msgstr "Fason portal kullanıcıları bileşen satırlarını düzenlediğinde güvenli kalite kontrolü temizliği"

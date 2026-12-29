@@ -1,0 +1,130 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_project_forecast
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: sale_project_forecast
+#: model:ir.module.module,description:base.module_sale_project_forecast
+msgid ""
+"# Sale Project Forecast (`sale_project_forecast`)\n"
+"\n"
+"Clean-room bridge synchronizing Sales Order Items with Projects and Tasks on generated Planning shifts, service product policies, and resource auto-planning.\n"
+"\n"
+"- **Dependencies:** `sale_project`, `sale_planning`, `project_forecast`\n"
+"- **Auto-Install:** Yes (`application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Automatically propagates a confirmed Sales Order Line's linked Project and Task onto generated shifts and synchronizes Project, Task, and Sales Order Item selections bidirectionally on shift forms.\n"
+"- Clears and disables **Plan Services** for manually delivered or milestone-billed service products, prioritizes single task assignees during order auto-planning, and aligns Gantt group-expansion contexts across all Schedule actions.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Planning Shift Form with Project, Task, Sales Order and Recorded Smart Buttons](../../docs/assets/sale_project_forecast/13-planning-shift-form-project-sale.png)\n"
+msgstr ""
+"# Satış Proje Tahmini (`sale_project_forecast`)\n"
+"\n"
+"Oluşturulan Planlama vardiyalarında Satış Siparişi Kalemlerini Projeler ve Görevlerle eşitleyen, hizmet ürünü ilkeleri ve kaynak otomatik planlaması sağlayan temiz oda köprüsü.\n"
+"\n"
+"- **Bağımlılıklar:** `sale_project`, `sale_planning`, `project_forecast`\n"
+"- **Otomatik Kurulum:** Evet (`application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Onaylanmış bir Satış Siparişi Satırına bağlı Proje ve Görevi oluşturulan vardiyalara otomatik olarak yayar ve vardiya formlarında Proje, Görev ve Satış Siparişi Kalemi seçimlerini iki yönlü olarak eşitler.\n"
+"- Elle teslim edilen veya kilometre taşı faturalı hizmet ürünleri için **Hizmetleri Planla** seçeneğini temizler ve devre dışı bırakır, sipariş otomatik planlamasında tek görev atananları önceliklendirir ve tüm Planlama eylemlerinde Gantt grup genişletme bağlamlarını hizalar.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Proje, Görev, Satış Siparişi ve Kayıtlı Akıllı Düğmelerle Planlama Vardiyası Formu](../../docs/assets/sale_project_forecast/13-planning-shift-form-project-sale.png)\n"
+
+#. module: sale_project_forecast
+#: model:ir.model.fields,field_description:sale_project_forecast.field_planning_slot__allow_billable
+msgid "Billable"
+msgstr "Faturalanabilir"
+
+#. module: sale_project_forecast
+#: model:ir.module.module,summary:base.module_sale_project_forecast
+msgid "Bridge Sale Planning and Project Planning on generated shifts"
+msgstr "Oluşturulan vardiyalarda Satış Planlaması ve Proje Planlamasını köprüler"
+
+#. module: sale_project_forecast
+#: model:ir.model.fields,field_description:sale_project_forecast.field_planning_role__display_name
+#: model:ir.model.fields,field_description:sale_project_forecast.field_planning_slot__display_name
+#: model:ir.model.fields,field_description:sale_project_forecast.field_product_template__display_name
+#: model:ir.model.fields,field_description:sale_project_forecast.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: sale_project_forecast
+#: model:ir.model.fields,field_description:sale_project_forecast.field_planning_role__id
+#: model:ir.model.fields,field_description:sale_project_forecast.field_planning_slot__id
+#: model:ir.model.fields,field_description:sale_project_forecast.field_product_template__id
+#: model:ir.model.fields,field_description:sale_project_forecast.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_project_forecast
+#: model:ir.model,name:sale_project_forecast.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: sale_project_forecast
+#: model:ir.model,name:sale_project_forecast.model_product_template
+msgid "Product"
+msgstr "Ürün"
+
+#. module: sale_project_forecast
+#: model:ir.module.module,shortdesc:base.module_sale_project_forecast
+msgid "Sale Project Forecast"
+msgstr "Satış Proje Tahmini"
+
+#. module: sale_project_forecast
+#: model:ir.model.fields,field_description:sale_project_forecast.field_planning_slot__sale_line_id
+msgid "Sales Order Item"
+msgstr "Satış Siparişi Kalemi"
+
+#. module: sale_project_forecast
+#: model:ir.model,name:sale_project_forecast.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Siparişi Satırı"
+
+#. module: sale_project_forecast
+#: model:ir.model.fields,help:sale_project_forecast.field_planning_slot__sale_line_id
+msgid "Sales order line this shift contributes to. An unscheduled shift linked here carries the line's remaining sold hours."
+msgstr "Bu vardiyanın katkıda bulunduğu satış siparişi satırı. Buraya bağlanan programlanmamış bir vardiya, satırın kalan satılmış saatlerini taşır."
+
+#. module: sale_project_forecast
+#: model:ir.model.fields,field_description:sale_project_forecast.field_planning_role__product_ids
+msgid "Services"
+msgstr "Hizmetler"
+
+#. module: sale_project_forecast
+#: model:ir.model.fields,help:sale_project_forecast.field_planning_role__product_ids
+msgid "Services configured to plan this role on confirmed sales orders. Manual and milestone delivery services are excluded."
+msgstr "Onaylanmış satış siparişlerinde bu rolü planlayacak şekilde yapılandırılmış hizmetler. Elle ve kilometre taşı teslimi hizmetleri hariçtir."
+
+#. module: sale_project_forecast
+#: model:ir.model,name:sale_project_forecast.model_planning_role
+msgid "Shift Role"
+msgstr "Vardiya Rolü"
+
+#. module: sale_project_forecast
+#: model:ir.model.fields,help:sale_project_forecast.field_planning_slot__allow_billable
+msgid "Whether the shift's project is billable; mirrors the project billability setting."
+msgstr "Vardiyanın projesinin faturalanabilir olup olmadığı; proje faturalanabilirlik ayarını yansıtır."

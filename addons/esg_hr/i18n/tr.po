@@ -1,0 +1,250 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* esg_hr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: esg_hr
+#: model:ir.module.module,description:base.module_esg_hr
+msgid ""
+"# ESG HR (`esg_hr`)\n"
+"\n"
+"Auto-install HR social-metrics bridge for ESG. Depends on `esg` and `hr` and\n"
+"installs itself when both are present.\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Read-only `esg.employee.report` SQL view with normalized hourly wages,\n"
+"  leadership-depth/team-leader computation, sex parity and pay-gap measures.\n"
+"- Sex Parity graph and Pay Gap pivot actions/menus, dashboard Sex Parity\n"
+"  Chart.js box and HR disclosure/placeholder data for the ESG report.\n"
+"- Security, ACLs, clean-room dashboard assets and tests with isolated\n"
+"  company fixtures (demo-safe).\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`esg`, `hr`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Sex Parity](../../docs/assets/esg_hr/esg_hr_sex_parity.png)\n"
+"- [Pay Gap](../../docs/assets/esg_hr/esg_hr_pay_gap.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 037-wave-d9-equity-esg from the slice\n"
+"specification (`complete-specs/slices/037-wave-d9-equity-esg`).\n"
+msgstr ""
+"# ESG İK (`esg_hr`)\n"
+"\n"
+"ESG için otomatik kurulan İK sosyal metrik köprüsü. `esg` ve `hr` modüllerine\n"
+"bağlıdır ve ikisi de mevcut olduğunda kendini kurar.\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Normalize edilmiş saatlik ücretler, liderlik derinliği/ekip lideri hesaplaması,\n"
+"  cinsiyet paritesi ve ücret farkı ölçümleri içeren salt okunur `esg.employee.report` SQL görünümü.\n"
+"- Cinsiyet Paritesi grafiği ve Ücret Farkı pivot eylemleri/menüleri, gösterge paneli Cinsiyet Paritesi\n"
+"  Chart.js kutusu ve ESG raporu için İK açıklama/yer tutucu verileri.\n"
+"- Güvenlik, ACL'ler, temiz oda gösterge paneli varlıkları ve izole\n"
+"  firma düzenekleriyle (demo güvenli) testler.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`esg`, `hr`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Cinsiyet Paritesi](../../docs/assets/esg_hr/esg_hr_sex_parity.png)\n"
+"- [Ücret Farkı](../../docs/assets/esg_hr/esg_hr_pay_gap.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"`complete-specs/slices/037-wave-d9-equity-esg` dilim belirtiminden\n"
+"037-wave-d9-equity-esg dilimi için temiz oda uygulaması.\n"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__count
+msgid "Count"
+msgstr "Sayı"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__country_id
+msgid "Country"
+msgstr "Ülke"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__department_id
+#: model_terms:ir.ui.view,arch_db:esg_hr.esg_employee_report_search_view
+msgid "Department"
+msgstr "Departman"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__display_name
+#: model:ir.model.fields,field_description:esg_hr.field_esg_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: esg_hr
+#: model:ir.model,name:esg_hr.model_esg_report
+msgid "ESG Disclosure Report"
+msgstr "ESG Açıklama Raporu"
+
+#. module: esg_hr
+#: model:ir.module.module,shortdesc:base.module_esg_hr
+msgid "ESG HR"
+msgstr "ESG İK"
+
+#. module: esg_hr
+#: model:ir.model,name:esg_hr.model_esg_employee_report
+msgid "ESG HR Workforce Analysis"
+msgstr "ESG İK İş Gücü Analizi"
+
+#. module: esg_hr
+#: model_terms:ir.ui.view,arch_db:esg_hr.esg_employee_report_search_view
+msgid "Employee Country"
+msgstr "Çalışan Ülkesi"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__employee_type_id
+msgid "Employee Type"
+msgstr "Çalışan Türü"
+
+#. module: esg_hr
+#. odoo-python
+#: code:addons/esg_hr/controllers/dashboard.py:0
+msgid "Employees"
+msgstr "Çalışanlar"
+
+#. module: esg_hr
+#. odoo-python
+#: code:addons/esg_hr/models/esg_report.py:0
+#: model:ir.model.fields.selection,name:esg_hr.selection__esg_employee_report__sex__female
+msgid "Female"
+msgstr "Kadın"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__is_full_time
+#: model_terms:ir.ui.view,arch_db:esg_hr.esg_employee_report_search_view
+msgid "Full Time"
+msgstr "Tam Zamanlı"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__id
+#: model:ir.model.fields,field_description:esg_hr.field_esg_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__job_id
+#: model_terms:ir.ui.view,arch_db:esg_hr.esg_employee_report_search_view
+msgid "Job Position"
+msgstr "İş Pozisyonu"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__leadership_level
+#: model_terms:ir.ui.view,arch_db:esg_hr.esg_employee_report_search_view
+msgid "Leadership Level"
+msgstr "Liderlik Düzeyi"
+
+#. module: esg_hr
+#. odoo-python
+#: code:addons/esg_hr/models/esg_report.py:0
+#: model:ir.model.fields.selection,name:esg_hr.selection__esg_employee_report__sex__male
+msgid "Male"
+msgstr "Erkek"
+
+#. module: esg_hr
+#. odoo-python
+#: code:addons/esg_hr/models/esg_report.py:0
+msgid "No employee data available."
+msgstr "Kullanılabilir çalışan verisi yok."
+
+#. module: esg_hr
+#: model_terms:ir.actions.act_window,help:esg_hr.action_esg_employee_report_pay_gap
+msgid "No employees found for pay gap analysis."
+msgstr "Ücret farkı analizi için çalışan bulunamadı."
+
+#. module: esg_hr
+#: model_terms:ir.actions.act_window,help:esg_hr.action_esg_employee_report_sex_parity
+msgid "No employees found for sex parity analysis."
+msgstr "Cinsiyet paritesi analizi için çalışan bulunamadı."
+
+#. module: esg_hr
+#. odoo-javascript
+#: code:addons/esg_hr/static/src/components/dashboard/esg_hr_dashboard.xml:0
+#: model:ir.actions.act_window,name:esg_hr.action_esg_employee_report_pay_gap
+#: model:ir.ui.menu,name:esg_hr.menu_esg_pay_gap
+#: model_terms:ir.ui.view,arch_db:esg_hr.esg_employee_report_pivot_view
+msgid "Pay Gap"
+msgstr "Ücret Farkı"
+
+#. module: esg_hr
+#: model_terms:ir.ui.view,arch_db:esg_hr.esg_employee_report_search_view
+msgid "Search Employees"
+msgstr "Çalışan Ara"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__sex
+#: model_terms:ir.ui.view,arch_db:esg_hr.esg_employee_report_search_view
+msgid "Sex"
+msgstr "Cinsiyet"
+
+#. module: esg_hr
+#. odoo-javascript
+#: code:addons/esg_hr/static/src/components/dashboard/esg_hr_dashboard.xml:0
+#: model:ir.actions.act_window,name:esg_hr.action_esg_employee_report_sex_parity
+#: model:ir.ui.menu,name:esg_hr.menu_esg_sex_parity
+#: model_terms:ir.ui.view,arch_db:esg_hr.esg_employee_report_graph_view
+msgid "Sex Parity"
+msgstr "Cinsiyet Paritesi"
+
+#. module: esg_hr
+#: model:ir.ui.menu,name:esg_hr.menu_esg_social
+msgid "Social"
+msgstr "Sosyal"
+
+#. module: esg_hr
+#: model:ir.module.module,summary:base.module_esg_hr
+msgid "Social ESG HR bridge with sex parity, pay gap, and workforce disclosure tables"
+msgstr "Cinsiyet paritesi, ücret farkı ve iş gücü açıklama tabloları içeren Sosyal ESG İK köprüsü"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__is_team_leader
+msgid "Team Leader"
+msgstr "Ekip Lideri"
+
+#. module: esg_hr
+#. odoo-python
+#: code:addons/esg_hr/models/esg_report.py:0
+msgid "Unspecified"
+msgstr "Belirtilmemiş"
+
+#. module: esg_hr
+#: model:ir.model.fields,field_description:esg_hr.field_esg_employee_report__wage
+msgid "Wage"
+msgstr "Ücret"
+
+#. module: esg_hr
+#. odoo-python
+#: code:addons/esg_hr/controllers/dashboard.py:0
+#: code:addons/esg_hr/models/esg_report.py:0
+msgid "n/a"
+msgstr "yok"

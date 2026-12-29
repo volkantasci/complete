@@ -1,0 +1,84 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_subcontracting_account_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.module.module,description:base.module_mrp_subcontracting_account_enterprise
+msgid ""
+"# Accounting - MRP Subcontracting (`mrp_subcontracting_account_enterprise`)\n"
+"\n"
+"Clean-room AGPL-3.0-only Subcontracting Costing bridge extending Production Analysis (`mrp.report`) for Complete on Odoo 20.0 Community.\n"
+"\n"
+"## Features\n"
+"- Adds **Total Subcontracting Cost** and **Total Subcontracting Cost / Unit** measures to Production Analysis Pivot and Detail Form views and folds subcontracting fees into Total Cost.\n"
+msgstr ""
+"# Muhasebe - MRP Fason (`mrp_subcontracting_account_enterprise`)\n"
+"\n"
+"Complete için Odoo 20.0 Community üzerinde Üretim Analizini (`mrp.report`) genişleten temiz oda AGPL-3.0-only Fason Maliyetlendirme köprüsü.\n"
+"\n"
+"## Özellikler\n"
+"- Üretim Analizi Pivot ve Detay Form görünümlerine **Toplam Fason Maliyeti** ve **Toplam Fason Maliyeti / Birim** ölçümlerini ekler ve fason ücretlerini Toplam Maliyete dahil eder.\n"
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.module.module,shortdesc:base.module_mrp_subcontracting_account_enterprise
+msgid "Accounting - MRP Subcontracting Enterprise"
+msgstr "Muhasebe - MRP Fason Kurumsal"
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.model.fields,help:mrp_subcontracting_account_enterprise.field_mrp_report__subcontracting_cost
+msgid "Amount billed by subcontractors for completed quantities."
+msgstr "Tamamlanan miktarlar için alt yükleniciler tarafından faturalandırılan tutar."
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.model.fields,field_description:mrp_subcontracting_account_enterprise.field_mrp_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.model.fields,field_description:mrp_subcontracting_account_enterprise.field_mrp_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.model,name:mrp_subcontracting_account_enterprise.model_mrp_report
+msgid "Production Analysis Report"
+msgstr "Üretim Analizi Raporu"
+
+#. module: mrp_subcontracting_account_enterprise
+#: model_terms:ir.ui.view,arch_db:mrp_subcontracting_account_enterprise.mrp_report_pivot_view_inherit_subcontracting
+msgid "Subcontracting Cost / Unit"
+msgstr "Fason Maliyeti / Birim"
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.model.fields,help:mrp_subcontracting_account_enterprise.field_mrp_report__unit_subcontracting_cost
+msgid "Subcontracting cost per produced unit."
+msgstr "Üretilen birim başına fason maliyeti."
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.module.module,summary:base.module_mrp_subcontracting_account_enterprise
+msgid "Subcontracting costs in Production Analysis"
+msgstr "Üretim Analizinde fason maliyetleri"
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.model.fields,field_description:mrp_subcontracting_account_enterprise.field_mrp_report__subcontracting_cost
+msgid "Total Subcontracting Cost"
+msgstr "Toplam Fason Maliyeti"
+
+#. module: mrp_subcontracting_account_enterprise
+#: model:ir.model.fields,field_description:mrp_subcontracting_account_enterprise.field_mrp_report__unit_subcontracting_cost
+msgid "Total Subcontracting Cost / Unit"
+msgstr "Toplam Fason Maliyeti / Birim"

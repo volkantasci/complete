@@ -1,0 +1,60 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* purchase_mrp_workorder_quality
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: purchase_mrp_workorder_quality
+#: model:ir.module.module,description:base.module_purchase_mrp_workorder_quality
+msgid ""
+"# Full Traceability Report Demo Data (`purchase_mrp_workorder_quality`)\n"
+"\n"
+"Auto-installed demo-data bridge (`auto_install: True`) linking **Purchase Stock** (`purchase_stock`), **Quality steps for Manufacturing Work Orders** (`quality_mrp_workorder`), and **Purchase MRP** (`purchase_mrp`).\n"
+"\n"
+"- **Dependencies:** `purchase_stock`, `quality_mrp_workorder`, `purchase_mrp`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Provides optional traceability demo fixture records connecting purchasing, manufacturing work orders, and quality inspections when installed with demo data, with zero runtime overhead on clean production databases.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"This addon is a demo-data-only traceability bridge with no standalone screens.\n"
+msgstr ""
+"# Tam İzlenebilirlik Raporu Demo Verileri (`purchase_mrp_workorder_quality`)\n"
+"\n"
+"**Satınalma Stok** (`purchase_stock`), **Üretim İş Emirleri için Kalite Adımları** (`quality_mrp_workorder`) ve **Satınalma MRP** (`purchase_mrp`) modüllerini birbirine bağlayan otomatik kurulan demo veri köprüsü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `purchase_stock`, `quality_mrp_workorder`, `purchase_mrp`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Demo verileriyle kurulduğunda satınalmayı, üretim iş emirlerini ve kalite denetimlerini birbirine bağlayan isteğe bağlı izlenebilirlik demo veri kayıtları sağlar; temiz üretim veritabanlarında çalışma zamanı ek yükü sıfırdır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Bu eklenti bağımsız ekranı olmayan, yalnızca demo verisi sağlayan bir izlenebilirlik köprüsüdür.\n"
+
+#. module: purchase_mrp_workorder_quality
+#: model:ir.module.module,shortdesc:base.module_purchase_mrp_workorder_quality
+msgid "Full Traceability Report Demo Data"
+msgstr "Tam İzlenebilirlik Raporu Demo Verileri"
+
+#. module: purchase_mrp_workorder_quality
+#: model:ir.module.module,summary:base.module_purchase_mrp_workorder_quality
+msgid "Optional traceability bridge fixtures for purchase, manufacturing, and quality"
+msgstr "Satınalma, üretim ve kalite için isteğe bağlı izlenebilirlik köprüsü verileri"

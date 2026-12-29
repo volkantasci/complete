@@ -1,0 +1,225 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* planning_field_service_worksheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: planning_field_service_worksheet
+#: model:ir.module.module,description:base.module_planning_field_service_worksheet
+msgid ""
+"# Field Service Reports (`planning_field_service_worksheet`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 bridge connecting Field Service interventions to the canonical property-based worksheet framework.\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Adds shift-scoped **Configuration -> Worksheet Templates** (planning managers).\n"
+"- Adds `worksheet_template_id`, `worksheet_properties`, and `photo_ids` to interventions and a **Worksheet** tab plus a multi-photo gallery header button.\n"
+"- Propagates the worksheet template from Shift Templates onto shifts.\n"
+"- Registers `planning.slot` with the worksheet deletion guard and adds the worksheet template dimension to Planning Analysis and to the intervention portal and PDF reports.\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Spec package: `032-wave-d4-field-service` (`model.md` 3.3). See [docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=planning_field_service_worksheet\n"
+"```\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Worksheet templates](../../docs/assets/planning_field_service_worksheet/01-worksheet-templates-list.png)\n"
+"![Intervention worksheet tab](../../docs/assets/planning_field_service_worksheet/02-intervention-worksheet-tab.png)\n"
+msgstr ""
+"# Saha Servisi Raporları (`planning_field_service_worksheet`)\n"
+"\n"
+"Saha Servisi müdahalelerini kanonik özellik tabanlı çalışma sayfası çerçevesine bağlayan temiz oda Odoo 20.0 AGPL-3 köprüsü.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Vardiya kapsamlı **Yapılandırma -> Çalışma Sayfası Şablonları** menüsünü ekler (planlama yöneticileri).\n"
+"- Müdahalelere `worksheet_template_id`, `worksheet_properties` ve `photo_ids` alanlarını, ayrıca bir **Çalışma Sayfası** sekmesi ile çoklu fotoğraf galerisi başlık düğmesini ekler.\n"
+"- Çalışma sayfası şablonunu Vardiya Şablonlarından vardiyalara yayar.\n"
+"- `planning.slot` modelini çalışma sayfası silme korumasına kaydeder ve Planlama Analizi ile müdahale portalı ve PDF raporlarına çalışma sayfası şablonu boyutunu ekler.\n"
+"\n"
+"## Köken\n"
+"\n"
+"Belirtim paketi: `032-wave-d4-field-service` (`model.md` 3.3). Bkz. [docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=planning_field_service_worksheet\n"
+"```\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Çalışma sayfası şablonları](../../docs/assets/planning_field_service_worksheet/01-worksheet-templates-list.png)\n"
+"![Müdahale çalışma sayfası sekmesi](../../docs/assets/planning_field_service_worksheet/02-intervention-worksheet-tab.png)\n"
+
+#. module: planning_field_service_worksheet
+#. odoo-javascript
+#: code:addons/planning_field_service_worksheet/static/src/components/photos_widget.js:0
+msgid "%s photos added to the intervention."
+msgstr "Müdahaleye %s fotoğraf eklendi."
+
+#. module: planning_field_service_worksheet
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.planning_slot_gantt_inherit_fsm_worksheet
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.planning_slot_kanban_inherit_fsm_worksheet
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"build\" style=\"font-size: 14px;\" title=\"Worksheet\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"build\" style=\"font-size: 14px;\" title=\"Çalışma Sayfası\"/>"
+
+#. module: planning_field_service_worksheet
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.planning_slot_form_inherit_fsm_worksheet
+msgid "<span class=\"text-muted small\">Worksheet:</span>"
+msgstr "<span class=\"text-muted small\">Çalışma Sayfası:</span>"
+
+#. module: planning_field_service_worksheet
+#: model_terms:ir.actions.act_window,help:planning_field_service_worksheet.fsm_worksheets_action_settings
+msgid "Combine sections and typed fields to capture what technicians check onsite."
+msgstr "Teknisyenlerin yerinde kontrol ettiklerini kaydetmek için bölümleri ve yazılı alanları birleştirin."
+
+#. module: planning_field_service_worksheet
+#. odoo-javascript
+#: code:addons/planning_field_service_worksheet/static/src/components/photos_widget.js:0
+msgid "Could not upload the photo."
+msgstr "Fotoğraf yüklenemedi."
+
+#. module: planning_field_service_worksheet
+#: model_terms:ir.actions.act_window,help:planning_field_service_worksheet.fsm_worksheets_action_settings
+msgid "Create a worksheet for your interventions"
+msgstr "Müdahaleleriniz için bir çalışma sayfası oluşturun"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_analysis_report__display_name
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_slot__display_name
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_slot_template__display_name
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_report_planning_field_service_worksheet_custom__display_name
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_worksheet_template__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model,name:planning_field_service_worksheet.model_report_planning_field_service_worksheet_custom
+msgid "Field Service Intervention Report"
+msgstr "Saha Servisi Müdahale Raporu"
+
+#. module: planning_field_service_worksheet
+#: model:ir.module.module,shortdesc:base.module_planning_field_service_worksheet
+msgid "Field Service Reports"
+msgstr "Saha Servisi Raporları"
+
+#. module: planning_field_service_worksheet
+#. odoo-javascript
+#: code:addons/planning_field_service_worksheet/static/src/components/worksheet_properties_field.js:0
+msgid "Field Service Worksheet Properties"
+msgstr "Saha Servisi Çalışma Sayfası Özellikleri"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_slot__has_studio_worksheet_fields
+msgid "Has Studio Worksheet Fields"
+msgstr "Studio Çalışma Sayfası Alanlarına Sahip"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_analysis_report__id
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_slot__id
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_slot_template__id
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_report_planning_field_service_worksheet_custom__id
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_worksheet_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: planning_field_service_worksheet
+#. odoo-python
+#: code:addons/planning_field_service_worksheet/models/worksheet_template.py:0
+msgid "Intervention"
+msgstr "Müdahale"
+
+#. module: planning_field_service_worksheet
+#. odoo-javascript
+#: code:addons/planning_field_service_worksheet/static/src/components/photos_widget.xml:0
+msgid "No photos yet. Upload images to document the intervention."
+msgstr "Henüz fotoğraf yok. Müdahaleyi belgelemek için görüntü yükleyin."
+
+#. module: planning_field_service_worksheet
+#. odoo-javascript
+#: code:addons/planning_field_service_worksheet/static/src/components/photos_widget.js:0
+msgid "Photo added to the intervention."
+msgstr "Müdahaleye fotoğraf eklendi."
+
+#. module: planning_field_service_worksheet
+#. odoo-javascript
+#: code:addons/planning_field_service_worksheet/static/src/components/photos_widget.xml:0
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_slot__photo_ids
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.portal_field_service_detail_inherit_fsm_worksheet
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.worksheet_custom_report_inherit_fsm_worksheet
+msgid "Photos"
+msgstr "Fotoğraflar"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model,name:planning_field_service_worksheet.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model,name:planning_field_service_worksheet.model_planning_slot_template
+msgid "Reusable Shift Template"
+msgstr "Yeniden Kullanılabilir Vardiya Şablonu"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model,name:planning_field_service_worksheet.model_planning_analysis_report
+msgid "Shift Allocation Analysis"
+msgstr "Vardiya Tahsis Analizi"
+
+#. module: planning_field_service_worksheet
+#. odoo-javascript
+#: code:addons/planning_field_service_worksheet/static/src/components/photos_widget.xml:0
+msgid "Upload"
+msgstr "Yükle"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_slot__worksheet_template_id
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.planning_slot_dialog_form_inherit_fsm_worksheet
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.planning_slot_form_inherit_fsm_worksheet
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.planning_slot_search_inherit_fsm_worksheet
+msgid "Worksheet"
+msgstr "Çalışma Sayfası"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_slot__worksheet_properties
+msgid "Worksheet Properties"
+msgstr "Çalışma Sayfası Özellikleri"
+
+#. module: planning_field_service_worksheet
+#: model:ir.model,name:planning_field_service_worksheet.model_worksheet_template
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_analysis_report__worksheet_template_id
+#: model:ir.model.fields,field_description:planning_field_service_worksheet.field_planning_slot_template__worksheet_template_id
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.planning_analysis_graph_inherit_fsm_worksheet
+#: model_terms:ir.ui.view,arch_db:planning_field_service_worksheet.planning_analysis_search_inherit_fsm_worksheet
+msgid "Worksheet Template"
+msgstr "Çalışma Sayfası Şablonu"
+
+#. module: planning_field_service_worksheet
+#: model:ir.actions.act_window,name:planning_field_service_worksheet.fsm_worksheets_action_settings
+#: model:ir.ui.menu,name:planning_field_service_worksheet.fsm_worksheets_menu_settings
+msgid "Worksheet Templates"
+msgstr "Çalışma Sayfası Şablonları"
+
+#. module: planning_field_service_worksheet
+#: model:ir.module.module,summary:base.module_planning_field_service_worksheet
+msgid "Worksheet templates, photos, and reports for field service interventions"
+msgstr "Saha servisi müdahaleleri için çalışma sayfası şablonları, fotoğraflar ve raporlar"

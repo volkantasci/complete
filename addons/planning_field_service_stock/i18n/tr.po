@@ -1,0 +1,206 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* planning_field_service_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: planning_field_service_stock
+#: model:ir.module.module,description:base.module_planning_field_service_stock
+msgid ""
+"# Field Service Stock (`planning_field_service_stock`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 bridge adding customer equipment tracking by serial or lot number to Field Service interventions.\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Links interventions (`planning.slot.lot_ids`) to customer-owned `stock.lot` records and filters selected lots to the customer's commercial partner.\n"
+"- Adds an **Equipment** tab and a **Documents** smart button opening the attached product manuals on interventions.\n"
+"- Adds **Delivery Date** and an **Interventions** stat button on Lot/Serial forms, with delivery date guards tied to the outgoing customer transfer.\n"
+"- Keeps Equipment and Lots/Serial Numbers settings in sync and renders an **Equipment** section on the intervention portal and PDF report.\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Spec package: `032-wave-d4-field-service` (`model.md` 3.4). See [docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=planning_field_service_stock\n"
+"```\n"
+msgstr ""
+"# Saha Servisi Stok (`planning_field_service_stock`)\n"
+"\n"
+"Saha Servisi müdahalelerine seri veya lot numarasına göre müşteri ekipmanı takibini ekleyen temiz oda Odoo 20.0 AGPL-3 köprüsü.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Müdahaleleri (`planning.slot.lot_ids`) müşteriye ait `stock.lot` kayıtlarına bağlar ve seçilen lotları müşterinin ticari iş ortağıyla sınırlar.\n"
+"- Bir **Ekipman** sekmesi ve müdahalelerde ekli ürün kılavuzlarını açan bir **Belgeler** akıllı düğmesi ekler.\n"
+"- Lot/Seri formlarına **Teslim Tarihi** ve bir **Müdahaleler** istatistik düğmesi ekler; teslim tarihi korumaları giden müşteri transferine bağlıdır.\n"
+"- Ekipman ve Lot/Seri Numaraları ayarlarını eşit tutar ve müdahale portalı ile PDF raporunda bir **Ekipman** bölümü gösterir.\n"
+"\n"
+"## Köken\n"
+"\n"
+"Belirtim paketi: `032-wave-d4-field-service` (`model.md` 3.4). Bkz. [docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=planning_field_service_stock\n"
+"```\n"
+
+#. module: planning_field_service_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.planning_slot_dialog_form_inherit_fsm_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.planning_slot_form_inherit_fsm_stock
+msgid "<i class=\"oi oi-fw o_button_icon\" data-icon=\"description\" title=\"Documents\"/>"
+msgstr "<i class=\"oi oi-fw o_button_icon\" data-icon=\"description\" title=\"Belgeler\"/>"
+
+#. module: planning_field_service_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.view_production_lot_form_inherit_fsm_stock
+msgid "<i class=\"oi oi-fw o_button_icon\" data-icon=\"engineering\" title=\"Interventions\"/>"
+msgstr "<i class=\"oi oi-fw o_button_icon\" data-icon=\"engineering\" title=\"Müdahaleler\"/>"
+
+#. module: planning_field_service_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.planning_slot_form_inherit_fsm_stock
+msgid "Add customer equipment..."
+msgstr "Müşteri ekipmanı ekle..."
+
+#. module: planning_field_service_stock
+#: model:ir.model,name:planning_field_service_stock.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: planning_field_service_stock
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_stock_lot__delivery_date
+msgid "Delivery Date"
+msgstr "Teslim Tarihi"
+
+#. module: planning_field_service_stock
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_stock_lot__is_delivery_date_visible
+msgid "Delivery Date Visible"
+msgstr "Teslim Tarihi Görünür"
+
+#. module: planning_field_service_stock
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_planning_slot__display_name
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_report_planning_field_service_worksheet_custom__display_name
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_stock_lot__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: planning_field_service_stock
+#. odoo-python
+#: code:addons/planning_field_service_stock/models/planning_slot.py:0
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_planning_slot__product_document_count
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.planning_slot_dialog_form_inherit_fsm_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.planning_slot_form_inherit_fsm_stock
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: planning_field_service_stock
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_planning_slot__lot_ids
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.planning_slot_dialog_form_inherit_fsm_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.planning_slot_form_inherit_fsm_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.portal_field_service_detail_inherit_fsm_stock
+msgid "Equipment"
+msgstr "Ekipman"
+
+#. module: planning_field_service_stock
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_stock_lot__is_equipment_enabled
+msgid "Equipment Enabled"
+msgstr "Ekipman Etkin"
+
+#. module: planning_field_service_stock
+#: model:ir.model,name:planning_field_service_stock.model_report_planning_field_service_worksheet_custom
+msgid "Field Service Intervention Report"
+msgstr "Saha Servisi Müdahale Raporu"
+
+#. module: planning_field_service_stock
+#: model:ir.module.module,shortdesc:base.module_planning_field_service_stock
+msgid "Field Service Stock"
+msgstr "Saha Servisi Stok"
+
+#. module: planning_field_service_stock
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_planning_slot__id
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_report_planning_field_service_worksheet_custom__id
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_res_config_settings__id
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_stock_lot__id
+msgid "ID"
+msgstr "ID"
+
+#. module: planning_field_service_stock
+#. odoo-python
+#: code:addons/planning_field_service_stock/models/stock_lot.py:0
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_stock_lot__slots_count
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.view_production_lot_form_inherit_fsm_stock
+msgid "Interventions"
+msgstr "Müdahaleler"
+
+#. module: planning_field_service_stock
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_planning_slot__is_planning_admin
+msgid "Is Planning Administrator"
+msgstr "Planlama Yöneticisi Mi"
+
+#. module: planning_field_service_stock
+#: model:ir.model,name:planning_field_service_stock.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lot/Seri"
+
+#. module: planning_field_service_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.planning_slot_form_inherit_fsm_stock
+msgid "Only serial and lot numbers delivered to this customer can be linked."
+msgstr "Yalnızca bu müşteriye teslim edilmiş seri ve lot numaraları bağlanabilir."
+
+#. module: planning_field_service_stock
+#: model:ir.model,name:planning_field_service_stock.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: planning_field_service_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.portal_field_service_detail_inherit_fsm_stock
+msgid "Product"
+msgstr "Ürün"
+
+#. module: planning_field_service_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.planning_slot_dialog_form_inherit_fsm_stock
+msgid "Select equipment"
+msgstr "Ekipman seç"
+
+#. module: planning_field_service_stock
+#: model_terms:ir.ui.view,arch_db:planning_field_service_stock.portal_field_service_detail_inherit_fsm_stock
+msgid "Serial/Lot Number"
+msgstr "Seri/Lot Numarası"
+
+#. module: planning_field_service_stock
+#. odoo-python
+#: code:addons/planning_field_service_stock/models/stock_lot.py:0
+msgid "Serial/Lot number %s has not been delivered to a customer yet, so a delivery date cannot be set on it."
+msgstr "%s seri/lot numarası henüz bir müşteriye teslim edilmediğinden üzerinde teslim tarihi ayarlanamaz."
+
+#. module: planning_field_service_stock
+#: model:ir.model.fields,field_description:planning_field_service_stock.field_stock_lot__slot_ids
+msgid "Shifts"
+msgstr "Vardiyalar"
+
+#. module: planning_field_service_stock
+#. odoo-python
+#: code:addons/planning_field_service_stock/models/stock_lot.py:0
+msgid "The delivery date of %(lot)s is tied to delivery transfer %(picking)s and cannot be cleared while the item is still with the customer."
+msgstr "%(lot)s teslim tarihi %(picking)s teslim transferine bağlıdır ve ürün hâlâ müşterideyken temizlenemez."
+
+#. module: planning_field_service_stock
+#: model:ir.module.module,summary:base.module_planning_field_service_stock
+msgid "Track customer equipment by serial or lot number on field service interventions"
+msgstr "Saha servisi müdahalelerinde müşteri ekipmanını seri veya lot numarasına göre izle"

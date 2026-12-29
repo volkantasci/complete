@@ -1,0 +1,172 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* maintenance_worksheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: maintenance_worksheet
+#: model:ir.module.module,description:base.module_maintenance_worksheet
+msgid ""
+"# Worksheet for Maintenance (`maintenance_worksheet`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 module adding property-based worksheet templates, a dedicated **Worksheet** tab on Maintenance Requests, and a bound PDF **Worksheet Report** (`maintenance_worksheet.maintenance_worksheet`).\n"
+"\n"
+"## Features\n"
+"\n"
+"- Adds **Maintenance -> Configuration -> Worksheet Templates** for Equipment Managers.\n"
+"- Adds `worksheet_template_id` and `worksheet_properties` to `maintenance.request`, showing the **Worksheet** tab first whenever a template is selected.\n"
+"- Provides `maintenance_worksheet.maintenance_request_report` backed by `report.maintenance_worksheet.maintenance_worksheet` reusing `worksheet.worksheet_template_properties_display`. The report checks read access on the current user before rendering (raising the standard access error for users such as portal users), then continues with elevated access for related worksheet data.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile touch) under `docs/assets/maintenance_worksheet/`:\n"
+"\n"
+"- **Worksheet Templates & Maintenance Request Tab**\n"
+"\n"
+"  ![Maintenance Worksheet Templates List](../../docs/assets/maintenance_worksheet/maintenance-worksheet-templates-list.png)\n"
+"\n"
+"  ![Maintenance Request Worksheet Form (Light)](../../docs/assets/maintenance_worksheet/maintenance-request-worksheet-form.png)\n"
+"\n"
+"  ![Maintenance Request Worksheet Form (Dark)](../../docs/assets/maintenance_worksheet/maintenance-request-worksheet-form-dark.png)\n"
+"\n"
+"  ![Maintenance Request Worksheet Form (Mobile)](../../docs/assets/maintenance_worksheet/maintenance-request-worksheet-form.mobile.png)\n"
+"\n"
+"- **Worksheet Report**\n"
+"\n"
+"  ![Maintenance Worksheet Report (HTML)](../../docs/assets/maintenance_worksheet/maintenance-worksheet-report-html.png)\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Bakım için Çalışma Sayfası (`maintenance_worksheet`)\n"
+"\n"
+"Özellik tabanlı çalışma sayfası şablonları, Bakım Taleplerinde özel bir **Çalışma Sayfası** sekmesi ve bağlı bir PDF **Çalışma Sayfası Raporu** (`maintenance_worksheet.maintenance_worksheet`) ekleyen temiz oda Odoo 20.0 AGPL-3 modülü.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- Ekipman Yöneticileri için **Bakım -> Yapılandırma -> Çalışma Sayfası Şablonları** menüsünü ekler.\n"
+"- `maintenance.request` modeline `worksheet_template_id` ve `worksheet_properties` alanlarını ekler; bir şablon seçildiğinde **Çalışma Sayfası** sekmesini ilk sırada gösterir.\n"
+"- `worksheet.worksheet_template_properties_display` öğesini yeniden kullanan `report.maintenance_worksheet.maintenance_worksheet` tarafından desteklenen `maintenance_worksheet.maintenance_request_report` raporunu sağlar. Rapor, işlemeden önce geçerli kullanıcının okuma erişimini denetler (portal kullanıcıları gibi kullanıcılar için standart erişim hatasını yükseltir), ardından ilgili çalışma sayfası verileri için yükseltilmiş erişimle devam eder.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil dokunmatik) `docs/assets/maintenance_worksheet/` altında yakalanmıştır:\n"
+"\n"
+"- **Çalışma Sayfası Şablonları ve Bakım Talebi Sekmesi**\n"
+"\n"
+"  ![Bakım Çalışma Sayfası Şablonları Listesi](../../docs/assets/maintenance_worksheet/maintenance-worksheet-templates-list.png)\n"
+"\n"
+"  ![Bakım Talebi Çalışma Sayfası Formu (Açık)](../../docs/assets/maintenance_worksheet/maintenance-request-worksheet-form.png)\n"
+"\n"
+"  ![Bakım Talebi Çalışma Sayfası Formu (Koyu)](../../docs/assets/maintenance_worksheet/maintenance-request-worksheet-form-dark.png)\n"
+"\n"
+"  ![Bakım Talebi Çalışma Sayfası Formu (Mobil)](../../docs/assets/maintenance_worksheet/maintenance-request-worksheet-form.mobile.png)\n"
+"\n"
+"- **Çalışma Sayfası Raporu**\n"
+"\n"
+"  ![Bakım Çalışma Sayfası Raporu (HTML)](../../docs/assets/maintenance_worksheet/maintenance-worksheet-report-html.png)\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+
+#. module: maintenance_worksheet
+#: model:ir.actions.report,print_report_name:maintenance_worksheet.maintenance_request_report
+msgid "'Maintenance Request Worksheet - %s%s' % (object.name, (' - ' + ', '.join(object.user_ids.mapped('name'))) if object.user_ids else '')"
+msgstr "'Bakım Talebi Çalışma Sayfası - %s%s' % (object.name, (' - ' + ', '.join(object.user_ids.mapped('name'))) if object.user_ids else '')"
+
+#. module: maintenance_worksheet
+#: model_terms:ir.actions.act_window,help:maintenance_worksheet.maintenance_worksheet_template_action
+msgid "Build custom checklists and technician logs tailored to each maintenance request."
+msgstr "Her bakım talebine göre özelleştirilmiş özel kontrol listeleri ve teknisyen günlükleri oluşturun."
+
+#. module: maintenance_worksheet
+#: model_terms:ir.actions.act_window,help:maintenance_worksheet.maintenance_worksheet_template_action
+msgid "Create your first worksheet template"
+msgstr "İlk çalışma sayfası şablonunuzu oluşturun"
+
+#. module: maintenance_worksheet
+#: model:ir.model.fields,field_description:maintenance_worksheet.field_maintenance_request__currency_id
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: maintenance_worksheet
+#: model:ir.model.fields,field_description:maintenance_worksheet.field_maintenance_request__display_name
+#: model:ir.model.fields,field_description:maintenance_worksheet.field_report_maintenance_worksheet_maintenance_worksheet__display_name
+#: model:ir.model.fields,field_description:maintenance_worksheet.field_worksheet_template__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: maintenance_worksheet
+#: model:ir.model.fields,field_description:maintenance_worksheet.field_maintenance_request__id
+#: model:ir.model.fields,field_description:maintenance_worksheet.field_report_maintenance_worksheet_maintenance_worksheet__id
+#: model:ir.model.fields,field_description:maintenance_worksheet.field_worksheet_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: maintenance_worksheet
+#. odoo-python
+#: code:addons/maintenance_worksheet/models/worksheet_template.py:0
+#: model:ir.model,name:maintenance_worksheet.model_maintenance_request
+msgid "Maintenance Request"
+msgstr "Bakım Talebi"
+
+#. module: maintenance_worksheet
+#: model:ir.model,name:maintenance_worksheet.model_report_maintenance_worksheet_maintenance_worksheet
+msgid "Maintenance Request Worksheet Report"
+msgstr "Bakım Talebi Çalışma Sayfası Raporu"
+
+#. module: maintenance_worksheet
+#: model_terms:ir.ui.view,arch_db:maintenance_worksheet.worksheet_page
+msgid "Maintenance Request:"
+msgstr "Bakım Talebi:"
+
+#. module: maintenance_worksheet
+#: model:ir.module.module,summary:base.module_maintenance_worksheet
+msgid "Property-based worksheets and PDF reports for maintenance requests"
+msgstr "Bakım talepleri için özellik tabanlı çalışma sayfaları ve PDF raporları"
+
+#. module: maintenance_worksheet
+#: model_terms:ir.ui.view,arch_db:maintenance_worksheet.hr_equipment_request_view_form_inherit_worksheet
+msgid "Worksheet"
+msgstr "Çalışma Sayfası"
+
+#. module: maintenance_worksheet
+#: model:ir.model.fields,field_description:maintenance_worksheet.field_maintenance_request__worksheet_properties
+msgid "Worksheet Properties"
+msgstr "Çalışma Sayfası Özellikleri"
+
+#. module: maintenance_worksheet
+#: model:ir.actions.report,name:maintenance_worksheet.maintenance_request_report
+msgid "Worksheet Report"
+msgstr "Çalışma Sayfası Raporu"
+
+#. module: maintenance_worksheet
+#: model:ir.model,name:maintenance_worksheet.model_worksheet_template
+#: model:ir.model.fields,field_description:maintenance_worksheet.field_maintenance_request__worksheet_template_id
+msgid "Worksheet Template"
+msgstr "Çalışma Sayfası Şablonu"
+
+#. module: maintenance_worksheet
+#: model:ir.actions.act_window,name:maintenance_worksheet.maintenance_worksheet_template_action
+#: model:ir.ui.menu,name:maintenance_worksheet.menu_maintenance_worksheet_template
+msgid "Worksheet Templates"
+msgstr "Çalışma Sayfası Şablonları"
+
+#. module: maintenance_worksheet
+#: model:ir.module.module,shortdesc:base.module_maintenance_worksheet
+msgid "Worksheet for Maintenance"
+msgstr "Bakım için Çalışma Sayfası"
