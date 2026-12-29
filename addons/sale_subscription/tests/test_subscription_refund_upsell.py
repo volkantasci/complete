@@ -23,6 +23,13 @@ class TestSubscriptionRefundUpsell(TransactionCase):
                 "auto_close_limit": 15,
             }
         )
+        cls.yearly = cls.env["sale.subscription.plan"].create(
+            {
+                "name": "QA Yearly Recompute",
+                "billing_period_value": 1,
+                "billing_period_unit": "year",
+            }
+        )
         cls.product = cls.env["product.product"].create(
             {
                 "name": "Managed Cluster Node",
@@ -74,7 +81,7 @@ class TestSubscriptionRefundUpsell(TransactionCase):
         inv.action_post()
         return inv
 
-    def _refund(self, invoice, amount=None):
+    def _refund(self, invoice):
         wiz = (
             self.env["account.move.reversal"]
             .with_context(active_model="account.move", active_ids=invoice.ids)
@@ -148,7 +155,6 @@ class TestSubscriptionRefundUpsell(TransactionCase):
         act = sub.prepare_upsell_order()
         upsell = self.env["sale.order"].browse(act["res_id"])
         upsell.action_confirm()
-        # invoice the upsell and refund it
         sub.next_invoice_date = date(2026, 1, 20)
         upsell_inv = upsell._create_invoices()
         upsell_inv.action_post()
@@ -198,9 +204,7 @@ class TestSubscriptionRefundUpsell(TransactionCase):
         upsell = self.env["sale.order"].browse(act["res_id"])
         up_line = upsell.order_line.filtered(lambda ln: ln.product_id == self.product)
         precision = self.env["decimal.precision"].precision_get("Discount")
-        self.assertEqual(
-            up_line.discount, round(up_line.discount, precision)
-        )
+        self.assertEqual(up_line.discount, round(up_line.discount, precision))
         self.assertGreater(up_line.discount, 0.0)
 
     def test_r31_sent_upsell_recomputes_on_start_date_change(self):
@@ -220,14 +224,39 @@ class TestSubscriptionRefundUpsell(TransactionCase):
         upsell = self.env["sale.order"].browse(act["res_id"])
         up_line = upsell.order_line.filtered(lambda ln: ln.product_id == self.product)
         old_discount = up_line.discount
-        # changing the parent start date recomputes the prorated discount on draft/sent upsells
-        sub.write({"start_date": today - timedelta(days=20)})
+        # changing the upsell start date recomputes the prorated discount (draft/sent)
+        upsell.write({"start_date": today - timedelta(days=15)})
         self.assertNotEqual(up_line.discount, old_discount)
-        # a confirmed upsell is not recomputed anymore
+        changed_discount = up_line.discount
+        upsell.write({"plan_id": self.yearly.id})
+        self.assertNotEqual(up_line.discount, changed_discount)
+        # a confirmed upsell is no longer recomputed
         upsell.action_confirm()
         confirmed_discount = up_line.discount
-        sub.write({"start_date": today - timedelta(days=30)})
+        upsell.write({"start_date": today - timedelta(days=30)})
         self.assertEqual(up_line.discount, confirmed_discount)
+
+    def test_r31_confirmed_manual_discount_preserved(self):
+        sub = self._create_sub()
+        sub.action_confirm()
+        sub.write({"next_invoice_date": date(2026, 1, 1)})
+        inv = sub._create_invoices()
+        inv.action_post()
+        today = fields.Date.context_today(sub)
+        sub.write(
+            {
+                "last_invoice_date": today - timedelta(days=5),
+                "next_invoice_date": today + timedelta(days=25),
+            }
+        )
+        act = sub.prepare_upsell_order()
+        upsell = self.env["sale.order"].browse(act["res_id"])
+        upsell.action_confirm()
+        up_line = sub.order_line.filtered(lambda ln: ln.product_id == self.product)[:1]
+        up_line.write({"discount": 15.0})
+        self.assertEqual(up_line.discount, 15.0)
+        sub.write({"start_date": today - timedelta(days=20)})
+        self.assertEqual(up_line.discount, 15.0)
 
     def test_r32_parent_link_stays_with_own_line(self):
         sub = self.env["sale.order"].create(
@@ -286,7 +315,8 @@ class TestSubscriptionRefundUpsell(TransactionCase):
         middle.write({"product_uom_qty": new_qty})
         self.assertEqual(middle.parent_line_id, parent_by_name["Middle node"])
         upsell.action_confirm()
-        self.assertEqual(parent_by_name["Middle node"].product_uom_qty, new_qty)
+        # parent started with qty 1.0; confirming adds the edited upsell quantity
+        self.assertEqual(parent_by_name["Middle node"].product_uom_qty, 1.0 + new_qty)
 
     def test_r33_end_date_tracking_subtype(self):
         sub = self._create_sub()
@@ -294,25 +324,20 @@ class TestSubscriptionRefundUpsell(TransactionCase):
         sub.message_subscribe(partner_ids=[self.partner.id])
         # draft subscription end-date write posts an internal note without notifying followers
         draft_sub = self._create_sub(partner=self.partner2)
+        self.env.cr.flush()
         draft_sub.write({"end_date": date(2027, 1, 1)})
-        end_msgs = draft_sub.message_ids.filtered(
-            lambda msg: "End Date" in (msg.body or "")
-            or (
-                msg.tracking_value_ids
-                and any("End Date" in (tv.field.name or "") for tv in msg.tracking_value_ids)
-            )
+        self.env.cr.flush()
+        draft_msgs = draft_sub.message_ids.filtered(
+            lambda msg: msg.message_type == "tracking" and "End Date" in (msg.body or "")
         )
-        self.assertTrue(end_msgs)
-        self.assertTrue(
-            all(msg.subtype_id == self.env.ref("mail.mt_note") for msg in end_msgs)
-        )
+        self.assertTrue(draft_msgs)
+        self.assertTrue(all(msg.subtype_id == self.env.ref("mail.mt_note") for msg in draft_msgs))
         # running subscription end-date write uses the comment subtype (notifies followers)
+        self.env.cr.flush()
         sub.write({"end_date": date(2027, 1, 1)})
+        self.env.cr.flush()
         running_msgs = sub.message_ids.filtered(
-            lambda msg: msg.tracking_value_ids and any(
-                tv.field.name == "end_date" or (tv.field.field_description or "") == "End Date"
-                for tv in msg.tracking_value_ids
-            )
+            lambda msg: msg.message_type == "tracking" and "End Date" in (msg.body or "")
         )
         self.assertTrue(running_msgs)
         self.assertTrue(
@@ -325,7 +350,7 @@ class TestSubscriptionRefundUpsell(TransactionCase):
         sub.write({"next_invoice_date": date(2026, 1, 1)})
         inv = sub._create_invoices()
         inv.action_post()
-        # churn the parent first with the auto-close reason (unpaid) then renew it
+        # churn the parent first with the auto-close reason (unpaid), then renew it
         auto_reason = self.env.ref("sale_subscription.close_reason_auto_close")
         sub.set_close(close_reason_id=auto_reason.id, close_date=date(2026, 1, 15))
         self.assertEqual(sub.subscription_state, "6_churn")

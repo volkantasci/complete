@@ -161,11 +161,34 @@ class SaleOrderLine(models.Model):
         order = self.order_id
         base_sub = order.subscription_id
         parent = self.parent_line_id
-        disc_pct = base_sub._calc_prorate_pct()
+        disc_pct = self._get_subscription_upsell_prorate_pct(base_sub)
         if not (self.product_id and self.product_id.allow_prorated_price):
             disc_pct = 0.0
         return self._combine_prorated_discount(disc_pct, parent.discount if parent else 0.0)
 
+    def _get_subscription_upsell_prorate_pct(self, base_sub):
+        """Period ratio of the upsell: elapsed fraction of the billing period (R31.1).
+
+        Uses the upsell order's own start date and plan so a plan or start-date
+        change on the draft/sent upsell updates the prorated discount (R31.2).
+        """
+        self.ensure_one()
+        order = self.order_id
+        anchor = order.start_date or fields.Date.context_today(order)
+        next_inv = order.next_invoice_date or (base_sub.next_invoice_date if base_sub else False)
+        if not next_inv:
+            return 0.0
+        plan = order.plan_id or (base_sub.plan_id if base_sub else False)
+        if plan:
+            span = max((anchor + plan._billing_relativedelta() - anchor).days, 1)
+        else:
+            cycle_start = (
+                (base_sub.last_invoice_date or base_sub.start_date) if base_sub else False
+            )
+            span = max((next_inv - (cycle_start or anchor)).days, 1)
+        left = max((next_inv - anchor).days, 0)
+        ratio = (1.0 - left / float(span)) * 100.0
+        return max(0.0, min(100.0, ratio))
     @api.depends(
         "product_id",
         "product_uom_id",

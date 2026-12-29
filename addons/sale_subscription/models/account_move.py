@@ -186,3 +186,8 @@ class AccountMove(models.Model):
             if move.move_type == "out_refund":
                 move._handle_subscription_refund_post()
         return posted
+
+    def button_draft(self):
+        res = super().button_draft()
+        self._undo_subscription_post_effect(action="draft")
+        return res
