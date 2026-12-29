@@ -96,7 +96,7 @@
             <div class="min-w-0 flex-grow-1">
                 <a t-att-href="url" class="h5 d-block mb-1 text-decoration-none o_wh_result_title" t-out="slide.name"/>
                 <div class="small text-muted d-flex flex-wrap align-items-center gap-2 mb-2">
-                    <span t-if="slide.date_published" t-field="slide.date_published" t-options="{'widget': 'date'}"/>
+                    <span t-if="slide.published_date" t-field="slide.published_date" t-options="{'widget': 'date'}"/>
                     <span class="d-inline-flex align-items-center gap-1">
                         by <strong t-out="slide.user_id.name or slide.create_uid.name"/>
                         <img

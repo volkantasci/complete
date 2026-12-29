@@ -62,7 +62,7 @@ class WebsiteSlidesHelpdesk(HelpdeskCenterController):
         slug_fn = request.env["ir.http"]._slug
         qweb = request.env["ir.qweb"]
         if records._name == "slide.slide":
-            for slide in records:
+            for slide in records.sudo():
                 href = slide.website_url or f"/slides/slide/{slug_fn(slide)}"
                 rendered = qweb._render(
                     "website_helpdesk_slides.search_result",
@@ -88,7 +88,7 @@ class WebsiteSlidesHelpdesk(HelpdeskCenterController):
                     }
                 )
         elif records._name == "slide.channel":
-            for channel in records:
+            for channel in records.sudo():
                 href = channel.website_url or f"/slides/{slug_fn(channel)}"
                 rendered = qweb._render(
                     "website_helpdesk_slides.channel_search_result",
