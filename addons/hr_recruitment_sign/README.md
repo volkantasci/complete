@@ -16,3 +16,5 @@ Auto-installed bridge (`auto_install: True`) linking **Recruitment** (`hr_recrui
 ![Applicant form with Signature Requests smart button](../../docs/assets/hr_recruitment_sign/08-hr-recruitment-sign-applicant.png)
 
 ![Recruitment Signature Request modal opened from the Applicants list](../../docs/assets/hr_recruitment_sign/09-hr-recruitment-sign-wizard.png)
+
+- The applicant **Signature Requests** smart button requires Sign User **or** Recruitment User rights (comma-separated view groups), keeps its count field and hides itself when the count is zero.

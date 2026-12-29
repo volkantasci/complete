@@ -19,3 +19,10 @@ Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) 
 ![Dashboard Invoicing](../../docs/assets/spreadsheet/02-dashboard-invoicing.png)
 
 ![Spreadsheet Editor](../../docs/assets/spreadsheet/03-spreadsheet-editor.png)
+
+## Behaviour notes (R1 batch 043 deltas)
+
+- **Archived records:** the spreadsheet data route (`/spreadsheet/data/<model>/<id>`) returns 404 for archived records on models with an active field (even with a valid shared access token).
+- **Missing snapshot files:** reading a snapshot whose attachment file is missing from the filestore yields an empty JSON object (`{}`), so the editor opens an empty workbook instead of failing.
+- **Pivot layout configurator:** dimension availability follows the shared pivot registry's groupable test (the Community 20261223 engine consumed by this module).
+- Pivot formula autofill structure changes are Community-side engine behaviour; the shared engine is consumed as built by the 20261223 Community spreadsheet.

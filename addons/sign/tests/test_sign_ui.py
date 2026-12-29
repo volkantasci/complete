@@ -934,3 +934,271 @@ class TestSignUI(HttpCase):
         });
         """.replace("__WAIT_HELPER__", WAIT_HELPER_JS)
         self.browser_js(public_url, js, login=None, timeout=90)
+
+    def test_chrome_pooled_values_refusal_dialog_and_missing_template_fallback(self):
+        fx = self._seed_ui_fixtures()
+        t_text = self.env.ref("sign.sign_item_type_text")
+        admin_partner = self.env.ref("base.user_admin").partner_id
+
+        # Build a public 2-role request whose text item carries a long pooled value
+        # (completed by signer A) so signer B's page pools it (R17).
+        pdf_b64 = base64.b64encode(generate_sample_contract_pdf("Pooled PDF")).decode("ascii")
+        res_pool = self.env["sign.template"].create_from_attachment_data(
+            [{"name": "Pooled.pdf", "datas": pdf_b64}], active=True, name="Pooled UI Template"
+        )
+        tpl_pool = self.env["sign.template"].browse(res_pool["id"])
+        doc_pool = tpl_pool.document_ids[0]
+        role_a = self.env["sign.item.role"].create({"name": "Pool Signer A"})
+        role_b = self.env["sign.item.role"].create({"name": "Pool Signer B"})
+        long_text = "Long pooled value " + ("X" * 1200)
+        item_a = self.env["sign.item"].create(
+            {
+                "document_id": doc_pool.id,
+                "type_id": t_text.id,
+                "responsible_id": role_a.id,
+                "page": 1,
+                "posX": 0.1,
+                "posY": 0.2,
+                "width": 0.35,
+                "height": 0.05,
+                "name": "Pool A",
+            }
+        )
+        self.env["sign.item"].create(
+            {
+                "document_id": doc_pool.id,
+                "type_id": t_text.id,
+                "responsible_id": role_b.id,
+                "page": 1,
+                "posX": 0.1,
+                "posY": 0.35,
+                "width": 0.35,
+                "height": 0.05,
+                "name": "Pool B",
+            }
+        )
+        pool_req = self.env["sign.request"].create(
+            {
+                "template_id": tpl_pool.id,
+                "reference": "Pooled UI Request",
+                "request_item_ids": [
+                    (0, 0, {"role_id": role_a.id, "partner_id": admin_partner.id}),
+                    (
+                        0,
+                        0,
+                        {
+                            "role_id": role_b.id,
+                            "partner_id": fx["portal_user"].partner_id.id,
+                        },
+                    ),
+                ],
+            }
+        )
+        a_item = pool_req.request_item_ids.filtered(lambda i: i.role_id == role_a)
+        b_item = pool_req.request_item_ids.filtered(lambda i: i.role_id == role_b)
+        a_item.sign({str(item_a.id): long_text})
+        b_url = f"/sign/document/{pool_req.id}/{b_item.sudo().access_token}"
+
+        # Backend page: exactly one hidden pool input (sanitised without raw long value)
+        self.authenticate(None, None)
+        page_resp = self.url_open(b_url)
+        self.assertEqual(page_resp.status_code, 200)
+        page_html = page_resp.text
+        self.assertEqual(page_html.count("o_sign_value_pool_input_info"), 1)
+        self.assertIn("value_ref", page_html)
+
+        js_pool = """
+        (async () => {
+            const waitFor = (fn, label, ms = 18000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+            await waitFor(
+                () => document.querySelector(".o_sign_public_header"),
+                "Public header"
+            );
+            await waitFor(
+                () =>
+                    document.querySelectorAll(".o_sign_field_overlay").length >= 2,
+                "Signer field overlays"
+            );
+            const payload = window.__SIGN_PUBLIC_PAYLOAD__ || {};
+            const allItems = (payload.documents || []).flatMap((d) => d.items || []);
+            const pooledItem = allItems.find((it) => it.placeholder === "Pool A");
+            if (!pooledItem) {
+                throw new Error("Missing pooled text item on signer page");
+            }
+            if ("value_ref" in pooledItem || "frame_value_ref" in pooledItem) {
+                throw new Error("Pooled reference attribute was not removed after resolution");
+            }
+            const overlays = Array.from(document.querySelectorAll(".o_sign_field_overlay"));
+            const resolvedOverlay = overlays.find((el) =>
+                el.textContent.includes("Long pooled value ")
+            );
+            if (!resolvedOverlay) {
+                throw new Error("Client did not resolve the pooled value onto the signer overlay");
+            }
+            console.log("test successful");
+        })().catch((err) => {
+            console.error(err);
+            throw err;
+        });
+        """
+        self.browser_js(b_url, js_pool, login=None, timeout=90)
+
+        # Declining from the public signer options menu opens the refusal-titled
+        # dialog with its message and close button; Close dismisses it (R20).
+        decline_req = self.env["sign.request"].create(
+            {
+                "template_id": fx["tpl_single"].id,
+                "reference": "Refusal Dialog UI",
+                "request_item_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "role_id": self.env.ref("sign.sign_item_role_default").id,
+                            "partner_id": fx["portal_user"].partner_id.id,
+                        },
+                    )
+                ],
+            }
+        )
+        decline_item = decline_req.request_item_ids[0]
+        decline_url = f"/sign/document/{decline_req.id}/{decline_item.sudo().access_token}"
+        js_refusal = """
+        (async () => {
+            const waitFor = (fn, label, ms = 18000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+            await waitFor(
+                () => document.querySelector(".o_sign_pdf_page_canvas"),
+                "Refusal PDF canvas"
+            );
+            const optBtn = Array.from(
+                document.querySelectorAll(".o_sign_public_header button")
+            ).find((b) => b.textContent.includes("Options"));
+            optBtn.click();
+            const declineItem = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o-dropdown-item")).find((el) =>
+                        el.textContent.includes("Decline")
+                    ),
+                "Decline option"
+            );
+            declineItem.click();
+            const decModal = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_sign_modal_card")).find((el) =>
+                        el.textContent.includes("Decline")
+                    ),
+                "Decline modal"
+            );
+            const ta = decModal.querySelector("textarea");
+            ta.value = "Not agreed";
+            ta.dispatchEvent(new Event("input", { bubbles: true }));
+            decModal.querySelector("button.btn-danger").click();
+            const refused = await waitFor(
+                () => document.querySelector(".o_sign_refused_modal"),
+                "Refusal dialog"
+            );
+            if (!refused.textContent.includes("Signature declined")) {
+                throw new Error("Refusal dialog title missing");
+            }
+            if (!refused.textContent.includes("declined to sign")) {
+                throw new Error("Refusal dialog message missing");
+            }
+            refused.querySelector("button.btn-secondary").click();
+            await waitFor(
+                () => !document.querySelector(".o_sign_refused_modal"),
+                "Refusal dialog closed"
+            );
+            console.log("test successful");
+        })().catch((err) => {
+            console.error(err);
+            throw err;
+        });
+        """
+        self.browser_js(decline_url, js_refusal, login=None, timeout=90)
+        decline_req.invalidate_recordset(["state"])
+        self.assertEqual(decline_req.state, "canceled")
+
+        # Backend template action on a deleted template shows the warning and returns
+        # to the templates kanban (R19).
+        res_del = self.env["sign.template"].create_from_attachment_data(
+            [{"name": "Delete Me.pdf", "datas": pdf_b64}],
+            active=True,
+            name="Delete Me Template",
+        )
+        deleted_id = res_del["id"]
+        self.env["sign.template"].browse(deleted_id).unlink()
+        js_missing = """
+        (async () => {
+            const waitFor = (fn, label, ms = 18000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+            await waitFor(
+                () =>
+                    document.querySelector(".o_sign_tpl_row") ||
+                    document.querySelector(".o_list_view"),
+                "Templates kanban"
+            );
+            const env = odoo.__WOWL_DEBUG__.root.env;
+            env.services.action.doAction({
+                type: "ir.actions.client",
+                tag: "sign.Template",
+                context: { id: __DELETED_ID__ },
+            }).catch(() => {});
+            await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_notification")).some((n) =>
+                        n.textContent.includes("no longer exists")
+                    ),
+                "Missing template warning notification"
+            );
+            await waitFor(
+                () =>
+                    document.querySelector(".o_sign_tpl_row") ||
+                    document.querySelector(".o_list_view"),
+                "Returned to templates kanban"
+            );
+            if (document.querySelector(".o_sign_editor_shell")) {
+                throw new Error("Template editor must not remain open for a deleted template");
+            }
+            console.log("test successful");
+        })().catch((err) => {
+            console.error(err);
+            throw err;
+        });
+        """.replace("__DELETED_ID__", str(deleted_id))
+        act_tpl = self.env.ref("sign.sign_template_action")
+        self.browser_js(f"/odoo/action-{act_tpl.id}", js_missing, login="admin", timeout=90)

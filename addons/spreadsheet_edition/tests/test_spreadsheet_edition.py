@@ -13,6 +13,7 @@ from odoo.addons.spreadsheet_edition.models.spreadsheet_mixin import (
 )
 from odoo.exceptions import AccessError
 from odoo.tests.common import HttpCase, TransactionCase, tagged
+from odoo.tools import BinaryBytes
 
 
 @tagged("post_install", "-at_install")
@@ -216,3 +217,94 @@ class TestSpreadsheetXlsxEndpoint(HttpCase):
             end = text.find('"', start)
             return text[start:end]
         return ""
+
+
+@tagged("post_install", "-at_install")
+class TestSpreadsheetDataRouteAndSnapshotFallback(HttpCase):
+    def test_r23_archived_record_returns_404_on_data_route(self):
+        if "spreadsheet.dashboard.share" not in self.env:
+            self.skipTest("spreadsheet.dashboard.share is not installed")
+        group = self.env["spreadsheet.dashboard.group"].create({"name": "R23 Section"})
+        dashboard = self.env["spreadsheet.dashboard"].create(
+            {
+                "name": "R23 Dashboard",
+                "dashboard_group_id": group.id,
+            }
+        )
+        share = self.env["spreadsheet.dashboard.share"].create(
+            {"dashboard_id": dashboard.id}
+        )
+        token = share.access_token
+        self.authenticate("admin", "admin")
+        active_resp = self.url_open(
+            f"/spreadsheet/data/spreadsheet.dashboard.share/{share.id}/{token}"
+        )
+        self.assertEqual(active_resp.status_code, 200)
+        self.assertIn("no-store", active_resp.headers.get("Cache-Control", ""))
+        self.assertIn("application/json", active_resp.headers.get("Content-Type", ""))
+
+        share.write({"active": False})
+        archived_resp = self.url_open(
+            f"/spreadsheet/data/spreadsheet.dashboard.share/{share.id}/{token}"
+        )
+        self.assertEqual(archived_resp.status_code, 404)
+        # The shared access token route is also refused once archived.
+        self.assertNotIn('"name"', archived_resp.text)
+
+    def test_r24_missing_snapshot_file_falls_back_to_empty_object(self):
+        if "spreadsheet.dashboard" not in self.env:
+            self.skipTest("spreadsheet.dashboard is not installed")
+        group = self.env["spreadsheet.dashboard.group"].create({"name": "R24 Section"})
+        dashboard = self.env["spreadsheet.dashboard"].create(
+            {
+                "name": "R24 Dashboard",
+                "dashboard_group_id": group.id,
+            }
+        )
+        snapshot = {
+            "version": "19.1.0",
+            "revisionId": "rev-snap-r24",
+            "sheets": [{"id": "Sheet1", "name": "Sheet1", "cells": {"A1": {"content": "Kept"}}}],
+        }
+        dashboard.write(
+            {"spreadsheet_snapshot": BinaryBytes(json.dumps(snapshot).encode("utf-8"))}
+        )
+        dashboard.invalidate_recordset(["spreadsheet_snapshot"])
+        self.assertTrue(dashboard.sudo().spreadsheet_snapshot)
+        self.assertEqual(
+            json.loads(dashboard._get_spreadsheet_serialized_snapshot())["revisionId"],
+            "rev-snap-r24",
+        )
+
+        # Remove the attachment file from the filestore to simulate a missing file.
+        attachment = (
+            self.env["ir.attachment"]
+            .sudo()
+            .search(
+                [
+                    ("res_model", "=", "spreadsheet.dashboard"),
+                    ("res_field", "=", "spreadsheet_snapshot"),
+                    ("res_id", "=", dashboard.id),
+                ],
+                limit=1,
+            )
+        )
+        self.assertTrue(attachment)
+        self.env.cr.execute(
+            "UPDATE ir_attachment SET store_fname = %s WHERE id = %s",
+            ("missing/filestore/file.bin", attachment.id),
+        )
+        self.env.invalidate_all()
+        raw = dashboard._get_spreadsheet_serialized_snapshot()
+        self.assertEqual(raw, "{}")
+        body = dashboard._get_serialized_spreadsheet_data_body()
+        parsed = json.loads(body)
+        self.assertEqual(parsed["data"], {})
+
+        # With the snapshot attachment absent entirely, base spreadsheet data is used.
+        attachment.unlink()
+        dashboard.invalidate_recordset(["spreadsheet_snapshot"])
+        body = dashboard._get_serialized_spreadsheet_data_body()
+        parsed = json.loads(body)
+        self.assertIn("data", parsed)
+        self.assertIsInstance(parsed["data"], dict)

@@ -661,11 +661,7 @@ class SpreadsheetMixin(models.AbstractModel):
         self.ensure_one()
         self._check_collaborative_spreadsheet_access("read", access_token=access_token)
         meta = self._get_spreadsheet_metadata(access_token=access_token)
-        raw_data = _decode_binary_text(self.sudo().spreadsheet_snapshot) or _decode_binary_text(
-            self.sudo().spreadsheet_binary_data
-        )
-        if not raw_data:
-            raw_data = json.dumps(self._empty_spreadsheet_data())
+        raw_data = self._get_spreadsheet_serialized_snapshot()
 
         active_revs = (
             self.env["spreadsheet.revision"]
@@ -684,6 +680,22 @@ class SpreadsheetMixin(models.AbstractModel):
         parts.append(f'"data":{raw_data}')
         parts.append(f'"revisions":[{rev_strings}]')
         return "{" + ",".join(parts) + "}"
+
+    def _get_spreadsheet_serialized_snapshot(self):
+        """Return the serialized snapshot JSON, falling back to an empty object (R24).
+
+        A snapshot attachment whose file is missing from the filestore decodes to
+        empty content; return ``{}`` instead of an empty string so the JSON reader
+        downstream does not fail. When no snapshot exists, keep using the base
+        spreadsheet data (or an empty object).
+        """
+        self.ensure_one()
+        if self.sudo().spreadsheet_snapshot:
+            return _decode_binary_text(self.sudo().spreadsheet_snapshot) or "{}"
+        raw_data = _decode_binary_text(self.sudo().spreadsheet_binary_data)
+        if not raw_data:
+            raw_data = json.dumps(self._empty_spreadsheet_data())
+        return raw_data
 
     # ------------------------------------------------------------------
     # Actions, Target Selector, Version History, & Filter Suggestions

@@ -192,6 +192,12 @@
                 closeValues="this.state.thankYou.close_values"
                 onClose="() => this.onCloseThankYou()"
             />
+            <RefusedModal
+                t-if="this.state.refused"
+                refused="!!this.state.refused.refused"
+                closeValues="this.state.doc.close_values"
+                onClose="() => this.state.refused = null"
+            />
             <MainComponentsContainer/>
         </div>
     </t>
