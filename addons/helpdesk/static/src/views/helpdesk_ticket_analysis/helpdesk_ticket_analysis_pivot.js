@@ -6,29 +6,11 @@ import { registry } from "@web/core/registry";
 import { PivotRenderer } from "@web/views/pivot/pivot_renderer";
 import { pivotView } from "@web/views/pivot/pivot_view";
 
-import { remapAnalysisDomain } from "./helpdesk_ticket_analysis_utils";
+import { HelpdeskTicketAnalysisMixin } from "./helpdesk_ticket_analysis_utils";
 
-export class HelpdeskTicketAnalysisPivotRenderer extends PivotRenderer {
-    openView(domain, views, context, newWindow) {
-        const ticketDomain = remapAnalysisDomain(domain);
-        this.actionService.doAction(
-            {
-                type: "ir.actions.act_window",
-                name: this.model.metaData.title,
-                res_model: "helpdesk.ticket",
-                views: [
-                    [false, "list"],
-                    [false, "form"],
-                ],
-                view_mode: "list,form",
-                target: "current",
-                domain: ticketDomain,
-                context: { ...(context || {}) },
-            },
-            { newWindow }
-        );
-    }
-}
+export class HelpdeskTicketAnalysisPivotRenderer extends HelpdeskTicketAnalysisMixin(
+    PivotRenderer
+) {}
 
 export const helpdeskTicketAnalysisPivotView = {
     ...pivotView,

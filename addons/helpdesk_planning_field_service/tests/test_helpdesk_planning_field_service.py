@@ -168,6 +168,33 @@ class TestHelpdeskPlanningFieldService(TransactionCase):
         view = self.env["helpdesk.team"].get_view(view_type="form")
         self.assertIn("use_fsm", view["arch"])
 
+    def test_r13_hidden_ticket_field_on_slot_search_view(self):
+        view = self.env.ref(
+            "helpdesk_planning_field_service.complete_planning_slot_search_helpdesk"
+        )
+        parent = self.env.ref("planning_field_service.field_service_slot_search_view")
+        self.assertEqual(view.inherit_id, parent)
+        # The composed search view exposes the hidden Ticket field after name.
+        slot_view = self.env["planning.slot"].get_view(view_type="search")
+        arch = slot_view["arch"]
+        self.assertIn('name="helpdesk_ticket_id"', arch)
+        self.assertIn('string="Ticket"', arch)
+        self.assertIn('invisible="1"', arch)
+        # The field addition is inserted after the name field inside the search arch.
+        name_pos = arch.find('name="name"')
+        ticket_pos = arch.find('name="helpdesk_ticket_id"')
+        self.assertGreaterEqual(name_pos, 0)
+        self.assertGreater(ticket_pos, name_pos)
+        # Ticket-context slot searches still filter slots by ticket.
+        slots = self.env["planning.slot"].search(
+            [("helpdesk_ticket_id", "=", self.ticket.id)]
+        )
+        self.assertIn(self.past_slot, slots)
+        self.assertIn(self.upcoming_slot, slots)
+        # Ticket smart button keeps its baseline action.
+        action = self.ticket.action_view_interventions()
+        self.assertEqual(action["context"]["search_default_helpdesk_ticket_id"], self.ticket.id)
+
 
 @tagged("post_install", "-at_install")
 class TestHelpdeskPlanningFieldServicePortal(HttpCase):

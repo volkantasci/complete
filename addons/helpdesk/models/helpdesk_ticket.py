@@ -1,41 +1,13 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 import heapq
-import re
 from datetime import timedelta
 
-from lxml import etree, html
 from markupsafe import Markup, escape
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.fields import Domain
 from odoo.tools import SQL, email_normalize, format_duration
-
-
-def _strip_quotes_and_signature(raw_html):
-    """Extract clean ticket description HTML stripping quoted replies and '--' signatures."""
-    if not raw_html:
-        return ""
-    try:
-        doc = html.fragment_fromstring(str(raw_html), create_parent="div")
-        for node in doc.xpath(
-            ".//*[@data-o-mail-quote='1'] | .//blockquote | .//*[contains(@class, 'gmail_quote')]"
-        ):
-            parent = node.getparent()
-            if parent is not None:
-                parent.remove(node)
-        cleaned = "".join(
-            etree.tostring(child, encoding="unicode")
-            if isinstance(child, etree._Element)
-            else str(child)
-            for child in ([doc.text] if doc.text else [])
-            + [item for child in doc for item in (child, child.tail) if item is not None]
-        )
-    except Exception:
-        cleaned = str(raw_html)
-    # Strip trailing plain-text/HTML '-- ' email signature block
-    parts = re.split(r"(?:<br\s*/?>|\n|<p[^>]*>)\s*--\s*(?:<br\s*/?>|\n|</p>)", cleaned, maxsplit=1)
-    return parts[0].strip()
 
 
 class HelpdeskTicket(models.Model):
@@ -737,6 +709,12 @@ class HelpdeskTicket(models.Model):
                 if st.sla_id.id not in valid_sla_ids:
                     if keep_reached and st.reached_datetime:
                         continue
+                    if (
+                        keep_reached
+                        and st.sla_id.team_id == ticket.team_id
+                        and ticket._sla_target_passed(st)
+                    ):
+                        continue
                     to_remove |= st
         if to_remove:
             to_remove.unlink()
@@ -747,6 +725,14 @@ class HelpdeskTicket(models.Model):
         self._sla_reach()
         return True
 
+    def _sla_target_passed(self, status):
+        """Whether the status's target stage lies before or at the new stage."""
+        self.ensure_one()
+        target_stage = status.sla_stage_id or status.sla_id.stage_id
+        if not target_stage or not self.stage_id:
+            return False
+        return target_stage.sequence <= self.stage_id.sequence
+
     def _sla_reach(self):
         now = fields.Datetime.now()
         for ticket in self:
@@ -754,6 +740,8 @@ class HelpdeskTicket(models.Model):
                 continue
             cur_seq = ticket.stage_id.sequence
             for st in ticket.sla_status_ids.sudo():
+                if st.sla_id.team_id != ticket.team_id:
+                    continue
                 target_stage = st.sla_stage_id or st.sla_id.stage_id
                 if not target_stage:
                     continue
@@ -1272,7 +1260,7 @@ class HelpdeskTicket(models.Model):
         if norm_from:
             defaults["partner_email"] = norm_from
         if not defaults.get("description") and msg_dict.get("body"):
-            defaults["description"] = _strip_quotes_and_signature(msg_dict.get("body"))
+            defaults["description"] = msg_dict.get("body")
 
         cleaned_msg = dict(msg_dict)
         if norm_from:

@@ -170,3 +170,25 @@ class TestHelpdeskMailPlugin(HttpCase):
                 {"email_subject": "Invalid partner", "partner_id": 999999999},
             )
             self.assertEqual(invalid, {"error": "partner_not_found"})
+
+    def test_r12_attachment_fallback_name(self):
+        content = base64.b64encode(b"unnamed attachment").decode()
+        with mock_outlook_auth("mail_plugin_agent_test"):
+            result = self._json_call(
+                "/mail_plugin/ticket/create",
+                {
+                    "email_subject": "Ticket with unnamed attachment",
+                    "email_body": "Attachment has no filename",
+                    "partner_id": self.partner.id,
+                    "attachments": [["", content], ["named.txt", content]],
+                },
+            )
+            ticket = self.env["helpdesk.ticket"].browse(result["id"])
+            attachments = self.env["ir.attachment"].search(
+                [("res_model", "=", "helpdesk.ticket"), ("res_id", "=", ticket.id)]
+            )
+            self.assertEqual(len(attachments), 2)
+            self.assertIn("attachment", attachments.mapped("name"))
+            unnamed = attachments.filtered(lambda att: att.name == "attachment")
+            self.assertEqual(unnamed.raw.content, b"unnamed attachment")
+            self.assertIn("named.txt", attachments.mapped("name"))

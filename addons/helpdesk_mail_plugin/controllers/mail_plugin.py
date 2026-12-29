@@ -59,6 +59,8 @@ class MailPluginController(MailPluginController):
                 if not attachment or len(attachment) < 2:
                     continue
                 filename, content = attachment[0], attachment[1]
+                if not filename:
+                    filename = "attachment"
                 if isinstance(content, bytes):
                     raw_content = content
                 else:

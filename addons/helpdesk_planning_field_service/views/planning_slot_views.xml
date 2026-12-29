@@ -30,11 +30,13 @@
     <record model="ir.ui.view" id="complete_planning_slot_search_helpdesk">
         <field name="name">complete.planning.slot.search.helpdesk</field>
         <field name="model" eval="'planning.slot'"/>
-        <field name="inherit_id" ref='planning.complete_planning_slot_search'/>
+        <field name="inherit_id" ref='planning_field_service.field_service_slot_search_view'/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='name']" position="after">
                 <field
                     name="helpdesk_ticket_id"
+                    string="Ticket"
+                    invisible="1"
                 />
             </xpath>
         </field>

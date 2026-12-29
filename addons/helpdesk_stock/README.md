@@ -17,3 +17,10 @@ notifications, and privacy guards for private teams.
 ## Provenance
 
 Clean-room implementation for slice 039-wave-e5a-helpdesk-bridges from the locked slice specification.
+
+## Demo data
+
+Slice 048 R14 (confirming the integration demo sale orders through the shared
+`sale.order._action_confirm_demo` helper) is reference-only on Complete: this
+module ships no demo data and its manifest declares no `demo` files, so no
+runtime or demo change applies here.
