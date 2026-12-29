@@ -1,0 +1,681 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_sepa_direct_debit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 14:37+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: account_sepa_direct_debit
+#: model:ir.module.module,description:base.module_account_sepa_direct_debit
+msgid ""
+"# SEPA Direct Debit (Complete Clean-Room Edition)\n"
+"\n"
+"European SEPA Direct Debit (SDD) support for **CORE** (8-week refund right) and **B2B**\n"
+"(company-only, non-refundable) mandates with pure-Python EPC AT-02 Mod 97-10 Creditor Identifier\n"
+"validation, 36-month dormancy expiration, ISO 20022 **`pain.008.001.08`** (structured address /\n"
+"`<BICFI>`) and **`pain.008.001.02`** (unstructured address / `<BIC>`) XML batch export with EPC\n"
+"Latin transliteration, 2-day minimum lead time and 5-day first-collection amber warning banner,\n"
+"automated customer pre-notification emails, bank journal pain-version selector and dashboard\n"
+"pending-collection counter, and printable CORE/B2B mandate PDF templates.\n"
+"\n"
+"License: AGPL-3.0-only.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/sepa_payments/`:\n"
+"\n"
+"![SDD Mandates List](../../docs/assets/sepa_payments/01-sdd-mandates-list.png)\n"
+"\n"
+"![SDD Mandates List (Dark)](../../docs/assets/sepa_payments/01-sdd-mandates-list-dark.png)\n"
+"\n"
+"![SDD Mandates List (Mobile)](../../docs/assets/sepa_payments/01-sdd-mandates-list.mobile.png)\n"
+"\n"
+"![SDD Mandate Form](../../docs/assets/sepa_payments/02-sdd-mandate-form.png)\n"
+"\n"
+"![SEPA Provider Form](../../docs/assets/sepa_payments/05-sepa-provider-form.png)\n"
+"\n"
+"![Portal IBAN](../../docs/assets/sepa_payments/06-portal-iban.png)\n"
+msgstr ""
+"# SEPA Direct Debit (Complete Temiz Oda Sürümü)\n"
+"\n"
+"**CORE** (8 haftalık iade hakkı) ve **B2B** (yalnızca şirket, iade edilemez) talimatları için\n"
+"Avrupa SEPA Direct Debit (SDD) desteği; saf Python EPC AT-02 Mod 97-10 Alacaklı Kimlik Kodu\n"
+"doğrulaması, 36 aylık hareketsizlik sona ermesi, ISO 20022 **`pain.008.001.08`** (yapılandırılmış adres /\n"
+"`<BICFI>`) ve **`pain.008.001.02`** (yapılandırılmamış adres / `<BIC>`) XML toplu dışa aktarımı, EPC\n"
+"Latin harf çevirisiyle, 2 günlük asgari ön süre ve 5 günlük ilk tahsilat turuncu uyarı bandı,\n"
+"otomatik müşteri ön bildirim e-postaları, banka yevmiyesi pain sürümü seçici ve pano\n"
+"bekleyen tahsilat sayacı ve yazdırılabilir CORE/B2B talimat PDF şablonları.\n"
+"\n"
+"Lisans: AGPL-3.0-only.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil) `docs/assets/sepa_payments/` altında yakalandı:\n"
+"\n"
+"![SDD Talimatları Listesi](../../docs/assets/sepa_payments/01-sdd-mandates-list.png)\n"
+"\n"
+"![SDD Talimatları Listesi (Koyu)](../../docs/assets/sepa_payments/01-sdd-mandates-list-dark.png)\n"
+"\n"
+"![SDD Talimatları Listesi (Mobil)](../../docs/assets/sepa_payments/01-sdd-mandates-list.mobile.png)\n"
+"\n"
+"![SDD Talimat Formu](../../docs/assets/sepa_payments/02-sdd-mandate-form.png)\n"
+"\n"
+"![SEPA Sağlayıcı Formu](../../docs/assets/sepa_payments/05-sepa-provider-form.png)\n"
+"\n"
+"![Portal IBAN](../../docs/assets/sepa_payments/06-portal-iban.png)\n"
+""
+
+#. module: account_sepa_direct_debit
+#: model:mail.template,body_html:account_sepa_direct_debit.mail_template_sepa_mandate_send
+msgid ""
+"<div class=\"o_sdd_mail_send\">\n"
+"    <p>Hello <span t-out=\"object.partner_id.name or ''\"></span>,</p>\n"
+"    <p>Attached is your SEPA Direct Debit Mandate form for signature. Returning the signed document authorizes <span t-out=\"object.company_id.name or ''\"></span> to issue Euro collection instructions to your bank under the selected SEPA Direct Debit rulebook.</p>\n"
+"    <p>Please reach out if you have any questions or need adjustments.</p>\n"
+"    <p>Kind regards,<br><span t-out=\"user.name or object.company_id.name or ''\"></span></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div class=\"o_sdd_mail_send\">\n"
+"    <p>Merhaba <span t-out=\"object.partner_id.name or ''\"></span>,</p>\n"
+"    <p>İmza için SEPA Doğrudan Borçlandırma Talimatı formunuz ekte yer alıyor. İmzalı belgeyi geri göndermeniz, <span t-out=\"object.company_id.name or ''\"></span> firmasına seçilen SEPA Doğrudan Borçlandırma kural kitabı kapsamında bankanıza Euro tahsilat talimatları verme yetkisi verir.</p>\n"
+"    <p>Sorularınız varsa veya düzeltme gerekirse lütfen bizimle iletişime geçin.</p>\n"
+"    <p>Saygılarımızla,<br><span t-out=\"user.name or object.company_id.name or ''\"></span></p>\n"
+"</div>\n"
+"        "
+
+#. module: account_sepa_direct_debit
+#: model:mail.template,body_html:account_sepa_direct_debit.mail_template_sdd_pre_notification
+msgid ""
+"<div>\n"
+"    <p style=\"font-size: 12px; color: #6c757d;\">Direct Debit Payment Notification</p>\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\"></t>,</p>\n"
+"    <p>\n"
+"        A SEPA Direct Debit collection of\n"
+"        <strong><t t-out=\"format_amount(object.amount, object.currency_id)\"></t></strong>\n"
+"        has been scheduled for submission to your bank. Account ending in\n"
+"        <strong t-out=\"object._sdd_iban_last4()\"></strong> is set to be debited on or shortly after\n"
+"        <strong t-out=\"ctx.get('sdd_collection_date') or object.date\"></strong>.\n"
+"        Please ensure sufficient funds are available on that date.\n"
+"    </p>\n"
+"    <p>Collection details:</p>\n"
+"    <ul>\n"
+"        <li>IBAN: <span t-out=\"object._sdd_masked_iban()\"></span></li>\n"
+"        <li>SEPA Mandate Reference: <span t-out=\"object.mandate_id.name\"></span></li>\n"
+"        <li t-if=\"object.company_id.sdd_creditor_identifier\">Creditor Identifier: <span t-out=\"object.company_id.sdd_creditor_identifier\"></span></li>\n"
+"    </ul>\n"
+"    <p>Reply to this message if anything requires clarification.</p>\n"
+"    <p style=\"color: #6c757d; font-size: 12px;\">\n"
+"        <t t-out=\"object.company_id.name\"></t><br>\n"
+"        <t t-if=\"object.company_id.phone\"><t t-out=\"object.company_id.phone\"></t> | </t>\n"
+"        <t t-if=\"object.company_id.email\"><t t-out=\"object.company_id.email\"></t></t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p style=\"font-size: 12px; color: #6c757d;\">Doğrudan Borçlandırma Ödeme Bildirimi</p>\n"
+"    <p>Merhaba <t t-out=\"object.partner_id.name or ''\"></t>,</p>\n"
+"    <p>\n"
+"        Aşağıdaki tutarda bir SEPA Doğrudan Borçlandırma tahsilatı\n"
+"        <strong><t t-out=\"format_amount(object.amount, object.currency_id)\"></t></strong>\n"
+"        bankanıza sunulmak üzere planlandı. Sonu\n"
+"        <strong t-out=\"object._sdd_iban_last4()\"></strong> ile biten hesap\n"
+"        <strong t-out=\"ctx.get('sdd_collection_date') or object.date\"></strong> tarihinde veya hemen sonrasında borçlandırılacak.\n"
+"        Lütfen o tarihte hesabınızda yeterli bakiye bulunduğundan emin olun.\n"
+"    </p>\n"
+"    <p>Tahsilat ayrıntıları:</p>\n"
+"    <ul>\n"
+"        <li>IBAN: <span t-out=\"object._sdd_masked_iban()\"></span></li>\n"
+"        <li>SEPA Talimat Referansı: <span t-out=\"object.mandate_id.name\"></span></li>\n"
+"        <li t-if=\"object.company_id.sdd_creditor_identifier\">Alacaklı Kimlik Kodu: <span t-out=\"object.company_id.sdd_creditor_identifier\"></span></li>\n"
+"    </ul>\n"
+"    <p>Açıklanması gereken bir husus varsa bu iletiyi yanıtlayın.</p>\n"
+"    <p style=\"color: #6c757d; font-size: 12px;\">\n"
+"        <t t-out=\"object.company_id.name\"></t><br>\n"
+"        <t t-if=\"object.company_id.phone\"><t t-out=\"object.company_id.phone\"></t> | </t>\n"
+"        <t t-if=\"object.company_id.email\"><t t-out=\"object.company_id.email\"></t></t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.view_batch_payment_form_sdd
+msgid ""
+"<span class=\"me-1\">.</span>\n"
+"                    <span>SEPA rules expect at least 5 calendar days of advance notice.</span>"
+msgstr ""
+"<span class=\"me-1\">.</span>\n"
+"                    <span>SEPA kuralları en az 5 takvim günü önceden bildirim bekler.</span>"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.view_batch_payment_form_sdd
+msgid ""
+"<span>\n"
+"                        First-time mandate collections detected without prior bank settlement:\n"
+"                    </span>"
+msgstr ""
+"<span>\n"
+"                        Önceki banka mutabakatı olmadan algılanan ilk kez talimat tahsilatları:\n"
+"                    </span>"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid "<strong>Creditor identifier:</strong>"
+msgstr "<strong>Alacaklı kimlik kodu:</strong>"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid "<strong>Identification code (if applicable):</strong>"
+msgstr "<strong>Kimlik kodu (varsa):</strong>"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid "All payments in this batch must match SDD Scheme %(scheme)s."
+msgstr "Bu partideki tüm ödemeler SDD Şeması %(scheme)s ile eşleşmelidir."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_sepa_direct_debit.selection__account_batch_payment__sdd_scheme__b2b
+msgid "B2B"
+msgstr "B2B"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_sepa_direct_debit.selection__account_direct_debit_mandate__sdd_scheme__b2b
+msgid "B2B (Business only, no refund)"
+msgstr "B2B (Yalnızca şirket, iade yok)"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid ""
+"Bank journal '%(journal)s' must have a valid IBAN account for SEPA Direct "
+"Debit."
+msgstr "Banka yevmiyesi '%(journal)s' SEPA Doğrudan Borçlandırma için geçerli bir IBAN hesabına sahip olmalıdır."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_batch_payment__sdd_batch_booking
+msgid "Batch Booking"
+msgstr "Toplu Kayıt"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid "By signing this authorization, you permit"
+msgstr "Bu yetkiyi imzalayarak,"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_sepa_direct_debit.selection__account_batch_payment__sdd_scheme__core
+msgid "CORE"
+msgstr "CORE"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_sepa_direct_debit.selection__account_direct_debit_mandate__sdd_scheme__core
+msgid "CORE (For consumers, refund possible)"
+msgstr "CORE (Tüketiciler için, iade mümkün)"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_account_direct_debit_mandate__sdd_scheme
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_account_payment__sdd_mandate_scheme
+msgid ""
+"CORE covers consumers and businesses with an 8-week refund window; B2B "
+"applies strictly to businesses without bank refund rights."
+msgstr "CORE tüketicileri ve 8 haftalık iade penceresi olan şirketleri kapsar; B2B yalnızca banka iade hakkı olmayan şirketlere uygulanır."
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid ""
+"Cannot mix CORE and B2B SEPA Direct Debit mandates in the same batch "
+"payment."
+msgstr "Aynı toplu ödeme partisinde CORE ve B2B SEPA Doğrudan Borçlandırma talimatları karıştırılamaz."
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.res_config_settings_view_form_sdd
+msgid ""
+"Collect Euro customer invoices using SEPA Direct Debit mandates and ISO "
+"20022 XML batches"
+msgstr "SEPA Doğrudan Borçlandırma talimatları ve ISO 20022 XML partileriyle Euro müşteri faturalarını tahsil edin"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model,name:account_sepa_direct_debit.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model,name:account_sepa_direct_debit.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid ""
+"Configure a SEPA Creditor Identifier for %(company)s in Accounting Settings "
+"before validating a SEPA Direct Debit batch."
+msgstr "Bir SEPA Doğrudan Borçlandırma partisini doğrulamadan önce Muhasebe Ayarları'nda %(company)s için bir SEPA Alacaklı Kimlik Kodu yapılandırın."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_res_company__sdd_creditor_identifier
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_res_config_settings__sdd_creditor_identifier
+msgid "Creditor Identifier"
+msgstr "Alacaklı Kimlik Kodu"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model,name:account_sepa_direct_debit.model_account_direct_debit_mandate
+msgid "Customer Direct Debit Mandate"
+msgstr "Müşteri Doğrudan Borçlandırma Talimatı"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/direct_debit_mandate.py:0
+msgid ""
+"Customer bank account '%(acc)s' must be a valid IBAN for SEPA Direct Debit."
+msgstr "Müşteri banka hesabı '%(acc)s' SEPA Doğrudan Borçlandırma için geçerli bir IBAN olmalıdır."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_sepa_direct_debit.selection__account_journal__debit_sepa_pain_version__pain_008_001_02
+msgid "Default (Pain 008.001.02)"
+msgstr "Varsayılan (Pain 008.001.02)"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid "Direct Debit Mandate"
+msgstr "Doğrudan Borçlandırma Talimatı"
+
+#. module: account_sepa_direct_debit
+#: model:mail.template,subject:account_sepa_direct_debit.mail_template_sdd_pre_notification
+msgid "Direct Debit Payment Notification"
+msgstr "Doğrudan Borçlandırma Ödeme Bildirimi"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/account_journal.py:0
+msgid "Direct Debit Payments to Collect"
+msgstr "Tahsil Edilecek Doğrudan Borçlandırma Ödemeleri"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_account_direct_debit_mandate__mandate_type
+msgid "Direct debit framework governing this customer authorization."
+msgstr "Bu müşteri yetkisini yöneten doğrudan borçlandırma çerçevesi."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_batch_payment__display_name
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_direct_debit_mandate__display_name
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_payment__display_name
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_payment_method__display_name
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_sepa_direct_debit
+#: model:ir.actions.server,name:account_sepa_direct_debit.action_account_payment_download_sdd_xml
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.view_account_payment_form_sdd
+msgid "Download XML"
+msgstr "XML İndir"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_batch_payment__sdd_min_required_collection_date
+msgid "Earliest Collection Date"
+msgstr "En Erken Tahsilat Tarihi"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_batch_payment__sdd_first_time_payment_ids
+msgid "First-Time Collections"
+msgstr "İlk Kez Tahsilatlar"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid "Go to Settings"
+msgstr "Ayarlara Git"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_batch_payment__id
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_direct_debit_mandate__id
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_journal__id
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_payment__id
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_payment_method__id
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_payment_register__id
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_res_company__id
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_account_journal__debit_sepa_pain_version
+msgid ""
+"ISO 20022 Customer Direct Debit Initiation schema applied by this bank "
+"journal."
+msgstr "Bu banka yevmiyesi tarafından uygulanan ISO 20022 Müşteri Doğrudan Borçlandırma Başlatma şeması."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_journal__is_sepa_zone
+msgid "In SEPA Zone"
+msgstr "SEPA Bölgesinde"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_account_batch_payment__sdd_batch_booking
+msgid ""
+"Instruct the bank to post one grouped line on the statement (BtchBookg)."
+msgstr "Bankaya ekstrede gruplanmış tek bir satır kaydetmesini bildirin (BtchBookg)."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_batch_payment__is_sdd_batch
+msgid "Is SDD Batch"
+msgstr "SDD Partisi mi"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model,name:account_sepa_direct_debit.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_direct_debit_mandate__mandate_type
+msgid "Mandate Type"
+msgstr "Talimat Türü"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid "Mixed CORE and B2B SEPA schemes detected in the same batch."
+msgstr "Aynı partide karışık CORE ve B2B SEPA şemaları algılandı."
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/account_payment.py:0
+msgid "No payments selected for SEPA XML generation."
+msgstr "SEPA XML oluşturma için ödeme seçilmedi."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_res_company__sdd_creditor_identifier
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_res_config_settings__sdd_creditor_identifier
+msgid ""
+"Official EPC AT-02 SEPA Creditor Identifier issued by your banking "
+"authority."
+msgstr "Banka otoriteniz tarafından verilen resmi EPC AT-02 SEPA Alacaklı Kimlik Kodu."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_account_direct_debit_mandate__sdd_debtor_id_code
+msgid ""
+"Optional debtor code written into ISO 20022 Debtor Id (up to 35 characters)."
+msgstr "ISO 20022 Debtor Id alanına yazılan isteğe bağlı borçlu kodu (en fazla 35 karakter)."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model,name:account_sepa_direct_debit.model_account_payment_register
+msgid "Pay"
+msgstr "Öde"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model,name:account_sepa_direct_debit.model_account_payment
+msgid "Payment"
+msgstr "Ödeme"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model,name:account_sepa_direct_debit.model_account_batch_payment
+msgid "Payment Batch"
+msgstr "Ödeme Partisi"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model,name:account_sepa_direct_debit.model_account_payment_method
+msgid "Payment Method"
+msgstr "Ödeme Yöntemi"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid "Payments missing a linked SEPA Direct Debit mandate."
+msgstr "Bağlı bir SEPA Doğrudan Borçlandırma talimatı olmayan ödemeler."
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid "Payments referencing unvalidated, cancelled, or expired SEPA mandates."
+msgstr "Doğrulanmamış, iptal edilmiş veya süresi dolmuş SEPA talimatlarına başvuran ödemeler."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_journal__sdd_payments_to_send_number
+msgid "Pending SDD Collections"
+msgstr "Bekleyen SDD Tahsilatları"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid "Remove payments referencing revoked mandates before validating."
+msgstr "Doğrulamadan önce iptal edilmiş talimatlara başvuran ödemeleri kaldırın."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_batch_payment__sdd_required_collection_date
+msgid "Required Collection Date"
+msgstr "Gerekli Tahsilat Tarihi"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid ""
+"Required Collection Date must be on or after %(earliest)s (at least 2 days "
+"from today)."
+msgstr "Gerekli Tahsilat Tarihi %(earliest)s veya sonrası olmalıdır (bugünden en az 2 gün sonra)."
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.view_account_payment_search_sdd
+msgid "Revoked Mandate"
+msgstr "İptal Edilmiş Talimat"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid "Revoked SEPA mandates cannot be included in an XML collection export."
+msgstr "İptal edilmiş SEPA talimatları XML tahsilat dışa aktarımına dahil edilemez."
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.view_account_payment_search_sdd
+msgid "SDD B2B"
+msgstr "SDD B2B"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.view_account_payment_search_sdd
+msgid "SDD CORE"
+msgstr "SDD CORE"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_batch_payment__sdd_scheme
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_direct_debit_mandate__sdd_scheme
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_payment__sdd_mandate_scheme
+msgid "SDD Scheme"
+msgstr "SDD Şeması"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_sepa_direct_debit.selection__account_direct_debit_mandate__mandate_type__sepa
+msgid "SEPA"
+msgstr "SEPA"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/direct_debit_mandate.py:0
+msgid ""
+"SEPA B2B Direct Debit mandates require a company customer. Switch "
+"'%(partner)s' to a company or select the CORE scheme."
+msgstr "SEPA B2B Doğrudan Borçlandırma talimatları şirket müşterisi gerektirir. '%(partner)s' kaydını şirkete çevirin veya CORE şemasını seçin."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_direct_debit_mandate__sdd_debtor_id_code
+msgid "SEPA Debtor Identifier"
+msgstr "SEPA Borçlu Kimlik Kodu"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/direct_debit_mandate.py:0
+msgid "SEPA Debtor Identifier must contain at most 35 characters."
+msgstr "SEPA Borçlu Kimlik Kodu en fazla 35 karakter içermelidir."
+
+#. module: account_sepa_direct_debit
+#: model:account.payment.method,name:account_sepa_direct_debit.payment_method_sdd
+#: model:ir.module.module,shortdesc:base.module_account_sepa_direct_debit
+msgid "SEPA Direct Debit"
+msgstr "SEPA Doğrudan Borçlandırma"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.res_config_settings_view_form_sdd
+msgid "SEPA Direct Debit (SDD)"
+msgstr "SEPA Doğrudan Borçlandırma (SDD)"
+
+#. module: account_sepa_direct_debit
+#: model:mail.template,name:account_sepa_direct_debit.mail_template_sdd_pre_notification
+msgid "SEPA Direct Debit Customer Pre-Notification"
+msgstr "SEPA Doğrudan Borçlandırma Müşteri Ön Bildirimi"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid "SEPA Direct Debit Mandate"
+msgstr "SEPA Doğrudan Borçlandırma Talimatı"
+
+#. module: account_sepa_direct_debit
+#: model:mail.template,name:account_sepa_direct_debit.mail_template_sepa_mandate_send
+msgid "SEPA Direct Debit Sending"
+msgstr "SEPA Doğrudan Borçlandırma Gönderimi"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/batch_payment.py:0
+msgid "SEPA Direct Debit XML export supports EUR payments only."
+msgstr "SEPA Doğrudan Borçlandırma XML dışa aktarımı yalnızca EUR ödemelerini destekler."
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/account_payment.py:0
+msgid ""
+"SEPA Direct Debit collections operate exclusively in EUR (got %(curr)s)."
+msgstr "SEPA Doğrudan Borçlandırma tahsilatları yalnızca EUR cinsinden çalışır (%(curr)s alındı)."
+
+#. module: account_sepa_direct_debit
+#: model:ir.module.module,summary:base.module_account_sepa_direct_debit
+msgid ""
+"SEPA Direct Debit mandates (CORE/B2B) and ISO 20022 pain.008 XML batches"
+msgstr "SEPA Doğrudan Borçlandırma talimatları (CORE/B2B) ve ISO 20022 pain.008 XML partileri"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_account_batch_payment__sdd_scheme
+msgid "SEPA Direct Debit rulebook shared across all items inside this batch."
+msgstr "Bu partideki tüm kalemler arasında paylaşılan SEPA Doğrudan Borçlandırma kural kitabı."
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/account_payment.py:0
+msgid ""
+"SEPA Direct Debit supports EUR payments only; change the currency to EUR "
+"before confirming."
+msgstr "SEPA Doğrudan Borçlandırma yalnızca EUR ödemelerini destekler; onaylamadan önce para birimini EUR olarak değiştirin."
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.view_account_journal_form_sdd
+msgid "SEPA Pain Version"
+msgstr "SEPA Pain Sürümü"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_journal__debit_sepa_pain_version
+msgid "SEPA Pain version"
+msgstr "SEPA Pain sürümü"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/account_payment.py:0
+msgid "Select at least one SEPA Direct Debit payment."
+msgstr "En az bir SEPA Doğrudan Borçlandırma ödemesi seçin."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,help:account_sepa_direct_debit.field_account_batch_payment__sdd_required_collection_date
+msgid ""
+"Settlement date encoded in ISO 20022 ReqdColltnDt (minimum 2 calendar days "
+"ahead)."
+msgstr "ISO 20022 ReqdColltnDt alanına kodlanan mutabakat tarihi (en az 2 takvim günü ileride)."
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_payment__show_download_xml_button
+msgid "Show Download XML"
+msgstr "XML İndirmeyi Göster"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_sepa_direct_debit.field_account_batch_payment__sdd_show_first_time_warning
+msgid "Show First-Time Notice"
+msgstr "İlk Kez Bildirimini Göster"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid "Signing this SEPA CORE mandate gives"
+msgstr "Bu SEPA CORE talimatını imzalamak,"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid "This business-to-business (B2B) mandate authorizes"
+msgstr "Bu şirketten şirkete (B2B) talimat,"
+
+#. module: account_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_sepa_direct_debit.selection__account_journal__debit_sepa_pain_version__pain_008_001_08
+msgid "Updated 2023 (Pain 008.001.08)"
+msgstr "Güncellenmiş 2023 (Pain 008.001.08)"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.res_config_settings_view_form_sdd
+msgid "e.g. BE71ZZZ0419283746"
+msgstr "örn. BE71ZZZ0419283746"
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid ""
+"permission to initiate Euro\n"
+"                        collection orders with your bank and directs your bank to debit the designated account.\n"
+"                        Under your banking agreement, you hold the right to request a reimbursement from your\n"
+"                        bank within 8 weeks following the debit date. Full terms describing your protection are\n"
+"                        available directly from your bank."
+msgstr ""
+"bankanıza Euro\n"
+"                        tahsilat emirleri başlatma izni verir ve bankanızı belirlenen hesaptan borçlandırmaya yönlendirir.\n"
+"                        Banka sözleşmeniz kapsamında, borçlandırma tarihini izleyen 8 hafta içinde bankanızdan\n"
+"                        geri ödeme talep etme hakkına sahipsiniz. Korumanızı açıklayan tam şartlar\n"
+"                        doğrudan bankanızdan edinilebilir."
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid ""
+"to submit SEPA Direct Debit\n"
+"                        collection orders to your bank and instructs your bank to settle those debits.\n"
+"                        <strong>Important:</strong> This scheme applies exclusively to business accounts.\n"
+"                        Once your account is debited under a valid B2B instruction, you are not entitled to\n"
+"                        request a bank refund; you may only instruct your bank not to debit the account up to\n"
+"                        the scheduled due date."
+msgstr ""
+"bankanıza SEPA Doğrudan Borçlandırma\n"
+"                        tahsilat emirleri sunmanızı ve bankanızı bu borçları kapatmaya yönlendirmenizi sağlar.\n"
+"                        <strong>Önemli:</strong> Bu şema yalnızca şirket hesapları için geçerlidir.\n"
+"                        Geçerli bir B2B talimatıyla hesabınız borçlandırıldıktan sonra banka iadesi talep etme\n"
+"                        hakkınız yoktur; yalnızca planlanan vade tarihine kadar bankanıza hesabı borçlandırmamasını\n"
+"                        bildirebilirsiniz."
+
+#. module: account_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.mandate_form_document_sepa
+msgid ""
+"to submit collection orders to your bank\n"
+"                        and instruct your bank to debit your account accordingly."
+msgstr ""
+"bankanıza tahsilat emirleri gönderme\n"
+"                        ve bankanızı hesabınızı buna göre borçlandırmaya yönlendirme yetkisi verir."
+
+#. module: account_sepa_direct_debit
+#: model:mail.template,subject:account_sepa_direct_debit.mail_template_sepa_mandate_send
+msgid "{{ object.partner_id.name }} SEPA Direct Debit Mandate"
+msgstr "{{ object.partner_id.name }} SEPA Doğrudan Borçlandırma Talimatı"

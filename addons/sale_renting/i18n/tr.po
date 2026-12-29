@@ -1,0 +1,1114 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_renting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:29+0000\n"
+"PO-Revision-Date: 2026-12-29 14:41+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: sale_renting
+#: model:ir.actions.report,print_report_name:sale_renting.action_report_rental_saleorder
+msgid "'Pickup Receipt - %s' % (object.name or '')"
+msgstr "'Teslim Alma Fişi - %s' % (object.name or '')"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_sale_order_form_inherit
+msgid ""
+"<span class=\"badge rounded-pill text-bg-danger fs-6 fw-normal px-2 py-1\" invisible=\"not is_late or rental_status != 'pickup'\">Late Pickup</span>\n"
+"                    <span class=\"badge rounded-pill text-bg-success fs-6 fw-normal px-2 py-1\" invisible=\"is_late or rental_status != 'pickup'\">Booked</span>\n"
+"                    <span class=\"badge rounded-pill text-bg-danger fs-6 fw-normal px-2 py-1\" invisible=\"not is_late or rental_status != 'return'\">Late Return</span>\n"
+"                    <span class=\"badge rounded-pill text-bg-warning fs-6 fw-normal px-2 py-1\" invisible=\"is_late or rental_status != 'return'\">Picked-up</span>\n"
+"                    <span class=\"badge rounded-pill border border-secondary text-body bg-view fs-6 fw-normal px-2 py-1\" invisible=\"rental_status != 'returned'\">Returned</span>"
+msgstr ""
+"<span class=\"badge rounded-pill text-bg-danger fs-6 fw-normal px-2 py-1\" invisible=\"not is_late or rental_status != 'pickup'\">Gecikmiş Teslim Alma</span>\n"
+"                    <span class=\"badge rounded-pill text-bg-success fs-6 fw-normal px-2 py-1\" invisible=\"is_late or rental_status != 'pickup'\">Rezerve</span>\n"
+"                    <span class=\"badge rounded-pill text-bg-danger fs-6 fw-normal px-2 py-1\" invisible=\"not is_late or rental_status != 'return'\">Gecikmiş İade</span>\n"
+"                    <span class=\"badge rounded-pill text-bg-warning fs-6 fw-normal px-2 py-1\" invisible=\"is_late or rental_status != 'return'\">Teslim Alındı</span>\n"
+"                    <span class=\"badge rounded-pill border border-secondary text-body bg-view fs-6 fw-normal px-2 py-1\" invisible=\"rental_status != 'returned'\">İade Edildi</span>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_product_template_form_view
+msgid "<span class=\"o_stat_text\">In Rental</span>"
+msgstr "<span class=\"o_stat_text\">Kirada</span>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_kanban
+msgid ""
+"<span class=\"text-danger\">\n"
+"                                            <i class=\"oi me-1 align-text-bottom\" data-icon=\"warning\"/>\n"
+"                                            <span>Late Pickup:</span>\n"
+"                                        </span>"
+msgstr ""
+"<span class=\"text-danger\">\n"
+"                                            <i class=\"oi me-1 align-text-bottom\" data-icon=\"warning\"/>\n"
+"                                            <span>Gecikmiş Teslim Alma:</span>\n"
+"                                        </span>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_kanban
+msgid ""
+"<span class=\"text-danger\">\n"
+"                                            <i class=\"oi me-1 align-text-bottom\" data-icon=\"warning\"/>\n"
+"                                            <span>Late Return:</span>\n"
+"                                        </span>"
+msgstr ""
+"<span class=\"text-danger\">\n"
+"                                            <i class=\"oi me-1 align-text-bottom\" data-icon=\"warning\"/>\n"
+"                                            <span>Gecikmiş İade:</span>\n"
+"                                        </span>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.report_rental_order_document
+msgid "<span>Pickup Receipt # </span>"
+msgstr "<span>Teslim Alma Fişi # </span>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_kanban
+msgid "<span>Pickup:</span>"
+msgstr "<span>Teslim Alma:</span>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_kanban
+msgid "<span>Return:</span>"
+msgstr "<span>İade:</span>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.sale_rental_portal_details
+msgid ""
+"<strong class=\"smaller text-uppercase text-muted d-block\">Pick Up</strong>"
+msgstr "<strong class=\"smaller text-uppercase text-muted d-block\">Teslim Alma</strong>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.sale_rental_portal_details
+msgid ""
+"<strong class=\"smaller text-uppercase text-muted d-block\">Return</strong>"
+msgstr "<strong class=\"smaller text-uppercase text-muted d-block\">İade</strong>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.report_rental_order_document
+msgid "<strong>Contact:</strong>"
+msgstr "<strong>İletişim:</strong>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+msgid "<strong>Order #</strong> —"
+msgstr "<strong>Sipariş #</strong> —"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_saleorder_document
+msgid "<strong>Pick-up</strong>"
+msgstr "<strong>Teslim Alma</strong>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+msgid "<strong>Pickup</strong> —"
+msgstr "<strong>Teslim Alma</strong> —"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_saleorder_document
+msgid "<strong>Return</strong>"
+msgstr "<strong>İade</strong>"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+msgid "<strong>Return</strong> —"
+msgstr "<strong>İade</strong> —"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+msgid "<strong>Status</strong> —"
+msgstr "<strong>Durum</strong> —"
+
+#. module: sale_renting
+#: model_terms:ir.actions.act_window,help:sale_renting.rental_product_template_action
+msgid "Add a rentable product"
+msgstr "Kiralanabilir bir ürün ekleyin"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Allow line-level percentage discounts on rental order lines."
+msgstr "Kiralama sipariş satırlarında satır düzeyinde yüzde indirimlere izin verin."
+
+#. module: sale_renting
+#: model_terms:ir.actions.act_window,help:sale_renting.rental_product_template_action
+msgid ""
+"Assign a billing periodicity and default handover hours on any catalog item "
+"to start scheduling rentals."
+msgstr "Kiralamaları planlamaya başlamak için herhangi bir katalog kalemine faturalama periyodikliği ve varsayılan teslim saatlerini atayın."
+
+#. module: sale_renting
+#: model:ir.ui.menu,name:sale_renting.menu_product_attributes
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Attributes"
+msgstr "Öznitelikler"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Availabilities"
+msgstr "Uygunluklar"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Booked"
+msgstr "Rezerve"
+
+#. module: sale_renting
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_order__rental_status__cancel
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_rental_report__state__cancel
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/wizard/rental_order_wizard.py:0
+msgid "Cannot return more units of '%(item)s' than were picked up."
+msgstr "'%(item)s' kaleminden teslim alınandan daha fazla birim iade edilemez."
+
+#. module: sale_renting
+#: model:ir.module.module,description:base.module_sale_renting
+msgid ""
+"Clean-room Rental application adding periodicity configuration on products, "
+"interval-aware pricelist multiplication, rental period scheduling on sales "
+"orders, pickup and return handover wizards, an interactive six-card KPI "
+"dashboard, a Gantt rental schedule, pickup receipts, customer portal dates, "
+"and daily-prorated analytics."
+msgstr "Ürünlerde periyodiklik yapılandırması, aralık duyarlı fiyat listesi çarpımı, satış siparişlerinde kiralama dönemi planlaması, teslim alma ve iade teslim sihirbazları, etkileşimli altı kartlı KPI panosu, Gantt kiralama planı, teslim alma fişleri, müşteri portalı tarihleri ve günlük oranlı analiz ekleyen temiz oda Kiralama uygulaması."
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_res_company
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__company_id
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: sale_renting
+#: model:ir.ui.menu,name:sale_renting.menu_rental_config
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid ""
+"Configure seasonal, tiered, or currency-specific rates for rental periods."
+msgstr "Kiralama dönemleri için mevsimsel, kademeli veya para birimine özgü ücretler yapılandırın."
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Confirmed Orders"
+msgstr "Onaylanmış Siparişler"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__has_rentable_lines
+msgid "Contains Rentable Products"
+msgstr "Kiralanabilir Ürünler İçerir"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__has_returned_lines
+msgid "Contains Returned Units"
+msgstr "İade Edilen Birimler İçerir"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__create_uid
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__create_date
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__currency_id
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__partner_id
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_list
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__country_id
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Customer Country"
+msgstr "Müşteri Ülkesi"
+
+#. module: sale_renting
+#: model:ir.ui.menu,name:sale_renting.menu_rental_customers
+msgid "Customers"
+msgstr "Müşteriler"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__price
+msgid "Daily Amount"
+msgstr "Günlük Tutar"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__quantity
+msgid "Daily Ordered Qty"
+msgstr "Günlük Sipariş Edilen Miktar"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__qty_delivered
+msgid "Daily Picked-Up Qty"
+msgstr "Günlük Teslim Alınan Miktar"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__qty_returned
+msgid "Daily Returned Qty"
+msgstr "Günlük İade Edilen Miktar"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__date
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Date"
+msgstr "Tarih"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/periodicity.py:0
+msgid "Day"
+msgstr "Gün"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/periodicity.py:0
+#: model:ir.model.fields.selection,name:sale_renting.selection__product_template__rent_periodicity__days
+msgid "Days"
+msgstr "Gün"
+
+#. module: sale_renting
+#: model:ir.model.fields,help:sale_renting.field_product_product__pickup_time
+#: model:ir.model.fields,help:sale_renting.field_product_template__pickup_time
+msgid "Default collection clock hour (24-hour scale) for non-hourly rentals."
+msgstr "Saatlik olmayan kiralamalar için varsayılan teslim alma saati (24 saatlik ölçek)."
+
+#. module: sale_renting
+#: model:ir.model.fields,help:sale_renting.field_product_product__return_time
+#: model:ir.model.fields,help:sale_renting.field_product_template__return_time
+msgid "Default return clock hour (24-hour scale) for non-hourly rentals."
+msgstr "Saatlik olmayan kiralamalar için varsayılan iade saati (24 saatlik ölçek)."
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.report_rental_order_document
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_wizard_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Discounts"
+msgstr "İndirimler"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_product_pricelist__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_product_pricelist_item__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_product_product__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_product_template__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_res_company__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: sale_renting
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_rental_report__state__draft
+msgid "Draft Quotation"
+msgstr "Taslak Teklif"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__duration_days
+msgid "Duration in Days"
+msgstr "Gün Cinsinden Süre"
+
+#. module: sale_renting
+#: model:ir.model.fields,help:sale_renting.field_product_product__rent_periodicity
+#: model:ir.model.fields,help:sale_renting.field_product_template__rent_periodicity
+msgid ""
+"Enable renting on this product and pick the unit used to calculate rental "
+"rates."
+msgstr "Bu üründe kiralamayı etkinleştirin ve kiralama ücretlerini hesaplamak için kullanılacak birimi seçin."
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/product_template.py:0
+msgid ""
+"Every item belonging to rental combo '%(combo)s' must share its billing "
+"periodicity (%(unit)s)."
+msgstr "'%(combo)s' kiralama kombosuna ait her kalem, faturalama periyodikliğini (%(unit)s) paylaşmalıdır."
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.report_rental_order_document
+msgid "Expected Return"
+msgstr "Beklenen İade"
+
+#. module: sale_renting
+#: model:ir.model.constraint,message:sale_renting.constraint_product_template_check_pickup_return_time_nights
+msgid ""
+"For nightly rentals, the pickup hour cannot be earlier than the return hour."
+msgstr "Gece kiralamaları için teslim alma saati iade saatinden daha erken olamaz."
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__rental_order_wizard_id
+msgid "Handover Wizard"
+msgstr "Teslim Sihirbazı"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__has_pickable_lines
+msgid "Has Lines to Pick Up"
+msgstr "Teslim Alınacak Satırlar Var"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__has_returnable_lines
+msgid "Has Lines to Return"
+msgstr "İade Edilecek Satırlar Var"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/periodicity.py:0
+msgid "Hour"
+msgstr "Saat"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/periodicity.py:0
+#: model:ir.model.fields.selection,name:sale_renting.selection__product_template__rent_periodicity__hours
+msgid "Hours"
+msgstr "Saatler"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_product_pricelist__id
+#: model:ir.model.fields,field_description:sale_renting.field_product_pricelist_item__id
+#: model:ir.model.fields,field_description:sale_renting.field_product_product__id
+#: model:ir.model.fields,field_description:sale_renting.field_product_template__id
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__id
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__id
+#: model:ir.model.fields,field_description:sale_renting.field_res_company__id
+#: model:ir.model.fields,field_description:sale_renting.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__id
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_product_product__qty_in_rent
+#: model:ir.model.fields,field_description:sale_renting.field_product_template__qty_in_rent
+msgid "In Rental"
+msgstr "Kirada"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_list
+msgid "Invoice Status"
+msgstr "Fatura Durumu"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__is_rental
+msgid "Is Rental Line"
+msgstr "Kiralama Satırı Mı"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__is_rental_order
+msgid "Is Rental Order"
+msgstr "Kiralama Siparişi Mi"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__rental_wizard_line_ids
+msgid "Items"
+msgstr "Kalemler"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__write_uid
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__write_date
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: sale_renting
+#. odoo-javascript
+#: code:addons/sale_renting/static/src/dashboard/rental_dashboard.js:0
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__is_late
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Late"
+msgstr "Geciken"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+msgid "Late Pickup"
+msgstr "Gecikmiş Teslim Alma"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+msgid "Late Return"
+msgstr "Gecikmiş İade"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Mandatory Product"
+msgstr "Zorunlu Ürün"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "My Orders"
+msgstr "Siparişlerim"
+
+#. module: sale_renting
+#: model:ir.actions.act_window,name:sale_renting.action_rental_order_new_from_gantt
+msgid "New Rental Order"
+msgstr "Yeni Kiralama Siparişi"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__next_action_date
+msgid "Next Action"
+msgstr "Sonraki Eylem"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/periodicity.py:0
+msgid "Night"
+msgstr "Gece"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/periodicity.py:0
+#: model:ir.model.fields.selection,name:sale_renting.selection__product_template__rent_periodicity__nights
+msgid "Nights"
+msgstr "Gece"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.report_rental_order_document
+msgid "No rental units have been handed over for this order yet."
+msgstr "Bu sipariş için henüz kiralama birimi teslim edilmedi."
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_product_template_form_view
+msgid "Not for Rent"
+msgstr "Kiralık Değil"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid ""
+"Offer equipment models differentiated by attributes such as size or color."
+msgstr "Boyut veya renk gibi özniteliklerle farklılaşan ekipman modelleri sunun."
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__status
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__status
+msgid "Operation"
+msgstr "İşlem"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__order_id
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+msgid "Order"
+msgstr "Sipariş"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__order_id
+msgid "Order #"
+msgstr "Sipariş #"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__order_is_rental
+msgid "Order Is Rental"
+msgstr "Sipariş Kiralama Mı"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__order_line_id
+msgid "Order Line"
+msgstr "Sipariş Satırı"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_list
+msgid "Order Reference"
+msgstr "Sipariş Referansı"
+
+#. module: sale_renting
+#: model:ir.ui.menu,name:sale_renting.menu_rental_orders
+#: model:ir.ui.menu,name:sale_renting.menu_rental_orders_section
+msgid "Orders"
+msgstr "Siparişler"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard__is_late
+msgid "Overdue"
+msgstr "Geciken"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__is_late
+msgid "Overdue Rental"
+msgstr "Gecikmiş Kiralama"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_product_product__rent_periodicity
+#: model:ir.model.fields,field_description:sale_renting.field_product_template__rent_periodicity
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_product_template_form_view
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_product_template_list_view
+msgid "Periodicity"
+msgstr "Periyodiklik"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Pick up & Returns"
+msgstr "Teslim Almalar ve İadeler"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_list
+msgid "Pick up Date"
+msgstr "Teslim Alma Tarihi"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__qty_delivered
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Picked-up"
+msgstr "Teslim Alındı"
+
+#. module: sale_renting
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_order__rental_status__return
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_order_line__rental_status__return
+#: model_terms:ir.ui.view,arch_db:sale_renting.report_rental_order_document
+msgid "Pickedup"
+msgstr "Teslim Alındı"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_product_product__pickup_time
+#: model:ir.model.fields,field_description:sale_renting.field_product_template__pickup_time
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__start_date
+#: model:ir.model.fields.selection,name:sale_renting.selection__rental_order_wizard__status__pickup
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_product_template_form_view
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_sale_order_form_inherit
+msgid "Pickup"
+msgstr "Teslim Alma"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.report_rental_order_document
+msgid "Pickup Date"
+msgstr "Teslim Alma Tarihi"
+
+#. module: sale_renting
+#: model:ir.actions.report,name:sale_renting.action_report_rental_saleorder
+msgid "Pickup and Return Receipt"
+msgstr "Teslim Alma ve İade Fişi"
+
+#. module: sale_renting
+#: model:ir.model.constraint,message:sale_renting.constraint_product_template_check_24h_pickup_and_return_time
+msgid "Pickup and return hours must fall within the 00:00 to 23:59 range."
+msgstr "Teslim alma ve iade saatleri 00:00 ile 23:59 aralığında olmalıdır."
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/wizard/rental_order_wizard.py:0
+msgid "Pickup:"
+msgstr "Teslim Alma:"
+
+#. module: sale_renting
+#. odoo-javascript
+#: code:addons/sale_renting/static/src/dashboard/rental_dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+msgid "Pickups"
+msgstr "Teslim Almalar"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_product_pricelist
+msgid "Pricelist"
+msgstr "Fiyat Listesi"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr "Fiyat Listesi Kuralı"
+
+#. module: sale_renting
+#: model:ir.ui.menu,name:sale_renting.menu_catalog_pricelists
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Pricelists"
+msgstr "Fiyat Listeleri"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_product_template
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__product_id
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__product_id
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__product_id
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Product"
+msgstr "Ürün"
+
+#. module: sale_renting
+#: model:ir.ui.menu,name:sale_renting.menu_rental_product_categories
+msgid "Product Categories"
+msgstr "Ürün Kategorileri"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__categ_id
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Product Category"
+msgstr "Ürün Kategorisi"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__product_tmpl_id
+msgid "Product Template"
+msgstr "Ürün Şablonu"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_product_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: sale_renting
+#: model:ir.actions.act_window,name:sale_renting.rental_product_template_action
+#: model:ir.ui.menu,name:sale_renting.menu_rental_products
+#: model:ir.ui.menu,name:sale_renting.menu_rental_products_section
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: sale_renting
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_order__rental_status__draft
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+msgid "Quotation"
+msgstr "Teklif"
+
+#. module: sale_renting
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_order__rental_status__sent
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_rental_report__state__sent
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+msgid "Quotation Sent"
+msgstr "Gönderilen Teklif"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Quotations"
+msgstr "Teklifler"
+
+#. module: sale_renting
+#. odoo-javascript
+#: code:addons/sale_renting/static/src/patches/rental_line_patches.js:0
+msgid "R:"
+msgstr "İ:"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__remaining_hours
+msgid "Remaining Hours"
+msgstr "Kalan Saatler"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__is_product_rentable
+msgid "Rentable Product"
+msgstr "Kiralanabilir Ürün"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/product_product.py:0
+#: code:addons/sale_renting/models/product_template.py:0
+#: model:ir.module.module,shortdesc:base.module_sale_renting
+#: model:ir.ui.menu,name:sale_renting.rental_menu_root
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_pricelist_item_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_product_template_form_view
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_product_template_search_view
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+msgid "Rental"
+msgstr "Kiralama"
+
+#. module: sale_renting
+#: model:ir.actions.act_window,name:sale_renting.action_rental_report
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_graph
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_pivot
+msgid "Rental Analysis"
+msgstr "Kiralama Analizi"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_sale_rental_report
+msgid "Rental Analysis Report"
+msgstr "Kiralama Analizi Raporu"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+msgid "Rental Analysis Search"
+msgstr "Kiralama Analizi Araması"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_res_company__rental_resource_calendar_id
+#: model:ir.model.fields,field_description:sale_renting.field_res_config_settings__rental_resource_calendar_id
+msgid "Rental Calendar"
+msgstr "Kiralama Takvimi"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_wizard_view_form
+msgid "Rental Handover"
+msgstr "Kiralama Teslimi"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_line_view_form
+msgid "Rental Line"
+msgstr "Kiralama Satırı"
+
+#. module: sale_renting
+#: model:ir.actions.act_window,name:sale_renting.rental_order_action
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_calendar
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_list
+msgid "Rental Orders"
+msgstr "Kiralama Siparişleri"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_rental_order_wizard_line
+msgid "Rental Pickup and Return Handover Line"
+msgstr "Kiralama Teslim Alma ve İade Teslim Satırı"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_rental_order_wizard
+msgid "Rental Pickup and Return Handover Wizard"
+msgstr "Kiralama Teslim Alma ve İade Teslim Sihirbazı"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_product_product__display_price
+#: model:ir.model.fields,field_description:sale_renting.field_product_template__display_price
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_product_template_list_view
+msgid "Rental Rate"
+msgstr "Kiralama Ücreti"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__rental_return_date
+msgid "Rental Return Date"
+msgstr "Kiralama İade Tarihi"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__rental_start_date
+msgid "Rental Start Date"
+msgstr "Kiralama Başlangıç Tarihi"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order__rental_status
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__rental_status
+msgid "Rental Status"
+msgstr "Kiralama Durumu"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_sale_order_form_inherit
+msgid "Rental period"
+msgstr "Kiralama dönemi"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/sale_order_line.py:0
+msgid "Rental prices were recalculated to match the rescheduled period."
+msgstr "Yeniden planlanan dönemle eşleşmesi için kiralama fiyatları yeniden hesaplandı."
+
+#. module: sale_renting
+#: model_terms:ir.actions.act_window,help:sale_renting.rental_order_action
+msgid "Rental schedule illustration"
+msgstr "Kiralama planı görseli"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+msgid "Rentals"
+msgstr "Kiralamalar"
+
+#. module: sale_renting
+#: model:ir.ui.menu,name:sale_renting.menu_rental_reporting
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Require companion items whenever selected products are quoted."
+msgstr "Seçili ürünler teklif edildiğinde eşlik eden kalemleri zorunlu tutun."
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__reservation_begin
+msgid "Reservation Start"
+msgstr "Rezervasyon Başlangıcı"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__qty_reserved
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_order__rental_status__pickup
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_order_line__rental_status__pickup
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_wizard_view_form
+msgid "Reserved"
+msgstr "Rezerve"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_product_product__return_time
+#: model:ir.model.fields,field_description:sale_renting.field_product_template__return_time
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__return_date
+#: model:ir.model.fields.selection,name:sale_renting.selection__rental_order_wizard__status__return
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_product_template_form_view
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_sale_order_form_inherit
+msgid "Return"
+msgstr "İade"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_list
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Return Date"
+msgstr "İade Tarihi"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_wizard_view_form
+msgid "Return date has passed"
+msgstr "İade tarihi geçti"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/wizard/rental_order_wizard.py:0
+msgid "Return:"
+msgstr "İade:"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_rental_order_wizard_line__qty_returned
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__qty_returned
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_order__rental_status__returned
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_order_line__rental_status__returned
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_sale_order_form_inherit
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_gantt
+#: model_terms:ir.ui.view,arch_db:sale_renting.report_rental_order_document
+msgid "Returned"
+msgstr "İade Edildi"
+
+#. module: sale_renting
+#. odoo-javascript
+#: code:addons/sale_renting/static/src/dashboard/rental_dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+msgid "Returns"
+msgstr "İadeler"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_sale_order
+#: model:ir.model.fields.selection,name:sale_renting.selection__sale_rental_report__state__sale
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: sale_renting
+#: model:ir.model,name:sale_renting.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Sipariş Satırı"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__team_id
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Sales Team"
+msgstr "Satış Ekibi"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__user_id
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Salesperson"
+msgstr "Satış Temsilcisi"
+
+#. module: sale_renting
+#: model:ir.ui.menu,name:sale_renting.menu_rental_schedule
+msgid "Schedule"
+msgstr "Planla"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_order_line__rental_color
+msgid "Schedule Color"
+msgstr "Plan Rengi"
+
+#. module: sale_renting
+#: model:ir.module.module,summary:base.module_sale_renting
+msgid ""
+"Schedule equipment rentals, manage pickups and returns, and price by "
+"duration"
+msgstr "Ekipman kiralamalarını planlayın, teslim almaları ve iadeleri yönetin ve süreye göre fiyatlandırın"
+
+#. module: sale_renting
+#: model:ir.actions.act_window,name:sale_renting.action_rental_order_schedule
+msgid "Scheduled Rentals"
+msgstr "Planlanmış Kiralamalar"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+msgid "Search Rental Orders"
+msgstr "Kiralama Siparişlerinde Ara"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "Search Scheduled Rentals"
+msgstr "Planlanmış Kiralamalarda Ara"
+
+#. module: sale_renting
+#: model:ir.actions.act_window,name:sale_renting.action_rental_config_settings
+#: model:ir.ui.menu,name:sale_renting.menu_rental_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: sale_renting
+#: model_terms:ir.actions.act_window,help:sale_renting.rental_order_action
+msgid "Start your first rental booking"
+msgstr "İlk kiralama rezervasyonunuza başlayın"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_report_view_search
+msgid "State"
+msgstr "Durum"
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__state
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_list
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: sale_renting
+#: model:ir.model.constraint,message:sale_renting.constraint_sale_order_rental_period_coherence
+msgid "The rental pickup date must be strictly earlier than the return date."
+msgstr "Kiralama teslim alma tarihi, iade tarihinden kesinlikle önce olmalıdır."
+
+#. module: sale_renting
+#. odoo-javascript
+#: code:addons/sale_renting/static/src/dashboard/rental_dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+msgid "To Confirm"
+msgstr "Onaylanacak"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_schedule_view_search
+msgid "To Do Today"
+msgstr "Bugün Yapılacak"
+
+#. module: sale_renting
+#. odoo-javascript
+#: code:addons/sale_renting/static/src/dashboard/rental_dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+msgid "To Invoice"
+msgstr "Faturalanacak"
+
+#. module: sale_renting
+#. odoo-javascript
+#: code:addons/sale_renting/static/src/dashboard/rental_dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
+msgid "Today"
+msgstr "Bugün"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_list
+msgid "Total"
+msgstr "Toplam"
+
+#. module: sale_renting
+#: model_terms:ir.actions.act_window,help:sale_renting.rental_order_action
+msgid ""
+"Track equipment reservations, schedule timeline slots, and confirm handovers"
+" from one workspace."
+msgstr "Ekipman rezervasyonlarını izleyin, zaman çizelgesi aralıklarını planlayın ve teslimleri tek bir çalışma alanından onaylayın."
+
+#. module: sale_renting
+#: model:ir.model.fields,field_description:sale_renting.field_sale_rental_report__product_uom_id
+msgid "Unit"
+msgstr "Birim"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_wizard_view_form
+msgid "Validate"
+msgstr "Doğrula"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/sale_order.py:0
+msgid "Validate a pickup"
+msgstr "Teslim almayı doğrula"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/sale_order.py:0
+msgid "Validate a return"
+msgstr "İadeyi doğrula"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Variants"
+msgstr "Varyantlar"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/periodicity.py:0
+msgid "Week"
+msgstr "Hafta"
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/periodicity.py:0
+#: model:ir.model.fields.selection,name:sale_renting.selection__product_template__rent_periodicity__weeks
+msgid "Weeks"
+msgstr "Haftalar"
+
+#. module: sale_renting
+#: model_terms:ir.ui.view,arch_db:sale_renting.rental_res_config_settings_view_form
+msgid "Working schedule applied when defaulting pickup and return dates."
+msgstr "Teslim alma ve iade tarihlerini varsayılan olarak ayarlarken uygulanan çalışma programı."
+
+#. module: sale_renting
+#: model:ir.model.fields,help:sale_renting.field_res_company__rental_resource_calendar_id
+#: model:ir.model.fields,help:sale_renting.field_res_config_settings__rental_resource_calendar_id
+msgid ""
+"Working schedule consulted when suggesting default pickup and return dates."
+msgstr "Varsayılan teslim alma ve iade tarihleri önerilirken başvurulan çalışma programı."
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/sale_order_line.py:0
+msgid "You cannot alter the pickup date because handover has already started."
+msgstr "Teslim alma başladığı için teslim alma tarihini değiştiremezsiniz."
+
+#. module: sale_renting
+#. odoo-python
+#: code:addons/sale_renting/models/sale_order_line.py:0
+msgid ""
+"You cannot alter the return timestamp after the rental order is returned."
+msgstr "Kiralama siparişi iade edildikten sonra iade zaman damgasını değiştiremezsiniz."
