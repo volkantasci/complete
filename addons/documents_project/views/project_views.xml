@@ -8,12 +8,13 @@
         <field name="arch" type="xml">
             <xpath position="after" expr="//button[@name='project_update_all_action']">
                 <field name="documents_folder_user_permission" invisible="1"/>
+                <field name="documents_folder_id" invisible="1"/>
                 <button
                     type="object"
                     name="action_open_documents"
                     icon="article" groups="documents.group_documents_user"
                     class="oe_stat_button"
-                    invisible="not id or documents_folder_user_permission == 'none'"
+                    invisible="not id or not documents_folder_id or documents_folder_user_permission == 'none' or document_count == 0"
                 >
                     <field string="Documents" widget="statinfo" name="document_count"/>
                 </button>
@@ -35,11 +36,12 @@
         <field name="arch" type="xml">
             <xpath position="before" expr="//templates">
                 <field name="documents_folder_user_permission"/>
+                <field name="documents_folder_id"/>
             </xpath>
             <xpath position="inside" expr="//div[@name='card_menu_view']">
                 <div
                     groups="documents.group_documents_user" role="menuitem"
-                    t-if="record.documents_folder_user_permission.raw_value != 'none'"
+                    t-if="record.documents_folder_id.raw_value and record.documents_folder_user_permission.raw_value != 'none'"
                 >
                     <a type="object" name="action_open_documents">Documents</a>
                 </div>
@@ -73,6 +75,7 @@
         <field ref="project.act_project_project_2_project_task_all" name="parent_action_id"/>
         <field eval="False" name="action_id"/>
         <field eval="'action_open_documents'" name="python_method"/>
+        <field name="domain">[('documents_folder_id', '!=', False)]</field>
         <field eval="[(4, ref('documents.group_documents_user'))]" name="groups_ids"/>
     </record>
 
@@ -83,6 +86,7 @@
         <field ref="project.project_update_all_action" name="parent_action_id"/>
         <field eval="False" name="action_id"/>
         <field eval="'action_open_documents'" name="python_method"/>
+        <field name="domain">[('documents_folder_id', '!=', False)]</field>
         <field eval="[(4, ref('documents.group_documents_user'))]" name="groups_ids"/>
     </record>
 </odoo>
