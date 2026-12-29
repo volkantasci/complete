@@ -148,8 +148,10 @@ class TestHrRecruitmentSign(TransactionCase):
         self.assertEqual(statinfo[0].get("widget"), "statinfo")
         self.assertEqual(statinfo[0].get("string"), "Signature Requests")
 
-        # A user holding neither group does not see the button at all.
-        plain_user = _make_user("r21_plain", [base_user_group])
+        # A recruitment interviewer with applicant read access but neither Sign User
+        # nor Recruitment User rights does not see the button at all.
+        interviewer_group = self.env.ref("hr_recruitment.group_hr_recruitment_interviewer")
+        plain_user = _make_user("r21_plain", [base_user_group, interviewer_group])
         self.assertFalse(plain_user.has_group("hr_recruitment.group_hr_recruitment_user"))
         self.assertFalse(plain_user.has_group("sign.group_sign_user"))
         plain_arch = self.env["hr.applicant"].with_user(plain_user).get_view(
@@ -162,8 +164,11 @@ class TestHrRecruitmentSign(TransactionCase):
             "A user without Sign User or Recruitment User must not see the signature button",
         )
 
-        # A Sign User without Recruitment User still sees the button.
-        sign_user = _make_user("r21_sign", [base_user_group, sign_group])
+        # A Sign User without Recruitment User (an Interviewer for record read
+        # access) still sees the button.
+        sign_user = _make_user(
+            "r21_sign", [base_user_group, interviewer_group, sign_group]
+        )
         self.assertFalse(sign_user.has_group("hr_recruitment.group_hr_recruitment_user"))
         sign_arch = self.env["hr.applicant"].with_user(sign_user).get_view(
             view_type="form"
