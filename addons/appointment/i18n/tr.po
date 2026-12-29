@@ -962,7 +962,7 @@ msgstr "Randevular"
 #: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_kanban
 #: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_search
 msgid "Archived"
-msgstr "Arşivlenmiş"
+msgstr "Arşivlendi"
 
 #. module: appointment
 #: model:ir.model.fields,field_description:appointment.field_appointment_type__assignment_method
@@ -1109,7 +1109,7 @@ msgstr "Temel Bağlantı URL'si"
 #. module: appointment
 #: model:ir.model.fields,field_description:appointment.field_appointment_type__schedule_based_on
 msgid "Book"
-msgstr "Defter"
+msgstr "Rezervasyon"
 
 #. module: appointment
 #. odoo-python
@@ -1462,7 +1462,7 @@ msgstr "Kapanış günü bitiş tarihi başlangıç tarihinden sonra olmalıdır
 #. module: appointment
 #: model_terms:ir.ui.view,arch_db:appointment.appointment_type_view_form
 msgid "Communication"
-msgstr "Açıklama"
+msgstr "İletişim"
 
 #. module: appointment
 #: model:ir.model.fields,field_description:appointment.field_appointment_resource__company_id

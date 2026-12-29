@@ -251,7 +251,7 @@ msgstr "Arşivle"
 #. module: hr_appraisal_survey
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.survey_survey_view_form_appraisal
 msgid "Archived"
-msgstr "Arşivlenmiş"
+msgstr "Arşivlendi"
 
 #. module: hr_appraisal_survey
 #: model:ir.model,name:hr_appraisal_survey.model_appraisal_ask_feedback
@@ -567,7 +567,7 @@ msgstr "Planlanan çıktıların genel sahipliği"
 #. module: hr_appraisal_survey
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_survey.hr_appraisal_survey_user_input_view_tree
 msgid "Partner"
-msgstr "Cari"
+msgstr "İş Ortağı"
 
 #. module: hr_appraisal_survey
 #: model:survey.question,title:hr_appraisal_survey.q_emp_page_overview
