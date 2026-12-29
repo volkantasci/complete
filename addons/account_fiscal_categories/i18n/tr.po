@@ -1,0 +1,307 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_fiscal_categories
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_fiscal_categories
+#: model:ir.module.module,description:base.module_account_fiscal_categories
+msgid ""
+"# Account Fiscal Report (`account_fiscal_categories`)\n"
+"\n"
+"Auto-installed clean-room Fiscal Categories, dated Fiscal Rates, and interactive **Fiscal Report** engine for Complete Accounting Reports.\n"
+"\n"
+"- **Dependencies:** `account_reports`\n"
+"- **Auto-Install:** Yes (`application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Introduces **Fiscal Categories** (`account.fiscal.category` with unique `code` and multi-company rules) and dated **Fiscal Rates (%)** (`account.account.fiscal.rate`) on asset, expense, and income accounts (automatically clearing the category when an account switches to another internal group).\n"
+"- Implements the interactive **Fiscal Report** (`account.fiscal.report.handler`) opening on the previous financial year with 100.00% default deductibility for unrated accounts, multi-rate slice splitting, clickable multi-rate warning banner, three-level Category -> Account -> Rate unfolding, consistent currency and 2-decimal percentage formatting, and leaf caret actions (**General Ledger** and **Journal Items**).\n"
+"- Seeds the **Meal expense adjustments** audit check template under Complete's Operating Expenses cycle and preserves user assignments across chart template reloads.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Fiscal Category compact form](../../docs/assets/account_fiscal_categories/15-fiscal-category-form.png)\n"
+"\n"
+"![Account Form Fiscal Rates tab](../../docs/assets/account_fiscal_categories/16-fiscal-account-rates.png)\n"
+"\n"
+"![Fiscal Report with multi-rate banner and unfolded hierarchy](../../docs/assets/account_fiscal_categories/17-fiscal-report-overview.png)\n"
+"\n"
+"![Fiscal Report leaf caret menu](../../docs/assets/account_fiscal_categories/18-fiscal-report-caret-menu.png)\n"
+"\n"
+"![Fiscal Report in Dark Mode](../../docs/assets/account_fiscal_categories/25-dark-fiscal-report.png)\n"
+""
+msgstr ""
+"# Hesap Mali Raporu (`account_fiscal_categories`)\n"
+"\n"
+"Complete Muhasebe Raporları için otomatik kurulan temiz oda Mali Kategoriler, tarihli Mali Oranlar ve etkileşimli **Mali Rapor** motoru.\n"
+"\n"
+"- **Bağımlılıklar:** `account_reports`\n"
+"- **Otomatik Kurulum:** Evet (`application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Varlık, gider ve gelir hesaplarında **Mali Kategoriler** (`account.fiscal.category`, benzersiz `code` ve çoklu firma kurallarıyla) ve tarihli **Mali Oranlar (%)** (`account.account.fiscal.rate`) sunar (bir hesap başka bir iç gruba geçtiğinde kategoriyi otomatik olarak temizler).\n"
+"- Önceki mali yılda açılan, oranı olmayan hesaplar için varsayılan %100,00 indirilebilirlik, çoklu oran dilimi bölme, tıklanabilir çoklu oran uyarı bandı, üç düzeyli Kategori -> Hesap -> Oran açılımı, tutarlı para birimi ve 2 ondalıklı yüzde biçimlendirmesi ve yaprak ek işaretçisi eylemleri (**Defteri Kebir** ve **Yevmiye Kalemleri**) sunan etkileşimli **Mali Rapor**'u (`account.fiscal.report.handler`) uygular.\n"
+"- Complete'in İşletme Giderleri döngüsü altına **Yemek gideri düzeltmeleri** denetim kontrol şablonunu ekler ve hesap planı şablonu yeniden yüklemeleri arasında kullanıcı atamalarını korur.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Mali Kategori kompakt formu](../../docs/assets/account_fiscal_categories/15-fiscal-category-form.png)\n"
+"\n"
+"![Hesap Formu Mali Oranlar sekmesi](../../docs/assets/account_fiscal_categories/16-fiscal-account-rates.png)\n"
+"\n"
+"![Çoklu oran bandı ve açılmış hiyerarşili Mali Rapor](../../docs/assets/account_fiscal_categories/17-fiscal-report-overview.png)\n"
+"\n"
+"![Mali Rapor yaprak ek menüsü](../../docs/assets/account_fiscal_categories/18-fiscal-report-caret-menu.png)\n"
+"\n"
+"![Koyu Modda Mali Rapor](../../docs/assets/account_fiscal_categories/25-dark-fiscal-report.png)\n"
+""
+
+#. module: account_fiscal_categories
+#: model:ir.model,name:account_fiscal_categories.model_account_account
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__related_account_id
+msgid "Account"
+msgstr "Hesap"
+
+#. module: account_fiscal_categories
+#: model:ir.model,name:account_fiscal_categories.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Hesap Planı Şablonu"
+
+#. module: account_fiscal_categories
+#: model:ir.model,name:account_fiscal_categories.model_account_fiscal_category
+msgid "Account Fiscal Category"
+msgstr "Hesap Mali Kategorisi"
+
+#. module: account_fiscal_categories
+#: model:ir.model,name:account_fiscal_categories.model_account_account_fiscal_rate
+msgid "Account Fiscal Rate"
+msgstr "Hesap Mali Oranı"
+
+#. module: account_fiscal_categories
+#: model:ir.module.module,shortdesc:base.module_account_fiscal_categories
+msgid "Account Fiscal Report"
+msgstr "Hesap Mali Raporu"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__account_ids
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: account_fiscal_categories
+#: model_terms:ir.ui.view,arch_db:account_fiscal_categories.view_account_fiscal_category_form
+msgid "All companies"
+msgstr "Tüm şirketler"
+
+#. module: account_fiscal_categories
+#: model_terms:ir.ui.view,arch_db:account_fiscal_categories.view_account_fiscal_category_form
+#: model_terms:ir.ui.view,arch_db:account_fiscal_categories.view_account_fiscal_category_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: account_fiscal_categories
+#: model:account.report.column,name:account_fiscal_categories.fiscal_report_column_total_amount
+msgid "Base Total"
+msgstr "Matrah Toplamı"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__name
+#: model_terms:ir.ui.view,arch_db:account_fiscal_categories.view_account_fiscal_category_form
+msgid "Category Name"
+msgstr "Kategori Adı"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__code
+#: model_terms:ir.ui.view,arch_db:account_fiscal_categories.view_account_fiscal_category_form
+msgid "Code"
+msgstr "Kod"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__company_id
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_fiscal_categories
+#: model_terms:ir.actions.act_window,help:account_fiscal_categories.action_account_fiscal_category_list
+msgid "Create your first fiscal category"
+msgstr "İlk mali kategorinizi oluşturun"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__create_uid
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__create_date
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account__current_rate
+msgid "Current Fiscal Rate (%)"
+msgstr "Geçerli Mali Oran (%)"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account__display_name
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__display_name
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__display_name
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_report_handler__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_fiscal_categories
+#: model:account.report.column,name:account_fiscal_categories.fiscal_report_column_deductible_amount
+msgid "Fiscal Amount"
+msgstr "Mali Tutar"
+
+#. module: account_fiscal_categories
+#: model:ir.actions.act_window,name:account_fiscal_categories.action_account_fiscal_category_list
+#: model:ir.ui.menu,name:account_fiscal_categories.menu_account_fiscal_category
+msgid "Fiscal Categories"
+msgstr "Mali Kategoriler"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account__fiscal_category_id
+msgid "Fiscal Category"
+msgstr "Mali Kategori"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__rate
+msgid "Fiscal Rate (%)"
+msgstr "Mali Oran (%)"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account__rate_ids
+#: model_terms:ir.ui.view,arch_db:account_fiscal_categories.view_account_form_fiscal_category
+msgid "Fiscal Rates"
+msgstr "Mali Oranlar"
+
+#. module: account_fiscal_categories
+#: model:account.report,name:account_fiscal_categories.fiscal_report
+#: model:ir.actions.client,name:account_fiscal_categories.action_account_fiscal_report
+#: model:ir.ui.menu,name:account_fiscal_categories.menu_action_account_fiscal_report
+msgid "Fiscal Report"
+msgstr "Mali Rapor"
+
+#. module: account_fiscal_categories
+#: model:ir.model,name:account_fiscal_categories.model_account_fiscal_report_handler
+msgid "Fiscal Report Handler"
+msgstr "Mali Rapor İşleyicisi"
+
+#. module: account_fiscal_categories
+#: model:ir.model.constraint,message:account_fiscal_categories.constraint_account_fiscal_category_unique_code
+msgid "Fiscal category code must be unique."
+msgstr "Mali kategori kodu benzersiz olmalıdır."
+
+#. module: account_fiscal_categories
+#. odoo-python
+#: code:addons/account_fiscal_categories/models/account_fiscal_report_handler.py:0
+msgid "General Ledger"
+msgstr "Defteri Kebir"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account__id
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__id
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_chart_template__id
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__id
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_report_handler__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_fiscal_categories
+#. odoo-python
+#: code:addons/account_fiscal_categories/models/account_fiscal_report_handler.py:0
+msgid "Journal Items"
+msgstr "Yevmiye Kalemleri"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__write_uid
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__write_date
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_fiscal_category__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: account_fiscal_categories
+#. odoo-python
+#: code:addons/account_fiscal_categories/models/account_fiscal_report_handler.py:0
+msgid "Multi-Rate Fiscal Accounts"
+msgstr "Çoklu Oranlı Mali Hesaplar"
+
+#. module: account_fiscal_categories
+#. odoo-python
+#: code:addons/account_fiscal_categories/models/account_fiscal_report_handler.py:0
+msgid "No account associated with this line."
+msgstr "Bu satırla ilişkili hesap yok."
+
+#. module: account_fiscal_categories
+#: model:account.report.column,name:account_fiscal_categories.fiscal_report_column_rate
+msgid "Rate"
+msgstr "Kur"
+
+#. module: account_fiscal_categories
+#: model_terms:ir.ui.view,arch_db:account_fiscal_categories.view_account_fiscal_category_form
+msgid "Related Account(s)"
+msgstr "İlgili Hesap(lar)"
+
+#. module: account_fiscal_categories
+#: model:account.return.check.template,name:account_fiscal_categories.account_return_check_template_meal_expense_adjustment
+msgid "Review fiscal expense deductions"
+msgstr "Mali gider indirimlerini inceleyin"
+
+#. module: account_fiscal_categories
+#. odoo-python
+#: code:addons/account_fiscal_categories/models/account_fiscal_report_handler.py:0
+msgid "Review multi-rate accounts"
+msgstr "Çoklu oranlı hesapları inceleyin"
+
+#. module: account_fiscal_categories
+#. odoo-python
+#: code:addons/account_fiscal_categories/models/account_fiscal_report_handler.py:0
+msgid "Some accounts had a different fiscal rate during the period. Fiscal amounts are computed per rate slice."
+msgstr "Bazı hesaplar dönem boyunca farklı bir mali orana sahipti. Mali tutarlar oran dilimi başına hesaplanır."
+
+#. module: account_fiscal_categories
+#: model:ir.model.fields,field_description:account_fiscal_categories.field_account_account_fiscal_rate__date_from
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: account_fiscal_categories
+#. odoo-python
+#: code:addons/account_fiscal_categories/models/account_fiscal_report_handler.py:0
+msgid "Total"
+msgstr "Toplam"
+
+#. module: account_fiscal_categories
+#: model:account.return.check.template,description:account_fiscal_categories.account_return_check_template_meal_expense_adjustment
+msgid "Verify accounts assigned to fiscal categories and review multi-rate deductible adjustments for the period."
+msgstr "Mali kategorilere atanmış hesapları doğrulayın ve dönem için çoklu oranlı indirilebilir düzeltmeleri inceleyin."

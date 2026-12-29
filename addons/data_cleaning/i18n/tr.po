@@ -1,0 +1,1263 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* data_cleaning
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: data_cleaning
+#: model:ir.module.module,description:base.module_data_cleaning
+msgid ""
+"# Data Cleaning (`data_cleaning`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 module extending Odoo 20 Community's `data_recycle` application shell with record deduplication, contextual manual merging, and rule-based field normalization (`auto_install: [\"data_recycle\"]`, sequence `135`).\n"
+"\n"
+"## Features\n"
+"\n"
+"- **Deduplication (`data_merge.*`):** Exact and case/accent-insensitive matching rules (many-to-one rules fall back to comparing the related record identity when the related model has no SQL-usable display name), transitive cluster consolidation, cross-company scoping, similarity scoring & threshold pruning, master election, side-by-side 3-section **Merge Details** dialog (`data_merge_details_dialog`), generic foreign-key / M2M / attachment / activity / follower / stored JSONB company-dependent merge engine that invalidates the cache and recomputes every stored computed field of the merge destination before flushing, specialized `res.partner` merge delegating to Community's partner merge wizard (blocking contacts tied to posted hashed accounting entries), and chatter audit logs.\n"
+"- **Manual Merge (`ir.model`):** Toggle list-bound contextual **Merge** actions under **Configuration -> Manual Merge** (pre-enabled for Country, Country State, Partner Tags, and Industry).\n"
+"- **Field Cleaning (`data_cleaning.*`):** Composable **Trim Spaces**, **Set Type Case**, **Format Phone** (via `phone_validation` with offline formatting fallback), and **Scrap HTML** rules with manual suggestion queue, explicit whitespace preview, automatic batch cleaning, and scheduled notifications.\n"
+"- **Unified Shell:** Plugs directly into `data_recycle.menu_data_cleaning_root` and patches the `data_refresh_menu` cog-menu action to refresh Recycle, Field Cleaning, and Deduplication queues while preserving the selected search-panel rule.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile touch) under `docs/assets/data_cleaning/`:\n"
+"\n"
+"- **Deduplication Queue (Light, Dark & Mobile)**\n"
+"\n"
+"  ![Deduplication Queue (Light)](../../docs/assets/data_cleaning/deduplication-queue.png)\n"
+"\n"
+"  ![Deduplication Queue (Dark)](../../docs/assets/data_cleaning/deduplication-queue-dark.png)\n"
+"\n"
+"  ![Deduplication Queue (Mobile)](../../docs/assets/data_cleaning/deduplication-queue.mobile.png)\n"
+"\n"
+"- **Merge Details Dialog (Match Reasons, Fields, Related Records, Dark & Mobile)**\n"
+"\n"
+"  ![Merge Details — Match Reasons](../../docs/assets/data_cleaning/deduplication-merge-details-match.png)\n"
+"\n"
+"  ![Merge Details — Retained and Removed Fields](../../docs/assets/data_cleaning/deduplication-merge-details-fields.png)\n"
+"\n"
+"  ![Merge Details — Moved Related Records](../../docs/assets/data_cleaning/deduplication-merge-details-relations.png)\n"
+"\n"
+"  ![Merge Details (Dark)](../../docs/assets/data_cleaning/deduplication-merge-details-dark.png)\n"
+"\n"
+"  ![Merge Details (Mobile)](../../docs/assets/data_cleaning/deduplication-merge-details.mobile.png)\n"
+"\n"
+"- **Deduplication Rules & Manual Merge Configuration**\n"
+"\n"
+"  ![Deduplication Rule Form](../../docs/assets/data_cleaning/deduplication-rule-form.png)\n"
+"\n"
+"  ![Manual Merge Models List](../../docs/assets/data_cleaning/manual-merge-models-list.png)\n"
+"\n"
+"- **Field Cleaning Queue, Rules & Recycle Integration**\n"
+"\n"
+"  ![Field Cleaning Queue (Light)](../../docs/assets/data_cleaning/field-cleaning-queue.png)\n"
+"\n"
+"  ![Field Cleaning Queue (Dark)](../../docs/assets/data_cleaning/field-cleaning-queue-dark.png)\n"
+"\n"
+"  ![Field Cleaning Queue (Mobile)](../../docs/assets/data_cleaning/field-cleaning-queue.mobile.png)\n"
+"\n"
+"  ![Field Cleaning Rule Form](../../docs/assets/data_cleaning/field-cleaning-rule-form.png)\n"
+"\n"
+"  ![Field Cleaning Action Modal](../../docs/assets/data_cleaning/field-cleaning-action-modal.png)\n"
+"\n"
+"  ![Recycle Records Queue](../../docs/assets/data_cleaning/recycle-records-queue.png)\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+msgstr ""
+"# Veri Temizleme (`data_cleaning`)\n"
+"\n"
+"Odoo 20 Community'nin `data_recycle` uygulama kabuğunu kayıt tekilleştirme, bağlamsal manuel birleştirme ve kural tabanlı alan normalleştirme ile genişleten temiz oda Odoo 20.0 AGPL-3 modülü (`auto_install: [\"data_recycle\"]`, sıra `135`).\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- **Tekilleştirme (`data_merge.*`):** Tam ve büyük/küçük harf ile aksan duyarsız eşleştirme kuralları (ilgili modelde SQL ile kullanılabilir bir görünen ad yoksa çoktan bire kuralları ilgili kaydın kimliğini karşılaştırmaya geri döner), geçişli küme birleştirme, firmalar arası kapsam belirleme, benzerlik puanlama ve eşik ayıklama, ana kayıt seçimi, yan yana 3 bölümlü **Birleştirme Ayrıntıları** iletişim kutusu (`data_merge_details_dialog`), önbelleği geçersiz kılan ve eşitlemeden önce birleştirme hedefinin tüm saklanan hesaplanmış alanlarını yeniden hesaplayan genel yabancı anahtar / çoktan çoğa / ek / aktivite / takipçi / saklanan JSONB firmaya bağlı birleştirme motoru, Community'nin iş ortağı birleştirme sihirbazına devreden özelleştirilmiş `res.partner` birleştirmesi (değiştirilemez karma korumalı muhasebe kayıtlarına bağlı kontakları engeller) ve sohbet denetim günlükleri.\n"
+"- **Manuel Birleştirme (`ir.model`):** **Ayarlar -> Manuel Birleştirme** altında listeye bağlı bağlamsal **Birleştir** eylemlerini açıp kapatın (Ülke, Ülke Eyaleti, İş Ortağı Etiketleri ve Sektör için önceden etkindir).\n"
+"- **Alan Temizleme (`data_cleaning.*`):** Manuel öneri kuyruğu, açık boşluk önizlemesi, otomatik toplu temizleme ve zamanlanmış bildirimlerle birleştirilebilir **Boşlukları Kırp**, **Tür Büyük/Küçük Harfini Ayarla**, **Telefon Biçimlendir** (`phone_validation` ve çevrimdışı biçimlendirme yedeğiyle) ve **HTML Temizle** kuralları.\n"
+"- **Birleşik Kabuk:** Doğrudan `data_recycle.menu_data_cleaning_root` içine takılır ve `data_refresh_menu` dişli menü eylemini, seçili arama paneli kuralını koruyarak Geri Dönüşüm, Alan Temizleme ve Tekilleştirme kuyruklarını yenileyecek şekilde yamalar.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde yakalandı (`1600x900` masaüstü açık/koyu, `390x844` mobil dokunmatik), `docs/assets/data_cleaning/` altında:\n"
+"\n"
+"- **Tekilleştirme Kuyruğu (Açık, Koyu ve Mobil)**\n"
+"\n"
+"  ![Tekilleştirme Kuyruğu (Açık)](../../docs/assets/data_cleaning/deduplication-queue.png)\n"
+"\n"
+"  ![Tekilleştirme Kuyruğu (Koyu)](../../docs/assets/data_cleaning/deduplication-queue-dark.png)\n"
+"\n"
+"  ![Tekilleştirme Kuyruğu (Mobil)](../../docs/assets/data_cleaning/deduplication-queue.mobile.png)\n"
+"\n"
+"- **Birleştirme Ayrıntıları İletişim Kutusu (Eşleşme Nedenleri, Alanlar, İlgili Kayıtlar, Koyu ve Mobil)**\n"
+"\n"
+"  ![Birleştirme Ayrıntıları — Eşleşme Nedenleri](../../docs/assets/data_cleaning/deduplication-merge-details-match.png)\n"
+"\n"
+"  ![Birleştirme Ayrıntıları — Korunan ve Kaldırılan Alanlar](../../docs/assets/data_cleaning/deduplication-merge-details-fields.png)\n"
+"\n"
+"  ![Birleştirme Ayrıntıları — Taşınan İlgili Kayıtlar](../../docs/assets/data_cleaning/deduplication-merge-details-relations.png)\n"
+"\n"
+"  ![Birleştirme Ayrıntıları (Koyu)](../../docs/assets/data_cleaning/deduplication-merge-details-dark.png)\n"
+"\n"
+"  ![Birleştirme Ayrıntıları (Mobil)](../../docs/assets/data_cleaning/deduplication-merge-details.mobile.png)\n"
+"\n"
+"- **Tekilleştirme Kuralları ve Manuel Birleştirme Yapılandırması**\n"
+"\n"
+"  ![Tekilleştirme Kuralı Formu](../../docs/assets/data_cleaning/deduplication-rule-form.png)\n"
+"\n"
+"  ![Manuel Birleştirme Modelleri Listesi](../../docs/assets/data_cleaning/manual-merge-models-list.png)\n"
+"\n"
+"- **Alan Temizleme Kuyruğu, Kuralları ve Geri Dönüşüm Entegrasyonu**\n"
+"\n"
+"  ![Alan Temizleme Kuyruğu (Açık)](../../docs/assets/data_cleaning/field-cleaning-queue.png)\n"
+"\n"
+"  ![Alan Temizleme Kuyruğu (Koyu)](../../docs/assets/data_cleaning/field-cleaning-queue-dark.png)\n"
+"\n"
+"  ![Alan Temizleme Kuyruğu (Mobil)](../../docs/assets/data_cleaning/field-cleaning-queue.mobile.png)\n"
+"\n"
+"  ![Alan Temizleme Kuralı Formu](../../docs/assets/data_cleaning/field-cleaning-rule-form.png)\n"
+"\n"
+"  ![Alan Temizleme Eylemi Modalı](../../docs/assets/data_cleaning/field-cleaning-action-modal.png)\n"
+"\n"
+"  ![Geri Dönüşüm Kayıtları Kuyruğu](../../docs/assets/data_cleaning/recycle-records-queue.png)\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_record.py:0
+msgid "%s (Manual Merge)"
+msgstr "%s (Manuel Birleştirme)"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.js:0
+msgid "%s duplicate records were merged."
+msgstr "%s yinelenen kayıt birleştirildi."
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_cleaning_record.py:0
+#: code:addons/data_cleaning/models/data_merge_record.py:0
+msgid "(Deleted Record #%s)"
+msgstr "(Silinen Kayıt #%s)"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_main
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_merged
+msgid "(ID #"
+msgstr "(ID #"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.js:0
+msgid "1 duplicate record was merged."
+msgstr "1 yinelenen kayıt birleştirildi."
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "<span>%</span>"
+msgstr "<span>%</span>"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "<span>Every</span>"
+msgstr "<span>Her</span>"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_model.py:0
+msgid "Accent- and case-insensitive deduplication requires PostgreSQL's 'unaccent' extension."
+msgstr "Aksan ve büyük/küçük harf duyarsız tekilleştirme, PostgreSQL'in 'unaccent' uzantısını gerektirir."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__action
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__action
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+msgid "Action"
+msgstr "'Eylem'"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__action_display
+msgid "Action Label"
+msgstr "Eylem Etiketi"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__active
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__active
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__active
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__active
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_rule__action_case__lower
+msgid "All Lowercase"
+msgstr "Tümü Küçük Harf"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_rule__action_trim__all
+msgid "All Spaces"
+msgstr "Tüm Boşluklar"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_rule__action_case__upper
+msgid "All Uppercase"
+msgstr "Tümü Büyük Harf"
+
+#. module: data_cleaning
+#: model:ir.model.constraint,message:data_cleaning.constraint_data_merge_model_uniq_name
+msgid "Another deduplication rule already uses this name."
+msgstr "Bu adı kullanan başka bir tekilleştirme kuralı zaten var."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__rule_ids
+msgid "Applied Rules"
+msgstr "Uygulanan Kurallar"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_merge_model__removal_mode__archive
+msgid "Archive"
+msgstr "Arşivle"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Archive Suggestion"
+msgstr "Arşiv Önerisi"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Archive Suggestions"
+msgstr "Arşiv Önerileri"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__is_discarded
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_search
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_search
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_search
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_model__cleaning_mode__automatic
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_merge_model__merge_mode__automatic
+msgid "Automatic"
+msgstr "Otomatik"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_cleaning_model.py:0
+msgid "Automatic Cleaning Advisory"
+msgstr "Otomatik Temizleme Uyarısı"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_model.py:0
+msgid "Automatic Merge Advisory"
+msgstr "Otomatik Birleştirme Uyarısı"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_cleaning_model.py:0
+msgid "Automatic field cleaning updates records on schedule without manual review, and modified field values cannot be reverted automatically."
+msgstr "Otomatik alan temizleme, kayıtları manuel inceleme olmadan planlandığı şekilde günceller ve değiştirilen alan değerleri otomatik olarak geri alınamaz."
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/components/merge_details_dialog.xml:0
+msgid "Both records share identical values across all comparable fields."
+msgstr "Her iki kayıt da karşılaştırılabilir tüm alanlarda aynı değerleri paylaşır."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_ir_model__is_merge_enabled
+#: model_terms:ir.ui.view,arch_db:data_cleaning.ir_model_view_list_merge
+#: model_terms:ir.ui.view,arch_db:data_cleaning.ir_model_view_search_merge
+msgid "Can Be Merged"
+msgstr "Birleştirilebilir"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_record.py:0
+msgid "Cannot queue missing record #%s on model '%s'."
+msgstr "'%s' modelinde eksik #%s kaydı kuyruğa alınamıyor."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__action_case
+msgid "Case"
+msgstr "Büyük/Küçük Harf"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_rule.py:0
+msgid "Case/Accent Insensitive Match"
+msgstr "Büyük/Küçük Harf ve Aksan Duyarsız Eşleşme"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "Choose a target model above to define duplicate matching criteria."
+msgstr "Yinelenen eşleştirme ölçütlerini tanımlamak için yukarıdan bir hedef model seçin."
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+msgid "Clean"
+msgstr "Temizle"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__cleaning_mode
+msgid "Cleaning Mode"
+msgstr "Temizleme Modu"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__cleaning_model_id
+msgid "Cleaning Model"
+msgstr "Temizleme Modeli"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__cleaning_model_id
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_search
+msgid "Cleaning Rule"
+msgstr "Temizleme Kuralı"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_search
+msgid "Cleaning Rules"
+msgstr "Temizleme Kuralları"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__company_id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: data_cleaning
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_merge_record
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_merge_record_notification
+msgid "Configure deduplication rules or refresh the queue to scan for matching records."
+msgstr "Tekilleştirme kurallarını yapılandırın veya eşleşen kayıtları taramak için kuyruğu yenileyin."
+
+#. module: data_cleaning
+#: model:ir.model,name:data_cleaning.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/res_partner.py:0
+msgid "Contacts tied to posted accounting entries protected by an inalterable hash cannot be merged."
+msgstr "Değiştirilemez bir karma ile korunan kaydedilmiş muhasebe kayıtlarına bağlı kontaklar birleştirilemez."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__is_contextual_merge_action
+msgid "Contextual Action Rule"
+msgstr "Bağlamsal Eylem Kuralı"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_ir_model__ref_merge_ir_act_server_id
+msgid "Contextual Merge Action"
+msgstr "Bağlamsal Birleştirme Eylemi"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__country_id
+msgid "Country"
+msgstr "Ülke"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+msgid "Create Date"
+msgstr "Oluşturma Tarihi"
+
+#. module: data_cleaning
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_merge_config
+msgid "Create a deduplication rule"
+msgstr "Bir tekilleştirme kuralı oluşturun"
+
+#. module: data_cleaning
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_cleaning_config
+msgid "Create a field cleaning rule"
+msgstr "Bir alan temizleme kuralı oluşturun"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__record_create_uid
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+msgid "Created By"
+msgstr "Oluşturan"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__record_create_date
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Created On"
+msgstr "Oluşturulma"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__create_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__create_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__create_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__create_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__create_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__create_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__create_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__create_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__create_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__create_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__create_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__create_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__mix_by_company
+msgid "Cross-Company"
+msgstr "Firmalar Arası"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__current_value
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+msgid "Current"
+msgstr "Güncel"
+
+#. module: data_cleaning
+#: model:ir.module.module,shortdesc:base.module_data_cleaning
+msgid "Data Cleaning"
+msgstr "Veri Temizleme"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_model__notify_frequency_period__days
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_merge_model__notify_frequency_period__days
+msgid "Days"
+msgstr "Günler"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_record.py:0
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search_merge_action
+msgid "Deduplicate"
+msgstr "Tekilleştir"
+
+#. module: data_cleaning
+#: model:ir.ui.menu,name:data_cleaning.menu_data_merge_config_rules
+#: model:ir.ui.menu,name:data_cleaning.menu_data_merge_record
+msgid "Deduplication"
+msgstr "Tekilleştirme"
+
+#. module: data_cleaning
+#: model:ir.model,name:data_cleaning.model_data_merge_record
+msgid "Deduplication Candidate Record"
+msgstr "Tekilleştirme Aday Kaydı"
+
+#. module: data_cleaning
+#: model:ir.model,name:data_cleaning.model_data_merge_group
+msgid "Deduplication Group"
+msgstr "Tekilleştirme Grubu"
+
+#. module: data_cleaning
+#: model:ir.model,name:data_cleaning.model_data_merge_rule
+msgid "Deduplication Matching Criterion"
+msgstr "Tekilleştirme Eşleştirme Ölçütü"
+
+#. module: data_cleaning
+#: model:ir.model,name:data_cleaning.model_data_merge_model
+msgid "Deduplication Model"
+msgstr "Tekilleştirme Modeli"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.js:0
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__model_id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__model_id
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "Deduplication Rule"
+msgstr "Tekilleştirme Kuralı"
+
+#. module: data_cleaning
+#: model:ir.actions.act_window,name:data_cleaning.action_data_merge_config
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__rule_ids
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_search
+msgid "Deduplication Rules"
+msgstr "Tekilleştirme Kuralları"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_merge_model__removal_mode__delete
+msgid "Delete"
+msgstr "Sil"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__is_deleted
+msgid "Deleted"
+msgstr "Silindi"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_duplicate
+msgid "Detected"
+msgstr "Tespit edildi"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.ir_model_view_form_merge
+msgid "Disable Merge"
+msgstr "Birleştirmeyi Devre Dışı Bırak"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.js:0
+msgid "Discard"
+msgstr "Sil"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search_merge_action
+msgid "Discarded"
+msgstr "Geri çevrilen"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__display_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__display_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__display_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__display_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__display_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__display_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__display_name
+#: model:ir.model.fields,field_description:data_cleaning.field_ir_model__display_name
+#: model:ir.model.fields,field_description:data_cleaning.field_res_partner__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__divergent_fields
+msgid "Divergent Fields"
+msgstr "Farklı Alanlar"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__domain
+msgid "Domain"
+msgstr "Filtre"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_form
+msgid "Duplicate Candidate"
+msgstr "Yinelenen Aday"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__removal_mode
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "Duplicate Removal"
+msgstr "Yinelenen Kaydı Kaldırma"
+
+#. module: data_cleaning
+#: model:ir.actions.act_window,name:data_cleaning.action_data_merge_record
+#: model:ir.actions.act_window,name:data_cleaning.action_data_merge_record_notification
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+msgid "Duplicates"
+msgstr "Yinelenenler"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__records_to_merge_count
+msgid "Duplicates Count"
+msgstr "Çift Kayıt Sayısı"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/components/merge_details_dialog.xml:0
+msgid "Duplicates Match Reasons"
+msgstr "Yinelenenlerin Eşleşme Nedenleri"
+
+#. module: data_cleaning
+#: model:ir.model.constraint,message:data_cleaning.constraint_data_merge_rule_uniq_model_id_field_id
+msgid "Each field may only appear once within the same deduplication rule."
+msgstr "Her alan aynı tekilleştirme kuralı içinde yalnızca bir kez yer alabilir."
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.xml:0
+msgid "Edit Rule"
+msgstr "Kuralı Düzenle"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.ir_model_view_form_merge
+msgid "Enable Merge"
+msgstr "Birleştirmeyi Etkinleştir"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_rule.py:0
+msgid "Exact Match"
+msgstr "Tam Eşleşme"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__field_id
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_search
+msgid "Field"
+msgstr "Alan"
+
+#. module: data_cleaning
+#: model:ir.ui.menu,name:data_cleaning.menu_data_cleaning_config_rules_cleaning
+#: model:ir.ui.menu,name:data_cleaning.menu_data_cleaning_record
+msgid "Field Cleaning"
+msgstr "Alan Temizleme"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_rule_view_form
+msgid "Field Cleaning Action"
+msgstr "Alan Temizleme Eylemi"
+
+#. module: data_cleaning
+#: model:ir.model,name:data_cleaning.model_data_cleaning_model
+msgid "Field Cleaning Model"
+msgstr "Alan Temizleme Modeli"
+
+#. module: data_cleaning
+#: model:ir.actions.act_window,name:data_cleaning.action_data_cleaning_record
+#: model:ir.actions.act_window,name:data_cleaning.action_data_cleaning_record_notification
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_search
+msgid "Field Cleaning Records"
+msgstr "Alan Temizleme Kayıtları"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+msgid "Field Cleaning Rule"
+msgstr "Alan Temizleme Kuralı"
+
+#. module: data_cleaning
+#: model:ir.model,name:data_cleaning.model_data_cleaning_rule
+msgid "Field Cleaning Rule Line"
+msgstr "Alan Temizleme Kuralı Satırı"
+
+#. module: data_cleaning
+#: model:ir.actions.act_window,name:data_cleaning.action_data_cleaning_config
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_search
+msgid "Field Cleaning Rules"
+msgstr "Alan Temizleme Kuralları"
+
+#. module: data_cleaning
+#: model:ir.model,name:data_cleaning.model_data_cleaning_record
+msgid "Field Cleaning Suggestion"
+msgstr "Alan Temizleme Önerisi"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__field_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__name
+msgid "Field Technical Name"
+msgstr "Alan Teknik Adı"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__field_id
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_rule_view_form
+msgid "Field To Clean"
+msgstr "Temizlenecek Alan"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_rule__action_case__first
+msgid "First Letters to Uppercase"
+msgstr "İlk Harfler Büyük"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_rule__action__phone
+msgid "Format Phone"
+msgstr "Telefonu Biçimlendir"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.notification
+msgid "Found"
+msgstr "Bulundu"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_ir_model__hide_merge_action
+msgid "Hide Merge Action"
+msgstr "Birleştirme Eylemini Gizle"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__id
+#: model:ir.model.fields,field_description:data_cleaning.field_ir_model__id
+#: model:ir.model.fields,field_description:data_cleaning.field_res_partner__id
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "ID"
+msgstr "ID"
+
+#. module: data_cleaning
+#: model:ir.module.module,summary:base.module_data_cleaning
+msgid "Identify and merge duplicate records and standardize field values across models"
+msgstr "Yinelenen kayıtları belirleyip birleştirin ve modeller arasında alan değerlerini standartlaştırın"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__is_master
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Is Master"
+msgstr "Ana Kayıt Mı"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__last_notification
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__last_notification
+msgid "Last Notification"
+msgstr "Son Bildirim"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+msgid "Last Updated"
+msgstr "Son Güncelleme"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__record_write_uid
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+msgid "Last Updated By"
+msgstr "Son Güncelleyen"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__write_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__write_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__write_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__write_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__write_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__write_uid
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__write_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__write_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__write_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__write_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__write_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__write_date
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__record_write_date
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Last updated on"
+msgstr "Son Güncelleme"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_model__cleaning_mode__manual
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_merge_model__merge_mode__manual
+msgid "Manual"
+msgstr "Manuel"
+
+#. module: data_cleaning
+#: model:ir.actions.act_window,name:data_cleaning.action_ir_model_merge
+#: model:ir.ui.menu,name:data_cleaning.menu_data_merge_config_manual
+#: model_terms:ir.ui.view,arch_db:data_cleaning.ir_model_view_list_merge
+msgid "Manual Merge"
+msgstr "Manuel Birleştirme"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/components/merge_details_dialog.xml:0
+msgid "Master"
+msgstr "Master"
+
+#. module: data_cleaning
+#. odoo-javascript
+#. odoo-python
+#: code:addons/data_cleaning/models/ir_model.py:0
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.js:0
+#: model:ir.actions.server,name:data_cleaning.merge_action_res_country
+#: model:ir.actions.server,name:data_cleaning.merge_action_res_country_state
+#: model:ir.actions.server,name:data_cleaning.merge_action_res_partner_category
+#: model:ir.actions.server,name:data_cleaning.merge_action_res_partner_industry
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Merge"
+msgstr "Birleştir"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/components/merge_details_dialog.js:0
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Merge Details"
+msgstr "Birleştirme Ayrıntıları"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__match_mode
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "Merge If"
+msgstr "Birleştirme Koşulu"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__merge_mode
+msgid "Merge Mode"
+msgstr "Birleştirme Modu"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.js:0
+msgid "Merge Records"
+msgstr "Kayıtları Birleştir"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.js:0
+msgid "Merge Selected Duplicates"
+msgstr "Seçilen Yinelenenleri Birleştir"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.js:0
+msgid "Merge all"
+msgstr "Tümünü birleştir"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_main
+msgid "Merged duplicate entry"
+msgstr "Yinelenen kayıt birleştirildi"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.js:0
+msgid "Merging duplicate records permanently transfers related links into the selected master record and cannot be reversed. Are you sure you want to proceed?"
+msgstr "Yinelenen kayıtları birleştirmek, ilgili bağlantıları kalıcı olarak seçilen ana kayda aktarır ve geri alınamaz. Devam etmek istediğinizden emin misiniz?"
+
+#. module: data_cleaning
+#: model:ir.model,name:data_cleaning.model_ir_model
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__res_model_id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__res_model_id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__res_model_id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__res_model_id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__res_model_id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__res_model_id
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_search
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_search
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search_merge_action
+#: model_terms:ir.ui.view,arch_db:data_cleaning.ir_model_view_list_merge
+msgid "Model"
+msgstr "Model"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_model.py:0
+msgid "Model '%s' forbids automated or rule-based deduplication."
+msgstr "'%s' modeli otomatik veya kural tabanlı tekilleştirmeye izin vermez."
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.ir_model_view_list_merge
+msgid "Model Description"
+msgstr "Model Açıklaması"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__res_model_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__res_model_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__res_model_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__res_model_name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__res_model_name
+msgid "Model Name"
+msgstr "Model Adı"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__model_id
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+msgid "Model Rule"
+msgstr "Model Kuralı"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+msgid "Model Rules"
+msgstr "Model Kuralları"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__res_model_name
+msgid "Model Technical Name"
+msgstr "Model Teknik Adı"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "Model specific"
+msgstr "Modele özel"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_model__notify_frequency_period__months
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_merge_model__notify_frequency_period__months
+msgid "Months"
+msgstr "Aylar"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/components/merge_details_dialog.xml:0
+msgid "Moved Related Records"
+msgstr "Taşınan İlgili Kayıtlar"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__name
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__name
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_search
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_search
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_search
+msgid "Name"
+msgstr "Adı"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_model.py:0
+msgid "New duplicates detected for %s"
+msgstr "%s için yeni yinelenen kayıtlar tespit edildi"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_cleaning_model.py:0
+msgid "New field cleaning updates for %s"
+msgstr "%s için yeni alan temizleme güncellemeleri"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_group.py:0
+#: code:addons/data_cleaning/models/res_partner.py:0
+msgid "No"
+msgstr "Hayır"
+
+#. module: data_cleaning
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_merge_record
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_merge_record_notification
+msgid "No duplicate records found"
+msgstr "Yinelenen kayıt bulunamadı"
+
+#. module: data_cleaning
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_cleaning_record
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_cleaning_record_notification
+msgid "No field cleaning suggestions"
+msgstr "Alan temizleme önerisi yok"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/components/merge_details_dialog.xml:0
+msgid "No indexed linked records were found for either entry."
+msgstr "Her iki giriş için de dizinlenmiş bağlı kayıt bulunamadı."
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/components/merge_details_dialog.xml:0
+msgid "No matching rule criteria are configured for this deduplication group."
+msgstr "Bu tekilleştirme grubu için eşleşen kural ölçütü yapılandırılmamış."
+
+#. module: data_cleaning
+#: model:ir.model.constraint,message:data_cleaning.constraint_data_merge_model_check_notif_freq
+msgid "Notification frequency must be a positive number."
+msgstr "Bildirim sıklığı pozitif bir sayı olmalıdır."
+
+#. module: data_cleaning
+#: model:ir.model.constraint,message:data_cleaning.constraint_data_cleaning_model_check_notif_freq
+msgid "Notification frequency must be strictly greater than zero."
+msgstr "Bildirim sıklığı sıfırdan kesinlikle büyük olmalıdır."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__notify_frequency
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__notify_frequency
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "Notify Every"
+msgstr "Bildirim Sıklığı"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__notify_frequency_period
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__notify_frequency_period
+msgid "Notify Period"
+msgstr "Bildirim Dönemi"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__notify_user_ids
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__notify_user_ids
+msgid "Notify Users"
+msgstr "Kullanıcıları Bilgilendirin"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_group.py:0
+msgid "One of the records in this comparison no longer exists."
+msgstr "Bu karşılaştırmadaki kayıtlardan biri artık mevcut değil."
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_duplicate
+msgid "Open duplicate review queue"
+msgstr "Yinelenen kayıt inceleme kuyruğunu aç"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_cleaning_rule.py:0
+msgid "Phone number formatting requires the Python 'phonenumbers' package to be installed."
+msgstr "Telefon numarası biçimlendirmesi için Python 'phonenumbers' paketinin kurulu olması gerekir."
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+msgid "Pick a target model above before adding field normalization rules."
+msgstr "Alan normalleştirme kuralları eklemeden önce yukarıdan bir hedef model seçin."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__group_id
+msgid "Record Group"
+msgstr "Kayıt Grubu"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__res_id
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__res_id
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+msgid "Record ID"
+msgstr "Kayıt ID"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__name
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+msgid "Record Name"
+msgstr "Kayıt Adı"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__record_ids
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+msgid "Records"
+msgstr "Kayıtlar"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__records_to_clean_count
+msgid "Records Count"
+msgstr "Kayıt Sayısı"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/components/merge_details_dialog.xml:0
+msgid "Retained and Removed Fields"
+msgstr "Korunan ve Kaldırılan Alanlar"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.notification
+msgid "Review field cleaning suggestions"
+msgstr "Alan temizleme önerilerini inceleyin"
+
+#. module: data_cleaning
+#. odoo-javascript
+#: code:addons/data_cleaning/static/src/views/data_merge_list_view.xml:0
+msgid "Rule options"
+msgstr "Kural seçenekleri"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_model__rule_ids
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+msgid "Rules"
+msgstr "Kurallar"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_model.py:0
+msgid "Scheduled automatic merges combine matching duplicate records without manual confirmation, and merged records cannot be separated afterward."
+msgstr "Planlanmış otomatik birleştirmeler, eşleşen yinelenen kayıtları manuel onay olmadan birleştirir ve birleştirilen kayıtlar sonradan ayrılamaz."
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_rule__action__html
+msgid "Scrap HTML"
+msgstr "HTML Temizle"
+
+#. module: data_cleaning
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_merge_config
+msgid "Select a model and matching criteria to locate and consolidate duplicate entries."
+msgstr "Yinelenen girişleri bulup birleştirmek için bir model ve eşleştirme ölçütleri seçin."
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_record.py:0
+msgid "Select at least two records before starting a manual merge."
+msgstr "Manuel birleştirmeye başlamadan önce en az iki kayıt seçin."
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_group.py:0
+msgid "Selected duplicate record could not be located in this group."
+msgstr "Seçilen yinelenen kayıt bu grupta bulunamadı."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__sequence
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_rule__action__case
+msgid "Set Type Case"
+msgstr "Tür Harf Düzenini Ayarla"
+
+#. module: data_cleaning
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_cleaning_record
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_cleaning_record_notification
+msgid "Set up cleaning rules or refresh this queue to inspect recommended field updates."
+msgstr "Önerilen alan güncellemelerini incelemek için temizleme kurallarını ayarlayın veya bu kuyruğu yenileyin."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_group__similarity
+msgid "Similarity"
+msgstr "Benzerlik"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__similarity_threshold
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "Similarity Threshold"
+msgstr "Benzerlik Eşiği"
+
+#. module: data_cleaning
+#: model_terms:ir.actions.act_window,help:data_cleaning.action_data_cleaning_config
+msgid "Standardize whitespace, letter casing, HTML markup, and phone numbers across records."
+msgstr "Kayıtlar arasında boşlukları, harf düzenini, HTML işaretlemesini ve telefon numaralarını standartlaştırın."
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__suggested_value
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+msgid "Suggested"
+msgstr "Önderilen"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_record__suggested_value_display
+msgid "Suggested Display"
+msgstr "Önerilen Değer"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_rule__action_trim__superfluous
+msgid "Superfluous Spaces"
+msgstr "Gereksiz Boşluklar"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__res_model_id
+msgid "Target Model"
+msgstr "Hedef Model"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__action_technical
+msgid "Technical Action"
+msgstr "Teknik Eylem"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_merged
+msgid "This record was archived after being merged into"
+msgstr "Bu kayıt şu kayıtla birleştirildikten sonra arşivlendi:"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_cleaning_rule__action_trim
+msgid "Trim"
+msgstr "Kırp"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_rule__action__trim
+msgid "Trim Spaces"
+msgstr "Boşlukları Kırp"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Unarchive Suggestion"
+msgstr "Arşivden Çıkar Önerisi"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Unarchive Suggestions"
+msgstr "Arşivden Çıkar Önerileri"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_rule__field_id
+msgid "Unique ID Field"
+msgstr "Benzersiz Kimlik Alanı"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_record__used_in
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_form
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_record_view_list
+msgid "Used In"
+msgstr "Kullanıldığı Yer"
+
+#. module: data_cleaning
+#: model:ir.model.fields,field_description:data_cleaning.field_data_merge_model__custom_merge_method
+msgid "Uses Custom Merge"
+msgstr "Özel Birleştirme Kullanır"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_record_view_list
+msgid "Validate"
+msgstr "Doğrula"
+
+#. module: data_cleaning
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_cleaning_model__notify_frequency_period__weeks
+#: model:ir.model.fields.selection,name:data_cleaning.selection__data_merge_model__notify_frequency_period__weeks
+msgid "Weeks"
+msgstr "Haftalar"
+
+#. module: data_cleaning
+#. odoo-python
+#: code:addons/data_cleaning/models/data_merge_group.py:0
+#: code:addons/data_cleaning/models/res_partner.py:0
+msgid "Yes"
+msgstr "'Evet'"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_duplicate
+msgid "candidate duplicate record(s) for rule"
+msgstr "kural için aday yinelenen kayıt"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_model_view_form
+msgid "e.g. Contact Duplicates"
+msgstr "örn. Kontak Yinelenenleri"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_cleaning_model_view_form
+msgid "e.g. Contact Field Formatting"
+msgstr "örn. Kontak Alan Biçimlendirmesi"
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.data_merge_main
+msgid "into this record."
+msgstr "bu kayda."
+
+#. module: data_cleaning
+#: model_terms:ir.ui.view,arch_db:data_cleaning.notification
+msgid "pending field cleaning update(s) under"
+msgstr "altında bekleyen alan temizleme güncellemesi"

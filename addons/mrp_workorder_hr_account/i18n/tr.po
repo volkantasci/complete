@@ -1,0 +1,150 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_workorder_hr_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.module.module,description:base.module_mrp_workorder_hr_account
+msgid ""
+"# Employees Cost Registration on Production (`mrp_workorder_hr_account`)\n"
+"\n"
+"Clean-room AGPL-3.0-only Work Order Employee Labor Costing bridge connecting Shop Floor Work Orders to Production Analysis for Complete on Odoo 20.0 Community.\n"
+"\n"
+"## Features\n"
+"- Posts `[EMPL]` employee-tagged analytic entries on work-order productivity updates and removes them on cancellation.\n"
+"- Adds **Total Employee Cost**, **Employee Cost / Unit**, **Total Operation Cost**, **Operation Cost / Unit**, and expected unit cost benchmarks to Production Analysis.\n"
+"- Work-center cost aggregates the work order's stored duration (expected duration in estimated mode), while employee cost sums the productivity intervals (expected duration times the work order employee hourly cost in estimated mode).\n"
+"- Expected operation cost uses the product-specific capacity, else the generic capacity, else a non-zero capacity, else the BoM quantity (1 when zero) as the cycle base, avoiding division by zero.\n"
+""
+msgstr ""
+"# Üretimde Çalışan Maliyet Kaydı (`mrp_workorder_hr_account`)\n"
+"\n"
+"Odoo 20.0 Community üzerinde Complete için Üretim Alanı İş Emirlerini Üretim Analizi'ne bağlayan temiz oda AGPL-3.0-only İş Emri Çalışan İşçilik Maliyetlendirme köprüsü.\n"
+"\n"
+"## Özellikler\n"
+"- İş emri verimlilik güncellemelerinde `[EMPL]` çalışan etiketli analitik satırlar kaydeder ve iptalde bunları kaldırır.\n"
+"- Üretim Analizi'ne **Toplam Çalışan Maliyeti**, **Çalışan Maliyeti / Birim**, **Toplam Operasyon Maliyeti**, **Operasyon Maliyeti / Birim** ve beklenen birim maliyet kıyaslamalarını ekler.\n"
+"- İş merkezi maliyeti iş emrinin saklanan süresini (tahmini modda öngörülen süre) toplar; çalışan maliyeti ise verimlilik aralıklarını (tahmini modda öngörülen süre çarpı iş emri çalışan saatlik maliyeti) toplar.\n"
+"- Beklenen operasyon maliyeti, döngü temeli olarak ürüne özel kapasiteyi, yoksa genel kapasiteyi, yoksa sıfır olmayan kapasiteyi, yoksa Ürün Reçetesi miktarını (sıfır olduğunda 1) kullanır ve sıfıra bölmeyi önler.\n"
+""
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model,name:mrp_workorder_hr_account.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "Analitik Satır"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,help:mrp_workorder_hr_account.field_account_analytic_line__employee_id
+msgid "Define an 'hourly cost' on the employee to track the cost of their time."
+msgstr "Çalışanın zamanının ederini takip edebilmek amacıyla çalışan için bir ‘saatlik maliyet’ tanımlayın."
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_report__display_name
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_workcenter_productivity__display_name
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_workorder__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_account_analytic_line__employee_id
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_workorder__employee_analytic_account_line_ids
+msgid "Employee Analytic Account Line"
+msgstr "Çalışan Analitik Hesap Satırı"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.module.module,summary:base.module_mrp_workorder_hr_account
+msgid "Employee labor analytic entries and costs in Production Analysis"
+msgstr "Üretim Analizi'nde çalışan işçilik analitik girişleri ve maliyetleri"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,help:mrp_workorder_hr_account.field_mrp_report__employee_cost
+msgid "Employee labor cost logged on work orders."
+msgstr "İş emirlerinde kaydedilen çalışan işçilik maliyeti."
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,help:mrp_workorder_hr_account.field_mrp_report__unit_employee_cost
+msgid "Employee labor cost per produced unit."
+msgstr "Üretilen birim başına çalışan işçilik maliyeti."
+
+#. module: mrp_workorder_hr_account
+#: model:ir.module.module,shortdesc:base.module_mrp_workorder_hr_account
+msgid "Employees Cost Registration on Production"
+msgstr "Üretimde Çalışan Maliyet Kaydı"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_report__expected_operation_cost_unit
+msgid "Expected Operation Cost / Unit"
+msgstr "Öngörülen Operasyon Maliyeti / Birim"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_report__id
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_workcenter_productivity__id
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_workorder__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,help:mrp_workorder_hr_account.field_mrp_report__unit_operation_cost
+msgid "Operation cost per produced unit."
+msgstr "Üretilen birim başına operasyon maliyeti."
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model,name:mrp_workorder_hr_account.model_mrp_report
+msgid "Production Analysis Report"
+msgstr "Üretim Analizi Raporu"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_report__employee_cost
+msgid "Total Employee Cost"
+msgstr "Toplam Çalışan Maliyeti"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_report__unit_employee_cost
+#: model_terms:ir.ui.view,arch_db:mrp_workorder_hr_account.mrp_report_pivot_view
+msgid "Total Employee Cost / Unit"
+msgstr "Toplam Çalışan Maliyeti / Birim"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_report__operation_cost
+msgid "Total Operation Cost"
+msgstr "Toplam Operasyon Maliyeti"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,field_description:mrp_workorder_hr_account.field_mrp_report__unit_operation_cost
+#: model_terms:ir.ui.view,arch_db:mrp_workorder_hr_account.mrp_report_pivot_view
+msgid "Total Operation Cost / Unit"
+msgstr "Toplam Operasyon Maliyeti / Birim"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model,name:mrp_workorder_hr_account.model_mrp_workorder
+msgid "Work Order"
+msgstr "İş Emri"
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model.fields,help:mrp_workorder_hr_account.field_mrp_report__operation_cost
+msgid "Work center plus employee cost of operations."
+msgstr "Operasyonların iş merkezi artı çalışan maliyeti."
+
+#. module: mrp_workorder_hr_account
+#: model:ir.model,name:mrp_workorder_hr_account.model_mrp_workcenter_productivity
+msgid "Workcenter Productivity Log"
+msgstr "İş Merkezi Verimlilik Kaydı"
