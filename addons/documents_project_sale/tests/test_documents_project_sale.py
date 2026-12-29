@@ -78,3 +78,20 @@ class TestDocumentsProjectSale(TransactionCase):
         )
         self.assertEqual(cloned_doc.res_id, created_project.id)
         self.assertEqual(cloned_doc.partner_id, partner)
+
+    def test_r31_demo_data_confirms_sale_order_with_demo_helper(self):
+        from pathlib import Path
+
+        import odoo.addons.documents_project_sale as mod
+
+        demo_file = Path(mod.__file__).parent / "demo/documents_project_sale_demo.xml"
+        self.assertTrue(demo_file.is_file())
+        content = demo_file.read_text(encoding="utf-8")
+        self.assertIn('name="_action_confirm_demo"', content)
+        self.assertNotIn('name="action_confirm"', content)
+        self.assertIn("'send_email': False", content)
+        self.assertIn("model=\"sale.order\"", content)
+        # The demo order record exists in the demo data with a product line.
+        self.assertIn('id="documents_project_sale_demo_order"', content)
+        self.assertIn('id="documents_project_sale_demo_line"', content)
+        self.assertIn('id="documents_project_sale_demo_product"', content)

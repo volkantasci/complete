@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Demo project template with its Documents folder subtree. -->
+        <record id="documents_project_sale_demo_template" model="project.project">
+            <field name="name">Documents Project Template</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Service product whose project is created from the template. -->
+        <record id="documents_project_sale_demo_product" model="product.product">
+            <field name="name">Documents Project Onboarding</field>
+            <field eval="'service'" name="type"/>
+            <field eval="'project_only'" name="service_tracking"/>
+            <field name="project_template_id" ref="documents_project_sale_demo_template"/>
+            <field name="list_price" eval="100.0"/>
+        </record>
+
+        <!-- Demo sale order confirmed through the Community demo confirmation helper. -->
+        <record id="documents_project_sale_demo_order" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_2"/>
+        </record>
+
+        <record id="documents_project_sale_demo_line" model="sale.order.line">
+            <field name="order_id" ref="documents_project_sale_demo_order"/>
+            <field name="product_id" ref="documents_project_sale_demo_product"/>
+            <field name="product_uom_qty" eval="1.0"/>
+        </record>
+
+        <function model="sale.order" name="_action_confirm_demo" context="{'send_email': False}">
+            <value model="sale.order" eval="[ref('documents_project_sale_demo_order')]"/>
+        </function>
+    </data>
+</odoo>
