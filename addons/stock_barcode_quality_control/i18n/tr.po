@@ -1,0 +1,125 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_barcode_quality_control
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 18:12+0000\n"
+"PO-Revision-Date: 2026-12-29 18:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_barcode_quality_control
+#: model:ir.module.module,description:base.module_stock_barcode_quality_control
+msgid ""
+"# Barcode Quality bridge module (`stock_barcode_quality_control`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Barcode** (`stock_barcode`) with **Quality Control** (`quality_control`).\n"
+"\n"
+"- **Dependencies:** `stock_barcode`, `quality_control`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Grants `stock_barcode.group_barcode_user` the required Odoo 20 access rules across quality points, checks, alerts, stages, teams, reasons, tags, test types, and inspection wizards (`quality.check.wizard` / `quality.check.on.demand`).\n"
+"- Exposes `quality_check_todo` and move-line `check_state` across single transfers and batch transfers, highlights the prominent green uppercase **QUALITY CHECKS** CTA while downgrading **Validate** to secondary while checks remain pending, and synchronizes completed line state when modals close (normalizing window-action responses that omit explicit `views` pairs).\n"
+"- Enforces tracked-line missing-lot validation guards before running quality checks or validating transfers from Barcode, restricts non-manager validation while allowing Quality Managers to bypass, and surfaces the red on-demand **Quality Check** action inside single-transfer Actions sheets (intentionally omitted on batch transfers).\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Barcode receipt with pending quality checks showing secondary Validate and green QUALITY CHECKS CTA](../../docs/assets/stock_barcode_quality_control/14-barcode-quality-picking-pending.png)\n"
+"\n"
+"![Barcode Measure Quality Check wizard modal over incoming perishable receipt](../../docs/assets/stock_barcode_quality_control/15-barcode-quality-picking-wizard.png)\n"
+"\n"
+"![Barcode incoming receipt Actions sheet with on-demand Quality Check and no Print CMR](../../docs/assets/stock_barcode_quality_control/16-barcode-quality-picking-actions.png)\n"
+"\n"
+"![Barcode receipt with expiration dates and pending quality checks on mobile touch viewport](../../docs/assets/stock_barcode_quality_control/23-barcode-expiry-quality-receipt.mobile.png)\n"
+""
+msgstr ""
+"# Barkod Kalite köprü modülü (`stock_barcode_quality_control`)\n"
+"\n"
+"**Barkod** (`stock_barcode`) ile **Kalite Kontrol** (`quality_control`) arasında bağlantı kuran otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `stock_barcode`, `quality_control`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- `stock_barcode.group_barcode_user` grubuna kalite noktaları, kontroller, uyarılar, aşamalar, ekipler, nedenler, etiketler, test türleri ve inceleme sihirbazları (`quality.check.wizard` / `quality.check.on.demand`) genelinde gerekli Odoo 20 erişim kurallarını verir.\n"
+"- Tek transferler ve toplu transferler genelinde `quality_check_todo` ve hareket satırı `check_state` değerlerini açığa çıkarır, kontroller beklemedeyken **DOĞRULAMA**yı ikincil düzeye indirirken belirgin yeşil büyük harfli **KALİTE KONTROLLERİ** çağrısını vurgular ve pencereler kapandığında tamamlanan satır durumunu eşitler (açık `views` çiftlerini atlayan pencere-eylem yanıtlarını normalleştirir).\n"
+"- Barkoddan kalite kontrollerini çalıştırmadan veya transferleri doğrulamadan önce izlenen satır için eksik lot doğrulama korkuluklarını zorunlu kılar, yönetici olmayan doğrulamayı kısıtlarken Kalite Yöneticilerinin atlamasına izin verir ve tek transfer Eylemler sayfalarında kırmızı talep üzerine **Kalite Kontrolü** eylemini gösterir (toplu transferlerde kasıtlı olarak atlanır).\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Bekleyen kalite kontrolleriyle ikincil Doğrula ve yeşil KALİTE KONTROLLERİ çağrısını gösteren barkod girişi](../../docs/assets/stock_barcode_quality_control/14-barcode-quality-picking-pending.png)\n"
+"\n"
+"![Gelen bozulabilir giriş üzerinde Barkod Ölçüm Kalite Kontrolü sihirbazı penceresi](../../docs/assets/stock_barcode_quality_control/15-barcode-quality-picking-wizard.png)\n"
+"\n"
+"![Talep üzerine Kalite Kontrolü ve Print CMR olmadan barkod gelen giriş Eylemler sayfası](../../docs/assets/stock_barcode_quality_control/16-barcode-quality-picking-actions.png)\n"
+"\n"
+"![Mobil dokunmatik görünümde son kullanma tarihleri ve bekleyen kalite kontrolleriyle barkod girişi](../../docs/assets/stock_barcode_quality_control/23-barcode-expiry-quality-receipt.mobile.png)\n"
+""
+
+#. module: stock_barcode_quality_control
+#: model:ir.module.module,shortdesc:base.module_stock_barcode_quality_control
+msgid "Barcode Quality bridge module"
+msgstr "Barkod Kalite köprü modülü"
+
+#. module: stock_barcode_quality_control
+#: model:ir.model,name:stock_barcode_quality_control.model_stock_picking_batch
+msgid "Batch Transfer"
+msgstr "Toplu Transfer"
+
+#. module: stock_barcode_quality_control
+#: model:ir.model.fields,field_description:stock_barcode_quality_control.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:stock_barcode_quality_control.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:stock_barcode_quality_control.field_stock_picking_batch__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: stock_barcode_quality_control
+#. odoo-python
+#: code:addons/stock_barcode_quality_control/models/quality_barcode.py:0
+msgid "Enter a lot or serial number before running quality checks for: %(items)s."
+msgstr "Kalite kontrollerini çalıştırmadan önce şunlar için bir lot veya seri numarası girin: %(items)s."
+
+#. module: stock_barcode_quality_control
+#: model:ir.model.fields,field_description:stock_barcode_quality_control.field_stock_move_line__id
+#: model:ir.model.fields,field_description:stock_barcode_quality_control.field_stock_picking__id
+#: model:ir.model.fields,field_description:stock_barcode_quality_control.field_stock_picking_batch__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_barcode_quality_control
+#: model:ir.module.module,summary:base.module_stock_barcode_quality_control
+msgid "Launch and validate Quality Checks directly inside Barcode pickings and batches"
+msgstr "Kalite Kontrollerini doğrudan Barkod toplamaları ve toplu işlemleri içinde başlatın ve doğrulayın"
+
+#. module: stock_barcode_quality_control
+#: model:ir.model,name:stock_barcode_quality_control.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Hareketleri (Stok Hareket Satırı)"
+
+#. module: stock_barcode_quality_control
+#. odoo-javascript
+#: code:addons/stock_barcode_quality_control/static/src/quality_barcode_patch.xml:0
+msgid "Quality Check"
+msgstr "Kalite Kontrolü"
+
+#. module: stock_barcode_quality_control
+#. odoo-javascript
+#: code:addons/stock_barcode_quality_control/static/src/quality_barcode_patch.xml:0
+msgid "Quality Checks"
+msgstr "Kalite Kontrolleri"
+
+#. module: stock_barcode_quality_control
+#: model:ir.model,name:stock_barcode_quality_control.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"

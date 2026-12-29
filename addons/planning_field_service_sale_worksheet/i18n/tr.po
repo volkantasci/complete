@@ -1,0 +1,114 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* planning_field_service_sale_worksheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 18:12+0000\n"
+"PO-Revision-Date: 2026-12-29 18:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: planning_field_service_sale_worksheet
+#: model:ir.module.module,description:base.module_planning_field_service_sale_worksheet
+msgid ""
+"# Field Service Sale Worksheets (`planning_field_service_sale_worksheet`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 bridge propagating default worksheet templates from plannable service products to auto-generated interventions.\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Adds a company-dependent `worksheet_template_id` on `product.template` shown on the Sales product form when **Plan Services** is enabled and cleared when disabled.\n"
+"- Propagates the product's worksheet template onto auto-generated shifts through `sale.order.line._planning_slot_values()` and intervention defaults.\n"
+"- Unions worksheet-backed and sales/timesheet-backed report availability domains.\n"
+"- Links the seeded Field Service product to an existing shift worksheet template when present at installation.\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Spec package: `032-wave-d4-field-service` (`model.md` 3.7). See [docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=planning_field_service_sale_worksheet\n"
+"```\n"
+""
+msgstr ""
+"# Saha Servisi Satış Çalışma Sayfaları (`planning_field_service_sale_worksheet`)\n"
+"\n"
+"Planlanabilir hizmet ürünlerinden otomatik oluşturulan müdahalelere varsayılan çalışma sayfası şablonları yayan temiz oda Odoo 20.0 AGPL-3 köprüsü.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- **Planlama Hizmetleri** etkinleştirildiğinde Satış ürün formunda gösterilen ve devre dışı bırakıldığında temizlenen, `product.template` üzerinde firmaya bağımlı bir `worksheet_template_id` ekler.\n"
+"- Ürünün çalışma sayfası şablonunu `sale.order.line._planning_slot_values()` ve müdahale varsayılanları aracılığıyla otomatik oluşturulan vardiyalara yayar.\n"
+"- Çalışma sayfası destekli ve satış/çalışma çizelgesi destekli rapor kullanılabilirlik alan adlarını birleştirir.\n"
+"- Kuruluşta mevcutsa tohumlanmış Saha Servisi ürününü mevcut bir vardiya çalışma sayfası şablonuna bağlar.\n"
+"\n"
+"## Köken\n"
+"\n"
+"Belirti paketi: `032-wave-d4-field-service` (`model.md` 3.7). Bkz. [docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=planning_field_service_sale_worksheet\n"
+"```\n"
+""
+
+#. module: planning_field_service_sale_worksheet
+#: model:ir.module.module,summary:base.module_planning_field_service_sale_worksheet
+msgid "Default worksheet template on plannable service products for interventions"
+msgstr "Müdahaleler için planlanabilir hizmet ürünlerinde varsayılan çalışma sayfası şablonu"
+
+#. module: planning_field_service_sale_worksheet
+#: model:ir.model.fields,field_description:planning_field_service_sale_worksheet.field_planning_slot__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_worksheet.field_product_template__display_name
+#: model:ir.model.fields,field_description:planning_field_service_sale_worksheet.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: planning_field_service_sale_worksheet
+#: model:ir.module.module,shortdesc:base.module_planning_field_service_sale_worksheet
+msgid "Field Service Sale Worksheets"
+msgstr "Saha Servisi Satış Çalışma Sayfaları"
+
+#. module: planning_field_service_sale_worksheet
+#: model:ir.model.fields,field_description:planning_field_service_sale_worksheet.field_planning_slot__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_worksheet.field_product_template__id
+#: model:ir.model.fields,field_description:planning_field_service_sale_worksheet.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: planning_field_service_sale_worksheet
+#: model_terms:ir.ui.view,arch_db:planning_field_service_sale_worksheet.product_template_form_view_inherit_fsm_sale_worksheet
+msgid "None"
+msgstr "Hiçbiri"
+
+#. module: planning_field_service_sale_worksheet
+#: model:ir.model,name:planning_field_service_sale_worksheet.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: planning_field_service_sale_worksheet
+#: model:ir.model,name:planning_field_service_sale_worksheet.model_product_template
+msgid "Product"
+msgstr "Ürün"
+
+#. module: planning_field_service_sale_worksheet
+#: model:ir.model,name:planning_field_service_sale_worksheet.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Sipariş Satırı"
+
+#. module: planning_field_service_sale_worksheet
+#: model:ir.model.fields,field_description:planning_field_service_sale_worksheet.field_product_product__worksheet_template_id
+#: model:ir.model.fields,field_description:planning_field_service_sale_worksheet.field_product_template__worksheet_template_id
+msgid "Worksheet"
+msgstr "Çalışma Sayfası"
