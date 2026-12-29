@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="dashboard_finance_overview" model="spreadsheet.dashboard">
+        <field name="name">Finance Overview</field>
+        <field name="sequence">30</field>
+        <field name="dashboard_group_id" ref="spreadsheet_dashboard.spreadsheet_dashboard_group_finance"/>
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_readonly')), Command.link(ref('account.group_account_invoice'))]"/>
+        <field name="spreadsheet_binary_data" type="bytes" file="complete_spreadsheet_dashboard_finance/data/files/finance_overview_dashboard.json"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="dashboard_receivables_payables" model="spreadsheet.dashboard">
+        <field name="name">Receivables and Payables</field>
+        <field name="sequence">31</field>
+        <field name="dashboard_group_id" ref="spreadsheet_dashboard.spreadsheet_dashboard_group_finance"/>
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_readonly')), Command.link(ref('account.group_account_invoice'))]"/>
+        <field name="spreadsheet_binary_data" type="bytes" file="complete_spreadsheet_dashboard_finance/data/files/receivables_payables_dashboard.json"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="dashboard_vat_cash" model="spreadsheet.dashboard">
+        <field name="name">VAT and Cash</field>
+        <field name="sequence">32</field>
+        <field name="dashboard_group_id" ref="spreadsheet_dashboard.spreadsheet_dashboard_group_finance"/>
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_readonly')), Command.link(ref('account.group_account_invoice'))]"/>
+        <field name="spreadsheet_binary_data" type="bytes" file="complete_spreadsheet_dashboard_finance/data/files/vat_cash_dashboard.json"/>
+        <field name="is_published" eval="True"/>
+    </record>
+</odoo>
