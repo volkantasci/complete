@@ -13,7 +13,7 @@ from pathlib import Path
 from lxml import etree
 from odoo import Command, fields
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
-from odoo.tests import new_test_user, tagged
+from odoo.tests import HttpCase, new_test_user, tagged
 
 
 def _po_unquote(line):
@@ -365,32 +365,75 @@ class TestPurchaseAccrualLists(AccountTestInvoicingCommon):
 
 
 @tagged('post_install', '-at_install')
-class TestPurchaseAccrualListsUi(AccountTestInvoicingCommon):
-    _test_user_groups = None
-
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        cls.company = cls.company_data['company']
-        cls.product = cls._create_product(
-            name='Purchase Accrual UI Product',
-            type='service',
-            purchase_method='receive',
-            list_price=100.0,
-            standard_price=60.0,
-            supplier_taxes_id=[Command.clear()],
-        )
-        order = cls.env['purchase.order'].create({
-            'partner_id': cls.partner_a.id,
+class TestPurchaseAccrualListsBrowser(HttpCase):
+    def test_chrome_bill_to_receive_list_and_pivot(self):
+        partner = self.env['res.partner'].create({'name': 'UI Vendor Accrual'})
+        product = self.env['product.product'].create({
+            'name': 'Purchase Accrual UI Product',
+            'type': 'service',
+            'purchase_method': 'receive',
+            'list_price': 100.0,
+            'standard_price': 60.0,
+            'supplier_taxes_id': [Command.clear()],
+        })
+        order = self.env['purchase.order'].create({
+            'partner_id': partner.id,
             'order_line': [Command.create({
-                'name': cls.product.name,
-                'product_id': cls.product.id,
+                'name': product.name,
+                'product_id': product.id,
                 'product_qty': 10.0,
-                'uom_id': cls.product.uom_id.id,
+                'uom_id': product.uom_id.id,
                 'price_unit': 100.0,
                 'tax_ids': [Command.clear()],
             })],
         })
         order.button_confirm()
         order.order_line.qty_received = 6.0
-        cls.order = order
+        self.env.flush_all()
+        code = '''
+        (async () => {
+            const waitFor = async (fn, what, ms = 25000) => {
+                const end = Date.now() + ms;
+                while (Date.now() < end) {
+                    try { if (fn()) return; } catch (e) {}
+                    await new Promise((r) => setTimeout(r, 100));
+                }
+                throw new Error('timeout waiting for ' + what);
+            };
+            await waitFor(() => document.querySelector('.o_list_view'), 'list view');
+            await waitFor(
+                () => document.querySelector('.o_list_view').textContent
+                    .includes('UI Vendor Accrual'),
+                'vendor row'
+            );
+            const text = document.querySelector('.o_list_view').textContent;
+            if (!text.includes('Purchase Accrual UI Product')) {
+                throw new Error('product row missing');
+            }
+            for (const col of ['Received', 'Billed', 'Amount']) {
+                if (!text.includes(col)) throw new Error('column missing: ' + col);
+            }
+            const pivotBtn = document.querySelector(
+                'nav.o_cp_switch_buttons button.o_switch_view.o_pivot'
+            );
+            if (!pivotBtn) throw new Error('pivot switch missing');
+            pivotBtn.click();
+            await waitFor(() => document.querySelector('.o_pivot_view'), 'pivot view');
+            await waitFor(() => document.querySelector('.o_pivot_cell_value'), 'pivot cell');
+            if (document.querySelector('.o_error_dialog')) {
+                throw new Error('error dialog shown');
+            }
+            console.log('test successful');
+        })().catch((e) => {
+            console.error('ACCRUAL_UI_FAIL:', e && e.message ? e.message : e);
+            throw e;
+        });
+        '''
+        self.browser_js(
+            '/odoo/action-complete_purchase_accountant.'
+            'action_purchase_order_line_accrual_bill_to_receive',
+            code,
+            login='admin',
+            ready="document.readyState === 'complete'",
+            timeout=120,
+        )
