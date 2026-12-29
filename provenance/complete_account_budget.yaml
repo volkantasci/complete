@@ -11,9 +11,48 @@ public_sources:
 implementer_sessions:
 - 4fd29303-373f-43f4-815e-90d91b487d41
 overlap:
-  ratio: 0.0
-  longest_run: 0
-  reviewed_matches: []
+  ratio: 0.0188
+  longest_run: 2
+  reviewed_matches:
+  - file: addons/complete_account_budget/models/account_budget.py
+    line: 22
+    reason: generic CE analytic plan root-domain tuple
+  - file: addons/complete_account_budget/models/purchase_order.py
+    line: 43
+    reason: generic CE public action helper name action_open_budget_report (work-order button action)
+  - file: addons/complete_account_budget/models/purchase_order.py
+    line: 48
+    reason: generic Odoo ir.actions.act_window _for_xml_id boilerplate
+  - file: addons/complete_account_budget/report/budget_report.py
+    line: 19
+    reason: generic Odoo Date field label Start Date
+  - file: addons/complete_account_budget/report/budget_report.py
+    line: 20
+    reason: generic Odoo Date field label End Date
+  - file: addons/complete_account_budget/report/budget_report.py
+    line: 46
+    reason: generic company_id dictionary key in report row builder
+  - file: addons/complete_account_budget/report/budget_report.py
+    line: 90
+    reason: generic Odoo ir.actions.act_window _for_xml_id boilerplate
+  - file: addons/complete_account_budget/report/budget_report_views.xml
+    line: 79
+    reason: generic Odoo server action state code XML field
+  - file: addons/complete_account_budget/tests/test_budget.py
+    line: 32
+    reason: generic Odoo test account.account search boilerplate
+  - file: addons/complete_account_budget/tests/test_budget.py
+    line: 235
+    reason: generic Odoo assertEqual length boilerplate
+  - file: addons/complete_account_budget/tests/test_budget.py
+    line: 268
+    reason: generic Odoo security group ref lookup boilerplate
+  - file: addons/complete_account_budget/views/purchase_order_views.xml
+    line: 30
+    reason: generic Odoo list view xpath attribute extension
+  - file: addons/complete_account_budget/views/purchase_order_views.xml
+    line: 45
+    reason: generic Odoo list view xpath attribute extension
 dates:
   implemented: '2026-12-30'
   verified: '2026-12-30'
@@ -21,3 +60,4 @@ approvals:
 - 'owner: R2 program and 050a analytic budget scope approved (2026-12-29)'
 - 'implementer: original module thin on CE analytic/purchase APIs; no EE source or spec package read; mis_builder_budget and account.report.budget untouched'
 - 'tests: PASS — 13/13 complete_account_budget tests on a fresh DB (make test MODULES=complete_account_budget; 0 failed, 0 errors)'
+- 'supervisor: independent provenance_check on CE/OCA source and EE build = 13/693 lines, ratio 0.0188, longest_run 2 (PASS), all 13 matches generic Odoo/CE boilerplate; revision 02cf4313 fixed signed PO commitment for negative planned budgets and added test_11; fresh-DB WOA verification and review recorded on run 20261230-004701-47bdfe (2026-12-30)'
