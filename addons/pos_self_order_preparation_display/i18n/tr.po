@@ -1,0 +1,109 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_self_order_preparation_display
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pos_self_order_preparation_display
+#: model:ir.module.module,description:base.module_pos_self_order_preparation_display
+msgid ""
+"# pos self prep display\n"
+"\n"
+"Self-order bridge for the Preparation Display: cancellation guard, stand colour tints and kiosk paper alerts.\n"
+"\n"
+"- **Dependencies:** `pos_self_order`, `pos_enterprise`\n"
+"- **Auto-Install:** Yes\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Blocks online cancellation of self-orders whose preparation lines are already routed to a display.\n"
+"- Colour-codes self-order cards from `table_stand_number` and relays kiosk out-of-paper status over the bus as `PAPER_STATUS`, persisted through `change_paper_status` and dismissable from the Preparation Display navbar **Alert** control.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=pos_self_order_preparation_display\n"
+"```\n"
+msgstr ""
+"# pos self prep display\n"
+"\n"
+"Hazırlık Ekranı için self servis sipariş köprüsü: iptal koruması, stand renk tonları ve kiosk kağıt uyarıları.\n"
+"\n"
+"- **Bağımlılıklar:** `pos_self_order`, `pos_enterprise`\n"
+"- **Otomatik Kurulum:** Evet\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Hazırlık satırları zaten bir ekrana yönlendirilmiş self servis siparişlerin çevrimiçi iptalini engeller.\n"
+"- Self servis sipariş kartlarını `table_stand_number` değerine göre renklendirir ve kiosk kağıt bitti durumunu veri yolu üzerinden `PAPER_STATUS` olarak iletir; `change_paper_status` ile kalıcı hale getirilir ve Hazırlık Ekranı gezinme çubuğundaki **Uyarı** denetiminden kapatılabilir.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=pos_self_order_preparation_display\n"
+"```\n"
+
+#. module: pos_self_order_preparation_display
+#: model:ir.model.fields,field_description:pos_self_order_preparation_display.field_pos_config__display_name
+#: model:ir.model.fields,field_description:pos_self_order_preparation_display.field_pos_order__display_name
+#: model:ir.model.fields,field_description:pos_self_order_preparation_display.field_pos_prep_display__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: pos_self_order_preparation_display
+#: model:ir.model.fields,field_description:pos_self_order_preparation_display.field_pos_config__id
+#: model:ir.model.fields,field_description:pos_self_order_preparation_display.field_pos_order__id
+#: model:ir.model.fields,field_description:pos_self_order_preparation_display.field_pos_prep_display__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pos_self_order_preparation_display
+#: model:ir.model,name:pos_self_order_preparation_display.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Satış Noktası Yapılandırması"
+
+#. module: pos_self_order_preparation_display
+#: model:ir.model,name:pos_self_order_preparation_display.model_pos_order
+msgid "Point of Sale Order"
+msgstr "Satış Noktası Siparişi"
+
+#. module: pos_self_order_preparation_display
+#: model:ir.model,name:pos_self_order_preparation_display.model_pos_prep_display
+msgid "Preparation Display"
+msgstr "Hazırlık Ekranı"
+
+#. module: pos_self_order_preparation_display
+#: model:ir.module.module,summary:base.module_pos_self_order_preparation_display
+msgid "Self-order bridge for Prep Display cancel guard, stand colours and alerts"
+msgstr "Hazırlık Ekranı iptal koruması, stand renkleri ve uyarılar için self servis sipariş köprüsü"
+
+#. module: pos_self_order_preparation_display
+#. odoo-python
+#: code:addons/pos_self_order_preparation_display/controllers/orders.py:0
+msgid "This order has already been sent to the kitchen. It can no longer be cancelled online."
+msgstr "Bu sipariş mutfağa gönderilmiştir. Artık çevrimiçi olarak iptal edilemez."
+
+#. module: pos_self_order_preparation_display
+#. odoo-javascript
+#: code:addons/pos_self_order_preparation_display/static/src/prep_display/self_order_patch.xml:0
+msgid "out of paper"
+msgstr "kağıt bitti"
+
+#. module: pos_self_order_preparation_display
+#: model:ir.module.module,shortdesc:base.module_pos_self_order_preparation_display
+msgid "pos self prep display"
+msgstr "POS self servis sipariş hazırlık ekranı"

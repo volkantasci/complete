@@ -1,0 +1,137 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_barcode_product_expiry
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:29+0000\n"
+"PO-Revision-Date: 2026-12-29 18:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.module.module,description:base.module_stock_barcode_product_expiry
+msgid ""
+"# Barcode Expiry (`stock_barcode_product_expiry`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Barcode** (`stock_barcode`) with **Product Expiration Date** (`product_expiry`).\n"
+"\n"
+"- **Dependencies:** `stock_barcode`, `product_expiry`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Serializes product expiration flags, shelf-life offsets (`use_expiration_date`, `use_time`, `expiration_time`), line/lot `expiration_date`, and expired state (`is_expired`) across Barcode transfer, manufacturing, quant, and lazy barcode lookup payloads.\n"
+"- Renders muted italic formatted expiration dates inline beside tracked lot names on Barcode line cards in light mode, dark mode, and mobile viewports.\n"
+"- Adds the **Expiration Date** section directly beneath **Serial/Lot Number** on the line edit form—read-only with formatted datetime for persisted lots and editable (`datetime-local`) when entering new lots—paired with a clearly separated warning icon and non-clipped **This lot is expired** message.\n"
+"- Decodes GS1 AI `17` (expiration date) and AI `15` (best-before date, offset by `use_time` days when AI `17` is absent) normalized to local noon, persisting expiration updates onto move lines and newly created `stock.lot` records.\n"
+"- **Expiry confirmation dialog access (R32):** users holding the Barcode privilege receive create/read access to `expiry.picking.confirmation` through a module security rule, so a barcode-only user can open the expiry confirmation dialog when confirming expired lots during a barcode receipt; the dialog fields, messages and buttons are unchanged.\n"
+"- The expiry surfaces have no new visual state in Wave R1; the baseline captures below stay the reference.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Barcode perishable receipt showing inline muted italic expiration date (desktop light)](../../docs/assets/stock_barcode_product_expiry/10-barcode-expiry-receipt.png)\n"
+"\n"
+"![Barcode line edit form with Expiration Date and non-clipped expired lot warning (desktop light)](../../docs/assets/stock_barcode_product_expiry/11-barcode-expiry-line-edit.png)\n"
+"\n"
+"![Barcode perishable receipt with inline expiration dates in dark mode](../../docs/assets/stock_barcode_product_expiry/20-barcode-expiry-receipt.dark.png)\n"
+"\n"
+"![Barcode line edit form with Expiration Date and expired lot warning on mobile touch viewport](../../docs/assets/stock_barcode_product_expiry/24-barcode-expiry-line-edit.mobile.png)\n"
+msgstr ""
+"# Barkod Son Kullanma Tarihi (`stock_barcode_product_expiry`)\n"
+"\n"
+"**Barkod** (`stock_barcode`) ile **Ürün Son Kullanma Tarihi** (`product_expiry`) modüllerini birbirine bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `stock_barcode`, `product_expiry`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Ürün son kullanma bayraklarını, raf ömrü sapmalarını (`use_expiration_date`, `use_time`, `expiration_time`), satır/lot `expiration_date` değerini ve süresi dolmuş durumunu (`is_expired`), Barkod transferi, üretim, quant ve tembel barkod arama yükleri genelinde serileştirir.\n"
+"- Takip edilen lot adlarının yanında satır içi olarak soluk italik biçimlendirilmiş son kullanma tarihlerini Barkod satır kartlarında açık modda, koyu modda ve mobil görünüm alanlarında gösterir.\n"
+"- Satır düzenleme formunda **Seri/Lot Numarası** alanının hemen altına **Son Kullanma Tarihi** bölümünü ekler — kalıcı lotlar için biçimlendirilmiş tarih-saatle salt okunur, yeni lot girilirken düzenlenebilir (`datetime-local`) — belirgin şekilde ayrılmış bir uyarı simgesi ve kırpılmayan **Bu lotun süresi dolmuş** iletisiyle birlikte.\n"
+"- GS1 AI `17` (son kullanma tarihi) ve AI `15` (son tüketim tarihi; AI `17` yoksa `use_time` günü kadar kaydırılır) değerlerini yerel öğlen saatine normalize ederek çözer, son kullanma güncellemelerini hareket satırlarına ve yeni oluşturulan `stock.lot` kayıtlarına kalıcı hale getirir.\n"
+"- **Son kullanma onay iletişim kutusu erişimi (R32):** Barkod ayrıcalığına sahip kullanıcılar bir modül güvenlik kuralı aracılığıyla `expiry.picking.confirmation` için oluşturma/okuma erişimi alır; böylece yalnızca barkod kullanıcısı barkod girişi sırasında süresi dolmuş lotları onaylarken son kullanma onay iletişim kutusunu açabilir; iletişim kutusu alanları, iletileri ve düğmeleri değişmemiştir.\n"
+"- Son kullanma yüzeylerinin R1 dalgasında yeni görsel durumu yoktur; aşağıdaki temel yakalamalar referans olarak kalır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Satır içi soluk italik son kullanma tarihini gösteren bozulabilir ürün barkod girişi (masaüstü açık tema)](../../docs/assets/stock_barcode_product_expiry/10-barcode-expiry-receipt.png)\n"
+"\n"
+"![Son Kullanma Tarihi ve kırpılmayan süresi dolmuş lot uyarısıyla Barkod satır düzenleme formu (masaüstü açık tema)](../../docs/assets/stock_barcode_product_expiry/11-barcode-expiry-line-edit.png)\n"
+"\n"
+"![Koyu modda satır içi son kullanma tarihleriyle bozulabilir ürün barkod girişi](../../docs/assets/stock_barcode_product_expiry/20-barcode-expiry-receipt.dark.png)\n"
+"\n"
+"![Mobil dokunmatik görünüm alanında Son Kullanma Tarihi ve süresi dolmuş lot uyarısıyla Barkod satır düzenleme formu](../../docs/assets/stock_barcode_product_expiry/24-barcode-expiry-line-edit.mobile.png)\n"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.module.module,shortdesc:base.module_stock_barcode_product_expiry
+msgid "Barcode Expiry"
+msgstr "Barkod Son Kullanma Tarihi"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_product_product__display_name
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_stock_quant__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.module.module,summary:base.module_stock_barcode_product_expiry
+msgid "Display, capture, and decode GS1 expiration dates inside Barcode"
+msgstr "Barkod içinde GS1 son kullanma tarihlerini göster, yakala ve çöz"
+
+#. module: stock_barcode_product_expiry
+#. odoo-javascript
+#: code:addons/stock_barcode_product_expiry/static/src/expiry_patch.xml:0
+msgid "Expiration Date"
+msgstr "Son Kullanma Tarihi"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_product_product__id
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_stock_lot__id
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_stock_move_line__id
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_stock_picking__id
+#: model:ir.model.fields,field_description:stock_barcode_product_expiry.field_stock_quant__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.model,name:stock_barcode_product_expiry.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lot/Seri"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.model,name:stock_barcode_product_expiry.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Hareketleri (Stok Hareket Satırı)"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.model,name:stock_barcode_product_expiry.model_product_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.model,name:stock_barcode_product_expiry.model_stock_quant
+msgid "Quant"
+msgstr "Miktar"
+
+#. module: stock_barcode_product_expiry
+#. odoo-javascript
+#: code:addons/stock_barcode_product_expiry/static/src/expiry_patch.xml:0
+msgid "This lot is expired"
+msgstr "Bu lotun süresi dolmuş"
+
+#. module: stock_barcode_product_expiry
+#: model:ir.model,name:stock_barcode_product_expiry.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
