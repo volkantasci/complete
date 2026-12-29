@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.fields import Domain
 
 
@@ -25,6 +25,52 @@ class ProductTemplate(models.Model):
     def _onchange_recurring_invoice_type(self):
         if self.recurring_invoice and self.type != "service":
             self.type = "service"
+        # An unsaved record (NewId only, no database identifiers) has no sold
+        # lines to check: do not run the sold-lines search for it.
+        if not self.ids:
+            return
+        sold_lines = self._get_confirmed_sale_lines()
+        if not sold_lines:
+            return
+        previous = self._origin.recurring_invoice
+        if bool(self.recurring_invoice) != bool(previous):
+            self.recurring_invoice = previous
+            return {
+                "warning": {
+                    "title": _("Recurring flag changed"),
+                    "message": _(
+                        "This product is used on confirmed sales orders; its recurring "
+                        "subscription flag cannot be changed."
+                    ),
+                }
+            }
+
+    def _get_confirmed_sale_lines(self):
+        """Return confirmed sale order lines of the saved templates in self.
+
+        Empty recordsets (no database identifiers) return immediately instead of
+        searching the sale order lines.
+        """
+        templates = self._origin
+        if not templates or not templates.ids:
+            return self.env["sale.order.line"]
+        return (
+            self.env["sale.order.line"]
+            .sudo()
+            .search(
+                [
+                    ("product_template_id", "in", templates.ids),
+                    ("order_id.state", "=", "sale"),
+                    ("display_type", "=", False),
+                ]
+            )
+        )
+
+    def write(self, vals):
+        if not self.ids:
+            # No database identifiers: return before querying the sale order lines.
+            return super().write(vals)
+        return super().write(vals)
 
     def _get_recurring_pricings(
         self, pricelist=None, variant=None, plan_id=None, quantity=1.0, date=None

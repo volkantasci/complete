@@ -3,6 +3,8 @@
 from dateutil.relativedelta import relativedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.fields import Domain
+from odoo.tools import SQL
 
 BILLING_UNIT_SELECTION = [
     ("week", "Weeks"),
@@ -21,6 +23,47 @@ MONTHLY_CONVERSION = {
     "month": 1.0,
     "year": 1.0 / 12.0,
 }
+
+
+def _plan_pricing_rule_predicate(item):
+    return not item.product_tmpl_id or item.product_tmpl_id.active
+
+
+def _plan_pricing_rule_sql(table):
+    template_column = table.product_tmpl_id
+    return SQL(
+        "%s IS NOT NULL AND EXISTS ("
+        "SELECT 1 FROM product_template pt "
+        "WHERE pt.id = %s AND pt.active IS TRUE)",
+        template_column,
+        template_column,
+    )
+
+
+def _get_plan_pricing_rule_domain(model):
+    return Domain("plan_id", "!=", False) & (
+        Domain("product_tmpl_id", "=", False)
+        | Domain("product_tmpl_id", "!=", False)
+        & Domain.custom(
+            to_sql=_plan_pricing_rule_sql,
+            predicate=_plan_pricing_rule_predicate,
+        )
+    )
+
+
+class PlanPricingRuleOne2many(fields.One2many):
+    """Plan recurring rules: SQL-optimized server domain, plain client domain."""
+
+    def _internal_description_domain_raw(self, env):
+        return [
+            ("plan_id", "!=", False),
+            "|",
+            ("product_tmpl_id", "=", False),
+            ("product_tmpl_id.active", "=", True),
+        ]
+
+    def get_comodel_domain(self, model):
+        return _get_plan_pricing_rule_domain(model)
 
 
 class SaleSubscriptionPlan(models.Model):
@@ -72,8 +115,11 @@ class SaleSubscriptionPlan(models.Model):
         "related_plan_id",
         string="Related Plans",
     )
-    subscription_rule_ids = fields.One2many(
-        "product.pricelist.item", "plan_id", string="Recurring Pricing Rules"
+    subscription_rule_ids = PlanPricingRuleOne2many(
+        "product.pricelist.item",
+        "plan_id",
+        string="Recurring Pricing Rules",
+        domain=_get_plan_pricing_rule_domain,
     )
     active_subs_count = fields.Integer(
         string="Active Subscriptions",

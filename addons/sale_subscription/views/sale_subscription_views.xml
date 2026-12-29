@@ -83,7 +83,7 @@
                 sample="1"
             >
                 <field name="currency_id" invisible="1"/>
-                <field name="subscription_state" invisible="1"/>
+                <field name="subscription_state" invisible="1" readonly="1"/>
                 <field name="recurring_total" invisible="1"/>
                 <field name="plan_id" invisible="1"/>
                 <field name="payment_exception" invisible="1"/>

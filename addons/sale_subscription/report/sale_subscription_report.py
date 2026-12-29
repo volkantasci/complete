@@ -43,6 +43,7 @@ class SaleSubscriptionReport(models.Model):
 
     def _select_dict(self, table: TableSQL):
         sel = super()._select_dict(table)
+        rate = SQL("%s / %s", table.consolidation_rate, table.order_id.currency_rate)
         sel.update(
             {
                 "is_subscription": table.order_id.is_subscription,
@@ -53,12 +54,17 @@ class SaleSubscriptionReport(models.Model):
                 "end_date": table.order_id.end_date,
                 "next_invoice_date": table.order_id.next_invoice_date,
                 "close_reason_id": table.order_id.close_reason_id,
-                "recurring_monthly": SQL("SUM(%s)", table.recurring_monthly),
-                "recurring_yearly": SQL("SUM(%s * 12.0)", table.recurring_monthly),
+                "recurring_monthly": SQL(
+                    "COALESCE(SUM(%s), 0.0) * %s", table.recurring_monthly, rate
+                ),
+                "recurring_yearly": SQL(
+                    "COALESCE(SUM(%s), 0.0) * 12.0 * %s", table.recurring_monthly, rate
+                ),
                 "recurring_total": SQL(
-                    "SUM(CASE WHEN %s IS TRUE THEN %s ELSE 0 END)",
+                    "COALESCE(SUM(CASE WHEN %s IS TRUE THEN %s ELSE 0.0 END), 0.0) * %s",
                     table.recurring_invoice,
                     table.price_subtotal,
+                    rate,
                 ),
             }
         )
@@ -78,4 +84,6 @@ class SaleSubscriptionReport(models.Model):
                 table.order_id.close_reason_id,
             ]
         )
+        if table.consolidation_rate != SQL("1") and table.consolidation_rate not in grp:
+            grp.append(table.consolidation_rate)
         return grp
