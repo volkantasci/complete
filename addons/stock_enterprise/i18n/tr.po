@@ -1,0 +1,354 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:26+0000\n"
+"PO-Revision-Date: 2026-12-29 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_enterprise
+#: model:ir.module.module,description:base.module_stock_enterprise
+msgid ""
+"# Inventory Enterprise (`stock_enterprise`)\n"
+"\n"
+"Clean-room warehouse analytics and transfer mapping for Complete Inventory.\n"
+"\n"
+"- **Dependencies:** `stock`, `web_cohort`, `web_map`\n"
+"- **Auto-Install:** Yes (when `stock` is installed; `application: False`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- **Warehouse Analysis Report:** A read-only performance report built from completed transfer moves of storable products, exposing completion time, delay in days, cycle time in days, late and backorder flags, operation direction, operation type, partner, product category, quantity, and company. Search filters cover done transfers, done deliveries, done receipts, and a monthly completion-date period.\n"
+"- **Analysis Views:** Line graph and pivot views for average cycle time and delay by operation type and product category, a daily churn cohort view from transfer creation to completion, a read-only list, and a two-column detail form. The **Performance** menu entry lives under Inventory Reporting for administrators in debug mode.\n"
+"- **Transfers Map:** A `map` view on transfers (anchored on the transfer contact) added to all standard transfer window actions. Shared partner markers open a scrollable pop-up that lists every transfer at that location with its reference, scheduled date, **Open** button, and external **Navigate to** link, with dedicated light and dark styling and compact mobile sizing.\n"
+"- **Stock Moves View:** A read-only move list showing date, reference, product, company, demand, and unit for reporting.\n"
+"- **Confirmation Setting Extension:** Adds a **Whatsapp** choice to the stock text confirmation selector and a guarded WhatsApp confirmation option in Inventory Settings; the option only becomes usable when the separate WhatsApp Stock module is available, so saving Settings never fails when that module is absent.\n"
+"\n"
+"## Notes\n"
+"\n"
+"- No external tokens, paid services, or AI integrations are required.\n"
+"- The report and map rely on standard geolocation fields on contacts and on the shipped `web_map` and `web_cohort` frameworks.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=stock_enterprise\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command described in the [isolation guide](../../docs/isolation.md).\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Warehouse Analysis](../../docs/assets/stock_enterprise/warehouse_analysis.png)\n"
+"- [Transfers Map View](../../docs/assets/stock_enterprise/transfers_map.png)\n"
+msgstr ""
+"# Stok Kurumsal (`stock_enterprise`)\n"
+"\n"
+"Complete Stok için temiz oda depo analitiği ve transfer haritalama.\n"
+"\n"
+"- **Bağımlılıklar:** `stock`, `web_cohort`, `web_map`\n"
+"- **Otomatik Kurulum:** Evet (`stock` kurulu olduğunda; `application: False`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- **Depo Analizi Raporu:** Depolanabilir ürünlerin tamamlanmış transfer hareketlerinden oluşturulan salt okunur bir performans raporu; tamamlanma zamanı, gün cinsinden gecikme, gün cinsinden döngü süresi, geç ve ön teslimat işaretleri, operasyon yönü, operasyon türü, iş ortağı, ürün kategorisi, miktar ve firmayı gösterir. Arama filtreleri tamamlanan transferleri, tamamlanan teslimatları, tamamlanan alımları ve aylık tamamlanma tarihi dönemini kapsar.\n"
+"- **Analiz Görünümleri:** Operasyon türüne ve ürün kategorisine göre ortalama döngü süresi ve gecikme için çizgi grafik ve pivot görünümleri, transfer oluşturmadan tamamlanmaya günlük kohort görünümü, salt okunur bir liste ve iki sütunlu ayrıntı formu. **Performans** menü girişi, hata ayıklama modundaki yöneticiler için Stok Raporlama altında yer alır.\n"
+"- **Transferler Haritası:** Transferlere (transfer kontağına sabitlenmiş) bir `map` görünümü ekler ve tüm standart transfer pencere eylemlerine ekler. Paylaşılan iş ortağı işaretçileri, o konumdaki her transferi referansı, planlanan tarihi, **Açık** düğmesi ve harici **Yol Tarifi Al** bağlantısıyla listeleyen kaydırılabilir bir açılır pencere açar; açık ve koyu temaya özel stil ve kompakt mobil boyutlandırma ile birlikte.\n"
+"- **Stok Hareketleri Görünümü:** Raporlama için tarih, referans, ürün, firma, talep ve birim gösteren salt okunur hareket listesi.\n"
+"- **Onay Ayarı Uzantısı:** Stok metin onay seçicisine bir **Whatsapp** seçeneği ve Stok Ayarlarına korumalı bir WhatsApp onay seçeneği ekler; seçenek yalnızca ayrı WhatsApp Stok modülü mevcut olduğunda kullanılabilir hale gelir, böylece o modül yokken Ayarları kaydetmek asla başarısız olmaz.\n"
+"\n"
+"## Notlar\n"
+"\n"
+"- Harici belirteç, ücretli hizmet veya yapay zeka entegrasyonu gerekmez.\n"
+"- Rapor ve harita, kontaklardaki standart coğrafi konum alanlarına ve birlikte gelen `web_map` ve `web_cohort` çerçevelerine dayanır.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=stock_enterprise\n"
+"```\n"
+"\n"
+"Korumalı bir oturumda [izolasyon kılavuzunda](../../docs/isolation.md) açıklanan podman komutunu kullanın.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Depo Analizi](../../docs/assets/stock_enterprise/warehouse_analysis.png)\n"
+"- [Transferler Harita Görünümü](../../docs/assets/stock_enterprise/transfers_map.png)\n"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__state__assigned
+msgid "Available"
+msgstr "Uygun"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__is_backorder
+msgid "Backorder"
+msgstr "Ön Teslimat"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__state__cancel
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: stock_enterprise
+#. odoo-javascript
+#: code:addons/stock_enterprise/static/src/stock_map_templates.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: stock_enterprise
+#: model:ir.model,name:stock_enterprise.model_res_company
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__company_id
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Company"
+msgstr "Firma"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__date_done
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Completed On"
+msgstr "Tamamlanma Tarihi"
+
+#. module: stock_enterprise
+#: model:ir.model,name:stock_enterprise.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__creation_date
+msgid "Created On"
+msgstr "Oluşturulma"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__picking_type_code__outgoing
+msgid "Customers"
+msgstr "Müşteriler"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__cycle_time
+msgid "Cycle Time (Days)"
+msgstr "Döngü Süresi (Gün)"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__delay
+msgid "Delay (Days)"
+msgstr "Gecikme (Gün)"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__picking_type_code
+msgid "Direction"
+msgstr "Yön"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_res_company__display_name
+#: model:ir.model.fields,field_description:stock_enterprise.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__state__done
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: stock_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Done Deliveries"
+msgstr "Tamamlanan Teslimatlar"
+
+#. module: stock_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Done Receipts"
+msgstr "Tamamlanan Alımlar"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_res_company__id
+#: model:ir.model.fields,field_description:stock_enterprise.field_res_config_settings__id
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__picking_type_code__internal
+msgid "Internal"
+msgstr "İç"
+
+#. module: stock_enterprise
+#: model:ir.module.module,shortdesc:base.module_stock_enterprise
+msgid "Inventory Enterprise"
+msgstr "Stok Kurumsal"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__is_late
+msgid "Late"
+msgstr "Geciken"
+
+#. module: stock_enterprise
+#. odoo-javascript
+#: code:addons/stock_enterprise/static/src/stock_map_templates.xml:0
+msgid "Navigate to"
+msgstr "Yol Tarifi Al"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__state__draft
+msgid "New"
+msgstr "Yeni"
+
+#. module: stock_enterprise
+#. odoo-javascript
+#: code:addons/stock_enterprise/static/src/stock_map_templates.xml:0
+msgid "Open"
+msgstr "Aç"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__operation_type_id
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Operation Type"
+msgstr "Operasyon Türü"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__state__partially_available
+msgid "Partially Available"
+msgstr "Kısmi Uygunluk"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__partner_id
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Partner"
+msgstr "İş Ortağı"
+
+#. module: stock_enterprise
+#: model:ir.ui.menu,name:stock_enterprise.stock_dashboard_menuitem
+msgid "Performance"
+msgstr "Performans"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__product_id
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Product"
+msgstr "Ürün"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__categ_id
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Product Category"
+msgstr "Ürün Kategorisi"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__product_qty
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__reference
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_map_view
+msgid "Reference"
+msgstr "Referans"
+
+#. module: stock_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_map_view
+msgid "Scheduled Date"
+msgstr "Planlanan Tarih"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__scheduled_date
+msgid "Scheduled On"
+msgstr "Planlanmış"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__state
+msgid "Status"
+msgstr "Durum"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_res_company__stock_confirmation_type
+msgid "Stock Confirmation Type"
+msgstr "Stok Onay Türü"
+
+#. module: stock_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_enterprise_move_tree_view
+msgid "Stock Moves"
+msgstr "Stok Hareketleri"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__picking_id
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: stock_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_form_view
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_tree_view
+msgid "Transfer Performance"
+msgstr "Transfer Performansı"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_stock_report__picking_name
+msgid "Transfer Reference"
+msgstr "Transfer Referansı"
+
+#. module: stock_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_map_view
+msgid "Transfers"
+msgstr "Transferler"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__picking_type_code__incoming
+msgid "Vendors"
+msgstr "Tedarikçiler"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__state__confirmed
+msgid "Waiting"
+msgstr "Bekleyen"
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__stock_report__state__waiting
+msgid "Waiting Another Move"
+msgstr "Başka Bir Hareketi Bekliyor"
+
+#. module: stock_enterprise
+#: model:ir.actions.act_window,name:stock_enterprise.stock_report_action_performance
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_cohort_view
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_graph_view
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_pivot_view
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.stock_report_search_view
+msgid "Warehouse Analysis"
+msgstr "Depo Analizi"
+
+#. module: stock_enterprise
+#: model:ir.model,name:stock_enterprise.model_stock_report
+msgid "Warehouse Transfer Performance"
+msgstr "Depo Transfer Performansı"
+
+#. module: stock_enterprise
+#: model:ir.module.module,summary:base.module_stock_enterprise
+msgid "Warehouse analysis views (pivot, graph, cohort) and a transfer map view with shared partner popups"
+msgstr "Depo analiz görünümleri (pivot, grafik, kohort) ve paylaşılan iş ortağı açılır pencereleri içeren transfer harita görünümü"
+
+#. module: stock_enterprise
+#: model:ir.model.fields,field_description:stock_enterprise.field_res_config_settings__module_whatsapp_stock
+msgid "WhatsApp Confirmation"
+msgstr "WhatsApp Onayı"
+
+#. module: stock_enterprise
+#: model_terms:ir.ui.view,arch_db:stock_enterprise.res_config_settings_view_form
+msgid "WhatsApp confirmation works only when the separate WhatsApp Stock module is available."
+msgstr "WhatsApp onayı yalnızca ayrı WhatsApp Stok modülü mevcut olduğunda çalışır."
+
+#. module: stock_enterprise
+#: model:ir.model.fields.selection,name:stock_enterprise.selection__res_company__stock_confirmation_type__whatsapp
+msgid "Whatsapp"
+msgstr "Whatsapp"
