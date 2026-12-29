@@ -1,0 +1,529 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_consolidation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 09:00+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: complete_consolidation
+#: model:ir.module.module,description:base.module_complete_consolidation
+msgid ""
+"# Multi-Company Consolidation (Complete Clean-Room Edition)\n"
+"\n"
+"Interactive Owl 3 consolidated financial statements (**Balance Sheet**, **Profit and Loss**,\n"
+"**Trial Balance**, and **General Ledger**) built on Odoo 20 Community accounting primitives,\n"
+"featuring configurable **Horizontal Groups** (`By Company`, `Ledger`, and custom relational rules),\n"
+"SQL **Cumulative Translation Adjustment (CTA)** across closing, historical, and period-average\n"
+"exchange rates, cross-company account code merging preserving subsidiary-only accounts,\n"
+"12-decimal `consolidation_rate` audit drill-down, loop-free inter-company invoice-to-bill\n"
+"automation, XLSX/PDF exports, full dark theme, and responsive mobile layout.\n"
+"\n"
+"License: AGPL-3.0-only.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/consolidation/`:\n"
+"\n"
+"![Balance Sheet (Dark)](../../docs/assets/consolidation/01-balance-sheet-dark.png)\n"
+"\n"
+"![Balance Sheet (Mobile)](../../docs/assets/consolidation/01-balance-sheet.mobile.png)\n"
+"\n"
+"![Balance Sheet](../../docs/assets/consolidation/01-balance-sheet.png)\n"
+"\n"
+"![Profit And Loss](../../docs/assets/consolidation/02-profit-and-loss.png)\n"
+"\n"
+"![Trial Balance](../../docs/assets/consolidation/03-trial-balance.png)\n"
+"\n"
+"![Consolidation Options](../../docs/assets/consolidation/04-consolidation-options.png)\n"
+"\n"
+"![Accounting Dashboard](../../docs/assets/consolidation/05-accounting-dashboard.png)\n"
+""
+msgstr ""
+"# Çok Şirketli Konsolidasyon (Complete Clean-Room Sürümü)\n"
+"\n"
+"Odoo 20 Community muhasebe temelleri üzerine kurulmuş etkileşimli Owl 3 konsolide finansal tablolar\n"
+"(**Bilanço**, **Kâr ve Zarar**, **Mizan** ve **Defteri Kebir**); yapılandırılabilir **Yatay Gruplar**\n"
+"(`Firmaya Göre`, `Defter` ve özel ilişkisel kurallar), kapanış, tarihsel ve dönem ortalaması döviz kurları\n"
+"üzerinden SQL **Kümülatif Çeviri Düzeltmesi (CTA)**, yalnızca bağlı şirkete özgü hesapları koruyan\n"
+"şirketler arası hesap kodu birleştirme, 12 ondalıklı `consolidation_rate` denetim incelemesi,\n"
+"döngüsüz şirketler arası fatura-fatura eşleştirme otomasyonu, XLSX/PDF dışa aktarımı,\n"
+"tam koyu tema ve duyarlı mobil düzen içerir.\n"
+"\n"
+"Lisans: AGPL-3.0-only.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil) `docs/assets/consolidation/` altında yakalandı:\n"
+"\n"
+"![Bilanço (Koyu)](../../docs/assets/consolidation/01-balance-sheet-dark.png)\n"
+"\n"
+"![Bilanço (Mobil)](../../docs/assets/consolidation/01-balance-sheet.mobile.png)\n"
+"\n"
+"![Bilanço](../../docs/assets/consolidation/01-balance-sheet.png)\n"
+"\n"
+"![Kâr ve Zarar](../../docs/assets/consolidation/02-profit-and-loss.png)\n"
+"\n"
+"![Mizan](../../docs/assets/consolidation/03-trial-balance.png)\n"
+"\n"
+"![Konsolidasyon Seçenekleri](../../docs/assets/consolidation/04-consolidation-options.png)\n"
+"\n"
+"![Muhasebe Panosu](../../docs/assets/consolidation/05-accounting-dashboard.png)\n"
+""
+
+#. module: complete_consolidation
+#: model:ir.actions.report,print_report_name:complete_consolidation.action_report_consolidation_pdf
+msgid "(object.name or 'Statement').replace(' ', '_')"
+msgstr "(object.name or 'Tablo').replace(' ', '_')"
+
+#. module: complete_consolidation
+#: model:ir.model,name:complete_consolidation.model_account_report
+msgid "Accounting Report"
+msgstr "Muhasebe Raporu"
+
+#. module: complete_consolidation
+#: model:ir.model,name:complete_consolidation.model_account_report_line
+msgid "Accounting Report Line"
+msgstr "Muhasebe Raporu Satırı"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Accrual Basis"
+msgstr "Tahakkuk Esası"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "All Ledgers"
+msgstr "Tüm Defterler"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Apply"
+msgstr "Uygula"
+
+#. module: complete_consolidation
+#: model:ir.ui.menu,name:complete_consolidation.account_reports_audit_reports_menu
+msgid "Audit Reports"
+msgstr "Denetim Raporları"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+#: model_terms:ir.ui.view,arch_db:complete_consolidation.view_move_line_consolidation_audit_tree
+msgid "Balance"
+msgstr "Bakiye"
+
+#. module: complete_consolidation
+#: model:account.report,name:complete_consolidation.report_balance_sheet
+#: model:ir.actions.client,name:complete_consolidation.action_consolidation_balance_sheet
+#: model:ir.model.fields.selection,name:complete_consolidation.selection__account_report__consolidation_report_kind__balance_sheet
+#: model:ir.ui.menu,name:complete_consolidation.menu_consolidation_balance_sheet
+msgid "Balance Sheet"
+msgstr "Bilanço"
+
+#. module: complete_consolidation
+#: model:account.report.horizontal.group,name:complete_consolidation.horizontal_group_company
+msgid "By Company"
+msgstr "Firmaya Göre"
+
+#. module: complete_consolidation
+#: model:ir.model.fields,field_description:complete_consolidation.field_account_move_line__cta_value
+#: model_terms:ir.ui.view,arch_db:complete_consolidation.view_move_line_consolidation_audit_tree
+msgid "CTA"
+msgstr "CTA"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "CTA Translation"
+msgstr "CTA Çevirisi"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Closing Rate Only"
+msgstr "Yalnızca Kapanış Kuru"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Comparison"
+msgstr "Karşılaştırma"
+
+#. module: complete_consolidation
+#: model:ir.actions.report,name:complete_consolidation.action_report_consolidation_pdf
+msgid "Consolidated Financial Statement"
+msgstr "Konsolide Finansal Tablo"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+#: model_terms:ir.ui.view,arch_db:complete_consolidation.view_move_line_consolidation_audit_tree
+msgid "Consolidated Journal Items"
+msgstr "Konsolide Yevmiye Kalemleri"
+
+#. module: complete_consolidation
+#: model:ir.module.module,summary:base.module_complete_consolidation
+msgid "Consolidated financial statements, horizontal groups, CTA, and intercompany bills"
+msgstr "Konsolide finansal tablolar, yatay gruplar, CTA ve şirketler arası faturalar"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Consolidation"
+msgstr "Konsolidasyon"
+
+#. module: complete_consolidation
+#: model:account.report.horizontal.group,name:complete_consolidation.horizontal_group_ledger
+msgid "Consolidation Ledger"
+msgstr "Konsolidasyon Defteri"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Credit"
+msgstr "Alacak"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Cumulative Translation Adjustments"
+msgstr "Kümülatif Çeviri Düzeltmeleri"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Date"
+msgstr "Tarih"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Debit"
+msgstr "Borç"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Dismiss"
+msgstr "Yoksay"
+
+#. module: complete_consolidation
+#: model:ir.model.fields,field_description:complete_consolidation.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:complete_consolidation.field_account_report__display_name
+#: model:ir.model.fields,field_description:complete_consolidation.field_account_report_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Draft Entries"
+msgstr "Taslak Kayıtlar"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "End Balance"
+msgstr "Bitiş Bakiyesi"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Export PDF"
+msgstr "PDF Olarak Dışa Aktar"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Export XLSX"
+msgstr "XLSX Olarak Dışa Aktar"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Export options"
+msgstr "Dışa Aktarma Seçenekleri"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Filters"
+msgstr "Filtreler"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "From"
+msgstr "Başlangıç"
+
+#. module: complete_consolidation
+#: model:account.report,name:complete_consolidation.report_general_ledger
+#: model:ir.actions.client,name:complete_consolidation.action_consolidation_general_ledger
+#: model:ir.model.fields.selection,name:complete_consolidation.selection__account_report__consolidation_report_kind__general_ledger
+#: model:ir.ui.menu,name:complete_consolidation.menu_consolidation_general_ledger
+msgid "General Ledger"
+msgstr "Defteri Kebir"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Group:"
+msgstr "Grup:"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Hide lines at 0"
+msgstr "0'daki satırları gizle"
+
+#. module: complete_consolidation
+#: model:ir.ui.menu,name:complete_consolidation.menu_horizontal_groups
+msgid "Horizontal Groups"
+msgstr "Yatay Gruplar"
+
+#. module: complete_consolidation
+#: model:ir.model.fields,field_description:complete_consolidation.field_account_move_line__id
+#: model:ir.model.fields,field_description:complete_consolidation.field_account_report__id
+#: model:ir.model.fields,field_description:complete_consolidation.field_account_report_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Initial Balance"
+msgstr "Başlangıç Bakiyesi"
+
+#. module: complete_consolidation
+#: model_terms:ir.ui.view,arch_db:complete_consolidation.view_move_line_consolidation_audit_tree
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: complete_consolidation
+#: model:ir.model,name:complete_consolidation.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Journal Items"
+msgstr "Yevmiye Kalemleri"
+
+#. module: complete_consolidation
+#: model_terms:ir.ui.view,arch_db:complete_consolidation.view_move_line_consolidation_audit_tree
+msgid "Label"
+msgstr "Etiket"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Last Financial Year"
+msgstr "Geçen Mali Yıl"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Last Month"
+msgstr "Geçen Ay"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Loading financial statement..."
+msgstr "Finansal tablo yükleniyor..."
+
+#. module: complete_consolidation
+#: model:ir.module.module,shortdesc:base.module_complete_consolidation
+msgid "Multi-Company Consolidation"
+msgstr "Çok Şirketli Konsolidasyon"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Multi-currency CTA translation is active (historical rates for equity, period average rates for income/expenses, closing rate for assets/liabilities). Translation differences appear on the Cumulative Translation Adjustments line."
+msgstr "Çoklu para birimi CTA çevirisi etkin (özkaynaklar için tarihsel kurlar, gelir/giderler için dönem ortalaması kurlar, varlıklar/yükümlülükler için kapanış kuru). Çeviri farkları Kümülatif Çeviri Düzeltmeleri satırında görünür."
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "No Comparison"
+msgstr "Karşılaştırma Yok"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "None"
+msgstr "Hiçbiri"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Partner"
+msgstr "Cari"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Posted Entries"
+msgstr "Onaylanmış Kayıtlar"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Previous Period"
+msgstr "Önceki Dönem"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: complete_consolidation
+#: model:account.report,name:complete_consolidation.report_profit_and_loss
+#: model:ir.actions.client,name:complete_consolidation.action_consolidation_profit_and_loss
+#: model:ir.model.fields.selection,name:complete_consolidation.selection__account_report__consolidation_report_kind__profit_and_loss
+#: model:ir.ui.menu,name:complete_consolidation.menu_consolidation_profit_and_loss
+msgid "Profit and Loss"
+msgstr "Kâr ve Zarar"
+
+#. module: complete_consolidation
+#: model_terms:ir.ui.view,arch_db:complete_consolidation.view_move_line_consolidation_audit_tree
+msgid "Rate"
+msgstr "Kur"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Report:"
+msgstr "Rapor:"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Same Period Last Year"
+msgstr "Geçen Yılın Aynı Dönemi"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Split Horizontally"
+msgstr "Yatay Böl"
+
+#. module: complete_consolidation
+#: model:ir.model.fields,field_description:complete_consolidation.field_account_report__consolidation_report_kind
+msgid "Statement Kind"
+msgstr "Tablo Türü"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "This Financial Year"
+msgstr "Bu Mali Yıl"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "This Month"
+msgstr "Bu Ay"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "This Quarter"
+msgstr "Bu Çeyrek"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Today"
+msgstr "Bugün"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Total"
+msgstr "Toplam"
+
+#. module: complete_consolidation
+#: model_terms:ir.ui.view,arch_db:complete_consolidation.view_move_line_consolidation_audit_tree
+msgid "Total Balance"
+msgstr "Toplam Bakiye"
+
+#. module: complete_consolidation
+#: model_terms:ir.ui.view,arch_db:complete_consolidation.view_move_line_consolidation_audit_tree
+msgid "Total CTA"
+msgstr "Toplam CTA"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Total General Ledger"
+msgstr "Toplam Defteri Kebir"
+
+#. module: complete_consolidation
+#: model:account.report,name:complete_consolidation.report_trial_balance
+#: model:ir.actions.client,name:complete_consolidation.action_consolidation_trial_balance
+#: model:ir.model.fields.selection,name:complete_consolidation.selection__account_report__consolidation_report_kind__trial_balance
+#: model:ir.ui.menu,name:complete_consolidation.menu_consolidation_trial_balance
+msgid "Trial Balance"
+msgstr "Mizan"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "Undefined"
+msgstr "Tanımsız"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "Unfold All"
+msgstr "Tümünü Aç"
+
+#. module: complete_consolidation
+#. odoo-javascript
+#: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+msgid "View Journal Items"
+msgstr "Yevmiye Kalemlerini Görüntüle"
+
+#. module: complete_consolidation
+#. odoo-python
+#: code:addons/complete_consolidation/models/consolidation_report.py:0
+msgid "With Draft Entries"
+msgstr "Taslak Kayıtlı"
