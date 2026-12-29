@@ -446,16 +446,31 @@ class SignRequest(models.Model):
         min_order = min(pending.mapped("mail_sent_order") or [1])
         return pending.filtered(lambda i: i.mail_sent_order == min_order)
 
-    def send_signature_accesses(self, user_id=None):
+    def send_signature_accesses(self, user_id=None, force_send=True):
         """Dispatch invitation emails to the lowest unsigned ``mail_sent_order`` batch (R4)."""
         for rec in self:
             if rec.state not in ("sent", "scheduled"):
                 continue
             batch = rec._get_next_pending_batch()
             if batch:
-                batch.send_signature_accesses(user_id=user_id)
+                batch.send_signature_accesses(user_id=user_id, force_send=force_send)
                 rec.sudo().write({"last_reminder": fields.Date.context_today(rec)})
         return True
+
+    @api.model
+    def _get_mail_scheduler_cron(self):
+        """Return the mail queue manager cron when installed and still present (R16)."""
+        cron = self.env.ref("mail.ir_cron_mail_scheduler_action", raise_if_not_found=False)
+        if cron and cron.exists():
+            return cron.sudo()
+        return False
+
+    def _trigger_mail_scheduler(self):
+        """Wake the mail queue manager for queued outgoing mails; silent when absent (R16)."""
+        cron = self._get_mail_scheduler_cron()
+        if cron:
+            cron._trigger()
+        return bool(cron)
 
     def action_send(self):
         """Action triggered by list/form Reminder buttons."""
@@ -616,8 +631,11 @@ class SignRequest(models.Model):
             if rec.state == "signed":
                 continue
             if any(ri.state != "completed" for ri in rec.request_item_ids):
-                # Trigger next sequential signing batch if applicable
-                rec.send_signature_accesses()
+                # Trigger next sequential signing batch if applicable. The new
+                # batch invitations are queued (no SMTP wait) and the mail queue
+                # manager is woken up when it exists in the database (R16).
+                rec.send_signature_accesses(force_send=False)
+                rec._trigger_mail_scheduler()
                 continue
             rec.write(
                 {
@@ -897,8 +915,9 @@ class SignRequest(models.Model):
             },
         )
         all_att_ids = (self.completed_document_attachment_ids | self.attachment_ids).ids
+        mails = self.env["mail.mail"].sudo()
         for partner in recipients:
-            self.env["mail.mail"].sudo().create(
+            mails |= self.env["mail.mail"].sudo().create(
                 {
                     "subject": _("Document Signed - %s", self.reference),
                     "email_to": partner.email,
@@ -906,7 +925,11 @@ class SignRequest(models.Model):
                     "attachment_ids": [(6, 0, all_att_ids)],
                     "auto_delete": True,
                 }
-            ).send()
+            )
+        # Completion emails are queued (no inline SMTP wait) and the mail queue
+        # manager is triggered once after all completed-document messages (R16).
+        self._trigger_mail_scheduler()
+        return mails
 
     @api.model
     def _cron_reminder(self):
@@ -1076,8 +1099,9 @@ class SignRequestItem(models.Model):
         expected = self._generate_expiry_signature(self.sign_request_id.id, ts_int)
         return hmac.compare_digest(expected, str(exp_sig))
 
-    def send_signature_accesses(self, user_id=None):
+    def send_signature_accesses(self, user_id=None, force_send=True):
         """Send signed HMAC invitation links to each pending signer (R9)."""
+        mails = self.env["mail.mail"].sudo()
         base_url = self.env["ir.config_parameter"].sudo().get_str("web.base.url", "")
         use_terms = (
             self.env["ir.config_parameter"].sudo().get_str("sign.use_sign_terms", "") == "True"
@@ -1125,7 +1149,7 @@ class SignRequestItem(models.Model):
                     "signature_html": sender.signature or "",
                 },
             )
-            self.env["mail.mail"].sudo().create(
+            mails |= self.env["mail.mail"].sudo().create(
                 {
                     "subject": rec.sign_request_id.subject
                     or _("Signature Request - %s", rec.sign_request_id.reference),
@@ -1134,8 +1158,10 @@ class SignRequestItem(models.Model):
                     "attachment_ids": [(6, 0, rec.sign_request_id.attachment_ids.ids)],
                     "auto_delete": True,
                 }
-            ).send()
+            )
             rec.write({"is_mail_sent": True})
+        if mails and force_send:
+            mails.send()
         return True
 
     def action_resend(self):

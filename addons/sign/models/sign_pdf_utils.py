@@ -137,6 +137,9 @@ def lock_pdf_acroform(pdf_bytes: bytes) -> bytes:
     try:
         writer = PdfFileWriter()
         writer.clone_document_from_reader(reader)
+        # Keep the source AcroForm dictionary (form-level flags such as displaying
+        # filled values without an appearance stream) on the output document.
+        _copy_root_acroform(reader, writer)
         for page in writer.pages:
             annots = page.get("/Annots")
             if not annots:
@@ -152,6 +155,30 @@ def lock_pdf_acroform(pdf_bytes: bytes) -> bytes:
     except Exception:
         _logger.debug("AcroForm lock fallback: preserving original PDF bytes.", exc_info=True)
         return pdf_bytes
+
+
+def _copy_root_acroform(reader, writer) -> None:
+    """Clone the source AcroForm form dictionary onto the output document when present."""
+    try:
+        root = reader.trailer.get("/Root")
+        root = root.get_object() if root is not None and hasattr(root, "get_object") else root
+        if not root or "/AcroForm" not in root:
+            return
+        acroform = root["/AcroForm"]
+        acroform = acroform.get_object() if hasattr(acroform, "get_object") else acroform
+        if acroform is None:
+            return
+        # Newer pypdf versions write objects from another document by cloning them;
+        # clone explicitly when the library exposes a clone helper.
+        clone = getattr(acroform, "clone", None)
+        if callable(clone):
+            try:
+                acroform = clone(writer)
+            except Exception:
+                pass
+        writer._root_object["/AcroForm"] = acroform
+    except Exception:
+        _logger.debug("AcroForm root copy skipped.", exc_info=True)
 
 
 def _page_geometry(page) -> tuple[float, float, float, float, int]:
