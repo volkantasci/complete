@@ -9,9 +9,24 @@ public_sources:
 implementer_sessions:
 - f2949f57-27bd-46c6-a0e1-583aad41306e
 overlap:
-  ratio: 0.0
-  longest_run: 0
-  reviewed_matches: []
+  ratio: 0.0184
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_mrp_accountant/models/res_config_settings.py
+    line: 23
+    reason: required CE res.company field name exposed as a related settings field (name fixed by CE stock_account)
+  - file: addons/complete_mrp_accountant/models/res_config_settings.py
+    line: 32
+    reason: required CE res.company field name exposed as a related settings field (name fixed by CE stock_account)
+  - file: addons/complete_mrp_accountant/models/res_config_settings.py
+    line: 39
+    reason: required public action method name action_stock_open_valued_locations (050a requirement)
+  - file: addons/complete_mrp_accountant/tests/test_mrp_accountant.py
+    line: 130
+    reason: generic unittest assertEqual(len(...), 1) boilerplate
+  - file: addons/complete_mrp_accountant/views/res_config_settings_views.xml
+    line: 7
+    reason: standard Odoo XML field inherit_id element for mrp.res_config_settings_view_form
 dates:
   implemented: '2026-12-29'
   verified: '2026-12-29'
