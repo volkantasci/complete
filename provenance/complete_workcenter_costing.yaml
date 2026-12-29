@@ -1,0 +1,32 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_workcenter_costing
+track: original
+design_doc: docs/modules/operations/workcenter_costing.md
+public_sources:
+- 'Owner R2 requirement: workcenter cost components, Workcenter Cost Analysis report and live workcenter cost (original Complete feature; not EE parity)'
+- 'Odoo 20 Community public source: mrp.workcenter, mrp.workorder, mrp.workcenter.productivity, mrp_account cost hooks and mrp_account_enterprise mrp.report duration/cost semantics'
+implementer_sessions:
+- 142c5a30-09ff-4bcf-9859-bda126d5050a
+overlap:
+  ratio: 0.0067
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_workcenter_costing/models/workcenter_cost_component.py
+    line: 7
+    reason: standard Odoo cost-type selection label tuple (Energy/Depreciation/Tooling/Maintenance)
+  - file: addons/complete_workcenter_costing/tests/test_workcenter_costing.py
+    line: 7
+    reason: standard Odoo test import boilerplate
+  - file: addons/complete_workcenter_costing/tests/test_workcenter_costing.py
+    line: 274
+    reason: shared workcenter/loss/date test-data dictionary
+  - file: addons/complete_workcenter_costing/tests/test_workcenter_costing.py
+    line: 307
+    reason: shared workcenter/loss/date test-data dictionary
+dates:
+  implemented: '2026-12-29'
+  verified: '2026-12-29'
+approvals:
+- 'owner: R2 program and 049 original workcenter costing scope approved (2026-12-29)'
+- 'supervisor: overlap provenance_check on EE 20261223/CE 20261223 = 4/595 lines, ratio 0.0067, longest_run 1 (PASS); complete_workcenter_costing 18 tests incl. 1 Chrome, mrp_account_enterprise 9, web 6 = 23 tests passed; make gate 765 passed (2026-12-29)'

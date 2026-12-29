@@ -1,0 +1,53 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Work center form: cost structure and live cost values in Costing Information -->
+    <record model='ir.ui.view' id='view_mrp_workcenter_form_workcenter_costing'>
+        <field name='name'>mrp.workcenter.form.workcenter.costing</field>
+        <field name='model'>mrp.workcenter</field>
+        <field name='inherit_id' ref='mrp.mrp_workcenter_view'/>
+        <field name='arch' type='xml'>
+            <xpath position='inside' expr="//group[@name='costing']">
+                <field name='monthly_planned_hours'/>
+                <field name='component_costs_hour'/>
+                <field name='effective_hourly_cost'/>
+                <field name='has_cost_components' invisible='1'/>
+                <field name='manual_costs_hour' invisible='not has_cost_components'/>
+                <label for='live_cost'/>
+                <div id='workcenter_live_cost' class='d-flex d-md-block justify-content-between align-items-baseline gap-1'>
+                    <field name='live_cost' class='oe_inline' widget='monetary'/>
+                    <span>(<field name='live_hours' class='oe_inline'/> h, <field name='open_workorder_count' class='oe_inline'/> open work orders)</span>
+                </div>
+            </xpath>
+            <xpath position='inside' expr="//notebook">
+                <page string='Cost Components' name='cost_components'>
+                    <field name='cost_component_ids' context="{'default_workcenter_id': id}">
+                        <list editable='bottom'>
+                            <field name='sequence' widget='handle'/>
+                            <field name='name'/>
+                            <field name='cost_type'/>
+                            <field name='cost_basis'/>
+                            <field name='amount'/>
+                            <field name='hourly_cost' readonly='1'/>
+                            <field name='currency_id' column_invisible='1'/>
+                            <field name='active' invisible='1'/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <!-- Work center list: optional live cost columns -->
+    <record model='ir.ui.view' id='view_mrp_workcenter_list_workcenter_costing'>
+        <field name='name'>mrp.workcenter.list.workcenter.costing</field>
+        <field name='model'>mrp.workcenter</field>
+        <field name='inherit_id' ref='mrp.mrp_workcenter_tree_view'/>
+        <field name='arch' type='xml'>
+            <xpath position='after' expr="//field[@name='costs_hour']">
+                <field name='effective_hourly_cost' optional='hide'/>
+                <field name='live_hours' optional='hide'/>
+                <field name='live_cost' optional='hide'/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

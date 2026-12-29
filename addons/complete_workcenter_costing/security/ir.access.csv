@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_complete_workcenter_cost_component_manager,cost component manager,complete.workcenter.cost.component,mrp.group_mrp_manager,crud,
+access_complete_workcenter_cost_component_user,cost component user,complete.workcenter.cost.component,mrp.group_mrp_user,r,
+access_complete_workcenter_cost_report_manager,workcenter cost analysis manager,complete.workcenter.cost.report,mrp.group_mrp_manager,r,
+rule_complete_workcenter_cost_component_company,Cost Component Multi-Company,complete.workcenter.cost.component,,crud,"[('workcenter_id.company_id', 'in', company_ids)]"
+rule_complete_workcenter_cost_report_company,Workcenter Cost Report Multi-Company,complete.workcenter.cost.report,,r,"[('company_id', 'in', company_ids)]"
