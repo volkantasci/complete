@@ -51,15 +51,19 @@ class ProductTemplate(models.Model):
         Empty recordsets (no database identifiers) return immediately instead of
         searching the sale order lines.
         """
-        templates = self.filtered("id")._origin
-        if not templates:
+        templates = self._origin
+        if not templates or not templates.ids:
             return self.env["sale.order.line"]
-        return self.env["sale.order.line"].sudo().search(
-            [
-                ("product_tmpl_id", "in", templates.ids),
-                ("order_id.state", "=", "sale"),
-                ("display_type", "=", False),
-            ]
+        return (
+            self.env["sale.order.line"]
+            .sudo()
+            .search(
+                [
+                    ("product_template_id", "in", templates.ids),
+                    ("order_id.state", "=", "sale"),
+                    ("display_type", "=", False),
+                ]
+            )
         )
 
     def write(self, vals):

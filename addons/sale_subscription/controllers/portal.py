@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import fields, http
 from odoo.addons.account_payment.controllers.portal import PortalAccount
-from odoo.addons.portal.controllers.portal import CustomerPortal
 from odoo.addons.portal.controllers.portal import pager as portal_pager
+from odoo.addons.sale.controllers.portal import CustomerPortal
 from odoo.exceptions import AccessError, MissingError
 from odoo.http import request
 

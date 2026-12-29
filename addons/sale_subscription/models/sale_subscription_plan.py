@@ -32,18 +32,22 @@ def _plan_pricing_rule_predicate(item):
 def _plan_pricing_rule_sql(table):
     template_column = table.product_tmpl_id
     return SQL(
-        "(%s IS NULL OR EXISTS ("
+        "%s IS NOT NULL AND EXISTS ("
         "SELECT 1 FROM product_template pt "
-        "WHERE pt.id = %s AND pt.active IS TRUE))",
+        "WHERE pt.id = %s AND pt.active IS TRUE)",
         template_column,
         template_column,
     )
 
 
 def _get_plan_pricing_rule_domain(model):
-    return Domain("plan_id", "!=", False) & Domain.custom(
-        to_sql=_plan_pricing_rule_sql,
-        predicate=_plan_pricing_rule_predicate,
+    return Domain("plan_id", "!=", False) & (
+        Domain("product_tmpl_id", "=", False)
+        | Domain("product_tmpl_id", "!=", False)
+        & Domain.custom(
+            to_sql=_plan_pricing_rule_sql,
+            predicate=_plan_pricing_rule_predicate,
+        )
     )
 
 
@@ -57,6 +61,9 @@ class PlanPricingRuleOne2many(fields.One2many):
             ("product_tmpl_id", "=", False),
             ("product_tmpl_id.active", "=", True),
         ]
+
+    def get_comodel_domain(self, model):
+        return _get_plan_pricing_rule_domain(model)
 
 
 class SaleSubscriptionPlan(models.Model):

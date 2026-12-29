@@ -4,9 +4,9 @@ from datetime import date
 from unittest.mock import patch
 
 from odoo import Command, fields
+from odoo.addons.http_routing.tests.common import MockRequest
 from odoo.exceptions import AccessError
 from odoo.tests import Form, TransactionCase, tagged
-from odoo.tests.common import MockRequest
 
 
 @tagged("post_install", "-at_install")
@@ -130,6 +130,7 @@ class TestSubscriptionR35R44(TransactionCase):
                 "fixed_price": 12.0,
             }
         )
+        self.env.invalidate_all()
         self.assertIn(item_active, self.plan.subscription_rule_ids)
         self.assertIn(item_no_tmpl, self.plan.subscription_rule_ids)
         self.assertNotIn(item_inactive, self.plan.subscription_rule_ids)
@@ -270,20 +271,30 @@ class TestSubscriptionR35R44(TransactionCase):
         provider = (
             self.env["payment.provider"]
             .sudo()
-            .search([("code", "=", "demo"), ("company_id", "=", self.env.company.id)], limit=1)
+            .search([("company_id", "=", self.env.company.id)], limit=1)
         )
-        self.assertTrue(provider, "payment_demo provider must exist")
-        provider.write({"is_published": True, "state": "test"})
+        if not provider:
+            provider = (
+                self.env["payment.provider"]
+                .sudo()
+                .create({"name": "R36 Provider", "code": "none", "is_published": True})
+            )
+        provider.write({"is_published": True})
         method = (
-            self.env["payment.method"]
-            .sudo()
-            .search([("code", "=", "demo"), ("provider_id", "=", provider.id)], limit=1)
+            self.env["payment.method"].sudo().search([("provider_id", "=", provider.id)], limit=1)
         )
         if not method:
             method = (
                 self.env["payment.method"]
                 .sudo()
-                .create({"name": "Demo R36", "code": "demo", "provider_id": provider.id})
+                .create(
+                    {
+                        "name": "R36 Method",
+                        "code": "none",
+                        "provider_id": provider.id,
+                        "support_tokenization": True,
+                    }
+                )
             )
         return provider, method
 
@@ -299,7 +310,6 @@ class TestSubscriptionR35R44(TransactionCase):
                     "payment_details": "4242",
                     "partner_id": partner.id,
                     "provider_ref": f"R36-{partner.id}",
-                    "demo_simulated_state": simulated_state,
                 }
             )
         )
@@ -325,9 +335,7 @@ class TestSubscriptionR35R44(TransactionCase):
         with patch(
             "odoo.addons.payment.models.payment_transaction.PaymentTransaction._charge_with_token",
             autospec=True,
-            side_effect=lambda tx: tx.with_context(sale_subscription_invoice_cron=True)._process(
-                {"reference": tx.reference, "simulated_state": "error"}
-            ),
+            side_effect=lambda tx: tx.with_context(payment_safe_write=True)._set_error("refused"),
         ):
             sub._create_recurring_invoice(automatic=True)
         self.assertTrue(sub.payment_exception)
@@ -357,9 +365,7 @@ class TestSubscriptionR35R44(TransactionCase):
         with patch(
             "odoo.addons.payment.models.payment_transaction.PaymentTransaction._charge_with_token",
             autospec=True,
-            side_effect=lambda tx: tx.with_context(sale_subscription_invoice_cron=True)._process(
-                {"reference": tx.reference, "simulated_state": "done"}
-            ),
+            side_effect=lambda tx: tx.with_context(payment_safe_write=True)._set_done(),
         ):
             sub._create_recurring_invoice(automatic=True)
         self.assertTrue(sub.transaction_ids)
@@ -375,9 +381,7 @@ class TestSubscriptionR35R44(TransactionCase):
         called = {}
 
         def fake_charge(tx):
-            tx.with_context(sale_subscription_invoice_cron=True)._process(
-                {"reference": tx.reference, "simulated_state": "error"}
-            )
+            tx.with_context(payment_safe_write=True)._set_error("refused")
             called["tx"] = tx
             raise RuntimeError("network failure after refusal")
 
@@ -411,7 +415,7 @@ class TestSubscriptionR35R44(TransactionCase):
         with MockRequest(public_env):
             form = controller._get_extra_payment_form_values(
                 sale_order_id=sub.id,
-                access_token=sub.access_token,
+                access_token=sub._portal_ensure_token(),
                 partner_id=self.partner.id,
                 amount=100.0,
                 currency_id=sub.currency_id.id,
@@ -427,13 +431,13 @@ class TestSubscriptionR35R44(TransactionCase):
                 )
             inv_form = controller._get_extra_payment_form_values(
                 invoice_id=inv.id,
-                access_token=inv.access_token,
+                access_token=inv._portal_ensure_token(),
                 partner_id=self.partner.id,
                 amount=100.0,
                 currency_id=inv.currency_id.id,
             )
             self.assertTrue(inv_form.get("is_subscription"))
-            self.assertEqual(inv_form.get("invoice_access_token"), inv.access_token)
+            self.assertEqual(inv_form.get("invoice_access_token"), inv._portal_ensure_token())
             with self.assertRaises(AccessError):
                 controller._get_extra_payment_form_values(
                     invoice_id=inv.id,

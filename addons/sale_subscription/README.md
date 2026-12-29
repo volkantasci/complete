@@ -43,6 +43,56 @@ crons, MRR/ARR logs, MRR Breakdown / Timeline / Retention Cohort reporting, and
   reason whatever its previous state, replacing the baseline churned/end-of-contract
   distinction.
 
+## Billing dates, plan rules, reporting, portal and demo (048 R35–R44)
+
+- **R35 — Future next-invoice date.** `_get_future_next_invoice_date` adds one billing
+  period, minus one day, and for plans aligned to the period start snaps month plans
+  to the first of the month and year plans to 1 January (so the result is the last day
+  of the current month or 31 December). The result never passes the subscription end
+  date, and the stored next invoice date is untouched.
+- **R36 — Recurring invoice cron.** Invoiceable recurring lines are fetched once and
+  grouped by order with `grouped()`; a subscription without invoiceable lines follows
+  the free-contract date update path rather than a dictionary default. After automatic
+  payment handling, the contract-in-exception flag is cleared when a batch
+  subscription has a pending transaction or when the automatic payment produced at
+  least one invoice and none is still draft. Subscriptions with a saved payment token
+  create an online token transaction for their recurring invoice; no partner-country
+  guard or unlink is applied.
+- **R37 — Refused-then-raised payment flow.** While the recurring invoice cron runs,
+  the invoice-cron context flag makes `payment.transaction` skip its own post-processing
+  (`_try_post_process` and `_post_process`), so a refused transaction leaves the
+  pending-transaction flag set. The payment handler catches the error, rolls back the
+  cron progress cursor, keeps the draft invoice (unlinking only when no transaction was
+  created), and sends a payment-failure mail to the responsible user with the
+  reference-based subject. The R36.2 pending-transaction condition then clears the
+  exception flag; on the next run a stale draft invoice is cancelled before a fresh
+  one is created.
+- **R38 — Plan pricing-rule domain.** The `subscription_rule_ids` list keeps plan rules
+  whose product template is active or unset; server-side it uses a custom SQL `EXISTS`
+  subquery on `product_template` (no ORM join onto the related active field), and the
+  client fields description returns the plain equivalent domain.
+- **R39 — Subscription report conversion rate.** Recurring amounts are multiplied by
+  `consolidation_rate / order currency rate` outside the aggregates, and the report
+  groups by `consolidation_rate` whenever that expression is not the constant 1.
+- **R40 — Portal payment form document token.** Rendering the subscription payment
+  form checks the subscription order/invoice with `_document_check_access` and its own
+  document access token; the payment-token fallback (partner/amount/currency token plus
+  sudo load) is removed for subscription orders and invoices. Extra subscription form
+  values (renewed state, `is_subscription`, invoice access token) remain unchanged.
+- **R41 — Kanban state read-only.** The kanban `subscription_state` grouping field is
+  declared `readonly="1"`; no editable state badge is rendered on the cards.
+- **R42 — Recurring flag guard.** Toggling `recurring_invoice` on an unsaved product
+  template does not query confirmed order lines; the onchange on a saved template with
+  confirmed lines reverts the flag and returns a warning.
+- **R43 — Unpost reset.** Covered by the merged `account.move.button_draft` /
+  `_undo_subscription_post_effect` implementation (R29.2): unposting a posted
+  subscription invoice resets the next invoice date to the period start, idempotently
+  across post/unpost cycles.
+- **R44 — Demo data.** Demo subscriptions are confirmed through the shared
+  `sale.order._action_confirm_demo` helper (resetting and re-confirming on reinstall)
+  and the recurring demo pricing items are plan-bound pricelist items with an empty
+  pricelist.
+
 ## Screenshots
 
 Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/sale_subscription/`:
