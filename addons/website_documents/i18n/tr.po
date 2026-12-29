@@ -1,0 +1,81 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_documents
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:31+0000\n"
+"PO-Revision-Date: 2026-12-29 15:49+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: website_documents
+#: model:ir.module.module,summary:base.module_website_documents
+msgid ""
+"Associate documents with websites so shared links use the chosen website "
+"domain"
+msgstr "Paylaşılan bağlantılar seçilen web sitesi alan adını kullanabilsin diye belgeleri web siteleriyle ilişkilendirin"
+
+#. module: website_documents
+#. odoo-python
+#: code:addons/website_documents/models/documents_website.py:0
+msgid ""
+"Cannot link documents to a website outside the document's company or your "
+"active companies: %s."
+msgstr "Belgeyi belgenin firması veya etkin firmalarınız dışındaki bir web sitesiyle ilişkilendiremezsiniz: %s."
+
+#. module: website_documents
+#: model:ir.model.fields,field_description:website_documents.field_documents_document__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_documents
+#: model:ir.model,name:website_documents.model_documents_document
+msgid "Document"
+msgstr "Belge"
+
+#. module: website_documents
+#. odoo-javascript
+#: code:addons/website_documents/static/src/xml/documents_website.xml:0
+msgid "Document website"
+msgstr "Belge web sitesi"
+
+#. module: website_documents
+#: model:ir.module.module,shortdesc:base.module_website_documents
+msgid "Documents Website"
+msgstr "Belgeler Web Sitesi"
+
+#. module: website_documents
+#: model:ir.module.module,description:base.module_website_documents
+msgid ""
+"Extends Documents with a company-scoped Website field used to derive share "
+"URLs, optional inline editing in the multi-website list view, and top-window"
+" navigation escaping for portal document routes inside the Website editor "
+"preview."
+msgstr "Belgeleri, paylaşım URL'lerini türetmek için kullanılan firmaya bağlı bir Websitesi alanıyla genişletir; çoklu web sitesi liste görünümünde isteğe bağlı satır içi düzenleme ve Website düzenleyici önizlemesi içindeki portal belge yolları için üst pencere gezinmesinden kaçış ekler."
+
+#. module: website_documents
+#: model:ir.model.fields,field_description:website_documents.field_documents_document__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_documents
+#. odoo-javascript
+#: code:addons/website_documents/static/src/js/documents_website.js:0
+msgid "Unable to update document website."
+msgstr "Belge web sitesi güncellenemedi."
+
+#. module: website_documents
+#. odoo-javascript
+#: code:addons/website_documents/static/src/xml/documents_website.xml:0
+#: model:ir.model.fields,field_description:website_documents.field_documents_document__website_id
+msgid "Website"
+msgstr "Websitesi"

@@ -1,0 +1,179 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* quality_repair
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 15:49+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: quality_repair
+#: model:ir.module.module,description:base.module_quality_repair
+msgid ""
+"# Repair features for Quality Control (`quality_repair`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Repair** (`repair`) and **Quality Control** (`quality_control`).\n"
+"\n"
+"- **Dependencies:** `repair`, `quality_control`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Generates operation and product quality checks on Repair Order confirmation and direct confirmed creation, rejects unsupported `move_line` triggers on `repair_operation`, refreshes product-specific checks when the repaired product changes, keeps `lot_ids` synchronized with the repair lot, and clears pending checks on cancellation.\n"
+"- Redirects `product_location_dest_id` to the configured failure location on failed checks and blocks standard users on `action_repair_done()` until checks are completed while allowing Quality Managers to bypass.\n"
+"- Highlights **Quality Checks** alongside a downgraded **End Repair** action and adds **Quality Alerts** and **Quality Checks** smart buttons across desktop and responsive mobile layouts.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Repair Order form with Quality Checks header button and smart buttons (desktop light)](../../docs/assets/quality_repair/17-repair-order-quality-smart-buttons.png)\n"
+"\n"
+"![Repair Order form responsive single-column layout (mobile 390x844)](../../docs/assets/quality_repair/25-repair-order-quality-smart-buttons.mobile.png)\n"
+msgstr ""
+"# Onarım için Kalite Kontrol özellikleri (`quality_repair`)\n"
+"\n"
+"**Onarım** (`repair`) ile **Kalite Kontrol** (`quality_control`) modüllerini bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `repair`, `quality_control`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Onarım Siparişi onayında ve doğrudan onaylı oluşturmada operasyon ve ürün kalite kontrolleri üretir, `repair_operation` üzerindeki desteklenmeyen `move_line` tetikleyicilerini reddeder, onarılan ürün değiştiğinde ürüne özgü kontrolleri yeniler, `lot_ids` değerini onarım lotuyla eşitler ve iptalde bekleyen kontrolleri temizler.\n"
+"- Başarısız kontrollerde `product_location_dest_id` değerini yapılandırılmış hata konumuna yönlendirir ve kontroller tamamlanana kadar standart kullanıcıları `action_repair_done()` üzerinde engellerken Kalite Yöneticilerinin atlamasına izin verir.\n"
+"- Düşürülmüş bir **Onarımı Bitir** eyleminin yanında **Kalite Kontrolleri**ni vurgular ve masaüstü ile duyarlı mobil düzenlerde **Kalite Uyarıları** ve **Kalite Kontrolleri** akıllı düğmelerini ekler.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Kalite Kontrolleri başlık düğmesi ve akıllı düğmelerle Onarım Siparişi formu (masaüstü açık)](../../docs/assets/quality_repair/17-repair-order-quality-smart-buttons.png)\n"
+"\n"
+"![Duyarlı tek sütun düzeninde Onarım Siparişi formu (mobil 390x844)](../../docs/assets/quality_repair/25-repair-order-quality-smart-buttons.mobile.png)\n"
+""
+
+#. module: quality_repair
+#: model_terms:ir.ui.view,arch_db:quality_repair.view_repair_order_form_inherit_quality
+msgid "<span class=\"o_stat_text o_repair_qc_lbl\">Quality Checks</span>"
+msgstr "<span class=\"o_stat_text o_repair_qc_lbl\">Kalite Kontrolleri</span>"
+
+#. module: quality_repair
+#: model:ir.model.fields,field_description:quality_repair.field_quality_alert__display_name
+#: model:ir.model.fields,field_description:quality_repair.field_quality_check__display_name
+#: model:ir.model.fields,field_description:quality_repair.field_quality_point__display_name
+#: model:ir.model.fields,field_description:quality_repair.field_repair_order__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: quality_repair
+#: model:ir.model.fields,field_description:quality_repair.field_repair_order__quality_check_fail
+msgid "Failed Quality Checks"
+msgstr "Başarısız Kalite Kontrolleri"
+
+#. module: quality_repair
+#. odoo-python
+#: code:addons/quality_repair/models/repair_order.py:0
+msgid ""
+"Finish all pending quality inspections before completing repair order %s."
+msgstr "Onarım siparişi %s tamamlanmadan önce bekleyen tüm kalite denetimlerini bitirin."
+
+#. module: quality_repair
+#: model:ir.model.fields,field_description:quality_repair.field_quality_alert__id
+#: model:ir.model.fields,field_description:quality_repair.field_quality_check__id
+#: model:ir.model.fields,field_description:quality_repair.field_quality_point__id
+#: model:ir.model.fields,field_description:quality_repair.field_repair_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: quality_repair
+#: model:ir.model.fields,field_description:quality_repair.field_repair_order__quality_check_todo
+msgid "Pending Quality Checks"
+msgstr "Bekleyen Kalite Kontrolleri"
+
+#. module: quality_repair
+#. odoo-python
+#: code:addons/quality_repair/models/quality_models.py:0
+msgid "Product '%(prod)s' does not match the item repaired by '%(order)s'."
+msgstr "'%(prod)s' ürünü, '%(order)s' tarafından onarılan kalemle eşleşmiyor."
+
+#. module: quality_repair
+#. odoo-python
+#: code:addons/quality_repair/models/repair_order.py:0
+#: model_terms:ir.ui.view,arch_db:quality_repair.view_repair_order_form_inherit_quality
+msgid "Quality Alert"
+msgstr "Kalite Uyarısı"
+
+#. module: quality_repair
+#: model:ir.model.fields,field_description:quality_repair.field_repair_order__quality_alert_count
+msgid "Quality Alert Count"
+msgstr "Kalite Uyarısı Sayısı"
+
+#. module: quality_repair
+#. odoo-python
+#: code:addons/quality_repair/models/repair_order.py:0
+#: model:ir.model.fields,field_description:quality_repair.field_repair_order__quality_alert_ids
+#: model_terms:ir.ui.view,arch_db:quality_repair.view_repair_order_form_inherit_quality
+msgid "Quality Alerts"
+msgstr "Kalite Uyarıları"
+
+#. module: quality_repair
+#: model:ir.actions.server,name:quality_repair.action_create_quality_check_on_demand
+msgid "Quality Check"
+msgstr "Kalite Kontrolü"
+
+#. module: quality_repair
+#. odoo-python
+#: code:addons/quality_repair/models/repair_order.py:0
+#: model:ir.model.fields,field_description:quality_repair.field_repair_order__quality_check_ids
+#: model_terms:ir.ui.view,arch_db:quality_repair.view_repair_order_form_inherit_quality
+msgid "Quality Checks"
+msgstr "Kalite Kontrolleri"
+
+#. module: quality_repair
+#: model:ir.model,name:quality_repair.model_quality_point
+msgid "Quality Inspection Control Point"
+msgstr "Kalite Denetim Kontrol Noktası"
+
+#. module: quality_repair
+#: model:ir.model,name:quality_repair.model_quality_check
+msgid "Quality Inspection Record"
+msgstr "Kalite Denetim Kaydı"
+
+#. module: quality_repair
+#: model:ir.model,name:quality_repair.model_quality_alert
+msgid "Quality Issue Alert"
+msgstr "Kalite Sorunu Uyarısı"
+
+#. module: quality_repair
+#: model:ir.module.module,summary:base.module_quality_repair
+msgid ""
+"Quality control points, inspection checks, alerts, and gates for Repairs"
+msgstr "Onarımlar için kalite kontrol noktaları, denetim kontrolleri, uyarılar ve geçitler"
+
+#. module: quality_repair
+#. odoo-python
+#: code:addons/quality_repair/models/quality_models.py:0
+msgid ""
+"Quantity-level inspection granularity cannot be assigned to Repair operation"
+" types."
+msgstr "Miktar düzeyinde denetim ayrıntısı Onarım operasyon türlerine atanamaz."
+
+#. module: quality_repair
+#: model:ir.model,name:quality_repair.model_repair_order
+#: model:ir.model.fields,field_description:quality_repair.field_quality_alert__repair_id
+#: model:ir.model.fields,field_description:quality_repair.field_quality_check__repair_id
+#: model_terms:ir.ui.view,arch_db:quality_repair.quality_alert_view_form_inherit_repairp
+msgid "Repair Order"
+msgstr "Onarım Siparişi"
+
+#. module: quality_repair
+#: model:ir.module.module,shortdesc:base.module_quality_repair
+msgid "Repair features for Quality Control"
+msgstr "Kalite Kontrol için Onarım özellikleri"

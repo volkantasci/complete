@@ -1,0 +1,384 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_recruitment_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 15:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: hr_recruitment_reports
+#: model:ir.module.module,description:base.module_hr_recruitment_reports
+msgid ""
+"# Recruitment Reports (`hr_recruitment_reports`)\n"
+"\n"
+"Recruitment reporting layer for applicants, stages and referral attribution.\n"
+"Depends on `hr_recruitment`, `website_hr_recruitment`, `web_cohort` and\n"
+"`link_tracker`, and installs itself automatically (`auto_install`) when those\n"
+"modules are present.\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Application Analysis (`hr.recruitment.report`): list, pivot, graph and\n"
+"  cohort views of applicants, hires, refusals and in-progress counts by job,\n"
+"  department, source, medium, team and recruiter, with date and\n"
+"  recruiter filters.\n"
+"- Hiring Velocity (`hr.recruitment.stage.report`): stage duration report with\n"
+"  graph, pivot, cohort and list views for time-to-stage analysis.\n"
+"- A reusable composer `_query()` API so other modules (including\n"
+"  `hr_referral`) can add their own fields and measures without replacing the\n"
+"  report models.\n"
+"- OWL ranking and report widgets, plus report URLs wired into the HR\n"
+"  Recruitment Reporting menus.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`hr_recruitment`, `website_hr_recruitment`, `web_cohort`, `link_tracker`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Application Analysis](../../docs/assets/hr_recruitment_reports/application_analysis.png)\n"
+"- [Hiring Velocity](../../docs/assets/hr_recruitment_reports/hiring_velocity.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 036-wave-d8-hr-referral-reports from the\n"
+"slice specification (`complete-specs/slices/036-wave-d8-hr-referral-reports`).\n"
+msgstr ""
+"# İşe Alım Raporları (`hr_recruitment_reports`)\n"
+"\n"
+"Adaylar, aşamalar ve yönlendirme atfı için işe alım raporlama katmanı.\n"
+"`hr_recruitment`, `website_hr_recruitment`, `web_cohort` ve\n"
+"`link_tracker` modüllerine bağlıdır ve bu modüller mevcut olduğunda kendini\n"
+"otomatik olarak (`auto_install`) kurar.\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Başvuru Analizi (`hr.recruitment.report`): iş pozisyonu, departman, kaynak,\n"
+"  aracı, ekip ve işe alan bazında başvurular, işe alınanlar, reddedilenler ve\n"
+"  devam edenler sayılarının liste, pivot, grafik ve cohort görünümleri; tarih\n"
+"  ve işe alan filtreleriyle.\n"
+"- İşe Alım Hızı (`hr.recruitment.stage.report`): aşamaya kadar geçen süre\n"
+"  analizi için grafik, pivot, cohort ve liste görünümlü aşama süresi raporu.\n"
+"- Diğer modüllerin (örneğin `hr_referral`) rapor modellerini değiştirmeden\n"
+"  kendi alanlarını ve ölçülerini ekleyebilmesi için yeniden kullanılabilir bir\n"
+"  `_query()` düzenleyici API'si.\n"
+"- OWL sıralama ve rapor bileşenleri, ayrıca İK İşe Alım Raporlama menülerine\n"
+"  bağlanan rapor URL'leri.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`hr_recruitment`, `website_hr_recruitment`, `web_cohort`, `link_tracker`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Başvuru Analizi](../../docs/assets/hr_recruitment_reports/application_analysis.png)\n"
+"- [İşe Alım Hızı](../../docs/assets/hr_recruitment_reports/hiring_velocity.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"036-wave-d8-hr-referral-reports dilimi için dilim şartnamesinden\n"
+"(`complete-specs/slices/036-wave-d8-hr-referral-reports`) temiz oda\n"
+"uygulaması.\n"
+""
+
+#. module: hr_recruitment_reports
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.hr_recruitment_report_inherit_kanban_view
+msgid "Analysis"
+msgstr "Analiz"
+
+#. module: hr_recruitment_reports
+#. odoo-python
+#: code:addons/hr_recruitment_reports/models/hr_recruitment_report.py:0
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__name
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__applicant_id
+msgid "Applicant"
+msgstr "Aday"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__name
+msgid "Applicant Name"
+msgstr "Aday Adı"
+
+#. module: hr_recruitment_reports
+#: model:ir.actions.act_window,name:hr_recruitment_reports.recruitment_report_action
+#: model:ir.actions.act_window,name:hr_recruitment_reports.recruitment_report_job_action
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_graph
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_pivot
+msgid "Application Analysis"
+msgstr "Başvuru Analizi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__create_date
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+msgid "Application Date"
+msgstr "Başvuru Tarihi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__count
+msgid "Applications"
+msgstr "Başvurular"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields.selection,name:hr_recruitment_reports.selection__hr_recruitment_stage_report__state__archived
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__company_id
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__company_id
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__days_in_stage
+msgid "Days in Stage"
+msgstr "Aşamadaki Gün Sayısı"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__display_name
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__date_end
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__date_closed
+msgid "Hire Date"
+msgstr "İşe Alım Tarihi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__hired
+#: model:ir.model.fields.selection,name:hr_recruitment_reports.selection__hr_recruitment_report__state__is_hired
+#: model:ir.model.fields.selection,name:hr_recruitment_reports.selection__hr_recruitment_stage_report__state__is_hired
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Hired"
+msgstr "İşe Alındı"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__hiring_ratio
+msgid "Hiring Ratio"
+msgstr "İşe Alım Oranı"
+
+#. module: hr_recruitment_reports
+#: model:ir.actions.act_window,name:hr_recruitment_reports.recruitment_stage_report_action
+#: model:ir.actions.act_window,name:hr_recruitment_reports.recruitment_stage_report_job_action
+#: model:ir.ui.menu,name:hr_recruitment_reports.hr_applicant_stage_report_menu
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_cohort
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_graph
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_list
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_pivot
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Hiring Velocity"
+msgstr "İşe Alım Hızı"
+
+#. module: hr_recruitment_reports
+#. odoo-python
+#: code:addons/hr_recruitment_reports/models/hr_recruitment_report.py:0
+msgid "Hiring ratio"
+msgstr "İşe alım oranı"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__id
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__in_progress
+#: model:ir.model.fields.selection,name:hr_recruitment_reports.selection__hr_recruitment_report__state__in_progress
+#: model:ir.model.fields.selection,name:hr_recruitment_reports.selection__hr_recruitment_stage_report__state__in_progress
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__job_id
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__job_id
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Job Position"
+msgstr "İş Pozisyonu"
+
+#. module: hr_recruitment_reports
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Last 365 Days Applicant"
+msgstr "Son 365 Gün Aday"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__medium_id
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+msgid "Medium"
+msgstr "Aracı"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__meetings_amount
+msgid "Meetings"
+msgstr "Toplantılar"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__process_duration
+msgid "Process Duration"
+msgstr "Süreç Süresi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__recruiter_id
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+msgid "Recruiter"
+msgstr "İşe Alan"
+
+#. module: hr_recruitment_reports
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.hr_recruitment_report_view_tree
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+msgid "Recruitment Analysis"
+msgstr "İşe Alım Analizi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model,name:hr_recruitment_reports.model_hr_recruitment_report
+msgid "Recruitment Application Analysis"
+msgstr "İşe Alım Başvuru Analizi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model,name:hr_recruitment_reports.model_hr_recruitment_stage_report
+msgid "Recruitment Hiring Velocity"
+msgstr "İşe Alım Hızı"
+
+#. module: hr_recruitment_reports
+#: model:ir.module.module,shortdesc:base.module_hr_recruitment_reports
+msgid "Recruitment Reporting"
+msgstr "İşe Alım Raporlaması"
+
+#. module: hr_recruitment_reports
+#: model:ir.module.module,summary:base.module_hr_recruitment_reports
+msgid ""
+"Recruitment analytics reports: application analysis, source comparison, "
+"recruiter performance, and hiring velocity"
+msgstr "İşe alım analiz raporları: başvuru analizi, kaynak karşılaştırması, işe alan performansı ve işe alım hızı"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__refuse_reason_id
+msgid "Refuse Reason"
+msgstr "Reddetme Sebebi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__refused
+#: model:ir.model.fields.selection,name:hr_recruitment_reports.selection__hr_recruitment_report__state__refused
+#: model:ir.model.fields.selection,name:hr_recruitment_reports.selection__hr_recruitment_stage_report__state__refused
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Refused"
+msgstr "Reddedildi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__source_id
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.hr_recruitment_report_inherit_kanban_view
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+msgid "Source"
+msgstr "Kaynak"
+
+#. module: hr_recruitment_reports
+#: model:ir.actions.act_window,name:hr_recruitment_reports.recruitment_report_source_action
+#: model:ir.actions.act_window,name:hr_recruitment_reports.recruitment_report_source_job_action
+#: model:ir.ui.menu,name:hr_recruitment_reports.hr_applicant_report_source_menu
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_source_view_graph
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_source_pivot
+msgid "Source Analysis"
+msgstr "Kaynak Analizi"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__stage_id
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__stage_id
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Stage"
+msgstr "Aşama"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__date_begin
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: hr_recruitment_reports
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Start Week"
+msgstr "Başlangıç Haftası"
+
+#. module: hr_recruitment_reports
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_report__state
+#: model:ir.model.fields,field_description:hr_recruitment_reports.field_hr_recruitment_stage_report__state
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_stage_report_view_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: hr_recruitment_reports
+#: model:ir.actions.act_window,name:hr_recruitment_reports.recruitment_report_team_action
+#: model:ir.ui.menu,name:hr_recruitment_reports.hr_applicant_report_team_menu
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_team_view_graph
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.recruitment_report_team_view_pivot
+msgid "Team Performance"
+msgstr "Ekip Performansı"
+
+#. module: hr_recruitment_reports
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.hr_recruitment_report_inherit_kanban_view
+msgid "Time By Stages"
+msgstr "Aşamalara Göre Süre"
+
+#. module: hr_recruitment_reports
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.hr_recruitment_report_view_tree
+msgid "Total Applications"
+msgstr "Toplam Başvuru"
+
+#. module: hr_recruitment_reports
+#. odoo-python
+#: code:addons/hr_recruitment_reports/models/hr_recruitment_report.py:0
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.hr_recruitment_report_view_tree
+msgid "Total Hired"
+msgstr "Toplam İşe Alınan"
+
+#. module: hr_recruitment_reports
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.hr_recruitment_report_view_tree
+msgid "Total In Progress"
+msgstr "Toplam İşlemde"
+
+#. module: hr_recruitment_reports
+#. odoo-python
+#: code:addons/hr_recruitment_reports/models/hr_recruitment_report.py:0
+msgid "Total Meetings"
+msgstr "Toplam Toplantı"
+
+#. module: hr_recruitment_reports
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_reports.hr_recruitment_report_view_tree
+msgid "Total Refused"
+msgstr "Toplam Reddedilen"
+
+#. module: hr_recruitment_reports
+#. odoo-python
+#: code:addons/hr_recruitment_reports/models/hr_recruitment_report.py:0
+msgid "Total applicants"
+msgstr "Toplam aday"

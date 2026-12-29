@@ -1,0 +1,436 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_sale_renting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 15:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid ""
+"<i class=\"oi o_rental_range_arrow text-body\" data-icon=\"east\" "
+"title=\"To\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi o_rental_range_arrow text-body\" data-icon=\"east\" title=\"Bitiş\" aria-hidden=\"true\"/>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary_content
+msgid "<i class=\"oi oi-fw text-body\" data-icon=\"east\" title=\"To\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi oi-fw text-body\" data-icon=\"east\" title=\"Bitiş\" aria-hidden=\"true\"/>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid ""
+"<i class=\"oi\" data-icon=\"search\" aria-hidden=\"true\"/>\n"
+"                        <span>Search</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"search\" aria-hidden=\"true\"/>\n"
+"                        <span>Arama</span>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+msgid "<span class=\"fw-semibold\">Rental Period</span>"
+msgstr "<span class=\"fw-semibold\">Kiralama Dönemi</span>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+msgid "<span class=\"fw-semibold\">Rental period</span>"
+msgstr "<span class=\"fw-semibold\">Kiralama dönemi</span>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "<span class=\"text-nowrap small\">Pickup time</span>"
+msgstr "<span class=\"text-nowrap small\">Teslim alma saati</span>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "<span class=\"text-nowrap small\">Return time</span>"
+msgstr "<span class=\"text-nowrap small\">İade saati</span>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+msgid "<span class=\"text-nowrap\">Pickup time</span>"
+msgstr "<span class=\"text-nowrap\">Teslim alma saati</span>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+msgid "<span class=\"text-nowrap\">Return time</span>"
+msgstr "<span class=\"text-nowrap\">İade saati</span>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_products_price
+msgid "<span>/ </span>"
+msgstr "<span>/ </span>"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "All"
+msgstr "Tümü"
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/website_builder/rental_search_option.xml:0
+msgid "Attribute Filter"
+msgstr "Öznitelik Filtresi"
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid ""
+"Both pickup and return fall outside operating schedule. Pick open dates."
+msgstr "Hem teslim alma hem de iade, çalışma programımızın dışında kalıyor. Açık tarihleri seçin."
+
+#. module: website_sale_renting
+#: model:ir.module.module,description:base.module_website_sale_renting
+msgid ""
+"Bridges eCommerce with Rental to add per-website timezone configuration, "
+"optional shop date-range filtering, product date and hourly time pickers, "
+"single-period cart synchronization, checkout summaries, delivery-day lock, "
+"and a rental search snippet."
+msgstr "Web sitesi başına saat dilimi yapılandırması, isteğe bağlı mağaza tarih aralığı filtresi, ürün tarih ve saatlik zaman seçicileri, tek dönemli sepet eşitlemesi, ödeme özetleri, teslimat günü kilidi ve kiralama arama parçacığı eklemek için eCommerce'yi Kiralama ile köprüler."
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+msgid "Cart pickup time"
+msgstr "Sepet teslim alma saati"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+msgid "Cart rental end date"
+msgstr "Sepet kiralama bitiş tarihi"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+msgid "Cart rental start date"
+msgstr "Sepet kiralama başlangıç tarihi"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+msgid "Cart return time"
+msgstr "Sepet iade saati"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+msgid "Change pickup date"
+msgstr "Teslim alma tarihini değiştir"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+msgid "Change return date"
+msgstr "İade tarihini değiştir"
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid "Choose a return date and time strictly after pickup."
+msgstr "Teslim almadan kesinlikle sonraki bir iade tarihi ve saati seçin."
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.datepicker
+msgid "Clear dates"
+msgstr "Tarihleri temizle"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.datepicker
+msgid "Clear rental dates"
+msgstr "Kiralama tarihlerini temizle"
+
+#. module: website_sale_renting
+#: model:ir.model,name:website_sale_renting.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/interactions/product_page_patch.js:0
+msgid "Could not price the selected rental dates."
+msgstr "Seçilen kiralama tarihleri fiyatlandırılamadı."
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/website_builder/rental_search_option.xml:0
+msgid "Day"
+msgstr "Gün"
+
+#. module: website_sale_renting
+#: model:ir.model.fields,field_description:website_sale_renting.field_ir_http__display_name
+#: model:ir.model.fields,field_description:website_sale_renting.field_product_template__display_name
+#: model:ir.model.fields,field_description:website_sale_renting.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:website_sale_renting.field_sale_order__display_name
+#: model:ir.model.fields,field_description:website_sale_renting.field_website__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.datepicker
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "End date"
+msgstr "Bitiş Tarihi"
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/interactions/daterange_picker.js:0
+msgid "Enter valid pickup and return dates (MM/DD/YYYY)."
+msgstr "Geçerli teslim alma ve iade tarihleri girin (MM/DD/YYYY)."
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "Filter by attribute"
+msgstr "Özniteliğe göre filtrele"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.datepicker
+msgid "Filter by rental period"
+msgstr "Kiralama dönemine göre filtrele"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.price_dynamic_filter_template_product_product
+msgid "From"
+msgstr "Başlangıç"
+
+#. module: website_sale_renting
+#: model:ir.model,name:website_sale_renting.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/website_builder/rental_search_option.xml:0
+msgid "Hour"
+msgstr "Saat"
+
+#. module: website_sale_renting
+#: model:ir.model.fields,field_description:website_sale_renting.field_ir_http__id
+#: model:ir.model.fields,field_description:website_sale_renting.field_product_template__id
+#: model:ir.model.fields,field_description:website_sale_renting.field_res_config_settings__id
+#: model:ir.model.fields,field_description:website_sale_renting.field_sale_order__id
+#: model:ir.model.fields,field_description:website_sale_renting.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/interactions/daterange_picker.js:0
+msgid "Next month"
+msgstr "Sonraki ay"
+
+#. module: website_sale_renting
+#: model:ir.module.module,summary:base.module_website_sale_renting
+msgid ""
+"Online rental period selection, catalog filtering, and cart scheduling."
+msgstr "Çevrimiçi kiralama dönemi seçimi, katalog filtreleme ve sepet planlama."
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+msgid "Open pickup calendar"
+msgstr "Teslim alma takvimini aç"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+msgid "Open return calendar"
+msgstr "İade takvimini aç"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+msgid "Pickup time"
+msgstr "Teslim alma saati"
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/interactions/daterange_picker.js:0
+msgid "Previous month"
+msgstr "Önceki ay"
+
+#. module: website_sale_renting
+#: model:ir.model,name:website_sale_renting.model_product_template
+msgid "Product"
+msgstr "Ürün"
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid "Provide both pickup and return dates to reschedule your cart."
+msgstr "Sepetinizi yeniden planlamak için hem teslim alma hem de iade tarihlerini sağlayın."
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/website_builder/products_list_page_option_inherit.xml:0
+msgid "Rental"
+msgstr "Kiralama"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary_content
+msgid "Rental Period"
+msgstr "Kiralama Dönemi"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.snippets
+msgid "Rental Search"
+msgstr "Kiralama Araması"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+msgid "Rental end date"
+msgstr "Kiralama bitiş tarihi"
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid ""
+"Rental products in the same cart must use one shared period. Adjust the "
+"pickup or return dates on the cart page."
+msgstr "Sepetteki kiralama ürünleri tek bir ortak dönem kullanmalıdır. Teslim alma veya iade tarihlerini sepet sayfasında ayarlayın."
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+msgid "Rental start date"
+msgstr "Kiralama başlangıç tarihi"
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/product_template.py:0
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid "Return date and time must occur after pickup date and time."
+msgstr "İade tarihi ve saati, teslim alma tarihi ve saatinden sonra olmalıdır."
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+msgid "Return time"
+msgstr "İade saati"
+
+#. module: website_sale_renting
+#: model:ir.model,name:website_sale_renting.model_sale_order
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "Search end date"
+msgstr "Arama bitiş tarihi"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "Search pickup time"
+msgstr "Arama teslim alma saati"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "Search return time"
+msgstr "Arama iade saati"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "Search start date"
+msgstr "Arama başlangıç tarihi"
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/interactions/daterange_picker.js:0
+msgid "Select a return date and time strictly later than pickup."
+msgstr "Teslim almadan kesinlikle daha geç bir iade tarihi ve saati seçin."
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid ""
+"Select both pickup and return dates before continuing with rental items."
+msgstr "Kiralama kalemleriyle devam etmeden önce hem teslim alma hem de iade tarihlerini seçin."
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "Select end date"
+msgstr "Bitiş tarihi seç"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "Select start date"
+msgstr "Başlangıç tarihi seç"
+
+#. module: website_sale_renting
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.cart_summary
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.datepicker
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.rental_product
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.s_rental_search
+msgid "Start date"
+msgstr "Başlangıç Tarihi"
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid ""
+"The rental period selected is too short for the ordered quantity of: "
+"%(items)s."
+msgstr "Seçilen kiralama dönemi, sipariş edilen şu miktar için çok kısa: %(items)s."
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid "The selected pickup falls outside our operating schedule."
+msgstr "Seçilen teslim alma, çalışma programımızın dışında kalıyor."
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid ""
+"The selected rental pickup time has passed. Update your cart period to "
+"continue."
+msgstr "Seçilen kiralama teslim alma zamanı geçti. Devam etmek için sepet döneminizi güncelleyin."
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/models/sale_order.py:0
+msgid "The selected return falls outside our operating schedule."
+msgstr "Seçilen iade, çalışma programımızın dışında kalıyor."
+
+#. module: website_sale_renting
+#: model:ir.model.fields,field_description:website_sale_renting.field_res_config_settings__tz
+#: model:ir.model.fields,field_description:website_sale_renting.field_website__tz
+#: model_terms:ir.ui.view,arch_db:website_sale_renting.res_config_settings_view_form_inherit_website
+msgid "Timezone"
+msgstr "Saat Dilimi"
+
+#. module: website_sale_renting
+#: model:ir.model.fields,help:website_sale_renting.field_res_config_settings__tz
+#: model:ir.model.fields,help:website_sale_renting.field_website__tz
+msgid ""
+"Timezone used for storefront rental windows, operating calendars, and date "
+"labels."
+msgstr "Vitrin kiralama pencereleri, çalışma takvimleri ve tarih etiketleri için kullanılan saat dilimi."
+
+#. module: website_sale_renting
+#. odoo-javascript
+#: code:addons/website_sale_renting/static/src/website_builder/rental_search_option.xml:0
+msgid "Timing"
+msgstr "Zamanlama"
+
+#. module: website_sale_renting
+#: model:ir.model,name:website_sale_renting.model_website
+msgid "Website"
+msgstr "Websitesi"
+
+#. module: website_sale_renting
+#. odoo-python
+#: code:addons/website_sale_renting/controllers/cart.py:0
+msgid "Your cart currently has no items to reschedule."
+msgstr "Sepetinizde yeniden planlanacak kalem yok."
+
+#. module: website_sale_renting
+#: model:ir.module.module,shortdesc:base.module_website_sale_renting
+msgid "eCommerce Rental"
+msgstr "eCommerce Kiralama"

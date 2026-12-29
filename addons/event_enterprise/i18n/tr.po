@@ -1,0 +1,74 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* event_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 15:49+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: event_enterprise
+#: model_terms:ir.ui.view,arch_db:event_enterprise.event_view_gantt
+msgid "<i class=\"oi oi-fw\" data-icon=\"east\" title=\"End date\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi oi-fw\" data-icon=\"east\" title=\"Bitiş Tarihi\" aria-hidden=\"true\"/>"
+
+#. module: event_enterprise
+#: model_terms:ir.ui.view,arch_db:event_enterprise.event_view_gantt
+msgid ""
+"<strong>Stage</strong>\n"
+"                                    <span class=\"mx-1\">—</span>"
+msgstr ""
+"<strong>Aşama</strong>\n"
+"                                    <span class=\"mx-1\">—</span>"
+
+#. module: event_enterprise
+#: model_terms:ir.ui.view,arch_db:event_enterprise.event_registration_view_cohort
+msgid "Attendees"
+msgstr "Katılımcılar"
+
+#. module: event_enterprise
+#: model_terms:ir.ui.view,arch_db:event_enterprise.event_event_view_map
+msgid "Event Venues"
+msgstr "Etkinlik Mekânları"
+
+#. module: event_enterprise
+#: model:ir.module.module,shortdesc:base.module_event_enterprise
+msgid "Events Organization Add-on"
+msgstr "Etkinlik Düzenleme Eklentisi"
+
+#. module: event_enterprise
+#: model_terms:ir.ui.view,arch_db:event_enterprise.event_view_gantt
+msgid "Events Timeline"
+msgstr "Etkinlikler Zaman Çizelgesi"
+
+#. module: event_enterprise
+#: model:ir.module.module,description:base.module_event_enterprise
+msgid ""
+"Extends Events and Attendees window actions with a venue-grouped Gantt "
+"timeline, a geographic venue map, and a daily backward churn cohort view."
+msgstr "Etkinlikler ve Katılımcılar pencere eylemlerini mekâna göre gruplanmış bir Gantt zaman çizelgesi, coğrafi bir mekân haritası ve günlük geriye dönük kayıp cohort görünümüyle genişletir."
+
+#. module: event_enterprise
+#: model_terms:ir.ui.view,arch_db:event_enterprise.event_event_view_map
+msgid "Name"
+msgstr "Adı"
+
+#. module: event_enterprise
+#: model:ir.module.module,summary:base.module_event_enterprise
+msgid "Timeline, venue map, and backward attendee cohort views for Events."
+msgstr "Etkinlikler için zaman çizelgesi, mekân haritası ve geriye dönük katılımcı cohort görünümleri."
+
+#. module: event_enterprise
+#: model_terms:ir.ui.view,arch_db:event_enterprise.event_event_view_map
+msgid "Venue"
+msgstr "Mekân"

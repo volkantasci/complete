@@ -1,0 +1,115 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_payroll_fleet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 15:49+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: hr_payroll_fleet
+#: model:ir.module.module,description:base.module_hr_payroll_fleet
+msgid ""
+"# Payroll - Fleet\n"
+"\n"
+"Auto-install bridge between Complete Payroll and Employee Fleet (slice `033-wave-d5-hr-payroll`, section 3.6).\n"
+"\n"
+"- Adds the company-dependent **Can be requested** checkbox and the **Catalog Value (VAT Incl.)** field\n"
+"  on Fleet Vehicle Models (both tracked).\n"
+"- Extends the vehicle model tree, form (Salary group), and search views of the `fleet` module.\n"
+"- Seeds the Payroll Dashboard warning `hr_payroll_warning_vehicle_without_running_contract`\n"
+"  (**Drivers Without Running Contract**) detecting active vehicles assigned to a driver employee\n"
+"  without an open `fleet.vehicle.log.contract`.\n"
+"\n"
+"Dependencies: `hr_payroll`, `hr_fleet`. License: AGPL-3.\n"
+msgstr ""
+"# Bordro - Filo\n"
+"\n"
+"Complete Bordro ile Çalışan Filosu arasında otomatik kurulan köprü (`033-wave-d5-hr-payroll` dilimi, bölüm 3.6).\n"
+"\n"
+"- Filo Araç Modellerinde (ikisi de izlenir) firmaya bağlı **Talep edilebilir** onay kutusunu ve **Katalog Değeri (KDV Dahil)** alanını ekler.\n"
+"- `fleet` modülünün araç modeli liste, form (Maaş grubu) ve arama görünümlerini genişletir.\n"
+"- Aktif araçların, açık `fleet.vehicle.log.contract` sözleşmesi olmayan bir sürücü çalışana atandığını algılayan Bordro Panosu `hr_payroll_warning_vehicle_without_running_contract` uyarısını (**Süren Sözleşmesi Olmayan Sürücüler**) tohumlar.\n"
+"\n"
+"Bağımlılıklar: `hr_payroll`, `hr_fleet`. Lisans: AGPL-3.\n"
+""
+
+#. module: hr_payroll_fleet
+#: model:hr.payroll.warning,description:hr_payroll_fleet.hr_payroll_warning_vehicle_without_running_contract
+msgid ""
+"Active fleet vehicles are assigned to a driver, but the driver has no "
+"running vehicle contract. Review the fleet contracts to keep the payroll "
+"driver coverage compliant."
+msgstr "Aktif filo araçları bir sürücüye atanmıştır, ancak sürücünün süren bir araç sözleşmesi yoktur. Bordro sürücü kapsamının uyumlu kalması için filo sözleşmelerini gözden geçirin."
+
+#. module: hr_payroll_fleet
+#: model:ir.model.fields,field_description:hr_payroll_fleet.field_fleet_vehicle_model__can_be_requested
+#: model_terms:ir.ui.view,arch_db:hr_payroll_fleet.fleet_vehicle_model_view_search_hr_payroll_fleet
+msgid "Can be requested"
+msgstr "Talep edilebilir"
+
+#. module: hr_payroll_fleet
+#: model:ir.model.fields,field_description:hr_payroll_fleet.field_fleet_vehicle_model__default_car_value
+msgid "Catalog Value (VAT Incl.)"
+msgstr "Katalog Değeri (KDV Dahil)"
+
+#. module: hr_payroll_fleet
+#: model:ir.model.fields,help:hr_payroll_fleet.field_fleet_vehicle_model__default_car_value
+msgid ""
+"Catalog value including VAT used to estimate the employer cost of the "
+"vehicle."
+msgstr "Aracın işveren maliyetini tahmin etmek için kullanılan KDV dahil katalog değeri."
+
+#. module: hr_payroll_fleet
+#: model:ir.model.fields,field_description:hr_payroll_fleet.field_fleet_vehicle_model__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_payroll_fleet
+#: model:hr.payroll.warning,name:hr_payroll_fleet.hr_payroll_warning_vehicle_without_running_contract
+msgid "Drivers Without Running Contract"
+msgstr "Süren Sözleşmesi Olmayan Sürücüler"
+
+#. module: hr_payroll_fleet
+#: model:ir.module.module,summary:base.module_hr_payroll_fleet
+msgid ""
+"Fleet vehicle catalog salary fields and drivers without running contract "
+"warning"
+msgstr "Filo araç kataloğu maaş alanları ve süren sözleşmesi olmayan sürücüler uyarısı"
+
+#. module: hr_payroll_fleet
+#: model:ir.model.fields,field_description:hr_payroll_fleet.field_fleet_vehicle_model__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_payroll_fleet
+#: model:ir.model,name:hr_payroll_fleet.model_fleet_vehicle_model
+msgid "Model of a vehicle"
+msgstr "Bir aracın modeli"
+
+#. module: hr_payroll_fleet
+#: model:ir.module.module,shortdesc:base.module_hr_payroll_fleet
+msgid "Payroll - Fleet"
+msgstr "Bordro - Filo"
+
+#. module: hr_payroll_fleet
+#: model_terms:ir.ui.view,arch_db:hr_payroll_fleet.fleet_vehicle_model_view_form_hr_payroll_fleet
+msgid "Salary"
+msgstr "Maaş"
+
+#. module: hr_payroll_fleet
+#: model:ir.model.fields,help:hr_payroll_fleet.field_fleet_vehicle_model__can_be_requested
+msgid ""
+"Whether vehicles of this model can be requested by employees for personal "
+"use."
+msgstr "Bu modeldeki araçların çalışanlar tarafından kişisel kullanım için talep edilip edilemeyeceği."
