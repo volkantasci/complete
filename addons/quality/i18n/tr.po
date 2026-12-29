@@ -1,0 +1,1305 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:54+0000\n"
+"PO-Revision-Date: 2026-12-29 16:30+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: quality
+#: model:ir.module.module,description:base.module_quality
+msgid ""
+"# Quality Base (`quality`)\n"
+"\n"
+"Core clean-room quality management data layer for Complete on Odoo 20.0.\n"
+"Defines `quality.alert.team`, `quality.point`, `quality.point.test_type`,\n"
+"`quality.check`, `quality.alert`, `quality.alert.stage`, `quality.reason`,\n"
+"`quality.tag`, and quality spreadsheet template/history models.\n"
+"\n"
+"## Wave R1 deltas\n"
+"\n"
+"- The control-point form carries the point's `sequence` as a hidden field (alongside the hidden active/company data), so the form loads the sequence without changing the visible layout or field order.\n"
+"- The multi-check wizard opener (`quality.check.action_open_quality_check_wizard`) orders the checks in deterministic sequence order (control-point sequence, then creation order) and starts on the given current check or the first sorted check; the `quality.check.wizard` next/previous navigation follows the same order.\n"
+msgstr ""
+"# Kalite Temeli (`quality`)\n"
+"\n"
+"Complete için Odoo 20.0 üzerinde temel temiz oda kalite yönetimi veri katmanı.\n"
+"`quality.alert.team`, `quality.point`, `quality.point.test_type`,\n"
+"`quality.check`, `quality.alert`, `quality.alert.stage`, `quality.reason`,\n"
+"`quality.tag` ve kalite hesap tablosu şablonu/geçmişi modellerini tanımlar.\n"
+"\n"
+"## R1 dalgası farkları\n"
+"\n"
+"- Kontrol noktası formu, noktanın `sequence` değerini gizli bir alan olarak taşır (gizli active/company verileriyle birlikte); böylece form, görünür düzeni veya alan sırasını değiştirmeden sırayı yükler.\n"
+"- Çoklu kontrol sihirbazı açıcısı (`quality.check.action_open_quality_check_wizard`) kontrolleri belirlenimci sıra düzeninde (kontrol noktası sırası, ardından oluşturma sırası) sıralar ve verilen geçerli kontrolde ya da ilk sıralı kontrolde başlar; `quality.check.wizard` sonraki/önceki gezinmesi aynı sırayı izler.\n"
+""
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_defaults
+msgid ""
+"A Python dictionary that will be evaluated to provide default values when "
+"creating new records for this alias."
+msgstr ""
+"Bu rumuz için yeni kayıtlar oluşturulurken varsayılan değerleri sağlamak üzere değerlendirilecek bir Python sözlüğü."
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_needaction
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_needaction
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_needaction
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: quality
+#: model:quality.alert.stage,name:quality.quality_alert_stage_2
+msgid "Action Proposed"
+msgstr "Önerilen Aksiyon"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__active
+#: model:ir.model.fields,field_description:quality.field_quality_point__active
+#: model:ir.model.fields,field_description:quality.field_quality_point_test_type__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_ids
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_exception_decoration
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_plans_ids
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_state
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_type_icon
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü İmgesi"
+
+#. module: quality
+#: model:res.groups,name:quality.group_quality_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__alert_count
+msgid "Alert Count"
+msgstr "Uyarı Sayısı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__done
+msgid "Alert Solved"
+msgstr "Uyarı Çözüldü"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__alert_ids
+msgid "Alerts"
+msgstr "Uyarılar"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_id
+msgid "Alias"
+msgstr "Rumuz"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_contact
+msgid "Alias Contact Security"
+msgstr "Rumuz İletişim Güvenliği"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_domain_id
+msgid "Alias Domain"
+msgstr "Rumuz Etki Alanı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_domain
+msgid "Alias Domain Name"
+msgstr "Rumuz Etki Alanı Adı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_full_name
+msgid "Alias Email"
+msgstr "Rumuz E-postası"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_name
+msgid "Alias Name"
+msgstr "Rumuz Adı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_status
+msgid "Alias Status"
+msgstr "Rumuz Durumu"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_status
+msgid "Alias status assessed on the last message received."
+msgstr "Son alınan ileti üzerinden değerlendirilen rumuz durumu."
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_model_id
+msgid "Aliased Model"
+msgstr "Rumuzlanan Model"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_frequency_type__all
+msgid "All"
+msgstr "Tümü"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__allowed_product_ids
+msgid "Allowed Products"
+msgstr "İzin Verilen Ürünler"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__apply_to
+msgid "Apply to"
+msgstr "Uygulanacağı Yer"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_attachment_count
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_attachment_count
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_attachment_count
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__average
+msgid "Average"
+msgstr "Ortalama"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__product_category_ids
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__apply_to__categories
+msgid "Categories"
+msgstr "Kategoriler"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__check_result
+msgid "Cell Passed"
+msgstr "Hücre Geçti"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__check_count
+msgid "Check Count"
+msgstr "Kontrol Sayısı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__user_id
+msgid "Checked By"
+msgstr "Kontrol Eden"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__control_date
+msgid "Checked Date"
+msgstr "Kontrol Tarihi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__check_count
+msgid "Checks In Progress"
+msgstr "İşlemdeki Kontroller"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__date_close
+msgid "Close Date"
+msgstr "Kapanış Tarihi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__color
+#: model:ir.model.fields,field_description:quality.field_quality_tag__color
+msgid "Color Index"
+msgstr "Renk Dizini"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__company_id
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__company_id
+#: model:ir.model.fields,field_description:quality.field_quality_check__company_id
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__company_id
+#: model:ir.model.fields,field_description:quality.field_quality_point__company_id
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: quality
+#: model:quality.alert.stage,name:quality.quality_alert_stage_1
+msgid "Confirmed"
+msgstr "Onaylandı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__measure_frequency_type
+msgid "Control Frequency"
+msgstr "Kontrol Sıklığı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__point_id
+msgid "Control Point"
+msgstr "Kontrol Noktası"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__measure_on
+#: model:ir.model.fields,field_description:quality.field_quality_point__measure_on
+msgid "Control per"
+msgstr "Kontrol Kapsamı"
+
+#. module: quality
+#: model:ir.module.module,summary:base.module_quality
+msgid "Core quality control points, inspections, alerts, and team models"
+msgstr "Temel kalite kontrol noktaları, denetimler, uyarılar ve ekip modelleri"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__action_corrective
+msgid "Corrective Actions"
+msgstr "Düzeltici Aksiyonlar"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__create_uid
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__create_uid
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__create_uid
+#: model:ir.model.fields,field_description:quality.field_quality_check__create_uid
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__create_uid
+#: model:ir.model.fields,field_description:quality.field_quality_point__create_uid
+#: model:ir.model.fields,field_description:quality.field_quality_point_test_type__create_uid
+#: model:ir.model.fields,field_description:quality.field_quality_reason__create_uid
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__create_uid
+#: model:ir.model.fields,field_description:quality.field_quality_tag__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__create_date
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__create_date
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__create_date
+#: model:ir.model.fields,field_description:quality.field_quality_check__create_date
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__create_date
+#: model:ir.model.fields,field_description:quality.field_quality_point__create_date
+#: model:ir.model.fields,field_description:quality.field_quality_point_test_type__create_date
+#: model:ir.model.fields,field_description:quality.field_quality_reason__create_date
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__create_date
+#: model:ir.model.fields,field_description:quality.field_quality_tag__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_bounced_content
+msgid "Custom Bounced Message"
+msgstr "Özel Geri Dönen İleti"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__date_assign
+msgid "Date Assigned"
+msgstr "Atanma Tarihi"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_frequency_unit__day
+msgid "Days"
+msgstr "Gün"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_defaults
+msgid "Default Values"
+msgstr "Varsayılan Değerler"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_point__measure_on
+msgid ""
+"Defines whether a quality check is generated per transfer operation, per "
+"product, or per individual lot/quantity."
+msgstr ""
+"Kalite kontrolünün aktarım operasyonu başına, ürün başına veya bireysel lot/miktar başına oluşturulup oluşturulmayacağını tanımlar."
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__description
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__display_name
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__display_name
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__display_name
+#: model:ir.model.fields,field_description:quality.field_quality_check__display_name
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__display_name
+#: model:ir.model.fields,field_description:quality.field_quality_point__display_name
+#: model:ir.model.fields,field_description:quality.field_quality_point_test_type__display_name
+#: model:ir.model.fields,field_description:quality.field_quality_reason__display_name
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__display_name
+#: model:ir.model.fields,field_description:quality.field_quality_tag__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_email
+msgid "Email Alias"
+msgstr "E-Posta Rumuzu"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_domain
+msgid "Email domain e.g. 'example.com' in 'odoo@example.com'"
+msgstr "E-posta etki alanı, örn. 'odoo@example.com' içindeki 'example.com'"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__measure_frequency_unit_value
+msgid "Every"
+msgstr "Her"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_check__measure_success__fail
+msgid "Fail"
+msgstr "Başarısız"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_check__quality_state__fail
+msgid "Failed"
+msgstr "Başarısız"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__failure_location_id
+msgid "Failure Location"
+msgstr "Başarısızlık Konumu"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__failure_location_ids
+msgid "Failure Locations"
+msgstr "Başarısızlık Konumları"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__failure_message
+msgid "Failure Message"
+msgstr "Başarısızlık İletisi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__folded
+msgid "Folded"
+msgstr "Katlanmış"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_follower_ids
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_follower_ids
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_follower_ids
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_partner_ids
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_partner_ids
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_partner_ids
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__measure_frequency_unit
+msgid "Frequency Unit"
+msgstr "Sıklık Birimi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__has_message
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__has_message
+#: model:ir.model.fields,field_description:quality.field_quality_check__has_message
+#: model:ir.model.fields,field_description:quality.field_quality_point__has_message
+msgid "Has Message"
+msgstr "İleti Var"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__hide_picking_id
+msgid "Hide Picking"
+msgstr "Toplamayı Gizle"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__hide_production_id
+msgid "Hide Production"
+msgstr "Üretimi Gizle"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__hide_repair_id
+msgid "Hide Repair"
+msgstr "Onarımı Gizle"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_alert__priority__2
+msgid "High"
+msgstr "Yüksek"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__id
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__id
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__id
+#: model:ir.model.fields,field_description:quality.field_quality_check__id
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__id
+#: model:ir.model.fields,field_description:quality.field_quality_point__id
+#: model:ir.model.fields,field_description:quality.field_quality_point_test_type__id
+#: model:ir.model.fields,field_description:quality.field_quality_reason__id
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__id
+#: model:ir.model.fields,field_description:quality.field_quality_tag__id
+msgid "ID"
+msgstr "ID"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_parent_thread_id
+msgid ""
+"ID of the parent record holding the alias (example: project holding the task"
+" creation alias)"
+msgstr ""
+"Rumuzu barındıran üst kaydın ID'si (örnek: görev oluşturma rumuzunu barındıran proje)"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_exception_icon
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert__activity_exception_icon
+#: model:ir.model.fields,help:quality.field_quality_check__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna etkinliğini göstermek için simge."
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert__message_needaction
+#: model:ir.model.fields,help:quality.field_quality_alert_team__message_needaction
+#: model:ir.model.fields,help:quality.field_quality_check__message_needaction
+#: model:ir.model.fields,help:quality.field_quality_point__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretliyse yeni iletiler ilginizi gerektirir."
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert__message_has_error
+#: model:ir.model.fields,help:quality.field_quality_alert__message_has_sms_error
+#: model:ir.model.fields,help:quality.field_quality_alert_team__message_has_error
+#: model:ir.model.fields,help:quality.field_quality_alert_team__message_has_sms_error
+#: model:ir.model.fields,help:quality.field_quality_check__message_has_error
+#: model:ir.model.fields,help:quality.field_quality_check__message_has_sms_error
+#: model:ir.model.fields,help:quality.field_quality_point__message_has_error
+#: model:ir.model.fields,help:quality.field_quality_point__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretliyse bazı iletilerde teslimat hatası var."
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_bounced_content
+msgid ""
+"If set, this content will automatically be sent out to unauthorized users "
+"instead of the default message."
+msgstr ""
+"Ayarlanırsa bu içerik, varsayılan ileti yerine yetkisiz kullanıcılara otomatik olarak gönderilir."
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_alert.py:0
+msgid "Inbound Quality Alert"
+msgstr "Gelen Kalite Uyarısı"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_check__additional_note
+msgid "Inspector remarks, deviations observed, or containment details."
+msgstr "Denetçi notları, gözlemlenen sapmalar veya izolasyon ayrıntıları."
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__note
+#: model:ir.model.fields,field_description:quality.field_quality_point__note
+#: model:quality.point.test_type,name:quality.test_type_instructions
+msgid "Instructions"
+msgstr "Talimatlar"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_is_follower
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_is_follower
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_is_follower
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi Mi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__write_uid
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__write_uid
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__write_uid
+#: model:ir.model.fields,field_description:quality.field_quality_check__write_uid
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__write_uid
+#: model:ir.model.fields,field_description:quality.field_quality_point__write_uid
+#: model:ir.model.fields,field_description:quality.field_quality_point_test_type__write_uid
+#: model:ir.model.fields,field_description:quality.field_quality_reason__write_uid
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__write_uid
+#: model:ir.model.fields,field_description:quality.field_quality_tag__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__write_date
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__write_date
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__write_date
+#: model:ir.model.fields,field_description:quality.field_quality_check__write_date
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__write_date
+#: model:ir.model.fields,field_description:quality.field_quality_point__write_date
+#: model:ir.model.fields,field_description:quality.field_quality_point_test_type__write_date
+#: model:ir.model.fields,field_description:quality.field_quality_reason__write_date
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__write_date
+#: model:ir.model.fields,field_description:quality.field_quality_tag__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__qty_line
+msgid "Line Quantity"
+msgstr "Satır Miktarı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_incoming_local
+msgid "Local-part based incoming detection"
+msgstr "Yerel kısım tabanlı gelen algılama"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__lot_ids
+#: model:ir.model.fields,field_description:quality.field_quality_check__lot_ids
+msgid "Lot/Serial"
+msgstr "Lot/Seri"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__lot_name
+msgid "Lot/Serial Name"
+msgstr "Lot/Seri Adı"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_alert__priority__1
+msgid "Low"
+msgstr "Düşük"
+
+#. module: quality
+#: model:quality.alert.team,name:quality.quality_alert_team0
+msgid "Main Quality Team"
+msgstr "Ana Kalite Ekibi"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert__activity_type_icon
+#: model:ir.model.fields,help:quality.field_quality_check__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, örn. kontrol listesi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__tolerance_max
+msgid "Max Tolerance"
+msgstr "Maksimum Tolerans"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__measure
+#: model:quality.point.test_type,name:quality.test_type_measure
+msgid "Measure"
+msgstr "Ölçüm"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__measure_success
+msgid "Measure Success"
+msgstr "Başarıyı Ölç"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_check.py:0
+msgid ""
+"Measured value %(val).2f%(unit)s is outside the permitted interval "
+"(%(lo).2f%(unit)s to %(hi).2f%(unit)s)."
+msgstr ""
+"Ölçülen değer %(val).2f%(unit)s, izin verilen (%(lo).2f%(unit)s ila %(hi).2f%(unit)s) aralığının dışında."
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_has_error
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_has_error
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_has_error
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_has_error
+msgid "Message Delivery error"
+msgstr "İleti Teslimat Hatası"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__failure_message
+msgid "Message If Failure"
+msgstr "Başarısızlık Durumunda İleti"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_ids
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_ids
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_ids
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_ids
+msgid "Messages"
+msgstr "İletiler"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__tolerance_min
+msgid "Min Tolerance"
+msgstr "Minimum Tolerans"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_frequency_unit__month
+msgid "Months"
+msgstr "Aylar"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__move_line_id
+msgid "Move Line"
+msgstr "Hareket Satırı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__my_activity_date_deadline
+#: model:ir.model.fields,field_description:quality.field_quality_check__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__name
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__name
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__name
+#: model:ir.model.fields,field_description:quality.field_quality_point_test_type__name
+#: model:ir.model.fields,field_description:quality.field_quality_reason__name
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__name
+msgid "Name"
+msgstr "Ad"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_alert.py:0
+#: code:addons/quality/models/quality_check.py:0
+#: code:addons/quality/models/quality_point.py:0
+#: model:quality.alert.stage,name:quality.quality_alert_stage_0
+msgid "New"
+msgstr "Yeni"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_date_deadline
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_summary
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_type_id
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: quality
+#: model:res.groups.privilege,placeholder:quality.res_groups_privilege_quality
+msgid "No"
+msgstr "Hayır"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_alert_team.py:0
+msgid ""
+"No Quality Team is configured for this company. Create one under "
+"Configuration."
+msgstr ""
+"Bu firma için yapılandırılmış Kalite Ekibi yok. Yapılandırma altından bir tane oluşturun."
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_check__measure_success__none
+msgid "No measure"
+msgstr "Ölçüm yok"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__norm
+msgid "Norm"
+msgstr "Norm"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_alert__priority__0
+msgid "Normal"
+msgstr "Normal"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__additional_note
+#: model:ir.model.fields,field_description:quality.field_quality_point__reason
+msgid "Notes"
+msgstr "Notlar"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_needaction_counter
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_needaction_counter
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_needaction_counter
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_has_error_counter
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_has_error_counter
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_has_error_counter
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata adedi"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert__message_needaction_counter
+#: model:ir.model.fields,help:quality.field_quality_alert_team__message_needaction_counter
+#: model:ir.model.fields,help:quality.field_quality_check__message_needaction_counter
+#: model:ir.model.fields,help:quality.field_quality_point__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren ileti sayısı"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert__message_has_error_counter
+#: model:ir.model.fields,help:quality.field_quality_alert_team__message_has_error_counter
+#: model:ir.model.fields,help:quality.field_quality_check__message_has_error_counter
+#: model:ir.model.fields,help:quality.field_quality_point__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat hatası olan ileti sayısı"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_frequency_type__on_demand
+msgid "On-demand"
+msgstr "Talep üzerine"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_check__measure_on__operation
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_on__operation
+msgid "Operation"
+msgstr "Operasyon"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_check__measure_on
+msgid ""
+"Operation inspects the entire transfer; Product inspects each product line; "
+"Quantity inspects individual lots."
+msgstr ""
+"Operasyon tüm aktarımı denetler; Ürün her ürün satırını denetler; Miktar bireysel lotları denetler."
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__picking_type_ids
+msgid "Operations"
+msgstr "Operasyonlar"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_force_thread_id
+msgid ""
+"Optional ID of a thread (record) to which all incoming messages will be "
+"attached, even if they did not reply to it. If set, this will disable the "
+"creation of new records completely."
+msgstr ""
+"Tüm gelen iletilerin, yanıtlasalar bile ekleneceği bir dizinin (kaydın) isteğe bağlı ID'si. Ayarlanırsa yeni kayıt oluşturma tamamen devre dışı kalır."
+
+#. module: quality
+#: model:quality.reason,name:quality.quality_reason_others
+msgid "Others"
+msgstr "Diğerleri"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_parent_model_id
+msgid "Parent Model"
+msgstr "Üst Model"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_parent_thread_id
+msgid "Parent Record Thread ID"
+msgstr "Üst Kayıt Dizini ID'si"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_parent_model_id
+msgid ""
+"Parent model holding the alias. The model holding the alias reference is not"
+" necessarily the model given by alias_model_id (example: project "
+"(parent_model) and task (model))"
+msgstr ""
+"Rumuzu barındıran üst model. Rumuz başvurusunu barındıran model, mutlaka alias_model_id ile verilen model değildir (örnek: proje (parent_model) ve görev (model))"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__testing_percentage_within_lot
+msgid "Partial Test %"
+msgstr "Kısmi Test %"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__is_lot_tested_fractionally
+msgid "Partial Testing"
+msgstr "Kısmi Test"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__partner_id
+#: model:ir.model.fields,field_description:quality.field_quality_check__partner_id
+msgid "Partner"
+msgstr "İş Ortağı"
+
+#. module: quality
+#: model:quality.reason,name:quality.quality_reason_parts
+msgid "Parts Quality"
+msgstr "Parça Kalitesi"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_check__measure_success__pass
+msgid "Pass"
+msgstr "Geçti"
+
+#. module: quality
+#: model:quality.point.test_type,name:quality.test_type_passfail
+msgid "Pass - Fail"
+msgstr "Geçti - Başarısız"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_check__quality_state__pass
+msgid "Passed"
+msgstr "Geçti"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__measure_frequency_value
+msgid "Percentage (%)"
+msgstr "Yüzde (%)"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_frequency_type__periodical
+msgid "Periodically"
+msgstr "Periyodik"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__picking_id
+#: model:ir.model.fields,field_description:quality.field_quality_check__picking_id
+msgid "Picking"
+msgstr "Toplama"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__picture
+msgid "Picture"
+msgstr "Resim"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_contact
+msgid ""
+"Policy to post a message on the document using the mailgateway.\n"
+"- everyone: everyone can post\n"
+"- partners: only authenticated partners\n"
+"- followers: only followers of the related document or members of following channels\n"
+msgstr ""
+"Posta ağ geçidini kullanarak belgeye ileti gönderme ilkesi.\n"
+"- everyone: herkes gönderebilir\n"
+"- partners: yalnızca kimliği doğrulanmış iş ortakları\n"
+"- followers: yalnızca ilgili belgenin takipçileri veya takip edilen kanalların üyeleri\n"
+""
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__action_preventive
+msgid "Preventive Actions"
+msgstr "Önleyici Aksiyonlar"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__priority
+msgid "Priority"
+msgstr "Öncelik"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__product_id
+#: model:ir.model.fields,field_description:quality.field_quality_check__product_id
+#: model:ir.model.fields.selection,name:quality.selection__quality_check__measure_on__product
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_on__product
+msgid "Product"
+msgstr "Ürün"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__product_ids
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__apply_to__products
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: quality
+#: model:res.groups.privilege,name:quality.res_groups_privilege_quality
+msgid "Quality"
+msgstr "Kalite"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_check.py:0
+msgid "Quality Alert"
+msgstr "Kalite Uyarısı"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_reason
+msgid "Quality Alert Root Cause"
+msgstr "Kalite Uyarısı Kök Nedeni"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_check.py:0
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alert_count
+msgid "Quality Alerts"
+msgstr "Kalite Uyarıları"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_alert_team.py:0
+msgid "Quality Alerts — %s"
+msgstr "Kalite Uyarıları — %s"
+
+#. module: quality
+#: model:ir.module.module,shortdesc:base.module_quality
+msgid "Quality Base"
+msgstr "Kalite Temeli"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_alert.py:0
+#: model:ir.model.fields,field_description:quality.field_quality_alert__check_id
+msgid "Quality Check"
+msgstr "Kalite Kontrolü"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__check_ids
+msgid "Quality Checks"
+msgstr "Kalite Kontrolleri"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_alert_team.py:0
+#: code:addons/quality/models/quality_point.py:0
+msgid "Quality Checks — %s"
+msgstr "Kalite Kontrolleri — %s"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_spreadsheet_template
+msgid "Quality Control Spreadsheet Template"
+msgstr "Kalite Kontrol Hesap Tablosu Şablonu"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_point
+msgid "Quality Inspection Control Point"
+msgstr "Kalite Denetim Kontrol Noktası"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_check
+msgid "Quality Inspection Record"
+msgstr "Kalite Denetim Kaydı"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_check_spreadsheet
+msgid "Quality Inspection Spreadsheet Record"
+msgstr "Kalite Denetim Hesap Tablosu Kaydı"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_point_test_type
+msgid "Quality Inspection Test Kind"
+msgstr "Kalite Denetim Test Türü"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_alert
+msgid "Quality Issue Alert"
+msgstr "Kalite Sorunu Uyarısı"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_alert_stage
+msgid "Quality Issue Stage"
+msgstr "Kalite Sorunu Aşaması"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_tag
+msgid "Quality Issue Tag"
+msgstr "Kalite Sorunu Etiketi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__quality_rate
+msgid "Quality Rate (%)"
+msgstr "Kalite Oranı (%)"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__spreadsheet_id
+msgid "Quality Spreadsheet"
+msgstr "Kalite Hesap Tablosu"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_spreadsheet.py:0
+msgid "Quality Spreadsheet — %s"
+msgstr "Kalite Hesap Tablosu — %s"
+
+#. module: quality
+#: model:ir.model,name:quality.model_quality_alert_team
+msgid "Quality Team"
+msgstr "Kalite Ekibi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__team_ids
+msgid "Quality Teams"
+msgstr "Kalite Ekipleri"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_check__measure_on__move_line
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_on__move_line
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__qty_tested
+msgid "Quantity Tested"
+msgstr "Test Edilen Miktar"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__qty_to_test
+msgid "Quantity to Test"
+msgstr "Test Edilecek Miktar"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_frequency_type__random
+msgid "Randomly"
+msgstr "Rastgele"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__alias_force_thread_id
+msgid "Record Thread ID"
+msgstr "Kayıt Dizini ID'si"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__name
+#: model:ir.model.fields,field_description:quality.field_quality_check__name
+#: model:ir.model.fields,field_description:quality.field_quality_point__name
+msgid "Reference"
+msgstr "Referans"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__user_id
+#: model:ir.model.fields,field_description:quality.field_quality_point__user_id
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__activity_user_id
+#: model:ir.model.fields,field_description:quality.field_quality_check__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__reason_id
+msgid "Root Cause"
+msgstr "Kök Neden"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__message_has_sms_error
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__message_has_sms_error
+#: model:ir.model.fields,field_description:quality.field_quality_check__message_has_sms_error
+#: model:ir.model.fields,field_description:quality.field_quality_point__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslimat Hatası"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_point.py:0
+msgid "SPC Control Chart — %s"
+msgstr "SPC Kontrol Grafiği — %s"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert_stage__sequence
+#: model:ir.model.fields,field_description:quality.field_quality_alert_team__sequence
+#: model:ir.model.fields,field_description:quality.field_quality_point__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: quality
+#: model:quality.alert.stage,name:quality.quality_alert_stage_3
+msgid "Solved"
+msgstr "Çözüldü"
+
+#. module: quality
+#: model:quality.point.test_type,name:quality.test_type_spreadsheet
+msgid "Spreadsheet"
+msgstr "Hesap Tablosu"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__spreadsheet_data
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__spreadsheet_data
+msgid "Spreadsheet Payload"
+msgstr "Hesap Tablosu Yükü"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__spreadsheet_template_id
+#: model:ir.model.fields,field_description:quality.field_quality_point__spreadsheet_template_id
+msgid "Spreadsheet Template"
+msgstr "Hesap Tablosu Şablonu"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__stage_id
+msgid "Stage"
+msgstr "Aşama"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__standard_deviation
+msgid "Standard Deviation"
+msgstr "Standart Sapma"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__quality_state
+msgid "Status"
+msgstr "Durum"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert__activity_state
+#: model:ir.model.fields,help:quality.field_quality_check__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Etkinliklere dayalı durum\n"
+"Gecikti: Bitiş tarihi geçti\n"
+"Bugün: Etkinlik tarihi bugün\n"
+"Planlandı: Gelecek etkinlikler."
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__move_id
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__check_cell
+#: model:ir.model.fields,field_description:quality.field_quality_point__spreadsheet_check_cell
+#: model:ir.model.fields,field_description:quality.field_quality_spreadsheet_template__check_cell
+msgid "Success Cell"
+msgstr "Başarı Hücresi"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_point.py:0
+msgid "Supplier Quality Rate — %s"
+msgstr "Tedarikçi Kalite Oranı — %s"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__supplier_count
+msgid "Suppliers"
+msgstr "Tedarikçiler"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_tag__name
+msgid "Tag Name"
+msgstr "Etiket Adı"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__tag_ids
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: quality
+#: model:quality.point.test_type,name:quality.test_type_picture
+msgid "Take a Picture"
+msgstr "Fotoğraf Çek"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__team_id
+#: model:ir.model.fields,field_description:quality.field_quality_check__team_id
+#: model:ir.model.fields,field_description:quality.field_quality_point__team_id
+msgid "Team"
+msgstr "Ekip"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__test_type
+#: model:ir.model.fields,field_description:quality.field_quality_point__test_type
+#: model:ir.model.fields,field_description:quality.field_quality_point_test_type__technical_name
+msgid "Technical Name"
+msgstr "Teknik Ad"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check_spreadsheet__template_id
+msgid "Template"
+msgstr "Şablon"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_model_id
+msgid ""
+"The model (Odoo Document Kind) to which this alias corresponds. Any incoming"
+" email that does not reply to an existing record will cause the creation of "
+"a new record of this model (e.g. a Project Task)"
+msgstr ""
+"Bu rumuzun karşılık geldiği model (Odoo Belge Türü). Mevcut bir kayda yanıt olmayan her gelen e-posta, bu modelde yeni bir kayıt oluşturulmasına neden olur (örn. bir Proje Görevi)"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert_team__alias_name
+msgid ""
+"The name of the email alias, e.g. 'jobs' if you want to catch emails for "
+"<jobs@example.odoo.com>"
+msgstr ""
+"E-posta rumuzunun adı; örn. <jobs@example.odoo.com> adresine gelen e-postaları yakalamak istiyorsanız 'jobs'"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_alert__title
+#: model:ir.model.fields,field_description:quality.field_quality_check__title
+#: model:ir.model.fields,field_description:quality.field_quality_point__title
+msgid "Title"
+msgstr "Başlık"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_check__quality_state__none
+msgid "To do"
+msgstr "Yapılacak"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__test_type_id
+#: model:ir.model.fields,field_description:quality.field_quality_point__test_type_id
+msgid "Type"
+msgstr "Tip"
+
+#. module: quality
+#: model:ir.model.fields,help:quality.field_quality_alert__activity_exception_decoration
+#: model:ir.model.fields,help:quality.field_quality_check__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna etkinliğinin türü."
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__norm_unit
+msgid "Unit"
+msgstr "Birim"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_point__norm_unit
+msgid "Unit of Measure"
+msgstr "Ölçü Birimi"
+
+#. module: quality
+#. odoo-python
+#: code:addons/quality/models/quality_check.py:0
+msgid "Upload a photo before marking this picture inspection as passed."
+msgstr "Bu resim denetimini geçti olarak işaretlemeden önce bir fotoğraf yükleyin."
+
+#. module: quality
+#: model:res.groups,name:quality.group_quality_user
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_alert__priority__3
+msgid "Very High"
+msgstr "Çok Yüksek"
+
+#. module: quality
+#: model:ir.model.fields,field_description:quality.field_quality_check__warning_message
+msgid "Warning"
+msgstr "Uyarı"
+
+#. module: quality
+#: model:ir.model.fields.selection,name:quality.selection__quality_point__measure_frequency_unit__week
+msgid "Weeks"
+msgstr "Haftalar"
+
+#. module: quality
+#: model:quality.reason,name:quality.quality_reason_operation
+msgid "Work Operation"
+msgstr "İş Operasyonu"
+
+#. module: quality
+#: model:quality.reason,name:quality.quality_reason_workcenter
+msgid "Workcenter Failure"
+msgstr "İş Merkezi Arızası"

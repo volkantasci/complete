@@ -1,0 +1,1052 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:54+0000\n"
+"PO-Revision-Date: 2026-12-29 16:30+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: mrp_mps
+#: model:ir.module.module,description:base.module_mrp_mps
+msgid ""
+"# Master Production Schedule (`mrp_mps`)\n"
+"\n"
+"Interactive period-based planning workspace for Complete (Odoo 20 Community).\n"
+"\n"
+"## Features\n"
+"\n"
+"- Period grid showing starting inventory, direct and indirect demand forecasts, replenishment and forecasted stock.\n"
+"- Multi-level BoM demand propagation with batch-size rounding and minimum replenishment floors. Indirect-demand and phantom-kit component ratios convert BoM quantities from the BoM unit into the schedule product unit without intermediate rounding; grid values keep their baseline rounding.\n"
+"- Manual forecast and replenishment overrides with reset.\n"
+"- Automated daily replenishment cron and manual lead-time ordering.\n"
+"- Schedule dates (procurement deadline, indirect-demand floor and first-period forecast) follow the user's local date rather than the server date.\n"
+"- Zero quantities render muted in the grid only while the cell is not focused; a focused forecast or replenish input shows the normal foreground colour.\n"
+"- Suggest Forecasted Demand wizard and Actual Replenishment drill-downs.\n"
+"- Excel import template for bulk schedules.\n"
+"\n"
+"## License\n"
+"\n"
+"AGPL-3.0-only. Copyright 2026 Complete contributors.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Master Production Schedule Grid](../../docs/assets/mrp_mps/mps_grid.png)\n"
+"- [Focused Zero Replenish Cell](../../docs/assets/mrp_mps/mps_zero_focus.png)\n"
+"- [Master Production Schedule Grid — Dark](../../docs/assets/mrp_mps/mps_grid.dark.png)\n"
+"- [Focused Zero Replenish Cell — Dark](../../docs/assets/mrp_mps/mps_zero_focus.dark.png)\n"
+"- [Manufacturing Settings — MPS](../../docs/assets/mrp_mps/mps_settings.png)\n"
+"- [Mobile MPS Grid](../../docs/assets/mrp_mps/mps_grid.mobile.png)\n"
+msgstr ""
+"# Ana Üretim Planı (`mrp_mps`)\n"
+"\n"
+"Complete (Odoo 20 Topluluk) için dönem tabanlı etkileşimli planlama çalışma alanı.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- Başlangıç envanteri, doğrudan ve dolaylı talep tahminleri, ikmal ve öngörülen stoku gösteren dönem ızgarası.\n"
+"- Toplu boyut yuvarlama ve asgari ikmal tabanlarıyla çok seviyeli Ürün Reçetesi talep yayılımı. Dolaylı talep ve hayalet kit bileşen oranları, Ürün Reçetesi miktarlarını Ürün Reçetesi biriminden plan ürünü birimine ara yuvarlama olmadan dönüştürür; ızgara değerleri temel yuvarlamalarını korur.\n"
+"- Sıfırlamalı manuel tahmin ve ikmal geçersiz kılmaları.\n"
+"- Otomatik günlük ikmal zamanlanmış görevi ve manuel temin süresi siparişi.\n"
+"- Plan tarihleri (tedarik son tarihi, dolaylı talep tabanı ve ilk dönem tahmini) sunucu tarihi yerine kullanıcının yerel tarihini izler.\n"
+"- Sıfır miktarlar ızgarada yalnızca hücre odaklı değilken soluk gösterilir; odaklı bir tahmin veya ikmal girdisi normal ön plan rengini gösterir.\n"
+"- Tahmini Talep Öner sihirbazı ve Gerçekleşen İkmal ayrıntılı incelemeleri.\n"
+"- Toplu planlar için Excel içe aktarma şablonu.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"AGPL-3.0-only. Telif hakkı 2026 Complete contributors.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Ana Üretim Planı Izgarası](../../docs/assets/mrp_mps/mps_grid.png)\n"
+"- [Odaklı Sıfır İkmal Hücresi](../../docs/assets/mrp_mps/mps_zero_focus.png)\n"
+"- [Ana Üretim Planı Izgarası — Koyu](../../docs/assets/mrp_mps/mps_grid.dark.png)\n"
+"- [Odaklı Sıfır İkmal Hücresi — Koyu](../../docs/assets/mrp_mps/mps_zero_focus.dark.png)\n"
+"- [Üretim Ayarları — MPS](../../docs/assets/mrp_mps/mps_settings.png)\n"
+"- [Mobil MPS Izgarası](../../docs/assets/mrp_mps/mps_grid.mobile.png)\n"
+""
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/wizards/mrp_mps_forecast_details.py:0
+msgid "%(count)s %(label)s (%(qty)s Units)"
+msgstr "%(count)s %(label)s (%(qty)s Adet)"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_bom_form_view_inherit_mps
+msgid "<span class=\"o_stat_text\">Schedules</span>"
+msgstr "<span class=\"o_stat_text\">Planlar</span>"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.res_config_settings_view_form
+msgid "<span class=\"text-nowrap\">Daily</span>"
+msgstr "<span class=\"text-nowrap\">Günlük</span>"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.res_config_settings_view_form
+msgid "<span class=\"text-nowrap\">Monthly</span>"
+msgstr "<span class=\"text-nowrap\">Aylık</span>"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.res_config_settings_view_form
+msgid "<span class=\"text-nowrap\">Weekly</span>"
+msgstr "<span class=\"text-nowrap\">Haftalık</span>"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.res_config_settings_view_form
+msgid "<span class=\"text-nowrap\">Yearly</span>"
+msgstr "<span class=\"text-nowrap\">Yıllık</span>"
+
+#. module: mrp_mps
+#: model:ir.model.constraint,message:mrp_mps.constraint_mrp_production_schedule_warehouse_product_ref_uniq
+msgid ""
+"A production schedule already exists for this product in this warehouse."
+msgstr "Bu ürün için bu depoda zaten bir üretim planı var."
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "ATP /"
+msgstr "ATP /"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Actions"
+msgstr "Aksiyonlar"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Actual /"
+msgstr "Gerçekleşen /"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_mps_forecast_suggestion__based_on__actual_demand
+msgid "Actual Demand"
+msgstr "Gerçekleşen Talep"
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/models/mrp_production_schedule.py:0
+msgid "Actual Demand %(period)s (%(start)s - %(stop)s)"
+msgstr "Gerçekleşen Talep %(period)s (%(start)s - %(stop)s)"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Actual Demand Y-1"
+msgstr "Gerçekleşen Talep Y-1"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Actual Demand Y-2"
+msgstr "Gerçekleşen Talep Y-2"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_forecast_details_form_view
+msgid "Actual Replenishment"
+msgstr "Gerçekleşen İkmal"
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/models/mrp_production_schedule.py:0
+msgid "Actual Replenishment %(product)s %(period)s (%(start)s - %(stop)s)"
+msgstr "Gerçekleşen İkmal %(product)s %(period)s (%(start)s - %(stop)s)"
+
+#. module: mrp_mps
+#: model:ir.model,name:mrp_mps.model_mrp_mps_forecast_details
+msgid "Actual Replenishment Drill-down"
+msgstr "Gerçekleşen İkmal Ayrıntılı İncelemesi"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+#: model:ir.actions.act_window,name:mrp_mps.action_mrp_mps_form_view
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_production_schedule_form_view
+msgid "Add a Product"
+msgstr "Ürün Ekle"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__allowed_route_ids
+msgid "Allowed Route"
+msgstr "İzin Verilen Rota"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_forecast_suggestion_form_view
+msgid "Apply"
+msgstr "Uygula"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_production_schedule__route_id
+msgid ""
+"Apply specific route for the replenishment instead of product's default "
+"routes."
+msgstr "İkmal için ürünün varsayılan rotaları yerine belirli bir rota uygula."
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_production_schedule__replenish_trigger__automated
+msgid "Automated"
+msgstr "Otomatik"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "Automatically Replenished"
+msgstr "Otomatik İkmal Edilir"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__quantity_before_scale
+msgid "Base Quantity"
+msgstr "Temel Miktar"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__based_on
+msgid "Based on"
+msgstr "Dayalı"
+
+#. module: mrp_mps
+#: model:ir.model,name:mrp_mps.model_mrp_bom
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__bom_id
+msgid "Bill of Material"
+msgstr "Ürün Reçetesi"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_production_schedule__mps_sequence
+msgid "BoM hierarchy depth so finished goods display above components."
+msgstr ""
+"Ürün reçetesi hiyerarşisi derinliği; böylece mamuller bileşenlerin üzerinde görünür."
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_purchase_order__date_planned_mps
+msgid ""
+"Calendar-day planned date of the earliest order line, keeping MPS periods "
+"apart."
+msgstr ""
+"En erken sipariş satırının takvim günü plan tarihi; MPS dönemleri birbirinden ayrık kalır."
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__forecast_ids
+msgid "Cell Overrides"
+msgstr "Hücre Geçersiz Kılmaları"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_forecast_details_form_view
+msgid "Close"
+msgstr "Kapat"
+
+#. module: mrp_mps
+#: model:ir.model,name:mrp_mps.model_res_company
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_forecast_suggestion_form_view
+msgid "Compute period demand forecasts from historical or actual demand."
+msgstr "Geçmiş veya gerçekleşen talepten dönem talep tahminlerini hesapla."
+
+#. module: mrp_mps
+#: model:ir.model,name:mrp_mps.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__create_uid
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__create_uid
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__create_uid
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__create_date
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__create_date
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__create_date
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__res_company__manufacturing_period__day
+msgid "Daily"
+msgstr "Günlük"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__manufacturing_period_to_display_day
+#: model:ir.model.fields,field_description:mrp_mps.field_res_config_settings__manufacturing_period_to_display_day
+msgid "Daily Periods"
+msgstr "Günlük Dönemler"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__date
+msgid "Date"
+msgstr "Tarih"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_product_forecast__date
+msgid "Day the override applies to, judged on the active period scale."
+msgstr ""
+"Geçersiz kılmanın uygulandığı gün; etkin dönem ölçeğine göre değerlendirilir."
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__route_id_placeholder
+msgid "Default Route"
+msgstr "Varsayılan Rota"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__manufacturing_period
+#: model:ir.model.fields,field_description:mrp_mps.field_res_config_settings__manufacturing_period
+msgid "Default Time Range"
+msgstr "Varsayılan Zaman Aralığı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_res_company__manufacturing_period
+#: model:ir.model.fields,help:mrp_mps.field_res_config_settings__manufacturing_period
+msgid "Default period granularity of the schedule grid."
+msgstr "Plan ızgarasının varsayılan dönem ayrıntı düzeyi."
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_production_schedule__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "Tüm stok operasyonları için kullanılan varsayılan ölçü birimi."
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_control_panel.js:0
+#: code:addons/mrp_mps/static/src/js/mrp_mps_main.js:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_main.js:0
+msgid "Delete schedules"
+msgstr "Planları sil"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_main.js:0
+msgid "Delete the selected production schedules?"
+msgstr "Seçili üretim planları silinsin mi?"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_main.js:0
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_forecast_suggestion_form_view
+msgid "Discard"
+msgstr "Sil"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_bom__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_product_product__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_product_template__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:mrp_mps.field_stock_rule__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_production_schedule_form_view
+msgid "Don't Import"
+msgstr "İçe Aktarma"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Download import template"
+msgstr "İçe aktarma şablonunu indir"
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/models/res_company.py:0
+msgid "Each period scale must display at least one period."
+msgstr "Her dönem ölçeği en az bir dönem göstermelidir."
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_control_panel.js:0
+msgid "Export"
+msgstr "Dışa Aktar"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_product_forecast__replenish_qty_updated
+msgid "Flagged once a planner edits the replenishment cell of a period."
+msgstr "Bir planlayıcı bir dönemin ikmal hücresini düzenlediğinde işaretlenir."
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_production_schedule__min_to_replenish_qty
+msgid "Floor applied when a replenishment is required."
+msgstr "İkmal gerektiğinde uygulanan taban."
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__forecast_qty
+msgid "Forecast Quantity"
+msgstr "Tahmin Miktarı"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_production_schedule__replenish_state__low_forecast
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "Forecast Too Low"
+msgstr "Tahmin Çok Düşük"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Forecasted Demand"
+msgstr "Öngörülen Talep"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Forecasted Stock"
+msgstr "Öngörülen Stok"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_bom__id
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__id
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__id
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__id
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__id
+#: model:ir.model.fields,field_description:mrp_mps.field_product_product__id
+#: model:ir.model.fields,field_description:mrp_mps.field_product_template__id
+#: model:ir.model.fields,field_description:mrp_mps.field_purchase_order__id
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__id
+#: model:ir.model.fields,field_description:mrp_mps.field_res_config_settings__id
+#: model:ir.model.fields,field_description:mrp_mps.field_stock_rule__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/models/mrp_production_schedule.py:0
+msgid "Import Template for Master Production Schedule"
+msgstr "Ana Üretim Planı İçe Aktarma Şablonu"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Import records"
+msgstr "Kayıtları içe aktar"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__move_ids
+msgid "Incoming Moves"
+msgstr "Gelen Hareketler"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__is_indirect
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "Indirect Demand"
+msgstr "Dolaylı Talep"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Indirect Demand Forecast"
+msgstr "Dolaylı Talep Tahmini"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_mps_forecast_suggestion__based_on__one_year
+msgid "Last 12 Months"
+msgstr "Son 12 Ay"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_mps_forecast_suggestion__based_on__three_months
+msgid "Last 3 Months"
+msgstr "Son 3 Ay"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_mps_forecast_suggestion__based_on__30_days
+msgid "Last 30 Days"
+msgstr "Son 30 Gün"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__write_uid
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__write_uid
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__write_uid
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__write_date
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__write_date
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__write_date
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_mps_forecast_suggestion__based_on__last_year
+msgid "Last Year"
+msgstr "Geçen Yıl"
+
+#. module: mrp_mps
+#: model:ir.ui.menu,name:mrp_mps.mrp_mps_menu_planning
+msgid "MPS"
+msgstr "MPS"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_purchase_order__date_planned_mps
+msgid "MPS Planned Date"
+msgstr "MPS Plan Tarihi"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_production_schedule__replenish_trigger__manual
+msgid "Manual"
+msgstr "Manuel"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_product_forecast__forecast_qty
+msgid "Manual direct demand forecast entered by a planner."
+msgstr "Bir planlayıcının girdiği manuel doğrudan talep tahmini."
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_product_forecast__replenish_qty
+msgid "Manual replenishment amount replacing the computed need."
+msgstr "Hesaplanan ihtiyacın yerine geçen manuel ikmal miktarı."
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "Manually Replenished"
+msgstr "Manuel İkmal Edilir"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__is_manufacture_route
+msgid "Manufacture Route"
+msgstr "Üretim Rotası"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__manufacture_count
+msgid "Manufacturing Count"
+msgstr "Üretim Sayısı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__manufacture_string
+msgid "Manufacturing Label"
+msgstr "Üretim Etiketi"
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/wizards/mrp_mps_forecast_details.py:0
+msgid "Manufacturing Orders"
+msgstr "Üretim Emirleri"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__manufacture_qty
+msgid "Manufacturing Units"
+msgstr "Üretim Adedi"
+
+#. module: mrp_mps
+#: model:ir.actions.client,name:mrp_mps.action_mrp_mps
+#: model:ir.module.module,shortdesc:base.module_mrp_mps
+#: model:ir.ui.menu,name:mrp_mps.mrp_mps_report_menu
+#: model:ir.ui.menu,name:mrp_mps.stock_mrp_mps_report_menu
+msgid "Master Production Schedule"
+msgstr "Ana Üretim Planı"
+
+#. module: mrp_mps
+#: model:ir.model,name:mrp_mps.model_mrp_product_forecast
+msgid "Master Production Schedule Cell Override"
+msgstr "Ana Üretim Planı Hücre Geçersiz Kılması"
+
+#. module: mrp_mps
+#: model:ir.model,name:mrp_mps.model_mrp_production_schedule
+msgid "Master Production Schedule Entry"
+msgstr "Ana Üretim Planı Girdisi"
+
+#. module: mrp_mps
+#: model:ir.actions.server,name:mrp_mps.ir_cron_replenish_automated_mps_ir_actions_server
+msgid "Master Production Schedule: replenish automated schedules"
+msgstr "Ana Üretim Planı: otomatik planları ikmal et"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_production_schedule__forecast_target_qty
+msgid "Minimum stock target to hold at the end of each period."
+msgstr "Her dönemin sonunda tutulacak asgari stok hedefi."
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_main.js:0
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__min_to_replenish_qty
+msgid "Minimum to Replenish"
+msgstr "Asgari İkmal Miktarı"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__res_company__manufacturing_period__month
+msgid "Monthly"
+msgstr "Aylık"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__manufacturing_period_to_display_month
+#: model:ir.model.fields,field_description:mrp_mps.field_res_config_settings__manufacturing_period_to_display_month
+msgid "Monthly Periods"
+msgstr "Aylık Dönemler"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_production_schedule__replenish_trigger__never
+msgid "Never"
+msgstr "Asla"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Next"
+msgstr "Sonraki"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "Not Replenished from MPS"
+msgstr "MPS'den İkmal Edilmez"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_product_template__schedule_count
+msgid "Number of Master Production Schedule entries for this product."
+msgstr "Bu ürün için Ana Üretim Planı girdisi sayısı."
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.res_config_settings_view_form
+msgid "Number of Periods"
+msgstr "Dönem Sayısı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_mps_forecast_suggestion__period
+msgid "One-based period index; zero applies the suggestion to every period."
+msgstr "Bir tabanlı dönem dizini; sıfır, öneriyi her döneme uygular."
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/models/res_company.py:0
+msgid "Only manufacturing managers can change schedule row visibility."
+msgstr "Plan satırı görünürlüğünü yalnızca üretim yöneticileri değiştirebilir."
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_control_panel.js:0
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Order"
+msgstr "Sipariş"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__percent_factor
+msgid "Percentage"
+msgstr "Yüzde"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__period
+msgid "Period"
+msgstr "Dönem"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__period_choices_json
+msgid "Period Choices"
+msgstr "Dönem Seçenekleri"
+
+#. module: mrp_mps
+#: model:ir.module.module,summary:base.module_mrp_mps
+msgid ""
+"Period-based master production schedule workspace with multi-level BoM "
+"demand propagation and replenishment"
+msgstr ""
+"Çok seviyeli Ürün Reçetesi talep yayılımı ve ikmalli dönem tabanlı ana üretim planı çalışma alanı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__preview_text
+msgid "Preview"
+msgstr "Önizle"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Previous"
+msgstr "Önceki"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__procurement_launched
+msgid "Procurement Launched"
+msgstr "Tedarik Başlatıldı"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_main.js:0
+#: model:ir.model,name:mrp_mps.model_product_template
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__product_id
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__product_id
+msgid "Product"
+msgstr "Ürün"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__product_category_id
+msgid "Product Category"
+msgstr "Ürün Kategorisi"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__product_tmpl_id
+msgid "Product Template"
+msgstr "Ürün Şablonu"
+
+#. module: mrp_mps
+#: model:ir.model,name:mrp_mps.model_product_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__production_schedule_id
+msgid "Production Schedule"
+msgstr "Üretim Planı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__mrp_mps_ids
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "Production Schedules"
+msgstr "Üretim Planları"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__warehouse_id
+msgid "Production Warehouse"
+msgstr "Üretim Deposu"
+
+#. module: mrp_mps
+#: model:ir.model,name:mrp_mps.model_purchase_order
+msgid "Purchase Order"
+msgstr "Satınalma Siparişi"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__rfq_count
+msgid "RFQ Count"
+msgstr "Teklif Talebi Sayısı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__rfq_string
+msgid "RFQ Label"
+msgstr "Teklif Talebi Etiketi"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__rfq_qty
+msgid "RFQ Units"
+msgstr "Teklif Talebi Adedi"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__moves_count
+msgid "Receipt Count"
+msgstr "Alım Sayısı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__moves_string
+msgid "Receipt Label"
+msgstr "Alım Etiketi"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__moves_qty
+msgid "Receipt Units"
+msgstr "Alım Adedi"
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/wizards/mrp_mps_forecast_details.py:0
+msgid "Receipts"
+msgstr "Alımlar"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__replenish_qty_updated
+msgid "Replenish Overridden"
+msgstr "İkmal Geçersiz Kılındı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_product_forecast__replenish_qty
+msgid "Replenish Quantity"
+msgstr "İkmal Miktarı"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__replenish_state
+msgid "Replenishment State"
+msgstr "İkmal Durumu"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_production_schedule__replenish_state__excessive_replenishment
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "Replenishment Too High"
+msgstr "İkmal Çok Yüksek"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_production_schedule__replenish_state__under_replenishment
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "Replenishment Too Low"
+msgstr "İkmal Çok Düşük"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_main.js:0
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__replenish_trigger
+msgid "Replenishment Trigger"
+msgstr "İkmal Tetikleyicisi"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Replenishment:"
+msgstr "İkmal:"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__purchase_order_line_ids
+msgid "Request for Quotation Lines"
+msgstr "Teklif Talebi Satırları"
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/wizards/mrp_mps_forecast_details.py:0
+msgid "Requests for Quotation"
+msgstr "Teklif Talepleri"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Reset"
+msgstr "Sıfırla"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__route_id
+msgid "Route"
+msgstr "Rota"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_production_schedule__specified_route_id
+msgid "Route forced by the planner instead of the product default."
+msgstr "Planlayıcının ürün varsayılanı yerine zorladığı rota."
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Rows"
+msgstr "Satırlar"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_main.js:0
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__forecast_target_qty
+msgid "Safety Stock Target"
+msgstr "Emniyet Stoku Hedefi"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_production_schedule__is_indirect
+msgid "Schedule driven by demand of a parent product BoM."
+msgstr "Üst ürün Ürün Reçetesi talebiyle yönlendirilen plan."
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_product_product__schedule_count
+#: model:ir.model.fields,field_description:mrp_mps.field_product_template__schedule_count
+#: model_terms:ir.ui.view,arch_db:mrp_mps.product_normal_form_view_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.product_template_only_form_view_mps
+msgid "Schedules"
+msgstr "Planlar"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__mps_sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: mrp_mps
+#: model:ir.model.fields,help:mrp_mps.field_mrp_product_forecast__procurement_launched
+msgid "Set when a replenishment for this period has already been ordered."
+msgstr "Bu dönem için bir ikmal zaten sipariş edildiğinde ayarlanır."
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_actual_demand
+msgid "Show Actual Demand"
+msgstr "Gerçekleşen Talebi Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_actual_demand_year_minus_1
+msgid "Show Actual Demand Y-1"
+msgstr "Gerçekleşen Talep Y-1'i Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_actual_demand_year_minus_2
+msgid "Show Actual Demand Y-2"
+msgstr "Gerçekleşen Talep Y-2'yi Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_actual_replenishment
+msgid "Show Actual Replenishment"
+msgstr "Gerçekleşen İkmali Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_available_to_promise
+msgid "Show Available to Promise"
+msgstr "Vaaden Kullanılabilir'i Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__show_bom
+msgid "Show Bom"
+msgstr "Ürün Reçetesini Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_demand_forecast
+msgid "Show Demand Forecast"
+msgstr "Talep Tahminini Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_safety_stock
+msgid "Show Forecasted Stock"
+msgstr "Öngörülen Stoku Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_indirect_actual_demand
+msgid "Show Indirect Actual Demand"
+msgstr "Dolaylı Gerçekleşen Talebi Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_indirect_demand
+msgid "Show Indirect Demand Forecast"
+msgstr "Dolaylı Talep Tahminini Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_starting_inventory
+msgid "Show Starting Inventory"
+msgstr "Başlangıç Envanterini Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__mrp_mps_show_to_replenish
+msgid "Show To Replenish"
+msgstr "İkmal Edilecekleri Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__show_vendor
+msgid "Show Vendor"
+msgstr "Tedarikçiyi Göster"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__specified_route_id
+msgid "Specific Route"
+msgstr "Belirli Rota"
+
+#. module: mrp_mps
+#: model:ir.model,name:mrp_mps.model_stock_rule
+msgid "Stock Rule"
+msgstr "Stok Kuralı"
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/wizards/mrp_mps_forecast_suggestion.py:0
+#: model:ir.model,name:mrp_mps.model_mrp_mps_forecast_suggestion
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_forecast_suggestion_form_view
+msgid "Suggest Forecasted Demand"
+msgstr "Tahmini Talep Öner"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "Suggest forecast"
+msgstr "Tahmin öner"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_suggestion__quantity
+msgid "Suggested Quantity"
+msgstr "Önerilen Miktar"
+
+#. module: mrp_mps
+#: model:ir.model.constraint,message:mrp_mps.constraint_res_company_manufacturing_period_counts_positive
+msgid "The number of periods to display must be at least one."
+msgstr "Gösterilecek dönem sayısı en az bir olmalıdır."
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/wizards/mrp_mps_forecast_suggestion.py:0
+msgid "The scaling percentage cannot be negative."
+msgstr "Ölçekleme yüzdesi negatif olamaz."
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__name
+msgid "Title"
+msgstr "Başlık"
+
+#. module: mrp_mps
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "To Forecast"
+msgstr "Tahmin Edilecek"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__mrp_production_schedule__replenish_state__to_replenish
+#: model_terms:ir.ui.view,arch_db:mrp_mps.mrp_mps_search_view
+msgid "To Replenish"
+msgstr "İkmal Edilecek"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_mps_forecast_details__total_qty
+msgid "Total Units"
+msgstr "Toplam Adet"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__uom_id
+msgid "Unit of Measure"
+msgstr "Ölçü Birimi"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_control_panel.js:0
+msgid "Update forecast"
+msgstr "Tahmini Güncelle"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_mrp_production_schedule__supplier_id
+msgid "Vendor"
+msgstr "Tedarikçi"
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/js/mrp_mps_main.js:0
+msgid "Warehouse"
+msgstr "Depo"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__res_company__manufacturing_period__week
+msgid "Weekly"
+msgstr "Haftalık"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__manufacturing_period_to_display_week
+#: model:ir.model.fields,field_description:mrp_mps.field_res_config_settings__manufacturing_period_to_display_week
+msgid "Weekly Periods"
+msgstr "Haftalık Dönemler"
+
+#. module: mrp_mps
+#: model:ir.model.fields.selection,name:mrp_mps.selection__res_company__manufacturing_period__year
+msgid "Yearly"
+msgstr "Yıllık"
+
+#. module: mrp_mps
+#: model:ir.model.fields,field_description:mrp_mps.field_res_company__manufacturing_period_to_display_year
+#: model:ir.model.fields,field_description:mrp_mps.field_res_config_settings__manufacturing_period_to_display_year
+msgid "Yearly Periods"
+msgstr "Yıllık Dönemler"
+
+#. module: mrp_mps
+#. odoo-python
+#: code:addons/mrp_mps/models/mrp_production_schedule.py:0
+msgid "You need to create a warehouse for company %s first."
+msgstr "Önce %s firması için bir depo oluşturmanız gerekir."
+
+#. module: mrp_mps
+#. odoo-javascript
+#: code:addons/mrp_mps/static/src/xml/mrp_mps_templates.xml:0
+msgid "by"
+msgstr "tarafından"

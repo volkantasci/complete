@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:54+0000\n"
+"PO-Revision-Date: 2026-12-29 16:30+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: maintenance_enterprise
+#: model:ir.module.module,description:base.module_maintenance_enterprise
+msgid ""
+"# Enterprise Maintenance (`maintenance_enterprise`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Maintenance** (`maintenance`) and **Gantt View** (`web_gantt`).\n"
+"\n"
+"- **Dependencies:** `web_gantt`, `maintenance`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds the month-scale Equipment Planning Gantt view to Maintenance requests with default **Open** and **Equipment** filters, colored request pills, current-day highlight, and a summary **Total** row.\n"
+"- Allows horizontal date-only drag rescheduling (`gantt_reschedule=True`) while blocking cross-row reassignment between different pieces of equipment with a validation error.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Equipment Planning Gantt timeline in Maintenance (desktop light)](../../docs/assets/maintenance_enterprise/01-maintenance-planning-equipment-gantt.png)\n"
+msgstr ""
+"# Kurumsal Bakım (`maintenance_enterprise`)\n"
+"\n"
+"**Bakım** (`maintenance`) ve **Gantt Görünümü** (`web_gantt`) modüllerini bağlayan otomatik yüklenen köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `web_gantt`, `maintenance`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Bakım taleplerine aylık ölçekte **Ekipman Planlama** Gantt görünümü ekler; varsayılan **Açık** ve **Ekipman** filtreleri, renkli talep etiketleri, geçerli gün vurgusu ve özet bir **Toplam** satırı içerir.\n"
+"- Yatay olarak yalnızca tarih değiştiren yeniden planlamaya izin verir (`gantt_reschedule=True`); farklı ekipmanlar arasında satırlar arası yeniden atamayı doğrulama hatasıyla engeller.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Bakım modülünde Ekipman Planlama Gantt zaman çizelgesi (masaüstü açık tema)](../../docs/assets/maintenance_enterprise/01-maintenance-planning-equipment-gantt.png)\n"
+""
+
+#. module: maintenance_enterprise
+#: model:ir.model.fields,field_description:maintenance_enterprise.field_maintenance_request__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: maintenance_enterprise
+#: model:ir.module.module,shortdesc:base.module_maintenance_enterprise
+msgid "Enterprise Maintenance"
+msgstr "Kurumsal Bakım"
+
+#. module: maintenance_enterprise
+#: model_terms:ir.ui.view,arch_db:maintenance_enterprise.maintenance_request_view_gantt
+#: model_terms:ir.ui.view,arch_db:maintenance_enterprise.maintenance_request_view_search_inherit_enterprise
+msgid "Equipment"
+msgstr "Ekipman"
+
+#. module: maintenance_enterprise
+#: model:ir.module.module,summary:base.module_maintenance_enterprise
+msgid "Equipment planning timeline Gantt view for Maintenance requests"
+msgstr "Bakım talepleri için ekipman planlama zaman çizelgesi Gantt görünümü"
+
+#. module: maintenance_enterprise
+#: model:ir.model.fields,field_description:maintenance_enterprise.field_maintenance_request__id
+msgid "ID"
+msgstr "ID"
+
+#. module: maintenance_enterprise
+#: model:ir.actions.act_window,name:maintenance_enterprise.maintenance_request_action_view_gantt_equipment
+#: model_terms:ir.ui.view,arch_db:maintenance_enterprise.maintenance_request_view_gantt
+msgid "Maintenance Planning"
+msgstr "Bakım Planlaması"
+
+#. module: maintenance_enterprise
+#: model:ir.model,name:maintenance_enterprise.model_maintenance_request
+msgid "Maintenance Request"
+msgstr "Bakım Talebi"
+
+#. module: maintenance_enterprise
+#: model:ir.ui.menu,name:maintenance_enterprise.maintenance_request_menu_planning_by_equipment
+msgid "Planning by Equipment"
+msgstr "Ekipmana Göre Planlama"
+
+#. module: maintenance_enterprise
+#. odoo-python
+#: code:addons/maintenance_enterprise/models/maintenance_request.py:0
+msgid ""
+"Reassigning a maintenance request to another piece of equipment by dragging "
+"on the planning timeline is not permitted."
+msgstr ""
+"Planlama zaman çizelgesinde sürükleyerek bir bakım talebini başka bir ekipmana yeniden atamaya izin verilmez."
+
+#. module: maintenance_enterprise
+#: model_terms:ir.ui.view,arch_db:maintenance_enterprise.maintenance_request_view_gantt
+msgid "Request"
+msgstr "Talep"
+
+#. module: maintenance_enterprise
+#: model_terms:ir.ui.view,arch_db:maintenance_enterprise.maintenance_request_view_gantt
+msgid "State"
+msgstr "Durum"

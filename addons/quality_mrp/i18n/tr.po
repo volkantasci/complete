@@ -1,0 +1,190 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:54+0000\n"
+"PO-Revision-Date: 2026-12-29 16:30+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: quality_mrp
+#: model_terms:ir.ui.view,arch_db:quality_mrp.mrp_production_view_form_inherit_quality
+msgid "<span class=\"o_stat_text o_mo_qc_lbl\">Quality Checks</span>"
+msgstr "<span class=\"o_stat_text o_mo_qc_lbl\">Kalite Kontrolleri</span>"
+
+#. module: quality_mrp
+#: model:ir.model.fields,field_description:quality_mrp.field_mrp_production__quality_alert_ids
+msgid "Alerts"
+msgstr "Uyarılar"
+
+#. module: quality_mrp
+#: model:ir.model.fields,field_description:quality_mrp.field_mrp_production__check_ids
+msgid "Checks"
+msgstr "Kontroller"
+
+#. module: quality_mrp
+#: model:ir.module.module,summary:base.module_quality_mrp
+msgid ""
+"Connects manufacturing orders with quality control points, checks, and "
+"alerts."
+msgstr ""
+"Üretim emirlerini kalite kontrol noktalarına, kontrollere ve uyarılara bağlar."
+
+#. module: quality_mrp
+#: model:ir.model.fields,field_description:quality_mrp.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_alert__display_name
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_check__display_name
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_check_wizard__display_name
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_point__display_name
+#: model:ir.model.fields,field_description:quality_mrp.field_stock_move__display_name
+#: model:ir.model.fields,field_description:quality_mrp.field_stock_move_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: quality_mrp
+#: model:ir.model.fields,field_description:quality_mrp.field_mrp_production__quality_check_fail
+msgid "Failed Quality Checks"
+msgstr "Başarısız Kalite Kontrolleri"
+
+#. module: quality_mrp
+#. odoo-python
+#: code:addons/quality_mrp/models/mrp_production.py:0
+msgid ""
+"Finish every outstanding quality inspection before closing manufacturing "
+"order %(ref)s."
+msgstr ""
+"%(ref)s üretim emrini kapatmadan önce bekleyen tüm kalite denetimlerini tamamlayın."
+
+#. module: quality_mrp
+#: model:ir.module.module,description:base.module_quality_mrp
+msgid ""
+"Generates manufacturing-level quality checks upon production order "
+"confirmation, blocks completion for standard operators when checks remain "
+"open, supports failure location routing, and displays quality buttons and "
+"alerts on production forms."
+msgstr ""
+"Üretim emri onaylandığında üretim düzeyinde kalite kontrolleri oluşturur, kontroller açıkken standart operatörlerin tamamlamasını engeller, başarısızlık konumu yönlendirmesini destekler ve üretim formlarında kalite düğmeleri ile uyarıları gösterir."
+
+#. module: quality_mrp
+#: model:ir.model.fields,field_description:quality_mrp.field_mrp_production__id
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_alert__id
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_check__id
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_check_wizard__id
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_point__id
+#: model:ir.model.fields,field_description:quality_mrp.field_stock_move__id
+#: model:ir.model.fields,field_description:quality_mrp.field_stock_move_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: quality_mrp
+#: model:ir.model,name:quality_mrp.model_mrp_production
+#: model_terms:ir.ui.view,arch_db:quality_mrp.report_quality_check_document_inherit_mrp
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"
+
+#. module: quality_mrp
+#: model:ir.model.fields,field_description:quality_mrp.field_mrp_production__quality_check_todo
+msgid "Pending Quality Checks"
+msgstr "Bekleyen Kalite Kontrolleri"
+
+#. module: quality_mrp
+#. odoo-python
+#: code:addons/quality_mrp/models/quality_models.py:0
+msgid "Product %(prod)s is not an output of manufacturing order %(mo)s."
+msgstr "%(prod)s ürünü, %(mo)s üretim emrinin bir çıktısı değil."
+
+#. module: quality_mrp
+#: model:ir.model,name:quality_mrp.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Hareketleri (Stok Hareket Satırı)"
+
+#. module: quality_mrp
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_alert__production_id
+#: model:ir.model.fields,field_description:quality_mrp.field_quality_check__production_id
+#: model_terms:ir.ui.view,arch_db:quality_mrp.quality_alert_view_form_inherit_mrp
+#: model_terms:ir.ui.view,arch_db:quality_mrp.quality_check_view_form_inherit_mrp
+msgid "Production Order"
+msgstr "Üretim Emri"
+
+#. module: quality_mrp
+#. odoo-python
+#: code:addons/quality_mrp/models/mrp_production.py:0
+#: model:ir.actions.server,name:quality_mrp.mrp_production_action_create_quality_alert
+#: model_terms:ir.ui.view,arch_db:quality_mrp.mrp_production_view_form_inherit_quality
+msgid "Quality Alert"
+msgstr "Kalite Uyarısı"
+
+#. module: quality_mrp
+#: model:ir.model.fields,field_description:quality_mrp.field_mrp_production__quality_alert_count
+msgid "Quality Alert Count"
+msgstr "Kalite Uyarısı Sayısı"
+
+#. module: quality_mrp
+#. odoo-python
+#: code:addons/quality_mrp/models/mrp_production.py:0
+#: model_terms:ir.ui.view,arch_db:quality_mrp.mrp_production_view_form_inherit_quality
+msgid "Quality Alerts"
+msgstr "Kalite Uyarıları"
+
+#. module: quality_mrp
+#. odoo-python
+#: code:addons/quality_mrp/models/mrp_production.py:0
+#: model:ir.actions.server,name:quality_mrp.mrp_production_action_quality_check_on_demand
+msgid "Quality Check"
+msgstr "Kalite Kontrolü"
+
+#. module: quality_mrp
+#: model:ir.model,name:quality_mrp.model_quality_check_wizard
+msgid "Quality Check Inspection Wizard"
+msgstr "Kalite Kontrolü Denetim Sihirbazı"
+
+#. module: quality_mrp
+#: model:ir.actions.act_window,name:quality_mrp.quality_check_action_mo
+#: model_terms:ir.ui.view,arch_db:quality_mrp.mrp_production_view_form_inherit_quality
+msgid "Quality Checks"
+msgstr "Kalite Kontrolleri"
+
+#. module: quality_mrp
+#. odoo-python
+#: code:addons/quality_mrp/models/mrp_production.py:0
+msgid "Quality Checks Required"
+msgstr "Kalite Kontrolleri Gerekli"
+
+#. module: quality_mrp
+#: model:ir.model,name:quality_mrp.model_quality_point
+msgid "Quality Inspection Control Point"
+msgstr "Kalite Denetim Kontrol Noktası"
+
+#. module: quality_mrp
+#: model:ir.model,name:quality_mrp.model_quality_check
+msgid "Quality Inspection Record"
+msgstr "Kalite Denetim Kaydı"
+
+#. module: quality_mrp
+#: model:ir.model,name:quality_mrp.model_quality_alert
+msgid "Quality Issue Alert"
+msgstr "Kalite Sorunu Uyarısı"
+
+#. module: quality_mrp
+#: model:ir.module.module,shortdesc:base.module_quality_mrp
+msgid "Quality features for Manufacturing"
+msgstr "Üretim için Kalite özellikleri"
+
+#. module: quality_mrp
+#. odoo-python
+#: code:addons/quality_mrp/models/quality_models.py:0
+msgid ""
+"Quantity-level inspection ('move_line') is unsupported on Manufacturing "
+"operation types. Choose Operation or Product instead."
+msgstr ""
+"Miktar düzeyi denetimi ('move_line') Üretim operasyon türlerinde desteklenmez. Bunun yerine Operasyon veya Ürün seçin."
+
+#. module: quality_mrp
+#: model:ir.model,name:quality_mrp.model_stock_move
+msgid "Stock Move"
+msgstr "Stok Hareketi"

@@ -1,0 +1,698 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:54+0000\n"
+"PO-Revision-Date: 2026-12-29 16:30+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_barcode_mrp
+#: model:ir.module.module,description:base.module_stock_barcode_mrp
+msgid ""
+"# MRP Barcode (`stock_barcode_mrp`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Barcode** (`stock_barcode`) with **Manufacturing** (`mrp`).\n"
+"\n"
+"- **Dependencies:** `stock_barcode`, `mrp`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds **Manufacturing** (`mrp_operation`) operation cards displaying ready MO counts (`count_mo_confirmed`) inside Barcode Operations, launching the fullscreen mobile Manufacturing Orders kanban (`mrp_action_kanban`) with **To Do** and **MO Ready** default filters and order/product barcode scan filtering (`filter_on_barcode`).\n"
+"- Enables fullscreen Manufacturing Order execution (`stock_barcode_mo_client_action`) with the **Producing** finished-product header card (`HeaderComponent`), `+` lot/serial generation (`set_lot_producing`), joined header edit form launching the Change Production Quantity wizard (`change_production_qty` widget), proportional scaling (`barcode_update_qty_producing`), mandatory component/tracking scan bypasses and consumption-warning guards, dedicated **Register By-Product** mode with tracked by-product `+` lot generation, partial packing (`action_put_in_pack`), backorder completion, and phantom kit explosion grouped by BoM line.\n"
+"- Dispatches Manufacturing Order and barcoded `mrp_operation` scanning from the Barcode main menu, handles atomic persistence at `/stock_barcode_mrp/save_barcode_data`, prints the RBAC-gated Manufacturing command & operation-type barcode PDF sheet (`barcode_mrp_commands_and_operation_types`, restricted to `mrp.group_mrp_user`, HTTP 404 otherwise), grants `stock_barcode.group_barcode_user` read access to `mrp.production`, `mrp.bom`, and `mrp.bom.line`, and restores the baseline Barcode Operations domain on uninstall (`restore_barcode_operation_types`).\n"
+"- **Deduplicated header package labels (R42):** the finished-line package labels beside the barcode MO header are a set — each distinct destination package name and the **No Package** label appear once, in first-seen order, when at least one finished line has a destination package; the list is empty when no finished line is packed.\n"
+"- **Scrap source location of a done order (R43):** opening the scrap form in a barcode MO session pre-fills the order's destination location for a done order (working location otherwise); scrapping the finished product of a done order records the scrap from its destination location with quantity 1 in done state. The Scrap action stays available for non-draft orders.\n"
+"- **Backorder with automatic label printing (R44):** in a barcode session (`barcode_view` context) the backorder wizard keeps the base multi-print action (`do_multi_print`) and adds a closing alternate action so the labels print and the client returns to the barcode screen with no backend redirect; any other base result becomes the plain return-to-barcode result. Non-barcode calls keep the base backorder result unchanged.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Barcode Operations screen showing Manufacturing operation card and ready counter](../../docs/assets/stock_barcode_mrp/01-barcode-operations-mrp.png)\n"
+"\n"
+"![Barcode Manufacturing Orders kanban with To Do and MO Ready filters](../../docs/assets/stock_barcode_mrp/02-barcode-mo-kanban.png)\n"
+"\n"
+"![Barcode Manufacturing Order main screen with Producing card and completed component lines](../../docs/assets/stock_barcode_mrp/03-barcode-mo-main.png)\n"
+"\n"
+"![Barcode Manufacturing Order by-products recording mode](../../docs/assets/stock_barcode_mrp/04-barcode-mo-byproducts.png)\n"
+"\n"
+"![Barcode Manufacturing Order header edit form with target production quantity trigger](../../docs/assets/stock_barcode_mrp/05-barcode-mo-header-edit.png)\n"
+"\n"
+"![Barcode Manufacturing Order component line edit form with digipad and stock availability card](../../docs/assets/stock_barcode_mrp/06-barcode-mo-line-edit.png)\n"
+"\n"
+"![Barcode Manufacturing Order Actions and Print sheet](../../docs/assets/stock_barcode_mrp/07-barcode-mo-actions.png)\n"
+"\n"
+"![Barcode Manufacturing Order main screen on mobile touch viewport](../../docs/assets/stock_barcode_mrp/22-barcode-mo-main.mobile.png)\n"
+"\n"
+"Wave R1 refreshed S6 states:\n"
+"\n"
+"![Barcode Manufacturing Orders kanban with pager 1-4 / 4, To Do and MO Ready filters](../../docs/assets/stock_barcode_mrp/22-barcode-mo-kanban.png)\n"
+"\n"
+"![Barcode Manufacturing Orders kanban on mobile](../../docs/assets/stock_barcode_mrp/22-barcode-mo-kanban.mobile.png)\n"
+"\n"
+"![Barcode Manufacturing Order WH/MO/00003 main screen with Producing card and component line](../../docs/assets/stock_barcode_mrp/23-barcode-mo-main.png)\n"
+"\n"
+"![Barcode Manufacturing Order main screen on mobile](../../docs/assets/stock_barcode_mrp/23-barcode-mo-main.mobile.png)\n"
+msgstr ""
+"# MRP Barkod (`stock_barcode_mrp`)\n"
+"\n"
+"**Barkod** (`stock_barcode`) modülünü **Üretim** (`mrp`) ile bağlayan otomatik yüklenen köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `stock_barcode`, `mrp`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Barkod Operasyonları içinde hazır ÜE sayılarını (`count_mo_confirmed`) gösteren **Üretim** (`mrp_operation`) operasyon kartları ekler; tam ekran mobil Üretim Emirleri kanbanını (`mrp_action_kanban`) **Yapılacak** ve **Hazır ÜE** varsayılan filtreleri ve sipariş/ürün barkodu tarama filtrelemesiyle (`filter_on_barcode`) açar.\n"
+"- Tam ekran Üretim Emri yürütmeyi (`stock_barcode_mo_client_action`) şunlarla etkinleştirir: **Üretiliyor** mamul başlık kartı (`HeaderComponent`), `+` lot/seri oluşturma (`set_lot_producing`), Üretim Miktarını Değiştir sihirbazını açan birleşik başlık düzenleme formu (`change_production_qty` bileşeni), orantılı ölçekleme (`barcode_update_qty_producing`), zorunlu bileşen/izleme tarama atlamaları ve tüketim uyarısı korumaları, izlenen yan ürün `+` lot oluşturmalı özel **Yan Ürün Kaydet** modu, kısmi paketleme (`action_put_in_pack`), ön teslimat tamamlama ve Ürün Reçetesi satırına göre gruplanmış hayalet kit açılımı.\n"
+"- Barkod ana menüsünden Üretim Emri ve barkodlu `mrp_operation` taramasını yönlendirir, `/stock_barcode_mrp/save_barcode_data` adresinde atomik kalıcılığı yönetir, RBAC korumalı Üretim komut ve operasyon türü barkod PDF sayfasını (`barcode_mrp_commands_and_operation_types`, `mrp.group_mrp_user` ile sınırlı, aksi durumda HTTP 404) yazdırır, `stock_barcode.group_barcode_user` grubuna `mrp.production`, `mrp.bom` ve `mrp.bom.line` için okuma erişimi verir ve kaldırma sırasında temel Barkod Operasyonları etki alanını geri yükler (`restore_barcode_operation_types`).\n"
+"- **Yinelenenleri ayıklanmış başlık paket etiketleri (R42):** barkod ÜE başlığının yanındaki mamul satırı paket etiketleri bir kümedir — her farklı hedef paket adı ve **Paket Yok** etiketi, en az bir mamul satırının hedef paketi olduğunda ilk görülme sırasına göre bir kez görünür; hiçbir mamul satırı paketlenmemişse liste boştur.\n"
+"- **Tamamlanmış siparişin hurda kaynak konumu (R43):** bir barkod ÜE oturumunda hurda formunu açmak, tamamlanmış bir sipariş için siparişin hedef konumunu önceden doldurur (aksi durumda çalışma konumunu); tamamlanmış bir siparişin mamulünü hurdaya ayırmak, hurdayı hedef konumundan miktar 1 ile yapıldı durumunda kaydeder. Hurda eylemi taslak olmayan siparişler için kullanılabilir kalır.\n"
+"- **Otomatik etiket yazdırmalı ön teslimat (R44):** bir barkod oturumunda (`barcode_view` bağlamı) ön teslimat sihirbazı temel çoklu yazdırma eylemini (`do_multi_print`) korur ve kapanışta alternatif bir eylem ekler; böylece etiketler yazdırılır ve istemci arka uç yönlendirmesi olmadan barkod ekranına döner; diğer tüm temel sonuçlar düz barkoda dönüş sonucuna dönüşür. Barkod dışı çağrılar temel ön teslimat sonucunu değiştirmeden korur.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Üretim operasyon kartı ve hazır sayacı gösteren Barkod Operasyonları ekranı](../../docs/assets/stock_barcode_mrp/01-barcode-operations-mrp.png)\n"
+"\n"
+"![Yapılacak ve Hazır ÜE filtreli Barkod Üretim Emirleri kanbanı](../../docs/assets/stock_barcode_mrp/02-barcode-mo-kanban.png)\n"
+"\n"
+"![Üretiliyor kartı ve tamamlanmış bileşen satırlarıyla Barkod Üretim Emri ana ekranı](../../docs/assets/stock_barcode_mrp/03-barcode-mo-main.png)\n"
+"\n"
+"![Barkod Üretim Emri yan ürün kaydetme modu](../../docs/assets/stock_barcode_mrp/04-barcode-mo-byproducts.png)\n"
+"\n"
+"![Hedef üretim miktarı tetikleyicili Barkod Üretim Emri başlık düzenleme formu](../../docs/assets/stock_barcode_mrp/05-barcode-mo-header-edit.png)\n"
+"\n"
+"![Rakam tuş takımı ve stok kullanılabilirlik kartlı Barkod Üretim Emri bileşen satırı düzenleme formu](../../docs/assets/stock_barcode_mrp/06-barcode-mo-line-edit.png)\n"
+"\n"
+"![Barkod Üretim Emri Eylemler ve Yazdır sayfası](../../docs/assets/stock_barcode_mrp/07-barcode-mo-actions.png)\n"
+"\n"
+"![Mobil dokunmatik görünüm alanında Barkod Üretim Emri ana ekranı](../../docs/assets/stock_barcode_mrp/22-barcode-mo-main.mobile.png)\n"
+"\n"
+"R1 dalgası yenilenmiş S6 durumları:\n"
+"\n"
+"![1-4 / 4 sayfalayıcılı ve Yapılacak ile Hazır ÜE filtreli Barkod Üretim Emirleri kanbanı](../../docs/assets/stock_barcode_mrp/22-barcode-mo-kanban.png)\n"
+"\n"
+"![Mobilde Barkod Üretim Emirleri kanbanı](../../docs/assets/stock_barcode_mrp/22-barcode-mo-kanban.mobile.png)\n"
+"\n"
+"![Üretiliyor kartı ve bileşen satırıyla Barkod Üretim Emri WH/MO/00003 ana ekranı](../../docs/assets/stock_barcode_mrp/23-barcode-mo-main.png)\n"
+"\n"
+"![Mobilde Barkod Üretim Emri ana ekranı](../../docs/assets/stock_barcode_mrp/23-barcode-mo-main.mobile.png)\n"
+""
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Add"
+msgstr "Ekle"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Add a line"
+msgstr "Satır ekle"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.view_picking_type_form
+msgid "Allow extra components"
+msgstr "Fazladan bileşene izin ver"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.view_picking_type_form
+msgid "Allow full order validation"
+msgstr "Tam sipariş doğrulamasına izin ver"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,help:stock_barcode_mrp.field_stock_move_line__pick_type_create_components_lots
+msgid "Allow to create new lot/serial numbers for the components"
+msgstr "Bileşenler için yeni lot/seri numaraları oluşturmaya izin ver"
+
+#. module: stock_barcode_mrp
+#: model:ir.actions.client,name:stock_barcode_mrp.stock_barcode_mo_client_action
+msgid "Barcode Manufacturing Order"
+msgstr "Barkod Üretim Emri"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.res_config_settings_view_form
+msgid "Barcode Nomenclature"
+msgstr "Barkod Kural Seti"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_production__move_byproduct_line_ids
+msgid "By-Product Move Lines"
+msgstr "Yan Ürün Hareket Satırları"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.view_cancel_barcode_operation_mrp_form
+msgid "Cancel Manufacturing Order"
+msgstr "Üretim Emrini İptal Et"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Change target production quantity"
+msgstr "Hedef üretim miktarını değiştir"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Choose a product and a positive quantity to scrap."
+msgstr "Hurdaya atmak için bir ürün ve pozitif bir miktar seçin."
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Choose a product before saving the line."
+msgstr "Satırı kaydetmeden önce bir ürün seçin."
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Choose a tracked by-product line to generate a tracking number."
+msgstr "İzleme numarası oluşturmak için izlenen bir yan ürün satırı seçin."
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.view_picking_type_form
+msgid "Component"
+msgstr "Bileşen"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.stock_move_line_product_selector
+msgid "Component Line"
+msgstr "Bileşen Satırı"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.mrp_barcode_form
+msgid "Components"
+msgstr "Bileşenler"
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.res_config_settings_view_form
+msgid "Configure Product Barcodes"
+msgstr "Ürün Barkodlarını Yapılandır"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.mrp_product_selector
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.stock_move_line_product_selector
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_stock_barcode_cancel_operation
+msgid "Confirm cancellation of a warehouse barcode operation"
+msgstr "Bir depo barkod operasyonunun iptalini onayla"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_move_line__pick_type_create_components_lots
+msgid "Create New Lots/Serial Numbers for Components"
+msgstr "Bileşenler için Yeni Lot/Seri Numaraları Oluştur"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid ""
+"Creating new component tracking numbers is disabled for this operation type."
+msgstr ""
+"Bu operasyon türü için yeni bileşen izleme numaraları oluşturma devre dışı."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Destination Location"
+msgstr "Hedef Konum"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.mrp_product_selector
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.stock_move_line_product_selector
+msgid "Discard"
+msgstr "Sil"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_consumption_warning__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_production_backorder__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_product_product__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_barcode_cancel_operation__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_move__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_picking_type__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Duplicate serial numbers are not permitted on the same order."
+msgstr "Aynı siparişte yinelenen seri numaralarına izin verilmez."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_header_component.xml:0
+msgid "Edit producing details"
+msgstr "Üretim ayrıntılarını düzenle"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Empty barcode"
+msgstr "Boş barkod"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Enter lot or serial number..."
+msgstr "Lot veya seri numarası girin..."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Finished Product"
+msgstr "Mamul Ürün"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Generate by-product lot"
+msgstr "Yan ürün lotu oluştur"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_header_component.xml:0
+msgid "Generate lot or serial number"
+msgstr "Lot veya seri numarası oluştur"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_consumption_warning__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_production__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_production_backorder__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_product_product__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_res_config_settings__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_barcode_cancel_operation__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_move__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_move_line__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_picking__id
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_picking_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/stock_extensions.py:0
+msgid ""
+"Kit lines were replaced with their component items. Verify the components "
+"and validate again."
+msgstr ""
+"Kit satırları bileşen öğeleriyle değiştirildi. Bileşenleri doğrulayıp yeniden doğrulama yapın."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Lot/Serial Number"
+msgstr "Lot/Seri Numarası"
+
+#. module: stock_barcode_mrp
+#: model:ir.module.module,shortdesc:base.module_stock_barcode_mrp
+msgid "MRP Barcode"
+msgstr "MRP Barkod"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+#: model:ir.actions.act_window,name:stock_barcode_mrp.mrp_action_kanban
+msgid "Manufacturing"
+msgstr "Üretim"
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_mrp_production
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_barcode_cancel_operation__production_id
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "New Manufacturing Order"
+msgstr "Yeni Üretim Emri"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "No Barcode"
+msgstr "Barkod Yok"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "No Package"
+msgstr "Paket Yok"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "No matching order"
+msgstr "Eşleşen sipariş yok"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid ""
+"No ready manufacturing order matches '%(code)s'. Scan a product or order "
+"barcode."
+msgstr ""
+"'%(code)s' ile eşleşen hazır üretim emri yok. Bir ürün veya sipariş barkodu tarayın."
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "No scrap location is configured for this company."
+msgstr "Bu firma için hurda konumu yapılandırılmamış."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "On Hand"
+msgstr "Stokta"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Only active manufacturing orders can be produced."
+msgstr "Yalnızca etkin üretim emirleri üretilebilir."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Operations"
+msgstr "Operasyonlar"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.mrp_barcode_form
+msgid "Order Details"
+msgstr "Sipariş Ayrıntıları"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_barcode_cancel_operation__production_name
+msgid "Order Reference"
+msgstr "Sipariş Referansı"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_move__is_kit_component
+msgid "Phantom Kit Component"
+msgstr "Hayalet Kit Bileşeni"
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_stock_picking_type
+msgid "Picking Type"
+msgstr "Toplama Türü"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Print Finished Product Label (PDF)"
+msgstr "Mamul Ürün Etiketini Yazdır (PDF)"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Print Finished Product Label (ZPL)"
+msgstr "Mamul Ürün Etiketini Yazdır (ZPL)"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Print Packages"
+msgstr "Paketleri Yazdır"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Print Production Order"
+msgstr "Üretim Emrini Yazdır"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.res_config_settings_view_form
+msgid "Print barcode commands and operation types"
+msgstr "Barkod komutlarını ve operasyon türlerini yazdır"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.res_config_settings_view_form
+msgid "Print barcode demo sheet"
+msgstr "Barkod demo sayfasını yazdır"
+
+#. module: stock_barcode_mrp
+#: model:ir.module.module,summary:base.module_stock_barcode_mrp
+msgid ""
+"Process Manufacturing Orders, components, by-products, and kits in Barcode"
+msgstr "Üretim Emirlerini, bileşenleri, yan ürünleri ve kitleri Barkod'da işleyin"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_header_component.xml:0
+msgid "Produce remaining quantity"
+msgstr "Kalan miktarı üret"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/stock_extensions.py:0
+msgid "Produce the completed manufacturing order"
+msgstr "Tamamlanmış üretim emrini üret"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.mrp_product_selector
+msgid "Produced Item"
+msgstr "Üretilen Öğe"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_header_component.xml:0
+msgid "Producing"
+msgstr "Üretiliyor"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Product"
+msgstr "Ürün"
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Ürün Hareketleri (Stok Hareket Satırı)"
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_product_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_production__backorder_ids
+msgid "Production Group Backorders"
+msgstr "Üretim Grubu Ön Teslimatları"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_move_line__cb_raw_production_id
+msgid "Production Order for components"
+msgstr "Bileşenler için Üretim Emri"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_production__is_completed
+msgid "Production Quantity Met"
+msgstr "Üretim Miktarı Karşılandı"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Quality Check"
+msgstr "Kalite Kontrolü"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_mrp_production__move_raw_line_ids
+msgid "Raw Component Move Lines"
+msgstr "Ham Bileşen Hareket Satırları"
+
+#. module: stock_barcode_mrp
+#: model:ir.model.fields,field_description:stock_barcode_mrp.field_stock_picking_type__count_mo_confirmed
+msgid "Ready Manufacturing Orders"
+msgstr "Hazır Üretim Emirleri"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Record a positive unpacked quantity before packing."
+msgstr "Paketlemeden önce pozitif bir paketlenmemiş miktar kaydedin."
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Record produced items before closing this manufacturing order."
+msgstr "Bu üretim emrini kapatmadan önce üretilen öğeleri kaydedin."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Register By-Product"
+msgstr "Yan Ürün Kaydet"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Remove lot"
+msgstr "Lotu kaldır"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/stock_extensions.py:0
+msgid "Scan a component"
+msgstr "Bir bileşen tarayın"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Scan a manufacturing order or product barcode to filter."
+msgstr "Filtrelemek için bir üretim emri veya ürün barkodu tarayın."
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/stock_extensions.py:0
+msgid "Scan a tracking number for tracked components"
+msgstr "İzlenen bileşenler için bir izleme numarası tarayın"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/stock_extensions.py:0
+msgid "Scan another component or register finished output"
+msgstr "Başka bir bileşen tarayın veya mamul çıktı kaydedin"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Scan or select a finished product before placing units in a pack."
+msgstr "Birimleri pakete yerleştirmeden önce bir mamul ürün tarayın veya seçin."
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/wizard/mrp_wizards.py:0
+msgid ""
+"Scan the required lot or serial numbers before confirming consumption for: "
+"%(items)s."
+msgstr ""
+"Şunlar için tüketimi onaylamadan önce gerekli lot veya seri numaralarını tarayın: %(items)s."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Scrap"
+msgstr "Hurda"
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Search finished product..."
+msgstr "Mamul ürün ara..."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "See Allocation"
+msgstr "Tahsisata Bak"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "Select a finished product before confirming the order."
+msgstr "Siparişi onaylamadan önce bir mamul ürün seçin."
+
+#. module: stock_barcode_mrp
+#. odoo-javascript
+#: code:addons/stock_barcode_mrp/static/src/xml/mrp_barcode_patch.xml:0
+msgid "Serial/Lot Number"
+msgstr "Seri/Lot Numarası"
+
+#. module: stock_barcode_mrp
+#: model_terms:ir.ui.view,arch_db:stock_barcode_mrp.view_picking_type_form
+msgid "Show reserved lots/SN for component"
+msgstr "Bileşen için ayrılmış lotları/SN'leri göster"
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_stock_move
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "The finished product cannot be added as a component or by-product."
+msgstr "Mamul ürün bileşen veya yan ürün olarak eklenemez."
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "The finished product of this order cannot be added as a %(role)s."
+msgstr "Bu siparişin mamul ürünü bir %(role)s olarak eklenemez."
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "This manufacturing order has been cancelled and cannot be packed."
+msgstr "Bu üretim emri iptal edilmiş ve paketlenemez."
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "This manufacturing order is already closed."
+msgstr "Bu üretim emri zaten kapatılmış."
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_mrp_consumption_warning
+msgid ""
+"Wizard for warning about mismatching expected vs actual component "
+"consumption quantities for MOs"
+msgstr ""
+"ÜE'ler için beklenen ve gerçek bileşen tüketim miktarlarının uyuşmaması konusunda uyaran sihirbaz"
+
+#. module: stock_barcode_mrp
+#: model:ir.model,name:stock_barcode_mrp.model_mrp_production_backorder
+msgid "Wizard to mark as done or create back order"
+msgstr "Tamamlandı olarak işaretleme veya ön teslimat oluşturma sihirbazı"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "by-product"
+msgstr "yan ürün"
+
+#. module: stock_barcode_mrp
+#. odoo-python
+#: code:addons/stock_barcode_mrp/models/manufacturing_order.py:0
+msgid "component"
+msgstr "bileşen"
