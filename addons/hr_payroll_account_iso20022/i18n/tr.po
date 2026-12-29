@@ -1,0 +1,210 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_payroll_account_iso20022
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:27+0000\n"
+"PO-Revision-Date: 2026-12-29 18:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.module.module,description:base.module_hr_payroll_account_iso20022
+msgid ""
+"# SEPA Payments for Payroll\n"
+"\n"
+"Generate SEPA ISO 20022 `pain.001` salary payment files from validated payslips and pay runs.\n"
+"\n"
+"## Features\n"
+"\n"
+"- Adds **SEPA** as an export mode on the Payroll Payment Report wizard.\n"
+"- Validates the bank journal IBAN and every employee IBAN before export.\n"
+"- Supports `Standard`, `High`, and `SCT (Instant Credit Transfer)` priorities.\n"
+"- Uses the latest payslip accounting date (the stored accounting date or its\n"
+"  default rule) for the payment execution date and file reference when the\n"
+"  wizard's payment date is left at its default; an explicitly chosen date is\n"
+"  kept.\n"
+"- Exports `pain.001.001.03` or `pain.001.001.09` XML through Complete's\n"
+"  `account_iso20022` engine, tagged with the `SALA` category purpose.\n"
+"- Stores a unique UETR on each payslip and attaches the generated payment file\n"
+"  to the pay run and its payslips.\n"
+"- Seeds the **Missing country on employee address** payroll warning.\n"
+"- Resets SEPA export formats back to CSV when the module is uninstalled.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"- `hr_payroll`\n"
+"- `hr_payroll_account`\n"
+"- `account_iso20022`\n"
+msgstr ""
+"# Bordro için SEPA Ödemeleri\n"
+"\n"
+"Doğrulanmış bordrolardan ve bordro dönemlerinden SEPA ISO 20022 `pain.001` maaş ödeme dosyaları oluşturur.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- Bordro Ödeme Raporu sihirbazına dışa aktarma modu olarak **SEPA** ekler.\n"
+"- Dışa aktarmadan önce banka yevmiyesinin IBAN'ını ve her çalışanın IBAN'ını doğrular.\n"
+"- `Standard`, `High` ve `SCT (Instant Credit Transfer)` önceliklerini destekler.\n"
+"- Sihirbazın ödeme tarihi varsayılan değerinde bırakıldığında ödeme gerçekleştirme tarihi ve dosya referansı için en son bordro muhasebe tarihini (kayıtlı muhasebe tarihi veya varsayılan kuralı) kullanır; açıkça seçilen tarih korunur.\n"
+"- Complete'in `account_iso20022` motoru üzerinden `pain.001.001.03` veya `pain.001.001.09` XML'ini `SALA` kategori amacıyla etiketleyerek dışa aktarır.\n"
+"- Her bordroda benzersiz bir UETR saklar ve oluşturulan ödeme dosyasını bordro dönemine ve bordrolarına ekler.\n"
+"- **Missing country on employee address** (`Çalışan adresinde eksik ülke`) bordro uyarısını tohumlar.\n"
+"- Modül kaldırıldığında SEPA dışa aktarma biçimlerini CSV'ye sıfırlar.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"- `hr_payroll`\n"
+"- `hr_payroll_account`\n"
+"- `account_iso20022`\n"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payroll_payment_report_wizard__journal_id
+msgid "Bank Journal"
+msgstr "Banka Yevmiyesi"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.module.module,summary:base.module_hr_payroll_account_iso20022
+msgid "Build SEPA ISO 20022 pain.001 wage payment files for pay runs"
+msgstr "Bordro dönemleri için SEPA ISO 20022 pain.001 ücret ödeme dosyaları oluşturur"
+
+#. module: hr_payroll_account_iso20022
+#. odoo-python
+#: code:addons/hr_payroll_account_iso20022/models/hr_payroll_payment_report_wizard.py:0
+msgid "Choose a bank journal before creating a SEPA file."
+msgstr "SEPA dosyası oluşturmadan önce bir banka yevmiyesi seçin."
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_account_journal__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payroll_payment_report_wizard__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payslip_run__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model,name:hr_payroll_account_iso20022.model_hr_employee
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields,help:hr_payroll_account_iso20022.field_hr_payslip__iso20022_uetr
+msgid "End-to-end transaction reference written into the SEPA pain.001 salary file."
+msgstr "SEPA pain.001 maaş dosyasına yazılan uçtan uca işlem referansı."
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payroll_payment_report_wizard__export_format
+msgid "Export Format"
+msgstr "Dışa Aktarma Biçimi"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields.selection,name:hr_payroll_account_iso20022.selection__hr_payroll_payment_report_wizard__sepa_priority__high
+msgid "High"
+msgstr "Yüksek"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_account_journal__id
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payroll_payment_report_wizard__id
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payslip__id
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payslip_run__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model,name:hr_payroll_account_iso20022.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: hr_payroll_account_iso20022
+#. odoo-python
+#: code:addons/hr_payroll_account_iso20022/models/hr_payroll_payment_report_wizard.py:0
+msgid "Journal '%(journal)s' has no outbound SEPA/ISO 20022 payment method line yet."
+msgstr "'%(journal)s' yevmiyesinin henüz giden SEPA/ISO 20022 ödeme yöntemi satırı yok."
+
+#. module: hr_payroll_account_iso20022
+#: model:hr.payroll.warning,name:hr_payroll_account_iso20022.hr_payroll_warning_employee_no_country
+msgid "Missing country on employee address"
+msgstr "Çalışan adresinde eksik ülke"
+
+#. module: hr_payroll_account_iso20022
+#. odoo-python
+#: code:addons/hr_payroll_account_iso20022/models/hr_payroll_payment_report_wizard.py:0
+msgid "No validated payslip with a positive net wage is available."
+msgstr "Pozitif net ücretli doğrulanmış bordro yok."
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model,name:hr_payroll_account_iso20022.model_hr_payslip_run
+msgid "Pay Run"
+msgstr "Bordro Dönemi"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payroll_payment_report_wizard__payment_method_line_id
+msgid "Payment Method"
+msgstr "Ödeme Yöntemi"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model,name:hr_payroll_account_iso20022.model_hr_payroll_payment_report_wizard
+msgid "Payroll Payment Report Wizard"
+msgstr "Bordro Ödeme Raporu Sihirbazı"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model,name:hr_payroll_account_iso20022.model_hr_payslip
+msgid "Payslip"
+msgstr "Bordro"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payroll_payment_report_wizard__sepa_priority
+msgid "Priority"
+msgstr "Öncelik"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields.selection,name:hr_payroll_account_iso20022.selection__hr_payroll_payment_report_wizard__sepa_priority__sct
+msgid "SCT (Instant Credit Transfer)"
+msgstr "SCT (Anlık Kredi Transferi)"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields.selection,name:hr_payroll_account_iso20022.selection__hr_payroll_payment_report_wizard__export_format__sepa
+msgid "SEPA"
+msgstr "SEPA"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.module.module,shortdesc:base.module_hr_payroll_account_iso20022
+msgid "SEPA Payments for Payroll"
+msgstr "Bordro için SEPA Ödemeleri"
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields.selection,name:hr_payroll_account_iso20022.selection__hr_payroll_payment_report_wizard__sepa_priority__std
+msgid "Standard"
+msgstr "Standart"
+
+#. module: hr_payroll_account_iso20022
+#. odoo-python
+#: code:addons/hr_payroll_account_iso20022/models/hr_payroll_payment_report_wizard.py:0
+msgid "The bank journal '%(journal)s' needs a valid IBAN before a SEPA salary file can be produced."
+msgstr "'%(journal)s' banka yevmiyesinin SEPA maaş dosyası üretilebilmesi için geçerli bir IBAN'sı olmalıdır."
+
+#. module: hr_payroll_account_iso20022
+#. odoo-python
+#: code:addons/hr_payroll_account_iso20022/models/hr_payroll_payment_report_wizard.py:0
+msgid "These employees have an IBAN that is missing or invalid: %(employees)s"
+msgstr "Bu çalışanların IBAN'ı eksik veya geçersiz: %(employees)s"
+
+#. module: hr_payroll_account_iso20022
+#: model:hr.payroll.warning,description:hr_payroll_account_iso20022.hr_payroll_warning_employee_no_country
+msgid "These employees have no country set on their address. SEPA payment exports need a valid country to validate IBANs; set the country on the employee address before generating payment files."
+msgstr "Bu çalışanların adresinde ülke belirtilmemiş. SEPA ödeme dışa aktarımları IBAN'ları doğrulamak için geçerli bir ülke gerektirir; ödeme dosyalarını oluşturmadan önce çalışan adresinde ülkeyi belirleyin."
+
+#. module: hr_payroll_account_iso20022
+#: model:ir.model.fields,field_description:hr_payroll_account_iso20022.field_hr_payslip__iso20022_uetr
+msgid "UETR"
+msgstr "UETR"
