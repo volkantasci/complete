@@ -59,6 +59,9 @@ class SpreadsheetEditionController(SpreadsheetController):
     def get_spreadsheet_data(self, res_model, res_id, access_token=None, **kw):
         _apply_allowed_companies_from_cookie()
         record = self._resolve_spreadsheet_record(res_model, res_id)
+        active_name = record._active_name
+        if active_name and not record.sudo().with_context(active_test=False)[active_name]:
+            raise request.not_found()
         body = record._get_serialized_spreadsheet_data_body(access_token=access_token)
         raw_bytes = body.encode("utf-8")
         headers = [

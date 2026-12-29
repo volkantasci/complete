@@ -300,7 +300,13 @@ class TestKnowledgeTemplatesAndSidebar(TransactionCase):
         # Cover creation (raw attachment + base64 upload RPC) and embedded ID rewriting on copy
         svg = b"<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'></svg>"
         att = self.env["ir.attachment"].sudo().create({"name": "tile.svg", "raw": svg})
-        cover = self.env["knowledge.cover"].sudo().create({"attachment_id": att.id})
+        # Cover ownership follows the creator under the cover access rules (R29):
+        # the article writer must be the cover creator to link it to the article.
+        cover = (
+            self.env["knowledge.cover"]
+            .with_user(self.writer)
+            .create({"attachment_id": att.id})
+        )
         self.assertTrue(cover.attachment_url)
 
         png_b64 = (
@@ -336,3 +342,94 @@ class TestKnowledgeTemplatesAndSidebar(TransactionCase):
         self.assertEqual(len(copied), 1)
         self.assertNotEqual(copied.id, parent.id)
         self.assertIn(str(copied.id), copied.body or "")
+
+    def test_workspace_only_visibility_lifecycle(self):
+        """R27: visible-by-everyone is workspace-only and resets on moves/forced writes."""
+        Article = self.env["knowledge.article"].with_user(self.writer)
+        outsider = (
+            self.env["res.users"]
+            .with_context(
+                no_reset_password=True,
+                knowledge_skip_onboarding_article=True,
+            )
+            .create(
+                {
+                    "name": "Outsider Reader K",
+                    "login": "outsider_reader_k",
+                    "email": "outsider_reader_k@example.com",
+                    "group_ids": [
+                        (
+                            6,
+                            0,
+                            [
+                                self.env.ref("base.group_user").id,
+                                self.env.ref("base.group_user_regular").id,
+                            ],
+                        )
+                    ],
+                }
+            )
+        )
+        OutsiderArticle = self.env["knowledge.article"].with_user(outsider)
+        root = Article.create(
+            {
+                "name": "Visible Workspace Root",
+                "internal_permission": "write",
+                "is_article_visible_by_everyone": True,
+            }
+        )
+        child = Article.create(
+            {"name": "Visible Workspace Child", "parent_id": root.id}
+        )
+        self.assertTrue(root.is_article_visible_by_everyone)
+        self.assertTrue(child.is_article_visible_by_everyone)
+
+        # Non-member outsider sees it in sidebar and via visibility search.
+        outsider_sidebar = OutsiderArticle.get_sidebar_articles(unfolded_ids=[root.id])
+        self.assertIn(root.id, {n["id"] for n in outsider_sidebar["workspace"]})
+        self.assertIn(
+            child.id,
+            {n["id"] for n in outsider_sidebar["children_by_parent"].get(root.id, [])},
+        )
+        self.assertTrue(
+            OutsiderArticle.search([("id", "=", root.id), ("is_article_visible", "=", True)])
+        )
+
+        # Shared requires at least two active members: writer keeps edit rights,
+        # peer joins as reader.
+        root.invite_members(self.peer.partner_id, "read")
+        root.invite_members(self.writer.partner_id, "write")
+        root.move_to(category="shared")
+        root.invalidate_recordset(["category", "is_article_visible_by_everyone"])
+        child.invalidate_recordset(["category", "is_article_visible_by_everyone"])
+        self.assertEqual(root.category, "shared")
+        self.assertFalse(root.is_article_visible_by_everyone)
+        self.assertFalse(child.is_article_visible_by_everyone)
+
+        # Non-member sidebar no longer lists the shared article, even when
+        # forced visible-by-everyone or published.
+        root.write({"is_article_visible_by_everyone": True})
+        root.invalidate_recordset(["is_article_visible_by_everyone"])
+        self.assertFalse(root.is_article_visible_by_everyone)
+        self.assertFalse(
+            OutsiderArticle.search([("id", "=", child.id), ("is_article_visible", "=", True)])
+        )
+        outsider_sidebar = OutsiderArticle.get_sidebar_articles()
+        self.assertNotIn(root.id, {n["id"] for n in outsider_sidebar["shared"]})
+
+        # Staying in workspace / adding a member keeps the flag true and listed.
+        ws_root = Article.create(
+            {
+                "name": "Stay Workspace Root",
+                "internal_permission": "write",
+                "is_article_visible_by_everyone": True,
+            }
+        )
+        self.assertTrue(ws_root.is_article_visible_by_everyone)
+        ws_root.invite_members(self.peer.partner_id, "read")
+        ws_root.invalidate_recordset(["is_article_visible_by_everyone"])
+        self.assertTrue(ws_root.is_article_visible_by_everyone)
+        self.assertIn(
+            ws_root.id,
+            {n["id"] for n in OutsiderArticle.get_sidebar_articles()["workspace"]},
+        )

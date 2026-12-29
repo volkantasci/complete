@@ -232,6 +232,21 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             );
         }
 
+        get canDragRecords() {
+            if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
+                return false;
+            }
+            if (this.ws.folderKey === "TRASH") {
+                return false;
+            }
+            return !(
+                this.ws.noShortcuts ||
+                this.ws.spreadsheetsOnly ||
+                this.ws.activeTagIds.length ||
+                (this.ws.searchQuery || "").trim()
+            );
+        }
+
         async loadWorkspace({ folderKey = null, token = null, initial = false } = {}) {
             this.ws.loading = true;
             let key = folderKey !== null ? folderKey : this.ws.folderKey;
@@ -572,8 +587,23 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
                     cancel: () => {},
                 });
             } else {
-                await this.loadWorkspace();
+                await this._notifyMoveResult(docId, folderId);
             }
+        }
+
+        async _notifyMoveResult(docId, folderId) {
+            try {
+                const target = this.ws.folderTree.find((f) => f.id === folderId);
+                this.notification.add(
+                    _t("1 document moved to %(folder)s.", {
+                        folder: target ? target.name : _t("the destination folder"),
+                    }),
+                    { type: "success" }
+                );
+            } catch {
+                // ignore
+            }
+            await this.loadWorkspace();
         }
 
         openRequestModal() {

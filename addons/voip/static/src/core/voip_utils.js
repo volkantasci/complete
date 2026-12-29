@@ -56,6 +56,53 @@ export function playDtmfTone(key) {
     }
 }
 
+/**
+ * R62.3: resolve the contact used by the softphone action list. The call
+ * partner wins, then the activity partner, then the explicit contact.
+ */
+export function resolveActionContact(callPartner, activityPartner, explicitContact) {
+    return callPartner || activityPartner || explicitContact || null;
+}
+
+/**
+ * R62.3: build the softphone action list. View activity details is offered
+ * whenever an activity is present, not only on the activities tab.
+ */
+export function buildCallActionItems({ hasPartner = false, hasEmail = false, hasActivity = false, hasCall = false } = {}) {
+    const items = [];
+    if (hasCall) {
+        items.push({ key: "call_details", label: "Call details" });
+    }
+    if (hasPartner) {
+        items.push({ key: "contact", label: "Contact" });
+    }
+    if (hasActivity) {
+        items.push({ key: "activity_details", label: "Activity details" });
+    }
+    if (hasEmail) {
+        items.push({ key: "send_email", label: "Send Email" });
+    }
+    return items;
+}
+
+/**
+ * R62.2: adopt a parse answer onto the dialer selection. The selection object
+ * is mutated in place; a parse answer for a number that is no longer the
+ * current input is discarded (returns false).
+ */
+export function adoptParsedDial(selection, typed, parsed) {
+    if (String(selection?.input ?? "") !== String(typed ?? "")) {
+        return false;
+    }
+    if (parsed?.storeData) {
+        selection.country = parsed.storeData;
+    }
+    if (parsed?.phone_number) {
+        selection.input = parsed.phone_number;
+    }
+    return true;
+}
+
 export function formatVoipDuration(seconds) {
     const total = Math.max(Math.round(Number(seconds || 0)), 0);
     const hrs = Math.floor(total / 3600);

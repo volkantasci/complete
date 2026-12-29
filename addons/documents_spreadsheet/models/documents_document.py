@@ -43,6 +43,9 @@ _OOXML_ALLOWED_RE = re.compile(
     r"xl/(?:[A-Za-z0-9_.\-/]+)\.(?:xml|rels))$",
     re.IGNORECASE,
 )
+# Single shared list of XML-like OOXML entries (workbook XML and relationship files),
+# used by both the extraction filter and the text-decoding branch.
+SUPPORTED_FILE_EXTENSION = (".xml", ".rels")
 
 
 def _extract_bytes(payload) -> bytes:
@@ -113,7 +116,7 @@ def _is_whitelisted_ooxml(path: str) -> tuple[bool, bool]:
         if ext in _IMAGE_EXTS:
             return True, True
         return False, False
-    if _OOXML_ALLOWED_RE.match(path):
+    if _OOXML_ALLOWED_RE.match(path) and lower.endswith(SUPPORTED_FILE_EXTENSION):
         return True, False
     return False, False
 
@@ -944,7 +947,7 @@ class DocumentSpreadsheetBridge(models.Model):
                             "imageSrc": f"/web/image/{img_att.id}?access_token={token}",
                             "size": _image_dimensions(chunk),
                         }
-                    else:
+                    elif norm_path.lower().endswith(SUPPORTED_FILE_EXTENSION):
                         extracted[norm_path] = chunk.decode("utf-8", errors="replace")
         except zipfile.BadZipFile as exc:
             raise UserError(

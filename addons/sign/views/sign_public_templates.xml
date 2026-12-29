@@ -20,6 +20,11 @@
             <t t-call-assets="sign.assets_public_sign"/>
         </t>
         <t t-call="web.layout">
+            <div t-if="value_pool" class="d-none" aria-hidden="true">
+                <t t-foreach="value_pool" t-as="pool_value">
+                    <input type="hidden" class="o_sign_value_pool_input_info" t-att-data-value="pool_value"/>
+                </t>
+            </div>
             <div id="o_sign_public_root" class="o_sign_public_root"/>
         </t>
     </template>

@@ -346,6 +346,11 @@ class VoipCall(models.Model):
         for rec in self:
             partner = rec.partner_id
             act = rec.activity_id
+            act_partner = (
+                act._voip_partner_for_record(act.res_model, act.res_id)
+                if act
+                else self.env["res.partner"]
+            )
             items.append(
                 {
                     "id": rec.id,
@@ -376,6 +381,17 @@ class VoipCall(models.Model):
                     "activity_id": act.id if act else False,
                     "activity_res_model": rec.activity_res_model or False,
                     "activity_res_id": rec.activity_res_id or False,
+                    "activity_partner": (
+                        {
+                            "id": act_partner.id,
+                            "name": act_partner.name or act_partner.display_name,
+                            "display_name": act_partner.display_name,
+                            "email": act_partner.email or "",
+                            "avatar_url": f"/web/image/res.partner/{act_partner.id}/avatar_128",
+                        }
+                        if act_partner
+                        else False
+                    ),
                     "user_id": rec.user_id.id,
                     "partner": (
                         {

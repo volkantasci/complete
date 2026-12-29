@@ -4,16 +4,22 @@ import base64
 import datetime
 import io
 from datetime import timedelta
+from unittest import mock
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 from odoo import fields
-from odoo.addons.sign.models.sign_pdf_utils import as_decoded_binary, generate_sample_contract_pdf
+from odoo.addons.sign.models.sign_pdf_utils import (
+    as_decoded_binary,
+    generate_sample_contract_pdf,
+    lock_pdf_acroform,
+)
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import HttpCase, tagged
 from pypdf import PdfReader, PdfWriter
+from pypdf.generic import BooleanObject, NameObject, TextStringObject
 
 # 1x1 transparent PNG data URI for signature/stamp testing
 TINY_PNG_B64 = (
@@ -624,3 +630,426 @@ class TestSignBackend(HttpCase):
         srv_act.with_context(active_model="res.partner", active_id=self.partner_a.id).run()
         after_cnt = self.env["sign.request"].search_count([("template_id", "=", tpl.id)])
         self.assertEqual(after_cnt, before_cnt + 1)
+
+
+    # ------------------------------------------------------------------ #
+    # R16: queued next-batch and completion emails, mail scheduler trigger
+    # ------------------------------------------------------------------ #
+    def _make_two_batch_template_and_request(self):
+        created = self.env["sign.template"].create_from_attachment_data(
+            [{"name": "Batches.pdf", "datas": self.sample_pdf_b64}],
+            active=True,
+            name="Batch Mail Template",
+        )
+        tpl = self.env["sign.template"].browse(created["id"])
+        doc = tpl.document_ids[0]
+        item_r1 = self.env["sign.item"].create(
+            {
+                "document_id": doc.id,
+                "type_id": self.type_name.id,
+                "responsible_id": self.role_customer.id,
+                "page": 1,
+                "posX": 0.1,
+                "posY": 0.2,
+                "width": 0.25,
+                "height": 0.03,
+                "name": "Customer Name",
+            }
+        )
+        item_r2 = self.env["sign.item"].create(
+            {
+                "document_id": doc.id,
+                "type_id": self.type_name.id,
+                "responsible_id": self.role_company.id,
+                "page": 1,
+                "posX": 0.1,
+                "posY": 0.3,
+                "width": 0.25,
+                "height": 0.03,
+                "name": "Company Name",
+            }
+        )
+        wiz = (
+            self.env["sign.send.request"]
+            .with_context(
+                default_template_id=tpl.id,
+                default_reference_doc=f"res.partner,{self.partner_a.id}",
+            )
+            .create({"set_sign_order": True})
+        )
+        for line in wiz.signer_ids:
+            if line.role_id == self.role_customer:
+                line.write({"partner_id": self.partner_a.id, "mail_sent_order": 1})
+            else:
+                line.write({"partner_id": self.partner_b.id, "mail_sent_order": 2})
+        wiz.send_request()
+        req = self.env["sign.request"].search([("template_id", "=", tpl.id)], limit=1)
+        s1 = req.request_item_ids.filtered(lambda r: r.role_id == self.role_customer)
+        s2 = req.request_item_ids.filtered(lambda r: r.role_id == self.role_company)
+        return req, s1, s2, item_r1, item_r2
+
+    def _outgoing_mails_for(self, email_to):
+        return self.env["mail.mail"].sudo().search(
+            [("email_to", "ilike", email_to), ("subject", "ilike", "Support")]
+        )
+
+    def test_r16_queued_next_batch_and_refusal_when_scheduler_cron_absent(self):
+        cron = self.env.ref("mail.ir_cron_mail_scheduler_action")
+        req, s1, s2, item_r1, item_r2 = self._make_two_batch_template_and_request()
+        self.assertEqual(req.state, "sent")
+        self.assertTrue(s1.is_mail_sent)
+
+        # With the mail scheduler cron present, completing batch 1 queues batch 2
+        # (no inline send) and triggers the cron.
+        triggers_before = self.env["ir.cron.trigger"].sudo().search_count(
+            [("cron_id", "=", cron.id)]
+        )
+        with mock.patch.object(type(self.env["mail.mail"]), "send", autospec=True) as mocked_send:
+            s1.sign({str(item_r1.id): "Batch One"})
+            self.assertFalse(
+                mocked_send.called, "Next-batch invitation must be queued, not sent inline"
+            )
+        self.assertTrue(s2.is_mail_sent)
+        queued = self.env["mail.mail"].sudo().search(
+            [
+                ("email_to", "ilike", "bob.approver@example.test"),
+                ("state", "=", "outgoing"),
+            ]
+        )
+        self.assertTrue(queued, "Next-batch invitation must be queued as outgoing mail")
+        triggers_after = self.env["ir.cron.trigger"].sudo().search_count(
+            [("cron_id", "=", cron.id)]
+        )
+        self.assertGreater(
+            triggers_after, triggers_before, "Mail scheduler cron must be triggered after queuing"
+        )
+
+        # When the scheduler cron record is absent, completion is still processed
+        # silently (no crash) and the mails stay queued.
+        self.env.cr.execute("DELETE FROM ir_cron WHERE id = %s", (cron.id,))
+        self.env.invalidate_all()
+        self.assertFalse(
+            self.env.ref("mail.ir_cron_mail_scheduler_action", raise_if_not_found=False)
+        )
+        self.assertFalse(req._trigger_mail_scheduler())
+        # Completing with the cron absent is silent (no crash) and leaves mails queued.
+        s2.sign({str(item_r2.id): "Batch Two"})
+        self.assertEqual(req.state, "signed", "Completion must still proceed without the cron")
+
+    def test_r16_completion_emails_are_queued_and_trigger_scheduler(self):
+        req, s1, s2, item_r1, item_r2 = self._make_two_batch_template_and_request()
+        cc_partner = self.env["res.partner"].create(
+            {"name": "CC Watcher", "email": "cc.watcher@example.test"}
+        )
+        req.sudo().write({"cc_partner_ids": [(6, 0, [cc_partner.id])]})
+        s1.sign({str(item_r1.id): "Batch One"})
+        cron = self.env.ref("mail.ir_cron_mail_scheduler_action")
+        with mock.patch.object(
+            type(self.env["mail.mail"]), "send", autospec=True
+        ) as mocked_send, mock.patch.object(
+            type(cron), "_trigger", autospec=True
+        ) as mocked_trigger:
+            s2.sign({str(item_r2.id): "Batch Two"})
+            self.assertFalse(
+                mocked_send.called,
+                "Completion emails must be queued, not sent inline",
+            )
+            self.assertTrue(
+                mocked_trigger.called,
+                "Mail scheduler cron must be triggered after completion mails",
+            )
+        self.assertEqual(req.state, "signed")
+        completion_mails = self.env["mail.mail"].sudo().search(
+            [
+                ("subject", "ilike", "Document Signed"),
+                ("state", "=", "outgoing"),
+            ]
+        )
+        self.assertTrue(completion_mails)
+        recipients = " ".join(completion_mails.mapped("email_to"))
+        self.assertIn("alice.signer@example.test", recipients)
+        self.assertIn("bob.approver@example.test", recipients)
+        self.assertIn("cc.watcher@example.test", recipients)
+        self.assertGreaterEqual(len(completion_mails[0].attachment_ids), 1)
+
+    # ------------------------------------------------------------------ #
+    # R17: pooled long sign-item values on the signer page
+    # ------------------------------------------------------------------ #
+    def test_r17_pooled_long_values_and_inline_short_values(self):
+        created = self.env["sign.template"].create_from_attachment_data(
+            [{"name": "Pool.pdf", "datas": self.sample_pdf_b64}],
+            active=True,
+            name="Pooled Template",
+        )
+        tpl = self.env["sign.template"].browse(created["id"])
+        doc = tpl.document_ids[0]
+        long_value = "data:image/png;base64," + ("A" * 1500)
+        long_frame = "data:image/png;base64," + ("B" * 1500)
+        items = self.env["sign.item"]
+        for idx in range(3):
+            items |= self.env["sign.item"].create(
+                {
+                    "document_id": doc.id,
+                    "type_id": self.type_text.id,
+                    "responsible_id": self.role_customer.id,
+                    "page": 1,
+                    "posX": 0.1,
+                    "posY": 0.2 + idx * 0.08,
+                    "width": 0.3,
+                    "height": 0.05,
+                    "name": f"Long {idx}",
+                }
+            )
+        short_item = self.env["sign.item"].create(
+            {
+                "document_id": doc.id,
+                "type_id": self.type_text.id,
+                "responsible_id": self.role_customer.id,
+                "page": 1,
+                "posX": 0.1,
+                "posY": 0.6,
+                "width": 0.3,
+                "height": 0.05,
+                "name": "Short",
+            }
+        )
+        req = self.env["sign.request"].create(
+            {
+                "template_id": tpl.id,
+                "reference": "Pooled Request",
+                "request_item_ids": [
+                    (0, 0, {"role_id": self.role_customer.id, "partner_id": self.partner_a.id})
+                ],
+            }
+        )
+        s1 = req.request_item_ids[0]
+        all_items = items | short_item
+        vals = {
+            str(it.id): ("Repeated" if it == short_item else long_value) for it in all_items
+        }
+        frames = {
+            str(it.id): {"frame_value": long_frame, "frame_has_hash": True}
+            for it in all_items
+        }
+        s1.sign(vals, frame_values=frames)
+
+        # The JSON-RPC editor payload pools the long values and keeps short ones inline.
+        self.authenticate("admin", "admin")
+        payload = self.make_jsonrpc_request(
+            f"/sign/get_document/{req.id}/{s1.sudo().access_token}", {}
+        )
+        self.assertEqual(payload["value_pool"], [long_value, long_frame])
+        payload_items = {
+            it["id"]: it for d in payload["documents"] for it in d["items"]
+        }
+        for it in items:
+            p = payload_items[it.id]
+            self.assertNotIn("value", p)
+            self.assertNotIn("frame_value", p)
+            self.assertEqual(p["value_ref"], "0")
+            self.assertEqual(p["frame_value_ref"], "1")
+            self.assertTrue(p["frame_has_hash"])
+        short_payload = payload_items[short_item.id]
+        self.assertEqual(short_payload["value"], "Repeated")
+        self.assertNotIn("value_ref", short_payload)
+        # The short item's own frame value is long, so only its frame is pooled.
+        self.assertNotIn("frame_value", short_payload)
+        self.assertEqual(short_payload["frame_value_ref"], "1")
+
+        # Rendered signer page carries the pool as hidden inputs in pool order.
+        self.authenticate(None, None)
+        resp = self.url_open(
+            f"/sign/document/{req.id}/{s1.sudo().access_token}",
+            allow_redirects=False,
+        )
+        self.assertEqual(resp.status_code, 200)
+        html = resp.text
+        self.assertEqual(html.count("o_sign_value_pool_input_info"), 2)
+        self.assertIn("Repeated", html)
+        self.assertEqual(html.count(long_value), 1, "Pool value appears once in hidden input")
+        self.assertIn("value_ref", html)
+
+    # ------------------------------------------------------------------ #
+    # R18: AcroForm dictionary preserved through template lock and preview
+    # ------------------------------------------------------------------ #
+    def _make_filled_acroform_pdf(self):
+        from reportlab.lib.pagesizes import letter
+        from reportlab.pdfgen import canvas as rl_canvas
+
+        buf = io.BytesIO()
+        canv = rl_canvas.Canvas(buf, pagesize=letter)
+        canv.setFont("Helvetica", 12)
+        canv.drawString(64, 720, "Quotation form")
+        canv.acroForm.textfield(
+            name="quotation_ref",
+            value="QUOTE-42",
+            x=64,
+            y=650,
+            width=200,
+            height=22,
+            fontSize=10,
+        )
+        canv.save()
+        reader = PdfReader(io.BytesIO(buf.getvalue()))
+        writer = PdfWriter()
+        writer.clone_document_from_reader(reader)
+        acroform = writer._root_object["/AcroForm"].get_object()
+        acroform[NameObject("/NeedAppearances")] = BooleanObject(True)
+        field = acroform["/Fields"][0].get_object()
+        if "/AP" in field:
+            del field["/AP"]
+        field[NameObject("/V")] = TextStringObject("QUOTE-42")
+        out = io.BytesIO()
+        writer.write(out)
+        return out.getvalue()
+
+    def _assert_acroform_preserved(self, pdf_bytes):
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        root = reader.trailer["/Root"].get_object()
+        self.assertIn("/AcroForm", root, "Output PDF must keep the AcroForm form dictionary")
+        acroform = root["/AcroForm"].get_object()
+        self.assertTrue(acroform.get("/NeedAppearances"))
+        fields = reader.get_fields() or {}
+        self.assertIn("quotation_ref", fields)
+        self.assertEqual(str(fields["quotation_ref"].get("/V")), "QUOTE-42")
+        self.assertTrue(int(fields["quotation_ref"].get("/Ff", 0)) & 1)
+
+    def test_r18_acroform_dictionary_preserved_on_template_and_preview(self):
+        source_pdf = self._make_filled_acroform_pdf()
+        self._assert_acroform_preserved(lock_pdf_acroform(source_pdf))
+        created = self.env["sign.template"].create_from_attachment_data(
+            [{"name": "Quotation.pdf", "datas": base64.b64encode(source_pdf).decode("ascii")}],
+            active=True,
+            name="Quotation Form",
+        )
+        tpl = self.env["sign.template"].browse(created["id"])
+        doc = tpl.document_ids[0]
+        doc_bytes = as_decoded_binary(doc.attachment_id.raw)
+        self._assert_acroform_preserved(doc_bytes)
+
+        # Add a sign item so the preview renders the overlay over the tricky PDF
+        item_type = self.env.ref("sign.sign_item_type_text")
+        self.env["sign.item"].create(
+            {
+                "document_id": doc.id,
+                "type_id": item_type.id,
+                "responsible_id": self.role_customer.id,
+                "page": 1,
+                "posX": 0.1,
+                "posY": 0.35,
+                "width": 0.3,
+                "height": 0.05,
+                "name": "Preview Note",
+            }
+        )
+        action = tpl.action_template_preview()
+        preview = self.env["sign.template.preview"].browse(action["res_id"])
+        preview_pdf = as_decoded_binary(preview.pdf_data)
+        self._assert_acroform_preserved(preview_pdf)
+
+    # ------------------------------------------------------------------ #
+    # R19: linked-record action candidate filtering, redirect document_count
+    # ------------------------------------------------------------------ #
+    def test_r19_linked_record_action_ignores_active_id_domain_and_redirect_count(self):
+        # mail.blacklist is a mail-thread model with no active-id window action of
+        # its own once its standard action is removed in this test transaction.
+        blacklist = self.env["mail.blacklist"].create({"email": "r19-linked@example.test"})
+        actions = self.env["ir.actions.act_window"].sudo().search(
+            [("res_model", "=", "mail.blacklist")]
+        )
+        actions.unlink()
+        bad_action = self.env["ir.actions.act_window"].create(
+            {
+                "name": "Bad active-id action",
+                "res_model": "mail.blacklist",
+                "view_mode": "list,form",
+                "domain": "[('id', '=', active_id)]",
+            }
+        )
+        tpl, _items = self._create_template_with_all_fields()
+        request = self.env["sign.request"].create(
+            {
+                "template_id": tpl.id,
+                "reference": "Linked Action Request",
+                "reference_doc": f"mail.blacklist,{blacklist.id}",
+                "request_item_ids": [
+                    (0, 0, {"role_id": self.role_customer.id, "partner_id": self.partner_b.id})
+                ],
+            }
+        )
+        resolved = request._get_linked_record_action()
+        self.assertEqual(resolved["type"], "ir.actions.act_window")
+        self.assertEqual(resolved["res_model"], "mail.blacklist")
+        self.assertEqual(resolved["res_id"], blacklist.id)
+        self.assertEqual(resolved["view_mode"], "form")
+        self.assertEqual(resolved["views"], [(False, "form")])
+        self.assertNotIn("id", resolved)
+        self.assertNotIn("domain", resolved)
+
+        # A clean candidate window action on the linked record's model is picked and
+        # its res_id/views are pinned to the linked record's form.
+        good_action = self.env["ir.actions.act_window"].create(
+            {
+                "name": "Clean blacklist action",
+                "res_model": "mail.blacklist",
+                "view_mode": "list,form",
+                "context": "{'default_active': True}",
+            }
+        )
+        resolved_clean = request._get_linked_record_action()
+        self.assertEqual(resolved_clean.get("id"), good_action.id)
+        self.assertEqual(resolved_clean["res_id"], blacklist.id)
+        self.assertEqual(resolved_clean["view_mode"], "form")
+        self.assertEqual(resolved_clean["views"], [(False, "form")])
+        self.assertEqual(resolved_clean["context"], "{'default_active': True}")
+        bad_action.unlink()
+        good_action.unlink()
+
+        # Redirect for a Sign User returning to a signed request includes document_count.
+        tpl_two = self.env["sign.template"].create_from_attachment_data(
+            [
+                {"name": "One.pdf", "datas": self.sample_pdf_b64},
+                {"name": "Two.pdf", "datas": self.sample_pdf2_b64},
+            ],
+            active=True,
+            name="Two Document Template",
+        )
+        self.assertEqual(len(self.env["sign.template"].browse(tpl_two["id"]).document_ids), 2)
+        req2 = self.env["sign.request"].create(
+            {
+                "template_id": tpl_two["id"],
+                "reference": "Redirect Count",
+                "request_item_ids": [
+                    (0, 0, {"role_id": self.role_customer.id, "partner_id": self.partner_a.id})
+                ],
+            }
+        )
+        sign_user = self.env["res.users"].create(
+            {
+                "name": "Sign Redirect User",
+                "login": "sign_redirect_user",
+                "email": "sign.redirect@example.test",
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.env.ref("base.group_user").id,
+                            self.env.ref("sign.group_sign_user").id,
+                        ],
+                    )
+                ],
+            }
+        )
+        self.authenticate("sign_redirect_user", "sign_redirect_user")
+        req2.sudo().write({"state": "signed"})
+        resp = self.url_open(
+            f"/sign/document/{req2.id}/{req2.sudo().access_token}",
+            allow_redirects=False,
+        )
+        self.assertIn(resp.status_code, (302, 303))
+        location = resp.headers.get("Location", "")
+        self.assertIn(f"/odoo/sign.request/{req2.id}/action-sign.Document", location)
+        self.assertIn("token=", location)
+        self.assertIn("document_count=2", location)
+        self.assertTrue(sign_user.exists())

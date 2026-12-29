@@ -5,6 +5,7 @@ from odoo import models as odoo_models  # doc-pay
 from odoo.addons.documents_hr.models.res_company import (  # doc-pay
     _ensure_group_edit_grant,
 )
+from odoo.exceptions import UserError  # doc-pay
 
 _PAYROLL_FOLDER_GROUPS = (
     "base.group_system,hr_payroll.group_hr_payroll_user"  # doc-pay
@@ -88,17 +89,68 @@ class PayrollDocsEmployeeExtension(odoo_models.Model):  # doc-pay
         mapping.setdefault("hr.payslip", set()).add(self.id)  # doc-pay
         return mapping
 
+    def _get_payslip_email(self):  # doc-pay
+        """Return the employee's private email, then the work email when unset."""
+        self.ensure_one()
+        emp = self.sudo()
+        return (emp.private_email or emp.work_email or "").strip()
+
+    def _get_resend_payslips_warning(self, message):  # doc-pay
+        """Build the warning notification returned by the resend action."""
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": self.env._("Resend All Payslips"),
+                "message": message,
+                "type": "warning",
+                "sticky": False,
+            },
+        }
+
     def action_resend_payslips(self):  # doc-pay
         self.ensure_one()
+        if not (self.env.su or self.env.user.has_group("hr_payroll.group_hr_payroll_user")):
+            raise UserError(
+                self.env._("You must be a Payroll User to resend payslips.")
+            )
+        employee = self.sudo()
+        if not employee._get_payslip_email():
+            return employee._get_resend_payslips_warning(
+                self.env._(
+                    "The payslips need the employee's private or work address to be filled in."
+                )
+            )
+        payslips = (
+            self.env["hr.payslip"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id", "=", self.id),
+                    ("state", "in", ("validated", "paid")),
+                ]
+            )
+        )
+        eligible = payslips.filtered(lambda slip: slip._get_payslip_document())
+        if not eligible:
+            return employee._get_resend_payslips_warning(
+                self.env._("There is no valid payslip to send.")
+            )
+        wizard_view = self.env.ref(
+            "documents_hr_payroll.hr_payslip_send_mail_view_form",
+            raise_if_not_found=False,
+        )
         return {
-            "type": "ir.actions.act_window",  # doc-pay
-            "name": self.env._('Resend All Payslips'),  # doc-pay
-            "res_model": "hr.payslip.send.mail",  # doc-pay
+            "type": "ir.actions.act_window",
+            "name": self.env._("Resend All Payslips"),
+            "res_model": "hr.payslip.send.mail",
             "view_mode": "form",
+            "views": [(wizard_view.id if wizard_view else False, "form")],
             "target": "new",
             "context": {
-                "active_model": "hr.employee",  # doc-pay
+                "active_model": "hr.employee",
                 "active_id": self.id,
-                "default_employee_id": self.id,  # doc-pay
+                "default_employee_id": self.id,
+                "default_payslip_ids": [(6, 0, eligible.ids)],
             },
         }

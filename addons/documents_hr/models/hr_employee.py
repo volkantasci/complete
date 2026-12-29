@@ -127,6 +127,42 @@ class HubHrEmployee(models.Model):
                 mapping["hr.version"] = set(version_ids)
         return mapping
 
+    def _get_readable_reachable_folders(self, root_folders) -> dict[int, list[int]]:
+        """Return {root_folder_id: reachable folder ids} for folders the user can read.
+
+        The sub-tree is built from the readable folders only: the search runs under the
+        readable roots and folders are grouped by parent, so a folder the user cannot
+        access and every folder below it is excluded from the reachable set.
+        """
+        Doc = self.env[_DOC_MODEL]
+        roots = root_folders.sudo().filtered(lambda f: f and f.user_permission != "none")
+        reachable: dict[int, list[int]] = {}
+        if not roots:
+            return reachable
+        candidates = Doc.sudo().search(
+            [
+                ("type", "=", "folder"),
+                ("active", "=", True),
+                ("id", "child_of", roots.ids),
+            ]
+        )
+        readable = candidates.filtered(lambda f: f.user_permission != "none")
+        by_parent: dict[int, list[int]] = {}
+        for folder in readable:
+            if folder.folder_id:
+                by_parent.setdefault(folder.folder_id.id, []).append(folder.id)
+        for root in roots:
+            seen = {root.id}
+            stack = [root.id]
+            while stack:
+                parent_id = stack.pop()
+                for child_id in by_parent.get(parent_id, []):
+                    if child_id not in seen:
+                        seen.add(child_id)
+                        stack.append(child_id)
+            reachable[root.id] = sorted(seen)
+        return reachable
+
     def _get_document_counts(self) -> dict[int, int]:
         counts = {emp.id: 0 for emp in self}
         if not self.ids:
@@ -137,29 +173,34 @@ class HubHrEmployee(models.Model):
             or self.env.user.has_group("documents.group_documents_manager")
             or self.env.user.has_group("base.group_system")
         )
+        folder_field_readable = self.env["hr.employee"].has_field_access(
+            self._fields["hr_employee_folder_id"], "read"
+        )
         folder_map = {}
-        for emp in self.sudo():
-            if emp.hr_employee_folder_id and (is_privileged or emp.user_id == self.env.user):
-                folder_map[emp.id] = emp.hr_employee_folder_id.id
+        if folder_field_readable:
+            for emp in self.sudo():
+                if emp.hr_employee_folder_id and (is_privileged or emp.user_id == self.env.user):
+                    folder_map[emp.id] = emp.hr_employee_folder_id
+        reachable_by_root = self._get_readable_reachable_folders(
+            self.env[_DOC_MODEL].sudo().browse(sorted({f.id for f in folder_map.values()}))
+        )
+        pair_rows: list[tuple[int, int]] = []
+        for emp_id, folder in folder_map.items():
+            for folder_id in reachable_by_root.get(folder.id, []):
+                pair_rows.append((int(emp_id), int(folder_id)))
         subtree_doc_ids: dict[int, set[int]] = {eid: set() for eid in counts}
-        if folder_map:
-            emp_ids = [int(eid) for eid in folder_map]
-            fld_ids = [int(folder_map[eid]) for eid in emp_ids]
+        if pair_rows:
+            emp_ids = [row[0] for row in pair_rows]
+            fld_ids = [row[1] for row in pair_rows]
             self.env.cr.execute(
                 """
-                WITH RECURSIVE tree(emp_id, doc_id, doc_type, shortcut_id) AS (
-                    SELECT v.emp_id, d.id, d.type, d.shortcut_document_id
-                    FROM UNNEST(%s::int[], %s::int[]) AS v(emp_id, folder_id)
-                    JOIN documents_document d ON d.folder_id = v.folder_id AND d.active IS TRUE
-                    UNION ALL
-                    SELECT t.emp_id, c.id, c.type, c.shortcut_document_id
-                    FROM tree t
-                    JOIN documents_document c ON c.folder_id = t.doc_id AND c.active IS TRUE
-                    WHERE t.doc_type = 'folder'
-                )
-                SELECT emp_id, doc_id
-                FROM tree
-                WHERE doc_type != 'folder' AND shortcut_id IS NULL
+                SELECT v.emp_id, d.id
+                FROM UNNEST(%s::int[], %s::int[]) AS v(emp_id, folder_id)
+                JOIN documents_document d
+                  ON d.folder_id = v.folder_id
+                 AND d.active IS TRUE
+                 AND d.type != 'folder'
+                 AND d.shortcut_document_id IS NULL
                 """,
                 (emp_ids, fld_ids),
             )

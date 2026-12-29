@@ -1,17 +1,44 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
-import { proxy } from "@odoo/owl";
+import { markRaw, proxy } from "@odoo/owl";
 import { loadBundle } from "@web/core/assets";
 import { rpc } from "@web/core/network/rpc";
 import { user } from "@web/core/user";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { playDtmfTone } from "./voip_utils";
+import { adoptParsedDial, buildCallActionItems, playDtmfTone, resolveActionContact } from "./voip_utils";
 
 const INDEFINITE_DND_UTC = "9999-12-31 00:00:00";
 
-function createVoipService(env, { orm, action, notification, bus_service, dialog }) {
+export function createVoipService(env, { orm, action, notification, bus_service, dialog }) {
+    // R62.1: the dialer selection is one reactive object that is mutated in
+    // place when prefill or a country change assigns its fields, so the
+    // keypad keeps observing the same selection object.
+    const selection = proxy({
+        country: null,
+        input: "",
+        touched: false,
+    });
     const state = proxy({
+        dialSelection: selection,
+        get dialInput() {
+            return selection.input;
+        },
+        set dialInput(value) {
+            selection.input = value;
+        },
+        get dialTouched() {
+            return selection.touched;
+        },
+        set dialTouched(value) {
+            selection.touched = value;
+        },
+        get dialCountry() {
+            return selection.country;
+        },
+        set dialCountry(value) {
+            selection.country = value;
+        },
         ready: false,
         config: {
             mode: false,
@@ -49,9 +76,6 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         activitiesSearch: "",
         expandedActivityId: null,
         // Keypad state
-        dialInput: "",
-        dialTouched: false,
-        dialCountry: null,
         countries: [],
         t9Matches: [],
         t9Total: 0,
@@ -78,11 +102,19 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         configError: null,
     });
 
-    let userAgent = null;
-    let nextSessionSeq = 1;
-    let clockInterval = null;
-    let summaryTimer = null;
-    let activeMediaRecorders = new Map();
+    // R62.1: build the service around its reactive proxy. The proxy is created
+    // first and every member (timers, user agent, dialog, subscriptions) reads
+    // and writes it, so callbacks registered during construction observe the
+    // same reactive object that is returned to the caller.
+    const service = proxy({});
+    service.state = markRaw(state);
+    service.dialog = dialog;
+    service.notification = notification;
+    service.userAgent = null;
+    service.nextSessionSeq = 1;
+    service.clockInterval = null;
+    service.summaryTimer = null;
+    service.activeMediaRecorders = markRaw(new Map());
 
     // ------------------------------------------------------------------
     // Computed Helpers
@@ -169,8 +201,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
     function syncBeforeUnload() {
         if (hasLiveSession()) {
             window.addEventListener("beforeunload", onBeforeUnload);
-            if (!clockInterval) {
-                clockInterval = setInterval(() => {
+            if (!service.clockInterval) {
+                service.clockInterval = setInterval(() => {
                     const now = Date.now();
                     for (const sess of state.sessions) {
                         if (sess.status === "ongoing" && sess.answeredAt) {
@@ -181,9 +213,9 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             }
         } else {
             window.removeEventListener("beforeunload", onBeforeUnload);
-            if (clockInterval) {
-                clearInterval(clockInterval);
-                clockInterval = null;
+            if (service.clockInterval) {
+                clearInterval(service.clockInterval);
+                service.clockInterval = null;
             }
         }
     }
@@ -260,9 +292,9 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
     // ------------------------------------------------------------------
 
     async function initUserAgent() {
-        if (userAgent) {
-            await userAgent.stop();
-            userAgent = null;
+        if (service.userAgent) {
+            await service.userAgent.stop();
+            service.userAgent = null;
         }
         state.configError = getConfigError();
         const callbacks = {
@@ -288,15 +320,15 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             await loadBundle("voip.assets_sip_demo");
             const mod = odoo.loader.modules.get("@voip/sip/demo_user_agent");
             if (mod?.DemoVoipUserAgent) {
-                userAgent = new mod.DemoVoipUserAgent(callbacks);
-                await userAgent.start();
+                service.userAgent = markRaw(new mod.DemoVoipUserAgent(callbacks));
+                await service.userAgent.start();
             }
         } else if (state.config.mode === "prod" && !state.configError) {
             await loadBundle("voip.assets_sip_prod");
             const mod = odoo.loader.modules.get("@voip/sip/prod_user_agent");
             if (mod?.ProdVoipUserAgent) {
-                userAgent = new mod.ProdVoipUserAgent(state.config, callbacks);
-                await userAgent.start();
+                service.userAgent = markRaw(new mod.ProdVoipUserAgent(state.config, callbacks));
+                await service.userAgent.start();
             }
         }
     }
@@ -417,7 +449,9 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         state.activities = items;
     }
 
-    async function updateDialSuggestions(query) {
+    async function updateDialSuggestions(query = state.dialInput) {
+        // R62.2: the debounced callback takes no event argument; it reads the
+        // current dial input unless an explicit query is given.
         const q = String(query || "").trim();
         if (!q) {
             state.t9Matches = [];
@@ -431,26 +465,12 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             search_terms: q,
             prioritized_contacts_limit: 3,
         });
+        if (state.dialInput.trim() !== q) {
+            // A newer keystroke already changed the input; drop this answer.
+            return;
+        }
         state.t9Matches = res?.contacts || [];
         state.t9Total = res?.total || state.t9Matches.length;
-
-        // Detect international country prefix automatically when typing +...
-        if (q.startsWith("+") && q.length >= 3) {
-            try {
-                const parsed = await rpc("/voip/parse_phone_number", {
-                    data: {
-                        phone_number: q,
-                        iso: state.dialCountry?.code || "",
-                        itu: state.dialCountry?.phone_code || "",
-                    },
-                });
-                if (parsed?.storeData) {
-                    state.dialCountry = parsed.storeData;
-                }
-            } catch {
-                // Keep existing country
-            }
-        }
     }
 
     async function switchDialCountry(targetCountry) {
@@ -478,6 +498,38 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         }
     }
 
+    // R62.2: parse the typed number and adopt its formatted value when valid.
+    // The country is assigned on the existing selection object, and a result
+    // for a number that is no longer the current input is discarded.
+    let parseCounter = 0;
+
+    async function parseDialNumber(query = state.dialInput) {
+        const typed = String(query || "");
+        if (!typed.trim()) {
+            return false;
+        }
+        const seq = ++parseCounter;
+        try {
+            const parsed = await rpc("/voip/parse_phone_number", {
+                data: {
+                    phone_number: typed,
+                    iso: state.dialCountry?.code || "",
+                    itu: state.dialCountry?.phone_code || "",
+                },
+            });
+            if (seq !== parseCounter) {
+                return false;
+            }
+            // stale answer for a number that changed meanwhile is discarded
+            if (!adoptParsedDial(selection, typed, parsed)) {
+                return false;
+            }
+            return parsed;
+        } catch {
+            return false;
+        }
+    }
+
     // ------------------------------------------------------------------
     // Active Form Auto-Prefill (A7)
     // ------------------------------------------------------------------
@@ -493,8 +545,12 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             }
             const data = await orm.call("voip.call", "get_prefill_data", [resModel, resId]);
             if (data?.phone_number) {
+                if (state.dialTouched) {
+                    return;
+                }
                 state.dialInput = data.phone_number;
                 state.activeTab = "keypad";
+                await parseDialNumber(data.phone_number);
                 await updateDialSuggestions(data.phone_number);
             }
         } catch {
@@ -584,7 +640,7 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         if (!state.ready) {
             await loadConfig();
         }
-        if (!userAgent) {
+        if (!service.userAgent) {
             await initUserAgent();
         }
         state.isOpen = true;
@@ -603,7 +659,7 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             }
         }
 
-        const localId = nextSessionSeq++;
+        const localId = service.nextSessionSeq++;
         const callRecord = await orm.call("voip.call", "create_and_format", [], {
             phone_number: number,
             direction: "outgoing",
@@ -628,6 +684,7 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             answeredAt: null,
             elapsedSeconds: 0,
             activityId: callRecord.activity_id || activityId || false,
+            activityPartner: callRecord.activity_partner || null,
             consultForSessionId: isConsultForSessionId,
             localStream: null,
             remoteStream: null,
@@ -637,8 +694,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         state.frontSessionId = localId;
         syncBeforeUnload();
 
-        if (userAgent) {
-            const res = await userAgent.invite(localId, number);
+        if (service.userAgent) {
+            const res = await service.userAgent.invite(localId, number);
             session.localStream = res?.localStream || null;
             session.remoteStream = res?.remoteStream || null;
         }
@@ -657,7 +714,7 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             direction: "incoming",
             control_handle: controlHandle || false,
         });
-        const localId = nextSessionSeq++;
+        const localId = service.nextSessionSeq++;
         const session = proxy({
             id: localId,
             callId: callRecord.id,
@@ -672,7 +729,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             recordingStartMs: 0,
             answeredAt: null,
             elapsedSeconds: 0,
-            activityId: false,
+            activityId: callRecord.activity_id || false,
+            activityPartner: callRecord.activity_partner || null,
             consultForSessionId: null,
         });
         state.sessions = [...state.sessions, session];
@@ -688,8 +746,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         if (!sess) {
             return;
         }
-        if (userAgent?.accept) {
-            await userAgent.accept(sessionId);
+        if (service.userAgent?.accept) {
+            await service.userAgent.accept(sessionId);
         } else {
             await handleSessionAccepted(sessionId, {});
         }
@@ -700,8 +758,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         if (!sess) {
             return;
         }
-        if (userAgent?.reject) {
-            await userAgent.reject(sessionId);
+        if (service.userAgent?.reject) {
+            await service.userAgent.reject(sessionId);
         } else {
             await handleSessionEnded(sessionId, "rejected");
         }
@@ -741,8 +799,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         if (sess.isRecording) {
             await stopSessionRecording(sess);
         }
-        if (userAgent) {
-            await userAgent.hangup(sessionId, wasAnswered);
+        if (service.userAgent) {
+            await service.userAgent.hangup(sessionId, wasAnswered);
         } else {
             await handleSessionEnded(sessionId, wasAnswered ? "terminated" : "aborted");
         }
@@ -818,21 +876,21 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
     }
 
     function showCallSummary(info) {
-        if (summaryTimer) {
-            clearTimeout(summaryTimer);
-            summaryTimer = null;
+        if (service.summaryTimer) {
+            clearTimeout(service.summaryTimer);
+            service.summaryTimer = null;
         }
         state.summaryCard = info;
-        summaryTimer = setTimeout(() => {
+        service.summaryTimer = setTimeout(() => {
             state.summaryCard = null;
-            summaryTimer = null;
+            service.summaryTimer = null;
         }, 3000);
     }
 
     function dismissCallSummary() {
-        if (summaryTimer) {
-            clearTimeout(summaryTimer);
-            summaryTimer = null;
+        if (service.summaryTimer) {
+            clearTimeout(service.summaryTimer);
+            service.summaryTimer = null;
         }
         state.summaryCard = null;
     }
@@ -843,8 +901,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             return;
         }
         const next = forceState !== null ? Boolean(forceState) : !sess.isHeld;
-        if (userAgent) {
-            await userAgent.setHold(sessionId, next);
+        if (service.userAgent) {
+            await service.userAgent.setHold(sessionId, next);
         } else {
             sess.isHeld = next;
         }
@@ -856,8 +914,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
             return;
         }
         const next = !sess.isMuted;
-        if (userAgent) {
-            await userAgent.setMute(sessionId, next);
+        if (service.userAgent) {
+            await service.userAgent.setMute(sessionId, next);
         } else {
             sess.isMuted = next;
         }
@@ -870,8 +928,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         }
         playDtmfTone(digit);
         state.inCallDtmfInput += String(digit);
-        if (userAgent) {
-            await userAgent.sendDtmf(sess.id, digit);
+        if (service.userAgent) {
+            await service.userAgent.sendDtmf(sess.id, digit);
         }
     }
 
@@ -903,8 +961,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         if (front.consultForSessionId) {
             // Confirm attended transfer bridging primary + consult session
             const primaryId = front.consultForSessionId;
-            if (userAgent) {
-                await userAgent.attendedTransfer(primaryId, front.id);
+            if (service.userAgent) {
+                await service.userAgent.attendedTransfer(primaryId, front.id);
             } else {
                 await handleSessionEnded(primaryId, "terminated", { transferred: true, silent: true });
                 await handleSessionEnded(front.id, "terminated", { transferred: true });
@@ -940,8 +998,8 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         }
         state.inCallSubView = "main";
         state.transferTarget = null;
-        if (userAgent) {
-            await userAgent.blindTransfer(front.id, target.phone);
+        if (service.userAgent) {
+            await service.userAgent.blindTransfer(front.id, target.phone);
         } else {
             await handleSessionEnded(front.id, "terminated", { transferred: true });
         }
@@ -1040,7 +1098,7 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
                 await uploadRecordingBlob(sess.callId, blob, startMs, endMs);
             };
             recorder.start(60000);
-            activeMediaRecorders.set(sess.id, recorder);
+            service.activeMediaRecorders.set(sess.id, recorder);
         } catch {
             // Keep visual recording toggle active even in headless environments without audio device
         }
@@ -1048,9 +1106,9 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
 
     async function stopSessionRecording(sess) {
         sess.isRecording = false;
-        const recorder = activeMediaRecorders.get(sess.id);
+        const recorder = service.activeMediaRecorders.get(sess.id);
         if (recorder) {
-            activeMediaRecorders.delete(sess.id);
+            service.activeMediaRecorders.delete(sess.id);
             try {
                 if (recorder.state !== "inactive") {
                     recorder.stop();
@@ -1165,6 +1223,43 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         }
     }
 
+    // R62.3: view the activity details of a call/activity from any surface.
+    async function openActivityDetails(activityId) {
+        if (!activityId) {
+            return;
+        }
+        await action.doAction({
+            type: "ir.actions.act_window",
+            name: _t("Activity details"),
+            res_model: "mail.activity",
+            res_id: activityId,
+            view_mode: "form",
+            views: [[false, "form"]],
+            target: "new",
+        });
+    }
+
+    // R62.3: the action list resolves its contact in a fixed order.
+    function resolveContact(callPartner, activityPartner, explicitContact) {
+        return resolveActionContact(callPartner, activityPartner, explicitContact);
+    }
+
+    // R62.3: resolve a call/activity contact for the action list.
+    function resolveCallContact(call) {
+        return resolveContact(call?.partner, call?.activity_partner, call?.partner);
+    }
+
+    // R62.3: build the action list for the in-call view or a call row.
+    function getActionItems({ callPartner, activityPartner, explicitContact, hasEmail, hasActivity, hasCall } = {}) {
+        const partner = resolveContact(callPartner, activityPartner, explicitContact);
+        return buildCallActionItems({
+            hasPartner: Boolean(partner),
+            hasEmail: Boolean(hasEmail !== undefined ? hasEmail : partner?.email),
+            hasActivity: Boolean(hasActivity),
+            hasCall: Boolean(hasCall),
+        });
+    }
+
     async function markActivityDone(activityId) {
         await orm.call("mail.activity", "action_done", [[activityId]]);
         await loadActivities();
@@ -1200,40 +1295,39 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
 
     if (bus_service) {
         bus_service.subscribe("refresh_call_activities", () => {
-            if (state.isOpen) {
-                loadActivities().catch(() => {});
+            if (service.state.isOpen) {
+                service.loadActivities().catch(() => {});
             }
         });
         bus_service.subscribe("voip.call/update", (payload) => {
-            if (typeof payload?.missedCalls === "number" && !state.isOpen) {
-                state.config.missedCalls = payload.missedCalls;
+            if (typeof payload?.missedCalls === "number" && !service.state.isOpen) {
+                service.state.config.missedCalls = payload.missedCalls;
             }
             const items = payload?.store_data || [];
             for (const item of items) {
-                const idx = state.recentCalls.findIndex((c) => c.id === item.id);
+                const idx = service.state.recentCalls.findIndex((c) => c.id === item.id);
                 if (idx >= 0) {
-                    state.recentCalls[idx] = item;
+                    service.state.recentCalls[idx] = item;
                 } else {
-                    state.recentCalls = [item, ...state.recentCalls];
+                    service.state.recentCalls = [item, ...service.state.recentCalls];
                 }
             }
         });
         bus_service.subscribe("voip.call/delete", (payload) => {
             const ids = new Set(payload?.ids || []);
             if (ids.size) {
-                state.recentCalls = state.recentCalls.filter((c) => !ids.has(c.id));
-                state.historyCalls = state.historyCalls.filter((c) => !ids.has(c.id));
+                service.state.recentCalls = service.state.recentCalls.filter((c) => !ids.has(c.id));
+                service.state.historyCalls = service.state.historyCalls.filter((c) => !ids.has(c.id));
             }
         });
         bus_service.subscribe("voip.config/updated", () => {
-            loadConfig().catch(() => {});
+            service.loadConfig().catch(() => {});
         });
     }
 
-    // Kick off initial config fetch asynchronously
-    loadConfig();
-
-    return {
+    // R62.1: expose every helper on the same reactive service proxy and return
+    // that proxy; callers and construction-time callbacks share one object.
+    Object.assign(service, {
         state,
         dialog,
         notification,
@@ -1252,6 +1346,7 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         searchTransferContacts,
         loadActivities,
         updateDialSuggestions,
+        parseDialNumber,
         switchDialCountry,
         refreshAudioDevices,
         requestMicrophoneAccess,
@@ -1281,10 +1376,18 @@ function createVoipService(env, { orm, action, notification, bus_service, dialog
         openSendEmail,
         openLogCallWizard,
         openActivityDocument,
+        openActivityDetails,
+        resolveContact,
+        resolveCallContact,
+        getActionItems,
         markActivityDone,
         editActivity,
         cancelActivity,
-    };
+    });
+    // Kick off initial config fetch asynchronously, after the members exist on
+    // the proxy the constructor returns (R62.1).
+    service.loadConfig();
+    return service;
 }
 
 export const voipService = {

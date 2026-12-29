@@ -303,7 +303,28 @@
 
                                 <!-- Go to & Log circular mini-buttons -->
                                 <div class="d-flex align-items-center justify-content-center gap-2 mt-2">
-                                    <button type="button"
+                                    <Dropdown t-if="this.frontSession.activityId">
+                                        <button type="button"
+                                                class="o_voip_dark_pill_btn"
+                                                title="Go to contact or call">
+                                            <i class="oi" data-icon="open_in_new" title="Go to"/>
+                                            <span>Go to</span>
+                                        </button>
+                                        <t t-set-slot="content">
+                                            <DropdownItem t-if="this.frontSession.partner"
+                                                          onSelected="() => this.voip.openPartnerForm(this.frontSession.partner.id)">
+                                                Contact
+                                            </DropdownItem>
+                                            <DropdownItem t-else=""
+                                                          onSelected="() => this.voip.openCallForm(this.frontSession.callId)">
+                                                Call details
+                                            </DropdownItem>
+                                            <DropdownItem onSelected="() => this.voip.openActivityDetails(this.frontSession.activityId)">
+                                                View activity details
+                                            </DropdownItem>
+                                        </t>
+                                    </Dropdown>
+                                    <button t-else="" type="button"
                                             class="o_voip_dark_pill_btn"
                                             title="Go to contact or call"
                                             t-on-click="() => this.frontSession.partner ? this.voip.openPartnerForm(this.frontSession.partner.id) : this.voip.openCallForm(this.frontSession.callId)">
@@ -648,6 +669,7 @@
                                     </div>
                                     <div class="small text-muted text-truncate">
                                         <t t-if="contact.parent_name">
+                                            <i class="oi oi-fw o_voip_subtitle_icon" data-icon="business" title="Company"/>
                                             <t t-foreach="this.highlight(contact.parent_name, this.voip.state.recentSearch)" t-as="seg" t-key="seg_index">
                                                 <span t-if="seg.match" class="o_voip_hl" t-out="seg.text"/>
                                                 <t t-else="" t-out="seg.text"/>
@@ -787,7 +809,7 @@
                                     </div>
                                     <div class="d-flex align-items-center justify-content-between gap-2">
                                         <div class="d-flex align-items-center gap-1 flex-wrap">
-                                            <Dropdown t-if="call.partner">
+                                            <Dropdown t-if="call.partner or call.activity_id">
                                                 <button type="button" class="o_voip_chip_btn btn btn-sm">
                                                     <span>Go to</span>
                                                     <i class="oi" data-icon="expand_more" title="Go to"/>
@@ -796,10 +818,14 @@
                                                     <DropdownItem onSelected="() => this.voip.openCallForm(call.id)">
                                                         Call details
                                                     </DropdownItem>
-                                                    <DropdownItem onSelected="() => this.voip.openPartnerForm(call.partner.id)">
+                                                    <DropdownItem t-if="call.partner" onSelected="() => this.voip.openPartnerForm(call.partner.id)">
                                                         Contact
                                                     </DropdownItem>
-                                                    <DropdownItem t-if="call.partner.email"
+                                                    <DropdownItem t-if="call.activity_id"
+                                                                  onSelected="() => this.voip.openActivityDetails(call.activity_id)">
+                                                        View activity details
+                                                    </DropdownItem>
+                                                    <DropdownItem t-if="call.partner and call.partner.email"
                                                                   onSelected="() => this.voip.openSendEmail(call.partner.id)">
                                                         Send Email
                                                     </DropdownItem>
@@ -903,6 +929,7 @@
                                    class="o_voip_dial_input flex-grow-1 text-center"
                                    placeholder="Enter name or number"
                                    t-att-value="this.voip.state.dialInput"
+                                   t-ref="this.dialInputRef"
                                    t-on-input="(ev) => this.onDialInput(ev)"
                                    t-on-keydown="(ev) => this.onDialKeyDown(ev)"/>
 
@@ -1078,8 +1105,8 @@
                                                     <i class="oi" data-icon="expand_more" title="Go to"/>
                                                 </button>
                                                 <t t-set-slot="content">
-                                                    <DropdownItem onSelected="() => this.voip.openActivityDocument(act)">
-                                                        Activity details
+                                                    <DropdownItem onSelected="() => this.voip.openActivityDetails(act.id)">
+                                                        View activity details
                                                     </DropdownItem>
                                                     <DropdownItem t-if="act.partner"
                                                                   onSelected="() => this.voip.openPartnerForm(act.partner.id)">

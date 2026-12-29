@@ -213,7 +213,18 @@ class CompleteDocumentsCompany(models.Model):
 
     def _get_used_folder_ids_domain(self, folder_ids):
         """Return domain matching companies referencing any folder in folder_ids."""
-        return [("id", "=", 0)]
+        folder_field_names = [
+            fname
+            for fname, field in self._fields.items()
+            if field.type == "many2one"
+            and field.comodel_name == "documents.document"
+        ]
+        if not folder_field_names:
+            return [("id", "=", 0)]
+        domain = [(folder_field_names[0], "in", list(folder_ids))]
+        for fname in folder_field_names[1:]:
+            domain = ["|", (fname, "in", list(folder_ids))] + domain
+        return domain
 
 
 class CompleteDocumentsServerAction(models.Model):

@@ -80,6 +80,18 @@ class KnowledgeCover(models.Model):
         cover = self.create({"attachment_id": attachment.id})
         return {"id": cover.id, "attachment_url": cover.attachment_url}
 
+    def write(self, vals):
+        res = super().write(vals)
+        for cover in self:
+            attachment = cover.attachment_id.sudo()
+            if not attachment:
+                continue
+            # Refresh the access token so previously shared cover URLs no
+            # longer serve stale content, while the new URL remains usable.
+            attachment.write({"access_token": attachment._generate_access_token()})
+            cover.invalidate_recordset(["attachment_url"])
+        return res
+
     @api.autovacuum
     def _gc_unused_covers(self):
         unused = self.sudo().with_context(active_test=False).search([("article_ids", "=", False)])

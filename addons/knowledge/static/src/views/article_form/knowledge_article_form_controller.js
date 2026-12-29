@@ -881,11 +881,10 @@ export class KnowledgeArticleFormController extends FormController {
     }
 
     async onToggleTemplateGallery() {
-        if (!this.record?.resId) {
-            return;
-        }
+        await this.record.save();
+        const articleId = this.record.resId;
         const nextVal = !this.record.data.is_listed_in_templates_gallery;
-        await this.orm.write("knowledge.article", [this.record.resId], {
+        await this.orm.write("knowledge.article", [articleId], {
             is_listed_in_templates_gallery: nextVal,
         });
         await this.record.load();
