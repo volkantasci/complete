@@ -1,0 +1,969 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_gantt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: web_gantt
+#: model:ir.module.module,description:base.module_web_gantt
+msgid ""
+"# Gantt View (`web_gantt`)\n"
+"\n"
+"A Gantt (timeline) view for the web client: records are drawn as pills on a\n"
+"time grid, in rows that can be grouped by any field, and can be created,\n"
+"planned, opened, changed and deleted from the grid, and pills can be moved,\n"
+"copied and resized with the pointer. User documentation: [docs/modules/gantt_view.md](../../docs/modules/gantt_view.md).\n"
+"\n"
+"The module depends on `web` only, installs automatically with it, has no menu\n"
+"or setting and adds no model; its server methods are the undo of a drag and\n"
+"the rescheduling pair (below). The dialogs are the web client's and every call\n"
+"runs with the user's rights. The HR and time-off bridges come in later slices.\n"
+"\n"
+"## What it adds\n"
+"\n"
+"| Part | Technical name | Purpose |\n"
+"|---|---|---|\n"
+"| View type | `gantt` on `ir.ui.view` | Qweb-based view type, label \"Gantt\", with a validator for the definition (required `date_start` and `date_stop`, known attributes and children, `default_range`, `default_scale` and `display_mode` values, popover shape, `dependency_field` with `dependency_inverted_field`). Every field of the model is sent to the browser. |\n"
+"| Action view mode | `gantt` on `ir.actions.act_window.view` | Added with the label \"Gantt\"; uninstalling the module deletes the lines that use it. |\n"
+"| Generated view | `_get_default_gantt_view` on every model | Used when a model has no Gantt view. The start and stop fields come from `_start_name` and `_stop_name` (default `date_start`, `date_stop`), then from the candidate names `start_date`, `x_date_start`, `x_start_date` and `stop_date`, `date_end`, `end_date`, `x_date_stop`, `x_stop_date`, `x_date_end`, `x_end_date`. Without a pair the call fails. |\n"
+"| Data call | `get_gantt_data` on every model | Keywords `domain`, `groupby`, `read_specification`, `scale`, `start_date`, `stop_date`, `limit`, `offset`, `progress_bar_fields`, `unavailability_fields`. Returns `groups` (each with `__record_ids`), `records`, `length`, `unavailabilities`, `progress_bars`. |\n"
+"| Undo call | `gantt_undo_drag_drop(drag_kind, values=None)` on every model | Takes back a move, a resize or a copy (see below). |\n"
+"| Rescheduling | `web_gantt_reschedule`, `action_rollback_scheduling` on every model, in `models/timeline_reschedule.py` | Moves the records that follow a moved or resized one along the dependencies, and takes it back (see \"Dependencies, rescheduling and buffers\"). |\n"
+"| Hooks | `_gantt_unavailability`, `_gantt_progress_bar` | Host models override them; the base versions return an empty mapping. |\n"
+"| Browser view | registry `views` key `gantt` | `TimelineView` with model, renderer, controller, popover and arch parser (below). |\n"
+"\n"
+"## Browser files\n"
+"\n"
+"All under `static/src/`; class names use the stem `Timeline`, CSS classes the\n"
+"prefix `o_tl_`, templates `web_gantt.Timeline...`.\n"
+"\n"
+"| File | Role |\n"
+"|---|---|\n"
+"| `timeline_dates.js` | Pure date logic: ranges, scales, columns, navigation. |\n"
+"| `timeline_layout.js` | Pure layout: pills, stacking, segments, totals, colours, labels, unavailable parts, folding. |\n"
+"| `timeline_arch_parser.js`, `timeline_view.js` | Reads the definition; registers the view. |\n"
+"| `timeline_model.js` | Loads data, builds rows (record rows in sparse mode follow `orderPills`), remembers the range (`rangeOf-viewId-<id>` in the browser storage), sample state. The period domain takes each bound from the type of its own field (date-only bounds in local days, date-time bounds as the UTC instant of the local midnight), so a view may mix both types. |\n"
+"| `timeline_controller.*` | Control bar, range menu with the custom range (plain date fields, the picked date stays unselected; date fields sized to ten characters, the line's side padding fitted to the menu width, dates and arrow in black/white roles while the picker is open), phone gear menu and range sheet (its bar lines carry their own spacing, mirrored with touch). On a touch phone the theme's touch button size applies; the phone rules only fix the desktop size when `body` lacks `o_touch_device`. |\n"
+"| `timeline_editing.js`, `timeline_editor.js`, `timeline_selection.js` and the editing parts of the controller, renderer and popover | Editing (slice 002b); pure helpers for the periods and the creation context, the editor that opens the dialogs and runs the plan write, the selection: the New button's period (week of the language's first day), the cell click and the selection with its badges and edge scrolling (mouse, and long press on touch), creation context (`default_*`, `search_default_*`), create dialog or `on_create` action, plan dialog with its write, record dialog (editable only when the view's and the form's own edit allow it), Remove with the web client's confirmation, editable popover fields and buttons. Date-only stops are the last covered day. |\n"
+"| `timeline_renderer.*`, `timeline_popover.*` | Grid, rows (each name in an ellipsis label), pills, total row, column tooltips with the weekday; the popover. The grid's own scroll area takes the view background and stretches to the bottom of the view (so its scrollbar is at the bottom); the outer box has no fill. In the sample state the box is transparent and the scroll area ends after the faded row. |\n"
+"| `timeline_multi_select.js` | Pure: the set of selected cells (`TimelinePickedCells`), the multi-selection mode test, the count of distinct records, the days per row and the first block of a selection. |\n"
+"| `timeline_multi_create.js` | Pure: builds the value mappings of one multi-creation (one per day and record row, the cell's values over the template form's). |\n"
+"| `timeline_selection_buttons.js`, `.xml` | `TimelineSelectionButtons`: the Community's selection buttons with the count box, Add, Plan and Delete as the view's permissions allow. |\n"
+"| `timeline_side_panel.js`, `.xml`, `.scss` | `TimelineSidePanel`: the list of records without dates with Load more, the resize strip and the drop zone. |\n"
+"| `timeline_panel_math.js` | Pure: the span of a dragged line, the clamped panel width, and the removal of start and stop conditions from the search domain. |\n"
+"| `timeline.variables.scss`, `timeline.variables.dark.scss` | Own `!default` variables for the values that match no theme role. Every other colour is a theme role, so the view compiles on Community alone and follows the dark scheme when `web_enterprise` is installed. |\n"
+"\n"
+"## Dependencies, rescheduling and buffers\n"
+"\n"
+"Slice 002c. A view with `dependency_field` (and `dependency_inverted_field`)\n"
+"draws arrows between dependent pills in a layer under the pills (colour from\n"
+"the order of the two records, highlight over the pills, no outline), shows\n"
+"drawing handles on the pills and a remove button on a highlighted arrow (only\n"
+"with the view's edit permission), and has a method button with the switch\n"
+"\"Show dependencies\" in the control bar. With an automatic method a move or a\n"
+"resize calls the server's rescheduling instead of a plain write; the answer\n"
+"becomes a sticky notification with Undo. `buffer_start` and `buffer_stop` draw\n"
+"free-time bands behind pills. None of the arrow parts shows on a phone or in the\n"
+"sample state; bands and rescheduling do. The same slice corrects the side panel\n"
+"lines (name width, pointer shapes), the date conditions of the action's own\n"
+"filter in the panel list, the folded cells in multi-selection mode, and the\n"
+"week header label (the year only for a week of another year).\n"
+"\n"
+"New browser files, all under `static/src/`:\n"
+"\n"
+"| File | Role |\n"
+"|---|---|\n"
+"| `timeline_arrow_math.js` | Pure: which pairs get an arrow, the route, the conflict colour, the middle point. |\n"
+"| `timeline_arrows.js`, `.xml`, `.scss` | The arrow layer: measuring pills in the DOM, layers, highlight, the remove button. |\n"
+"| `timeline_connect.js`, `.xml`, `.scss` | The drawing handles, the strips above and below a pill in which it stays under the pointer, and the drawing gesture (mouse and touch). |\n"
+"| `timeline_pill_pointer.js` | The pill's hover state and pointer routing (moved out of the renderer). |\n"
+"| `timeline_drag_commit.js` | The commit of a move and of a resize (moved out of the renderer). |\n"
+"| `timeline_reschedule_menu.js`, `.xml`, `.scss` | The method button, menu and switch. |\n"
+"| `timeline_dependency_prefs.js` | Reads and writes the two browser storage keys. |\n"
+"| `timeline_reschedule.js` | The client call of the rescheduling, the notification and Undo. |\n"
+"| `timeline_buffers.js`, `.xml`, `.scss` | Buffer band spans and drawing. |\n"
+"\n"
+"- **Server calls:** `web_gantt_reschedule(values, method, record_ids,\n"
+"  dependency_field, inverted_field, start_field, stop_field)` with the method\n"
+"  `consumeBuffer` or `maintainBuffer`, answering `type`, `message` and\n"
+"  `old_vals_per_pill_id`; `action_rollback_scheduling(old_vals_per_pill_id)`.\n"
+"  The calculation is split into overridable `_web_gantt_*` steps, listed in the\n"
+"  [user page](../../docs/modules/gantt_view.md#the-server-side). Date-only models\n"
+"  are rescheduled in whole days. A drawing writes `[[4, id]]` and a removal\n"
+"  `[[3, id]]` on the target's dependency field.\n"
+"- **Browser storage:** `rescheduleMethod-viewId-<view id>` (`manual`,\n"
+"  `consumeBuffer` or `maintainBuffer`) and `gantt_show_connectors,<view id>,<action id>`\n"
+"  (`true` or `false`).\n"
+"\n"
+"## Moving, copying and resizing\n"
+"\n"
+"Slice 002b2. The browser view lets a pill be dragged (`timeline_drag.js`,\n"
+"`timeline_drag_math.js`, `timeline_edge_scroll.js`, `timeline_notification.scss`\n"
+"and the matching parts of the renderer, model, editor and arch parser): a move or, with\n"
+"Ctrl held, a copy, within or across rows (grouping values written, read-only\n"
+"grouping levels refuse drops); a resize by the two handles; the lock for cut\n"
+"pills, edit off and `disable_drag_drop`; time badges; edge scrolling; the\n"
+"notification with Undo; writes sent one after the other, each followed by a\n"
+"reload; whole days on date-only fields; touch (long press to move, no touch\n"
+"resizing) and right-to-left layout. The same slice corrects the focus date after\n"
+"a range change, the badges and headers in right-to-left languages, the\n"
+"edge-scroll speed of selections, the click lock after clicks on group rows,\n"
+"deleting without a connection and the empty-value row chains.\n"
+"\n"
+"- **View option `disable_drag_drop`** (yes or no, default no): locks every pill\n"
+"  for moving and copying; resizing stays possible. Read like the other yes/no\n"
+"  options: any value read as false keeps moving on.\n"
+"- **Server method `gantt_undo_drag_drop(drag_kind, values=None)`**, on the\n"
+"  abstract `base` model every model inherits (`models/timeline_base.py`).\n"
+"  Call it on one record. `drag_kind` is `'copy'`, which deletes the record (the\n"
+"  copy), or `'reschedule'`, which writes `values` back (the earlier start and\n"
+"  stop, in the formats of the create context, plus the earlier grouping values;\n"
+"  a relation to many records gives its whole former list). The result is the\n"
+"  result of the deletion or write; it is `False` when the record no longer\n"
+"  exists, the kind is neither of the two, or a reschedule has an empty mapping.\n"
+"  No access rule is added: the user's own write or delete right applies and\n"
+"  gives the usual access error. Other modules can override it to undo their own\n"
+"  extra changes.\n"
+"- **Server calls made by a gesture:** a plain write (start, stop and grouping\n"
+"  values that differ), or a plain `copy` with those values as defaults, then\n"
+"  `get_gantt_data` again. Nothing is sent when nothing changes.\n"
+"- **Translations:** `i18n/ar.po` is the Arabic translation file (it also\n"
+"  carries the unit words of the resize badge: minutes, hours, days, months);\n"
+"  `i18n/web_gantt.pot` is the template.\n"
+"\n"
+"## Selecting several cells and the side panel\n"
+"\n"
+"Slice 002b3. With `multi_create_view` set (and a computer screen, shared rows and a\n"
+"range whose columns are days) cells are selected by click, drawing and the\n"
+"row and column headers (Ctrl toggles, Shift extends from an anchor); the\n"
+"Community's selection buttons offer Add (create), Plan (one record-row cell,\n"
+"plan option and edit) and Delete (delete). Add opens the Community's multi-create\n"
+"popover with the template form and creates one record per day and record row;\n"
+"the cell's dates and the row's grouping values replace the form's. With\n"
+"`schedule` on (and edit on, not a phone, no sample state) the side panel lists\n"
+"the records without start and stop, lets a line be dragged onto the grid, and\n"
+"turns into a drop zone while a pill is moved so that its dates can be removed.\n"
+"The same slice makes text in the view unselectable and fixes the row header\n"
+"click.\n"
+"\n"
+"- **Browser storage:** `timelinePanelOpen-view-<view id>-action-<action id>`\n"
+"  holds whether the panel is open. The panel's width is not stored.\n"
+"- **Server calls:** one `create` with a list of mappings and the context key\n"
+"  `multi_create` (true) added to the action and search context; one `unlink`\n"
+"  for the selected records, sent at once; a `web_search_read` of the display\n"
+"  name with a limit (20, then 20 more per Load more) for the panel list; one\n"
+"  `write` per panel drop, queued behind earlier writes; one `write` of the\n"
+"  start and stop set to false for the drop zone, sent at once. Each is followed\n"
+"  by a reload. Nothing else is added: no model, field or server method.\n"
+"\n"
+"## Configuration\n"
+"\n"
+"The attributes of the `gantt` element are listed in the\n"
+"[user page](../../docs/modules/gantt_view.md#for-developers): `date_start`,\n"
+"`date_stop`, `string`, `default_range`, `default_scale`, `scales`, `precision`,\n"
+"`color`, `decoration-*`, `progress`, `pill_label`, `thumbnails`,\n"
+"`display_mode`, `total_row`, `progress_bar`, `display_unavailability`,\n"
+"`groups_limit`, plus the Community ones (`default_group_by`, `sample`,\n"
+"`create`, `edit`, `delete`, `class`, `js_class`), the editing ones\n"
+"(`cell_create`, `plan`, `form_view_id`, `on_create`) and `disable_drag_drop`.\n"
+"`multi_create_view` (the template form's XML identifier) and `schedule` (yes or\n"
+"no) are the attributes of the multi-selection and the side panel. The dependency\n"
+"attributes are `dependency_field` (a relation to many records of the same model,\n"
+"the records that block each record), `dependency_inverted_field` (its reverse,\n"
+"required with it), `buffer_start` and `buffer_stop` (number fields, hours of free\n"
+"time before and after). Context keys read by the view:\n"
+"`default_range`, `default_scale`, `default_start_date`, `default_stop_date`,\n"
+"`initialDate`, `group_by`. Context keys the view gives to the create dialog,\n"
+"the create action and the plan dialog: the start and stop field names, their\n"
+"`default_` forms, and for a click or selection in a grouped view each grouping\n"
+"field's name with its `default_` and `search_default_` forms (see the\n"
+"[user page](../../docs/modules/gantt_view.md#context-given-to-dialogs-and-actions)).\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Written in a clean room from the spec packages of slices 002a-gantt-display,\n"
+"002b-gantt-editing, 002b2-gantt-drag-resize, 002b3-gantt-multi-create and 002c-gantt-dependencies. The\n"
+"provenance record is `provenance/web_gantt.yaml`. See\n"
+"[docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Tests\n"
+"\n"
+"The Hoot suite is in `static/tests/` (loaded in `web.assets_unit_tests`, one\n"
+"file per area, scenarios named `A<n>: ...`; the editing ones, in\n"
+"`timeline_editing`, `timeline_editor`, `timeline_cell_click`,\n"
+"`timeline_selection`, `timeline_plan` and `timeline_record_dialog`\n"
+"`.test.js`, start with `002b `; the slice 002b2 ones, in `timeline_drag`,\n"
+"`timeline_drag_math`, `timeline_drag_rows`, `timeline_edge_scroll`,\n"
+"`timeline_resize`, `timeline_undo` and `timeline_notes` `.test.js`, are named\n"
+"after the scenarios A1 to A76; the slice 002b3 ones, in\n"
+"`timeline_multi_select`, `timeline_multi_view`, `timeline_multi_create_view`,\n"
+"`timeline_multi_buttons`, `timeline_multi_create`, `timeline_side_panel`,\n"
+"`timeline_panel_drag` and `timeline_panel_math` `.test.js` and in\n"
+"`timeline_notes`, are named `002b3 A<n>: ...`; the slice 002c ones, in\n"
+"`timeline_arrow_math`, `timeline_arrows`, `timeline_connect`,\n"
+"`timeline_dependency_prefs`, `timeline_reschedule_menu`, `timeline_reschedule`\n"
+"and `timeline_buffers` `.test.js`, plus the notes on 002b3 and the week label in\n"
+"`timeline_side_panel`, `timeline_panel_math`, `timeline_multi_view`,\n"
+"`timeline_multi_buttons`, `timeline_model`, `timeline_arch_parser` and\n"
+"`timeline_dates`, are named `002c A<n>: ...`), run through\n"
+"`tests/test_hoot.py`; the environment variable `WEB_GANTT_HOOT_FILTER` narrows\n"
+"the run to the tests whose name contains its text, for example `002b3 A29`. The scratch host, tours, probes and backend tests live in\n"
+"the hidden module [`test_web_gantt`](../test_web_gantt/README.md).\n"
+"\n"
+"The Hoot suite alone: `--test-tags /web_gantt:TestWebGanttHootSuite`. The server\n"
+"side of the rescheduling is tested in `test_web_gantt` by the classes\n"
+"`TestReschedule` and `TestRescheduleDates`\n"
+"(`--test-tags /test_web_gantt:TestReschedule,/test_web_gantt:TestRescheduleDates`);\n"
+"tours, probes and screenshots are described in the\n"
+"[host module's page](../test_web_gantt/README.md).\n"
+"\n"
+"```\n"
+"make test MODULES=web_gantt,test_web_gantt\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) instead of `make test`,\n"
+"for example `... run --rm odoo odoo -d <db> -i web_gantt,test_web_gantt\n"
+"--test-tags /web_gantt,/test_web_gantt --stop-after-init`.\n"
+msgstr ""
+"# Gantt Görünümü (`web_gantt`)\n"
+"\n"
+"Web istemcisi için bir Gantt (zaman çizelgesi) görünümü: kayıtlar bir zaman\n"
+"ızdanasında hap şeklinde çizilir, herhangi bir alana göre gruplanabilen satırlarda\n"
+"yer alır; ızgaradan oluşturulabilir, planlanabilir, açılabilir, değiştirilebilir ve\n"
+"silinebilir; hap şekilleri işaretçiyle taşınabilir, kopyalanabilir ve boyutlandırılabilir.\n"
+"Kullanıcı belgeleri: [docs/modules/gantt_view.md](../../docs/modules/gantt_view.md).\n"
+"\n"
+"Modül yalnızca `web` modülüne bağlıdır, onunla birlikte otomatik kurulur, menüsü\n"
+"veya ayarı yoktur ve yeni bir model eklemez; sunucu yöntemleri bir sürüklemenin geri\n"
+"alınması ve yeniden zamanlama çiftidir (aşağıda). İletişim kutuları web istemcisinin\n"
+"kendisidir ve her çağrı kullanıcının haklarıyla çalışır. İK ve izin köprüleri sonraki\n"
+"dilimlerde gelir.\n"
+"\n"
+"## Ekledikleri\n"
+"\n"
+"| Bölüm | Teknik ad | Amaç |\n"
+"|---|---|---|\n"
+"| Görünüm türü | `ir.ui.view` üzerinde `gantt` | Qweb tabanlı görünüm türü, \"Gantt\" etiketi; tanım için bir doğrulayıcı (zorunlu `date_start` ve `date_stop`, bilinen öznitelikler ve alt öğeler, `default_range`, `default_scale` ve `display_mode` değerleri, popover yapısı, `dependency_field` ile `dependency_inverted_field`). Modelin her alanı tarayıcıya gönderilir. |\n"
+"| Eylem görünüm kipi | `ir.actions.act_window.view` üzerinde `gantt` | \"Gantt\" etiketiyle eklenir; modül kaldırılınca onu kullanan satırlar silinir. |\n"
+"| Oluşturulan görünüm | Her modelde `_get_default_gantt_view` | Bir modelin Gantt görünümü yoksa kullanılır. Başlangıç ve bitiş alanları `_start_name` ve `_stop_name` değerlerinden (varsayılan `date_start`, `date_stop`), ardından aday adlardan gelir: `start_date`, `x_date_start`, `x_start_date` ve `stop_date`, `date_end`, `end_date`, `x_date_stop`, `x_stop_date`, `x_date_end`, `x_end_date`. Bir çift yoksa çağrı başarısız olur. |\n"
+"| Veri çağrısı | Her modelde `get_gantt_data` | Anahtar sözcükler: `domain`, `groupby`, `read_specification`, `scale`, `start_date`, `stop_date`, `limit`, `offset`, `progress_bar_fields`, `unavailability_fields`. `groups` (her biri `__record_ids` ile), `records`, `length`, `unavailabilities`, `progress_bars` döndürür. |\n"
+"| Geri alma çağrısı | Her modelde `gantt_undo_drag_drop(drag_kind, values=None)` | Bir taşıma, boyutlandırma veya kopyalamayı geri alır (aşağıya bakın). |\n"
+"| Yeniden zamanlama | Her modelde `web_gantt_reschedule`, `action_rollback_scheduling`; `models/timeline_reschedule.py` içinde | Taşınan veya boyutlandırılan bir kaydı izleyen kayıtları bağımlılıklar boyunca taşır ve geri alır (bkz. \"Bağımlılıklar, yeniden zamanlama ve tamponlar\"). |\n"
+"| Kancalar | `_gantt_unavailability`, `_gantt_progress_bar` | Ana modeller bunları geçersiz kılar; temel sürümler boş bir eşleme döndürür. |\n"
+"| Tarayıcı görünümü | kayıt defteri `views` anahtarı `gantt` | Model, işleyici, denetleyici, popover ve arch ayrıştırıcıyla `TimelineView` (aşağıda). |\n"
+"\n"
+"## Tarayıcı dosyaları\n"
+"\n"
+"Tümü `static/src/` altında; sınıf adları `Timeline` kökünü, CSS sınıfları `o_tl_` önekini, şablonlar `web_gantt.Timeline...` biçimini kullanır.\n"
+"\n"
+"| Dosya | Rol |\n"
+"|---|---|\n"
+"| `timeline_dates.js` | Saf tarih mantığı: aralıklar, ölçekler, sütunlar, gezinme. |\n"
+"| `timeline_layout.js` | Saf yerleşim: hap şekilleri, yığma, parçalar, toplamlar, renkler, etiketler, kullanılamayan bölümler, katlama. |\n"
+"| `timeline_arch_parser.js`, `timeline_view.js` | Tanımı okur; görünümü kaydeder. |\n"
+"| `timeline_model.js` | Veriyi yükler, satırları oluşturur (seyrek kipte kayıt satırları `orderPills` sırasını izler), aralığı hatırlar (tarayıcı deposunda `rangeOf-viewId-<id>`), örnek durumu. Dönem filtresi her sınırı kendi alanının türünden alır (yalnızca tarih sınırları yerel günlerde, tarih-saat sınırları yerel gece yarısının UTC anı olarak), böylece bir görünüm iki türü karıştırabilir. |\n"
+"| `timeline_controller.*` | Denetim çubuğu, özel aralıklı aralık menüsü (düz tarih alanları, seçilen tarih seçili kalmaz; tarih alanları on karaktere boyutlanır, çizginin yan boşluğu menü genişliğine uydurulur, seçici açıkken tarihler ve ok siyah/beyaz rollerinde), telefon dişli menüsü ve aralık sayfası (çubuk çizgileri kendi aralıklarını taşır, dokunmayla aynalanır). Dokunmatik bir telefonda temanın dokunma düğmesi boyutu uygulanır; telefon kuralları yalnızca `body` içinde `o_touch_device` yoksa masaüstü boyutunu sabitler. |\n"
+"| `timeline_editing.js`, `timeline_editor.js`, `timeline_selection.js` ve denetleyici, işleyici ve popover'ın düzenleme bölümleri | Düzenleme (dilim 002b); dönemler ve oluşturma bağlamı için saf yardımcılar, iletişim kutularını açan ve plan yazımını çalıştıran düzenleyici, seçim: Yeni düğmesinin dönemi (dilin ilk gününün haftası), hücre tıklaması ve seçim ile rozetleri ve kenar kaydırması (fare ve dokunmatikte uzun basma), oluşturma bağlamı (`default_*`, `search_default_*`), oluşturma iletişim kutusu veya `on_create` eylemi, yazımıyla plan iletişim kutusu, kayıt iletişim kutusu (yalnızca görünümün ve formun kendi düzenlemesi izin verdiğinde düzenlenebilir), web istemcisinin onayıyla Kaldır, düzenlenebilir popover alanları ve düğmeleri. Yalnızca tarihli bitişler kapsanan son gündür. |\n"
+"| `timeline_renderer.*`, `timeline_popover.*` | Izgara, satırlar (her ad üç noktalı bir etikette), hap şekilleri, toplam satırı, hafta gününü gösteren sütun ipuçları; popover. Izgaranın kendi kaydırma alanı görünüm arka planını alır ve görünümün altına kadar uzanır (böylece kaydırma çubuğu en alttadır); dış kutu dolgusuzdur. Örnek durumda kutu saydamdır ve kaydırma alanı soluk satırdan sonra biter. |\n"
+"| `timeline_multi_select.js` | Saf: seçilen hücreler kümesi (`TimelinePickedCells`), çoklu seçim kipi sınaması, farklı kayıt sayısı, satır başına günler ve bir seçimin ilk bloğu. |\n"
+"| `timeline_multi_create.js` | Saf: bir çoklu oluşturmanın değer eşlemelerini oluşturur (gün ve kayıt satırı başına bir tane, hücrenin değerleri şablon formununkilerin üzerine). |\n"
+"| `timeline_selection_buttons.js`, `.xml` | `TimelineSelectionButtons`: sayı kutusu, Ekle, Planla ve Sil ile Community'nin seçim düğmeleri, görünümün izinlerine göre. |\n"
+"| `timeline_side_panel.js`, `.xml`, `.scss` | `TimelineSidePanel`: Daha fazla yükle ile tarihsiz kayıtların listesi, boyutlandırma şeridi ve bırakma alanı. |\n"
+"| `timeline_panel_math.js` | Saf: sürüklenen bir çizginin aralığı, sınırlanmış panel genişliği ve başlangıç ve bitiş koşullarının arama filtresinden çıkarılması. |\n"
+"| `timeline.variables.scss`, `timeline.variables.dark.scss` | Hiçbir tema rolüyle eşleşmeyen değerler için kendi `!default` değişkenleri. Diğer tüm renkler bir tema rolüdür; böylece görünüm tek başına Community'de derlenir ve `web_enterprise` kurulu olduğunda koyu şemayı izler. |\n"
+"\n"
+"## Bağımlılıklar, yeniden zamanlama ve tamponlar\n"
+"\n"
+"Dilim 002c. `dependency_field` (ve `dependency_inverted_field`) içeren bir görünüm\n"
+"bağımlı hap şekilleri arasında hap şekillerinin altındaki bir katmanda oklar çizer\n"
+"(renk iki kaydın sırasından, hap şekillerinin üzerinde vurgulama, çerçevesiz), hap\n"
+"şekillerinde çizim tutamaçları ve vurgulanmış bir oktur bir kaldırma düğmesi gösterir\n"
+"(yalnızca görünümün düzenleme izniyle) ve denetim çubuğunda \"Show dependencies\"\n"
+"anahtarlı bir yöntem düğmesi bulunur. Otomatik bir yöntemle bir taşıma veya\n"
+"boyutlandırma düz bir yazım yerine sunucunun yeniden zamanlamasını çağırır; yanıt Geri\n"
+"Al içeren kalıcı bir bildirime dönüşür. `buffer_start` ve `buffer_stop`, hap\n"
+"şekillerinin arkasına boş zaman bantları çizer. Ok parçalarının hiçbiri bir telefonda\n"
+"veya örnek durumda görünmez; bantlar ve yeniden zamanlama görünür. Aynı dilim yan panel\n"
+"satırlarını (ad genişliği, işaretçi şekilleri), panel listesindeki eylemin kendi\n"
+"filtresinin tarih koşullarını, çoklu seçim kipindeki katlanmış hücreleri ve hafta başlığı\n"
+"etiketini (yıl yalnızca başka bir yılın haftası için) düzeltir.\n"
+"\n"
+"Yeni tarayıcı dosyaları, tümü `static/src/` altında:\n"
+"\n"
+"| Dosya | Rol |\n"
+"|---|---|\n"
+"| `timeline_arrow_math.js` | Saf: hangi çiftlerin ok aldığı, rota, çakışma rengi, orta nokta. |\n"
+"| `timeline_arrows.js`, `.xml`, `.scss` | Ok katmanı: DOM'da hap şekillerini ölçme, katmanlar, vurgulama, kaldırma düğmesi. |\n"
+"| `timeline_connect.js`, `.xml`, `.scss` | Çizim tutamaçları, hap şeklinin üstünde ve altında işaretçi altında kaldığı şeritler ve çizim hareketi (fare ve dokunmatik). |\n"
+"| `timeline_pill_pointer.js` | Hap şeklinin üzerine gelme durumu ve işaretçi yönlendirmesi (işleyiciden taşındı). |\n"
+"| `timeline_drag_commit.js` | Bir taşıma ve bir boyutlandırmanın uygulanması (işleyiciden taşındı). |\n"
+"| `timeline_reschedule_menu.js`, `.xml`, `.scss` | Yöntem düğmesi, menü ve anahtar. |\n"
+"| `timeline_dependency_prefs.js` | İki tarayıcı deposu anahtarını okur ve yazar. |\n"
+"| `timeline_reschedule.js` | Yeniden zamanlamanın istemci çağrısı, bildirim ve Geri Al. |\n"
+"| `timeline_buffers.js`, `.xml`, `.scss` | Tampon bandı aralıkları ve çizimi. |\n"
+"\n"
+"- **Sunucu çağrıları:** `web_gantt_reschedule(values, method, record_ids,\n"
+"  dependency_field, inverted_field, start_field, stop_field)`, yöntem\n"
+"  `consumeBuffer` veya `maintainBuffer`, `type`, `message` ve\n"
+"  `old_vals_per_pill_id` yanıtlar; `action_rollback_scheduling(old_vals_per_pill_id)`.\n"
+"  Hesaplama, [kullanıcı sayfasında](../../docs/modules/gantt_view.md#the-server-side)\n"
+"  listelenen geçersiz kılınabilir `_web_gantt_*` adımlarına bölünmüştür. Yalnızca tarihli\n"
+"  modeller tam günlerde yeniden zamanlanır. Bir çizim, hedefin bağımlılık alanına\n"
+"  `[[4, id]]`, bir kaldırma `[[3, id]]` yazar.\n"
+"- **Tarayıcı deposu:** `rescheduleMethod-viewId-<view id>` (`manual`,\n"
+"  `consumeBuffer` veya `maintainBuffer`) ve\n"
+"  `gantt_show_connectors,<view id>,<action id>` (`true` veya `false`).\n"
+"\n"
+"## Taşıma, kopyalama ve boyutlandırma\n"
+"\n"
+"Dilim 002b2. Tarayıcı görünümü bir hap şeklinin sürüklenmesine izin verir (`timeline_drag.js`,\n"
+"`timeline_drag_math.js`, `timeline_edge_scroll.js`, `timeline_notification.scss`\n"
+"ve işleyici, model, düzenleyici ve arch ayrıştırıcının ilgili bölümleri): bir taşıma veya\n"
+"Ctrl basılı tutulduğunda bir kopya, satırlar içinde ya da arasında (gruplama değerleri yazılır,\n"
+"salt okunur gruplama düzeyleri bırakmayı reddeder); iki tutamaçla boyutlandırma; kesilmiş\n"
+"hap şekilleri, düzenleme kapalı ve `disable_drag_drop` için kilit; zaman rozetleri;\n"
+"kenar kaydırması; Geri Al'lı bildirim; birbiri ardına gönderilen, her biri bir yeniden\n"
+"yüklemeyle izlenen yazımlar; yalnızca tarihli alanlarda tam günler; dokunmatik (taşımak için\n"
+"uzun basma, dokunmatikte boyutlandırma yok) ve sağdan sola yerleşim. Aynı dilim, aralık\n"
+"değişiminden sonra odak tarihini, sağdan sola dillerde rozetleri ve başlıkları, seçimlerin\n"
+"kenar kaydırma hızını, grup satırlarına tıklamalardan sonra tıklama kilidini, bağlantı\n"
+"olmadan silmeyi ve boş değerli satır zincirlerini düzeltir.\n"
+"\n"
+"- **Görünüm seçeneği `disable_drag_drop`** (evet veya hayır, varsayılan hayır): her hap\n"
+"  şeklini taşıma ve kopyalama için kilitler; boyutlandırma mümkün kalır. Diğer evet/hayır\n"
+"  seçenekleri gibi okunur: yanlış olarak okunan her değer taşımayı açık tutar.\n"
+"- **Sunucu yöntemi `gantt_undo_drag_drop(drag_kind, values=None)`**, her modelin miras\n"
+"  aldığı soyut `base` modelinde (`models/timeline_base.py`). Tek bir kayıt üzerinde\n"
+"  çağırın. `drag_kind` ya kaydı (kopyayı) silen `'copy'` ya da `values` değerlerini geri\n"
+"  yazan `'reschedule'` değeridir (önceki başlangıç ve bitiş, oluşturma bağlamının\n"
+"  biçimlerinde, artı önceki gruplama değerleri; çok kayıtlı bir ilişki eski listesinin\n"
+"  tamamını verir). Sonuç, silme veya yazmanın sonucudur; kayıt artık yoksa, tür ikisinden biri\n"
+"  değilse veya bir yeniden zamanlamanın eşlemesi boşsa `False` değeridir. Erişim kuralı\n"
+"  eklenmez: kullanıcının kendi yazma veya silme hakkı uygulanır ve olağan erişim hatasını\n"
+"  verir. Diğer modüller, kendi ek değişikliklerini geri almak için bunu geçersiz kılabilir.\n"
+"- **Bir hareketin yaptığı sunucu çağrıları:** düz bir yazım (farklı başlangıç, bitiş ve\n"
+"  gruplama değerleri) ya da bu değerleri varsayılan olarak alan düz bir `copy`, ardından\n"
+"  yeniden `get_gantt_data`. Hiçbir şey değişmezse hiçbir şey gönderilmez.\n"
+"- **Çeviriler:** `i18n/ar.po` Arapça çeviri dosyasıdır (boyutlandırma rozetinin birim\n"
+"  sözcüklerini de taşır: dakika, saat, gün, ay); `i18n/web_gantt.pot` şablondur.\n"
+"\n"
+"## Birden çok hücre seçme ve yan panel\n"
+"\n"
+"Dilim 002b3. `multi_create_view` ayarlıyken (ve bir bilgisayar ekranı, paylaşılan satırlar ve\n"
+"sütunları gün olan bir aralıkla) hücreler tıklama, çizim ve satır ve sütun başlıklarıyla\n"
+"seçilir (Ctrl değiştirir, Shift bir çıpaya kadar genişletir); Community'nin seçim düğmeleri\n"
+"Ekle (oluştur), Planla (bir kayıt-satırı hücresi, plan seçeneği ve düzenleme) ve Sil (sil)\n"
+"sunar. Ekle, Community'nin şablon formlu çoklu oluşturma popover'ını açar ve gün ve kayıt\n"
+"satırı başına bir kayıt oluşturur; hücrenin tarihleri ve satırın gruplama değerleri formunkilerin\n"
+"yerini alır. `schedule` açıkken (ve düzenleme açıkken, bir telefon değilken, örnek durum yokken)\n"
+"yan panel başlangıç ve bitişi olmayan kayıtları listeler, bir çizginin ızgaraya sürüklenmesine\n"
+"izin verir ve bir hap şekli taşınırken tarihlerinin kaldırılabilmesi için bir bırakma alanına\n"
+"dönüşür. Aynı dilim görünümdeki metni seçilemez yapar ve satır başlığı tıklamasını düzeltir.\n"
+"\n"
+"- **Tarayıcı deposu:** `timelinePanelOpen-view-<view id>-action-<action id>`\n"
+"  panelin açık olup olmadığını tutar. Panelin genişliği saklanmaz.\n"
+"- **Sunucu çağrıları:** bir eşleme listesi ve eylem ve arama bağlamına eklenen `multi_create`\n"
+"  (true) bağlam anahtarıyla bir `create`; seçilen kayıtlar için tek seferde gönderilen bir\n"
+"  `unlink`; panel listesi için bir sınırla (20, ardından her Daha fazla yükle için 20 daha)\n"
+"  görünen adın bir `web_search_read` çağrısı; panel bırakması başına önceki yazımların\n"
+"  arkasına kuyruklanan bir `write`; bırakma alanı için başlangıç ve bitişin false olarak\n"
+"  ayarlandığı tek seferde gönderilen bir `write`. Her biri bir yeniden yüklemeyle izlenir.\n"
+"  Başka hiçbir şey eklenmez: model, alan veya sunucu yöntemi yok.\n"
+"\n"
+"## Yapılandırma\n"
+"\n"
+"`gantt` öğesinin öznitelikleri\n"
+"[kullanıcı sayfasında](../../docs/modules/gantt_view.md#for-developers) listelenir: `date_start`,\n"
+"`date_stop`, `string`, `default_range`, `default_scale`, `scales`, `precision`,\n"
+"`color`, `decoration-*`, `progress`, `pill_label`, `thumbnails`,\n"
+"`display_mode`, `total_row`, `progress_bar`, `display_unavailability`,\n"
+"`groups_limit`, artı Community'ninkiler (`default_group_by`, `sample`,\n"
+"`create`, `edit`, `delete`, `class`, `js_class`), düzenlemeninkiler\n"
+"(`cell_create`, `plan`, `form_view_id`, `on_create`) ve `disable_drag_drop`.\n"
+"`multi_create_view` (şablon formun XML tanımlayıcısı) ve `schedule` (evet veya\n"
+"hayır) çoklu seçimin ve yan panelin öznitelikleridir. Bağımlılık\n"
+"öznitelikleri `dependency_field` (aynı modelin çok kayıtlı bir ilişkisi,\n"
+"her kaydı engelleyen kayıtlar), `dependency_inverted_field` (tersi,\n"
+"onunla birlikte zorunlu), `buffer_start` ve `buffer_stop` (sayı alanları, öncesi ve\n"
+"sonrası boş saat). Görünümün okuduğu bağlam anahtarları:\n"
+"`default_range`, `default_scale`, `default_start_date`, `default_stop_date`,\n"
+"`initialDate`, `group_by`. Görünümün oluşturma iletişim kutusuna, oluşturma\n"
+"eylemine ve plan iletişim kutusuna verdiği bağlam anahtarları: başlangıç ve\n"
+"bitiş alan adları, bunların `default_` biçimleri ve gruplanmış bir görünümde\n"
+"tıklama veya seçim için her gruplama alanının adı ile `default_` ve\n"
+"`search_default_` biçimleri (bkz.\n"
+"[kullanıcı sayfası](../../docs/modules/gantt_view.md#context-given-to-dialogs-and-actions)).\n"
+"\n"
+"## Köken\n"
+"\n"
+"002a-gantt-display, 002b-gantt-editing, 002b2-gantt-drag-resize, 002b3-gantt-multi-create\n"
+"ve 002c-gantt-dependencies dilimlerinin belirtim paketlerinden temiz odada yazıldı.\n"
+"Köken kaydı `provenance/web_gantt.yaml` dosyasıdır. Bkz.\n"
+"[docs/module-authoring.md](../../docs/module-authoring.md).\n"
+"\n"
+"## Testler\n"
+"\n"
+"Hoot paketi `static/tests/` içindedir (`web.assets_unit_tests` içinde yüklenir, alan başına bir\n"
+"dosya, senaryolar `A<n>: ...` adlıdır; düzenleme ile ilgili olanlar `timeline_editing`,\n"
+"`timeline_editor`, `timeline_cell_click`, `timeline_selection`, `timeline_plan` ve\n"
+"`timeline_record_dialog` `.test.js` dosyalarında olup `002b ` ile başlar; dilim 002b2\n"
+"olanlar `timeline_drag`, `timeline_drag_math`, `timeline_drag_rows`, `timeline_edge_scroll`,\n"
+"`timeline_resize`, `timeline_undo` ve `timeline_notes` `.test.js` dosyalarında A1'den A76'ya\n"
+"kadar senaryolarla adlandırılır; dilim 002b3 olanlar `timeline_multi_select`, `timeline_multi_view`,\n"
+"`timeline_multi_create_view`, `timeline_multi_buttons`, `timeline_multi_create`, `timeline_side_panel`,\n"
+"`timeline_panel_drag` ve `timeline_panel_math` `.test.js` dosyalarında ve `timeline_notes`\n"
+"içinde `002b3 A<n>: ...` adlıdır; dilim 002c olanlar `timeline_arrow_math`, `timeline_arrows`,\n"
+"`timeline_connect`, `timeline_dependency_prefs`, `timeline_reschedule_menu`, `timeline_reschedule`\n"
+"ve `timeline_buffers` `.test.js` dosyalarında, ayrıca 002b3 notlarında ve hafta etiketi\n"
+"`timeline_side_panel`, `timeline_panel_math`, `timeline_multi_view`, `timeline_multi_buttons`,\n"
+"`timeline_model`, `timeline_arch_parser` ve `timeline_dates` içinde `002c A<n>: ...` adlıdır),\n"
+"`tests/test_hoot.py` ile çalıştırılır; `WEB_GANTT_HOOT_FILTER` ortam değişkeni çalışmayı adı\n"
+"bu metni içeren testlerle daraltır, örneğin `002b3 A29`. Geçici ana makine, turlar, sorgular ve sunucu\n"
+"testleri gizli [`test_web_gantt`](../test_web_gantt/README.md) modülünde bulunur.\n"
+"\n"
+"Hoot paketi tek başına: `--test-tags /web_gantt:TestWebGanttHootSuite`. Yeniden zamanlamanın sunucu\n"
+"tarafı `test_web_gantt` içinde `TestReschedule` ve `TestRescheduleDates` sınıflarıyla sınanır\n"
+"(`--test-tags /test_web_gantt:TestReschedule,/test_web_gantt:TestRescheduleDates`);\n"
+"turlar, sorgular ve ekran görüntüleri\n"
+"[ana makine modülünün sayfasında](../test_web_gantt/README.md) anlatılır.\n"
+"\n"
+"```\n"
+"make test MODULES=web_gantt,test_web_gantt\n"
+"```\n"
+"\n"
+"Korumalı bir oturumda, `make test` yerine\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) içindeki podman komutunu kullanın,\n"
+"örneğin `... run --rm odoo odoo -d <db> -i web_gantt,test_web_gantt\n"
+"--test-tags /web_gantt,/test_web_gantt --stop-after-init`.\n"
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "A Gantt view accepts a single popover."
+msgstr "Bir Gantt görünümü tek bir popover kabul eder."
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "A Gantt view may only contain field and popover elements, not <%s>."
+msgstr "Bir Gantt görünümü yalnızca field ve popover öğeleri içerebilir, <%s> içeremez."
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "A popover accepts a single templates element."
+msgstr "Bir popover tek bir templates öğesi kabul eder."
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "A popover may only contain field elements and one templates element, not <%s>."
+msgstr "Bir popover yalnızca field öğeleri ve bir templates öğesi içerebilir, <%s> içeremez."
+
+#. module: web_gantt
+#: model:ir.module.module,summary:base.module_web_gantt
+msgid "A read-only timeline view that lays records out on a time grid"
+msgstr "Kayıtları bir zaman ızgarasında düzenleyen salt okunur zaman çizelgesi görünümü"
+
+#. module: web_gantt
+#: model:ir.model,name:web_gantt.model_ir_actions_act_window_view
+msgid "Action Window View"
+msgstr "Pencere Eylem Görünümü"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_side_panel.js:0
+msgid "All records are scheduled"
+msgstr "Tüm kayıtlar zamanlandı"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.xml:0
+msgid "Apply"
+msgstr "Uygula"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_reschedule_menu.js:0
+msgid "Auto-Reschedule (Keep Buffer)"
+msgstr "Otomatik Yeniden Zamanla (Tamponu Koru)"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_reschedule_menu.js:0
+msgid "Auto-Reschedule (Use Buffer)"
+msgstr "Otomatik Yeniden Zamanla (Tamponu Kullan)"
+
+#. module: web_gantt
+#: model:ir.model,name:web_gantt.model_base
+msgid "Base"
+msgstr "Temel"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "Bye-bye, record!"
+msgstr "Güle güle, kayıt!"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "Change undone"
+msgstr "Değişiklik geri alındı"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "Copy removed"
+msgstr "Kopya kaldırıldı"
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/timeline_reschedule.py:0
+msgid "Could not move %(record)s: it would start in the past"
+msgstr "%(record)s taşınamadı: geçmişte başlayacak"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "Create"
+msgstr "Oluştur"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "Dates changed"
+msgstr "Tarihler değiştirildi"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Day"
+msgstr "Gün"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: web_gantt
+#: model:ir.model.fields,field_description:web_gantt.field_ir_actions_act_window_view__display_name
+#: model:ir.model.fields,field_description:web_gantt.field_ir_ui_view__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_side_panel.xml:0
+msgid "Drop here to remove the dates"
+msgstr "Tarihleri kaldırmak için buraya bırakın"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_popover.js:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_model.js:0
+msgid "False"
+msgstr "Yanlış"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Fold every group"
+msgstr "Her grubu katla"
+
+#. module: web_gantt
+#: model:ir.model.fields.selection,name:web_gantt.selection__ir_actions_act_window_view__view_mode__gantt
+#: model:ir.model.fields.selection,name:web_gantt.selection__ir_ui_view__type__gantt
+msgid "Gantt"
+msgstr "Gantt"
+
+#. module: web_gantt
+#: model:ir.module.module,shortdesc:base.module_web_gantt
+msgid "Gantt View"
+msgstr "Gantt Görünümü"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Group records on shared rows"
+msgstr "Kayıtları paylaşılan satırlarda grupla"
+
+#. module: web_gantt
+#: model:ir.model.fields,field_description:web_gantt.field_ir_actions_act_window_view__id
+#: model:ir.model.fields,field_description:web_gantt.field_ir_ui_view__id
+msgid "ID"
+msgstr "ID"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.xml:0
+msgid "Jump to today"
+msgstr "Bugüne git"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_side_panel.xml:0
+msgid "Load more"
+msgstr "Daha fazla yükle"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_reschedule_menu.js:0
+msgid "Manual Reschedule"
+msgstr "Manuel Yeniden Zamanla"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.xml:0
+msgid "Menu"
+msgstr "Menü"
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/timeline_base.py:0
+msgid "Model %s has no pair of start and stop date fields, so no Gantt view can be built for it."
+msgstr "%s modelinin başlangıç ve bitiş tarih alanı çifti yok; bu yüzden onun için Gantt görünümü oluşturulamaz."
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Month"
+msgstr "Ay"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.xml:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.xml:0
+msgid "Next"
+msgstr "Sonraki"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "No, keep it"
+msgstr "Hayır, kalsın"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "One row per record"
+msgstr "Kayıt başına bir satır"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "Open"
+msgstr "Aç"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Open every group"
+msgstr "Her grubu aç"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+#: code:addons/web_gantt/static/src/timeline_selection_buttons.xml:0
+msgid "Plan"
+msgstr "Planla"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.xml:0
+msgid "Previous"
+msgstr "Önceki"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Quarter"
+msgstr "Çeyrek"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "Record copied"
+msgstr "Kayıt kopyalandı"
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/timeline_reschedule.py:0
+msgid "Records rescheduled"
+msgstr "Kayıtlar yeniden zamanlandı"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_arrows.js:0
+msgid "Remove this dependency"
+msgstr "Bu bağımlılığı kaldır"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_model.js:0
+msgid "Sample %(n)s"
+msgstr "Örnek %(n)s"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Shared rows"
+msgstr "Paylaşılan satırlar"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_reschedule_menu.xml:0
+msgid "Show dependencies"
+msgstr "Bağımlılıkları göster"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Show one row per record"
+msgstr "Kayıt başına bir satır göster"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.xml:0
+msgid "Show or hide the panel"
+msgstr "Paneli göster veya gizle"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_renderer.js:0
+msgid "Show the folded days"
+msgstr "Katlanmış günleri göster"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_popover.js:0
+msgid "Start"
+msgstr "Başlangıç"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Start date of the timeline"
+msgstr "Zaman çizelgesinin başlangıç tarihi"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_popover.js:0
+msgid "Stop"
+msgstr "Bitiş"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Stop date of the timeline"
+msgstr "Zaman çizelgesinin bitiş tarihi"
+
+#. module: web_gantt
+#. odoo-javascript
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+#: code:addons/web_gantt/static/src/timeline_arch_parser.js:0
+msgid "The Gantt view needs a start field (date_start)."
+msgstr "Gantt görünümü bir başlangıç alanına (date_start) ihtiyaç duyar."
+
+#. module: web_gantt
+#. odoo-javascript
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+#: code:addons/web_gantt/static/src/timeline_arch_parser.js:0
+msgid "The Gantt view needs a stop field (date_stop)."
+msgstr "Gantt görünümü bir bitiş alanına (date_stop) ihtiyaç duyar."
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_drag_commit.js:0
+msgid "The end cannot come before the start."
+msgstr "Bitiş, başlangıçtan önce gelemez."
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_drag_commit.js:0
+msgid "The start cannot come after the end."
+msgstr "Başlangıç, bitişten sonra gelemez."
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/timeline_reschedule.py:0
+msgid "These dependencies form a loop, so nothing was moved"
+msgstr "Bu bağımlılıklar bir döngü oluşturuyor, bu yüzden hiçbir şey taşınmadı"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "This change could not be undone"
+msgstr "Bu değişiklik geri alınamadı"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+msgid "This copy could not be removed"
+msgstr "Bu kopya kaldırılamadı"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_arch_parser.js:0
+msgid "Timeline"
+msgstr "Zaman Çizelgesi"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.xml:0
+msgid "Today"
+msgstr "Bugün"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_renderer.xml:0
+msgid "Total"
+msgstr "Toplam"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_model.js:0
+msgid "True"
+msgstr "Doğru"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_model.js:0
+msgid "Undefined"
+msgstr "Tanımlanmamış"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_editor.js:0
+#: code:addons/web_gantt/static/src/timeline_reschedule.js:0
+msgid "Undo"
+msgstr "Geri Al"
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "Unknown attributes on the gantt element: %s. Accepted attributes: %s."
+msgstr "gantt öğesinde bilinmeyen öznitelikler: %s. Kabul edilen öznitelikler: %s."
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "Unknown attributes on the popover element: %s. Only card_id is accepted."
+msgstr "popover öğesinde bilinmeyen öznitelikler: %s. Yalnızca card_id kabul edilir."
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/timeline_reschedule.py:0
+msgid "Unknown rescheduling method: %s"
+msgstr "Bilinmeyen yeniden zamanlama yöntemi: %s"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_side_panel.js:0
+msgid "Unscheduled: %s"
+msgstr "Zamanlanmamış: %s"
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "Unsupported default_range value \"%s\"; use day, week, month, quarter or year."
+msgstr "Desteklenmeyen default_range değeri \"%s\"; day, week, month, quarter veya year kullanın."
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "Unsupported default_scale value \"%s\"."
+msgstr "Desteklenmeyen default_scale değeri \"%s\"."
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "Unsupported display_mode value \"%s\"; use dense or sparse."
+msgstr "Desteklenmeyen display_mode değeri \"%s\"; dense veya sparse kullanın."
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_popover.js:0
+#: model:ir.model,name:web_gantt.model_ir_ui_view
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: web_gantt
+#: model:ir.model.fields,field_description:web_gantt.field_ir_actions_act_window_view__view_mode
+#: model:ir.model.fields,field_description:web_gantt.field_ir_ui_view__type
+msgid "View Type"
+msgstr "Görünüm Türü"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Week"
+msgstr "Hafta"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_dates.js:0
+msgid "Week %(number)s, %(from)s - %(to)s"
+msgstr "Hafta %(number)s, %(from)s - %(to)s"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_controller.js:0
+msgid "Year"
+msgstr "Yıl"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_drag_math.js:0
+msgid "days"
+msgstr "gün"
+
+#. module: web_gantt
+#. odoo-python
+#: code:addons/web_gantt/models/ir_ui_view.py:0
+msgid "dependency_field needs dependency_inverted_field as well."
+msgstr "dependency_field, dependency_inverted_field alanını da gerektirir."
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_drag_math.js:0
+msgid "hours"
+msgstr "saat"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_drag_math.js:0
+msgid "minutes"
+msgstr "dakika"
+
+#. module: web_gantt
+#. odoo-javascript
+#: code:addons/web_gantt/static/src/timeline_drag_math.js:0
+msgid "months"
+msgstr "ay"

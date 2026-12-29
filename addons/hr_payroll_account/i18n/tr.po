@@ -1,0 +1,655 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_payroll_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_payroll_account
+#: model:ir.module.module,description:base.module_hr_payroll_account
+msgid ""
+"# hr_payroll_account\n"
+"\n"
+"Payroll Accounting bridge: turns computed payslips into balanced journal\n"
+"entries on a salary journal, per payslip or as one consolidated batch entry\n"
+"per pay run.\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Salary journal on the pay structure, debit/credit accounts, account tags,\n"
+"  analytic distribution and net-exclusion flags on salary rules.\n"
+"- Journal entry builder on payslips (accounting date, journal entry link and\n"
+"  status), with a Preview of Journal Entry wizard that shows the exact\n"
+"  balanced debit/credit lines without persisting anything.\n"
+"- Accounting date rule: a normal payslip defaults to the last day of its\n"
+"  period month, a refund payslip to its creation day and a correction payslip\n"
+"  to the validation day; a date chosen by the user wins and survives later\n"
+"  recomputation. Journal entries group payslips by journal and accounting\n"
+"  date.\n"
+"- Batch mode (company setting **Anonymize Journal Entries / Batch Payroll\n"
+"  Journal Items**): payslips sharing a journal and accounting date get one\n"
+"  consolidated entry merging identical account buckets; payslips with\n"
+"  different accounting dates get separate entries. Rounding and configuration\n"
+"  imbalances post to the salary journal default account as an Adjustment\n"
+"  Entry.\n"
+"- **Validate** is officer-only in the payroll-accounting payslip form view.\n"
+"- **No Journal** warning checks the structure's salary journal in the\n"
+"  payslip's own company, so a user working in another session company no\n"
+"  longer gets a false warning.\n"
+"- Chart template loading creates or reuses the `SLR` salary journal and\n"
+"  configures the salary journal and default rule accounts of the country's\n"
+"  structures, archived ones included, for the installed company.\n"
+"- Guards: a journal referenced by a pay structure cannot be deleted, and a\n"
+"  payslip whose journal entry is already posted cannot be cancelled.\n"
+"\n"
+"## Accounting convention\n"
+"\n"
+"Each payslip line posts to the account configured on its salary rule.\n"
+"Positive amounts land on the debit side of a debit account (or the credit\n"
+"side of a credit account); negative amounts flip to the opposite side, so\n"
+"withheld deductions (negative amounts) credit their liability accounts.\n"
+"Rules with both accounts configured post a balanced pair of lines.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=hr_payroll_account\n"
+"```\n"
+"\n"
+"The SEPA latest-date behavior is covered by\n"
+"`make test MODULES=hr_payroll_account_iso20022`.\n"
+msgstr ""
+"# hr_payroll_account\n"
+"\n"
+"Bordro Muhasebesi köprüsü: hesaplanan bordroları maaş yevmiyesinde dengeli\n"
+"yevmiye kayıtlarına dönüştürür; bordro başına veya bordro dönemi başına tek\n"
+"bir toplulaştırılmış toplu kayıt olarak.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Ücret yapısında maaş yevmiyesi, borç/alacak hesapları, hesap etiketleri,\n"
+"  analitik dağılım ve maaş kurallarında netten hariç tutma bayrakları.\n"
+"- Bordrolarda yevmiye kaydı oluşturucu (muhasebe tarihi, yevmiye kaydı bağlantısı\n"
+"  ve durumu) ve hiçbir şeyi kalıcı hale getirmeden dengeli borç/alacak satırlarını\n"
+"  aynen gösteren bir Yevmiye Kaydı Önizlemesi sihirbazı.\n"
+"- Muhasebe tarihi kuralı: normal bordro dönem ayının son gününü, iade bordrosu\n"
+"  oluşturulduğu günü, düzeltme bordrosu doğrulandığı günü varsayılan alır;\n"
+"  kullanıcının seçtiği tarih geçerlidir ve sonraki yeniden hesaplamalarda korunur.\n"
+"  Yevmiye kayıtları bordroları yevmiyeye ve muhasebe tarihine göre gruplar.\n"
+"- Toplu mod (firma ayarı **Yevmiye Kayıtlarını Anonimleştir / Toplu Bordro\n"
+"  Yevmiye Kalemleri**): aynı yevmiye ve muhasebe tarihini paylaşan bordrolar,\n"
+"  aynı hesap kovalarını birleştiren tek bir toplulaştırılmış kayıt alır; farklı\n"
+"  muhasebe tarihli bordrolar ayrı kayıtlar alır. Yuvarlama ve yapılandırma\n"
+"  dengesizlikleri, maaş yevmiyesinin varsayılan hesabına Düzeltme Kaydı olarak\n"
+"  kaydedilir.\n"
+"- **Validate**, bordro-muhasebe bordro form görünümünde yalnızca yetkiliye açıktır.\n"
+"- **Yevmiye Yok** uyarısı, yapının maaş yevmiyesini bordronun kendi firmasında\n"
+"  denetler; böylece başka bir oturum firmasında çalışan bir kullanıcı artık\n"
+"  yanlış uyarı almaz.\n"
+"- Hesap planı şablonu yüklemesi, `SLR` maaş yevmiyesini oluşturur veya yeniden\n"
+"  kullanır ve ülkenin yapılarının maaş yevmiyesini ve varsayılan kural\n"
+"  hesaplarını (arşivlenmiş olanlar dahil) kurulu firma için yapılandırır.\n"
+"- Korumalar: bir ücret yapısının başvurduğu yevmiye silinemez ve yevmiye kaydı\n"
+"  zaten kaydedilmiş bir bordro iptal edilemez.\n"
+"\n"
+"## Muhasebe kuralı\n"
+"\n"
+"Her bordro satırı, maaş kuralında yapılandırılan hesaba kaydedilir.\n"
+"Pozitif tutarlar borç hesabının borç tarafına (veya alacak hesabının alacak\n"
+"tarafına) düşer; negatif tutarlar karşı tarafa döner, böylece kesintiler\n"
+"(negatif tutarlar) yükümlülük hesaplarını alacak kaydeder. Her iki hesabı da\n"
+"yapılandırılmış kurallar dengeli bir satır çifti kaydeder.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=hr_payroll_account\n"
+"```\n"
+"\n"
+"SEPA en son tarih davranışı\n"
+"`make test MODULES=hr_payroll_account_iso20022` ile kapsanır.\n"
+
+#. module: hr_payroll_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.hr_payslip_run_form_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.view_hr_payslip_form_account
+msgid "<span class=\"o_stat_text\">Journal Entry</span>"
+msgstr "<span class=\"o_stat_text\">Yevmiye Kaydı</span>"
+
+#. module: hr_payroll_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.hr_payslip_run_form_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.view_hr_payslip_form_account
+msgid "<span class=\"o_stat_text\">Preview Entry</span>"
+msgstr "<span class=\"o_stat_text\">Kaydı Önizle</span>"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__account_id
+msgid "Account"
+msgstr "Hesap"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Hesap Planı Şablonu"
+
+#. module: hr_payroll_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.hr_salary_rule_view_form_account
+msgid "Account Tags"
+msgstr "Hesap Etiketleri"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_payslip_line__credit_tag_ids
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_salary_rule__credit_tag_ids
+msgid "Account tags attached to credit journal lines of this rule."
+msgstr "Bu kuralın alacak yevmiye satırlarına eklenen hesap etiketleri."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_payslip_line__debit_tag_ids
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_salary_rule__debit_tag_ids
+msgid "Account tags attached to debit journal lines of this rule."
+msgstr "Bu kuralın borç yevmiye satırlarına eklenen hesap etiketleri."
+
+#. module: hr_payroll_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.hr_salary_rule_view_form_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.view_hr_payslip_form_account
+msgid "Accounting"
+msgstr "Muhasebe"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip__date
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__date
+msgid "Accounting Date"
+msgstr "Muhasebe Tarihi"
+
+#. module: hr_payroll_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.hr_salary_rule_view_form_account
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/hr_payslip.py:0
+msgid "Adjustment Entry"
+msgstr "Düzeltme Kaydı"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_employee__analytic_distribution
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__analytic_distribution
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_version__analytic_distribution
+msgid "Analytic Distribution"
+msgstr "Analitik Dağılımı"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__analytic_precision
+msgid "Analytic Precision"
+msgstr "Analitik Hassasiyet"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_employee__analytic_distribution
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_version__analytic_distribution
+msgid "Analytic distribution copied from the salary rule onto this version's payroll journal lines."
+msgstr "Maaş kuralından bu sürümün bordro yevmiye satırlarına kopyalanan analitik dağılım."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_res_config_settings__batch_payroll_move_lines
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.res_config_settings_view_form_account
+msgid "Anonymize Journal Entries"
+msgstr "Yevmiye Kayıtlarını Anonimleştir"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_account_move_line__employee_bank_account_id
+msgid "Bank account receiving the money of this payroll line."
+msgstr "Bu bordro satırının parasını alan banka hesabı."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip__batch_payroll_move_lines
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_run__batch_payroll_move_lines
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__batch_payroll_move_lines
+#: model:ir.model.fields,field_description:hr_payroll_account.field_res_company__batch_payroll_move_lines
+msgid "Batch Payroll Journal Items"
+msgstr "Toplu Bordro Yevmiye Kalemleri"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/hr_payslip.py:0
+msgid "Cannot build the entry of payslip '%(slip)s': its pay structure has no salary journal."
+msgstr "'%(slip)s' bordrosunun kaydı oluşturulamıyor: ücret yapısının maaş yevmiyesi yok."
+
+#. module: hr_payroll_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.mock_account_move_wizard_form_view
+msgid "Close"
+msgstr "Kapat"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__account_code
+msgid "Code"
+msgstr "Kod"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_res_company
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_res_config_settings__batch_payroll_move_lines
+msgid "Consolidate a whole pay run into one journal entry rather than posting each payslip separately."
+msgstr "Her bordroyu ayrı ayrı kaydetmek yerine tüm bir bordro dönemini tek bir yevmiye kaydında birleştirin."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__create_uid
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__create_date
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__credit
+msgid "Credit"
+msgstr "Alacak"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_line__salary_rule_account_credit
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__account_credit
+msgid "Credit Account"
+msgstr "Alacak Hesabı"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_line__credit_tag_ids
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__credit_tag_ids
+msgid "Credit Tags"
+msgstr "Alacak Etiketleri"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__currency_id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__currency_id
+msgid "Currency"
+msgstr "Kur"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__debit
+msgid "Debit"
+msgstr "Borç"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_line__salary_rule_account_debit
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__account_debit
+msgid "Debit Account"
+msgstr "Borç Hesabı"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_line__debit_tag_ids
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__debit_tag_ids
+msgid "Debit Tags"
+msgstr "Borç Etiketleri"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_journal__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_move__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_payment__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payroll_structure__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_line__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_run__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_version__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_res_company__display_name
+#: model:ir.model.fields,field_description:hr_payroll_account.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__distribution_analytic_account_ids
+msgid "Distribution Analytic Account"
+msgstr "Analitik Hesap Dağılımı"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_hr_employee
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_move_line__employee_bank_account_id
+msgid "Employee Bank Account"
+msgstr "Çalışan Banka Hesabı"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_hr_version
+msgid "Employee Contract"
+msgstr "Personel Sözleşmesi"
+
+#. module: hr_payroll_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.res_config_settings_view_form_account
+msgid "Enable this option to merge journal entries when processing a pay run so individual employee amounts are consolidated."
+msgstr "Bir bordro dönemini işlerken yevmiye kayıtlarını birleştirmek ve böylece çalışan bazındaki tutarları toplulaştırmak için bu seçeneği etkinleştirin."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip__move_state
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_run__move_state
+msgid "Entry Status"
+msgstr "Kayıt Durumu"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__not_computed_in_net
+msgid "Excluded from Net"
+msgstr "Netten Hariç"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_chart_template__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_journal__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_move__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_move_line__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_payment__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payroll_structure__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_line__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_run__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_version__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_res_company__id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_salary_rule__split_move_lines
+msgid "In batch payroll entries, keep one journal item per line label rather than merging equal buckets."
+msgstr "Toplu bordro kayıtlarında eşit kovaları birleştirmek yerine satır etiketi başına bir yevmiye kalemi tutun."
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_account_journal
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__journal_id
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/account_journal.py:0
+msgid "Journal '%(journal)s' is still the salary journal of pay structure '%(structure)s'; pick another journal on that structure before deleting it."
+msgstr "'%(journal)s' yevmiyesi hâlâ '%(structure)s' ücret yapısının maaş yevmiyesidir; silmeden önce bu yapıda başka bir yevmiye seçin."
+
+#. module: hr_payroll_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.hr_salary_rule_view_form_account
+msgid "Journal Entries"
+msgstr "Yevmiye Kayıtları"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_account_move
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip__move_id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip_run__move_id
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__line_ids
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.mock_account_move_wizard_form_view
+msgid "Journal Items"
+msgstr "Yevmiye Kalemleri"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_payroll_structure__journal_id
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_payslip__journal_id
+msgid "Journal receiving the entries for payslips computed with this pay structure."
+msgstr "Bu ücret yapısıyla hesaplanan bordroların kayıtlarını alan yevmiye."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_salary_rule__not_computed_in_net
+msgid "Keep this rule out of the payslip net salary total. It is still evaluated and shown in reports."
+msgstr "Bu kuralı bordronun net maaş toplamından hariç tutun. Yine de değerlendirilir ve raporlarda gösterilir."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__name
+msgid "Label"
+msgstr "Etiket"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__write_uid
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__write_date
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_payslip_line__salary_rule_account_credit
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_salary_rule__account_credit
+msgid "Ledger account credited by positive rule amounts; a negative amount debits it instead."
+msgstr "Pozitif kural tutarlarında alacak kaydedilen defter hesabı; negatif tutarda bunun yerine borç kaydedilir."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_payslip_line__salary_rule_account_debit
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_salary_rule__account_debit
+msgid "Ledger account debited by positive rule amounts; a negative amount credits it instead."
+msgstr "Pozitif kural tutarlarında borç kaydedilen defter hesabı; negatif tutarda bunun yerine alacak kaydedilir."
+
+#. module: hr_payroll_account
+#: model:hr.payroll.warning,name:hr_payroll_account.hr_payroll_warning_no_journal
+msgid "No Journal"
+msgstr "Yevmiye Yok"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__partner_id
+msgid "Partner"
+msgstr "Cari"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_hr_payslip_run
+msgid "Pay Run"
+msgstr "Bordro Dönemi"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_hr_payroll_structure
+msgid "Pay Structure"
+msgstr "Ücret Yapısı"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_account_payment
+msgid "Payment"
+msgstr "Ödeme"
+
+#. module: hr_payroll_account
+#: model:ir.module.module,shortdesc:base.module_hr_payroll_account
+msgid "Payroll Accounting"
+msgstr "Bordro Muhasebesi"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/hr_payslip.py:0
+msgid "Payroll Batch %(company)s"
+msgstr "Bordro Toplusu %(company)s"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_hr_payslip
+msgid "Payslip"
+msgstr "Bordro"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/hr_payslip.py:0
+msgid "Payslip %(employee)s %(period)s"
+msgstr "Bordro %(employee)s %(period)s"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/hr_payslip.py:0
+msgid "Payslip '%(slip)s' cannot be cancelled while its journal entry '%(move)s' is posted. Reverse or reset that entry first, or use the Payslip Correction wizard."
+msgstr "'%(slip)s' bordrosu, '%(move)s' yevmiye kaydı onaylanmışken iptal edilemez. Önce o kaydı ters çevirin veya sıfırlayın ya da Bordro Düzeltme sihirbazını kullanın."
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/hr_payslip.py:0
+msgid "Payslip '%(slip)s' has no journal entry yet. Validate it before opening the entry."
+msgstr "'%(slip)s' bordrosunun henüz bir yevmiye kaydı yok. Kaydı açmadan önce bordroyu doğrulayın."
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/hr_payslip.py:0
+msgid "Payslip '%(slip)s' has no salary journal on its pay structure. Set one before building journal entries."
+msgstr "'%(slip)s' bordrosunun ücret yapısında maaş yevmiyesi yok. Yevmiye kayıtlarını oluşturmadan önce bir tane belirleyin."
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_hr_payslip_line
+msgid "Payslip Line"
+msgstr "Bordro Satırı"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/account_move.py:0
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_bank_statement_line__payslip_ids
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_move__payslip_ids
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__payslip_ids
+msgid "Payslips"
+msgstr "Bordrolar"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_bank_statement_line__payslip_count
+#: model:ir.model.fields,field_description:hr_payroll_account.field_account_move__payslip_count
+msgid "Payslips Count"
+msgstr "Bordro Sayısı"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_payslip__batch_payroll_move_lines
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_payslip_run__batch_payroll_move_lines
+#: model:ir.model.fields,help:hr_payroll_account.field_res_company__batch_payroll_move_lines
+msgid "Post a single consolidated entry per pay run instead of one per payslip. Also called anonymizing entries: equal account buckets of every member payslip merge together."
+msgstr "Bordro başına bir kayıt yerine bordro dönemi başına tek bir toplulaştırılmış kayıt kaydedin. Anonimleştirme kayıtları da denir: üye bordroların eşit hesap kovaları birleşir."
+
+#. module: hr_payroll_account
+#: model:ir.module.module,summary:base.module_hr_payroll_account
+msgid "Post payslips to the salary journal, individually or as batch entries"
+msgstr "Bordroları tek tek veya toplu kayıtlar olarak maaş yevmiyesine kaydedin"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/hr_payslip.py:0
+#: model:ir.actions.act_window,name:hr_payroll_account.action_mock_account_move_wizard
+#: model:ir.model,name:hr_payroll_account.model_mock_account_move_wizard
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.mock_account_move_wizard_form_view
+msgid "Preview of Journal Entry"
+msgstr "Yevmiye Kaydı Önizlemesi"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_mock_account_move_line
+msgid "Preview of Journal Entry Line"
+msgstr "Yevmiye Kaydı Satırı Önizlemesi"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_salary_rule__employee_move_line
+msgid "Put the employee partner on account lines of this rule so batch entries stay split per employee."
+msgstr "Toplu kayıtlar çalışan başına bölünmüş kalsın diye bu kuralın hesap satırlarına çalışan carisini koyun."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__reference
+msgid "Reference"
+msgstr "Referans"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/account_chart_template.py:0
+msgid "Salaries"
+msgstr "Maaşlar"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payroll_structure__journal_id
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_payslip__journal_id
+msgid "Salary Journal"
+msgstr "Maaş Yevmiyesi"
+
+#. module: hr_payroll_account
+#: model:ir.model,name:hr_payroll_account.model_hr_salary_rule
+msgid "Salary Rule"
+msgstr "Maaş Kuralı"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__employee_move_line
+msgid "Set Employee on Account Line"
+msgstr "Hesap Satırında Çalışan Belirle"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_hr_salary_rule__split_move_lines
+msgid "Split on Names"
+msgstr "Adlara Göre Böl"
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/mock_account_move_wizard.py:0
+msgid "Start this preview from a payslip or a pay run."
+msgstr "Bu önizlemeyi bir bordrodan veya bordro döneminden başlatın."
+
+#. module: hr_payroll_account
+#. odoo-python
+#: code:addons/hr_payroll_account/models/hr_payslip.py:0
+msgid "The entry of payslip '%(slip)s' is off by %(delta)s and salary journal '%(journal)s' has no default account for the balancing entry. Set a default account or map the salary rule accounts."
+msgstr "'%(slip)s' bordrosunun kaydı %(delta)s tutarında sapma gösteriyor ve '%(journal)s' maaş yevmiyesinin dengeleme kaydı için varsayılan hesabı yok. Varsayılan bir hesap belirleyin veya maaş kuralı hesaplarını eşleyin."
+
+#. module: hr_payroll_account
+#: model:hr.payroll.warning,description:hr_payroll_account.hr_payroll_warning_no_journal
+msgid "The pay structure of these payslips has no salary journal. Set a salary journal on the pay structure before validating the payslips, otherwise no journal entry can be posted."
+msgstr "Bu bordroların ücret yapısında maaş yevmiyesi yok. Bordroları doğrulamadan önce ücret yapısında bir maaş yevmiyesi belirleyin, aksi takdirde hiçbir yevmiye kaydı kaydedilemez."
+
+#. module: hr_payroll_account
+#: model_terms:ir.ui.view,arch_db:hr_payroll_account.mock_account_move_wizard_form_view
+msgid "Total"
+msgstr "Toplam"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__total_credit
+msgid "Total Credit"
+msgstr "Toplam Alacak"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_wizard__total_debit
+msgid "Total Debit"
+msgstr "Toplam Borç"
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,help:hr_payroll_account.field_hr_salary_rule__batch_payroll_move_lines
+msgid "Whether the active company posts one consolidated payroll entry per pay run instead of one per payslip."
+msgstr "Etkin firmanın bordro başına bir kayıt yerine bordro dönemi başına tek bir toplulaştırılmış bordro kaydı kaydedip kaydetmediği."
+
+#. module: hr_payroll_account
+#: model:ir.model.fields,field_description:hr_payroll_account.field_mock_account_move_line__wizard_id
+msgid "Wizard"
+msgstr "Sihirbaz"

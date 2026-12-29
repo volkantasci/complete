@@ -1,0 +1,4023 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* esg
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: esg
+#: model:ir.module.module,description:base.module_esg
+msgid ""
+"# ESG (`esg`)\n"
+"\n"
+"Sustainability and carbon-accounting application: greenhouse-gas factors,\n"
+"emitted/offset emissions, the Carbon Footprint accounting report, CSRD\n"
+"metrics and double materiality, stakeholder feedback, ESG actions and\n"
+"Knowledge-backed VSME/CSRD disclosure reporting with PDF export.\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Local/offline ESG catalogs (databases, emission sources, gases with GWP,\n"
+"  emission factors, assignation rules) with CSV/XLSX import; no live external\n"
+"  ESG data-provider HTTP connectors.\n"
+"- Emission-factor database imports keep gas lines current: an IPCC import\n"
+"  updates the first existing gas line of each imported factor and removes extra\n"
+"  gas lines (creating one when none exists), while an ADEME refresh clears the\n"
+"  old gas lines of exactly the factors being updated before writing the\n"
+"  refreshed values. Re-importing the same data is idempotent and factors\n"
+"  outside the import keep their gas lines.\n"
+"- The custom date-range display widget used by Other Emissions, its list view\n"
+"  and carbon-emission rows shows the separator arrow and end date only when an\n"
+"  end date is set; a start-date-only record displays just the start date.\n"
+"- Editable Carbon Emissions register (emitted/offset) over accounting and\n"
+"  manual emissions, `Carbon Footprint` report handler integrated into\n"
+"  Complete's `account_reports`, auto-assignment wizard/learning and kWh unit\n"
+"  detach hook on uninstall.\n"
+"- CSRD metrics with materiality/priority/gap scoring, stakeholder survey\n"
+"  feedback wizards, ESG actions, and original clean-room VSME/CSRD Knowledge\n"
+"  templates with dynamic placeholders plus a self-contained Knowledge-to-PDF\n"
+"  exporter (ESG depends directly on Complete's shipped `knowledge` +\n"
+"  `account_reports`; `accountant_knowledge` remains deferred).\n"
+"- Clean-room SVG/OWL widgets and dashboard assets, light/dark/mobile styles,\n"
+"  settings, security and tests covering the slice acceptance scenarios.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`account_reports`, `knowledge`, `base_import`, `survey`, `web_hierarchy`,\n"
+"`account`, `mail`, `uom`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [ESG Dashboard](../../docs/assets/esg/esg_dashboard.png)\n"
+"- [Emitted Emissions](../../docs/assets/esg/esg_emitted_emissions.png)\n"
+"- [Emitted Emissions, Start Date Only](../../docs/assets/esg/esg_emitted_emissions_empty_end.png)\n"
+"- [Other Emission Form, Both Dates](../../docs/assets/esg/esg_other_emission_form.png)\n"
+"- [Other Emission Form, Empty End Date](../../docs/assets/esg/esg_other_emission_form_empty_end.png)\n"
+"- [Other Emission Form Mobile](../../docs/assets/esg/esg_other_emission_form_mobile.png)\n"
+"- [Other Emission Form, Empty End Date Mobile](../../docs/assets/esg/esg_other_emission_form_empty_end_mobile.png)\n"
+"- [Other Emission Form Dark](../../docs/assets/esg/esg_other_emission_form_dark.png)\n"
+"- [Other Emission Form, Empty End Date Dark](../../docs/assets/esg/esg_other_emission_form_empty_end_dark.png)\n"
+"- [Emission Factor Form](../../docs/assets/esg/esg_emission_factor_form.png)\n"
+"- [Emission Factor Form Dark](../../docs/assets/esg/esg_emission_factor_form_dark.png)\n"
+"- [Carbon Footprint Report](../../docs/assets/esg/esg_carbon_footprint_report.png)\n"
+"- [CSRD Metric Form](../../docs/assets/esg/esg_metric_form.png)\n"
+"- [ESG Reports Kanban](../../docs/assets/esg/esg_reports_kanban.png)\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=esg\n"
+"```\n"
+"\n"
+"The acceptance tests cover IPCC re-import idempotency, ADEME gas-line cleanup\n"
+"scoped to refreshed factors, and the date-range widget states. The on-demand\n"
+"screenshot test is skipped unless `ESG_SCREENS` is set:\n"
+"\n"
+"```\n"
+"podman compose --env-file docker/versions.env --env-file docker/.env -f docker/compose.yaml run --rm -e ESG_SCREENS=1 -v \"$PWD/.cache/esg_screens:/mnt/shots\" odoo odoo -d test_esg -i esg --test-tags esg_screens --screenshots /mnt/shots --stop-after-init\n"
+"```\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 037-wave-d9-equity-esg from the slice\n"
+"specification (`complete-specs/slices/037-wave-d9-equity-esg`). All artwork\n"
+"and VSME/CSRD template prose are original AGPL-3 content.\n"
+msgstr ""
+"# ESG (`esg`)\n"
+"\n"
+"Sürdürülebilirlik ve karbon muhasebesi uygulaması: sera gazı faktörleri,\n"
+"salınan/dengelenen emisyonlar, Karbon Ayak İzi muhasebe raporu, CSRD\n"
+"metrikleri ve çift önemlilik, paydaş geri bildirimi, ESG eylemleri ve\n"
+"Bilgi tabanlı VSME/CSRD açıklama raporlaması (PDF dışa aktarımlı).\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Yerel/çevrimdışı ESG katalogları (veritabanları, emisyon kaynakları, GWP'li\n"
+"  gazlar, emisyon faktörleri, atama kuralları) CSV/XLSX içe aktarımıyla; canlı\n"
+"  harici ESG veri sağlayıcı HTTP bağlayıcıları yok.\n"
+"- Emisyon faktörü veritabanı içe aktarımları gaz satırlarını güncel tutar: bir\n"
+"  IPCC içe aktarımı, içe aktarılan her faktörün ilk mevcut gaz satırını günceller\n"
+"  ve fazla gaz satırlarını kaldırır (hiç yoksa bir tane oluşturur); bir ADEME\n"
+"  yenilemesi ise yenilenen değerleri yazmadan önce tam olarak güncellenen\n"
+"  faktörlerin eski gaz satırlarını temizler. Aynı verinin yeniden içe aktarımı\n"
+"  idempotenttir ve içe aktarım dışındaki faktörler gaz satırlarını korur.\n"
+"- Diğer Emisyonlar, liste görünümü ve karbon emisyonu satırlarının kullandığı özel\n"
+"  tarih aralığı görüntüleme bileşeni, ayırıcı oku ve bitiş tarihini yalnızca bir\n"
+"  bitiş tarihi ayarlandığında gösterir; yalnızca başlangıç tarihli bir kayıt yalnızca\n"
+"  başlangıç tarihini gösterir.\n"
+"- Muhasebe ve manuel emisyonlar üzerinde düzenlenebilir Karbon Emisyonları\n"
+"  kaydı (salınan/dengelenen), Complete'in `account_reports` modülüne entegre\n"
+"  `Carbon Footprint` rapor işleyicisi, otomatik atama sihirbazı/öğrenmesi ve\n"
+"  kaldırmada kWh birimi ayırma kancası.\n"
+"- Önemlilik/öncelik/fark puanlamalı CSRD metrikleri, paydaş anketi geri bildirim\n"
+"  sihirbazları, ESG eylemleri ve dinamik yer tutuculu özgün temiz oda\n"
+"  VSME/CSRD Bilgi şablonları ile kendi kendine yeten bir Bilgi'den PDF'e\n"
+"  dışa aktarıcı (ESG doğrudan Complete'in gelen `knowledge` +\n"
+"  `account_reports` modüllerine bağlıdır; `accountant_knowledge` ertelenmiştir).\n"
+"- Temiz oda SVG/OWL bileşenleri ve pano varlıkları, açık/koyu/mobil stiller,\n"
+"  ayarlar, güvenlik ve dilim kabul senaryolarını kapsayan testler.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`account_reports`, `knowledge`, `base_import`, `survey`, `web_hierarchy`,\n"
+"`account`, `mail`, `uom`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [ESG Panosu](../../docs/assets/esg/esg_dashboard.png)\n"
+"- [Salınan Emisyonlar](../../docs/assets/esg/esg_emitted_emissions.png)\n"
+"- [Salınan Emisyonlar, Yalnızca Başlangıç Tarihi](../../docs/assets/esg/esg_emitted_emissions_empty_end.png)\n"
+"- [Diğer Emisyon Formu, Her İki Tarih](../../docs/assets/esg/esg_other_emission_form.png)\n"
+"- [Diğer Emisyon Formu, Boş Bitiş Tarihi](../../docs/assets/esg/esg_other_emission_form_empty_end.png)\n"
+"- [Diğer Emisyon Formu Mobil](../../docs/assets/esg/esg_other_emission_form_mobile.png)\n"
+"- [Diğer Emisyon Formu, Boş Bitiş Tarihi Mobil](../../docs/assets/esg/esg_other_emission_form_empty_end_mobile.png)\n"
+"- [Diğer Emisyon Formu Koyu](../../docs/assets/esg/esg_other_emission_form_dark.png)\n"
+"- [Diğer Emisyon Formu, Boş Bitiş Tarihi Koyu](../../docs/assets/esg/esg_other_emission_form_empty_end_dark.png)\n"
+"- [Emisyon Faktörü Formu](../../docs/assets/esg/esg_emission_factor_form.png)\n"
+"- [Emisyon Faktörü Formu Koyu](../../docs/assets/esg/esg_emission_factor_form_dark.png)\n"
+"- [Karbon Ayak İzi Raporu](../../docs/assets/esg/esg_carbon_footprint_report.png)\n"
+"- [CSRD Metrik Formu](../../docs/assets/esg/esg_metric_form.png)\n"
+"- [ESG Raporları Kanban](../../docs/assets/esg/esg_reports_kanban.png)\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=esg\n"
+"```\n"
+"\n"
+"Kabul testleri IPCC yeniden içe aktarım idempotentliğini, ADEME gaz satırı\n"
+"temizliğinin yenilenen faktörlerle sınırlandırılmasını ve tarih aralığı bileşeni\n"
+"durumlarını kapsar. İsteğe bağlı ekran görüntüsü testi `ESG_SCREENS` ayarlanmadıkça\n"
+"atlanır:\n"
+"\n"
+"```\n"
+"podman compose --env-file docker/versions.env --env-file docker/.env -f docker/compose.yaml run --rm -e ESG_SCREENS=1 -v \"$PWD/.cache/esg_screens:/mnt/shots\" odoo odoo -d test_esg -i esg --test-tags esg_screens --screenshots /mnt/shots --stop-after-init\n"
+"```\n"
+"\n"
+"## Köken\n"
+"\n"
+"037-wave-d9-equity-esg dilimi için dilim belirtiminden\n"
+"(`complete-specs/slices/037-wave-d9-equity-esg`) temiz oda uygulaması. Tüm\n"
+"görseller ve VSME/CSRD şablon metinleri özgün AGPL-3 içeriktir.\n"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_database.py:0
+msgid "%(count)s factors - updated %(date)s"
+msgstr "'%(count)s faktör - güncellendi %(date)s'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "1. Collect"
+msgstr "'1. Topla'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "2. Measure"
+msgstr "'2. Ölç'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "3. Act"
+msgstr "'3. Harekete Geç'"
+
+#. module: esg
+#: model:mail.template,body_html:esg.esg_metric_survey_mail_template
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or 'Stakeholder'\"></t>,</p>\n"
+"                <p>You are invited to review our sustainability topics and rate their severity on a one-to-five scale.</p>\n"
+"                <p><a t-att-href=\"object.get_start_url()\">Open the stakeholder review survey</a></p>\n"
+"                <p>Thank you for contributing to our reporting process.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Merhaba <t t-out=\"object.partner_id.name or 'Stakeholder'\"></t>,</p>\n"
+"                <p>Sürdürülebilirlik konularımızı incelemeniz ve ciddiyetlerini birden beşe kadar bir ölçekte derecelendirmeniz için davetlisiniz.</p>\n"
+"                <p><a t-att-href=\"object.get_start_url()\">Paydaş inceleme anketini aç</a></p>\n"
+"                <p>Raporlama sürecimize katkınız için teşekkür ederiz.</p>\n"
+"            </div>\n"
+"        "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_csrd_report_template
+msgid ""
+"<h1>CSRD Sustainability Statement</h1>\n"
+"                <p>{{ company_name }} - {{ fiscal_period }}</p>\n"
+"                <p>Report: {{ report_title }} ({{ report_type_label }}). Base year: {{ base_year }}.</p>\n"
+"                <p>Total greenhouse gas emissions: {{ ghg_total }}. Intensity: {{ ghg_intensity }}.</p>\n"
+"                <p>{{ csrd_actions_table }}</p>\n"
+"            "
+msgstr ""
+"<h1>CSRD Sürdürülebilirlik Beyanı</h1>\n"
+"                <p>{{ company_name }} - {{ fiscal_period }}</p>\n"
+"                <p>Rapor: {{ report_title }} ({{ report_type_label }}). Baz yıl: {{ base_year }}.</p>\n"
+"                <p>Toplam sera gazı emisyonları: {{ ghg_total }}. Yoğunluk: {{ ghg_intensity }}.</p>\n"
+"                <p>{{ csrd_actions_table }}</p>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_vsme_report_template
+msgid ""
+"<h1>VSME Sustainability Disclosure</h1>\n"
+"                <p>This sustainability statement was prepared by {{ company_name }} for the reporting period {{ fiscal_period }}.</p>\n"
+"                <p>Reporting dates: {{ report_start_date }} to {{ report_end_date }}. Base year: {{ base_year }}.</p>\n"
+"                <h2>Organisation Profile</h2>\n"
+"                <p>Registered office: {{ company_street }}, {{ company_city }}, {{ company_country }}. VAT identifier: {{ company_vat }}.</p>\n"
+"                <p>NACE activity: {{ nace_code }} - {{ nace_name }}. Report prepared by {{ responsible_users }}.</p>\n"
+"                <h2>Key Financial and Environmental Indicators</h2>\n"
+"                <p>Net turnover: {{ net_turnover }} {{ company_currency }}. Balance sheet total: {{ balance_sheet_total }} {{ company_currency }}.</p>\n"
+"                <p>Invoices paid on time: {{ payment_terms_on_time_percentage }}. Average payment days: {{ average_payment_days }}.</p>\n"
+"                <p>Total greenhouse gas emissions: {{ ghg_total }}. Greenhouse gas intensity: {{ ghg_intensity }}.</p>\n"
+"                <h2>Principal Markets</h2>\n"
+"                <p>{{ top_5_market_regions }}</p>\n"
+"                <h2>Sustainability Actions</h2>\n"
+"                <p>{{ esg_actions_table }}</p>\n"
+"            "
+msgstr ""
+"<h1>VSME Sürdürülebilirlik Açıklaması</h1>\n"
+"                <p>Bu sürdürülebilirlik beyanı {{ company_name }} tarafından {{ fiscal_period }} raporlama dönemi için hazırlanmıştır.</p>\n"
+"                <p>Raporlama tarihleri: {{ report_start_date }} - {{ report_end_date }}. Baz yıl: {{ base_year }}.</p>\n"
+"                <h2>Kuruluş Profili</h2>\n"
+"                <p>Kayıtlı ofis: {{ company_street }}, {{ company_city }}, {{ company_country }}. KDV tanımlayıcısı: {{ company_vat }}.</p>\n"
+"                <p>NACE faaliyeti: {{ nace_code }} - {{ nace_name }}. Raporu hazırlayan: {{ responsible_users }}.</p>\n"
+"                <h2>Temel Finansal ve Çevresel Göstergeler</h2>\n"
+"                <p>Net ciro: {{ net_turnover }} {{ company_currency }}. Bilanço toplamı: {{ balance_sheet_total }} {{ company_currency }}.</p>\n"
+"                <p>Zamanında ödenen faturalar: {{ payment_terms_on_time_percentage }}. Ortalama ödeme günü: {{ average_payment_days }}.</p>\n"
+"                <p>Toplam sera gazı emisyonları: {{ ghg_total }}. Sera gazı yoğunluğu: {{ ghg_intensity }}.</p>\n"
+"                <h2>Ana Pazarlar</h2>\n"
+"                <p>{{ top_5_market_regions }}</p>\n"
+"                <h2>Sürdürülebilirlik Eylemleri</h2>\n"
+"                <p>{{ esg_actions_table }}</p>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_vsme_annex_comprehensive
+msgid ""
+"<h2>Comprehensive Annex</h2>\n"
+"                <p>This annex expands the basic disclosure with additional policy and performance detail for {{ company_name }}.</p>\n"
+"                <p>Reporting period {{ fiscal_period }}; balance sheet total {{ balance_sheet_total }} {{ company_currency }}.</p>\n"
+"                <p>Emission breakdown: {{ ghg_scope_1 }}, {{ ghg_scope_2 }}, and {{ ghg_scope_3 }}. Total {{ ghg_total }}.</p>\n"
+"                <p>Further information can be requested from {{ responsible_users }} or {{ company_email }}.</p>\n"
+"            "
+msgstr ""
+"<h2>Kapsamlı Ek</h2>\n"
+"                <p>Bu ek, temel açıklamayı {{ company_name }} için ek politika ve performans ayrıntılarıyla genişletir.</p>\n"
+"                <p>Raporlama dönemi {{ fiscal_period }}; bilanço toplamı {{ balance_sheet_total }} {{ company_currency }}.</p>\n"
+"                <p>Emisyon dökümü: {{ ghg_scope_1 }}, {{ ghg_scope_2 }} ve {{ ghg_scope_3 }}. Toplam {{ ghg_total }}.</p>\n"
+"                <p>Daha fazla bilgi {{ responsible_users }} veya {{ company_email }} adresinden istenebilir.</p>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_csrd_section_environment
+msgid ""
+"<h2>Environment</h2>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E1\">\n"
+"                    <h3>E1 Climate Change</h3>\n"
+"                    <p>Total greenhouse gas emissions: {{ ghg_total }}. Intensity: {{ ghg_intensity }}.</p>\n"
+"                    <p>Scope 1: {{ ghg_scope_1 }}. Scope 2: {{ ghg_scope_2 }}. Scope 3: {{ ghg_scope_3 }}.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E2\">\n"
+"                    <h3>E2 Pollution</h3>\n"
+"                    <p>Describe significant air, water, and soil pollution impacts and related prevention measures.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E3\">\n"
+"                    <h3>E3 Water and Marine Resources</h3>\n"
+"                    <p>Describe water consumption, withdrawals, and discharges in water-stressed areas.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E4\">\n"
+"                    <h3>E4 Biodiversity and Ecosystems</h3>\n"
+"                    <p>Describe biodiversity impact drivers, sensitive areas, and restoration activities.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E5\">\n"
+"                    <h3>E5 Resource Use and Circular Economy</h3>\n"
+"                    <p>Describe resource inflows and outflows, waste treatment, and circular design practices.</p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<h2>Çevre</h2>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E1\">\n"
+"                    <h3>E1 İklim Değişikliği</h3>\n"
+"                    <p>Toplam sera gazı emisyonları: {{ ghg_total }}. Yoğunluk: {{ ghg_intensity }}.</p>\n"
+"                    <p>Kapsam 1: {{ ghg_scope_1 }}. Kapsam 2: {{ ghg_scope_2 }}. Kapsam 3: {{ ghg_scope_3 }}.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E2\">\n"
+"                    <h3>E2 Kirlilik</h3>\n"
+"                    <p>Önemli hava, su ve toprak kirliliği etkilerini ve ilgili önleme tedbirlerini açıklayın.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E3\">\n"
+"                    <h3>E3 Su ve Deniz Kaynakları</h3>\n"
+"                    <p>Su sıkıntısı çeken bölgelerde su tüketimini, çekimlerini ve deşarjlarını açıklayın.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E4\">\n"
+"                    <h3>E4 Biyoçeşitlilik ve Ekosistemler</h3>\n"
+"                    <p>Biyoçeşitlilik etki sürücülerini, hassas alanları ve restorasyon faaliyetlerini açıklayın.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"E5\">\n"
+"                    <h3>E5 Kaynak Kullanımı ve Döngüsel Ekonomi</h3>\n"
+"                    <p>Kaynak giriş ve çıkışlarını, atık işlemeyi ve döngüsel tasarım uygulamalarını açıklayın.</p>\n"
+"                </div>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_vsme_section_environment
+msgid ""
+"<h2>Environmental Performance</h2>\n"
+"                <p>Our greenhouse gas inventory is measured in tonnes of carbon dioxide equivalent and split by scope where available.</p>\n"
+"                <p>Scope 1: {{ ghg_scope_1 }}. Scope 2: {{ ghg_scope_2 }}. Scope 3: {{ ghg_scope_3 }}.</p>\n"
+"                <p>Total emissions: {{ ghg_total }}. Intensity: {{ ghg_intensity }}.</p>\n"
+"                <p>The organisation reviews energy, travel, procurement, and waste impacts regularly and records progress through sustainability actions.</p>\n"
+"            "
+msgstr ""
+"<h2>Çevresel Performans</h2>\n"
+"                <p>Sera gazı envanterimiz karbondioksit eşdeğeri ton cinsinden ölçülür ve mevcut olduğunda kapsama göre ayrılır.</p>\n"
+"                <p>Kapsam 1: {{ ghg_scope_1 }}. Kapsam 2: {{ ghg_scope_2 }}. Kapsam 3: {{ ghg_scope_3 }}.</p>\n"
+"                <p>Toplam emisyonlar: {{ ghg_total }}. Yoğunluk: {{ ghg_intensity }}.</p>\n"
+"                <p>Kuruluş enerji, seyahat, satınalma ve atık etkilerini düzenli olarak gözden geçirir ve ilerlemeyi sürdürülebilirlik eylemleriyle kaydeder.</p>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_csrd_section_general
+msgid ""
+"<h2>General Disclosures</h2>\n"
+"                <p>Legal entity: {{ company_name }}. Reporting period: {{ report_start_date }} to {{ report_end_date }}.</p>\n"
+"                <p>NACE activity: {{ nace_code }} - {{ nace_name }}. Responsible team: {{ responsible_users }}.</p>\n"
+"                <p>Financial context: net turnover {{ net_turnover }} {{ company_currency }}; balance sheet total {{ balance_sheet_total }} {{ company_currency }}.</p>\n"
+"                <p>Payment practices: {{ payment_terms_on_time_percentage }} on time; average {{ average_payment_days }} days.</p>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"GENERAL\">\n"
+"                    <h3>Basis of Preparation</h3>\n"
+"                    <p>This statement follows the double materiality principle and covers impacts, risks, and opportunities across environmental, social, and governance topics.</p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<h2>Genel Açıklamalar</h2>\n"
+"                <p>Tüzel kişi: {{ company_name }}. Raporlama dönemi: {{ report_start_date }} - {{ report_end_date }}.</p>\n"
+"                <p>NACE faaliyeti: {{ nace_code }} - {{ nace_name }}. Sorumlu ekip: {{ responsible_users }}.</p>\n"
+"                <p>Finansal bağlam: net ciro {{ net_turnover }} {{ company_currency }}; bilanço toplamı {{ balance_sheet_total }} {{ company_currency }}.</p>\n"
+"                <p>Ödeme uygulamaları: {{ payment_terms_on_time_percentage }} zamanında; ortalama {{ average_payment_days }} gün.</p>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"GENERAL\">\n"
+"                    <h3>Hazırlama Esasları</h3>\n"
+"                    <p>Bu beyan çift önemlilik ilkesini izler ve çevresel, sosyal ve yönetişim konularındaki etkileri, riskleri ve fırsatları kapsar.</p>\n"
+"                </div>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_vsme_section_general
+msgid ""
+"<h2>General Information</h2>\n"
+"                <p>Legal entity: {{ company_name }}. Country: {{ company_country }}. Registration: {{ company_registry }}.</p>\n"
+"                <p>Contact: {{ company_email }} - {{ company_phone }}. Website: {{ company_website }}.</p>\n"
+"                <p>Reporting period: {{ period_start }} to {{ period_end }}. Report type: {{ report_type_label }}.</p>\n"
+"                <p>Responsible team: {{ responsible_users }}.</p>\n"
+"            "
+msgstr ""
+"<h2>Genel Bilgi</h2>\n"
+"                <p>Tüzel kişi: {{ company_name }}. Ülke: {{ company_country }}. Tescil: {{ company_registry }}.</p>\n"
+"                <p>İletişim: {{ company_email }} - {{ company_phone }}. Web sitesi: {{ company_website }}.</p>\n"
+"                <p>Raporlama dönemi: {{ period_start }} - {{ period_end }}. Rapor türü: {{ report_type_label }}.</p>\n"
+"                <p>Sorumlu ekip: {{ responsible_users }}.</p>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_csrd_section_governance
+msgid ""
+"<h2>Governance</h2>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"G1\">\n"
+"                    <h3>G1 Business Conduct</h3>\n"
+"                    <p>Describe policies for business conduct, anti-corruption, whistleblowing, and supplier payment practices.</p>\n"
+"                    <p>{{ csrd_actions_table }}</p>\n"
+"                </div>\n"
+"                <h3>Sustainability Actions</h3>\n"
+"                <p>{{ esg_actions_table }}</p>\n"
+"            "
+msgstr ""
+"<h2>Yönetişim</h2>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"G1\">\n"
+"                    <h3>G1 İş Etiği</h3>\n"
+"                    <p>İş etiği, yolsuzlukla mücadele, ihbarcılık ve tedarikçi ödeme uygulamalarına yönelik politikaları açıklayın.</p>\n"
+"                    <p>{{ csrd_actions_table }}</p>\n"
+"                </div>\n"
+"                <h3>Sürdürülebilirlik Eylemleri</h3>\n"
+"                <p>{{ esg_actions_table }}</p>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_vsme_section_governance
+msgid ""
+"<h2>Governance</h2>\n"
+"                <p>The organisation maintains clear responsibilities for sustainability oversight, ethics, and stakeholder dialogue.</p>\n"
+"                <p>{{ csrd_actions_table }}</p>\n"
+"                <p>Targets are monitored through the action tracker and updated when circumstances change.</p>\n"
+"            "
+msgstr ""
+"<h2>Yönetişim</h2>\n"
+"                <p>Kuruluş, sürdürülebilirlik gözetimi, etik ve paydaş diyaloğu için net sorumluluklar sürdürür.</p>\n"
+"                <p>{{ csrd_actions_table }}</p>\n"
+"                <p>Hedefler eylem takipçisi aracılığıyla izlenir ve koşullar değiştiğinde güncellenir.</p>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_vsme_section_social
+msgid ""
+"<h2>Social Performance</h2>\n"
+"                <p>Workforce headcount: {{ headcount }}. Overall gender pay gap: {{ pay_gap }}.</p>\n"
+"                <p>{{ workforce_table }}</p>\n"
+"                <p>{{ pay_gap_table }}</p>\n"
+"                <p>{{ management_gender_table }}</p>\n"
+"                <p>Employee relations, health and safety, and fair remuneration are reviewed together with the management team.</p>\n"
+"            "
+msgstr ""
+"<h2>Sosyal Performans</h2>\n"
+"                <p>İşgücü mevcudu: {{ headcount }}. Genel cinsiyet ücret farkı: {{ pay_gap }}.</p>\n"
+"                <p>{{ workforce_table }}</p>\n"
+"                <p>{{ pay_gap_table }}</p>\n"
+"                <p>{{ management_gender_table }}</p>\n"
+"                <p>Çalışan ilişkileri, sağlık ve güvenlik ve adil ücretlendirme yönetim ekibiyle birlikte gözden geçirilir.</p>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_csrd_section_social
+msgid ""
+"<h2>Social</h2>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"S1\">\n"
+"                    <h3>S1 Own Workforce</h3>\n"
+"                    <p>Headcount: {{ headcount }}. Gender pay gap: {{ pay_gap }}.</p>\n"
+"                    <p>{{ workforce_table }}</p>\n"
+"                    <p>{{ pay_gap_table }}</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"S2\">\n"
+"                    <h3>S2 Workers in the Value Chain</h3>\n"
+"                    <p>Describe supplier engagement, audits, and grievance mechanisms for value chain workers.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"S3\">\n"
+"                    <h3>S3 Affected Communities</h3>\n"
+"                    <p>Describe community engagement, local employment, and impacts on affected communities.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"S4\">\n"
+"                    <h3>S4 Consumers and End-users</h3>\n"
+"                    <p>Describe product safety, privacy, accessibility, and responsible marketing practices.</p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<h2>Sosyal</h2>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"S1\">\n"
+"                    <h3>S1 Kendi İşgücümüz</h3>\n"
+"                    <p>Mevcut: {{ headcount }}. Cinsiyet ücret farkı: {{ pay_gap }}.</p>\n"
+"                    <p>{{ workforce_table }}</p>\n"
+"                    <p>{{ pay_gap_table }}</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"S2\">\n"
+"                    <h3>S2 Değer Zincirindeki Çalışanlar</h3>\n"
+"                    <p>Değer zinciri çalışanları için tedarikçi katılımını, denetimleri ve şikâyet mekanizmalarını açıklayın.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"S3\">\n"
+"                    <h3>S3 Etkilenen Topluluklar</h3>\n"
+"                    <p>Topluluk katılımını, yerel istihdamı ve etkilenen topluluklar üzerindeki etkileri açıklayın.</p>\n"
+"                </div>\n"
+"                <div data-embedded=\"foldableSection\" data-embedded-props='{\"isOpen\":true}' data-esg-section=\"S4\">\n"
+"                    <h3>S4 Tüketiciler ve Son Kullanıcılar</h3>\n"
+"                    <p>Ürün güvenliğini, gizliliği, erişilebilirliği ve sorumlu pazarlama uygulamalarını açıklayın.</p>\n"
+"                </div>\n"
+"            "
+
+#. module: esg
+#: model:knowledge.article,template_body:esg.esg_vsme_annex_workforce
+msgid ""
+"<h2>Workforce Annex</h2>\n"
+"                <p>Additional workforce indicators support the social section of the report.</p>\n"
+"                <p>{{ workforce_table }}</p>\n"
+"                <p>{{ contract_type_table }}</p>\n"
+"                <p>{{ country_table }}</p>\n"
+"                <p>{{ department_table }}</p>\n"
+"                <p>{{ management_gender_table }}</p>\n"
+"            "
+msgstr ""
+"<h2>İşgücü Eki</h2>\n"
+"                <p>Ek işgücü göstergeleri raporun sosyal bölümünü destekler.</p>\n"
+"                <p>{{ workforce_table }}</p>\n"
+"                <p>{{ contract_type_table }}</p>\n"
+"                <p>{{ country_table }}</p>\n"
+"                <p>{{ department_table }}</p>\n"
+"                <p>{{ management_gender_table }}</p>\n"
+"            "
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_kanban
+msgid "<i class=\"oi me-1\" data-icon=\"calendar_today\" title=\"Reporting period\"/>"
+msgstr "'<i class=\"oi me-1\" data-icon=\"calendar_today\" title=\"Raporlama dönemi\"/>'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_database_view_kanban
+msgid "<i class=\"oi oi-lg\" data-icon=\"database\" title=\"Emission Factor Database\" aria-label=\"Emission Factor Database\"/>"
+msgstr "'<i class=\"oi oi-lg\" data-icon=\"database\" title=\"Emisyon Faktörü Veritabanı\" aria-label=\"Emisyon Faktörü Veritabanı\"/>'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.res_config_settings_view_form
+msgid "<span class=\"flex-shrink-0 text-nowrap\">-&gt;</span>"
+msgstr "'<span class=\"flex-shrink-0 text-nowrap\">-&gt;</span>'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.view_move_form_esg
+msgid "<span class=\"o_stat_text\">Carbon Emissions</span>"
+msgstr "'<span class=\"o_stat_text\">Karbon Emisyonları</span>'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_form
+msgid "<span class=\"o_stat_text\">Metric</span>"
+msgstr "'<span class=\"o_stat_text\">Metrik</span>'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.res_config_settings_view_form
+msgid "<span>Fiscal Period:</span>"
+msgstr "'<span>Mali Dönem:</span>'"
+
+#. module: esg
+#: model:ir.model.constraint,message:esg.constraint_esg_metric_to_survey_question_rel_unique_metric_question
+msgid "A survey question can only be linked once to a metric."
+msgstr "'Bir anket sorusu bir metriğe yalnızca bir kez bağlanabilir.'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_res_groups
+msgid "Access Groups"
+msgstr "'Erişim Grupları'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s4_4
+msgid "Accessibility"
+msgstr "'Erişilebilirlik'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_i
+msgid "Accommodation and food service activities"
+msgstr "'Konaklama ve yiyecek hizmeti faaliyetleri'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_account_account
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__account_id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__account_id
+msgid "Account"
+msgstr "'Hesap'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_account_report
+msgid "Accounting Report"
+msgstr "'Muhasebe Raporu'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_carbon_emission_report.py:0
+msgid "Accounting-derived carbon emissions cannot be deleted from the register. Edit the underlying journal item instead."
+msgstr "'Muhasebe kaynaklı karbon emisyonları kayıttan silinemez. Bunun yerine temel yevmiye kalemini düzenleyin.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_carbon_emission_report.py:0
+msgid "Accounting-derived carbon emissions cannot be duplicated from the register."
+msgstr "'Muhasebe kaynaklı karbon emisyonları kayıttan kopyalanamaz.'"
+
+#. module: esg
+#: model:ir.ui.menu,name:esg.menu_esg_act
+msgid "Act"
+msgstr "'Harekete Geç'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Act illustration"
+msgstr "'Harekete Geç görseli'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__name
+#: model:ir.model.fields,field_description:esg.field_esg_action_value_history__action_id
+msgid "Action"
+msgstr "'Eylem'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_needaction
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_needaction
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_needaction
+msgid "Action Needed"
+msgstr "'Aksiyon Gerekiyor'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_form
+msgid "Action name"
+msgstr "'Eylem adı'"
+
+#. module: esg
+#. odoo-javascript
+#. odoo-python
+#: code:addons/esg/models/esg_metric.py:0
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+#: model:ir.actions.act_window,name:esg.action_esg_action
+#: model:ir.model.fields,field_description:esg.field_esg_metric__action_count
+#: model:ir.ui.menu,name:esg.menu_esg_action
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Actions"
+msgstr "'Eylemler'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__active
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__active
+#: model:ir.model.fields,field_description:esg.field_esg_metric__active
+msgid "Active"
+msgstr "'Etkin'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_ids
+msgid "Activities"
+msgstr "'Aktiviteler'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_u
+msgid "Activities of extraterritorial organisations and bodies"
+msgstr "'Sınır ötesi kuruluş ve organların faaliyetleri'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_t
+msgid "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use"
+msgstr "'İşveren olarak hanelerin faaliyetleri; hanelerin kendi kullanımı için ayrıştırılmamış mal ve hizmet üretim faaliyetleri'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_nace__name
+msgid "Activity"
+msgstr "'Aktivite'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "'Etkinlik İstisna Dekorasyonu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__activity_flow
+msgid "Activity Flow"
+msgstr "'Aktivite Akışı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_plans_ids
+msgid "Activity Plans"
+msgstr "'Aktivite Planları'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_state
+msgid "Activity State"
+msgstr "'Aktivite Durumu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_activity_type__name
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__activity_type_id
+#: model_terms:ir.ui.view,arch_db:esg.esg_activity_type_view_form
+msgid "Activity Type"
+msgstr "'Aktivite Türü'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "'Aktivite Türü İmgesi'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_activity_type
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__activity_type_ids
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__activity_type_ids
+#: model_terms:ir.ui.view,arch_db:esg.esg_activity_type_view_list
+msgid "Activity Types"
+msgstr "'Aktivite Türleri'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__status__actual
+msgid "Actual"
+msgstr "'Gerçek'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Add at least one stakeholder to survey."
+msgstr "'Ankete en az bir paydaş ekleyin.'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.other_emission_form_view
+msgid "Add details about the emission source or period..."
+msgstr "'Emisyon kaynağı veya dönem hakkında ayrıntı ekleyin...'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_n
+msgid "Administrative and support service activities"
+msgstr "'İdari ve destek hizmet faaliyetleri'"
+
+#. module: esg
+#: model:res.groups,name:esg.esg_group_manager
+msgid "Administrator"
+msgstr "'Yönetici'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_a
+msgid "Agriculture, forestry and fishing"
+msgstr "'Tarım, ormancılık ve balıkçılık'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__price_subtotal
+msgid "Amount"
+msgstr "'Tutar'"
+
+#. module: esg
+#: model:ir.model.constraint,message:esg.constraint_esg_assignation_line_unique_assignment
+msgid "An assignation rule already exists for this combination of criteria."
+msgstr "'Bu ölçüt birleşimi için zaten bir atama kuralı var.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_emission_factor.py:0
+msgid "An assignation rule already exists for this combination of product, category, partner, and account."
+msgstr "'Bu ürün, kategori, cari ve hesap birleşimi için zaten bir atama kuralı var.'"
+
+#. module: esg
+#: model:ir.model.constraint,message:esg.constraint_esg_assignation_line_at_least_one_criterion
+msgid "An assignation rule must specify at least one matching criterion."
+msgstr "'Bir atama kuralı en az bir eşleşme ölçütü belirtmelidir.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_emission_factor.py:0
+msgid "An assignation rule needs at least one matching criterion."
+msgstr "'Bir atama kuralı en az bir eşleşme ölçütüne ihtiyaç duyar.'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Analyse scope totals, gases, and footprint trends."
+msgstr "'Kapsam toplamlarını, gazları ve ayak izi eğilimlerini analiz edin.'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__deadline
+msgid "Answer Deadline"
+msgstr "'Yanıt Son Tarihi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_2
+msgid "Anti-corruption training"
+msgstr "'Yolsuzlukla mücadele eğitimi'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Apply Survey Average"
+msgstr "'Anket Ortalamasını Uygula'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_search
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_search
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_search
+msgid "Archived"
+msgstr "'Arşivlendi'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_r
+msgid "Arts, entertainment and recreation"
+msgstr "'Sanat, eğlence ve dinlence'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_metric_ask_feedback
+msgid "Ask Stakeholders to Review CSRD Metrics"
+msgstr "'Paydaşlardan CSRD Metriklerini İncelemesini İste'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Assessment notes..."
+msgstr "'Değerlendirme notları...'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_form
+#: model_terms:ir.ui.view,arch_db:esg.factors_auto_assignment_wizard_form_view
+msgid "Assign"
+msgstr "'Ata'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_emission_factor.py:0
+#: model:ir.actions.act_window,name:esg.action_factors_auto_assignment_wizard
+#: model_terms:ir.ui.view,arch_db:esg.factors_auto_assignment_wizard_form_view
+msgid "Assign Emission Factors"
+msgstr "'Emisyon Faktörleri Ata'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_assignation_line_view_form
+msgid "Assignation Rule"
+msgstr "'Atama Kuralı'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_assignation_line
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__assignation_line_ids
+#: model:ir.ui.menu,name:esg.menu_esg_assignation_line
+#: model_terms:ir.ui.view,arch_db:esg.esg_assignation_line_view_list
+msgid "Assignation Rules"
+msgstr "'Atama Kuralları'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_emission_factor.py:0
+msgid "Assignation rules can only target expense, direct-cost, other-expense, or fixed-asset accounts."
+msgstr "'Atama kuralları yalnızca gider, doğrudan maliyet, diğer gider veya duran varlık hesaplarını hedefleyebilir.'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_form
+msgid "Assignations"
+msgstr "'Atamalar'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_attachment_count
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_attachment_count
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_attachment_count
+msgid "Attachment Count"
+msgstr "'Ek Sayısı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__attachment_ids
+msgid "Attachments"
+msgstr "'Ekler'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_carbon_report_handler.py:0
+msgid "Audit Emissions"
+msgstr "'Emisyonları Denetle'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_11
+msgid "Audit committee oversight"
+msgstr "'Denetim komitesi gözetimi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__author_id
+msgid "Author"
+msgstr "'Yazar'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_factors_auto_assignment_wizard
+msgid "Automatic Emission Factor Assignment Wizard"
+msgstr "'Otomatik Emisyon Faktörü Atama Sihirbazı'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__gap_analysis__available
+msgid "Available"
+msgstr "'Uygun'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_report__base_year
+msgid "Base Year"
+msgstr "'Baz Yıl'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "Base year:"
+msgstr "'Baz yıl:'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__baseline_end_date
+msgid "Baseline End Date"
+msgstr "'Baz Bitiş Tarihi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__baseline_start_date
+msgid "Baseline Start Date"
+msgstr "'Baz Başlangıç Tarihi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__baseline_value
+msgid "Baseline Value"
+msgstr "'Baz Değer'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_form
+msgid "Baseline and Target"
+msgstr "'Baz ve Hedef'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e4_1
+msgid "Biodiversity impact drivers"
+msgstr "'Biyoçeşitlilik etki sürücüleri'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e4_2
+msgid "Biodiversity-sensitive areas"
+msgstr "'Biyoçeşitliliğe duyarlı alanlar'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_ch4b
+msgid "Biogenic Methane"
+msgstr "'Biyojenik Metan'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_9
+msgid "Board gender diversity"
+msgstr "'Yönetim kurulu cinsiyet çeşitliliği'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_10
+msgid "Board independence"
+msgstr "'Yönetim kurulu bağımsızlığı'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_upstream_6
+msgid "Business Travel"
+msgstr "'İş Seyahati'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_1
+msgid "Business conduct policies"
+msgstr "'İş etiği politikaları'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+#: model:ir.model.fields.selection,name:esg.selection__esg_report__report_type__csrd
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_search
+msgid "CSRD"
+msgstr "'CSRD'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_metric
+msgid "CSRD Double Materiality Metric"
+msgstr "'CSRD Çift Önemlilik Metriği'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "CSRD Metric"
+msgstr "'CSRD Metriği'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_metric
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_kanban
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_list
+msgid "CSRD Metrics"
+msgstr "'CSRD Metrikleri'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_report_csrd
+#: model:ir.ui.menu,name:esg.menu_esg_report_csrd
+msgid "CSRD Report"
+msgstr "'CSRD Raporu'"
+
+#. module: esg
+#: model:res.groups,name:esg.group_esg_csrd_reporting
+msgid "CSRD Reporting"
+msgstr "'CSRD Raporlaması'"
+
+#. module: esg
+#: model:survey.survey,title:esg.esg_metric_survey_template
+msgid "CSRD Stakeholder Review"
+msgstr "'CSRD Paydaş İncelemesi'"
+
+#. module: esg
+#: model:knowledge.article,template_name:esg.esg_csrd_report_template
+msgid "CSRD Sustainability Statement"
+msgstr "'CSRD Sürdürülebilirlik Beyanı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_database__can_be_downloaded
+msgid "Can Be Downloaded"
+msgstr "'İndirilebilir'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_ask_feedback_form_view
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_financial_severity_view_form
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_impact_severity_view_form
+#: model_terms:ir.ui.view,arch_db:esg.factors_auto_assignment_wizard_form_view
+msgid "Cancel"
+msgstr "'İptal'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_upstream_2
+msgid "Capital Goods"
+msgstr "'Sermaye Malları'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Capture emissions from bills, assets, and manual sources."
+msgstr "'Faturalardan, varlıklardan ve manuel kaynaklardan emisyon yakalayın.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/account_account.py:0
+msgid "Carbon Accounting Disabled"
+msgstr "'Karbon Muhasebesi Devre Dışı'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+#: model:ir.actions.act_window,name:esg.action_esg_carbon_analytics
+#: model:ir.ui.menu,name:esg.menu_esg_carbon_analytics
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_graph_view
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_pivot_view
+msgid "Carbon Analytics"
+msgstr "'Karbon Analitiği'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_co2
+#: model:ir.model.fields.selection,name:esg.selection__esg_gas__category__co2
+msgid "Carbon Dioxide"
+msgstr "'Karbondioksit'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/account_move.py:0
+#: model:ir.ui.menu,name:esg.menu_esg_carbon_emissions
+#: model:ir.ui.menu,name:esg.menu_esg_config_carbon
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_kanban
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_list
+msgid "Carbon Emissions"
+msgstr "'Karbon Emisyonları'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_carbon_emission_report
+msgid "Carbon Emissions Register"
+msgstr "'Karbon Emisyonları Kaydı'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.js:0
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+#: model:account.report,name:esg.carbon_report
+#: model:ir.actions.client,name:esg.action_esg_carbon_footprint
+#: model:ir.ui.menu,name:esg.menu_esg_carbon_footprint
+msgid "Carbon Footprint"
+msgstr "'Karbon Ayak İzi'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_carbon_report_handler
+msgid "Carbon Footprint Report Handler"
+msgstr "'Karbon Ayak İzi Rapor İşleyicisi'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_ccl4
+msgid "Carbon Tetrachloride"
+msgstr "'Karbon Tetraklorür'"
+
+#. module: esg
+#: model:ir.module.module,summary:base.module_esg
+msgid "Carbon accounting, CSRD double materiality, sustainability actions, and VSME/CSRD disclosure reports"
+msgstr "Karbon muhasebesi, CSRD çift önemlilik, sürdürülebilirlik eylemleri ve VSME/CSRD açıklama raporları"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__category
+#: model:ir.model.fields,field_description:esg.field_esg_metric__category
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_search
+msgid "Category"
+msgstr "'Kategori'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__child_ids
+msgid "Child Sources"
+msgstr "'Alt Kaynaklar'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_chcl3
+msgid "Chloroform"
+msgstr "'Kloroform'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e5_5
+msgid "Circular design"
+msgstr "'Döngüsel tasarım'"
+
+#. module: esg
+#: model:esg.tag,name:esg.esg_tag_climate
+msgid "Climate"
+msgstr "'İklim'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_9
+msgid "Climate-related physical risks"
+msgstr "'İklimle ilgili fiziksel riskler'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_2
+msgid "Climate-related targets"
+msgstr "'İklimle ilgili hedefler'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_10
+msgid "Climate-related transition risks"
+msgstr "'İklimle ilgili geçiş riskleri'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/report_pdf/download_esg_report.xml:0
+msgid "Close"
+msgstr "'Kapat'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__code
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__code
+#: model:ir.model.fields,field_description:esg.field_esg_gas__code
+#: model:ir.model.fields,field_description:esg.field_esg_metric__esrs_code
+#: model:ir.model.fields,field_description:esg.field_esg_nace__code
+msgid "Code"
+msgstr "'Kod'"
+
+#. module: esg
+#: model:ir.ui.menu,name:esg.menu_esg_collect
+msgid "Collect"
+msgstr "'Topla'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Collect Emissions"
+msgstr "'Emisyonları Topla'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Collect illustration"
+msgstr "'Toplama görseli'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_3
+msgid "Collective bargaining coverage"
+msgstr "'Toplu pazarlık kapsamı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_database__color
+#: model:ir.model.fields,field_description:esg.field_esg_report__color
+#: model:ir.model.fields,field_description:esg.field_esg_tag__color
+msgid "Color Index"
+msgstr "'Renk İndeksi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s3_1
+msgid "Community engagement"
+msgstr "'Topluluk katılımı'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s3_2
+msgid "Community impacts"
+msgstr "'Topluluk etkileri'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_res_company
+#: model:ir.model.fields,field_description:esg.field_esg_action__company_id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__company_id
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__company_id
+#: model:ir.model.fields,field_description:esg.field_esg_metric__company_id
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__company_id
+#: model:ir.model.fields,field_description:esg.field_esg_report__company_id
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_search
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+msgid "Company"
+msgstr "'Firma'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__activity_flow__company_reporting
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__activity_flow_direct_indirect__company_reporting
+msgid "Company Reporting"
+msgstr "'Firma Raporlaması'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "Company logo"
+msgstr "'Firma logosu'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.res_config_settings_view_form
+msgid "Company used to determine the ESG reporting fiscal period."
+msgstr "'ESG raporlama mali dönemini belirlemek için kullanılan firma.'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__survey_answer_done_count
+msgid "Completed Surveys"
+msgstr "'Tamamlanan Anketler'"
+
+#. module: esg
+#: model:knowledge.article,template_name:esg.esg_vsme_annex_comprehensive
+msgid "Comprehensive Annex"
+msgstr "'Kapsamlı Ek'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Compute Financial Severity"
+msgstr "'Finansal Ciddiyeti Hesapla'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Compute Impact Severity"
+msgstr "'Etki Ciddiyetini Hesapla'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__compute_method
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__compute_method
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__compute_method
+msgid "Compute Method"
+msgstr "'Hesaplama Yöntemi'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_res_config_settings
+msgid "Config Settings"
+msgstr "'Yapılandırma Ayarları'"
+
+#. module: esg
+#: model:ir.ui.menu,name:esg.menu_esg_configuration
+msgid "Configuration"
+msgstr "'Yapılandırma'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_4
+msgid "Confirmed corruption incidents"
+msgstr "'Onaylanmış yolsuzluk olayları'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_f
+msgid "Construction"
+msgstr "'İnşaat'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s4_5
+msgid "Consumer complaints"
+msgstr "'Tüketici şikâyetleri'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_res_config_settings__group_esg_csrd_reporting
+#: model_terms:ir.ui.view,arch_db:esg.res_config_settings_view_form
+msgid "Corporate Sustainability Reporting Directive"
+msgstr "'Kurumsal Sürdürülebilirlik Raporlama Direktifi'"
+
+#. module: esg
+#: model:knowledge.article,template_description:esg.esg_csrd_report_template
+msgid "Corporate Sustainability Reporting Directive statement structure with double materiality sections and dynamic placeholders."
+msgstr "'Çift önemlilik bölümleri ve dinamik yer tutucularla Kurumsal Sürdürülebilirlik Raporlama Direktifi beyan yapısı.'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__country_ids
+msgid "Countries"
+msgstr "'Ülkeler'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Create Action"
+msgstr "'Eylem Oluştur'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_action_value_history__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_activity_type__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_database__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_gas__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_metric__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_metric_to_survey_question__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_nace__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_report__create_uid
+#: model:ir.model.fields,field_description:esg.field_esg_tag__create_uid
+#: model:ir.model.fields,field_description:esg.field_factors_auto_assignment_wizard__create_uid
+msgid "Created by"
+msgstr "'Tarafından oluşturuldu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_action_value_history__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_activity_type__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_database__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_gas__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_metric__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_metric_to_survey_question__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_nace__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_report__create_date
+#: model:ir.model.fields,field_description:esg.field_esg_tag__create_date
+#: model:ir.model.fields,field_description:esg.field_factors_auto_assignment_wizard__create_date
+msgid "Created on"
+msgstr "'Oluşturuldu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__currency_id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__currency_id
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__currency_id
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__currency_id
+msgid "Currency"
+msgstr "'Para Birimi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__current_value
+msgid "Current Value"
+msgstr "'Güncel Değer'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__current_value_date
+msgid "Current Value Date"
+msgstr "'Güncel Değer Tarihi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s4_1
+msgid "Customer safety"
+msgstr "'Müşteri güvenliği'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_14
+msgid "Cybersecurity governance"
+msgstr "'Siber güvenlik yönetişimi'"
+
+#. module: esg
+#: model:ir.ui.menu,name:esg.menu_esg_dashboard
+msgid "Dashboard"
+msgstr "'Pano'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s4_3
+msgid "Data privacy"
+msgstr "'Veri gizliliği'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__database_id
+#: model:ir.model.fields,field_description:esg.field_esg_database__name
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__database_id
+msgid "Database"
+msgstr "'Veritabanı'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_database
+#: model:ir.ui.menu,name:esg.menu_esg_database
+msgid "Databases"
+msgstr "'Veritabanları'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action_value_history__date
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__date
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+msgid "Date"
+msgstr "'Tarih'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__description
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__name
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__description
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__name
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_form
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_form
+msgid "Description"
+msgstr "'Açıklama'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__activity_flow_direct_indirect
+msgid "Direct / Indirect Activity Flow"
+msgstr "'Doğrudan / Dolaylı Aktivite Akışı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__dr
+msgid "Disclosure Requirement"
+msgstr "'Açıklama Gereksinimi'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Dismiss"
+msgstr "'Kapat'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_account_account__display_name
+#: model:ir.model.fields,field_description:esg.field_account_move__display_name
+#: model:ir.model.fields,field_description:esg.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:esg.field_account_report__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_action__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_action_value_history__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_activity_type__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_report_handler__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_database__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_gas__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_metric__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_metric_to_survey_question__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_nace__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_report__display_name
+#: model:ir.model.fields,field_description:esg.field_esg_tag__display_name
+#: model:ir.model.fields,field_description:esg.field_factors_auto_assignment_wizard__display_name
+#: model:ir.model.fields,field_description:esg.field_knowledge_article__display_name
+#: model:ir.model.fields,field_description:esg.field_res_company__display_name
+#: model:ir.model.fields,field_description:esg.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:esg.field_res_groups__display_name
+#: model:ir.model.fields,field_description:esg.field_survey_survey__display_name
+#: model:ir.model.fields,field_description:esg.field_survey_user_input__display_name
+#: model:ir.model.fields,field_description:esg.field_survey_user_input_line__display_name
+msgid "Display Name"
+msgstr "'İsim Göster'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_report__status__done
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_kanban
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_search
+msgid "Done"
+msgstr "'Yapıldı'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__materiality_type__double
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_kanban
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_search
+msgid "Double Material"
+msgstr "'Çift Önemlilik'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/options_menu/esg_options_menu_patch.xml:0
+#: code:addons/esg/static/src/components/report_pdf/download_esg_report.xml:0
+msgid "Download ESG Report"
+msgstr "'ESG Raporunu İndir'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/report_pdf/download_esg_report.xml:0
+msgid "Download PDF"
+msgstr "'PDF İndir'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__activity_flow__downstream
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__activity_flow_indirect_others__downstream
+msgid "Downstream"
+msgstr "'Aşağı Yönlü'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_downstream_5
+msgid "Downstream Leased Assets"
+msgstr "'Aşağı Yönlü Kiralanan Varlıklar'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_downstream_1
+msgid "Downstream Transportation and Distribution"
+msgstr "'Aşağı Yönlü Taşıma ve Dağıtım'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_report__status__draft
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_kanban
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_search
+msgid "Draft"
+msgstr "'Taslak'"
+
+#. module: esg
+#: model:ir.module.category,name:esg.module_category_esg
+#: model:ir.module.module,shortdesc:base.module_esg
+#: model:ir.ui.menu,name:esg.menu_esg_esg
+#: model:ir.ui.menu,name:esg.menu_esg_root
+#: model:res.groups.privilege,name:esg.res_groups_privilege_esg
+#: model_terms:ir.ui.view,arch_db:esg.res_config_settings_view_form
+msgid "ESG"
+msgstr "'ESG'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_form
+msgid "ESG Action"
+msgstr "'ESG Eylemi'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_action_value_history
+msgid "ESG Action Progress Value"
+msgstr "'ESG Eylem İlerleme Değeri'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_list
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_pivot
+msgid "ESG Actions"
+msgstr "'ESG Eylemleri'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_activity_type
+msgid "ESG Activity Type"
+msgstr "'ESG Aktivite Türü'"
+
+#. module: esg
+#: model:ir.actions.client,name:esg.action_esg_dashboard
+msgid "ESG Dashboard"
+msgstr "'ESG Panosu'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+#: model:ir.actions.report,name:esg.action_report_esg_report
+#: model:ir.model,name:esg.model_esg_report
+msgid "ESG Disclosure Report"
+msgstr "'ESG Açıklama Raporu'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_database
+msgid "ESG Emission Factor Database"
+msgstr "'ESG Emisyon Faktörü Veritabanı'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_metric_to_survey_question
+msgid "ESG Metric Survey Question Link"
+msgstr "'ESG Metrik Anket Sorusu Bağlantısı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_survey_survey__esg_metric_ids
+#: model:ir.model.fields,field_description:esg.field_survey_user_input__esg_metric_ids
+msgid "ESG Metrics"
+msgstr "'ESG Metrikleri'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_form
+msgid "ESG Report"
+msgstr "'ESG Raporu'"
+
+#. module: esg
+#: model:knowledge.article.template.category,name:esg.esg_template_category
+#: model_terms:ir.ui.view,arch_db:esg.res_config_settings_view_form
+msgid "ESG Reporting"
+msgstr "'ESG Raporlaması'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_report
+#: model:ir.model.fields,field_description:esg.field_knowledge_article__esg_report_id
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_kanban
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_list
+msgid "ESG Reports"
+msgstr "'ESG Raporları'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_action
+msgid "ESG Sustainability Action"
+msgstr "'ESG Sürdürülebilirlik Eylemi'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_tag
+msgid "ESG Tag"
+msgstr "'ESG Etiketi'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/fields/esg_fields.js:0
+msgid "ESG Value"
+msgstr "'ESG Değeri'"
+
+#. module: esg
+#: model:mail.template,name:esg.esg_metric_survey_mail_template
+msgid "ESG: Stakeholder Review Invitation"
+msgstr "'ESG: Paydaş İnceleme Daveti'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_esrs
+msgid "ESRS Disclosure Requirement"
+msgstr "'ESRS Açıklama Gereksinimi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__esrs_id
+#: model:ir.model.fields,field_description:esg.field_esg_metric__esrs_id
+msgid "ESRS Requirement"
+msgstr "'ESRS Gereksinimi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e4_3
+msgid "Ecosystem restoration"
+msgstr "'Ekosistem restorasyonu'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_form
+msgid "Editing this emission factor recalculates every linked carbon emission."
+msgstr "'Bu emisyon faktörünü düzenlemek, bağlı tüm karbon emisyonlarını yeniden hesaplar.'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_p
+msgid "Education"
+msgstr "'Eğitim'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_d
+msgid "Electricity, gas, steam and air conditioning supply"
+msgstr "'Elektrik, gaz, buhar ve hava koşullandırma tedariki'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__template_id
+msgid "Email Template"
+msgstr "'E-posta Şablonu'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "Embedded PDF Documents"
+msgstr "'Gömülü PDF Belgeleri'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "Embedded Visuals"
+msgstr "'Gömülü Görseller'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.emitted_emission_from_account_form_view
+msgid "Emission"
+msgstr "'Emisyon'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_emission_factor
+#: model:ir.model.fields,field_description:esg.field_account_move_line__esg_emission_factor_id
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__esg_emission_factor_id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__esg_emission_factor_id
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__name
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__esg_emission_factor_id
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__esg_emission_factor_id
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_form
+msgid "Emission Factor"
+msgstr "'Emisyon Faktörü'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_assignation_line
+msgid "Emission Factor Assignation Rule"
+msgstr "'Emisyon Faktörü Atama Kuralı'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_database_view_form
+msgid "Emission Factor Database"
+msgstr "'Emisyon Faktörü Veritabanı'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_database_view_kanban
+#: model_terms:ir.ui.view,arch_db:esg.esg_database_view_list
+msgid "Emission Factor Databases"
+msgstr "'Emisyon Faktörü Veritabanları'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_emission_factor_line
+msgid "Emission Factor Gas Line"
+msgstr "'Emisyon Faktörü Gaz Satırı'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/fields/esg_fields.js:0
+msgid "Emission Factor Lines"
+msgstr "'Emisyon Faktörü Satırları'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_emission_factor
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__emission_factor_ids
+#: model:ir.ui.menu,name:esg.menu_esg_emission_factor
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_list
+msgid "Emission Factors"
+msgstr "'Emisyon Faktörleri'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_account_move_line__esg_emission_multiplicator
+msgid "Emission Multiplicator"
+msgstr "'Emisyon Çarpanı'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_emission_source
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__source_id
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__source_id
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__name
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_source_view_form
+msgid "Emission Source"
+msgstr "'Emisyon Kaynağı'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_emission_source
+#: model:ir.ui.menu,name:esg.menu_esg_emission_source
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_source_view_list
+msgid "Emission Sources"
+msgstr "'Emisyon Kaynakları'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_form
+msgid "Emission factor name"
+msgstr "'Emisyon faktörü adı'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_emission_factor.py:0
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_form
+msgid "Emissions"
+msgstr "'Emisyonlar'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__esg_emissions_value
+msgid "Emissions (kgCO2e per unit)"
+msgstr "'Emisyonlar (birim başına kgCO2e)'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_account_bank_statement_line__esg_emissions_value
+#: model:ir.model.fields,field_description:esg.field_account_move__esg_emissions_value
+#: model:ir.model.fields,field_description:esg.field_account_move_line__esg_emissions_value
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__esg_emissions_value
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__esg_emissions_value
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__esg_emissions_value
+msgid "Emissions (kgCO2e)"
+msgstr "'Emisyonlar (kgCO2e)'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__esg_emissions_value_t
+msgid "Emissions (tCO2e)"
+msgstr "'Emisyonlar (tCO2e)'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.js:0
+msgid "Emissions to Define"
+msgstr "'Tanımlanacak Emisyonlar'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Emissions to define"
+msgstr "'Tanımlanacak emisyonlar'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+msgid "Emitted"
+msgstr "'Salınan'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_emitted_emission
+#: model:ir.ui.menu,name:esg.menu_esg_emitted_emission
+msgid "Emitted Emissions"
+msgstr "'Salınan Emisyonlar'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_upstream_7
+msgid "Employee Commuting"
+msgstr "'Çalışan İşe Gidiş-Gelişi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_2
+msgid "Employee turnover"
+msgstr "'Çalışan devir hızı'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_8
+msgid "Employment type mix"
+msgstr "'İstihdam türü dağılımı'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.res_config_settings_view_form
+msgid "Enable CSRD metrics, materiality update actions, and CSRD disclosure reports."
+msgstr "'CSRD metriklerini, önemlilik güncelleme eylemlerini ve CSRD açıklama raporlarını etkinleştirin.'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__date_end
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__date_end
+#: model:ir.model.fields,field_description:esg.field_esg_report__end_date
+#: model:ir.model.fields,field_description:esg.field_factors_auto_assignment_wizard__end_date
+msgid "End Date"
+msgstr "'Bitiş Tarihi'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_downstream_4
+msgid "End-of-Life Treatment of Sold Products"
+msgstr "'Satılan Ürünlerin Kullanım Ömrü Sonu İşlemi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s4_8
+msgid "End-user vulnerability"
+msgstr "'Son kullanıcı kırılganlığı'"
+
+#. module: esg
+#: model:esg.activity.type,name:esg.esg_activity_type_energy
+msgid "Energy"
+msgstr "'Enerji'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_3
+msgid "Energy consumption and mix"
+msgstr "'Enerji tüketimi ve dağılımı'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_esrs__category__1_environment
+#: model:ir.ui.menu,name:esg.menu_esg_environment
+#: model:knowledge.article,template_name:esg.esg_csrd_section_environment
+msgid "Environment"
+msgstr "'Çevre'"
+
+#. module: esg
+#: model:knowledge.article,template_name:esg.esg_vsme_section_environment
+msgid "Environmental Performance"
+msgstr "'Çevresel Performans'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_12
+msgid "Executive remuneration"
+msgstr "'Üst yönetim ücretlendirmesi'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Explain why this topic matters..."
+msgstr "'Bu konunun neden önemli olduğunu açıklayın...'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+msgid "Factor"
+msgstr "'Faktör'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_9
+msgid "Fair remuneration"
+msgstr "'Adil ücretlendirme'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_gas__category
+msgid "Family"
+msgstr "'Aile'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric_to_survey_question__metric_score_type__financial
+msgid "Financial"
+msgstr "'Finansal'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__financial_impacts_value
+msgid "Financial Impacts"
+msgstr "'Finansal Etkiler'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__materiality_type__financial
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_kanban
+msgid "Financial Material"
+msgstr "'Finansal Önemlilik'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_metric.py:0
+#: model:ir.model.fields,field_description:esg.field_esg_metric__financial_severity_score
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_financial_severity_view_form
+msgid "Financial Severity"
+msgstr "'Finansal Ciddiyet'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__display_financial_severity_score
+msgid "Financial Severity Display"
+msgstr "'Finansal Ciddiyet Göstergesi'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_k
+msgid "Financial and insurance activities"
+msgstr "'Finans ve sigorta faaliyetleri'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Financial severity"
+msgstr "'Finansal ciddiyet'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_res_config_settings__esg_fiscal_year_date_to
+msgid "Fiscal Year End"
+msgstr "'Mali Yıl Sonu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_res_config_settings__esg_fiscal_year_date_from
+msgid "Fiscal Year Start"
+msgstr "'Mali Yıl Başı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_follower_ids
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_follower_ids
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_follower_ids
+msgid "Followers"
+msgstr "'Takipçiler'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_partner_ids
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_partner_ids
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "'Takipçiler (İş Ortakları)'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_ch4f
+msgid "Fossil Methane"
+msgstr "'Fosil Metan'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_downstream_6
+msgid "Franchises"
+msgstr "'Franchise'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_upstream_3
+msgid "Fuel and Energy Related Activities"
+msgstr "'Yakıt ve Enerjiyle İlgili Faaliyetler'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_direct_3
+msgid "Fugitive Emissions"
+msgstr "'Kaçak Emisyonlar'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__complete_name
+#: model:ir.model.fields,field_description:esg.field_esg_nace__complete_name
+msgid "Full Name"
+msgstr "'Tam Adı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__complete_name
+msgid "Full Path"
+msgstr "'Tam Yol'"
+
+#. module: esg
+#: model:uom.uom,name:esg.product_uom_gj
+msgid "GJ"
+msgstr "'GJ'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__gap_analysis
+msgid "Gap Analysis"
+msgstr "'Fark Analizi'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/account_report_gas_filter.xml:0
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__gas_id
+#: model:ir.model.fields,field_description:esg.field_esg_gas__name
+msgid "Gas"
+msgstr "'Gaz'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__gas_line_ids
+msgid "Gas Breakdown"
+msgstr "'Gaz Dökümü'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_form
+msgid "Gas Emissions"
+msgstr "'Gaz Emisyonları'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_gas
+#: model:ir.ui.menu,name:esg.menu_esg_gas
+msgid "Gases"
+msgstr "'Gazlar'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_4
+msgid "Gender pay gap"
+msgstr "'Cinsiyet ücret farkı'"
+
+#. module: esg
+#: model:knowledge.article,template_name:esg.esg_csrd_section_general
+msgid "General Disclosures"
+msgstr "'Genel Açıklamalar'"
+
+#. module: esg
+#: model:knowledge.article,template_name:esg.esg_vsme_section_general
+msgid "General Information"
+msgstr "'Genel Bilgi'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "Generated on"
+msgstr "'Oluşturulma Tarihi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_gas__global_warming_potential
+msgid "Global Warming Potential"
+msgstr "'Küresel Isınma Potansiyeli'"
+
+#. module: esg
+#: model:esg.tag,name:esg.esg_tag_governance
+#: model:ir.model.fields.selection,name:esg.selection__esg_esrs__category__3_governance
+#: model:knowledge.article,template_name:esg.esg_csrd_section_governance
+#: model:knowledge.article,template_name:esg.esg_vsme_section_governance
+msgid "Governance"
+msgstr "'Yönetişim'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_gas
+#: model_terms:ir.ui.view,arch_db:esg.esg_gas_view_form
+msgid "Greenhouse Gas"
+msgstr "'Sera Gazı'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_gas_view_list
+msgid "Greenhouse Gases"
+msgstr "'Sera Gazları'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_8
+msgid "Greenhouse gas intensity"
+msgstr "'Sera gazı yoğunluğu'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_4
+msgid "Gross Scope 1 greenhouse gas emissions"
+msgstr "'Brüt Kapsam 1 sera gazı emisyonları'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_5
+msgid "Gross Scope 2 greenhouse gas emissions"
+msgstr "'Brüt Kapsam 2 sera gazı emisyonları'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_6
+msgid "Gross Scope 3 greenhouse gas emissions"
+msgstr "'Brüt Kapsam 3 sera gazı emisyonları'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_res_config_settings__esg_main_company_id
+#: model_terms:ir.ui.view,arch_db:esg.res_config_settings_view_form
+msgid "Group Reporting Company"
+msgstr "'Grup Raporlama Firması'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_123
+msgid "HFC-123"
+msgstr "'HFC-123'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_124
+msgid "HFC-124"
+msgstr "'HFC-124'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_125
+msgid "HFC-125"
+msgstr "'HFC-125'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_134a
+msgid "HFC-134a"
+msgstr "'HFC-134a'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_142b
+msgid "HFC-142b"
+msgstr "'HFC-142b'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_143a
+msgid "HFC-143a"
+msgstr "'HFC-143a'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_152a
+msgid "HFC-152a"
+msgstr "'HFC-152a'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_227ea
+msgid "HFC-227ea"
+msgstr "'HFC-227ea'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_23
+msgid "HFC-23"
+msgstr "'HFC-23'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_236fa
+msgid "HFC-236fa"
+msgstr "'HFC-236fa'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_245fa
+msgid "HFC-245fa"
+msgstr "'HFC-245fa'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_32
+msgid "HFC-32"
+msgstr "'HFC-32'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_365mfc
+msgid "HFC-365mfc"
+msgstr "'HFC-365mfc'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_41
+msgid "HFC-41"
+msgstr "'HFC-41'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfc_4310mee
+msgid "HFC-4310mee"
+msgstr "'HFC-4310mee'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfo_1234yf
+msgid "HFO-1234yf"
+msgstr "'HFO-1234yf'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_hfo_1234ze
+msgid "HFO-1234ze"
+msgstr "'HFO-1234ze'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__has_message
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__has_message
+#: model:ir.model.fields,field_description:esg.field_esg_metric__has_message
+msgid "Has Message"
+msgstr "'Mesaj Var'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__has_target
+msgid "Has Target"
+msgstr "'Hedefi Var'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_5
+msgid "Health and safety incidents"
+msgstr "'Sağlık ve güvenlik olayları'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_action__priority__2
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__priority__2
+msgid "High"
+msgstr "'Yüksek'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_q
+msgid "Human health and social work activities"
+msgstr "'İnsan sağlığı ve sosyal hizmet faaliyetleri'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_gas__category__hfc
+msgid "Hydrofluorocarbons"
+msgstr "'Hidroflorokarbonlar'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_account_account__id
+#: model:ir.model.fields,field_description:esg.field_account_move__id
+#: model:ir.model.fields,field_description:esg.field_account_move_line__id
+#: model:ir.model.fields,field_description:esg.field_account_report__id
+#: model:ir.model.fields,field_description:esg.field_esg_action__id
+#: model:ir.model.fields,field_description:esg.field_esg_action_value_history__id
+#: model:ir.model.fields,field_description:esg.field_esg_activity_type__id
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_report_handler__id
+#: model:ir.model.fields,field_description:esg.field_esg_database__id
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__id
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__id
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__id
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__id
+#: model:ir.model.fields,field_description:esg.field_esg_gas__id
+#: model:ir.model.fields,field_description:esg.field_esg_metric__id
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__id
+#: model:ir.model.fields,field_description:esg.field_esg_metric_to_survey_question__id
+#: model:ir.model.fields,field_description:esg.field_esg_nace__id
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__id
+#: model:ir.model.fields,field_description:esg.field_esg_report__id
+#: model:ir.model.fields,field_description:esg.field_esg_tag__id
+#: model:ir.model.fields,field_description:esg.field_factors_auto_assignment_wizard__id
+#: model:ir.model.fields,field_description:esg.field_knowledge_article__id
+#: model:ir.model.fields,field_description:esg.field_res_company__id
+#: model:ir.model.fields,field_description:esg.field_res_config_settings__id
+#: model:ir.model.fields,field_description:esg.field_res_groups__id
+#: model:ir.model.fields,field_description:esg.field_survey_survey__id
+#: model:ir.model.fields,field_description:esg.field_survey_user_input__id
+#: model:ir.model.fields,field_description:esg.field_survey_user_input_line__id
+msgid "ID"
+msgstr "'ID'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "IRO Assessment"
+msgstr "'IRO Değerlendirmesi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_exception_icon
+msgid "Icon"
+msgstr "'Simge'"
+
+#. module: esg
+#: model:ir.model.fields,help:esg.field_esg_action__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "'İstisnai bir etkinliği belirtmek için kullanılan simge.'"
+
+#. module: esg
+#: model:ir.model.fields,help:esg.field_esg_action__message_needaction
+#: model:ir.model.fields,help:esg.field_esg_emission_factor__message_needaction
+#: model:ir.model.fields,help:esg.field_esg_metric__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "'İşaretliyse, yeni mesajlar dikkatinizi gerektirir.'"
+
+#. module: esg
+#: model:ir.model.fields,help:esg.field_esg_action__message_has_error
+#: model:ir.model.fields,help:esg.field_esg_action__message_has_sms_error
+#: model:ir.model.fields,help:esg.field_esg_emission_factor__message_has_error
+#: model:ir.model.fields,help:esg.field_esg_emission_factor__message_has_sms_error
+#: model:ir.model.fields,help:esg.field_esg_metric__message_has_error
+#: model:ir.model.fields,help:esg.field_esg_metric__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "'İşaretliyse, bazı mesajlarda teslimat hatası vardır.'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric_to_survey_question__metric_score_type__impact
+msgid "Impact"
+msgstr "'Etki'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__materiality_type__impact
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_kanban
+msgid "Impact Material"
+msgstr "'Etki Önemliliği'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_metric.py:0
+#: model:ir.model.fields,field_description:esg.field_esg_metric__impact_severity_score
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_impact_severity_view_form
+msgid "Impact Severity"
+msgstr "'Etki Ciddiyeti'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__display_impact_severity_score
+msgid "Impact Severity Display"
+msgstr "'Etki Ciddiyeti Göstergesi'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Impact severity"
+msgstr "'Etki ciddiyeti'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/import_menu/esg_import_menu.xml:0
+msgid "Import Other Emissions"
+msgstr "'Diğer Emisyonları İçe Aktar'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/report_pdf/download_esg_report.xml:0
+msgid "Include child articles"
+msgstr "'Alt makaleleri dahil et'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/report_pdf/download_esg_report.xml:0
+msgid "Include embedded PDF files"
+msgstr "'Gömülü PDF dosyalarını dahil et'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s3_3
+msgid "Indigenous rights"
+msgstr "'Yerli halk hakları'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__activity_flow_indirect_others
+msgid "Indirect Other Activity Flow"
+msgstr "'Dolaylı Diğer Aktivite Akışı'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_direct_4
+msgid "Industrial Process Emissions"
+msgstr "'Endüstriyel Süreç Emisyonları'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_j
+msgid "Information and communication"
+msgstr "'Bilgi ve iletişim'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_knowledge_article__inherited_esg_report_id
+msgid "Inherited ESG Report"
+msgstr "'Devralınan ESG Raporu'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Internal Assessment"
+msgstr "'İç Değerlendirme'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_metric.py:0
+msgid "Internal and stakeholder severity scores diverge by more than 2 points. Review the assessment with the stakeholders."
+msgstr "'İç ve paydaş ciddiyet puanları 2 puandan fazla ayrışıyor. Değerlendirmeyi paydaşlarla birlikte gözden geçirin.'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_downstream_7
+msgid "Investments"
+msgstr "'Yatırımlar'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_knowledge_article__is_esg_report_template
+msgid "Is ESG Report Template"
+msgstr "'ESG Rapor Şablonu mu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_is_follower
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_is_follower
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_is_follower
+msgid "Is Follower"
+msgstr "'Takipçi mi'"
+
+#. module: esg
+#: model:uom.uom,name:esg.product_uom_j
+msgid "J"
+msgstr "'J'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_account_move
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__move_id
+msgid "Journal Entry"
+msgstr "'Yevmiye Kaydı'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_account_move_line
+msgid "Journal Item"
+msgstr "'Yevmiye Kalemi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__account_move_line_ids
+msgid "Journal Items"
+msgstr "'Yevmiye Kalemleri'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__justification
+msgid "Justification"
+msgstr "'Gerekçe'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_knowledge_article
+#: model:ir.model.fields,field_description:esg.field_esg_report__knowledge_article_id
+msgid "Knowledge Article"
+msgstr "'Bilgi Makalesi'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Last 6 Months"
+msgstr "'Son 6 Ay'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_database__last_update
+msgid "Last Update"
+msgstr "'Son Güncelleme'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_action_value_history__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_activity_type__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_database__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_gas__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_metric__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_metric_to_survey_question__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_nace__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_report__write_uid
+#: model:ir.model.fields,field_description:esg.field_esg_tag__write_uid
+#: model:ir.model.fields,field_description:esg.field_factors_auto_assignment_wizard__write_uid
+msgid "Last Updated by"
+msgstr "'Son Güncelleyen'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_action_value_history__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_activity_type__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_database__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_gas__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_metric__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_metric_to_survey_question__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_nace__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_report__write_date
+#: model:ir.model.fields,field_description:esg.field_esg_tag__write_date
+#: model:ir.model.fields,field_description:esg.field_factors_auto_assignment_wizard__write_date
+msgid "Last Updated on"
+msgstr "'Son Güncelleme'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Last Year"
+msgstr "'Geçen Yıl'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_database__latest_version
+msgid "Latest Version"
+msgstr "'Son Sürüm'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__level
+msgid "Level"
+msgstr "'Seviye'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__likelihood_value
+msgid "Likelihood"
+msgstr "'Olasılık'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__nb_linked_emissions
+msgid "Linked Emissions"
+msgstr "'Bağlı Emisyonlar'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Loading ESG analytics..."
+msgstr "'ESG analitiği yükleniyor...'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_6
+msgid "Lobbying activities"
+msgstr "'Lobicilik faaliyetleri'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s3_4
+msgid "Local employment"
+msgstr "'Yerel istihdam'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_database__image
+msgid "Logo"
+msgstr "'Logo'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_action__priority__0
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__priority__1
+msgid "Low"
+msgstr "'Düşük'"
+
+#. module: esg
+#: model:uom.uom,name:esg.product_uom_mj
+msgid "MJ"
+msgstr "'MJ'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_gas__is_mandatory_gas
+msgid "Mandatory Gas"
+msgstr "'Zorunlu Gaz'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_gas.py:0
+msgid "Mandatory greenhouse gases cannot be deleted: %s"
+msgstr "'Zorunlu sera gazları silinemez: %s'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__is_stakeholder_financial_score_manually_edited
+msgid "Manual Stakeholder Financial Score"
+msgstr "'Manuel Paydaş Finansal Puanı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__is_stakeholder_impact_score_manually_edited
+msgid "Manual Stakeholder Impact Score"
+msgstr "'Manuel Paydaş Etki Puanı'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_c
+msgid "Manufacturing"
+msgstr "'Üretim'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_form
+msgid "Mark Done"
+msgstr "'Yapıldı İşaretle'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s4_6
+msgid "Marketing practices"
+msgstr "'Pazarlama uygulamaları'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__is_user_company_country_included
+msgid "Matches User Company Country"
+msgstr "'Kullanıcı Firma Ülkesiyle Eşleşir'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_search
+msgid "Material"
+msgstr "'Önemli'"
+
+#. module: esg
+#: model:ir.model.fields,help:esg.field_esg_action__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "'Material Symbols simgesi, ör. kontrol listesi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e5_8
+msgid "Material use intensity"
+msgstr "'Malzeme kullanım yoğunluğu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__materiality_type
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_search
+msgid "Materiality"
+msgstr "'Önemlilik'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__materiality_type_color
+msgid "Materiality Color"
+msgstr "'Önemlilik Rengi'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+msgid "Materiality sections can only be updated on CSRD reports."
+msgstr "'Önemlilik bölümleri yalnızca CSRD raporlarında güncellenebilir.'"
+
+#. module: esg
+#: model:esg.activity.type,name:esg.esg_activity_type_materials
+msgid "Materials"
+msgstr "'Malzemeler'"
+
+#. module: esg
+#: model:ir.ui.menu,name:esg.menu_esg_measure
+msgid "Measure"
+msgstr "'Ölç'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__measure_type
+msgid "Measure Type"
+msgstr "'Ölçüm Türü'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Measure illustration"
+msgstr "'Ölçüm görseli'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_action__priority__1
+msgid "Medium"
+msgstr "'Orta'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_has_error
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_has_error
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_has_error
+msgid "Message Delivery error"
+msgstr "'Mesaj Teslim hatası'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_ids
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_ids
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_ids
+msgid "Messages"
+msgstr "'Mesajlar'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_ch4
+#: model:ir.model.fields.selection,name:esg.selection__esg_gas__category__ch4
+msgid "Methane"
+msgstr "'Metan'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__metric_id
+#: model:ir.model.fields,field_description:esg.field_esg_metric__name
+#: model:ir.model.fields,field_description:esg.field_esg_metric_to_survey_question__metric_id
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_search
+msgid "Metric"
+msgstr "'Metrik'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Metric name"
+msgstr "'Metrik adı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__metric_ids
+#: model:ir.ui.menu,name:esg.menu_esg_metric
+msgid "Metrics"
+msgstr "'Metrikler'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_b
+msgid "Mining and quarrying"
+msgstr "'Madencilik ve taş ocakçılığı'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__gap_analysis__missing
+msgid "Missing"
+msgstr "'Eksik'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_search
+msgid "Missing Data"
+msgstr "'Eksik Veri'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_direct_1
+msgid "Mobile Combustion"
+msgstr "'Mobil Yanma'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_action__measure_type__monetary
+#: model:ir.model.fields.selection,name:esg.selection__esg_carbon_emission_report__compute_method__monetary
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_factor__compute_method__monetary
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_search
+msgid "Monetary"
+msgstr "'Parasal'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__esg_emission_multiplicator
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__esg_emission_multiplicator
+msgid "Multiplicator"
+msgstr "'Çarpan'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "'Aktivite Son Tarihim'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_report__nace_id
+msgid "NACE Code"
+msgstr "'NACE Kodu'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_nace
+msgid "NACE Economic Activity"
+msgstr "'NACE Ekonomik Faaliyeti'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "NACE:"
+msgstr "'NACE:'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__name
+msgid "Name"
+msgstr "'Adı'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__type__negative_impact
+msgid "Negative Impact"
+msgstr "'Olumsuz Etki'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_neutral
+msgid "Neutral"
+msgstr "'Nötr'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "New"
+msgstr "'Yeni'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.js:0
+msgid "New ESG Action"
+msgstr "'Yeni ESG Eylemi'"
+
+#. module: esg
+#. odoo-javascript
+#. odoo-python
+#: code:addons/esg/models/esg_carbon_emission_report.py:0
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.js:0
+msgid "New Other Emission"
+msgstr "'Yeni Diğer Emisyon'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "'Sonraki Aktivite Takvim Etkinliği'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "'Sonraki Aktivite Son Tarihi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_summary
+msgid "Next Activity Summary"
+msgstr "'Sonraki Aktivite Özeti'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_type_id
+msgid "Next Activity Type"
+msgstr "'Sonraki Aktivite Türü'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_nf3
+#: model:ir.model.fields.selection,name:esg.selection__esg_gas__category__nf3
+msgid "Nitrogen Trifluoride"
+msgstr "'Azot Triflorür'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_n2o
+#: model:ir.model.fields.selection,name:esg.selection__esg_gas__category__n2o
+msgid "Nitrous Oxide"
+msgstr "'Azot Protoksit'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_n2o_other
+msgid "Nitrous Oxide (other sources)"
+msgstr "'Azot Protoksit (diğer kaynaklar)'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+#: model:res.groups.privilege,placeholder:esg.res_groups_privilege_esg
+msgid "No"
+msgstr "'Hayır'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_search
+msgid "No Target"
+msgstr "'Hedef Yok'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "No Target Set"
+msgstr "'Hedef Belirlenmedi'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+msgid "No customer invoices in the reporting period."
+msgstr "'Raporlama döneminde müşteri faturası yok.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "No stakeholder survey template is configured."
+msgstr "'Paydaş anketi şablonu yapılandırılmamış.'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__materiality_type__non_material
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_kanban
+msgid "Non-Material"
+msgstr "'Önemsiz'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__priority__0
+msgid "None"
+msgstr "'Hiçbiri'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_search
+msgid "Not Reached"
+msgstr "'Ulaşılmadı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__note
+#: model:ir.model.fields,field_description:esg.field_esg_metric__notes
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__note
+msgid "Notes"
+msgstr "'Notlar'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_needaction_counter
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_needaction_counter
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_needaction_counter
+msgid "Number of Actions"
+msgstr "'Eylem Sayısı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_has_error_counter
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_has_error_counter
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_has_error_counter
+msgid "Number of errors"
+msgstr "'Hata Sayısı'"
+
+#. module: esg
+#: model:ir.model.fields,help:esg.field_esg_action__message_needaction_counter
+#: model:ir.model.fields,help:esg.field_esg_emission_factor__message_needaction_counter
+#: model:ir.model.fields,help:esg.field_esg_metric__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "'Aksiyon Gerektiren Mesaj Sayısı'"
+
+#. module: esg
+#: model:ir.model.fields,help:esg.field_esg_action__message_has_error_counter
+#: model:ir.model.fields,help:esg.field_esg_emission_factor__message_has_error_counter
+#: model:ir.model.fields,help:esg.field_esg_metric__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "'Teslimat Hatası Olan Mesaj Sayısı'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+msgid "Offset"
+msgstr "'Dengeleme'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_offset_emission
+#: model:ir.ui.menu,name:esg.menu_esg_offset_emission
+msgid "Offset Emissions"
+msgstr "'Dengelenen Emisyonlar'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/controllers/report.py:0
+msgid "Only ESG Administrators can export ESG reports."
+msgstr "'ESG raporlarını yalnızca ESG Yöneticileri dışa aktarabilir.'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_form
+msgid "Open Knowledge Document"
+msgstr "'Bilgi Belgesini Aç'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Open the survey"
+msgstr "'Anketi aç'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__type__opportunity
+msgid "Opportunity"
+msgstr "'Fırsat'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_gas__category__other
+msgid "Other"
+msgstr "'Diğer'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_esg_other_emission
+msgid "Other Carbon Emission"
+msgstr "'Diğer Karbon Emisyonu'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_carbon_emission_report.py:0
+#: model_terms:ir.ui.view,arch_db:esg.other_emission_form_view
+msgid "Other Emission"
+msgstr "'Diğer Emisyon'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_other_emission
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__esg_other_emission_ids
+#: model_terms:ir.ui.view,arch_db:esg.other_emission_view_list
+msgid "Other Emissions"
+msgstr "'Diğer Emisyonlar'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_s
+msgid "Other service activities"
+msgstr "'Diğer hizmet faaliyetleri'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "Page <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr "'Sayfa <span class=\"page\"/> / <span class=\"topage\"/>'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__parent_path
+msgid "Parent Path"
+msgstr "'Üst Yol'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__parent_id
+msgid "Parent Source"
+msgstr "'Üst Kaynak'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__partner_id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__partner_id
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+msgid "Partner"
+msgstr "'Cari'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_pfc_3_1_10
+msgid "Perfluorobutane"
+msgstr "'Perflorobütan'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_gas__category__pfc
+msgid "Perfluorocarbons"
+msgstr "'Perflorokarbonlar'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_pfc_116
+msgid "Perfluoroethane"
+msgstr "'Perfloroetan'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_pfc_6_1_14
+msgid "Perfluoroheptane"
+msgstr "'Perfloroheptan'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_pfc_5_1_12
+msgid "Perfluorohexane"
+msgstr "'Perfloroheksan'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_pfc_14
+msgid "Perfluoromethane"
+msgstr "'Perflorometan'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_pfc_4_1_12
+msgid "Perfluoropentane"
+msgstr "'Perfloropentan'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_pfc_218
+msgid "Perfluoropropane"
+msgstr "'Perfloropropan'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_action__measure_type__physically
+#: model:ir.model.fields.selection,name:esg.selection__esg_carbon_emission_report__compute_method__physically
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_factor__compute_method__physically
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_search
+msgid "Physical"
+msgstr "'Fiziksel'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Please review the sustainability metrics."
+msgstr "'Lütfen sürdürülebilirlik metriklerini inceleyin.'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_7
+msgid "Political contributions"
+msgstr "'Siyasi katkılar'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e2_1
+msgid "Pollution of air"
+msgstr "'Hava kirliliği'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e2_3
+msgid "Pollution of soil"
+msgstr "'Toprak kirliliği'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e2_2
+msgid "Pollution of water"
+msgstr "'Su kirliliği'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__type__positive_impact
+msgid "Positive Impact"
+msgstr "'Olumlu Etki'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__status__potential
+msgid "Potential"
+msgstr "'Potansiyel'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "Prepared by"
+msgstr "'Hazırlayan'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_form
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_kanban
+msgid "Print"
+msgstr "'Yazdır'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__priority
+#: model:ir.model.fields,field_description:esg.field_esg_metric__priority
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_search
+msgid "Priority"
+msgstr "'Öncelik'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_downstream_2
+msgid "Processing of Sold Products"
+msgstr "'Satılan Ürünlerin İşlenmesi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__product_id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__product_id
+msgid "Product"
+msgstr "'Ürün'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_assignation_line__product_category_id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__product_category_id
+msgid "Product Category"
+msgstr "'Ürün Kategorisi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e5_6
+msgid "Product durability"
+msgstr "'Ürün dayanıklılığı'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s4_2
+msgid "Product quality"
+msgstr "'Ürün kalitesi'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_m
+msgid "Professional, scientific and technical activities"
+msgstr "'Mesleki, bilimsel ve teknik faaliyetler'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e4_4
+msgid "Protected species impact"
+msgstr "'Korunan türler üzerindeki etki'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_o
+msgid "Public administration and defence; compulsory social security"
+msgstr "'Kamu yönetimi ve savunma; zorunlu sosyal güvenlik'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_indirect_1
+msgid "Purchased Electricity"
+msgstr "'Satın Alınan Elektrik'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_upstream_1
+msgid "Purchased Goods and Services"
+msgstr "'Satın Alınan Mal ve Hizmetler'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_indirect_2
+msgid "Purchased Steam, Heat and Cooling"
+msgstr "'Satın Alınan Buhar, Isı ve Soğutma'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__quantity
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor_line__quantity
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__quantity
+msgid "Quantity"
+msgstr "'Miktar'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric_to_survey_question__question_id
+msgid "Question"
+msgstr "'Soru'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__rating_ids
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__rating_ids
+#: model:ir.model.fields,field_description:esg.field_esg_metric__rating_ids
+msgid "Ratings"
+msgstr "'Değerlendirmeler'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+#: model:ir.model.fields,field_description:esg.field_esg_action__is_reached
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_search
+msgid "Reached"
+msgstr "'Ulaşıldı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__reached_action_count
+msgid "Reached Actions"
+msgstr "'Ulaşılan Eylemler'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_l
+msgid "Real estate activities"
+msgstr "'Gayrimenkul faaliyetleri'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e5_7
+msgid "Recycled content"
+msgstr "'Geri dönüştürülmüş içerik'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__region
+msgid "Region"
+msgstr "'Bölge'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__action_ids
+msgid "Related Actions"
+msgstr "'İlgili Eylemler'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__remediability_value
+msgid "Remediability"
+msgstr "'Giderilebilirlik'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_16
+msgid "Remediation actions"
+msgstr "'İyileştirme eylemleri'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_factors_auto_assignment_wizard__replace_previous_factors
+msgid "Replace Previous Factors"
+msgstr "'Önceki Faktörleri Değiştir'"
+
+#. module: esg
+#: model:ir.ui.menu,name:esg.menu_esg_report
+msgid "Report"
+msgstr "'Rapor'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/fields/esg_fields.js:0
+#: model:ir.model.fields,field_description:esg.field_esg_report__report_type
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_search
+msgid "Report Type"
+msgstr "'Rapor Türü'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_form
+msgid "Report title"
+msgstr "'Rapor başlığı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__date_end
+msgid "Reporting Period End"
+msgstr "'Raporlama Dönemi Sonu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__date_start
+msgid "Reporting Period Start"
+msgstr "'Raporlama Dönemi Başı'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e5_1
+msgid "Resource inflows"
+msgstr "'Kaynak girişleri'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e5_2
+msgid "Resource outflows"
+msgstr "'Kaynak çıkışları'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__responsible_user_id
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_search
+msgid "Responsible"
+msgstr "'Sorumlu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__activity_user_id
+msgid "Responsible User"
+msgstr "'Sorumlu Kullanıcı'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s4_7
+msgid "Responsible labelling"
+msgstr "'Sorumlu etiketleme'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_report__responsible_user_ids
+msgid "Responsibles"
+msgstr "'Sorumlular'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "Responsibles:"
+msgstr "'Sorumlular:'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__type__risk
+msgid "Risk"
+msgstr "'Risk'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_13
+msgid "Risk management framework"
+msgstr "'Risk yönetimi çerçevesi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__message_has_sms_error
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__message_has_sms_error
+#: model:ir.model.fields,field_description:esg.field_esg_metric__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "'SMS Teslim hatası'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_financial_severity_view_form
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_impact_severity_view_form
+msgid "Save"
+msgstr "'Kaydet'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__scale_value
+msgid "Scale"
+msgstr "'Ölçek'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__scope
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__scope
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__scope
+#: model:ir.model.fields,field_description:esg.field_esg_metric__scope_value
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_search
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_source_view_search
+msgid "Scope"
+msgstr "'Kapsam'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_source_view_search
+msgid "Scope 1"
+msgstr "'Kapsam 1'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_carbon_emission_report__scope__direct
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__scope__direct
+msgid "Scope 1: Direct"
+msgstr "'Kapsam 1: Doğrudan'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_source_view_search
+msgid "Scope 2"
+msgstr "'Kapsam 2'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_carbon_emission_report__scope__indirect
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__scope__indirect
+msgid "Scope 2: Indirect"
+msgstr "'Kapsam 2: Dolaylı'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_source_view_search
+msgid "Scope 3"
+msgstr "'Kapsam 3'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_carbon_emission_report__scope__indirect_others
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__scope__indirect_others
+msgid "Scope 3: Others Indirect"
+msgstr "'Kapsam 3: Diğer Dolaylı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__score_gap_warning_message
+msgid "Score Gap Warning"
+msgstr "'Puan Farkı Uyarısı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric_to_survey_question__metric_score_type
+msgid "Score Type"
+msgstr "'Puan Türü'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_search
+msgid "Search Actions"
+msgstr "'Eylem Ara'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+msgid "Search Carbon Emissions"
+msgstr "'Karbon Emisyonu Ara'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_search
+msgid "Search ESG Reports"
+msgstr "'ESG Raporu Ara'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_search
+msgid "Search Emission Factors"
+msgstr "'Emisyon Faktörü Ara'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_source_view_search
+msgid "Search Emission Sources"
+msgstr "'Emisyon Kaynağı Ara'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_search
+msgid "Search Metrics"
+msgstr "'Metrik Ara'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_esrs__section
+#: model:ir.model.fields,field_description:esg.field_esg_metric__esrs_section
+msgid "Section"
+msgstr "'Bölüm'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Select at least one metric to review."
+msgstr "'İncelemek için en az bir metrik seçin.'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_ask_feedback_form_view
+msgid "Select stakeholders to survey..."
+msgstr "'Anket için paydaş seçin...'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_ask_feedback_form_view
+msgid "Send"
+msgstr "'Gönder'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__sequence
+#: model:ir.model.fields,field_description:esg.field_esg_emission_source__sequence
+#: model:ir.model.fields,field_description:esg.field_esg_gas__sequence
+msgid "Sequence"
+msgstr "'Sıra'"
+
+#. module: esg
+#: model:esg.activity.type,name:esg.esg_activity_type_services
+msgid "Services"
+msgstr "'Hizmetler'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Set targets, track actions, and publish disclosures."
+msgstr "'Hedefler belirleyin, eylemleri izleyin ve açıklamaları yayınlayın.'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_form
+msgid "Set to Draft"
+msgstr "'Taslağa Ayarla'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_settings
+#: model:ir.ui.menu,name:esg.menu_esg_settings
+msgid "Settings"
+msgstr "'Ayarlar'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/fields/esg_fields.js:0
+msgid "Severity Score"
+msgstr "'Ciddiyet Puanı'"
+
+#. module: esg
+#: model_terms:survey.survey,description:esg.esg_metric_survey_template
+msgid "Share your assessment of the selected sustainability topics on a one-to-five scale. Your answers help the reporting team calibrate its double materiality assessment."
+msgstr "'Seçilen sürdürülebilirlik konularına ilişkin değerlendirmenizi birden beşe kadar bir ölçekte paylaşın. Yanıtlarınız raporlama ekibinin çift önemlilik değerlendirmesini kalibre etmesine yardımcı olur.'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_account_bank_statement_line__esg_show_emissions_button
+#: model:ir.model.fields,field_description:esg.field_account_move__esg_show_emissions_button
+msgid "Show Carbon Emissions"
+msgstr "'Karbon Emisyonlarını Göster'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__has_significant_financial_score_gap
+msgid "Significant Financial Score Gap"
+msgstr "'Önemli Finansal Puan Farkı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__has_significant_impact_score_gap
+msgid "Significant Impact Score Gap"
+msgstr "'Önemli Etki Puanı Farkı'"
+
+#. module: esg
+#: model:esg.tag,name:esg.esg_tag_social
+#: model:ir.model.fields.selection,name:esg.selection__esg_esrs__category__2_social
+#: model:knowledge.article,template_name:esg.esg_csrd_section_social
+msgid "Social"
+msgstr "'Sosyal'"
+
+#. module: esg
+#: model:knowledge.article,template_name:esg.esg_vsme_section_social
+msgid "Social Performance"
+msgstr "'Sosyal Performans'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+#: model_terms:ir.ui.view,arch_db:esg.esg_emission_factor_view_search
+msgid "Source"
+msgstr "'Kaynak'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_database__url
+msgid "Source URL"
+msgstr "'Kaynak URL'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Stakeholder Assessment"
+msgstr "'Paydaş Değerlendirmesi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__stakeholder_financial_severity_score
+msgid "Stakeholder Financial Severity"
+msgstr "'Paydaş Finansal Ciddiyeti'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__stakeholder_impact_severity_score
+msgid "Stakeholder Impact Severity"
+msgstr "'Paydaş Etki Ciddiyeti'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_metric.py:0
+#: model:ir.actions.act_window,name:esg.action_esg_metric_ask_feedback
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_ask_feedback_form_view
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Stakeholder Review"
+msgstr "'Paydaş İncelemesi'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_metric.py:0
+msgid "Stakeholder Survey Answers"
+msgstr "'Paydaş Anket Yanıtları'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__survey_ids
+msgid "Stakeholder Surveys"
+msgstr "'Paydaş Anketleri'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_15
+msgid "Stakeholder engagement"
+msgstr "'Paydaş katılımı'"
+
+#. module: esg
+#: model:mail.template,subject:esg.esg_metric_survey_mail_template
+msgid "Stakeholder review for our sustainability metrics"
+msgstr "'Sürdürülebilirlik metriklerimiz için paydaş incelemesi'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Stakeholder review requested"
+msgstr "'Paydaş incelemesi istendi'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_metric.py:0
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Stakeholder reviews require both ESG Administrator and Survey User access."
+msgstr "'Paydaş incelemeleri hem ESG Yöneticisi hem de Anket Kullanıcısı erişimi gerektirir.'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__partner_ids
+msgid "Stakeholders"
+msgstr "'Paydaşlar'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__date
+#: model:ir.model.fields,field_description:esg.field_esg_report__start_date
+#: model:ir.model.fields,field_description:esg.field_factors_auto_assignment_wizard__start_date
+msgid "Start Date"
+msgstr "'Başlangıç Tarihi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__state_ids
+msgid "States"
+msgstr "'İl/Eyalet'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_direct_2
+msgid "Stationary Combustion"
+msgstr "'Sabit Yanma'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__status
+#: model:ir.model.fields,field_description:esg.field_esg_report__status
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_search
+msgid "Status"
+msgstr "'Durum'"
+
+#. module: esg
+#: model:ir.model.fields,help:esg.field_esg_action__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "'Aktiviteleri temel alan durum\\nGecikmiş: Son tarih geçmiş\\nBugün: Aktivite tarihi bugün\\nPlanlanmış: Gelecek aktiviteler.'"
+
+#. module: esg
+#: model:knowledge.article,template_description:esg.esg_vsme_report_template
+msgid "Structured voluntary sustainability disclosure with original placeholders for company, financial, and emissions data."
+msgstr "'Firma, finansal ve emisyon verileri için özgün yer tutucularla yapılandırılmış gönüllü sürdürülebilirlik açıklaması.'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e2_4
+msgid "Substances of concern"
+msgstr "'Endişe verici maddeler'"
+
+#. module: esg
+#: model:esg.gas,name:esg.esg_gas_sf6
+#: model:ir.model.fields.selection,name:esg.selection__esg_gas__category__sf6
+msgid "Sulphur Hexafluoride"
+msgstr "'Kükürt Heksaflorür'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_database__kanban_text
+msgid "Summary"
+msgstr "'Özet'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s2_3
+msgid "Supplier audit coverage"
+msgstr "'Tedarikçi denetim kapsamı'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s2_2
+msgid "Supplier code of conduct"
+msgstr "'Tedarikçi davranış kuralları'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_5
+msgid "Supplier payment practices"
+msgstr "'Tedarikçi ödeme uygulamaları'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_survey_survey
+msgid "Survey"
+msgstr "'Anket'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__survey_answer_count
+#: model_terms:ir.ui.view,arch_db:esg.esg_metric_view_form
+msgid "Survey Answers"
+msgstr "'Anket Yanıtları'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__metric_to_survey_question_ids
+msgid "Survey Question Links"
+msgstr "'Anket Sorusu Bağlantıları'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric_ask_feedback__survey_template_id
+msgid "Survey Template"
+msgstr "'Anket Şablonu'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_survey_user_input
+msgid "Survey User Input"
+msgstr "'Anket Kullanıcı Girişi'"
+
+#. module: esg
+#: model:ir.model,name:esg.model_survey_user_input_line
+msgid "Survey User Input Line"
+msgstr "'Anket Kullanıcı Giriş Satırı'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_pdf_template
+msgid "Table of Contents"
+msgstr "'İçindekiler'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_tag__name
+msgid "Tag"
+msgstr "'Etiket'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__tag_ids
+#: model:ir.model.fields,field_description:esg.field_esg_metric__tag_ids
+msgid "Tags"
+msgstr "'Etiketler'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__target_end_date
+msgid "Target End Date"
+msgstr "'Hedef Bitiş Tarihi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__target_start_date
+msgid "Target Start Date"
+msgstr "'Hedef Başlangıç Tarihi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__target_value
+msgid "Target Value"
+msgstr "'Hedef Değer'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_8
+msgid "Tax transparency"
+msgstr "'Vergi şeffaflığı'"
+
+#. module: esg
+#: model:ir.model.constraint,message:esg.constraint_esg_tag_name_unique
+msgid "The ESG tag name must be unique."
+msgstr "'ESG etiket adı benzersiz olmalıdır.'"
+
+#. module: esg
+#: model:ir.model.constraint,message:esg.constraint_esg_esrs_code_unique
+msgid "The ESRS code must be unique."
+msgstr "'ESRS kodu benzersiz olmalıdır.'"
+
+#. module: esg
+#: model:ir.model.constraint,message:esg.constraint_esg_nace_code_unique
+msgid "The NACE code must be unique."
+msgstr "'NACE kodu benzersiz olmalıdır.'"
+
+#. module: esg
+#: model:ir.model.constraint,message:esg.constraint_esg_activity_type_name_unique
+msgid "The activity type name must be unique."
+msgstr "'Aktivite türü adı benzersiz olmalıdır.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+msgid "The base year must be a four-digit year between 1000 and 9999."
+msgstr "'Baz yıl, 1000 ile 9999 arasında dört haneli bir yıl olmalıdır.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_database.py:0
+msgid "The built-in emission factor databases cannot be deleted."
+msgstr "'Yerleşik emisyon faktörü veritabanları silinemez.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_gas.py:0
+#: model:ir.model.constraint,message:esg.constraint_esg_gas_gwp_non_zero
+msgid "The global warming potential must be different from zero."
+msgstr "'Küresel ısınma potansiyeli sıfırdan farklı olmalıdır.'"
+
+#. module: esg
+#: model:ir.model.constraint,message:esg.constraint_esg_gas_code_unique
+msgid "The greenhouse gas code must be unique."
+msgstr "'Sera gazı kodu benzersiz olmalıdır.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/controllers/report.py:0
+msgid "The requested Knowledge article was not found."
+msgstr "'İstenen Bilgi makalesi bulunamadı.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/account_account.py:0
+msgid "This account type is not eligible for carbon accounting. Saving the account will remove its assignation rules and unlink the emission factor from its journal items."
+msgstr "'Bu hesap türü karbon muhasebesi için uygun değildir. Hesabı kaydetmek atama kurallarını kaldıracak ve emisyon faktörünün yevmiye kalemleriyle bağlantısını çözecektir.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/controllers/report.py:0
+#: code:addons/esg/models/knowledge_article.py:0
+msgid "This article is not linked to an ESG disclosure report."
+msgstr "'Bu makale bir ESG açıklama raporuna bağlı değil.'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_report__title
+msgid "Title"
+msgstr "'Başlık'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.xml:0
+msgid "Total"
+msgstr "'Toplam'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_carbon_report_handler.py:0
+msgid "Total (t CO2e)"
+msgstr "'Toplam (t CO2e)'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_carbon_report_handler.py:0
+msgid "Total Carbon Footprint"
+msgstr "'Toplam Karbon Ayak İzi'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_list
+msgid "Total emissions"
+msgstr "'Toplam emisyonlar'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_7
+msgid "Total greenhouse gas emissions"
+msgstr "'Toplam sera gazı emisyonları'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_list
+msgid "Total quantity"
+msgstr "'Toplam miktar'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_7
+msgid "Training hours"
+msgstr "'Eğitim saatleri'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e1_1
+msgid "Transition plan for climate change mitigation"
+msgstr "'İklim değişikliğini azaltma geçiş planı'"
+
+#. module: esg
+#: model:esg.activity.type,name:esg.esg_activity_type_transport
+msgid "Transport"
+msgstr "'Ulaşım'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_h
+msgid "Transportation and storage"
+msgstr "'Ulaştırma ve depolama'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_metric__type
+msgid "Type"
+msgstr "'Tür'"
+
+#. module: esg
+#: model:ir.model.fields,help:esg.field_esg_action__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "'Kayıttaki istisna aktivitesinin türü.'"
+
+#. module: esg
+#. odoo-javascript
+#: code:addons/esg/static/src/components/dashboard/esg_dashboard.js:0
+msgid "Unable to load the ESG dashboard."
+msgstr "'ESG panosu yüklenemedi.'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_search
+msgid "Unassigned"
+msgstr "'Atanmamış'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__esg_uncertainty_value
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__esg_uncertainty_value
+msgid "Uncertainty"
+msgstr "'Belirsizlik'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_account_move_line__esg_uncertainty_value
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__esg_uncertainty_value
+msgid "Uncertainty %"
+msgstr "'Belirsizlik %'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_account_move_line__esg_uncertainty_absolute_value
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__esg_uncertainty_absolute_value
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__esg_uncertainty_absolute_value
+msgid "Uncertainty (kgCO2e)"
+msgstr "'Belirsizlik (kgCO2e)'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__unit_name
+msgid "Unit"
+msgstr "'Birim'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__uom_id
+#: model:ir.model.fields,field_description:esg.field_esg_carbon_emission_report__uom_id
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__uom_id
+#: model:ir.model.fields,field_description:esg.field_esg_other_emission__uom_id
+msgid "Unit of Measure"
+msgstr "'Ölçü Birimi'"
+
+#. module: esg
+#: model:res.groups,comment:esg.group_esg_csrd_reporting
+msgid "Unlock CSRD metrics, reports, and Double Materiality disclosure tools."
+msgstr "'CSRD metriklerini, raporlarını ve Çift Önemlilik açıklama araçlarını açın.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+msgid "Unspecified"
+msgstr "'Belirtilmemiş'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_form
+msgid "Update Materiality"
+msgstr "'Önemliliği Güncelle'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__activity_flow__upstream
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__activity_flow_direct_indirect__upstream
+#: model:ir.model.fields.selection,name:esg.selection__esg_emission_source__activity_flow_indirect_others__upstream
+msgid "Upstream"
+msgstr "'Yukarı Yönlü'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_upstream_8
+msgid "Upstream Leased Assets"
+msgstr "'Yukarı Yönlü Kiralanan Varlıklar'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_upstream_4
+msgid "Upstream Transportation and Distribution"
+msgstr "'Yukarı Yönlü Taşıma ve Dağıtım'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_downstream_3
+msgid "Use of Sold Products"
+msgstr "'Satılan Ürünlerin Kullanımı'"
+
+#. module: esg
+#: model:res.groups,name:esg.esg_group_user
+msgid "User"
+msgstr "'Kullanıcı'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_report_view_search
+msgid "VSME"
+msgstr "'VSME'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+#: model:ir.model.fields.selection,name:esg.selection__esg_report__report_type__vsme_basic
+msgid "VSME Basic"
+msgstr "'VSME Temel'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+#: model:ir.model.fields.selection,name:esg.selection__esg_report__report_type__vsme_advanced
+msgid "VSME Comprehensive"
+msgstr "'VSME Kapsamlı'"
+
+#. module: esg
+#: model:knowledge.article,template_name:esg.esg_vsme_report_template
+msgid "VSME Disclosure Report"
+msgstr "'VSME Açıklama Raporu'"
+
+#. module: esg
+#: model:ir.actions.act_window,name:esg.action_esg_report_vsme
+#: model:ir.ui.menu,name:esg.menu_esg_report_vsme
+msgid "VSME Report"
+msgstr "'VSME Raporu'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__valid_from
+msgid "Valid From"
+msgstr "'Geçerlilik Başlangıcı'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_emission_factor__valid_to
+msgid "Valid To"
+msgstr "'Geçerlilik Bitişi'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action_value_history__value
+msgid "Value"
+msgstr "'Değer'"
+
+#. module: esg
+#: model:ir.model.fields,field_description:esg.field_esg_action__value_history_ids
+#: model_terms:ir.ui.view,arch_db:esg.esg_action_view_form
+msgid "Value History"
+msgstr "'Değer Geçmişi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s2_4
+msgid "Value chain grievance cases"
+msgstr "'Değer zinciri şikâyet vakaları'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s2_1
+msgid "Value chain worker risks"
+msgstr "'Değer zinciri çalışanı riskleri'"
+
+#. module: esg
+#: model:ir.model.fields.selection,name:esg.selection__esg_action__priority__3
+#: model:ir.model.fields.selection,name:esg.selection__esg_metric__priority__3
+msgid "Very High"
+msgstr "'Çok Yüksek'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Very high"
+msgstr "'Çok yüksek'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/wizard/esg_metric_ask_feedback.py:0
+msgid "Very low"
+msgstr "'Çok düşük'"
+
+#. module: esg
+#: model:esg.emission.source,name:esg.esg_emission_source_upstream_5
+msgid "Waste Generated in Operations"
+msgstr "'Operasyonlarda Oluşan Atık'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e5_3
+msgid "Waste generation"
+msgstr "'Atık oluşumu'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e5_4
+msgid "Waste treatment"
+msgstr "'Atık işleme'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e3_1
+msgid "Water consumption"
+msgstr "'Su tüketimi'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e3_3
+msgid "Water discharges"
+msgstr "'Su deşarjları'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_e
+msgid "Water supply; sewerage, waste management and remediation activities"
+msgstr "'Su temini; kanalizasyon, atık yönetimi ve iyileştirme faaliyetleri'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e3_4
+msgid "Water use in water-stressed areas"
+msgstr "'Su sıkıntısı çeken bölgelerde su kullanımı'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_e3_2
+msgid "Water withdrawals"
+msgstr "'Su çekimleri'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_g1_3
+msgid "Whistleblower channels"
+msgstr "'İhbarcı kanalları'"
+
+#. module: esg
+#: model:esg.nace,name:esg.esg_nace_g
+msgid "Wholesale and retail trade; repair of motor vehicles and motorcycles"
+msgstr "'Toptan ve perakende ticaret; motorlu kara taşıtları ve motosikletlerin onarımı'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_6
+msgid "Work-life balance"
+msgstr "'İş-yaşam dengesi'"
+
+#. module: esg
+#: model:knowledge.article,template_name:esg.esg_vsme_annex_workforce
+msgid "Workforce Annex"
+msgstr "'İşgücü Eki'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_10
+msgid "Workforce diversity"
+msgstr "'İşgücü çeşitliliği'"
+
+#. module: esg
+#: model:esg.esrs,name:esg.esg_esrs_s1_1
+msgid "Workforce headcount"
+msgstr "'İşgücü mevcudu'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_report.py:0
+msgid "Yes"
+msgstr "'Evet'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/controllers/dashboard.py:0
+msgid "You do not have access to ESG emissions."
+msgstr "'ESG emisyonlarına erişiminiz yok.'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_emission_factor.py:0
+msgid "currency"
+msgstr "'para birimi'"
+
+#. module: esg
+#: model:uom.uom,name:esg.product_uom_kj
+msgid "kJ"
+msgstr "'kJ'"
+
+#. module: esg
+#: model_terms:ir.ui.view,arch_db:esg.esg_carbon_emission_report_view_kanban
+#: model_terms:ir.ui.view,arch_db:esg.view_move_form_esg
+msgid "kgCO2e"
+msgstr "'kgCO2e'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_database.py:0
+msgid "offline catalog"
+msgstr "'çevrimdışı katalog'"
+
+#. module: esg
+#: model:uom.uom,name:esg.product_uom_toe
+msgid "toe"
+msgstr "'toe'"
+
+#. module: esg
+#. odoo-python
+#: code:addons/esg/models/esg_emission_factor.py:0
+msgid "unit"
+msgstr "'birim'"
