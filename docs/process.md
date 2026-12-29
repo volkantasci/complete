@@ -89,7 +89,7 @@ Where the Odoo Community Association (OCA) already maintains an AGPL-3.0 or LGPL
 
 Localisation and statutory modules (such as Türkiye financial statements, legal books, year-end closing, TCMB exchange rates, period-end revaluation, cheques/notes, e-declarations, and e-invoice/e-ledger) are designed and implemented directly from public statutes, tax communiqués, central-bank feeds, and official XML/XSD schemas — never from Enterprise source.
 
-- Each module ships a public design page documenting its statutory basis, design choices, and any open questions awaiting certified accountant review (for example under `docs/modules/l10n_tr/`).
+- Each module ships a public design page documenting its statutory basis, design choices, and any open questions for a certified accountant (for example under `docs/modules/l10n_tr/`). **Owner decision (2026-12-26): no separate SMMM (certified accountant) sign-off is required**; the statutory items are verified internally against the cited public regulations and the automated suite (see the [SMMM checklist](modules/l10n_tr/smmm_review_checklist.md)), and open accountant questions stay recorded as accepted as documented until an external SMMM is engaged. GİB live portal acceptance remains deferred until the owner supplies a test account; the prerequisites are listed in the [SMMM checklist](modules/l10n_tr/smmm_review_checklist.md) under "GİB live-acceptance prerequisites".
 - Implementers remain isolated from Enterprise material, and each module carries a `provenance/<module>.yaml` record with `track: regulatory`, its `design_doc`, `public_sources`, `implementer_sessions`, overlap check results (same ≤ 5 % ratio and < 5 consecutive-line thresholds), dates, and approvals.
 
 ## Provenance records

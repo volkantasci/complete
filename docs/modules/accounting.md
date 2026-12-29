@@ -38,9 +38,15 @@ Accounting, and the same paths start there.
 - **account_statement_import_file**: imports bank statement files through a wizard. Invoicing >
   Accounting > Import a Statement File, or the import button of a bank journal on the dashboard.
 - **account_statement_import_camt**: adds CAMT.053 and CAMT.054 files (also zipped) to that wizard.
-- **account_statement_import_sheet_file**: imports TXT, CSV and XLSX statements through a column
-  mapping. Mappings under Invoicing > Configuration > Accounting > Statement Sheet Mappings; a
-  default mapping per journal in the journal's advanced settings.
+- **account_statement_import_sheet_file**: imports bank statements in text/CSV format (TXT/CSV,
+  plain text) through a column mapping. Mappings under Invoicing > Configuration > Accounting >
+  Statement Sheet Mappings; a default mapping per journal in the journal's advanced settings.
+  Its parser detects the uploaded file by MIME type and supports only CSV/text input
+  (`application/csv`, `text/csv`, `text/plain`) — see
+  `oca/account_statement_import_sheet_file/wizard/account_statement_import_sheet_parser.py`;
+  XLS/XLSX imports come from additional OCA modules that are not included in this repository
+  (the module's upstream README also says "Other formats like XLS, XLSX will be added by
+  additional modules").
 - **currency_rate_update**: updates exchange rates every day from rate providers (the European
   Central Bank is built in), or on demand from the currencies' Action menu. Invoicing >
   Configuration > Accounting > Currency Rates Providers.
