@@ -368,6 +368,31 @@ class SaleOrder(models.Model):
             nxt = nxt.replace(day=1)
         return nxt
 
+    def _get_future_next_invoice_date(self):
+        """Return the next future invoice date shown by the portal Extend Until display.
+
+        The future date is the current next invoice date plus one billing period, minus one
+        day. A plan that aligns invoices to the period start moves the future period to the
+        first day of its month (month unit) or year (year unit) before subtracting the day.
+        The result never passes the subscription end date. The stored next invoice date is
+        not modified.
+        """
+        self.ensure_one()
+        if not self.next_invoice_date:
+            return False
+        step = self.plan_id._billing_relativedelta() if self.plan_id else relativedelta(months=1)
+        future_start = self.next_invoice_date + step
+        if self.plan_id and self.plan_id.billing_first_day:
+            unit = self.plan_id.billing_period_unit
+            if unit == "month":
+                future_start = future_start.replace(day=1)
+            elif unit == "year":
+                future_start = future_start.replace(month=1, day=1)
+        future_date = future_start - timedelta(days=1)
+        if self.end_date and self.end_date < future_start:
+            return self.end_date
+        return future_date
+
     def action_confirm(self):
         result = super().action_confirm()
         now_day = fields.Date.context_today(self)
