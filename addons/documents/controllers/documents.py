@@ -8,6 +8,7 @@ import zipfile
 from odoo import _, fields, http
 from odoo.addons.portal.controllers.portal import CustomerPortal
 from odoo.http import request
+from odoo.http.stream import content_disposition
 from werkzeug.exceptions import Forbidden, NotFound
 
 
@@ -112,7 +113,9 @@ class CompleteDocumentsController(http.Controller):
         headers = [
             ("Content-Type", mimetype),
             ("Content-Length", str(len(raw))),
-            ("Content-Disposition", f'{disp}; filename="{filename}"'),
+            # RFC 6266: the filename is UTF-8/percent-encoded so non-Latin names do not crash
+            # the WSGI header encoding (HTTP headers are latin-1).
+            ("Content-Disposition", content_disposition(filename, disp)),
             ("X-Content-Type-Options", "nosniff"),
         ]
         return request.make_response(raw, headers=headers)
@@ -138,7 +141,7 @@ class CompleteDocumentsController(http.Controller):
             headers=[
                 ("Content-Type", "application/zip"),
                 ("Content-Length", str(len(payload))),
-                ("Content-Disposition", f'attachment; filename="{safe_zip}"'),
+                ("Content-Disposition", content_disposition(safe_zip, "attachment")),
             ],
         )
 

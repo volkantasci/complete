@@ -1,5 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+# ruff: noqa: E501
+import io
 from datetime import timedelta
 
 from odoo import fields
@@ -177,6 +179,99 @@ class TestDocumentsFlow(TransactionCase):
 
 @tagged("post_install", "-at_install")
 class TestDocumentsUi(HttpCase):
+    def test_pdf_card_thumbnail_generated_for_upload(self):
+        """Issue #3: an uploaded PDF gets a real card thumbnail like the sample documents."""
+        from reportlab.pdfgen import canvas as rl_canvas
+
+        buf = io.BytesIO()
+        canvas = rl_canvas.Canvas(buf)
+        canvas.setFont("Helvetica", 14)
+        canvas.drawString(72, 720, "Uploaded PDF thumbnail test")
+        canvas.showPage()
+        canvas.save()
+        doc = (
+            self.env["documents.document"]
+            .with_context(documents_skip_audit=True)
+            .create(
+                {
+                    "name": "uploaded_thumbnail_test.pdf",
+                    "type": "binary",
+                    "folder_id": self.env.ref("documents.document_inbox_folder").id,
+                    "mimetype": "application/pdf",
+                    "raw": buf.getvalue(),
+                    "access_via_link": "view",
+                }
+            )
+        )
+        code = f"""
+(async () => {{
+    const waitFor = async (fn, label, ms = 40000) => {{
+        const end = Date.now() + ms;
+        while (Date.now() < end) {{
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 150));
+        }}
+        throw new Error("Timeout waiting for " + label);
+    }};
+    await waitFor(() => document.querySelector(".o_docs_workspace"), "documents workspace");
+    const card = await waitFor(
+        () => [...document.querySelectorAll(".o_docs_file_card")].find(
+            (el) => (el.textContent || "").includes("uploaded_thumbnail_test.pdf")
+        ),
+        "uploaded document card"
+    );
+    const img = await waitFor(
+        () => card.querySelector("img.o_docs_thumb_img"),
+        "generated card thumbnail"
+    );
+    await waitFor(() => img.complete && img.naturalWidth > 0, "loaded card thumbnail");
+    if (!img.getAttribute("src").includes("/documents/thumbnail/{doc.access_token}")) {{
+        throw new Error("unexpected thumbnail URL: " + img.getAttribute("src"));
+    }}
+    const response = await fetch(img.src);
+    if (response.status !== 200 || !(response.headers.get("content-type") || "").includes("image/png")) {{
+        throw new Error("thumbnail endpoint: " + response.status + " " + response.headers.get("content-type"));
+    }}
+    console.log("test successful");
+}})().catch((err) => console.error(err));
+"""
+        self.browser_js("/odoo/documents", code, login="admin", timeout=120)
+
+    def test_arabic_filename_content_disposition(self):
+        """Issue #3: a non-Latin document name must not crash the content endpoint."""
+        raw = b"%PDF-1.4\n% test\n"
+        doc = (
+            self.env["documents.document"]
+            .with_context(documents_skip_audit=True)
+            .create(
+                {
+                    "name": "عقد إيجار 1.pdf",
+                    "type": "binary",
+                    "folder_id": self.env.ref("documents.document_inbox_folder").id,
+                    "mimetype": "application/pdf",
+                    "raw": raw,
+                    "access_via_link": "view",
+                }
+            )
+        )
+        url = f"/documents/content/{doc.access_token}"
+        # The Werkzeug test client mirrors the real WSGI header encoding: before the fix the
+        # Arabic filename raised a latin-1 encoding error (the reported 500).
+        response = self.url_open(url)
+        self.assertEqual(response.status_code, 200)
+        disposition = response.headers.get("Content-Disposition", "")
+        self.assertIn("inline", disposition)
+        self.assertIn("filename*=UTF-8''", disposition)
+        self.assertIn("%D8%B9%D9%82%D8%AF", disposition)
+        self.assertEqual(response.content, raw)
+
+        download = self.url_open(url + "?download=1")
+        self.assertEqual(download.status_code, 200)
+        self.assertIn("attachment", download.headers.get("Content-Disposition", ""))
+        self.assertIn("filename*=UTF-8''", download.headers.get("Content-Disposition", ""))
+        self.assertEqual(download.content, raw)
+
     def test_debug_details_panel_props_validate(self):
         """Opening Documents with OWL prop validation must not crash the details panel."""
         code = """

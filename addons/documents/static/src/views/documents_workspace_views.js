@@ -17,6 +17,7 @@ import { listView } from "@web/views/list/list_view";
 import { DocumentsDetailsPanel } from "../components/documents_details_panel";
 import { DocumentsPreviewViewer } from "../components/documents_preview_viewer";
 import { DocumentsShareDialog } from "../components/documents_share_dialog";
+import { generateDocumentThumbnail } from "./documents_pdf_thumbnails";
 
 const PREF_VIEW_KEY = "complete.documents.view_mode";
 const PREF_PANEL_KEY = "complete.documents.right_panel_open";
@@ -38,6 +39,7 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             this.action = useService("action");
             this.dialog = useService("dialog");
             this.notification = useService("notification");
+            this._thumbnailsRequested = new Set();
 
             const savedPanel = browser.localStorage.getItem(PREF_PANEL_KEY);
             const panelOpen = savedPanel === null ? true : savedPanel === "1";
@@ -264,6 +266,7 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             this.ws.folderTree = data.folder_tree || [];
             this.ws.subfolders = data.subfolders || [];
             this.ws.files = data.files || [];
+            this._queuePdfThumbnails();
             this.ws.totalCount = data.total_count || 0;
             this.ws.pinnedActions = data.pinned_actions || [];
             this.ws.allEmbeddedActions = data.all_embedded_actions || [];
@@ -306,6 +309,47 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             this.ws.previewId = null;
             this.ws.mobileSidebarOpen = false;
             await this.loadWorkspace({ folderKey });
+        }
+
+        /**
+         * Issue #3: uploaded PDFs had no card thumbnail while the seeded documents did. Render
+         * the first page in the browser (PDF.js) and persist it through the existing thumbnail
+         * endpoint; only the visible page's PDFs without a thumbnail are processed, two at a
+         * time, and each document is tried once per session.
+         */
+        _queuePdfThumbnails() {
+            const pending = [];
+            for (const doc of this.ws.files || []) {
+                if (
+                    doc.type !== "binary" ||
+                    doc.has_thumbnail ||
+                    !doc.access_token ||
+                    (doc.file_extension || "").toLowerCase() !== "pdf" ||
+                    this._thumbnailsRequested.has(doc.id)
+                ) {
+                    continue;
+                }
+                this._thumbnailsRequested.add(doc.id);
+                pending.push(doc);
+                if (pending.length >= 24) {
+                    break;
+                }
+            }
+            if (!pending.length) {
+                return;
+            }
+            const worker = async () => {
+                while (pending.length) {
+                    const doc = pending.shift();
+                    try {
+                        await generateDocumentThumbnail(doc);
+                    } catch (error) {
+                        // A thumbnail is best-effort; keep the generic file icon on failure.
+                        console.warn("Documents thumbnail generation failed:", doc.id, error);
+                    }
+                }
+            };
+            Promise.all([worker(), worker()]).catch(() => {});
         }
 
         switchViewMode(mode) {

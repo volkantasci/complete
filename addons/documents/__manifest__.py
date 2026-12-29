@@ -32,6 +32,7 @@
             "documents/static/src/components/documents_preview_viewer.xml",
             "documents/static/src/components/documents_details_panel.js",
             "documents/static/src/components/documents_details_panel.xml",
+            "documents/static/src/views/documents_pdf_thumbnails.js",
             "documents/static/src/views/documents_workspace_views.js",
             "documents/static/src/views/documents_workspace_views.xml",
         ],
