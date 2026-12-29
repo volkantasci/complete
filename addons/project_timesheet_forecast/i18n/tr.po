@@ -1,0 +1,359 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* project_timesheet_forecast
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 15:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: project_timesheet_forecast
+#: model:ir.module.module,description:base.module_project_timesheet_forecast
+msgid ""
+"# Timesheet and Planning (`project_timesheet_forecast`)\n"
+"\n"
+"Clean-room bridge comparing planned workforce shifts against logged timesheets across Gantt progress fills, project capacity bars, My Timesheets carry-over rows, and Planning & Timesheets Analysis reports.\n"
+"\n"
+"- **Dependencies:** `timesheet_grid`, `project_forecast`\n"
+"- **Auto-Install:** Yes (`application: False`, `uninstall_hook: _uninstall_hook`)\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Computes shift `effective_hours` (across the shift window, assigned employees, and task + sub-task hierarchy) and `percentage_hours`, rendering live split-tone progress fills on Gantt pills, project capacity progress bars, a **Recorded** smart button on shift forms, and `effective / planned` progress with overrun indicators on Project Timesheets buttons.\n"
+"- **Wave R1:** the shift **Recorded** action and the shift timesheet domain build their employee filter from the shift's public employees (`employee_public_ids`), so a planning manager without HR employee read rights gets the same timesheet domain and default employee (the first public employee, empty when the shift has none) with no access error.\n"
+"- Injects published shifts as carry-over rows into **My Timesheets** grid, adds effective/remaining hours and hourly costs to Planning Analysis, and introduces **Planning -> Reporting -> Planning & Timesheets Analysis** (daily-prorated SQL view honoring employee working calendars and leaves, with Pivot and unstacked side-by-side Bar Graph views and multi-company / dual-group menu & ACL scoping).\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Planning and Timesheets Analysis Pivot](../../docs/assets/project_timesheet_forecast/20-timesheet-forecast-pivot.png)\n"
+"\n"
+"![Planning and Timesheets Analysis Unstacked Graph](../../docs/assets/project_timesheet_forecast/21-timesheet-forecast-graph.png)\n"
+"\n"
+"![Planning and Timesheets Analysis Pivot Dark Mode](../../docs/assets/project_timesheet_forecast/24-timesheet-forecast-pivot-dark.png)\n"
+msgstr ""
+"# Çalışma Çizelgesi ve Planlama (`project_timesheet_forecast`)\n"
+"\n"
+"Planlanan işgücü vardiyalarını kayıtlı çalışma çizelgeleriyle Gantt ilerleme\n"
+"dolguları, proje kapasite çubukları, Çalışma Çizelgelerim devir satırları ve\n"
+"Planlama ve Çalışma Çizelgeleri Analizi raporları genelinde karşılaştıran\n"
+"temiz oda köprüsü.\n"
+"\n"
+"- **Bağımlılıklar:** `timesheet_grid`, `project_forecast`\n"
+"- **Otomatik Kurulum:** Evet (`application: False`, `uninstall_hook: _uninstall_hook`)\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Vardiya `effective_hours` (vardiya penceresi, atanmış çalışanlar ve görev + alt görev hiyerarşisi genelinde) ile `percentage_hours` değerini hesaplar; Gantt haplarında canlı iki tonlu ilerleme dolguları, proje kapasite ilerleme çubukları, vardiya formlarında bir **Kaydedilen** akıllı düğmesi ve Proje Çalışma Çizelgeleri düğmelerinde aşım göstergeleriyle `effective / planned` ilerlemesi gösterir.\n"
+"- **R1 Dalgası:** vardiya **Kaydedilen** eylemi ve vardiya çalışma çizelgesi etki alanı, çalışan filtresini vardiyanın genel çalışanlarından (`employee_public_ids`) oluşturur; böylece İK çalışan okuma hakkı olmayan bir planlama yöneticisi de aynı çalışma çizelgesi etki alanını ve varsayılan çalışanı (ilk genel çalışan; vardiyada hiç yoksa boş) erişim hatası olmadan alır.\n"
+"- Yayımlanan vardiyaları **Çalışma Çizelgelerim** ızgarasına devir satırları olarak enjekte eder, Planlama Analizi'ne etkin/kalan saatler ve saatlik maliyetleri ekler ve **Planlama -> Raporlama -> Planlama ve Çalışma Çizelgeleri Analizi**ni sunar (çalışan çalışma takvimlerine ve izinlerine uyan günlük oranlı SQL görünümü; Pivot ve yığılmamış yan yana Çubuk Grafik görünümleri ve çok şirketli / çift gruplu menü ve ACL kapsamıyla).\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Planlama ve Çalışma Çizelgeleri Analizi Pivot](../../docs/assets/project_timesheet_forecast/20-timesheet-forecast-pivot.png)\n"
+"\n"
+"![Planlama ve Çalışma Çizelgeleri Analizi Yığılmamış Grafik](../../docs/assets/project_timesheet_forecast/21-timesheet-forecast-graph.png)\n"
+"\n"
+"![Planlama ve Çalışma Çizelgeleri Analizi Pivot Koyu Mod](../../docs/assets/project_timesheet_forecast/24-timesheet-forecast-pivot-dark.png)\n"
+""
+
+#. module: project_timesheet_forecast
+#. odoo-python
+#: code:addons/project_timesheet_forecast/models/project_project.py:0
+msgid "%(effective)s / %(planned)s %(uom_name)s"
+msgstr "%(effective)s / %(planned)s %(uom_name)s"
+
+#. module: project_timesheet_forecast
+#. odoo-python
+#: code:addons/project_timesheet_forecast/models/project_project.py:0
+msgid "+%(rate)s%%"
+msgstr "+%(rate)s%%"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.planning_slot_form_inherit_project_timesheet_forecast
+msgid "<i class=\"oi oi-fw o_button_icon\" data-icon=\"timer\" title=\"Recorded\"/>"
+msgstr "<i class=\"oi oi-fw o_button_icon\" data-icon=\"timer\" title=\"Kaydedilen\"/>"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.planning_slot_form_inherit_project_timesheet_forecast
+msgid "<span class=\"o_stat_text\">Recorded</span>"
+msgstr "<span class=\"o_stat_text\">Kaydedilen</span>"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__effective_costs
+msgid "Actual Costs"
+msgstr "Gerçekleşen Maliyetler"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__effective_hours
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_pivot
+msgid "Actual Time"
+msgstr "Gerçekleşen Süre"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_analysis_report__allocated_hours_cost
+msgid "Allocated Time Cost"
+msgstr "Ayrılan Zaman Maliyeti"
+
+#. module: project_timesheet_forecast
+#: model:ir.model,name:project_timesheet_forecast.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "Analitik Satır"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: project_timesheet_forecast
+#: model:ir.module.module,summary:base.module_project_timesheet_forecast
+msgid "Compare planned shifts against logged timesheets across projects"
+msgstr "Planlanan vardiyaları projeler genelinde kayıtlı çalışma çizelgeleriyle karşılaştırın"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_analysis_report__currency_id
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__currency_id
+msgid "Currency"
+msgstr "Kur"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__entry_date
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "Date"
+msgstr "Tarih"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_analysis_report__display_name
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_slot__display_name
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_project__display_name
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_analysis_report__effective_hours
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_slot__effective_hours
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.planning_slot_list_inherit_project_timesheet_forecast
+msgid "Effective Time"
+msgstr "Etkin Süre"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_analysis_report__effective_hours_cost
+msgid "Effective Time Cost"
+msgstr "Etkin Süre Maliyeti"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__employee_id
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_analysis_report__id
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_slot__id
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_project__id
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__id
+msgid "ID"
+msgstr "ID"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__is_published
+msgid "Is Published"
+msgstr "Yayımlandı mı"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__line_type
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "Line Type"
+msgstr "Satır Türü"
+
+#. module: project_timesheet_forecast
+#: model:ir.model,name:project_timesheet_forecast.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menü"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.actions.act_window,help:project_timesheet_forecast.project_timesheet_action_schedule_by_role
+msgid ""
+"Monitor role demand, watch recorded progress on every shift, and assign "
+"qualified resources."
+msgstr "Rol talebini izleyin, her vardiyadaki kayıtlı ilerlemeyi takip edin ve nitelikli kaynakları atayın."
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "My Department"
+msgstr "Departmanım"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "My Projects"
+msgstr "Projelerim"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "My Tasks"
+msgstr "Görevlerim"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "My Team"
+msgstr "Ekibim"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.actions.act_window,help:project_timesheet_forecast.project_timesheet_forecast_report_action
+msgid "No shifts or timesheets to analyze yet"
+msgstr "Henüz analiz edilecek vardiya veya çalışma çizelgesi yok"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.actions.act_window,help:project_timesheet_forecast.project_timesheet_action_schedule_by_role
+msgid "Plan shifts grouped by role"
+msgstr "Vardiyaları role göre gruplayarak planlayın"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__planned_costs
+msgid "Planned Costs"
+msgstr "Planlanan Maliyetler"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__planned_hours
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_pivot
+msgid "Planned Time"
+msgstr "Planlanan Süre"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields.selection,name:project_timesheet_forecast.selection__project_timesheet_forecast_report_analysis__line_type__forecast
+msgid "Planning"
+msgstr "Planlama"
+
+#. module: project_timesheet_forecast
+#: model:ir.actions.act_window,name:project_timesheet_forecast.project_timesheet_forecast_report_action
+#: model:ir.model,name:project_timesheet_forecast.model_project_timesheet_forecast_report_analysis
+#: model:ir.ui.menu,name:project_timesheet_forecast.menu_project_timesheet_forecast_report_analysis
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_graph
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_pivot
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "Planning & Timesheets Analysis"
+msgstr "Planlama ve Çalışma Çizelgeleri Analizi"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "Planning Lines"
+msgstr "Planlama Satırları"
+
+#. module: project_timesheet_forecast
+#: model:ir.model,name:project_timesheet_forecast.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_analysis_report__percentage_hours
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_slot__percentage_hours
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.planning_slot_list_inherit_project_timesheet_forecast
+msgid "Progress %"
+msgstr "İlerleme %"
+
+#. module: project_timesheet_forecast
+#: model:ir.model,name:project_timesheet_forecast.model_project_project
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__project_id
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "Project"
+msgstr "Proje"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "Published"
+msgstr "Yayımlandı"
+
+#. module: project_timesheet_forecast
+#: model:ir.actions.act_window,name:project_timesheet_forecast.project_timesheet_action_schedule_by_role
+msgid "Schedule by Role"
+msgstr "Role Göre Planla"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.actions.act_window,help:project_timesheet_forecast.project_timesheet_forecast_report_action
+msgid ""
+"Schedule shifts and log timesheets to compare planned against actual time."
+msgstr "Planlanan ile gerçekleşen süreyi karşılaştırmak için vardiyaları planlayın ve çalışma çizelgeleri kaydedin."
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,help:project_timesheet_forecast.field_planning_slot__percentage_hours
+msgid "Share of the allocated hours already recorded as timesheets."
+msgstr "Çalışma çizelgesi olarak kaydedilmiş ayrılan saatlerin payı."
+
+#. module: project_timesheet_forecast
+#: model:ir.model,name:project_timesheet_forecast.model_planning_analysis_report
+msgid "Shift Allocation Analysis"
+msgstr "Vardiya Tahsis Analizi"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,help:project_timesheet_forecast.field_planning_slot__effective_hours
+msgid "Sum of the recorded timesheet amounts matching this shift."
+msgstr "Bu vardiyayla eşleşen kayıtlı çalışma çizelgesi tutarlarının toplamı."
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__task_id
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "Task"
+msgstr "Görev"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_analysis_report__remaining_hours
+msgid "Time Remaining"
+msgstr "Kalan Süre"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_project_timesheet_forecast_report_analysis__difference
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_graph
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_pivot
+msgid "Time Variance(Planned - Actual)"
+msgstr "Süre Farkı (Planlanan - Gerçekleşen)"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields.selection,name:project_timesheet_forecast.selection__project_timesheet_forecast_report_analysis__line_type__timesheet
+msgid "Timesheet"
+msgstr "Çalışma Çizelgesi"
+
+#. module: project_timesheet_forecast
+#: model_terms:ir.ui.view,arch_db:project_timesheet_forecast.view_project_timesheet_forecast_report_search
+msgid "Timesheet Lines"
+msgstr "Çalışma Çizelgesi Satırları"
+
+#. module: project_timesheet_forecast
+#: model:ir.module.module,shortdesc:base.module_project_timesheet_forecast
+msgid "Timesheet and Planning"
+msgstr "Çalışma Çizelgesi ve Planlama"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,help:project_timesheet_forecast.field_planning_slot__timesheet_ids
+msgid "Timesheet lines counted against this shift (R16)."
+msgstr "Bu vardiyaya sayılan çalışma çizelgesi satırları (R16)."
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_slot__timesheet_ids
+msgid "Timesheets"
+msgstr "Çalışma Çizelgeleri"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,field_description:project_timesheet_forecast.field_planning_slot__allow_timesheets
+msgid "Timesheets Allowed"
+msgstr "Çalışma Çizelgelerine İzin Veriliyor"
+
+#. module: project_timesheet_forecast
+#: model:ir.model.fields,help:project_timesheet_forecast.field_planning_slot__allow_timesheets
+msgid "Whether the linked project accepts timesheet entries."
+msgstr "Bağlı projenin çalışma çizelgesi girişlerini kabul edip etmediği."
