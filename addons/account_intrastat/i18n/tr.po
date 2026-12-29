@@ -1,0 +1,873 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_intrastat
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 14:39+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: account_intrastat
+#: model:ir.module.module,description:base.module_account_intrastat
+msgid ""
+"# Intrastat (`account_intrastat`)\n"
+"\n"
+"EU cross-border trade compliance reporting for goods and services, built\n"
+"atop Complete's Accounting Reports (`account_reports`).\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Intrastat commodity, service, transport, transaction and region code\n"
+"  catalogs with date validity and uniqueness constraints.\n"
+"- Product, unit-of-measure and invoice/vendor-bill Intrastat metadata,\n"
+"  invoice print details, and dynamic **Intrastat (Goods)** / **Intrastat\n"
+"  (Services)** reports with direction, extended-mode and VAT filters, XLSX\n"
+"  export and accounting-return completeness checks.\n"
+"- Grouped supplementary-unit totals convert each line quantity to the\n"
+"  product unit of measure, sum per report grouping and round the group sum\n"
+"  to two decimals once; weight and value aggregates keep their baseline\n"
+"  rounding.\n"
+"- Partner VAT values are trimmed for display, and an empty or whitespace-only\n"
+"  VAT is shown with the unknown-VAT placeholder and excluded by the\n"
+"  **Partners with VAT numbers** filter without rewriting the stored value.\n"
+"- Dismissible warning stack for goods and services reports, in report order:\n"
+"  lines without a transaction code (goods and services lines, no automatic fix\n"
+"  link), missing product origin (goods lines only), missing transport mode\n"
+"  (goods lines only), a single partners-without-VAT warning, products without\n"
+"  a configured weight and products without a matching Intrastat code. Every\n"
+"  row except the transaction-code row carries an inline link that opens the\n"
+"  affected invoice lines, moves, partners or products in a filtered list view.\n"
+"  Origin and transport warnings never fire on services lines, and the\n"
+"  partners-without-VAT warning lists stored null VAT partners only. The\n"
+"  report reads the line's own stored transaction code and never falls back to\n"
+"  the company default transaction code, so the Transaction column stays blank\n"
+"  and the missing-transaction warning fires for a blank line code even when a\n"
+"  company default is configured.\n"
+"- Clean-room OWL report filter and invoice-line extra-field widgets,\n"
+"  dark-mode report styles and tests.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`account_reports`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Intrastat Goods Report](../../docs/assets/account_intrastat/intrastat_goods_report.png)\n"
+"- [Intrastat Services Report](../../docs/assets/account_intrastat/intrastat_services_report.png)\n"
+"- [Intrastat Codes](../../docs/assets/account_intrastat/intrastat_codes.png)\n"
+"- [Product Intrastat & UNSPSC](../../docs/assets/account_intrastat/product_intrastat_unspsc.png)\n"
+"- [Accounting Settings](../../docs/assets/account_intrastat/accounting_settings.png)\n"
+"- [Intrastat Report Dark](../../docs/assets/account_intrastat/intrastat_report_dark.png)\n"
+"- [Intrastat Warning Stack](../../docs/assets/account_intrastat/intrastat_warnings.png)\n"
+"- [Intrastat Warning Stack Mobile](../../docs/assets/account_intrastat/intrastat_warnings.mobile.png)\n"
+"- [Intrastat Warning Stack Dark](../../docs/assets/account_intrastat/intrastat_warnings.dark.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 038-wave-d10-compliance-imports-saas\n"
+"and the batch-042 delta of slice\n"
+"042-wave-r1-accounting-interfaces-compliance-platform from the locked slice\n"
+"specifications.\n"
+msgstr ""
+"# Intrastat (`account_intrastat`)\n"
+"\n"
+"Mallar ve hizmetler için AB sınır ötesi ticaret uyum raporlaması; Complete'in Muhasebe\n"
+"Raporları (`account_reports`) üzerine kuruludur.\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Tarih geçerliliği ve benzersizlik kısıtları olan Intrastat emtia, hizmet, taşıma,\n"
+"  işlem ve bölge kodu katalogları.\n"
+"- Ürün, ölçü birimi ve fatura/satıcı faturası Intrastat meta verileri, fatura yazdırma\n"
+"  ayrıntıları ve yön, genişletilmiş mod ve KDV filtreleri, XLSX dışa aktarımı ve\n"
+"  muhasebe beyannamesi bütünlük denetimleriyle dinamik **Intrastat (Mallar)** /\n"
+"  **Intrastat (Hizmetler)** raporları.\n"
+"- Gruplanmış tamamlayıcı birim toplamları her satır miktarını ürün ölçü birimine\n"
+"  dönüştürür, rapor gruplamasına göre toplar ve grup toplamını bir kez iki ondalığa\n"
+"  yuvarlar; ağırlık ve değer toplamları temel yuvarlamalarını korur.\n"
+"- Cari KDV değerleri görüntüleme için kırpılır; boş veya yalnızca boşluk içeren KDV,\n"
+"  bilinmeyen KDV yer tutucusuyla gösterilir ve saklanan değer değiştirilmeden\n"
+"  **KDV Numarası Olan Cariler** filtresiyle hariç tutulur.\n"
+"- Mallar ve hizmetler raporları için rapor sırasına göre kapatılabilir uyarı yığını:\n"
+"  işlem kodu olmayan satırlar (mallar ve hizmetler satırları, otomatik düzeltme bağlantısı\n"
+"  yok), eksik ürün menşei (yalnızca mal satırları), eksik taşıma modu (yalnızca mal\n"
+"  satırları), tek bir KDV'siz cariler uyarısı, ağırlığı yapılandırılmamış ürünler ve\n"
+"  eşleşen Intrastat kodu olmayan ürünler. İşlem kodu satırı dışındaki her satır, etkilenen\n"
+"  fatura satırlarını, yevmiye kayıtlarını, carileri veya ürünleri filtrelenmiş bir liste\n"
+"  görünümünde açan satır içi bir bağlantı taşır. Menşe ve taşıma uyarıları hizmet\n"
+"  satırlarında hiçbir zaman tetiklenmez; KDV'siz cariler uyarısı yalnızca KDV'si boş\n"
+"  saklanan carileri listeler. Rapor, satırın kendi saklanan işlem kodunu okur ve asla\n"
+"  firmanın varsayılan işlem koduna geri dönmez; bu nedenle bir firma varsayılanı\n"
+"  yapılandırılmış olsa bile İşlem sütunu boş kalır ve boş satır kodu için eksik işlem\n"
+"  uyarısı tetiklenir.\n"
+"- Temiz oda OWL rapor filtresi ve fatura satırı ek alan bileşenleri, koyu mod rapor\n"
+"  stilleri ve testler.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`account_reports`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Intrastat Mallar Raporu](../../docs/assets/account_intrastat/intrastat_goods_report.png)\n"
+"- [Intrastat Hizmetler Raporu](../../docs/assets/account_intrastat/intrastat_services_report.png)\n"
+"- [Intrastat Kodları](../../docs/assets/account_intrastat/intrastat_codes.png)\n"
+"- [Ürün Intrastat ve UNSPSC](../../docs/assets/account_intrastat/product_intrastat_unspsc.png)\n"
+"- [Muhasebe Ayarları](../../docs/assets/account_intrastat/accounting_settings.png)\n"
+"- [Intrastat Raporu Koyu](../../docs/assets/account_intrastat/intrastat_report_dark.png)\n"
+"- [Intrastat Uyarı Yığını](../../docs/assets/account_intrastat/intrastat_warnings.png)\n"
+"- [Intrastat Uyarı Yığını Mobil](../../docs/assets/account_intrastat/intrastat_warnings.mobile.png)\n"
+"- [Intrastat Uyarı Yığını Koyu](../../docs/assets/account_intrastat/intrastat_warnings.dark.png)\n"
+"\n"
+"## Provenans\n"
+"\n"
+"038-wave-d10-compliance-imports-saas dilimi ve 042-wave-r1-accounting-interfaces-compliance-platform\n"
+"diliminin batch-042 deltası için kilitli dilim belirtimlerinden temiz oda uygulaması.\n"
+""
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__1_000_kwh
+msgid "1 000 kWh"
+msgstr "1 000 kWh"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__1_000_m3
+msgid "1 000 m3"
+msgstr "1 000 m3"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__1_000_p/st
+msgid "1 000 p/st"
+msgstr "1 000 p/st"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__100_p/st
+msgid "100 p/st"
+msgstr "100 p/st"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.report_invoice_intrastat
+msgid "<strong>Intrastat details</strong>"
+msgstr "<strong>Intrastat ayrıntıları</strong>"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_account_report
+msgid "Accounting Report"
+msgstr "Muhasebe Raporu"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_account_return
+msgid "Accounting Return & Audit Working File"
+msgstr "Muhasebe Beyannamesi ve Denetim Çalışma Dosyası"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_account_return_type
+msgid "Accounting Return Type"
+msgstr "Muhasebe Beyannamesi Türü"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_search
+msgid "Active"
+msgstr "Etkin"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Arrivals"
+msgstr "Gelenler"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_search
+msgid "By country"
+msgstr "Ülkeye göre"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_search
+msgid "By type"
+msgstr "Türe göre"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__type__commodity
+#: model_terms:ir.ui.view,arch_db:account_intrastat.report_invoice_intrastat
+msgid "Commodity"
+msgstr "Emtia"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Country"
+msgstr "Ülke"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_product_product__intrastat_origin_country_id
+#: model:ir.model.fields,field_description:account_intrastat.field_product_template__intrastat_origin_country_id
+msgid "Country of Origin"
+msgstr "Menşe Ülke"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_res_company__intrastat_default_transport_mode_id
+#: model:ir.model.fields,field_description:account_intrastat.field_res_config_settings__intrastat_default_transport_mode_id
+msgid "Default Intrastat Transport Mode"
+msgstr "Varsayılan Intrastat Taşıma Modu"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_res_company__intrastat_default_invoice_transaction_code_id
+#: model:ir.model.fields,field_description:account_intrastat.field_res_config_settings__intrastat_default_invoice_transaction_code_id
+msgid "Default Invoice Transaction Code"
+msgstr "Varsayılan Fatura İşlem Kodu"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_res_company__intrastat_default_refund_transaction_code_id
+#: model:ir.model.fields,field_description:account_intrastat.field_res_config_settings__intrastat_default_refund_transaction_code_id
+msgid "Default Refund Transaction Code"
+msgstr "Varsayılan İade İşlem Kodu"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.res_config_settings_view_form_intrastat
+msgid "Default transaction codes and region used on Intrastat declarations"
+msgstr "Intrastat beyannamelerinde kullanılan varsayılan işlem kodları ve bölge"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_list
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: account_intrastat
+#. odoo-javascript
+#: code:addons/account_intrastat/static/src/components/account_report_intrastat_filter.xml:0
+msgid "Direction"
+msgstr "Yön"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Dispatches"
+msgstr "Gidenler"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_account_intrastat_report_handler__display_name
+#: model:ir.model.fields,field_description:account_intrastat.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_intrastat.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_intrastat.field_account_report__display_name
+#: model:ir.model.fields,field_description:account_intrastat.field_account_return__display_name
+#: model:ir.model.fields,field_description:account_intrastat.field_account_return_type__display_name
+#: model:ir.model.fields,field_description:account_intrastat.field_product_product__display_name
+#: model:ir.model.fields,field_description:account_intrastat.field_product_template__display_name
+#: model:ir.model.fields,field_description:account_intrastat.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_intrastat.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_intrastat
+#: model:ir.module.module,summary:base.module_account_intrastat
+msgid ""
+"EU Intrastat codes, goods and services reports, invoice metadata, and "
+"returns"
+msgstr "AB Intrastat kodları, mal ve hizmet raporları, fatura meta verileri ve beyannameler"
+
+#. module: account_intrastat
+#. odoo-javascript
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: code:addons/account_intrastat/static/src/components/account_report_intrastat_filter.xml:0
+msgid "Extended mode"
+msgstr "Genişletilmiş mod"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_res_config_settings__company_country_id
+msgid "Fiscal Country"
+msgstr "Mali Ülke"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_res_config_settings__has_country_regions
+msgid "Has Country Regions"
+msgstr "Ülke Bölgeleri Var"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_account_intrastat_report_handler__id
+#: model:ir.model.fields,field_description:account_intrastat.field_account_move__id
+#: model:ir.model.fields,field_description:account_intrastat.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_intrastat.field_account_report__id
+#: model:ir.model.fields,field_description:account_intrastat.field_account_return__id
+#: model:ir.model.fields,field_description:account_intrastat.field_account_return_type__id
+#: model:ir.model.fields,field_description:account_intrastat.field_product_product__id
+#: model:ir.model.fields,field_description:account_intrastat.field_product_template__id
+#: model:ir.model.fields,field_description:account_intrastat.field_res_company__id
+#: model:ir.model.fields,field_description:account_intrastat.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "In Currency"
+msgstr "Dövizli Tutar"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Incoterm"
+msgstr "Teslimat Koşulu"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: model:ir.actions.client,name:account_intrastat.action_account_report_intrastat
+#: model:ir.ui.menu,name:account_intrastat.menu_action_account_report_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.product_template_form_view_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.res_config_settings_view_form_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.view_account_return_kanban_intrastat
+msgid "Intrastat"
+msgstr "Intrastat"
+
+#. module: account_intrastat
+#: model:account.report,name:account_intrastat.intrastat_report
+msgid "Intrastat (Goods)"
+msgstr "Intrastat (Mallar)"
+
+#. module: account_intrastat
+#: model:account.report,name:account_intrastat.intrastat_report_services
+msgid "Intrastat (Services)"
+msgstr "Intrastat (Hizmetler)"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_account_intrastat_code
+#: model:ir.model.fields,field_description:account_intrastat.field_product_product__intrastat_code_id
+#: model:ir.model.fields,field_description:account_intrastat.field_product_template__intrastat_code_id
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_form
+msgid "Intrastat Code"
+msgstr "Intrastat Kodu"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_product_product__intrastat_code_domain
+#: model:ir.model.fields,field_description:account_intrastat.field_product_template__intrastat_code_domain
+msgid "Intrastat Code Domain"
+msgstr "Intrastat Kodu Alanı"
+
+#. module: account_intrastat
+#: model:ir.actions.act_window,name:account_intrastat.action_report_intrastat_code_tree
+#: model:ir.ui.menu,name:account_intrastat.menu_action_intrastat_codes
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_list
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_pivot
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_search
+msgid "Intrastat Codes"
+msgstr "Intrastat Kodları"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_account_bank_statement_line__intrastat_country_id
+#: model:ir.model.fields,field_description:account_intrastat.field_account_move__intrastat_country_id
+msgid "Intrastat Country"
+msgstr "Intrastat Ülkesi"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.view_move_line_intrastat_warning_list
+msgid "Intrastat Invoice Lines"
+msgstr "Intrastat Fatura Satırları"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.view_move_intrastat_warning_list
+msgid "Intrastat Moves"
+msgstr "Intrastat Yevmiye Kayıtları"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_res_company__intrastat_region_id
+#: model:ir.model.fields,field_description:account_intrastat.field_res_config_settings__intrastat_region_id
+msgid "Intrastat Region"
+msgstr "Intrastat Bölgesi"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_account_intrastat_report_handler
+msgid "Intrastat Report Handler"
+msgstr "Intrastat Rapor İşleyicisi"
+
+#. module: account_intrastat
+#: model:ir.module.module,shortdesc:base.module_account_intrastat
+msgid "Intrastat Reports"
+msgstr "Intrastat Raporları"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_account_return__is_intrastat_return
+#: model:ir.model.fields,field_description:account_intrastat.field_account_return_type__is_intrastat_return_type
+msgid "Intrastat Return"
+msgstr "Intrastat Beyannamesi"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_product_product__intrastat_supplementary_unit
+#: model:ir.model.fields,field_description:account_intrastat.field_product_template__intrastat_supplementary_unit
+msgid "Intrastat Supplementary Unit"
+msgstr "Intrastat Tamamlayıcı Birimi"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_product_product__intrastat_supplementary_unit_amount
+#: model:ir.model.fields,field_description:account_intrastat.field_product_template__intrastat_supplementary_unit_amount
+#: model_terms:ir.ui.view,arch_db:account_intrastat.product_template_form_view_intrastat
+msgid "Intrastat Supplementary Unit Amount"
+msgstr "Intrastat Tamamlayıcı Birim Tutarı"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_account_move_line__intrastat_transaction_id
+msgid "Intrastat Transaction Code"
+msgstr "Intrastat İşlem Kodu"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_account_bank_statement_line__intrastat_transport_mode_id
+#: model:ir.model.fields,field_description:account_intrastat.field_account_move__intrastat_transport_mode_id
+msgid "Intrastat Transport Mode"
+msgstr "Intrastat Taşıma Modu"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/product.py:0
+msgid "Intrastat code outside its validity period"
+msgstr "Intrastat kodu geçerlilik döneminin dışında"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Intrastat return reset to New by Accounting Manager."
+msgstr "Intrastat beyannamesi Muhasebe Yöneticisi tarafından Yeni durumuna sıfırlandı."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Invoice Lines"
+msgstr "Fatura Satırları"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Moves"
+msgstr "Yevmiye Kayıtları"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Only an Accounting Manager may reset an Intrastat return."
+msgstr "Yalnızca bir Muhasebe Yöneticisi Intrastat beyannamesini sıfırlayabilir."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Open affected invoice lines"
+msgstr "Etkilenen fatura satırlarını aç"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Open affected moves"
+msgstr "Etkilenen yevmiye kayıtlarını aç"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Open affected partners"
+msgstr "Etkilenen carileri aç"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Open invoice lines"
+msgstr "Fatura satırlarını aç"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Open moves"
+msgstr "Yevmiye kayıtlarını aç"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Open partners"
+msgstr "Carileri aç"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.report_invoice_intrastat
+msgid "Origin"
+msgstr "Menşe"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: model_terms:ir.ui.view,arch_db:account_intrastat.view_move_line_intrastat_warning_list
+msgid "Origin Country"
+msgstr "Menşe Ülke"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Partner VAT"
+msgstr "Cari KDV"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Partners"
+msgstr "Cariler"
+
+#. module: account_intrastat
+#. odoo-javascript
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: code:addons/account_intrastat/static/src/components/account_report_intrastat_filter.xml:0
+msgid "Partners with VAT numbers"
+msgstr "KDV Numarası Olan Cariler"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_product_template
+#: model_terms:ir.ui.view,arch_db:account_intrastat.report_invoice_intrastat
+msgid "Product"
+msgstr "Ürün"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_account_move_line__intrastat_product_origin_country_id
+msgid "Product Country of Origin"
+msgstr "Ürün Menşe Ülkesi"
+
+#. module: account_intrastat
+#: model:ir.model,name:account_intrastat.model_product_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__type__region
+msgid "Region"
+msgstr "Bölge"
+
+#. module: account_intrastat
+#. odoo-javascript
+#: code:addons/account_intrastat/static/src/components/account_report_intrastat_filter.xml:0
+msgid "Report:"
+msgstr "Rapor:"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.view_account_return_form_intrastat
+msgid "Reset Intrastat"
+msgstr "Intrastat'ı Sıfırla"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Review commodity codes"
+msgstr "Emtia kodlarını gözden geçir"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Review product weights"
+msgstr "Ürün ağırlıklarını gözden geçir"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Review products"
+msgstr "Ürünleri gözden geçir"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/product.py:0
+msgid "Select a commodity or service code for a product."
+msgstr "Bir ürün için emtia veya hizmet kodu seçin."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__type__service
+msgid "Service"
+msgstr "Hizmet"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Some goods lines have no country of origin."
+msgstr "Bazı mal satırlarında menşe ülkesi yok."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Some goods moves have no transport mode."
+msgstr "Bazı mal yevmiye kayıtlarında taşıma modu yok."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Some goods products have no matching commodity code."
+msgstr "Bazı mal ürünlerinin eşleşen emtia kodu yok."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Some goods products have no weight configured."
+msgstr "Bazı mal ürünlerinde ağırlık yapılandırılmamış."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Some goods products on this report have no weight configured."
+msgstr "Bu rapordaki bazı mal ürünlerinde ağırlık yapılandırılmamış."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Some lines on this report have no transaction code."
+msgstr "Bu rapordaki bazı satırlarda işlem kodu yok."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: code:addons/account_intrastat/models/account_return.py:0
+msgid "Some partners have no VAT number recorded."
+msgstr "Bazı carilerin kayıtlı KDV numarası yok."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Some products on this report have no matching Intrastat code."
+msgstr "Bu rapordaki bazı ürünlerin eşleşen Intrastat kodu yok."
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_form
+#: model_terms:ir.ui.view,arch_db:account_intrastat.account_intrastat_code_view_list
+msgid "Supplementary Unit"
+msgstr "Tamamlayıcı Birim"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Supplementary Units"
+msgstr "Tamamlayıcı Birimler"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "System"
+msgstr "Sistem"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__tj
+msgid "TJ"
+msgstr "TJ"
+
+#. module: account_intrastat
+#: model:ir.model.constraint,message:account_intrastat.constraint_account_intrastat_code_unique_code_type_country
+#: model:ir.model.constraint,message:account_intrastat.constraint_account_intrastat_code_unique_code_type_country_nulls
+msgid "The combination of code, type and country must be unique."
+msgstr "Kod, tür ve ülke bileşimi benzersiz olmalıdır."
+
+#. module: account_intrastat
+#: model:ir.model.fields,help:account_intrastat.field_res_config_settings__company_country_id
+msgid "The country to use the tax reports from for this company"
+msgstr "Bu firma için vergi raporlarında kullanılacak ülke"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/product.py:0
+msgid "The selected code is inactive or outside its start and expiry dates."
+msgstr "Seçilen kod etkin değil veya başlangıç ve bitiş tarihlerinin dışında."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Total Intrastat"
+msgstr "Toplam Intrastat"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: model_terms:ir.ui.view,arch_db:account_intrastat.report_invoice_intrastat
+msgid "Transaction"
+msgstr "İşlem"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__type__transport
+msgid "Transport"
+msgstr "Taşıma"
+
+#. module: account_intrastat
+#: model_terms:ir.ui.view,arch_db:account_intrastat.view_move_intrastat_warning_list
+msgid "Transport Mode"
+msgstr "Taşıma Modu"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/product.py:0
+msgid "Unsupported Intrastat code"
+msgstr "Desteklenmeyen Intrastat kodu"
+
+#. module: account_intrastat
+#: model:ir.model.fields,field_description:account_intrastat.field_product_product__valid_intrastat_code_ids
+#: model:ir.model.fields,field_description:account_intrastat.field_product_template__valid_intrastat_code_ids
+msgid "Valid Intrastat Code"
+msgstr "Geçerli Intrastat Kodu"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Value"
+msgstr "Değer"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Value Currency"
+msgstr "Değer Para Birimi"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/account_intrastat_report_handler.py:0
+msgid "Weight (kg)"
+msgstr "Ağırlık (kg)"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__c/k
+msgid "c/k"
+msgstr "c/k"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__ce/el
+msgid "ce/el"
+msgstr "ce/el"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__ct/l
+msgid "ct/l"
+msgstr "ct/l"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__g
+msgid "g"
+msgstr "g"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__gi_f_/_s
+msgid "gi F / S"
+msgstr "gi F / S"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__kg_90_%_sdt
+msgid "kg 90 % sdt"
+msgstr "kg 90 % sdt"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__kg_h2o2
+msgid "kg H2O2"
+msgstr "kg H2O2"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__kg_k2o
+msgid "kg K2O"
+msgstr "kg K2O"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__kg_n
+msgid "kg N"
+msgstr "kg N"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__kg_naoh
+msgid "kg NaOH"
+msgstr "kg NaOH"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__kg_p2o5
+msgid "kg P2O5"
+msgstr "kg P2O5"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__kg_u
+msgid "kg U"
+msgstr "kg U"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__kg_met_am_
+msgid "kg met.am."
+msgstr "kg met.am."
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__kg/net_eda
+msgid "kg/net eda"
+msgstr "kg/net eda"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__l
+msgid "l"
+msgstr "l"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__l_alc__100_%
+msgid "l alc. 100 %"
+msgstr "l alc. 100 %"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__m
+msgid "m"
+msgstr "m"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__m2
+msgid "m2"
+msgstr "m2"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__m3
+msgid "m3"
+msgstr "m3"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__p/st
+msgid "p/st"
+msgstr "p/st"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__pa
+msgid "pa"
+msgstr "pa"
+
+#. module: account_intrastat
+#: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__t__co2
+msgid "t. CO2"
+msgstr "t. CO2"
