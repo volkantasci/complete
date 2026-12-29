@@ -828,7 +828,8 @@ class CompleteDocumentsDocument(models.Model):
             rec.id: self._get_tracking_author_partner(rec) for rec in self
         }
         if "active" in vals and not vals["active"]:
-            vals = dict(vals, trashed_date=fields.Datetime.now())
+            if "trashed_date" not in vals:
+                vals = dict(vals, trashed_date=fields.Datetime.now())
         elif "active" in vals and vals["active"]:
             vals = dict(vals, trashed_date=False)
         result = super().write(vals)

@@ -145,6 +145,15 @@ class TestDocumentsR1Guards(TransactionCase):
         finally:
             setting.write({"folder_id": old_folder.id})
 
+    def test_a2_trash_write_keeps_explicit_trashed_date(self):
+        # A caller-provided trashed_date must not be overwritten when trashing.
+        doc = self._make_doc("r2_explicit_trash.txt")
+        old_dt = fields.Datetime.now().replace(year=2020)
+        doc.write({"active": False, "trashed_date": old_dt})
+        self.assertEqual(doc.trashed_date, old_dt)
+        doc.write({"active": True})
+        self.assertFalse(doc.trashed_date)
+
     def test_a3_missing_linked_record_and_raw_write(self):
         partner = self.env["res.partner"].create({"name": "R1 Deleted Partner"})
         doc = self._make_doc("linked.txt", res_model="res.partner", res_id=partner.id)
