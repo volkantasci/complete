@@ -397,4 +397,3 @@ class TestHubDocumentsAccount(HttpCase):
         copied = journal.copy()
         self.assertIsInstance(journal._copy_translations(journal), bool)
         self.assertTrue(copied.exists())
-
