@@ -1,0 +1,1431 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* planning_field_service
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:53+0000\n"
+"PO-Revision-Date: 2026-12-29 17:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: planning_field_service
+#: model:ir.module.module,description:base.module_planning_field_service
+msgid ""
+"# Planning Field Service\n"
+"\n"
+"Core Planning-unified Field Service application for Complete.\n"
+"\n"
+"## Features\n"
+"\n"
+"- Extends `planning.slot` with customer details, phone, priority stars, break time, signature, and a four-stage lifecycle (Draft, Scheduled, In Progress, Completed).\n"
+"- Offline Haversine travel distance and duration estimation with travel-aware rescheduling and Auto Plan hooks.\n"
+"- Optional technician live geolocation with daily cleanup cron.\n"
+"- Customer confirmation, rating request, and report emails.\n"
+"- Field Service Report QWeb PDF/HTML and customer portal routes under `/my/field-service`.\n"
+"- Map, Live Map, and Map-Timeline views based on Complete's OpenStreetMap engine.\n"
+"- Planning Analysis SQL dimensions for Customer, address, and priority.\n"
+"\n"
+"## Usage\n"
+"\n"
+"Open Planning -> Maps or the intervention form to start and complete an intervention. Enable feature toggles in Planning -> Configuration -> Settings.\n"
+"\n"
+"## Behavior notes\n"
+"\n"
+"- **Time allocation:** for time-allocated interventions, the allocated percentage uses allocated hours over allocated hours plus the in-schedule break; editing Break Time on the form recomputes allocated hours with the same in-schedule break.\n"
+"- **Assignment editing:** assigned non-manager planning users can edit their non-draft interventions, including the resource list; removing themselves is refused with the self-unassignment policy reason (company policy, past shift or passed deadline), while adding colleagues and manager edits are allowed.\n"
+"- **Location and report access:** starting or completing an intervention posts the work-location chatter note with an OpenStreetMap link only when both work-location coordinates are present; the customer OSM navigation action is unchanged. The intervention report checks read access before rendering and then reads related data with elevated access.\n"
+"- **Confirmation email:** a customer confirmation is generated only when a draft intervention becomes published (Send, Publish & Send wizard or batch), grouped per company through the company confirmation template and toggle; the default-template fallback is removed. Archiving or deleting the company confirmation template also turns the toggle off; deleting the configured rating template raises a user error while archiving does not.\n"
+"- **Rating request:** the request goes to the customer partner and is rated by the first public employee's work contact; it is sent once from completion when the report is not available for signature, or from the portal signature flow; the configured template parameter is read directly with no default fallback.\n"
+"- **Sign-in:** when public employees are assigned, the end extension divides allocated hours by the number of public employees before adding break time, with the 1-hour default when the result is zero.\n"
+"- **Portal signature:** the report page opens the signature form (existing full-name field and canvas, existing JSON endpoint) in a modal dialog that is full-screen on small viewports and shows a close button beside the name field in a landscape phone viewport (height at most 600 px). Its stylesheet ships in the front-end asset bundle only.\n"
+"- **Maps:** the shared map user-position lookup resolves into the current view data when called without an explicit argument and stores a fresh copy of the user position; the locate-current-user button shows an active state while a user position is displayed and toggles the shown position off and back on through the existing locate path without starting or stopping any timer or watch. The Live Map and Field Service map inherit this behavior.\n"
+"- **Lifecycle guards:** interventions in progress or completed cannot be moved back to draft or unscheduled; only planning managers can move an intervention to draft.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Planning schedule with Field Service interventions](../../docs/assets/planning_field_service/01-planning-schedule-gantt.png)\n"
+"![Maps by resource](../../docs/assets/planning_field_service/02-maps-by-resource.png)\n"
+"![Intervention form](../../docs/assets/planning_field_service/03-intervention-form-scheduled.png)\n"
+"![Intervention list](../../docs/assets/planning_field_service/04-intervention-list.png)\n"
+"![Intervention kanban](../../docs/assets/planning_field_service/05-intervention-kanban.png)\n"
+"![Planning settings](../../docs/assets/planning_field_service/06-planning-settings.png)\n"
+"![Intervention form dark](../../docs/assets/planning_field_service/07-intervention-form-dark.png)\n"
+"![Intervention form mobile](../../docs/assets/planning_field_service/08-intervention-form-mobile.png)\n"
+"\n"
+"## Screenshot limitations\n"
+"\n"
+"The eight PNGs above are the baseline captures already stored under `docs/assets/planning_field_service/`; no new Complete captures were added for this delta, and none of the reference PNGs were copied. The following changed states are covered by Python/browser tests instead of screenshots:\n"
+"\n"
+"- Portal signature modal in portrait and landscape phone layouts (the report page HTML and modal wrapper are checked by the backend/portal tests).\n"
+"- Live Map user-location active state and position toggle (checked by the `web_map` browser test).\n"
+"- Confirmation and rating email renderings (checked through generated mail records; no mail-client view was captured).\n"
+"- In-schedule break / allocation percentage recalculations, self-unassignment warning, and report access-error dialog (backend behavior only).\n"
+""
+msgstr ""
+"# Planning Field Service\n"
+"\n"
+"Complete için Çekirdek Planlama-birleşik Saha Servisi uygulaması.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- `planning.slot` kaydını müşteri bilgileri, telefon, öncelik yıldızları, mola süresi, imza ve dört aşamalı yaşam döngüsüyle (Taslak, Planlandı, İşlemde, Tamamlandı) genişletir.\n"
+"- Çevrimdışı Haversine seyahat mesafesi ve süre tahmini; seyahat bilinçli yeniden planlama ve Otomatik Plan kancaları.\n"
+"- Günlük temizleme cron'u ile isteğe bağlı teknisyen canlı coğrafi konumu.\n"
+"- Müşteri onayı, değerlendirme isteği ve rapor e-postaları.\n"
+"- Saha Servisi Raporu QWeb PDF/HTML ve `/my/field-service` altında müşteri portal yolları.\n"
+"- Complete'in OpenStreetMap motoruna dayalı Harita, Canlı Harita ve Harita-Zaman Çizelgesi görünümleri.\n"
+"- Müşteri, adres ve öncelik için Planlama Analizi SQL boyutları.\n"
+"\n"
+"## Kullanım\n"
+"\n"
+"Bir müdahaleyi başlatmak ve tamamlamak için Planlama -> Haritalar yolunu veya müdahale formunu açın. Özellik anahtarlarını Planlama -> Yapılandırma -> Ayarlar altında açın.\n"
+"\n"
+"## Davranış notları\n"
+"\n"
+"- **Zaman tahsisi:** zaman tahsisli müdahalelerde ayrılan yüzde, ayrılan saatin ayrılan saat artı çizelge içi mola değerine oranını kullanır; formda Mola Süresi'ni düzenlemek ayrılan saati aynı çizelge içi molayla yeniden hesaplar.\n"
+"- **Atama düzenlemesi:** atanmış yönetici olmayan planlama kullanıcıları taslak olmayan müdahalelerini, kaynak listesi dahil düzenleyebilir; kendilerini çıkarmaları, kendini çıkarma politika gerekçesiyle (firma politikası, geçmiş vardiya veya geçmiş son tarih) reddedilir; meslektaş ekleme ve yönetici düzenlemelerine izin verilir.\n"
+"- **Konum ve rapor erişimi:** bir müdahaleyi başlatmak veya tamamlamak, iş konumu sohbet notunu yalnızca iki iş konumu koordinatı da varsa OpenStreetMap bağlantısıyla yayınlar; müşteri OSM gezinme işlemi değişmez. Müdahale raporu, işlemeden önce okuma erişimini denetler ve ardından ilgili verileri yükseltilmiş erişimle okur.\n"
+"- **Onay e-postası:** müşteri onayı yalnızca bir taslak müdahale yayımlandığında (Gönder, Yayınla ve Gönder sihirbazı veya toplu işlem) oluşturulur, firma onay şablonu ve anahtarı üzerinden firma başına gruplanır; varsayılan şablon yedeği kaldırılmıştır. Firma onay şablonunu arşivlemek veya silmek anahtarı da kapatır; yapılandırılmış değerlendirme şablonunu silmek kullanıcı hatası verir, arşivlemek vermez.\n"
+"- **Değerlendirme isteği:** istek müşteri ortağına gider ve ilk herkese açık çalışanın iş iletişim bilgisiyle değerlendirilir; rapor imzaya uygun değilken tamamlamadan veya portal imza akışından bir kez gönderilir; yapılandırılmış şablon parametresi varsayılan yedek olmadan doğrudan okunur.\n"
+"- **Giriş:** herkese açık çalışanlar atandığında bitiş uzatması, mola süresini eklemeden önce ayrılan saati herkese açık çalışan sayısına böler; sonuç sıfırsa 1 saatlik varsayılan uygulanır.\n"
+"- **Portal imzası:** rapor sayfası imza formunu (mevcut tam ad alanı ve tuval, mevcut JSON uç noktası) küçük görünüm alanlarında tam ekran olan, yatay telefon görünümünde (yükseklik en fazla 600 px) ad alanının yanında kapat düğmesi gösteren bir modal iletişim kutusunda açar. Stil sayfası yalnızca ön uç varlık paketiyle gelir.\n"
+"- **Haritalar:** paylaşılan harita kullanıcı konumu araması açık bir bağımsız değişken olmadan çağrıldığında geçerli görünüm verisine çözülür ve kullanıcı konumunun yeni bir kopyasını saklar; geçerli kullanıcıyı bul düğmesi bir kullanıcı konumu gösterilirken etkin bir durum gösterir ve herhangi bir zamanlayıcı veya izlemeyi başlatmadan veya durdurmadan mevcut bulma yolu üzerinden gösterilen konumu kapatıp yeniden açar. Canlı Harita ve Saha Servisi haritası bu davranışı devralır.\n"
+"- **Yaşam döngüsü korumaları:** işlemdeki veya tamamlanmış müdahaleler taslağa veya planlanmamış duruma geri taşınamaz; bir müdahaleyi taslağa yalnızca planlama yöneticileri taşıyabilir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Saha Servisi müdahaleleriyle Planlama çizelgesi](../../docs/assets/planning_field_service/01-planning-schedule-gantt.png)\n"
+"![Kaynağa göre Haritalar](../../docs/assets/planning_field_service/02-maps-by-resource.png)\n"
+"![Müdahale formu](../../docs/assets/planning_field_service/03-intervention-form-scheduled.png)\n"
+"![Müdahale listesi](../../docs/assets/planning_field_service/04-intervention-list.png)\n"
+"![Müdahale kanbanı](../../docs/assets/planning_field_service/05-intervention-kanban.png)\n"
+"![Planlama ayarları](../../docs/assets/planning_field_service/06-planning-settings.png)\n"
+"![Müdahale formu koyu](../../docs/assets/planning_field_service/07-intervention-form-dark.png)\n"
+"![Müdahale formu mobil](../../docs/assets/planning_field_service/08-intervention-form-mobile.png)\n"
+"\n"
+"## Ekran Görüntüsü sınırlamaları\n"
+"\n"
+"Yukarıdaki sekiz PNG, `docs/assets/planning_field_service/` altında zaten saklanan temel yakalamalardır; bu delta için yeni Complete yakalaması eklenmedi ve referans PNG'lerinden hiçbiri kopyalanmadı. Aşağıdaki değişen durumlar ekran görüntüleri yerine Python/tarayıcı testleriyle kapsanır:\n"
+"\n"
+"- Dikey ve yatay telefon düzenlerinde portal imza modali (rapor sayfası HTML'si ve modal sarmalayıcı arka uç/portal testleriyle denetlenir).\n"
+"- Canlı Harita kullanıcı konumu etkin durumu ve konum değiştirme (`web_map` tarayıcı testiyle denetlenir).\n"
+"- Onay ve değerlendirme e-postası görüntüleri (oluşturulan posta kayıtlarıyla denetlenir; posta istemcisi görünümü yakalanmadı).\n"
+"- Çizelge içi mola / tahsis yüzdesi yeniden hesapları, kendini çıkarma uyarısı ve rapor erişim hata iletişim kutusu (yalnızca arka uç davranışı).\n"
+""
+
+#. module: planning_field_service
+#: model:ir.actions.report,print_report_name:planning_field_service.intervention_report
+msgid "'Field Service Report - %s' % object.display_name"
+msgstr "'Saha Servisi Raporu - %s' % object.display_name"
+
+#. module: planning_field_service
+#: model:mail.template,body_html:planning_field_service.mail_template_send_report
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Hello <t t-out=\"object.partner_name or 'there'\"></t>,</p>\n"
+"    <p>Please find your intervention report below.</p>\n"
+"    <p><a t-att-href=\"object.get_portal_url()\">Open the Field Service Report</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Merhaba <t t-out=\"object.partner_name or 'there'\"></t>,</p>\n"
+"    <p>Müdahale raporunuzu aşağıda bulabilirsiniz.</p>\n"
+"    <p><a t-att-href=\"object.get_portal_url()\">Saha Servisi Raporunu Aç</a></p>\n"
+"</div>\n"
+"        "
+
+#. module: planning_field_service
+#: model:mail.template,body_html:planning_field_service.mail_template_data_intervention_details
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Hello <t t-out=\"object.partner_name or 'there'\"></t>,</p>\n"
+"    <p>Your onsite intervention is now scheduled.</p>\n"
+"    <ul>\n"
+"        <li><strong>Start:</strong> <t t-out=\"object.start_datetime\"></t></li>\n"
+"        <li><strong>End:</strong> <t t-out=\"object.end_datetime\"></t></li>\n"
+"        <li t-if=\"object.partner_address\"><strong>Address:</strong> <t t-out=\"object.partner_address\"></t></li>\n"
+"        <li t-if=\"object.partner_phone\"><strong>Phone:</strong> <t t-out=\"object.partner_phone\"></t></li>\n"
+"    </ul>\n"
+"    <p><a t-att-href=\"object.get_portal_url()\">View your intervention</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <p>Merhaba <t t-out=\"object.partner_name or 'there'\"></t>,</p>\n"
+"    <p>Yerinde müdahaleniz artık planlandı.</p>\n"
+"    <ul>\n"
+"        <li><strong>Başlangıç:</strong> <t t-out=\"object.start_datetime\"></t></li>\n"
+"        <li><strong>Bitiş:</strong> <t t-out=\"object.end_datetime\"></t></li>\n"
+"        <li t-if=\"object.partner_address\"><strong>Adres:</strong> <t t-out=\"object.partner_address\"></t></li>\n"
+"        <li t-if=\"object.partner_phone\"><strong>Telefon:</strong> <t t-out=\"object.partner_phone\"></t></li>\n"
+"    </ul>\n"
+"    <p><a t-att-href=\"object.get_portal_url()\">Müdahalenizi görüntüleyin</a></p>\n"
+"</div>\n"
+"        "
+
+#. module: planning_field_service
+#: model:mail.template,body_html:planning_field_service.mail_template_rating_request
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <t t-set=\"access_token\" t-value=\"object._rating_get_access_token()\"></t>\n"
+"    <p>Hello <t t-out=\"object.partner_name or 'there'\"></t>,</p>\n"
+"    <p>Please take a moment to rate the service you received:</p>\n"
+"    <p>\n"
+"        <a t-attf-href=\"/rate/{{ access_token }}/5\">Satisfied</a> |\n"
+"        <a t-attf-href=\"/rate/{{ access_token }}/3\">Okay</a> |\n"
+"        <a t-attf-href=\"/rate/{{ access_token }}/1\">Dissatisfied</a>\n"
+"    </p>\n"
+"    <p>Thank you,<br><t t-out=\"object.company_id.name\"></t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #212529;\">\n"
+"    <t t-set=\"access_token\" t-value=\"object._rating_get_access_token()\"></t>\n"
+"    <p>Merhaba <t t-out=\"object.partner_name or 'there'\"></t>,</p>\n"
+"    <p>Lütfen aldığınız hizmeti değerlendirmek için bir dakikanızı ayırın:</p>\n"
+"    <p>\n"
+"        <a t-attf-href=\"/rate/{{ access_token }}/5\">Memnun</a> |\n"
+"        <a t-attf-href=\"/rate/{{ access_token }}/3\">Fena değil</a> |\n"
+"        <a t-attf-href=\"/rate/{{ access_token }}/1\">Memnun değil</a>\n"
+"    </p>\n"
+"    <p>Teşekkür ederiz,<br><t t-out=\"object.company_id.name\"></t></p>\n"
+"</div>\n"
+"        "
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_kanban_view
+msgid "<i class=\"oi mt-1 flex-shrink-0\" data-icon=\"chat_bubble_outline\" style=\"font-size: 14px;\" title=\"Note\"/>"
+msgstr "<i class=\"oi mt-1 flex-shrink-0\" data-icon=\"chat_bubble_outline\" style=\"font-size: 14px;\" title=\"Not\"/>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid ""
+"<i class=\"oi oi-fw o_button_icon text-success\" data-icon=\"sentiment_satisfied\" invisible=\"rating_last_value &lt; 4\" title=\"Rating\"/>\n"
+"                    <i class=\"oi oi-fw o_button_icon text-warning\" data-icon=\"sentiment_neutral\" invisible=\"rating_last_value &gt;= 4 or rating_last_value &lt; 2.5\" title=\"Rating\"/>\n"
+"                    <i class=\"oi oi-fw o_button_icon text-danger\" data-icon=\"sentiment_dissatisfied\" invisible=\"rating_last_value &gt;= 2.5\" title=\"Rating\"/>"
+msgstr ""
+"<i class=\"oi oi-fw o_button_icon text-success\" data-icon=\"sentiment_satisfied\" invisible=\"rating_last_value &lt; 4\" title=\"Değerlendirme\"/>\n"
+"                    <i class=\"oi oi-fw o_button_icon text-warning\" data-icon=\"sentiment_neutral\" invisible=\"rating_last_value &gt;= 4 or rating_last_value &lt; 2.5\" title=\"Değerlendirme\"/>\n"
+"                    <i class=\"oi oi-fw o_button_icon text-danger\" data-icon=\"sentiment_dissatisfied\" invisible=\"rating_last_value &gt;= 2.5\" title=\"Değerlendirme\"/>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "<i class=\"oi oi-fw o_button_icon\" data-icon=\"public\" title=\"Customer Preview\"/>"
+msgstr "<i class=\"oi oi-fw o_button_icon\" data-icon=\"public\" title=\"Müşteri Önizlemesi\"/>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_gantt_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_kanban_view
+msgid "<i class=\"oi text-muted flex-shrink-0 mt-1\" data-icon=\"person\" style=\"font-size: 14px;\" title=\"Customer\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0 mt-1\" data-icon=\"person\" style=\"font-size: 14px;\" title=\"Müşteri\"/>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_kanban_view
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 14px;\" title=\"Planned Date\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"calendar_today\" style=\"font-size: 14px;\" title=\"Planlanan Tarih\"/>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_gantt_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_kanban_view
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"phone\" style=\"font-size: 14px;\" title=\"Phone\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"phone\" style=\"font-size: 14px;\" title=\"Telefon\"/>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_kanban_view
+msgid "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"verified\" style=\"font-size: 14px;\" title=\"Role\"/>"
+msgstr "<i class=\"oi text-muted flex-shrink-0\" data-icon=\"verified\" style=\"font-size: 14px;\" title=\"Rol\"/>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_res_config_settings_view
+msgid "<span class=\"o_light_label\">Email Template</span>"
+msgstr "<span class=\"o_light_label\">E-posta Şablonu</span>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "<span class=\"o_stat_text\">Customer Preview</span>"
+msgstr "<span class=\"o_stat_text\">Müşteri Önizlemesi</span>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "<span class=\"o_stat_text\">Rating</span>"
+msgstr "<span class=\"o_stat_text\">Değerlendirme</span>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "<span>%)</span>"
+msgstr "<span>%)</span>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "<span>(</span>"
+msgstr "<span>(</span>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "<span>+</span>"
+msgstr "<span>+</span>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_my_home_menu_field_service
+msgid "<span>Field Service</span>"
+msgstr "<span>Saha Servisi</span>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "<span>break</span>"
+msgstr "<span>mola</span>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+msgid "<strong>End:</strong>"
+msgstr "<strong>Bitiş:</strong>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "<strong>Priority:</strong>"
+msgstr "<strong>Öncelik:</strong>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "<strong>Report Date:</strong>"
+msgstr "<strong>Rapor Tarihi:</strong>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+msgid "<strong>Start:</strong>"
+msgstr "<strong>Başlangıç:</strong>"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+msgid "<strong>Status:</strong>"
+msgstr "<strong>Durum:</strong>"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__access_token
+msgid "Access Token"
+msgstr "Erişim Anahtarı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__access_warning
+msgid "Access warning"
+msgstr "Erişim uyarısı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_search_view
+msgid "Active Interventions"
+msgstr "Etkin Müdahaleler"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü İmgesi"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_address
+msgid "Address"
+msgstr "Adres"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_all
+msgid "All"
+msgstr "Tümü"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__allocated_hours
+msgid "Allocated Time"
+msgstr "Ayrılan Zaman"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Amount"
+msgstr "Tutar"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "An intervention in progress or completed cannot be moved back to draft."
+msgstr "İşlemdeki veya tamamlanmış bir müdahale taslağa geri taşınamaz."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "An intervention in progress or completed cannot be unscheduled."
+msgstr "İşlemdeki veya tamamlanmış bir müdahalenin planlaması kaldırılamaz."
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_avg
+msgid "Average Rating"
+msgstr "Ortalama puanı"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_list_view
+msgid "Break"
+msgstr "Mola"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__break_time_label
+msgid "Break Duration"
+msgstr "Mola Süresi"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__break_time
+msgid "Break Time"
+msgstr "Mola Süresi"
+
+#. module: planning_field_service
+#: model:ir.actions.act_window,name:planning_field_service.action_planning_field_service_map_by_resource
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_map_by_resource
+msgid "By Resource"
+msgstr "Kaynağa Göre"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__partner_city
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_city
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_list_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_search_view
+msgid "City"
+msgstr "Semt/İlçe"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+msgid "Close"
+msgstr "Kapat"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+#: code:addons/planning_field_service/static/src/views/patches/field_service_gantt.xml:0
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_dialog_form_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_kanban_view
+msgid "Complete"
+msgstr "Tamamla"
+
+#. module: planning_field_service
+#. odoo-javascript
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+#: code:addons/planning_field_service/static/src/views/fields/field_service_status_bar/field_service_status_bar.js:0
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_slot__state__4_completed
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_search_view
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_res_company__field_service_confirmation_email
+#: model:ir.model.fields,field_description:planning_field_service.field_res_config_settings__field_service_confirmation_email
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_res_config_settings_view
+msgid "Confirmation Email"
+msgstr "Onay E-postası"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_res_company__field_service_confirmation_mail_template_id
+#: model:ir.model.fields,field_description:planning_field_service.field_res_config_settings__field_service_confirmation_mail_template_id
+msgid "Confirmation Email Template"
+msgstr "Onay E-posta Şablonu"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__partner_country_id
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_country_id
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+msgid "Country"
+msgstr "Ülke"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__partner_id
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_id
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_search_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_name
+msgid "Customer Name"
+msgstr "Müşteri Adı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__access_url
+msgid "Customer Portal URL"
+msgstr "Müşteri Portal URL"
+
+#. module: planning_field_service
+#: model:ir.actions.act_window,name:planning_field_service.action_planning_field_service_customer_ratings
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_customer_ratings
+msgid "Customer Ratings"
+msgstr "Müşteri Memnuniyeti"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Customer Signature"
+msgstr "Müşteri İmzası"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_list
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Date"
+msgstr "Tarih"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+msgid "Details"
+msgstr "Detaylar"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_mail_template__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_send__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_report_planning_field_service_worksheet_custom__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_res_company__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_res_partner__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_res_users__display_name
+#: model:ir.model.fields,field_description:planning_field_service.field_resource_resource__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "Dissatisfied"
+msgstr "Memnun Değil"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+msgid "Download PDF"
+msgstr "PDF İndir"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/fields/field_service_status_bar/field_service_status_bar.js:0
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+msgid "Edit / Assign technician"
+msgstr "Düzenle / Teknisyen ata"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_mail_template
+msgid "Email Template"
+msgstr "E-posta Şablonu"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__end_datetime
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Equipment"
+msgstr "Ekipman"
+
+#. module: planning_field_service
+#: model:ir.module.module,shortdesc:base.module_planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_list
+msgid "Field Service"
+msgstr "Saha Servisi"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_report_planning_field_service_worksheet_custom
+msgid "Field Service Intervention Report"
+msgstr "Saha Servisi Müdahale Raporu"
+
+#. module: planning_field_service
+#: model:ir.actions.report,name:planning_field_service.intervention_report
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Field Service Report"
+msgstr "Saha Servisi Raporu"
+
+#. module: planning_field_service
+#: model:mail.template,name:planning_field_service.mail_template_rating_request
+msgid "Field Service: Rating Request"
+msgstr "Saha Servisi: Değerlendirme İsteği"
+
+#. module: planning_field_service
+#: model:ir.actions.server,name:planning_field_service.ir_cron_cleanup_live_location_ir_actions_server
+msgid "Field Service: Remove Outdated Technician Live Locations"
+msgstr "Saha Servisi: Güncelliğini Yitirmiş Teknisyen Canlı Konumlarını Kaldır"
+
+#. module: planning_field_service
+#: model:mail.template,name:planning_field_service.mail_template_send_report
+msgid "Field Service: Send Report"
+msgstr "Saha Servisi: Rapor Gönder"
+
+#. module: planning_field_service
+#: model:mail.template,name:planning_field_service.mail_template_data_intervention_details
+msgid "Field Service: Shift Scheduled"
+msgstr "Saha Servisi: Vardiya Planlandı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş ortakları)"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+msgid "Full name"
+msgstr "Tam ad"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "Happy"
+msgstr "Memnun"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: planning_field_service
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_analysis_report__priority__2
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_slot__priority__2
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+msgid "High"
+msgstr "Yüksek"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:planning_field_service.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:planning_field_service.field_mail_template__id
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__id
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_send__id
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__id
+#: model:ir.model.fields,field_description:planning_field_service.field_report_planning_field_service_worksheet_custom__id
+#: model:ir.model.fields,field_description:planning_field_service.field_res_company__id
+#: model:ir.model.fields,field_description:planning_field_service.field_res_config_settings__id
+#: model:ir.model.fields,field_description:planning_field_service.field_res_partner__id
+#: model:ir.model.fields,field_description:planning_field_service.field_res_users__id
+#: model:ir.model.fields,field_description:planning_field_service.field_resource_resource__id
+msgid "ID"
+msgstr "ID"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: planning_field_service
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisnai bir etkinliği belirtmek için kullanılan simge."
+
+#. module: planning_field_service
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretliyse, yeni mesajlar dikkatinize sunulacak."
+
+#. module: planning_field_service
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__message_has_error
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretliyse, bazı mesajlar gönderi hatası içermektedir."
+
+#. module: planning_field_service
+#. odoo-javascript
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+#: code:addons/planning_field_service/static/src/views/fields/field_service_status_bar/field_service_status_bar.js:0
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_slot__state__3_in_progress
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_search_view
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_list
+msgid "Intervention"
+msgstr "Müdahale"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_activity_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_map_view
+msgid "Interventions"
+msgstr "Müdahaleler"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_resource_resource__live_latitude
+msgid "Live Latitude"
+msgstr "Canlı Enlem"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_resource_resource__live_location_last_update
+msgid "Live Location Updated At"
+msgstr "Canlı Konum Güncellenme Zamanı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_resource_resource__live_longitude
+msgid "Live Longitude"
+msgstr "Canlı Boylam"
+
+#. module: planning_field_service
+#: model:ir.actions.act_window,name:planning_field_service.action_planning_field_service_live_map
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_live_map
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_live_map_view
+msgid "Live Map"
+msgstr "Canlı Harita"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+msgid "Locate technician on map"
+msgstr "Teknisyeni haritada bul"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "Location capture (%(action)s): latitude %(lat).5f, longitude %(lng).5f"
+msgstr "Konum yakalama (%(action)s): enlem %(lat).5f, boylam %(lng).5f"
+
+#. module: planning_field_service
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_analysis_report__priority__0
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_slot__priority__0
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+msgid "Low"
+msgstr "Düşük"
+
+#. module: planning_field_service
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_my_map
+msgid "Map"
+msgstr "Harita"
+
+#. module: planning_field_service
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_maps
+msgid "Maps"
+msgstr "Haritalar"
+
+#. module: planning_field_service
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Malzeme Sembolleri simgesi, örn. kontrol listesi"
+
+#. module: planning_field_service
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_analysis_report__priority__1
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_slot__priority__1
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+msgid "Medium"
+msgstr "Orta"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menü"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: planning_field_service
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_my
+msgid "My"
+msgstr "Benim"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: planning_field_service
+#: model:ir.actions.act_window,name:planning_field_service.action_planning_field_service_my_map
+msgid "My Map"
+msgstr "Haritam"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+#: code:addons/planning_field_service/static/src/views/patches/field_service_gantt.xml:0
+msgid "Navigate"
+msgstr "Gezin"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "Navigate to customer"
+msgstr "Müşteriye git"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_list
+msgid "No interventions found."
+msgstr "Müdahale bulunamadı."
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Not signed"
+msgstr "İmzalanmadı"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Notes"
+msgstr "Notlar"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+msgid "Nothing to schedule"
+msgstr "Planlanacak bir şey yok"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata adedi"
+
+#. module: planning_field_service
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "İşlem gerektiren mesaj sayısı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat hatası olan mesaj adedi"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "Okay"
+msgstr "Tamam"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "Only completed interventions can be signed."
+msgstr "Yalnızca tamamlanmış müdahaleler imzalanabilir."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "Only interventions in progress can be completed."
+msgstr "Yalnızca işlemdeki müdahaleler tamamlanabilir."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "Only planning managers can move an intervention back to draft."
+msgstr "Bir müdahaleyi taslağa yalnızca planlama yöneticileri taşıyabilir."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "Only scheduled interventions can be started."
+msgstr "Yalnızca planlanmış müdahaleler başlatılabilir."
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.js:0
+msgid "Open Shifts"
+msgstr "Açık Vardiyalar"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_phone
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: planning_field_service
+#: model:ir.module.module,summary:base.module_planning_field_service
+msgid "Plan, dispatch, execute, and report onsite customer interventions"
+msgstr "Yerinde müşteri müdahalelerini planlayın, yönlendirin, yürütün ve raporlayın"
+
+#. module: planning_field_service
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_all_planning
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_my_planning
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_my_planning_internal_user
+msgid "Planning"
+msgstr "Planlama"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "Please draw your signature."
+msgstr "Lütfen imzanızı çizin."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "Please enter the signer name."
+msgstr "Lütfen imzalayanın adını girin."
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__access_url
+msgid "Portal Access URL"
+msgstr "Portal Erişim URL"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__priority
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__priority
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_search_view
+msgid "Priority"
+msgstr "Öncelik"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Product"
+msgstr "Ürün"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_planning_send
+msgid "Publish and Send Schedule Wizard"
+msgstr "Çizelge Yayınlama ve Gönderme Sihirbazı"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_avg_text
+msgid "Rating Avg Text"
+msgstr "Değerlendirme Ort Metni"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_res_config_settings__rating_shift_request_mail_template_id
+msgid "Rating Email Template"
+msgstr "Değerlendirme E-posta Şablonu"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_last_label
+msgid "Rating Label"
+msgstr "Değerlendirme Etiketi"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_last_feedback
+msgid "Rating Last Feedback"
+msgstr "Son Geribildirim Değerlendirmesi"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_last_image
+msgid "Rating Last Image"
+msgstr "Son Resmin Değerlendirmesi"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_last_value
+msgid "Rating Last Value"
+msgstr "Değerlendirme Son Değer"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_percentage_satisfaction
+msgid "Rating Satisfaction"
+msgstr "Değerlendirme Memnuniyeti"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_last_text
+msgid "Rating Text"
+msgstr "Değerlendirme Metni"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_count
+msgid "Rating count"
+msgstr "Değerlendirme sayısı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_ir_actions_report
+msgid "Report Action"
+msgstr "Rapor İşlemi"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "Report signed electronically by %s."
+msgstr "Rapor %s tarafından elektronik olarak imzalandı."
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.js:0
+#: model:ir.model,name:planning_field_service.model_resource_resource
+msgid "Resource"
+msgstr "Kaynak"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS İleti hatası"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+msgid "Schedule"
+msgstr "Planla"
+
+#. module: planning_field_service
+#. odoo-javascript
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+#: code:addons/planning_field_service/static/src/views/fields/field_service_status_bar/field_service_status_bar.js:0
+msgid "Scheduled"
+msgstr "Planlandı"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_list
+msgid "Search"
+msgstr "Arama"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_list
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "Select customer..."
+msgstr "Müşteri seçin..."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "Self-unassignment"
+msgstr "Kendini çıkarma"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "Self-unassignment is disabled by company policy."
+msgstr "Kendini vardiyadan çıkarma firma politikası gereği devre dışı."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "Send Report"
+msgstr "Rapor Gönder"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_res_config_settings_view
+msgid "Send a confirmation email to the customer when a shift is published"
+msgstr "Bir vardiya yayınlandığında müşteriye onay e-postası gönder"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Serial/Lot Number"
+msgstr "Seri/Lot Numarası"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.js:0
+msgid "Shift"
+msgstr "Vardiya"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_planning_analysis_report
+msgid "Shift Allocation Analysis"
+msgstr "Vardiya Tahsis Analizi"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__show_customer_preview
+msgid "Show Customer Preview"
+msgstr "Müşteri Önizlemesini Göster"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__show_sign_report
+msgid "Show Sign Report"
+msgstr "İmza Raporunu Göster"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+msgid "Sign Report"
+msgstr "İmza Raporu"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+msgid "Sign report"
+msgstr "Raporu imzala"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__worksheet_signature
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Signature"
+msgstr "İmza"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__worksheet_signed_by
+msgid "Signed By"
+msgstr "İmzalayan"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+#: code:addons/planning_field_service/static/src/views/patches/field_service_gantt.xml:0
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_dialog_form_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_form_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_kanban_view
+msgid "Start"
+msgstr "Başla"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__partner_state_id
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_state_id
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+msgid "State"
+msgstr "İl/Eyalet"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__state
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_search_view
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_list
+msgid "Status"
+msgstr "Durum"
+
+#. module: planning_field_service
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere dayalı durum\n"
+"Geciken: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecek aktiviteler."
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__partner_street
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_street
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+msgid "Street"
+msgstr "Sokak/Cadde"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__partner_street2
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_street2
+msgid "Street2"
+msgstr "Adres2"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.js:0
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_detail
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_list
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Technician"
+msgstr "Teknisyen"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "The deadline to remove yourself from this shift has passed."
+msgstr "Kendinizi bu vardiyadan çıkarma süresi doldu."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "The signature image is empty."
+msgstr "İmza görseli boş."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "The signature image is invalid."
+msgstr "İmza görseli geçersiz."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "This intervention is already completed."
+msgstr "Bu müdahale zaten tamamlandı."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "This intervention report does not exist."
+msgstr "Bu müdahale raporu mevcut değil."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "This intervention report is not available."
+msgstr "Bu müdahale raporu kullanılamıyor."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "This report has already been signed."
+msgstr "Bu rapor zaten imzalandı."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/mail_template.py:0
+msgid "This template is configured for customer rating requests. Choose another template or disable the feature before deleting it."
+msgstr "Bu şablon müşteri değerlendirme istekleri için yapılandırılmıştır. Silmeden önce başka bir şablon seçin veya özelliği devre dışı bırakın."
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Time &amp; Materials"
+msgstr "Zaman ve Malzeme"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Time Spent"
+msgstr "Harcanan Zaman"
+
+#. module: planning_field_service
+#: model:ir.actions.act_window,name:planning_field_service.action_planning_field_service_map_timeline
+#: model:ir.ui.menu,name:planning_field_service.planning_field_service_menu_map_timeline
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_slot_map_timeline_view
+msgid "Timeline"
+msgstr "Zaman Çizelgesi"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Timesheets"
+msgstr "Çalışma Çizelgeleri"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+msgid "Toggle To Schedule panel"
+msgstr "Planlama panelini aç/kapat"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__travel_distance_in
+msgid "Travel Distance In (km)"
+msgstr "Seyahat Mesafesi Giriş (km)"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__travel_distance_out
+msgid "Travel Distance Out (km)"
+msgstr "Seyahat Mesafesi Çıkış (km)"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__travel_time_in
+msgid "Travel Time In (h)"
+msgstr "Seyahat Süresi Giriş (sa)"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__travel_time_out
+msgid "Travel Time Out (h)"
+msgstr "Seyahat Süresi Çıkış (sa)"
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__travel_times_up_to_date
+msgid "Travel Times Up To Date"
+msgstr "Seyahat Süreleri Güncel"
+
+#. module: planning_field_service
+#: model:ir.model.fields,help:planning_field_service.field_planning_slot__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna etkinliğinin türü."
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.worksheet_custom
+msgid "Unit Price"
+msgstr "Birim Fiyat"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+msgid "Unschedule"
+msgstr "Planlamayı Kaldır"
+
+#. module: planning_field_service
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_analysis_report__priority__3
+#: model:ir.model.fields.selection,name:planning_field_service.selection__planning_slot__priority__3
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+msgid "Urgent"
+msgstr "Acil"
+
+#. module: planning_field_service
+#: model:ir.model,name:planning_field_service.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "View on map"
+msgstr "Haritada gör"
+
+#. module: planning_field_service
+#: model_terms:ir.ui.view,arch_db:planning_field_service.portal_field_service_list
+msgid "View report"
+msgstr "Raporu gör"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/controllers/portal.py:0
+msgid "You cannot access this intervention report."
+msgstr "Bu müdahale raporuna erişemezsiniz."
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "You cannot remove yourself from a past shift."
+msgstr "Geçmiş bir vardiyadan kendinizi çıkaramazsınız."
+
+#. module: planning_field_service
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_analysis_report__partner_zip
+#: model:ir.model.fields,field_description:planning_field_service.field_planning_slot__partner_zip
+#: model_terms:ir.ui.view,arch_db:planning_field_service.field_service_analysis_search_view
+msgid "ZIP"
+msgstr "PK"
+
+#. module: planning_field_service
+#. odoo-javascript
+#: code:addons/planning_field_service/static/src/views/map/field_service_map.xml:0
+msgid "to schedule"
+msgstr "planlanacak"
+
+#. module: planning_field_service
+#. odoo-python
+#: code:addons/planning_field_service/models/planning_slot.py:0
+msgid "update"
+msgstr "güncelle"
+
+#. module: planning_field_service
+#: model:mail.template,subject:planning_field_service.mail_template_send_report
+msgid "{{ object.company_id.name }}: Field Service Report - {{ object.display_name }}"
+msgstr "{{ object.company_id.name }}: Saha Servisi Raporu - {{ object.display_name }}"
+
+#. module: planning_field_service
+#: model:mail.template,subject:planning_field_service.mail_template_rating_request
+msgid "{{ object.company_id.name }}: How did we do on {{ object.display_name }}?"
+msgstr "{{ object.company_id.name }}: {{ object.display_name }} için nasıl gittik?"
+
+#. module: planning_field_service
+#: model:mail.template,subject:planning_field_service.mail_template_data_intervention_details
+msgid "{{ object.company_id.name }}: Intervention scheduled - {{ object.display_name }}"
+msgstr "{{ object.company_id.name }}: Müdahale planlandı - {{ object.display_name }}"
