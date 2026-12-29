@@ -8,6 +8,8 @@ import { ORM } from "@web/core/orm_plugin";
 import { BusPlugin } from "@bus/services/bus_plugin";
 import { user } from "@web/core/user";
 
+import { groupAttributeValues } from "./prep_display_attributes";
+
 export const PREP_EVENTS = {
     LOAD_ORDERS: "LOAD_ORDERS",
     CHANGE_STATE_STATUS: "CHANGE_STATE_STATUS",
@@ -248,6 +250,13 @@ export class PrepDisplayService extends Plugin {
         const prepOrderMap = new Map(prepOrders.map((order) => [toNumber(order.id), order]));
         const prepLines = payload["pos.prep.line"] || [];
         const additional = payload.additional || {};
+        const attributes = payload["product.attribute"] || [];
+        const attributeValues = payload["product.template.attribute.value"] || [];
+        const customValues = payload["product.attribute.custom.value"] || [];
+        const attributeValueMap = new Map(
+            attributeValues.map((value) => [toNumber(value.id), value])
+        );
+        const customValueMap = new Map(customValues.map((value) => [toNumber(value.id), value]));
 
         const cardsByKey = new Map();
         for (const rawLine of prepLines) {
@@ -264,6 +273,13 @@ export class PrepDisplayService extends Plugin {
             line.product = productMap.get(line.product_id) || null;
             line.stage = stageMap.get(line.stage_id) || null;
             line.orderline = orderLineMap.get(line.pos_order_line_id) || null;
+            line.attributeEntries = this._lineAttributeEntries(
+                line,
+                attributes,
+                attributeValues,
+                attributeValueMap,
+                customValueMap
+            );
             if (line.orderline) {
                 line.orderline.product = productMap.get(toNumber(line.orderline.product_id)) || null;
             }
@@ -323,6 +339,24 @@ export class PrepDisplayService extends Plugin {
             card.lines.sort((a, b) => (a.id || 0) - (b.id || 0));
         }
         this.data.set({ stages, cards, categories, products, presets, configs });
+    }
+
+    _lineAttributeEntries(line, attributes, attributeValues, attributeValueMap, customValueMap) {
+        const rawValues = [...(line.attribute_value_ids || [])];
+        for (const customId of line.orderline?.custom_attribute_value_ids || []) {
+            const custom = customValueMap.get(toNumber(customId));
+            if (!custom) {
+                continue;
+            }
+            const templateValue = attributeValueMap.get(
+                toNumber(custom.custom_product_template_attribute_value_id)
+            );
+            rawValues.push({
+                name: custom.custom_value || "",
+                attribute_id: templateValue ? templateValue.attribute_id : false,
+            });
+        }
+        return groupAttributeValues(rawValues, attributes, attributeValues);
     }
 
     get stages() {

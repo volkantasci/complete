@@ -31,7 +31,7 @@ class PosPreparationDisplayController(http.Controller):  # pdis
                 'access_token': display.access_token,
             },
             'prep_display_id': display.id,
-            'pos_config_id': display._get_pos_config_ids()[:1].id or False,
+            'pos_config_id': display.pos_config_ids[:1].id or False,
             'nomenclature_id': False,
         }
         theme = request.httprequest.cookies.get('prep_theme', 'light')

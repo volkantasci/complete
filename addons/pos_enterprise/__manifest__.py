@@ -27,6 +27,7 @@
         ],
         'point_of_sale._assets_pos': [
             'pos_enterprise/static/src/pos/pos_config_patch.js',
+            'pos_enterprise/static/src/pos/prep_sync_context.js',
             'pos_enterprise/static/src/pos/pos_store_patch.js',
             'pos_enterprise/static/src/pos/burger_menu_patch.js',
             'pos_enterprise/static/src/pos/burger_menu_patch.xml',
@@ -37,6 +38,11 @@
             'pos_enterprise/static/src/prep_display/**/*.js',
             'pos_enterprise/static/src/prep_display/**/*.xml',
             'pos_enterprise/static/src/prep_display/prep_display.scss',
+        ],
+        'web.assets_unit_tests': [
+            'pos_enterprise/static/tests/**/*.test.js',
+            'pos_enterprise/static/src/prep_display/prep_display_attributes.js',
+            'pos_enterprise/static/src/pos/prep_sync_context.js',
         ],
         'pos_preparation_display.assets_dark': [  # pdis
             ('include', 'pos_preparation_display.assets'),  # pdis
