@@ -1,0 +1,47 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* mrp_subcontracting_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:06+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: mrp_subcontracting_enterprise
+#: model:ir.module.module,description:base.module_mrp_subcontracting_enterprise
+msgid ""
+"# MRP Subcontracting Enterprise (`mrp_subcontracting_enterprise`)\n"
+"\n"
+"Clean-room AGPL-3.0-only Subcontracting Portal service compatibility bridge for Complete on Odoo 20.0 Community.\n"
+"\n"
+"## Features\n"
+"- Safely removes backend-only services (`studio`, `studio_legacy`, `spreadsheet`) from the Subcontracting Portal service registry prior to portal webclient boot.\n"
+""
+msgstr ""
+"# MRP Fason Kurumsal (`mrp_subcontracting_enterprise`)\n"
+"\n"
+"Odoo 20.0 Topluluk üzerinde Complete için temiz oda AGPL-3.0-only Fason Portalı hizmet uyumluluk köprüsü.\n"
+"\n"
+"## Özellikler\n"
+"- Portal web istemcisi açılmadan önce yalnızca arka uca özgü hizmetleri (`studio`, `studio_legacy`, `spreadsheet`) Fason Portalı hizmet kayıt defterinden güvenle kaldırır.\n"
+""
+
+#. module: mrp_subcontracting_enterprise
+#: model:ir.module.module,shortdesc:base.module_mrp_subcontracting_enterprise
+msgid "MRP Subcontracting Enterprise"
+msgstr "MRP Fason Kurumsal"
+
+#. module: mrp_subcontracting_enterprise
+#: model:ir.module.module,summary:base.module_mrp_subcontracting_enterprise
+msgid "Subcontracting portal webclient compatibility bridge"
+msgstr "Fason portalı web istemcisi uyumluluk köprüsü"
+

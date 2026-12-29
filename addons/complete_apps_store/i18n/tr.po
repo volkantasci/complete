@@ -1,0 +1,98 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* complete_apps_store
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:06+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: complete_apps_store
+#: model:ir.model,name:complete_apps_store.model_ir_actions_act_window
+msgid "Action Window"
+msgstr "Eylem Penceresi"
+
+#. module: complete_apps_store
+#: model:ir.module.module,shortdesc:base.module_complete_apps_store
+msgid "Complete Apps Store & Settings Bridge"
+msgstr "Complete Uygulama Mağazası ve Ayarlar Köprüsü"
+
+#. module: complete_apps_store
+#: model:ir.module.module,description:base.module_complete_apps_store
+msgid ""
+"Complete Apps Store & Settings Bridge\n"
+"=====================================\n"
+"\n"
+"Automatically installed alongside ``web_enterprise`` to ensure:\n"
+"\n"
+"- Vendor-upsell ``to_buy=True`` placeholder cards and external ``odoo.com/pricing``\n"
+"  Upgrade buttons are removed from the Apps screen.\n"
+"- Settings ``upgrade_boolean`` toggles render without purple \"Enterprise\" badges and\n"
+"  never redirect users to external vendor upgrade popups.\n"
+"- Core Settings toggles (Budgets, Invoice/Expense/CV OCR, Live Currency Rates, Batch\n"
+"  Payments, Sales Commissions) map directly to their open-source Complete and OCA\n"
+"  equivalents.\n"
+""
+msgstr ""
+"Complete Uygulama Mağazası ve Ayarlar Köprüsü\n"
+"=============================================\n"
+"\n"
+"``web_enterprise`` ile birlikte otomatik olarak kurulur ve şunları sağlar:\n"
+"\n"
+"- Satıcı yükseltme ``to_buy=True`` yer tutucu kartları ve harici ``odoo.com/pricing``\n"
+"  Yükselt düğmeleri Uygulamalar ekranından kaldırılır.\n"
+"- Ayarlar ``upgrade_boolean`` anahtarları mor \"Enterprise\" rozetleri olmadan görünür ve\n"
+"  kullanıcıları asla harici satıcı yükseltme açılır pencerelerine yönlendirmez.\n"
+"- Temel Ayarlar anahtarları (Bütçeler, Fatura/Masraf/CV OCR, Canlı Döviz Kurları, Toplu\n"
+"  Ödemeler, Satış Komisyonları) doğrudan açık kaynak Complete ve OCA karşılıklarına\n"
+"  eşlenir.\n"
+""
+
+#. module: complete_apps_store
+#: model_terms:ir.ui.view,arch_db:complete_apps_store.view_module_filter_complete
+msgid "Complete Suite"
+msgstr "Complete Paketi"
+
+#. module: complete_apps_store
+#: model:ir.model,name:complete_apps_store.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: complete_apps_store
+#: model:ir.model.fields,field_description:complete_apps_store.field_ir_actions_act_window__display_name
+#: model:ir.model.fields,field_description:complete_apps_store.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: complete_apps_store
+#: model:ir.model.fields,field_description:complete_apps_store.field_ir_actions_act_window__id
+#: model:ir.model.fields,field_description:complete_apps_store.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: complete_apps_store
+#: model:ir.module.module,summary:base.module_complete_apps_store
+msgid "Removes Enterprise upsells from Apps and Settings and bridges Complete settings"
+msgstr "Uygulamalar ve Ayarlar ekranlarından Enterprise satış yükseltmelerini kaldırır ve Complete ayarlarını köprüler"
+
+#. module: complete_apps_store
+#. odoo-python
+#: code:addons/complete_apps_store/models/res_config_settings.py:0
+msgid "The following optional external connectors are not included in this installation: %s."
+msgstr "Aşağıdaki isteğe bağlı harici bağlayıcılar bu kuruluma dahil değildir: %s."
+
+#. module: complete_apps_store
+#. odoo-javascript
+#: code:addons/complete_apps_store/static/src/js/complete_settings_patch.js:0
+msgid "This optional connector is not installed in this Complete instance."
+msgstr "Bu isteğe bağlı bağlayıcı bu Complete örneğinde kurulu değildir."
+
