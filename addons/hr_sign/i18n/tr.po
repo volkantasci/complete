@@ -1,0 +1,460 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 15:05+0000\n"
+"PO-Revision-Date: 2026-12-29 18:15+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_sign
+#: model:ir.module.module,description:base.module_hr_sign
+msgid ""
+"# Contract - Signature (`hr_sign`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Employees** (`hr`) with **Sign** (`sign`).\n"
+"\n"
+"- **Dependencies:** `hr`, `sign`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Grants HR Administrators (`hr.group_hr_manager`) implied Sign User (`sign.group_sign_user`) permissions and links deduplicated `sign.request` records across `hr.employee`, `hr.employee.public`, and `hr.version`.\n"
+"- Exposes the **Signature Requests** smart button (with restricted read-only employee kanban fallback) and blocks deletion of contract versions while active or completed signature requests remain linked.\n"
+"- Provides the contextual **Signature Request** wizard (`hr.contract.sign.document.wizard`) supporting single- and two-role templates, live Work/Private email resolution preview, missing-email danger toast notifications without orphan requests, single-signer HR Responsible **Sign Now** direct flow with automatic employee work-contact CC linking, and automated sending for HR Activity Plan signature steps.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Employee form with Signature Requests smart button](../../docs/assets/hr_sign/05-hr-sign-employee-form.png)\n"
+"\n"
+"![Employee Signature Request modal with Work and Private email preview](../../docs/assets/hr_sign/06-hr-sign-wizard.png)\n"
+"\n"
+"![Employee Signature Requests kanban view](../../docs/assets/hr_sign/07-hr-sign-requests-kanban.png)\n"
+""
+msgstr ""
+"# Sözleşme - İmza (`hr_sign`)\n"
+"\n"
+"**Çalışanlar** (`hr`) ile **İmza** (`sign`) modüllerini birbirine bağlayan otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `hr`, `sign`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- İK Yöneticilerine (`hr.group_hr_manager`) örtük İmza Kullanıcısı (`sign.group_sign_user`) izinleri verir ve tekilleştirilmiş `sign.request` kayıtlarını `hr.employee`, `hr.employee.public` ve `hr.version` arasında bağlar.\n"
+"- **İmza Talepleri** akıllı düğmesini (kısıtlı salt okunur çalışan kanban yedeğiyle) sunar ve etkin ya da tamamlanmış imza talepleri bağlıyken sözleşme sürümlerinin silinmesini engeller.\n"
+"- Tek ve iki rollü şablonları, canlı İş/Özel e-posta çözümleme önizlemesini, yetim talep oluşturmadan eksik e-posta tehlike bildirimlerini, çalışan iş kontağı CC bağlantısıyla otomatik tek imzalı İK Sorumlusu **Şimdi İmzala** doğrudan akışını ve İK Aktivite Planı imza adımları için otomatik gönderimi destekleyen bağlamsal **İmza Talebi** sihirbazını (`hr.contract.sign.document.wizard`) sağlar.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![İmza Talepleri akıllı düğmeli Çalışan formu](../../docs/assets/hr_sign/05-hr-sign-employee-form.png)\n"
+"\n"
+"![İş ve Özel e-posta önizlemeli Çalışan İmza Talebi modalı](../../docs/assets/hr_sign/06-hr-sign-wizard.png)\n"
+"\n"
+"![Çalışan İmza Talepleri kanban görünümü](../../docs/assets/hr_sign/07-hr-sign-requests-kanban.png)\n"
+""
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "%(emp)s does not have a %(kind)s email configured."
+msgstr "%(emp)s için yapılandırılmış bir %(kind)s e-postası yok."
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_mail_activity_plan_template__sign_activity_category
+msgid "Action"
+msgstr "'Eylem'"
+
+#. module: hr_sign
+#: model:ir.model.fields,help:hr_sign.field_mail_activity_plan_template__sign_activity_category
+msgid "Actions may trigger specific behavior like opening calendar view or automatically mark as done when a document is uploaded"
+msgstr "Eylemler, takvim görünümünü açma gibi belirli davranışları tetikleyebilir veya bir belge yüklendiği zaman otomatik olarak yapılmış olarak işaretleyebilir"
+
+#. module: hr_sign
+#: model:ir.model,name:hr_sign.model_mail_activity_plan_template
+msgid "Activity plan template"
+msgstr "Aktivite planı şablonu"
+
+#. module: hr_sign
+#: model:ir.model,name:hr_sign.model_mail_activity_schedule
+msgid "Activity schedule plan Wizard"
+msgstr "Aktivite zamanlama planı Sihirbazı"
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Add contacts to copy..."
+msgstr "Kopyalanacak kişileri ekleyin..."
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__attachment_ids
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__sign_template_responsible_ids
+msgid "Available Roles"
+msgstr "Kullanılabilir Roller"
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/models/hr_sign_models.py:0
+msgid "Cannot delete contract version '%(ver)s' while active or completed signature requests are attached. Archive it instead."
+msgstr "Etkin veya tamamlanmış imza talepleri bağlıyken '%(ver)s' sözleşme sürümü silinemez. Bunun yerine arşivleyin."
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "Choose at least one template to send for signature."
+msgstr "İmzaya göndermek için en az bir şablon seçin."
+
+#. module: hr_sign
+#: model:ir.module.module,shortdesc:base.module_hr_sign
+msgid "Contract - Signature"
+msgstr "Sözleşme - İmza"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__version_id
+msgid "Contract Version"
+msgstr "Sözleşme Sürümü"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__cc_partner_ids
+msgid "Copy to"
+msgstr "Kopya"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: hr_sign
+#: model:sign.item.role,name:hr_sign.sign_item_role_default
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Discard"
+msgstr "Sil"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__display_name
+#: model:ir.model.fields,field_description:hr_sign.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_sign.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:hr_sign.field_hr_version__display_name
+#: model:ir.model.fields,field_description:hr_sign.field_mail_activity_plan_template__display_name
+#: model:ir.model.fields,field_description:hr_sign.field_mail_activity_schedule__display_name
+#: model:ir.model.fields,field_description:hr_sign.field_res_users__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__sign_template_ids
+msgid "Documents to sign"
+msgstr "İmzalanacak belgeler"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__possible_template_ids
+msgid "Eligible Templates"
+msgstr "Uygun Şablonlar"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__mail_to
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Email"
+msgstr "E-posta"
+
+#. module: hr_sign
+#: model:ir.model,name:hr_sign.model_hr_employee
+#: model:ir.model.fields.selection,name:hr_sign.selection__hr_contract_sign_document_wizard__signing_employee__employee
+#: model:sign.item.role,name:hr_sign.sign_item_role_employee_signatory
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_sign
+#: model:ir.model,name:hr_sign.model_hr_version
+msgid "Employee Record"
+msgstr "Çalışan Kaydı"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__employee_role_id
+#: model:ir.model.fields,field_description:hr_sign.field_mail_activity_plan_template__employee_role_id
+msgid "Employee Role"
+msgstr "Çalışan Rolü"
+
+#. module: hr_sign
+#: model:ir.model,name:hr_sign.model_hr_contract_sign_document_wizard
+msgid "Employee Signature Request Wizard"
+msgstr "Çalışan İmza Talebi Sihirbazı"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__employee_ids
+msgid "Employees"
+msgstr "Çalışanlar"
+
+#. module: hr_sign
+#: model:ir.model.fields.selection,name:hr_sign.selection__hr_contract_sign_document_wizard__signing_employee__hr_responsible
+#: model:sign.item.role,name:hr_sign.sign_item_role_job_responsible
+msgid "HR Responsible"
+msgstr "İK Sorumlusu"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__id
+#: model:ir.model.fields,field_description:hr_sign.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_sign.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:hr_sign.field_hr_version__id
+#: model:ir.model.fields,field_description:hr_sign.field_mail_activity_plan_template__id
+#: model:ir.model.fields,field_description:hr_sign.field_mail_activity_schedule__id
+#: model:ir.model.fields,field_description:hr_sign.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Mail Options"
+msgstr "Posta Seçenekleri"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__message
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "Missing Email Address"
+msgstr "Eksik E-posta Adresi"
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "No active signature templates with one or two signer roles were found."
+msgstr "Bir veya iki imzalayan rollü etkin imza şablonu bulunamadı."
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/models/hr_sign_models.py:0
+msgid "Only HR Administrators can request employee signatures."
+msgstr "Çalışan imzalarını yalnızca İK Yöneticileri talep edebilir."
+
+#. module: hr_sign
+#: model:ir.model.fields.selection,name:hr_sign.selection__hr_contract_sign_document_wizard__mail_to__private
+msgid "Private"
+msgstr "Özel"
+
+#. module: hr_sign
+#: model:ir.model,name:hr_sign.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Herkese Açık Personel"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__mail_displayed
+msgid "Resolved Email"
+msgstr "Çözümlenen E-posta"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__responsible_id
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "Select a responsible user with a contact record."
+msgstr "Kontak kaydı olan bir sorumlu kullanıcı seçin."
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "Select an HR Responsible signer for two-role templates."
+msgstr "İki rollü şablonlar için bir İK Sorumlusu imzalayan seçin."
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Select templates..."
+msgstr "Şablonlar seçin..."
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Send"
+msgstr "Gönder"
+
+#. module: hr_sign
+#: model:ir.module.module,summary:base.module_hr_sign
+msgid "Send and track signature requests for employees, versions, and activity plans"
+msgstr "Çalışanlar, sürümler ve aktivite planları için imza talepleri gönderin ve takip edin"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__show_sign_now
+msgid "Show Sign Now"
+msgstr "Şimdi İmzala'yı Göster"
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Sign Now"
+msgstr "Şimdi İmzala"
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Sign Request Options"
+msgstr "İmza Talebi Seçenekleri"
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/models/hr_sign_models.py:0
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+#: model:ir.actions.server,name:hr_sign.action_signature_request_multi
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Signature Request"
+msgstr "İmza Talebi"
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/models/hr_sign_models.py:0
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "Signature Request - %s"
+msgstr "İmza Talebi - %s"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_employee__sign_request_count
+#: model:ir.model.fields,field_description:hr_sign.field_hr_employee_public__sign_request_count
+#: model:ir.model.fields,field_description:hr_sign.field_hr_version__sign_request_count
+msgid "Signature Request Count"
+msgstr "İmza Talebi Sayısı"
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Signature Request subject..."
+msgstr "İmza Talebi konusu..."
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/models/hr_sign_models.py:0
+#: model:ir.model.fields,field_description:hr_sign.field_hr_employee__sign_request_ids
+#: model:ir.model.fields,field_description:hr_sign.field_hr_employee_public__sign_request_ids
+#: model:ir.model.fields,field_description:hr_sign.field_hr_version__sign_request_ids
+#: model_terms:ir.ui.view,arch_db:hr_sign.hr_employee_public_view_form
+#: model_terms:ir.ui.view,arch_db:hr_sign.hr_employee_sign_view_form
+msgid "Signature Requests"
+msgstr "İmza Talepleri"
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "Signature requested for:"
+msgstr "İmza talep edilen:"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__signing_employee
+msgid "Signer"
+msgstr "İmzalayan"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_mail_activity_plan_template__responsible_count
+msgid "Signer Role Count"
+msgstr "İmzalayan Rol Sayısı"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__is_single_signer
+msgid "Single Signer Mode"
+msgstr "Tek İmzalayan Modu"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__subject
+msgid "Subject"
+msgstr "Konu"
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "Template '%s' must declare either one or two signer roles."
+msgstr "'%s' şablonu bir veya iki imzalayan rolü bildirmelidir."
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__template_warning
+msgid "Template Notice"
+msgstr "Şablon Uyarısı"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_mail_activity_plan_template__sign_template_responsible_ids
+msgid "Template Roles"
+msgstr "Şablon Rolleri"
+
+#. module: hr_sign
+#: model:ir.model.fields,field_description:hr_sign.field_hr_contract_sign_document_wizard__has_both_template
+msgid "Two-Signer Template Selected"
+msgstr "İki İmzalayanlı Şablon Seçildi"
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Upload PDF"
+msgstr "PDF Yükle"
+
+#. module: hr_sign
+#: model:ir.model,name:hr_sign.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: hr_sign
+#: model:ir.model.fields.selection,name:hr_sign.selection__hr_contract_sign_document_wizard__mail_to__work
+msgid "Work"
+msgstr "İş"
+
+#. module: hr_sign
+#: model_terms:ir.ui.view,arch_db:hr_sign.view_hr_contract_sign
+msgid "Write a message for the signers..."
+msgstr "İmzalayanlar için bir mesaj yazın..."
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/models/hr_sign_models.py:0
+msgid "You are not authorized to inspect another employee's signature requests."
+msgstr "Başka bir çalışanın imza taleplerini inceleme yetkiniz yok."
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/models/hr_sign_models.py:0
+msgid "You can only view signature requests linked to your own profile."
+msgstr "Yalnızca kendi profilinize bağlı imza taleplerini görüntüleyebilirsiniz."
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/models/hr_sign_models.py:0
+msgid "You can only view your own signature requests."
+msgstr "Yalnızca kendi imza taleplerinizi görüntüleyebilirsiniz."
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "private"
+msgstr "özel"
+
+#. module: hr_sign
+#. odoo-python
+#: code:addons/hr_sign/wizard/contract_sign_wizard.py:0
+msgid "work"
+msgstr "iş"
