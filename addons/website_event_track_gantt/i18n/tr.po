@@ -1,0 +1,280 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_event_track_gantt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 18:12+0000\n"
+"PO-Revision-Date: 2026-12-29 18:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_event_track_gantt
+#: model_terms:ir.ui.view,arch_db:website_event_track_gantt.event_track_gantt_timeline
+msgid "<strong class=\"o_track_popover_label\">Proposed By —</strong>"
+msgstr "<strong class=\"o_track_popover_label\">Öneren —</strong>"
+
+#. module: website_event_track_gantt
+#: model_terms:ir.ui.view,arch_db:website_event_track_gantt.event_track_gantt_timeline
+msgid "<strong class=\"o_track_popover_label\">Start —</strong>"
+msgstr "<strong class=\"o_track_popover_label\">Başlangıç —</strong>"
+
+#. module: website_event_track_gantt
+#: model:ir.module.module,description:base.module_website_event_track_gantt
+msgid ""
+"=====================\n"
+"Event Tracks Timeline\n"
+"=====================\n"
+"\n"
+"A Gantt (timeline) view for the tracks of an event. The bridge adds the\n"
+"**Gantt** view mode to the two track actions of the event tracks application, so\n"
+"that the tracks of an event can be looked at, moved, resized and planned on a\n"
+"time grid, in rows by location.\n"
+"\n"
+"User documentation: ``docs/modules/event_track_gantt.md``.\n"
+"\n"
+"Features\n"
+"========\n"
+"\n"
+"* The event form's **Tracks** button opens the tracks of that event. When the\n"
+"  view is shown it starts on the event's first day and on a range that fits the\n"
+"  event: a day, a week, a month or a year. The day is the calendar day, in the\n"
+"  browser's time zone, of the earliest start among the event and its tracks.\n"
+"* In developer mode, **Events > Tracks** lists the tracks of every event. Its\n"
+"  Gantt view opens on the Year range, grouped by Location.\n"
+"* A track without a location sits in the \"Undefined Location\" row. A track\n"
+"  without a start has no pill.\n"
+"* The popover of a pill shows the track's title, its start and, when the track\n"
+"  has one, the name of the speaker.\n"
+"* The track dialog is the event track form without the stage bar, the\n"
+"  wishlist button and the publish button, and with a footer of its own: Save,\n"
+"  Discard, Unschedule and a bin button that deletes after a confirmation. Which\n"
+"  buttons show follows the user's access rights on tracks: Events\n"
+"  administrators see all of them, Events users cannot delete, and other internal\n"
+"  users get a read-only form with Discard.\n"
+"* Unschedule empties the start and the end of the track and keeps its duration.\n"
+"  The pill goes away and the track stays in the other views.\n"
+"* The view moves, copies and resizes pills as the Gantt view does, with Undo. It\n"
+"  has no multi-selection, side panel, dependency arrows or buffers.\n"
+"* On a phone the view, the popover sheet and the full-screen form with its\n"
+"  footer follow the Gantt view's phone layout.\n"
+"\n"
+"Installation\n"
+"============\n"
+"\n"
+"Nothing to do: the module installs by itself once the event tracks application\n"
+"(``website_event_track``) and the Gantt view (``web_gantt``) are both installed.\n"
+"It is not an application and adds no menu, group or setting. Uninstalling it\n"
+"takes the Gantt view mode and the added context off the two track actions.\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"None.\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"1. Open an event, then click **Tracks** in its button box. Choose the Gantt\n"
+"   view in the view switcher if the list or kanban view is shown first.\n"
+"2. Or, in developer mode, open **Events > Tracks** and choose the Gantt view.\n"
+"3. Click a pill for its popover, Edit (or View) to open the dialog, or drag the\n"
+"   pill to another time or location.\n"
+"\n"
+"Known notes\n"
+"===========\n"
+"\n"
+"While eCommerce (``website_sale``) is not installed, the module leaves the test\n"
+"files of the Community module Website Address Autocomplete out of the\n"
+"``web.assets_tests`` bundle. That module installs by itself with Website, and\n"
+"its tour uses the tour helpers of eCommerce without depending on it, which would\n"
+"break every tour of the database. Nothing else is changed, and installing\n"
+"eCommerce brings the files back.\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors: Complete contributors.\n"
+"\n"
+"Written for Complete from a specification of the behaviour; no source of the\n"
+"original application was used.\n"
+"\n"
+"Licence\n"
+"=======\n"
+"\n"
+"AGPL-3.0-only.\n"
+""
+msgstr ""
+"=====================\n"
+"Etkinlik Oturumları Zaman Çizelgesi\n"
+"=====================\n"
+"\n"
+"Bir etkinliğin oturumları için bir Gantt (zaman çizelgesi) görünümü. Köprü, etkinlik oturumları uygulamasının iki oturum eylemine **Gantt** görünüm modunu ekler; böylece bir etkinliğin oturumları bir zaman ızgarasında, konuma göre satırlarda görüntülenebilir, taşınabilir, yeniden boyutlandırılabilir ve planlanabilir.\n"
+"\n"
+"Kullanıcı belgeleri: ``docs/modules/event_track_gantt.md``.\n"
+"\n"
+"Özellikler\n"
+"==========\n"
+"\n"
+"* Etkinlik formundaki **Oturumlar** düğmesi o etkinliğin oturumlarını açar. Görünüm gösterildiğinde etkinliğin ilk gününde ve etkinliğe uyan bir aralıkta başlar: bir gün, bir hafta, bir ay veya bir yıl. Gün, etkinlik ve oturumlarının en erken başlangıcının tarayıcının saat dilimindeki takvim günüdür.\n"
+"* Geliştirici modunda **Etkinlikler > Oturumlar** her etkinliğin oturumlarını listeler. Gantt görünümü Yıl aralığında, Konuma göre gruplanmış olarak açılır.\n"
+"* Konumu olmayan bir oturum \"Tanımsız Konum\" satırındadır. Başlangıcı olmayan bir oturumun hapı yoktur.\n"
+"* Bir hapın açılır penceresi oturumun başlığını, başlangıcını ve oturumun konuşmacısı varsa konuşmacının adını gösterir.\n"
+"* Oturum iletişim kutusu, aşama çubuğu, istek listesi düğmesi ve yayınla düğmesi olmadan etkinlik oturumu formudur ve kendi altbilgisine sahiptir: Kaydet, Vazgeç, Programlamayı Kaldır ve onaydan sonra silen bir çöp kutusu düğmesi. Hangi düğmelerin görüneceği kullanıcının oturumlar üzerindeki erişim haklarına bağlıdır: Etkinlik yöneticileri hepsini görür, Etkinlik kullanıcıları silemez ve diğer iç kullanıcılar Vazgeç düğmeli salt okunur bir form alır.\n"
+"* Programlamayı Kaldır, oturumun başlangıcını ve bitişini boşaltır ve süresini korur. Hap kaybolur ve oturum diğer görünümlerde kalır.\n"
+"* Görünüm, Gantt görünümü gibi hapları taşır, kopyalar ve yeniden boyutlandırır, Geri Al ile. Çoklu seçim, yan panel, bağımlılık okları veya tampon yoktur.\n"
+"* Telefonda görünüm, açılır pencere sayfası ve altbilgisiyle tam ekran form, Gantt görünümünün telefon düzenini izler.\n"
+"\n"
+"Kurulum\n"
+"============\n"
+"\n"
+"Yapılacak bir şey yok: modül, etkinlik oturumları uygulaması (``website_event_track``) ve Gantt görünümü (``web_gantt``) kurulu olduğunda kendini otomatik kurar. Bir uygulama değildir ve menü, grup veya ayar eklemez. Kaldırılması, Gantt görünüm modunu ve eklenen bağlamı iki oturum eyleminden kaldırır.\n"
+"\n"
+"Yapılandırma\n"
+"=============\n"
+"\n"
+"Yok.\n"
+"\n"
+"Kullanım\n"
+"=========\n"
+"\n"
+"1. Bir etkinlik açın, ardından düğme kutusundaki **Oturumlar** düğmesine tıklayın. İlk olarak liste veya kanban görünümü gösteriliyorsa görünüm değiştiricide Gantt görünümünü seçin.\n"
+"2. Veya geliştirici modunda **Etkinlikler > Oturumlar**'ı açın ve Gantt görünümünü seçin.\n"
+"3. Açılır penceresi için bir hapa tıklayın, iletişim kutusunu açmak için Düzenle (veya Görüntüle), ya da hapı başka bir zamana veya konuma sürükleyin.\n"
+"\n"
+"Bilinen notlar\n"
+"===========\n"
+"\n"
+"e-Ticaret (``website_sale``) kurulu değilken modül, Community modülü Website Adres Otomatik Tamamlama'nın test dosyalarını ``web.assets_tests`` paketinin dışında bırakır. O modül Website ile kendini kurar ve turu, e-Ticaretin tur yardımcılarını ona bağımlı olmadan kullanır; bu da veritabanının her turunu bozardı. Başka hiçbir şey değiştirilmez ve e-Ticareti kurmak dosyaları geri getirir.\n"
+"\n"
+"Katkılar\n"
+"=======\n"
+"\n"
+"Yazarlar: Complete katkıda bulunanları.\n"
+"\n"
+"Complete için davranış belirtiminden yazılmıştır; orijinal uygulamanın hiçbir kaynağı kullanılmamıştır.\n"
+"\n"
+"Lisans\n"
+"=======\n"
+"\n"
+"AGPL-3.0-only.\n"
+""
+
+#. module: website_event_track_gantt
+#: model:ir.model,name:website_event_track_gantt.model_ir_asset
+msgid "Asset"
+msgstr "Varlık"
+
+#. module: website_event_track_gantt
+#: model:ir.model.fields.selection,name:website_event_track_gantt.selection__event_event__track_plan_scale__day
+msgid "Day"
+msgstr "Gün"
+
+#. module: website_event_track_gantt
+#. odoo-javascript
+#: code:addons/website_event_track_gantt/static/src/track_dialog_form.js:0
+#: code:addons/website_event_track_gantt/static/src/track_dialog_form.xml:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: website_event_track_gantt
+#. odoo-javascript
+#: code:addons/website_event_track_gantt/static/src/track_dialog_form.js:0
+msgid "Delete Track"
+msgstr "Oturumu Sil"
+
+#. module: website_event_track_gantt
+#. odoo-javascript
+#: code:addons/website_event_track_gantt/static/src/track_dialog_form.js:0
+#: code:addons/website_event_track_gantt/static/src/track_dialog_form.xml:0
+msgid "Discard"
+msgstr "Vazgeç"
+
+#. module: website_event_track_gantt
+#: model:ir.model.fields,field_description:website_event_track_gantt.field_event_event__display_name
+#: model:ir.model.fields,field_description:website_event_track_gantt.field_event_track__display_name
+#: model:ir.model.fields,field_description:website_event_track_gantt.field_ir_asset__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_event_track_gantt
+#: model:ir.model,name:website_event_track_gantt.model_event_event
+msgid "Event"
+msgstr "Etkinlik"
+
+#. module: website_event_track_gantt
+#: model:ir.model,name:website_event_track_gantt.model_event_track
+msgid "Event Track"
+msgstr "Etkinlik Oturumu"
+
+#. module: website_event_track_gantt
+#: model:ir.module.module,shortdesc:base.module_website_event_track_gantt
+msgid "Event Tracks Timeline"
+msgstr "Etkinlik Oturumları Zaman Çizelgesi"
+
+#. module: website_event_track_gantt
+#: model:ir.model.fields,field_description:website_event_track_gantt.field_event_event__id
+#: model:ir.model.fields,field_description:website_event_track_gantt.field_event_track__id
+#: model:ir.model.fields,field_description:website_event_track_gantt.field_ir_asset__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_event_track_gantt
+#: model:ir.model.fields.selection,name:website_event_track_gantt.selection__event_event__track_plan_scale__month
+msgid "Month"
+msgstr "Ay"
+
+#. module: website_event_track_gantt
+#: model:ir.module.module,summary:base.module_website_event_track_gantt
+msgid "Plan the tracks of an event on a timeline"
+msgstr "Bir etkinliğin oturumlarını zaman çizelgesinde planlayın"
+
+#. module: website_event_track_gantt
+#. odoo-javascript
+#: code:addons/website_event_track_gantt/static/src/track_dialog_form.xml:0
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: website_event_track_gantt
+#. odoo-javascript
+#: code:addons/website_event_track_gantt/static/src/track_dialog_form.js:0
+msgid "Should this track really be deleted?"
+msgstr "Bu oturum gerçekten silinmeli mi?"
+
+#. module: website_event_track_gantt
+#: model_terms:ir.ui.view,arch_db:website_event_track_gantt.event_track_gantt_timeline
+msgid "Tracks"
+msgstr "Oturumlar"
+
+#. module: website_event_track_gantt
+#: model:ir.model.fields,field_description:website_event_track_gantt.field_event_event__track_plan_scale
+msgid "Tracks View Range"
+msgstr "Oturumlar Görünüm Aralığı"
+
+#. module: website_event_track_gantt
+#: model:ir.model.fields,field_description:website_event_track_gantt.field_event_event__track_plan_start
+msgid "Tracks View Start"
+msgstr "Oturumlar Görünüm Başlangıcı"
+
+#. module: website_event_track_gantt
+#. odoo-javascript
+#: code:addons/website_event_track_gantt/static/src/track_dialog_form.js:0
+msgid "Unschedule"
+msgstr "Programlamayı Kaldır"
+
+#. module: website_event_track_gantt
+#: model:ir.model.fields.selection,name:website_event_track_gantt.selection__event_event__track_plan_scale__week
+msgid "Week"
+msgstr "Hafta"
+
+#. module: website_event_track_gantt
+#: model:ir.model.fields.selection,name:website_event_track_gantt.selection__event_event__track_plan_scale__year
+msgid "Year"
+msgstr "Yıl"
