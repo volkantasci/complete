@@ -77,11 +77,24 @@ export class SignTemplateEditor extends Component {
         if (!this.templateId) {
             return;
         }
-        const data = await this.orm.call(
-            "sign.template",
-            "get_template_items_roles_info",
-            [[this.templateId]]
-        );
+        let data;
+        try {
+            data = await this.orm.call(
+                "sign.template",
+                "get_template_items_roles_info",
+                [[this.templateId]]
+            );
+        } catch {
+            data = null;
+        }
+        if (!data || !data.id) {
+            this.notification.add(
+                "This template no longer exists or could not be loaded.",
+                { type: "warning" }
+            );
+            await this.onBackToTemplates();
+            return;
+        }
         this.state.tpl = data || { documents: [], roles: [], item_types: [], tag_ids: [], all_tags: [] };
         const docs = this.state.tpl.documents || [];
         if (!this.state.activeDocId || !docs.some((d) => d.id === this.state.activeDocId)) {

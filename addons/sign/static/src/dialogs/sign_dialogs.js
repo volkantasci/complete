@@ -105,17 +105,19 @@ export class AdoptSignatureModal extends Component {
     }
 }
 
+export const thankYouDialogProps = {
+    completed: t.boolean().optional(),
+    downloadUrl: t.string().optional(),
+    certificateUrl: t.string().optional(),
+    otherDocuments: t.array().optional(),
+    closeValues: t.object().optional(),
+    onClose: t.function(),
+};
+
 export class ThankYouModal extends Component {
     static template = "sign.ThankYouModal";
 
-    props = useProps({
-        completed: t.boolean().optional(),
-        downloadUrl: t.string().optional(),
-        certificateUrl: t.string().optional(),
-        otherDocuments: t.array().optional(),
-        closeValues: t.object().optional(),
-        onClose: t.function(),
-    });
+    props = useProps(thankYouDialogProps);
 
     onCloseAction() {
         const url = this.props.closeValues && this.props.closeValues.url;
@@ -125,6 +127,15 @@ export class ThankYouModal extends Component {
         }
         this.props.onClose();
     }
+}
+
+export class RefusedModal extends ThankYouModal {
+    static template = "sign.RefusedModal";
+
+    props = useProps({
+        ...thankYouDialogProps,
+        refused: t.boolean().optional(true),
+    });
 }
 
 export class DeclineModal extends Component {

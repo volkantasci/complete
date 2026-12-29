@@ -60,14 +60,25 @@ export class SignDocumentViewer extends Component {
         const data = await rpc(`/sign/get_document/${this.requestId}/${this.token || "0"}`);
         this.state.doc = data || { documents: [], signers: [], tag_ids: [] };
         this.token = this.state.doc.token || this.token;
+        const valuePool = this.state.doc.value_pool || [];
         const vals = {};
         const fvals = {};
         for (const d of this.state.doc.documents || []) {
             for (const it of d.items || []) {
-                vals[it.id] = it.value || "";
-                if (it.frame_value) {
+                if (it.value_ref !== undefined && it.value_ref !== null) {
+                    vals[it.id] = valuePool[parseInt(it.value_ref, 10)] || "";
+                    delete it.value_ref;
+                } else {
+                    vals[it.id] = it.value || "";
+                }
+                let frameValue = it.frame_value || "";
+                if (it.frame_value_ref !== undefined && it.frame_value_ref !== null) {
+                    frameValue = valuePool[parseInt(it.frame_value_ref, 10)] || "";
+                    delete it.frame_value_ref;
+                }
+                if (frameValue) {
                     fvals[it.id] = {
-                        frame_value: it.frame_value,
+                        frame_value: frameValue,
                         frame_has_hash: Boolean(it.frame_has_hash),
                     };
                 }

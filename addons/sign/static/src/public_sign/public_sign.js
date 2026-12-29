@@ -14,6 +14,7 @@ import {
     DeclineModal,
     DelegateModal,
     PublicIdentifyModal,
+    RefusedModal,
     SmsVerifyModal,
     ThankYouModal,
 } from "@sign/dialogs/sign_dialogs";
@@ -31,19 +32,34 @@ export class PublicSignApp extends Component {
         DeclineModal,
         DelegateModal,
         PublicIdentifyModal,
+        RefusedModal,
         SmsVerifyModal,
     };
 
     setup() {
         const payload = window.__SIGN_PUBLIC_PAYLOAD__ || { documents: [], signers: [] };
+        const domPool = Array.from(
+            document.querySelectorAll(".o_sign_value_pool_input_info")
+        ).map((el) => el.dataset.value || "");
+        const valuePool = domPool.length ? domPool : payload.value_pool || [];
         const initialVals = {};
         const initialFrames = {};
         for (const d of payload.documents || []) {
             for (const it of d.items || []) {
-                initialVals[it.id] = it.value || "";
-                if (it.frame_value) {
+                if (it.value_ref !== undefined && it.value_ref !== null) {
+                    initialVals[it.id] = valuePool[parseInt(it.value_ref, 10)] || "";
+                    delete it.value_ref;
+                } else {
+                    initialVals[it.id] = it.value || "";
+                }
+                let frameValue = it.frame_value || "";
+                if (it.frame_value_ref !== undefined && it.frame_value_ref !== null) {
+                    frameValue = valuePool[parseInt(it.frame_value_ref, 10)] || "";
+                    delete it.frame_value_ref;
+                }
+                if (frameValue) {
                     initialFrames[it.id] = {
-                        frame_value: it.frame_value,
+                        frame_value: frameValue,
                         frame_has_hash: Boolean(it.frame_has_hash),
                     };
                 }
@@ -66,6 +82,7 @@ export class PublicSignApp extends Component {
             declineOpen: Boolean(payload.refuse_on_load && payload.is_signable),
             delegateOpen: false,
             thankYou: null,
+            refused: null,
             otherDocuments: [],
             bannerMessage: "",
             errorMessage: "",
@@ -341,6 +358,7 @@ export class PublicSignApp extends Component {
             this.state.doc.is_signable = false;
             this.state.doc.state = "canceled";
             this.state.bannerMessage = "You have declined to sign this document.";
+            this.state.refused = { refused: true };
         } else {
             this.state.errorMessage = (res && res.error) || "Unable to decline document.";
         }

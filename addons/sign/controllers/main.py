@@ -10,8 +10,10 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.http import request
 from odoo.http.stream import content_disposition
 from odoo.tools import format_date
+from odoo.tools.constants import IN_MAX
 from odoo.tools.json import json_default
 from odoo.tools.json import scriptsafe as json_scriptsafe
+from odoo.tools.misc import split_every
 
 from ..models.sign_pdf_utils import as_decoded_binary, as_raw_bytes
 
@@ -33,17 +35,39 @@ class SignController(http.Controller):
         roles = req.template_id.sign_item_role_ids.sorted(key=lambda r: (r.sequence, r.id))
         role_color = {r.id: idx % 12 for idx, r in enumerate(roles)}
 
-        # Gather already saved values across all signers
+        # Gather already saved values across all signers in batches so large
+        # requests do not keep every long signature data URI in memory (R17).
         saved_values = {}
-        for ri in req.request_item_ids:
-            for iv in ri.sign_item_value_ids:
-                saved_values[iv.sign_item_id.id] = {
-                    "value": iv.value or "",
-                    "frame_value": iv.frame_value or "",
-                    "frame_has_hash": iv.frame_has_hash,
+        value_pool = []
+        pool_index = {}
+
+        def _pool_value(raw):
+            text = raw or ""
+            if len(text) > 1024:
+                ref = pool_index.get(text)
+                if ref is None:
+                    ref = str(len(value_pool))
+                    pool_index[text] = ref
+                    value_pool.append(text)
+                return None, ref
+            return text, None
+
+        value_model = req.env["sign.request.item.value"].sudo()
+        for batch in split_every(IN_MAX, req.request_item_ids.ids):
+            for values in value_model.search([("sign_request_item_id", "in", batch)]):
+                ri = values.sign_request_item_id
+                value_text, value_ref = _pool_value(values.value)
+                frame_text, frame_ref = _pool_value(values.frame_value)
+                saved_values[values.sign_item_id.id] = {
+                    "value": value_text,
+                    "value_ref": value_ref,
+                    "frame_value": frame_text,
+                    "frame_value_ref": frame_ref,
+                    "frame_has_hash": values.frame_has_hash,
                     "frame_hash": ri.frame_hash or "",
                     "signer_state": ri.state,
                 }
+                values.invalidate_recordset(["value", "frame_value"])
 
         # Pre-fill auto values for active signer
         auto_values = {}
@@ -66,8 +90,7 @@ class SignController(http.Controller):
                     and item.responsible_id == current_item.role_id
                 )
                 val_str = sv["value"] if sv else auto_values.get(item.id, "")
-                items_payload.append(
-                    {
+                item_payload = {
                         "id": item.id,
                         "document_id": doc.id,
                         "type_id": item.type_id.id,
@@ -95,7 +118,13 @@ class SignController(http.Controller):
                         "frame_hash": (sv["frame_hash"] if sv else "")
                         or (current_item.frame_hash if current_item else ""),
                     }
-                )
+                if sv and sv.get("value_ref") is not None:
+                    item_payload.pop("value", None)
+                    item_payload["value_ref"] = sv["value_ref"]
+                if sv and sv.get("frame_value_ref") is not None:
+                    item_payload.pop("frame_value", None)
+                    item_payload["frame_value_ref"] = sv["frame_value_ref"]
+                items_payload.append(item_payload)
             pdf_kind = "completed" if req.state == "signed" else "origin"
             doc_list.append(
                 {
@@ -180,6 +209,7 @@ class SignController(http.Controller):
                 for t in request.env["sign.template.tag"].sudo().search([])
             ],
             "close_values": req.get_close_values(),
+            "value_pool": value_pool,
             "portal_back": portal_back,
             "portal_item_id": current_item.id if current_item else False,
             "refuse_on_load": request.params.get("refuse_document") == "1",
@@ -260,8 +290,10 @@ class SignController(http.Controller):
             and not portal
             and (not item or req.state == "signed")
         ):
+            document_count = len(req.template_id.document_ids)
             return request.redirect(
-                f"/odoo/sign.request/{req.id}/action-sign.Document?token={token}"
+                f"/odoo/sign.request/{req.id}/action-sign.Document"
+                f"?token={token}&document_count={document_count}"
             )
 
         request.env["sign.log"].sudo().create(
@@ -278,12 +310,14 @@ class SignController(http.Controller):
         ctx = self._build_document_context(
             req, current_item=item, token=token, portal_back=bool(portal)
         )
+        value_pool = ctx.pop("value_pool", [])
         session_info = request.env["ir.http"].get_frontend_session_info()
         return request.render(
             "sign.doc_sign",
             {
                 "sign_request": req,
                 "company": req.communication_company_id or request.env.company,
+                "value_pool": value_pool,
                 "sign_payload_json": Markup(json_scriptsafe.dumps(ctx, default=json_default)),
                 "session_info_json": Markup(
                     json_scriptsafe.dumps(session_info, default=json_default)
