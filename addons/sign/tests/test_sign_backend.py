@@ -951,14 +951,19 @@ class TestSignBackend(HttpCase):
     # R19: linked-record action candidate filtering, redirect document_count
     # ------------------------------------------------------------------ #
     def test_r19_linked_record_action_ignores_active_id_domain_and_redirect_count(self):
-        # res.currency.rate has a single bound window action whose domain/context
-        # reference active_id; it must be ignored so the default form action is used.
-        rate = self.env["res.currency.rate"].create(
+        # mail.blacklist is a mail-thread model with no active-id window action of
+        # its own once its standard action is removed in this test transaction.
+        blacklist = self.env["mail.blacklist"].create({"email": "r19-linked@example.test"})
+        actions = self.env["ir.actions.act_window"].sudo().search(
+            [("res_model", "=", "mail.blacklist")]
+        )
+        actions.unlink()
+        bad_action = self.env["ir.actions.act_window"].create(
             {
-                "currency_id": self.env.ref("base.EUR").id,
-                "name": fields.Date.today(),
-                "rate": 1.0,
-                "company_id": self.env.company.id,
+                "name": "Bad active-id action",
+                "res_model": "mail.blacklist",
+                "view_mode": "list,form",
+                "domain": "[('id', '=', active_id)]",
             }
         )
         tpl, _items = self._create_template_with_all_fields()
@@ -966,7 +971,7 @@ class TestSignBackend(HttpCase):
             {
                 "template_id": tpl.id,
                 "reference": "Linked Action Request",
-                "reference_doc": f"res.currency.rate,{rate.id}",
+                "reference_doc": f"mail.blacklist,{blacklist.id}",
                 "request_item_ids": [
                     (0, 0, {"role_id": self.role_customer.id, "partner_id": self.partner_b.id})
                 ],
@@ -974,8 +979,8 @@ class TestSignBackend(HttpCase):
         )
         resolved = request._get_linked_record_action()
         self.assertEqual(resolved["type"], "ir.actions.act_window")
-        self.assertEqual(resolved["res_model"], "res.currency.rate")
-        self.assertEqual(resolved["res_id"], rate.id)
+        self.assertEqual(resolved["res_model"], "mail.blacklist")
+        self.assertEqual(resolved["res_id"], blacklist.id)
         self.assertEqual(resolved["view_mode"], "form")
         self.assertEqual(resolved["views"], [(False, "form")])
         self.assertNotIn("id", resolved)
@@ -983,22 +988,22 @@ class TestSignBackend(HttpCase):
 
         # A clean candidate window action on the linked record's model is picked and
         # its res_id/views are pinned to the linked record's form.
-        partner_request = self.env["sign.request"].create(
+        good_action = self.env["ir.actions.act_window"].create(
             {
-                "template_id": tpl.id,
-                "reference": "Linked Partner Request",
-                "reference_doc": f"res.partner,{self.partner_a.id}",
-                "request_item_ids": [
-                    (0, 0, {"role_id": self.role_customer.id, "partner_id": self.partner_b.id})
-                ],
+                "name": "Clean blacklist action",
+                "res_model": "mail.blacklist",
+                "view_mode": "list,form",
+                "context": "{'default_active': True}",
             }
         )
-        resolved_partner = partner_request._get_linked_record_action()
-        self.assertEqual(resolved_partner["res_model"], "res.partner")
-        self.assertEqual(resolved_partner["res_id"], self.partner_a.id)
-        self.assertEqual(resolved_partner["view_mode"], "form")
-        self.assertEqual(resolved_partner["views"], [(False, "form")])
-        self.assertTrue(resolved_partner.get("id"))
+        resolved_clean = request._get_linked_record_action()
+        self.assertEqual(resolved_clean.get("id"), good_action.id)
+        self.assertEqual(resolved_clean["res_id"], blacklist.id)
+        self.assertEqual(resolved_clean["view_mode"], "form")
+        self.assertEqual(resolved_clean["views"], [(False, "form")])
+        self.assertEqual(resolved_clean["context"], "{'default_active': True}")
+        bad_action.unlink()
+        good_action.unlink()
 
         # Redirect for a Sign User returning to a signed request includes document_count.
         tpl_two = self.env["sign.template"].create_from_attachment_data(

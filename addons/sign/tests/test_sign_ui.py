@@ -1026,6 +1026,11 @@ class TestSignUI(HttpCase):
                 () => document.querySelector(".o_sign_public_header"),
                 "Public header"
             );
+            await waitFor(
+                () =>
+                    document.querySelectorAll(".o_sign_field_overlay").length >= 2,
+                "Signer field overlays"
+            );
             const payload = window.__SIGN_PUBLIC_PAYLOAD__ || {};
             const allItems = (payload.documents || []).flatMap((d) => d.items || []);
             const pooledItem = allItems.find((it) => it.placeholder === "Pool A");
