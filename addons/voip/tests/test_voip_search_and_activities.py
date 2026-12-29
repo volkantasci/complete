@@ -173,6 +173,8 @@ class TestVoipSearchAndActivities(TransactionCase):
     def test_activity_search_tolerates_missing_partner_and_uses_summary(self):
         """R56.3/R62.3: activity search works without a partner and searches the summary."""
         call_type = self.env["voip.activity.mixin"]._voip_ensure_phonecall_activity_type()
+        if "hr.department" not in self.env:
+            self.skipTest("hr.department not installed in this module set")
         department = self.env["hr.department"].create({"name": "VoIP Missing Partner Dept"})
         activity = department.activity_schedule(
             activity_type_id=call_type.id,
