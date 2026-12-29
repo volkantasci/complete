@@ -1,0 +1,87 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_online_payment_self_order_preparation_display
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 18:12+0000\n"
+"PO-Revision-Date: 2026-12-29 18:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pos_online_payment_self_order_preparation_display
+#: model:ir.module.module,description:base.module_pos_online_payment_self_order_preparation_display
+msgid ""
+"# POS Self-Order / Online Payment / Preparation Display\n"
+"\n"
+"Auto-installed compatibility bridge that withholds online-paid self-orders from the Preparation Display until payment is confirmed.\n"
+"\n"
+"- **Dependencies:** `pos_enterprise`, `pos_online_payment_self_order`\n"
+"- **Auto-Install:** Yes\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Self-orders paid through an online payment method only dispatch to preparation once their state reaches `paid` (or later).\n"
+"- Pending checkout drafts on a POS config with `self_order_online_payment_method_id` are skipped by `_send_order` and `_should_send_to_preparation`.\n"
+"- Successful payment status callbacks trigger order dispatch immediately.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=pos_online_payment_self_order_preparation_display\n"
+"```\n"
+""
+msgstr ""
+"# POS Self-Order / Online Payment / Preparation Display\n"
+"\n"
+"Ödeme onaylanana kadar çevrimiçi ödeme yapılmış self-servis siparişlerini Hazırlık Ekranından alıkoyan otomatik kurulan uyumluluk köprüsü.\n"
+"\n"
+"- **Bağımlılıklar:** `pos_enterprise`, `pos_online_payment_self_order`\n"
+"- **Otomatik Kurulum:** Evet\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Çevrimiçi ödeme yöntemiyle ödenen self-servis siparişler yalnızca durumları `paid` (veya sonrasına) ulaştığında hazırlığa gönderilir.\n"
+"- `self_order_online_payment_method_id` değerine sahip bir POS yapılandırmasındaki bekleyen ödeme taslakları `_send_order` ve `_should_send_to_preparation` tarafından atlanır.\n"
+"- Başarılı ödeme durumu geri çağrıları sipariş gönderimini hemen tetikler.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=pos_online_payment_self_order_preparation_display\n"
+"```\n"
+""
+
+#. module: pos_online_payment_self_order_preparation_display
+#: model:ir.model.fields,field_description:pos_online_payment_self_order_preparation_display.field_pos_order__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: pos_online_payment_self_order_preparation_display
+#: model:ir.model.fields,field_description:pos_online_payment_self_order_preparation_display.field_pos_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pos_online_payment_self_order_preparation_display
+#: model:ir.module.module,shortdesc:base.module_pos_online_payment_self_order_preparation_display
+msgid "POS Self-Order / Online Payment / Preparation Display"
+msgstr "POS Self-Order / Çevrimiçi Ödeme / Hazırlık Ekranı"
+
+#. module: pos_online_payment_self_order_preparation_display
+#: model:ir.model,name:pos_online_payment_self_order_preparation_display.model_pos_order
+msgid "Point of Sale Order"
+msgstr "Satış Noktası Siparişi"
+
+#. module: pos_online_payment_self_order_preparation_display
+#: model:ir.module.module,summary:base.module_pos_online_payment_self_order_preparation_display
+msgid "Withhold online-paid self-orders from Prep Display until paid"
+msgstr "Çevrimiçi ödenmiş self-servis siparişlerini ödenene kadar Hazırlık Ekranından alıkoy"

@@ -1,0 +1,89 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* event_social
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 18:12+0000\n"
+"PO-Revision-Date: 2026-12-29 18:20+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: event_social
+#: model:ir.module.module,description:base.module_event_social
+msgid "Connects Events communication schedulers and event templates with Social Marketing post templates, enforcing event-based triggers, skipping accountless templates, cascading cleanup on template deletion, and tagging rows with a thumbs-up symbol."
+msgstr "Etkinlik iletişim planlayıcılarını ve etkinlik şablonlarını Sosyal Pazarlama gönderi şablonlarıyla bağlar; etkinliğe dayalı tetikleyicileri zorunlu kılar, hesapsız şablonları atlar, şablon silindiğinde zincirleme temizlik yapar ve satırları bir beğeni simgesiyle etiketler."
+
+#. module: event_social
+#: model:ir.model.fields,field_description:event_social.field_event_mail__display_name
+#: model:ir.model.fields,field_description:event_social.field_event_type_mail__display_name
+#: model:ir.model.fields,field_description:event_social.field_social_post_template__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: event_social
+#: model:ir.model,name:event_social.model_event_mail
+msgid "Event Automated Mailing"
+msgstr "Otomatik Etkinlik Postalama"
+
+#. module: event_social
+#: model:ir.module.module,shortdesc:base.module_event_social
+msgid "Event Social"
+msgstr "Etkinlik Sosyal"
+
+#. module: event_social
+#: model:ir.model.fields,field_description:event_social.field_event_mail__id
+#: model:ir.model.fields,field_description:event_social.field_event_type_mail__id
+#: model:ir.model.fields,field_description:event_social.field_social_post_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: event_social
+#: model:ir.model,name:event_social.model_event_type_mail
+msgid "Mail Scheduling on Event Category"
+msgstr "Etkinlik Kategorisine göre E-Posta Planlama"
+
+#. module: event_social
+#: model:ir.module.module,summary:base.module_event_social
+msgid "Schedule automated social post templates from Event communications."
+msgstr "Etkinlik iletişimlerinden otomatik sosyal gönderi şablonları planlayın."
+
+#. module: event_social
+#: model:ir.model.fields,field_description:event_social.field_event_mail__notification_type
+#: model:ir.model.fields,field_description:event_social.field_event_type_mail__notification_type
+msgid "Send"
+msgstr "Gönder"
+
+#. module: event_social
+#. odoo-javascript
+#: code:addons/event_social/static/src/template_reference_field/event_social_template_icon.xml:0
+#: model:ir.model.fields.selection,name:event_social.selection__event_mail__notification_type__social_post
+#: model:ir.model.fields.selection,name:event_social.selection__event_mail__template_ref__social_post_template
+#: model:ir.model.fields.selection,name:event_social.selection__event_type_mail__notification_type__social_post
+#: model:ir.model.fields.selection,name:event_social.selection__event_type_mail__template_ref__social_post_template
+msgid "Social Post"
+msgstr "Sosyal Gönderi"
+
+#. module: event_social
+#: model:ir.model,name:event_social.model_social_post_template
+msgid "Social Post Template"
+msgstr "Sosyal Gönderi Şablonu"
+
+#. module: event_social
+#. odoo-python
+#: code:addons/event_social/models/event_mail.py:0
+msgid "Social post communications broadcast to public accounts with no individual attendee target, so the per-registration trigger is not permitted."
+msgstr "Sosyal gönderi iletişimleri, bireysel katılımcı hedefi olmadan herkese açık hesaplara yayın yapar; bu nedenle kayıt başına tetikleyiciye izin verilmez."
+
+#. module: event_social
+#: model:ir.model.fields,field_description:event_social.field_event_mail__template_ref
+#: model:ir.model.fields,field_description:event_social.field_event_type_mail__template_ref
+msgid "Template"
+msgstr "Şablon"
