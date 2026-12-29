@@ -13,17 +13,17 @@ implementer_sessions:
 - ae17975e-8222-42fa-97a9-87ae7b4e2070
 - 5c6f8ac2-0876-4e01-853d-342d6594e55a
 overlap:
-  ratio: 0.0318
-  longest_run: 1
+  ratio: 0.0206
+  longest_run: 2
   reviewed_matches:
   - file: addons/complete_purchase_accountant/models/purchase_order.py
     line: 38
     reason: required 050a work-order method name action_open_accrual_moves on purchase.order
   - file: addons/complete_purchase_accountant/models/purchase_order_line.py
-    line: 42
-    reason: required CE server-action method name action_open_accrual_wizard and generic method boilerplate
+    line: 51
+    reason: required CE server-action target method name action_open_accrual_wizard and generic method boilerplate
   - file: addons/complete_purchase_accountant/models/purchase_order_line.py
-    line: 50
+    line: 59
     reason: generic ir.actions.act_window dictionary keys and the CE wizard view name 'Make Accrual Entries'
   - file: addons/complete_purchase_accountant/tests/test_purchase_accountant.py
     line: 31
@@ -31,10 +31,25 @@ overlap:
   - file: addons/complete_purchase_accountant/tests/test_purchase_accountant.py
     line: 67
     reason: generic ir.actions.act_window test assertions boilerplate
+  - file: addons/complete_purchase_accountant/tests/test_purchase_accrual_lists.py
+    line: 301
+    reason: generic read_group tuple unpacking and assertion boilerplate
+  - file: addons/complete_purchase_accountant/views/accrual_views.xml
+    line: 17
+    reason: standard Odoo list field XML attributes for the CE at-date field name qty_received_at_date
+  - file: addons/complete_purchase_accountant/views/accrual_views.xml
+    line: 18
+    reason: standard Odoo list field XML attributes for the CE at-date field name qty_invoiced_at_date
+  - file: addons/complete_purchase_accountant/views/accrual_views.xml
+    line: 72
+    reason: standard Odoo ir.actions.act_window record header and fields
+  - file: addons/complete_purchase_accountant/views/accrual_views.xml
+    line: 92
+    reason: standard Odoo ir.actions.act_window record header and fields
 dates:
   implemented: '2026-12-29'
   verified: '2026-12-29'
 approvals:
 - 'owner: R2 program and 050a purchase accountant scope approved (2026-12-29)'
 - 'supervisor: fresh-DB Odoo test run complete_purchase_accountant 0 failed, 0 error(s) of 6 tests (complete_purchase_accountant: 8 tests); overlap provenance_check on EE 20261223/CE 20261223 = 5/157 lines, ratio 0.0318, longest_run 1 (PASS); make gate and ruff checked (2026-12-29)'
-- 'implementer chunk 2: fresh-DB make test MODULES=complete_purchase_accountant = 0 failed, 0 error(s) of 15 tests (complete_purchase_accountant: 21 tests, including HttpCase Chrome smoke for the Bills To Receive list and pivot); make gate 781 passed; ruff check . clean (2026-12-29). Overlap for chunk 2 left for supervisor WOA/provenance_check re-measurement; chunk 1 measured record above unchanged.'
+- 'implementer chunk 2: fresh-DB make test MODULES=complete_purchase_accountant = 0 failed, 0 error(s) of 15 tests (complete_purchase_accountant: 21 tests, including HttpCase Chrome smoke for the Bills To Receive list and pivot); make gate 781 passed; ruff check . clean (2026-12-29). Supervisor re-measured overlap on the chunk-2 tree: eligible=486 matched=10, ratio 0.0206, longest_run 2 (PASS); all 10 matches reviewed above.'
