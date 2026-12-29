@@ -503,6 +503,151 @@ class TestKnowledgeHttpAndPortal(HttpCase):
             timeout=120,
         )
 
+    def test_readonly_embedded_view_and_first_line_delete_protection(self):
+        """R30: readonly embedded view opens row forms; first body line cannot be deleted."""
+        Article = self.env["knowledge.article"]
+        parent = Article.create(
+            {
+                "name": "Readonly Embedded Playbook",
+                "internal_permission": "write",
+                "body": "<h1>Readonly Embedded Playbook</h1>",
+            }
+        )
+        Article.create(
+            {
+                "name": "Readonly Seed Item",
+                "parent_id": parent.id,
+                "is_article_item": True,
+                "internal_permission": "write",
+            }
+        )
+        item_list_view = self.env.ref("knowledge.knowledge_article_item_view_list")
+        props = {
+            "viewProps": {
+                "resModel": "knowledge.article",
+                "viewType": "list",
+                "viewId": item_list_view.id,
+                "domain": [
+                    ["parent_id", "=", parent.id],
+                    ["is_article_item", "=", True],
+                ],
+                "context": {
+                    "active_id": parent.id,
+                    "default_parent_id": parent.id,
+                    "default_is_article_item": True,
+                },
+            }
+        }
+        embedded = (
+            "<div data-embedded='view' data-embedded-props='"
+            + json.dumps(props)
+            + "'></div>"
+        )
+        parent.write({"body": f"<h1>Readonly Embedded Playbook</h1>{embedded}"})
+
+        # Lock the article: the editor body becomes read-only, exercising the
+        # read-only embedded-view path while the form view still resolves.
+        parent.action_set_lock()
+        parent.invalidate_recordset(["is_locked"])
+        self.assertTrue(parent.is_locked)
+
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 25000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    await waitFor(
+        () => document.querySelector(".o_knowledge_behavior_type_embedded_view .o_list_view"),
+        "readonly embedded list view"
+    );
+    await waitFor(
+        () => document.querySelector(".o_knowledge_behavior_type_embedded_view .o_data_row"),
+        "readonly embedded list row"
+    );
+    const rowCell =
+        document.querySelector('.o_knowledge_behavior_type_embedded_view .o_data_row td[name="display_name"]') ||
+        document.querySelector(".o_knowledge_behavior_type_embedded_view .o_data_row td");
+    rowCell.click();
+    await waitFor(
+        () => document.querySelector(".modal-content .o_form_view"),
+        "readonly embedded row form dialog"
+    );
+    const cancel = document.querySelector(".modal-footer .btn-secondary");
+    if (cancel) cancel.click();
+    await waitFor(() => !document.querySelector(".modal-content"), "row dialog closed");
+    if (document.body.textContent.includes("TypeError") || document.querySelector(".o_error_dialog")) {
+        throw new Error("Readonly embedded view raised an error");
+    }
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/odoo/action-knowledge.knowledge_article_action_form/{parent.id}",
+            code,
+            login="admin",
+            timeout=120,
+        )
+
+    def test_first_line_deletion_protection(self):
+        """R30: Backspace at the very start of the leading H1 keeps the title line."""
+        Article = self.env["knowledge.article"]
+        article = Article.create(
+            {
+                "name": "Protected First Line",
+                "internal_permission": "write",
+                "body": "<h1>Protected First Line</h1><p>Body content here.</p>",
+            }
+        )
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 25000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    const h1 = await waitFor(
+        () => document.querySelector(".o_knowledge_editor_editable h1"),
+        "leading H1 editor line"
+    );
+    h1.click();
+    // Place the caret at the very beginning of the H1 text.
+    const range = document.createRange();
+    range.setStart(h1.firstChild, 0);
+    range.collapse(true);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    // First backspace at start of H1: title line must remain present.
+    for (let i = 0; i < 3; i++) {
+        document.activeElement.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Backspace", code: "Backspace", bubbles: true, cancelable: true })
+        );
+    }
+    await new Promise((r) => setTimeout(r, 250));
+    const first = document.querySelector(".o_knowledge_editor_editable h1");
+    if (!first || !(first.textContent || "").includes("Protected First Line")) {
+        throw new Error("Leading title line was removed or altered");
+    }
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/odoo/action-knowledge.knowledge_article_action_form/{article.id}",
+            code,
+            login="admin",
+            timeout=120,
+        )
+
 @tagged("post_install", "-at_install")
 class TestKnowledgeMobileUi(HttpCase):
     """Issue #6: the mobile Knowledge workspace never overflows horizontally and its drawers
