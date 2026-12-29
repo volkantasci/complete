@@ -1,0 +1,1027 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_accountant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:53+0000\n"
+"PO-Revision-Date: 2026-12-29 17:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: account_accountant
+#: model:ir.module.module,description:base.module_account_accountant
+msgid ""
+"# Accounting Bank Matching (`account_accountant`)\n"
+"\n"
+"Standalone clean-room Odoo 20.0 Bank Matching workspace built directly on\n"
+"persistent `account.bank.statement.line`, `account.bank.statement`,\n"
+"`account.move`, `account.move.line`, `account.journal`, and\n"
+"`account.reconcile.model` records.\n"
+"\n"
+"- **Auto-matching:** reference-word candidate selection with partner preference, overlapping-word\n"
+"  ambiguity protection, partner-scoped matching rules (old-first / new-first order plus tolerance),\n"
+"  and full-reconciliation partner propagation to the liquidity line.\n"
+"- **Statement-line editing:** hash-protected edits, suspense-only edits requiring an account\n"
+"  change, dialog focus targeting (balance, account, taxes, analytic distribution), footer\n"
+"  Save/Discard/Delete with Q/X/D hotkeys, and the delete-reconciled-line workspace action.\n"
+"- **Cleanup and lookups:** company-scoped partner lookup from account numbers and unused bank\n"
+"  account deletion guarded by moves, payments, company accounts, and matching account numbers.\n"
+"- **Configuration and widgets:** empty-journal auto-reconciliation action, fiscal-year cache\n"
+"  invalidation, basic-user fiscal-year read access, outstanding credits/debits widget showing\n"
+"  saved draft invoices with matching statement lines, product-column auto-reveal on invoice lines,\n"
+"  predictive product label handling, and the group-sensitive bank dashboard Balance link.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/account_accountant/`:\n"
+"\n"
+"![Accounting Dashboard](../../docs/assets/account_accountant/01-accounting-dashboard.png)\n"
+"\n"
+"![Accounting Dashboard (Mobile)](../../docs/assets/account_accountant/01-accounting-dashboard.mobile.png)\n"
+"\n"
+"![Bank Matching Kanban (Dark)](../../docs/assets/account_accountant/02-bank-matching-kanban-dark.png)\n"
+"\n"
+"![Bank Matching Kanban (Mobile)](../../docs/assets/account_accountant/02-bank-matching-kanban.mobile.png)\n"
+"\n"
+"![Bank Matching Kanban](../../docs/assets/account_accountant/02-bank-matching-kanban.png)\n"
+"\n"
+"![Reconcile Dialog](../../docs/assets/account_accountant/03-reconcile-dialog.png)\n"
+"\n"
+"![Statement List PDF](../../docs/assets/account_accountant/04-statement-list-pdf.png)\n"
+"\n"
+"![Edit Line Dialog](../../docs/assets/account_accountant/05-edit-line-dialog.png)\n"
+"\n"
+"![Edit Line Suspense Dialog](../../docs/assets/account_accountant/06-edit-line-suspense-dialog.png)\n"
+msgstr ""
+"# Muhasebe Banka Eşleştirme (`account_accountant`)\n"
+"\n"
+"Kalıcı `account.bank.statement.line`, `account.bank.statement`,\n"
+"`account.move`, `account.move.line`, `account.journal` ve\n"
+"`account.reconcile.model` kayıtları üzerine doğrudan kurulmuş, bağımsız\n"
+"temiz oda Odoo 20.0 Banka Eşleştirme çalışma alanı.\n"
+"\n"
+"- **Otomatik eşleştirme:** cari tercihli referans-kelime aday seçimi, çakışan-kelime\n"
+"  belirsizlik koruması, cari kapsamlı eşleştirme kuralları (eskiden yeniye / yeniden eskiye sıralama artı tolerans)\n"
+"  ve tam mutabakatta carinin likidite satırına aktarılması.\n"
+"- **Ekstre satırı düzenleme:** hash korumalı düzenlemeler, hesap değişikliği gerektiren yalnızca-askıda düzenlemeler,\n"
+"  diyalog odak hedefleme (bakiye, hesap, vergiler, analitik dağıtım), Q/X/D kısayollu altbilgi\n"
+"  Kaydet/Sil/Sil ve mutabakatı yapılmış satırı silme çalışma alanı eylemi.\n"
+"- **Temizlik ve aramalar:** hesap numaralarından firma kapsamlı cari araması ve hareketler, ödemeler,\n"
+"  firma hesapları ve eşleşen hesap numaralarıyla korunan kullanılmayan banka\n"
+"  hesabı silme.\n"
+"- **Yapılandırma ve bileşenler:** boş yevmiyeli otomatik mutabakat eylemi, mali-yıl önbellek\n"
+"  geçersiz kılma, temel kullanıcı mali-yıl okuma erişimi, eşleşen ekstre satırlarıyla\n"
+"  kaydedilmiş taslak faturaları gösteren bekleyen alacak/borç bileşeni, fatura satırlarında\n"
+"  ürün sütunu otomatik açma, tahmini ürün etiketi işleme ve gruba duyarlı banka panosu Bakiye bağlantısı.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Topluluk üzerinde yakalandı (`1600x900` masaüstü açık/koyu, `390x844` mobil), `docs/assets/account_accountant/` altında:\n"
+"\n"
+"![Muhasebe Panosu](../../docs/assets/account_accountant/01-accounting-dashboard.png)\n"
+"\n"
+"![Muhasebe Panosu (Mobil)](../../docs/assets/account_accountant/01-accounting-dashboard.mobile.png)\n"
+"\n"
+"![Banka Eşleştirme Kanban (Koyu)](../../docs/assets/account_accountant/02-bank-matching-kanban-dark.png)\n"
+"\n"
+"![Banka Eşleştirme Kanban (Mobil)](../../docs/assets/account_accountant/02-bank-matching-kanban.mobile.png)\n"
+"\n"
+"![Banka Eşleştirme Kanban](../../docs/assets/account_accountant/02-bank-matching-kanban.png)\n"
+"\n"
+"![Mutabakat Diyaloğu](../../docs/assets/account_accountant/03-reconcile-dialog.png)\n"
+"\n"
+"![Ekstre Listesi PDF](../../docs/assets/account_accountant/04-statement-list-pdf.png)\n"
+"\n"
+"![Satır Düzenleme Diyaloğu](../../docs/assets/account_accountant/05-edit-line-dialog.png)\n"
+"\n"
+"![Askıda Satır Düzenleme Diyaloğu](../../docs/assets/account_accountant/06-edit-line-suspense-dialog.png)\n"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/wizard/bank_rec_wizards.py:0
+msgid "%s bank transaction(s) reconciled."
+msgstr "%s banka işlemi mutabakatı yapıldı."
+
+#. module: account_accountant
+#: model:ir.module.module,shortdesc:base.module_account_accountant
+msgid "Accounting Bank Matching"
+msgstr "Muhasebe Banka Eşleştirme"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__account_ids
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Activity scheduled"
+msgstr "Aktivite planlandı"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Add & Close"
+msgstr "Ekle ve Kapat"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Add & New"
+msgstr "Ekle ve Yeni"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__attachment_ids
+msgid "All Attachments"
+msgstr "Tüm Ekler"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__allow_partials
+msgid "Allow Partial Reconciliation"
+msgstr "Kısmi Mutabakata İzin Ver"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__allowed_reconcile_model_ids
+msgid "Allowed Reconcile Models"
+msgstr "İzin Verilen Mutabakat Modelleri"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_list_bankrec
+msgid "Amount"
+msgstr "Tutar"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Amount (e.g. -125.00)"
+msgstr "Tutar (örn. -125.00)"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+msgid "Amount Due"
+msgstr "Ödenecek Tutar"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Analytic"
+msgstr "Analitik"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.js:0
+msgid "Are you sure you want to permanently delete this bank transaction?"
+msgstr "Bu banka işlemini kalıcı olarak silmek istediğinizden emin misiniz?"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_list/bank_rec_list_view.js:0
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_list/bank_rec_list_view.xml:0
+msgid "Attachment Preview"
+msgstr "Ek Önizlemesi"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/wizard/bank_rec_wizards.py:0
+msgid "Auto Reconciliation Finished"
+msgstr "Otomatik Mutabakat Tamamlandı"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_model__created_automatically
+msgid "Auto-Created Rule"
+msgstr "Otomatik Oluşturulan Kural"
+
+#. module: account_accountant
+#: model:ir.actions.act_window,name:account_accountant.action_account_auto_reconcile_wizard
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_auto_reconcile_wizard
+msgid "Auto-Reconcile"
+msgstr "Otomatik Mutabakat"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_auto_reconcile_wizard
+msgid "Auto-Reconcile Accounts"
+msgstr "Hesapları Otomatik Mutabakatla"
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_bank_rec_auto_reconcile_wizard
+msgid "Automatic Bank Reconciliation Wizard"
+msgstr "Otomatik Banka Mutabakatı Sihirbazı"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.account_journal_dashboard_kanban_view_bankrec
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_rec_edit_line
+msgid "Balance"
+msgstr "Bakiye"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+msgid "Balance:"
+msgstr "Bakiye:"
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_res_partner_bank
+msgid "Bank Account"
+msgstr "Banka Hesabı"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_journal.py:0
+#: model:ir.actions.act_window,name:account_accountant.action_bank_statement_line_transactions
+#: model:ir.actions.act_window,name:account_accountant.action_bank_statement_line_transactions_kanban
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_list_bankrec
+msgid "Bank Matching"
+msgstr "Banka Eşleştirme"
+
+#. module: account_accountant
+#: model:ir.module.module,summary:base.module_account_accountant
+msgid "Bank Matching Kanban, List PDF Previewer, and Reconciliation Engine"
+msgstr "Banka Eşleştirme Kanban, Listesi PDF Önizleyici ve Mutabakat Motoru"
+
+#. module: account_accountant
+#: model:ir.actions.server,name:account_accountant.ir_cron_auto_reconcile_bank_lines_ir_actions_server
+msgid "Bank Matching: Automatic Statement Line Reconciliation"
+msgstr "Banka Eşleştirme: Otomatik Ekstre Satırı Mutabakatı"
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_account_bank_statement_line
+msgid "Bank Transaction"
+msgstr "Banka İşlemi"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Bank transaction %s is missing its liquidity line."
+msgstr "Banka işlemi %s için likidite satırı eksik."
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_account_auto_reconcile_wizard
+msgid "Batch Account Auto-Reconcile Wizard"
+msgstr "Toplu Hesap Otomatik Mutabakat Sihirbazı"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.js:0
+msgid "Batch Payments"
+msgstr "Toplu Ödemeler"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Batches"
+msgstr "Toplular"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_auto_reconcile_wizard
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_change_lock_date
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_reconcile_wizard
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_split_journal_item_wizard
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_rec_auto_reconcile_wizard
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "Cash In"
+msgstr "Nakit Girişi"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "Cash Out"
+msgstr "Nakit Çıkışı"
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_account_change_lock_date
+msgid "Change Accounting Lock Dates"
+msgstr "Muhasebe Kilit Tarihlerini Değiştir"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Clear partner"
+msgstr "Cariyi temizle"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__company_id
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Configure a Suspense Account on journal %s."
+msgstr "%s yevmiyesinde bir Askıda Hesap yapılandırın."
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__create_uid
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__create_uid
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__create_uid
+#: model:ir.model.fields,field_description:account_accountant.field_account_split_journal_item_wizard__create_uid
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__create_date
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__create_date
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__create_date
+#: model:ir.model.fields,field_description:account_accountant.field_account_split_journal_item_wizard__create_date
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Current Balance"
+msgstr "Mevcut Bakiye"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "Date"
+msgstr "Tarih"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_rec_edit_line
+msgid "Delete"
+msgstr "Sil"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.js:0
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Delete Transaction"
+msgstr "İşlemi Sil"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_rec_edit_line
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_rec_edit_line
+msgid "Discard"
+msgstr "Sil"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_account_fiscal_year__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_model__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_account_split_journal_item_wizard__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__display_name
+#: model:ir.model.fields,field_description:account_accountant.field_res_partner_bank__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_accountant
+#. odoo-javascript
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_rec_edit_line
+msgid "Edit Line"
+msgstr "Satırı Düzenle"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_move_line__edit_balance
+msgid "Editable Balance"
+msgstr "Düzenlenebilir Bakiye"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__transaction_uuid
+msgid "End-to-End Transaction UUID"
+msgstr "Uçtan Uca İşlem UUID'si"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.js:0
+msgid "Enter a transaction label."
+msgstr "Bir işlem etiketi girin."
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_account_fiscal_year
+msgid "Fiscal Year"
+msgstr "Mali Yıl"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__from_date
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__from_date
+msgid "From Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__fiscalyear_lock_date
+msgid "Global Lock Date"
+msgstr "Genel Kilit Tarihi"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__hard_lock_date
+msgid "Hard Lock Date"
+msgstr "Kesin Kilit Tarihi"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__has_attachments
+msgid "Has Attachments"
+msgstr "Ekleri Var"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__has_invalid_analytics
+msgid "Has Invalid Analytics"
+msgstr "Geçersiz Analitikleri Var"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_list/bank_rec_list_view.xml:0
+msgid "Hide PDF Preview"
+msgstr "PDF Önizlemesini Gizle"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__id
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__id
+#: model:ir.model.fields,field_description:account_accountant.field_account_fiscal_year__id
+#: model:ir.model.fields,field_description:account_accountant.field_account_journal__id
+#: model:ir.model.fields,field_description:account_accountant.field_account_move__id
+#: model:ir.model.fields,field_description:account_accountant.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_model__id
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__id
+#: model:ir.model.fields,field_description:account_accountant.field_account_split_journal_item_wizard__id
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__id
+#: model:ir.model.fields,field_description:account_accountant.field_res_partner_bank__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Invalid"
+msgstr "Geçersiz"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "Invalid statements"
+msgstr "Geçersiz ekstreler"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_move_line__is_suspense_line
+msgid "Is Suspense Line"
+msgstr "Askıda Satır"
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_account_journal
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__journal_id
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+#: model:ir.model,name:account_accountant.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_account_move_line
+#: model:ir.model.fields,field_description:account_accountant.field_account_split_journal_item_wizard__move_line_id
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__move_line_ids
+msgid "Journal Items"
+msgstr "Yevmiye Kalemleri"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_journal.py:0
+msgid "Journal Items — %s"
+msgstr "Yevmiye Kalemleri — %s"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Journal entry %s is cryptographically hashed and cannot be modified."
+msgstr "Yevmiye kaydı %s kriptografik olarak hashlenmiştir ve değiştirilemez."
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_list_bankrec
+msgid "Label"
+msgstr "Etiket"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__cron_last_check
+msgid "Last Auto-Reconcile Check"
+msgstr "Son Otomatik Mutabakat Kontrolü"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__write_uid
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__write_uid
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__write_uid
+#: model:ir.model.fields,field_description:account_accountant.field_account_split_journal_item_wizard__write_uid
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__write_date
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__write_date
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__write_date
+#: model:ir.model.fields,field_description:account_accountant.field_account_split_journal_item_wizard__write_date
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+msgid "Loading open items..."
+msgstr "Açık kalemler yükleniyor..."
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_change_lock_date
+msgid "Lock Dates"
+msgstr "Kilit Tarihleri"
+
+#. module: account_accountant
+#: model:ir.actions.act_window,name:account_accountant.action_account_change_lock_date
+#: model:ir.ui.menu,name:account_accountant.menu_action_change_lock_date
+msgid "Lock Dates…"
+msgstr "Kilit Tarihleri…"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Manage Models"
+msgstr "Modelleri Yönet"
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_account_reconcile_wizard
+msgid "Manual Journal Items Reconciliation Wizard"
+msgstr "Manuel Yevmiye Kalemi Mutabakat Sihirbazı"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "Matched"
+msgstr "Eşleştirildi"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__reconciled_lines_name
+msgid "Matched Summary"
+msgstr "Eşleşen Özet"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Matching done"
+msgstr "Eşleştirme tamamlandı"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_split_journal_item_wizard__label
+msgid "New Line Label"
+msgstr "Yeni Satır Etiketi"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+msgid "No matching open journal items found."
+msgstr "Eşleşen açık yevmiye kalemi bulunamadı."
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "No statement"
+msgstr "Ekstre yok"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "Not Matched"
+msgstr "Eşleştirilmedi"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_move.py:0
+msgid "Only Bookkeepers and Accounting Managers can flag for review."
+msgstr "Yalnızca Defter Tutanlar ve Muhasebe Yöneticileri inceleme için işaretleyebilir."
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_move.py:0
+msgid "Only Bookkeepers and Accounting Managers can review entries."
+msgstr "Yalnızca Defter Tutanlar ve Muhasebe Yöneticileri kayıtları inceleyebilir."
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Open attachments in Chatter"
+msgstr "Ekleri Chatter'da aç"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_move.py:0
+msgid "Outstanding credits"
+msgstr "Bekleyen Alacaklar"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_move.py:0
+msgid "Outstanding debits"
+msgstr "Bekleyen Borçlar"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_list_bankrec
+msgid "Partner"
+msgstr "Cari"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__partner_ids
+msgid "Partners"
+msgstr "Cariler"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_move.py:0
+msgid "Pay full amount"
+msgstr "Tutarın tamamını öde"
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_account_reconcile_model
+msgid "Preset to create journal entries during a invoices and payments matching"
+msgstr "Fatura ve ödeme eşleştirmesi sırasında yevmiye kayıtları oluşturmak için ön ayar"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__move_attachment_ids
+#: model:ir.model.fields,field_description:account_accountant.field_account_move__move_attachment_ids
+msgid "Preview Attachments"
+msgstr "Ekleri Önizle"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_model__is_asking_for_autopost
+msgid "Prompt Auto-Post"
+msgstr "Otomatik Onaylamayı İste"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__purchase_lock_date
+msgid "Purchase Lock Date"
+msgstr "Satınalma Kilit Tarihi"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+#: model:ir.ui.menu,name:account_accountant.menu_action_account_auto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_reconcile_wizard
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_rec_auto_reconcile_wizard
+msgid "Reconcile"
+msgstr "Mutabakat Yap"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_reconcile_wizard
+msgid "Reconcile Journal Items"
+msgstr "Yevmiye Kalemlerini Mutabakatla"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Reconciled"
+msgstr "Mutabakatı Yapıldı"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_move_line__full_amount_switch_html
+msgid "Reconciliation Hint"
+msgstr "Mutabakat İpucu"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__reconcile_model_id
+msgid "Reconciliation Model"
+msgstr "Mutabakat Modeli"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Reconciliation undone"
+msgstr "Mutabakat geri alındı"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Remove Line"
+msgstr "Satırı Kaldır"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Remove counterpart lines before clearing the transaction partner."
+msgstr "İşlem carisini temizlemeden önce karşı taraftaki satırları kaldırın."
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Review"
+msgstr "İncele"
+
+#. module: account_accountant
+#. odoo-javascript
+#. odoo-python
+#: code:addons/account_accountant/models/account_journal.py:0
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_rec_auto_reconcile_wizard
+msgid "Run Auto Reconciliation"
+msgstr "Otomatik Mutabakatı Çalıştır"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_list_bankrec
+msgid "Running Balance"
+msgstr "Kümülatif Bakiye"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__sale_lock_date
+msgid "Sales Lock Date"
+msgstr "Satış Kilit Tarihi"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_change_lock_date
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_rec_edit_line
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Schedule Activity"
+msgstr "Aktivite Planla"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "Search Bank Transactions"
+msgstr "Banka İşlemlerini Ara"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.js:0
+msgid "Search: Journal Items to Match"
+msgstr "Ara: Eşleştirilecek Yevmiye Kalemleri"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+msgid "Select"
+msgstr "Seç"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.js:0
+msgid "Select a Bank journal first."
+msgstr "Önce bir Banka yevmiyesi seçin."
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Select a bank transaction to view its messages and attachments."
+msgstr "Mesajlarını ve eklerini görmek için bir banka işlemi seçin."
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/wizard/bank_rec_wizards.py:0
+msgid "Select at least two unreconciled journal items."
+msgstr "En az iki mutabakatsız yevmiye kalemi seçin."
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Selected account does not exist."
+msgstr "Seçilen hesap mevcut değil."
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.js:0
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Set Account"
+msgstr "Hesap Ata"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.js:0
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Set Partner"
+msgstr "Cari Ata"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_split_journal_item_wizard
+msgid "Split"
+msgstr "Böl"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_split_journal_item_wizard__split_amount
+msgid "Split Amount"
+msgstr "Bölünecek Tutar"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_split_journal_item_wizard
+msgid "Split Journal Item"
+msgstr "Yevmiye Kalemini Böl"
+
+#. module: account_accountant
+#: model:ir.model,name:account_accountant.model_account_split_journal_item_wizard
+msgid "Split Journal Item Wizard"
+msgstr "Yevmiye Kalemi Bölme Sihirbazı"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/wizard/bank_rec_wizards.py:0
+msgid "Split amount must be strictly between 0 and the line balance."
+msgstr "Bölünecek tutar 0 ile satır bakiyesi arasında olmalıdır."
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_list_bankrec
+msgid "Statement"
+msgstr "Ekstre"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__bank_statement_attachment_ids
+msgid "Statement Files"
+msgstr "Ekstre Dosyaları"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_list/bank_rec_list_view.xml:0
+msgid "Statement PDF Preview"
+msgstr "Ekstre PDF Önizlemesi"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.js:0
+#: code:addons/account_accountant/static/src/bank_rec_list/bank_rec_list_view.js:0
+msgid "Statement file queued: %s"
+msgstr "Ekstre dosyası kuyruğa alındı: %s"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__tax_lock_date
+msgid "Tax Return Lock Date"
+msgstr "Vergi Beyannamesi Kilit Tarihi"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_account_reconcile_model_form_bankrec
+msgid "This rule has been applied multiple times. Switch Trigger to Automated to match future transactions automatically."
+msgstr "Bu kural birden çok kez uygulandı. Gelecekteki işlemleri otomatik eşleştirmek için Tetikleyiciyi Otomatik olarak değiştirin."
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_model__use_count
+msgid "Times Applied"
+msgstr "Uygulanma Sayısı"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__to_date
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__to_date
+msgid "To Date"
+msgstr "Bitiş Tarihi"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.account_journal_dashboard_kanban_view_bankrec
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "To Review"
+msgstr "İncelenecek"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Toggle Chatter (Alt+Shift+C)"
+msgstr "Chatter'ı Aç/Kapat (Alt+Shift+C)"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "Transaction"
+msgstr "İşlem"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement_line__statement_line_attachment_ids
+msgid "Transaction Files"
+msgstr "İşlem Dosyaları"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Transaction label..."
+msgstr "İşlem etiketi..."
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.account_journal_dashboard_kanban_view_bankrec
+msgid "Transactions"
+msgstr "İşlemler"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "Undo reconciliation"
+msgstr "Mutabakatı geri al"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_bank_rec_auto_reconcile_wizard__line_count
+msgid "Unreconciled Lines"
+msgstr "Mutabakatsız Satırlar"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+#: code:addons/account_accountant/static/src/bank_rec_list/bank_rec_list_view.xml:0
+msgid "Upload"
+msgstr "Yükle"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Vendor Billin_invoiceCredit Note"
+msgstr "Tedarikçi Faturasıin_invoiceİade Faturası"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_dialog/reconcile_match_dialog.xml:0
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_search_bankrec
+msgid "With Activities"
+msgstr "Aktiviteli"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__writeoff_account_id
+msgid "Write-Off Account"
+msgstr "Kayıttan Düşme Hesabı"
+
+#. module: account_accountant
+#: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__writeoff_label
+msgid "Write-Off Label"
+msgstr "Kayıttan Düşme Etiketi"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_move.py:0
+msgid "is partially paid; open remainder"
+msgstr "kısmen ödenmiş; kalanı aç"
+
+#. module: account_accountant
+#. odoo-javascript
+#: code:addons/account_accountant/static/src/bank_rec_kanban/bank_rec_kanban_view.xml:0
+msgid "selected"
+msgstr "seçili"
+
+#. module: account_accountant
+#: model_terms:ir.ui.view,arch_db:account_accountant.account_journal_dashboard_kanban_view_bankrec
+msgid "to reconcile"
+msgstr "mutabakat bekliyor"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_move.py:0
+msgid "will be entirely paid by the transaction."
+msgstr "işlem tarafından tamamen ödenecek."

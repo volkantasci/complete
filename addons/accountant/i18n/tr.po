@@ -1,0 +1,87 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* accountant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:53+0000\n"
+"PO-Revision-Date: 2026-12-29 17:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: accountant
+#: model:ir.module.module,shortdesc:base.module_accountant
+msgid "Accounting"
+msgstr "Muhasebe"
+
+#. module: accountant
+#: model:ir.module.module,description:base.module_accountant
+msgid ""
+"Accounting\n"
+"==========\n"
+"\n"
+"Full open-source AGPL-3 Accounting application bundling OCA financial ledgers, bank reconciliation, fixed assets, MIS reporting and budgets, payment orders, credit control, lock dates, live FX updates, and AI invoice OCR.\n"
+"\n"
+"Reporting menus and the Accounting dashboard menu are restricted to the Read-Only Accountant group\n"
+"(and above), and deferred-line start/end date columns are shown to that group on journal items.\n"
+msgstr ""
+"Muhasebe\n"
+"========\n"
+"\n"
+"OCA finansal defterlerini, banka mutabakatını, duran varlıkları, MIS raporlamasını ve bütçeleri, ödeme emirlerini, alacak takibini, kilit tarihlerini, canlı döviz kuru güncellemelerini ve yapay zekâ fatura OCR'ını bir araya getiren tam açık kaynak AGPL-3 Muhasebe uygulaması.\n"
+"\n"
+"Raporlama menüleri ve Muhasebe panosu menüsü Salt Okunur Muhasebeci grubuyla\n"
+"(ve üzeriyle) sınırlıdır; ertelenmiş satırların başlangıç/bitiş tarihi sütunları bu gruba yevmiye kalemlerinde gösterilir.\n"
+
+#. module: accountant
+#: model:ir.ui.menu,name:accountant.menu_action_account_report_balance_sheet
+msgid "Balance Sheet"
+msgstr "Bilanço"
+
+#. module: accountant
+#: model:ir.ui.menu,name:accountant.menu_action_account_report_cash_flow
+msgid "Cash Flow Statement"
+msgstr "Nakit Akış Tablosu"
+
+#. module: accountant
+#: model:ir.ui.menu,name:accountant.menu_action_account_report_exec_summary
+msgid "Executive Summary"
+msgstr "Yönetici Özeti"
+
+#. module: accountant
+#: model:ir.module.module,summary:base.module_accountant
+msgid "Full open-source accounting, reconciliation, assets, budgets, and OCR"
+msgstr "Tam açık kaynak muhasebe, mutabakat, varlıklar, bütçeler ve OCR"
+
+#. module: accountant
+#: model:ir.ui.menu,name:accountant.menu_action_account_report_general_ledger
+msgid "General Ledger"
+msgstr "Defteri Kebir"
+
+#. module: accountant
+#: model:ir.ui.menu,name:accountant.account_reports_audit_menu
+msgid "Ledgers"
+msgstr "Defterler"
+
+#. module: accountant
+#: model:ir.ui.menu,name:accountant.menu_action_account_report_profit_and_loss
+msgid "Profit and Loss"
+msgstr "Kâr ve Zarar"
+
+#. module: accountant
+#: model:ir.ui.menu,name:accountant.menu_action_account_report_gt
+msgid "Tax Report"
+msgstr "Vergi Raporu"
+
+#. module: accountant
+#: model:ir.ui.menu,name:accountant.menu_action_account_report_coa
+msgid "Trial Balance"
+msgstr "Mizan"

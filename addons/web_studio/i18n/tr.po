@@ -1,0 +1,3320 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_studio
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:53+0000\n"
+"PO-Revision-Date: 2026-12-29 17:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: web_studio
+#: model:ir.module.module,description:base.module_web_studio
+msgid ""
+"# Studio (`web_studio`)\n"
+"\n"
+"Complete's clean-room AGPL-3 visual application builder and customization suite for Odoo 20 Community.\n"
+"\n"
+"Includes:\n"
+"- Desktop-only Systray Studio toggle, fullscreen Studio Home Menu (`+ New App`, icon designer, custom company wallpaper), and 4-step App Creator wizard with 14-feature model scaffolding.\n"
+"- Interactive visual View Editors (**Form**, **List**, **Kanban**, **Search**, **Views Overview**, plus sidebar-driven **Calendar**, **Pivot**, **Graph**, **Map**, **Gantt**, **Cohort**, and **Activity**), Undo/Redo stack, keyed XPath diff normalization, and Developer Mode XML editor.\n"
+"- Multi-step Button **Approval Rules** (Studio configuration, server-side method interception, exclusive-approver enforcement, desktop Approval popover, and mobile fullscreen Approval dialog).\n"
+"- Visual PDF **Report Editor** (3-layout creation, dark resizable sidebar, paper-format WYSIWYG preview, QWeb backup/diff persistence).\n"
+"- **Edit Menu** hierarchy dialog and dependency-sorted `studio_customization` ZIP **Export / Import**.\n"
+"\n"
+"Behaviour notes (Wave R1 delta):\n"
+"- **Customization export (R23):** text message templates (`sms.template`) are Studio-tracked and exported with their body, language, model and name (`data/sms_template.xml`); server actions export their activity fields, due date range/type, activity user type/field name, mail-post autofollow flag and email/text-message template links by external identifier, while the activity user and partner relations are excluded.\n"
+"- **Report gallery blacklist (R23):** stock, label, reception and delivery reports (including the shipping-label and shipping-docs reports of the delivery module) are kept out of the Studio report gallery.\n"
+"- **Approval check (R24):** an operation with no governing approval rule is approved immediately without a write-access check; when a rule exists the write-access check on the record runs before evaluating rule domains.\n"
+"- **View editor (R25):** the show-invisible marker is only applied to nodes that render an element (never to template-only `t` wrappers); the chatter tracking option for manual HTML fields only appears when the field is already tracked; field labels use a shared per-proxy accessor.\n"
+"- **Report editor (R26):** elements inside the header/footer blocks or inside a standard `web.*` layout template are resolved in the shared layout context, so inserted dynamic fields and tables use the company model/path; the editor iframe hides the decorative inline SVG shapes of the external layout lines header/footer while keeping raster images.\n"
+"- **Interactive editor and tours (R27):** a pending auto-click is cleared before locating its node after a view remount (a missing/ambiguous node is never replayed); report editor language buttons are matched and checked by the bilingual language name, and the report editor tours cover the language switch and inserting company/report fields.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/web_studio/`:\n"
+"\n"
+"![Studio Home (Dark)](../../docs/assets/web_studio/01-studio-home-dark.png)\n"
+"\n"
+"![Studio Home](../../docs/assets/web_studio/01-studio-home.png)\n"
+"\n"
+"![Studio Form Editor (Dark)](../../docs/assets/web_studio/02-studio-form-editor-dark.png)\n"
+"\n"
+"![Studio Form Editor](../../docs/assets/web_studio/02-studio-form-editor.png)\n"
+"\n"
+"![Studio Views Overview](../../docs/assets/web_studio/03-studio-views-overview.png)\n"
+"\n"
+"![Studio List Editor](../../docs/assets/web_studio/04-studio-list-editor.png)\n"
+msgstr ""
+"# Studio (`web_studio`)\n"
+"\n"
+"Complete'in Odoo 20 Topluluk için temiz oda AGPL-3 görsel uygulama oluşturucusu ve özelleştirme paketi.\n"
+"\n"
+"İçindekiler:\n"
+"- Yalnızca masaüstünde Sistem Tepsisindeki Studio geçişi, tam ekran Studio Ana Menüsü (`+ Yeni Uygulama`, simge tasarımcısı, özel firma duvar kağıdı) ve 14 özellikli model iskelesiyle 4 adımlı Uygulama Oluşturucu sihirbazı.\n"
+"- Etkileşimli görsel Görünüm Düzenleyicileri (**Form**, **Liste**, **Kanban**, **Arama**, **Görünümler Genel Bakış**, artı kenar çubuğuyla yönlendirilen **Takvim**, **Pivot**, **Grafik**, **Harita**, **Gantt**, **Kohort** ve **Aktivite**), Geri Al/Yinele yığını, anahtarlı XPath fark normalleştirmesi ve Geliştirici Modu XML düzenleyicisi.\n"
+"- Çok adımlı Düğme **Onay Kuralları** (Studio yapılandırması, sunucu taraflı yöntem kesme, özel onaylayıcı zorlaması, masaüstü Onay açılır penceresi ve mobil tam ekran Onay diyaloğu).\n"
+"- Görsel PDF **Rapor Düzenleyicisi** (3 düzen oluşturma, koyu yeniden boyutlandırılabilir kenar çubuğu, kağıt biçimi WYSIWYG önizlemesi, QWeb yedek/fark kalıcılığı).\n"
+"- **Menüyü Düzenle** hiyerarşi diyaloğu ve bağımlılığa göre sıralanmış `studio_customization` ZIP **Dışa Aktar / İçe Aktar**.\n"
+"\n"
+"Davranış notları (R1 dalgası farkı):\n"
+"- **Özelleştirme dışa aktarımı (R23):** metin mesaj şablonları (`sms.template`) Studio tarafından izlenir ve gövdesi, dili, modeli ve adıyla dışa aktarılır (`data/sms_template.xml`); sunucu eylemleri aktivite alanlarını, vade tarihi aralığını/türünü, aktivite kullanıcı türünü/alan adını, posta gönderimi otomatik takip bayrağını ve harici tanımlayıcıyla e-posta/metin mesajı şablon bağlantılarını dışa aktarırken aktivite kullanıcısı ve cari ilişkileri hariç tutulur.\n"
+"- **Rapor galerisi kara listesi (R23):** stok, etiket, giriş ve teslimat raporları (teslimat modülünün sevkiyat etiketi ve sevkiyat belgeleri raporları dahil) Studio rapor galerisinin dışında tutulur.\n"
+"- **Onay kontrolü (R24):** yöneten bir onay kuralı olmayan işlem, yazma erişimi kontrolü olmadan hemen onaylanır; bir kural varsa kayıt üzerindeki yazma erişimi kontrolü kural filtrelerini değerlendirmeden önce çalışır.\n"
+"- **Görünüm düzenleyici (R25):** görünmez göstergesi yalnızca bir öğe oluşturan düğümlere uygulanır (asla yalnızca şablon olan `t` sarmalayıcılarına); manuel HTML alanları için chatter takip seçeneği yalnızca alan zaten takip ediliyorsa görünür; alan etiketleri paylaşılan bir proxy başına erişici kullanır.\n"
+"- **Rapor düzenleyici (R26):** üstbilgi/altbilgi bloklarının veya standart bir `web.*` düzen şablonunun içindeki öğeler paylaşılan düzen bağlamında çözümlenir, böylece eklenen dinamik alanlar ve tablolar firma modelini/yolunu kullanır; düzenleyici iframe, harici düzen satırlarının üstbilgi/altbilgi dekoratif satır içi SVG şekillerini gizlerken raster görselleri korur.\n"
+"- **Etkileşimli düzenleyici ve turlar (R27):** görünüm yeniden bağlandıktan sonra düğümünü bulmadan önce bekleyen otomatik tıklama temizlenir (eksik/belirsiz düğüm asla yeniden oynatılmaz); rapor düzenleyici dil düğmeleri iki dilli dil adıyla eşleştirilir ve kontrol edilir, rapor düzenleyici turları dil değiştirmeyi ve firma/rapor alanlarını eklemeyi kapsar.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Topluluk üzerinde yakalandı (`1600x900` masaüstü açık/koyu, `390x844` mobil), `docs/assets/web_studio/` altında:\n"
+"\n"
+"![Studio Ana Sayfa (Koyu)](../../docs/assets/web_studio/01-studio-home-dark.png)\n"
+"\n"
+"![Studio Ana Sayfa](../../docs/assets/web_studio/01-studio-home.png)\n"
+"\n"
+"![Studio Form Düzenleyici (Koyu)](../../docs/assets/web_studio/02-studio-form-editor-dark.png)\n"
+"\n"
+"![Studio Form Düzenleyici](../../docs/assets/web_studio/02-studio-form-editor.png)\n"
+"\n"
+"![Studio Görünümler Genel Bakış](../../docs/assets/web_studio/03-studio-views-overview.png)\n"
+"\n"
+"![Studio Liste Düzenleyici](../../docs/assets/web_studio/04-studio-list-editor.png)\n"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_tracking.py:0
+#: code:addons/web_studio/models/ir_ui_view_studio.py:0
+msgid "%s (Copy)"
+msgstr "%s (Kopya)"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "%s Filename"
+msgstr "%s Dosya Adı"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "%s Line"
+msgstr "%s Satırı"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/report.py:0
+msgid "%s Report"
+msgstr "%s Raporu"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "%s Stage"
+msgstr "%s Aşaması"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "%s Stages"
+msgstr "%s Aşamaları"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "%s Tag"
+msgstr "%s Etiketi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "%s Tags"
+msgstr "%s Etiketleri"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "%s approval steps are still required before continuing."
+msgstr "Devam etmeden önce %s onay adımı daha gereklidir."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/form_canvas.xml:0
+msgid "+ Add Chatter"
+msgstr "+ Chatter Ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/list_optional_patch/list_optional_patch.xml:0
+msgid "+ Add Custom Field"
+msgstr "+ Özel Alan Ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/form_canvas.xml:0
+msgid "+ Add Pipeline Statusbar"
+msgstr "+ Pipeline Durum Çubuğu Ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "+ Add an approval step"
+msgstr "+ Onay adımı ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/form_canvas.xml:0
+msgid "+ Add stage"
+msgstr "+ Aşama ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "+ Add value"
+msgstr "+ Değer ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "/ Dynamic Field"
+msgstr "/ Dinamik Alan"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "/ Dynamic Table"
+msgstr "/ Dinamik Tablo"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_report_kanban
+msgid "<i class=\"oi oi-3x mb-2 text-muted\" data-icon=\"description\" title=\"Report\"/>"
+msgstr "<i class=\"oi oi-3x mb-2 text-muted\" data-icon=\"description\" title=\"Rapor\"/>"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.notify_approval
+msgid "<span> by </span>"
+msgstr "<span> tarafından </span>"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.notify_approval
+msgid "<span> — </span>"
+msgstr "<span> — </span>"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.notify_approval
+msgid "<span>Notified: </span>"
+msgstr "<span>Bilgilendirilen: </span>"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_base_module_uninstall_studio
+msgid "<strong>Studio Customizations Impact:</strong>"
+msgstr "<strong>Studio Özelleştirmelerinin Etkisi:</strong>"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "A Contact field is required to activate the Map view."
+msgstr "Harita görünümünü etkinleştirmek için bir Kontak alanı gereklidir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "A blocking child rule must target the same model as its parent rule."
+msgstr "Engelleyici bir alt kural, üst kuralıyla aynı modeli hedeflemelidir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "A decision has already been recorded for this step."
+msgstr "Bu adım için zaten bir karar kaydedildi."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "A related model is required for relational fields."
+msgstr "İlişkisel alanlar için bir ilişkili model gereklidir."
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_access
+msgid "Access"
+msgstr "Erişim"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Access Control"
+msgstr "Erişim Kontrolü"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_res_groups
+msgid "Access Groups"
+msgstr "Erişim Grupları"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Access records from cell"
+msgstr "Hücreden kayıtlara eriş"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Access records from graph"
+msgstr "Grafikten kayıtlara eriş"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__action_id
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__action_id
+msgid "Action"
+msgstr "Aksiyon"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_actions_act_window
+msgid "Action Window"
+msgstr "Eylem Penceresi"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_actions_act_window_view
+msgid "Action Window View"
+msgstr "Eylem Penceresi Görünümü"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__action_xmlid
+msgid "Action XML ID"
+msgstr "Eylem XML ID"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Action not found."
+msgstr "Eylem bulunamadı."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/approval/studio_approval.xml:0
+msgid "Action to approve:"
+msgstr "Onaylanacak eylem:"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "Action's title"
+msgstr "Eylemin başlığı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "Activate View"
+msgstr "Görünümü Etkinleştir"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_mail_activity
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__mail_activity_id
+msgid "Activity"
+msgstr "Aktivite"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/form_canvas.xml:0
+#: code:addons/web_studio/static/src/editor/view_editor.xml:0
+msgid "Add"
+msgstr "Ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Add Measure"
+msgstr "Ölçü Ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/form_canvas.xml:0
+msgid "Add Picture field"
+msgstr "Resim alanı ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Add approver..."
+msgstr "Onaylayan ekle..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Add at bottom"
+msgstr "En alta ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/form_canvas.xml:0
+#: code:addons/web_studio/static/src/editor/canvas/kanban_canvas.xml:0
+#: code:addons/web_studio/static/src/editor/canvas/list_canvas.xml:0
+msgid "Add button"
+msgstr "Düğme ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "Add group..."
+msgstr "Grup ekle..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Add on top"
+msgstr "En üste ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/form_canvas.xml:0
+msgid "Add tab"
+msgstr "Sekme ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Add user to notify..."
+msgstr "Bildirilecek kullanıcı ekle..."
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__additional_export_data
+msgid "Additional Data Lines"
+msgstr "Ek Veri Satırları"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__additional_models
+msgid "Additional Models"
+msgstr "Ek Modeller"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Aggregate"
+msgstr "Toplam"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "All users"
+msgstr "Tüm kullanıcılar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Allow visibility to groups"
+msgstr "Gruplara görünürlük izni ver"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Always shown"
+msgstr "Her zaman gösterilir"
+
+#. module: web_studio
+#: model:ir.model.constraint,message:web_studio.constraint_studio_approval_rule_method_or_action_together
+msgid "An approval rule must target either a method or an action, never both or neither."
+msgstr "Bir onay kuralı ya bir yöntemi ya da bir eylemi hedeflemelidir; asla ikisini birden veya hiçbirini değil."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "App icon preview"
+msgstr "Uygulama simgesi önizlemesi"
+
+#. module: web_studio
+#. odoo-javascript
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+#: code:addons/web_studio/static/src/approval/studio_approval.xml:0
+msgid "Approval"
+msgstr "Onay"
+
+#. module: web_studio
+#: model:ir.actions.act_window,name:web_studio.action_studio_approval_entries
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_entry_list
+msgid "Approval Entries"
+msgstr "Onay Kayıtları"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_entry_form
+msgid "Approval Entry"
+msgstr "Onay Kaydı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__notification_order
+msgid "Approval Order"
+msgstr "Onay Sırası"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_mail_activity__studio_approval_request_id
+msgid "Approval Request"
+msgstr "Onay Talebi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Approval Required"
+msgstr "Onay Gerekli"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__rule_id
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__rule_id
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__approval_rule_id
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_form
+msgid "Approval Rule"
+msgstr "Onay Kuralı"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+#: model:ir.actions.act_window,name:web_studio.action_studio_approval_rules
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_list
+msgid "Approval Rules"
+msgstr "Onay Kuralları"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Approval entries are immutable audit records and cannot be edited."
+msgstr "Onay kayıtları değiştirilemez denetim kayıtlarıdır ve düzenlenemez."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Approval for %s"
+msgstr "%s için onay"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.notify_approval
+msgid "Approval granted"
+msgstr "Onay verildi"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.notify_approval
+msgid "Approval rejected"
+msgstr "Onay reddedildi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Approval requested"
+msgstr "Onay istendi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Approval rules cannot be attached to the Approval Rule model itself."
+msgstr "Onay kuralları Onay Kuralı modelinin kendisine eklenemez."
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_form
+msgid "Approval step description..."
+msgstr "Onay adımı açıklaması..."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Approval step resolved."
+msgstr "Onay adımı çözüldü."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Approvals"
+msgstr "Onaylar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/approval/studio_approval.xml:0
+msgid "Approve"
+msgstr "Onayla"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__approved
+#: model:ir.model.fields.selection,name:web_studio.selection__studio_approval_entry__state__approved
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_entry_search
+msgid "Approved"
+msgstr "Onaylandı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__approval_group_id
+msgid "Approver Group"
+msgstr "Onaylayan Grubu"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__approver_log_ids
+msgid "Approver Log"
+msgstr "Onaylayan Günlüğü"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__approver_ids
+msgid "Approvers"
+msgstr "Onaylayanlar"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_form
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "At least one view must remain active on this action."
+msgstr "Bu eylemde en az bir görünüm etkin kalmalıdır."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.js:0
+msgid "At least one view must stay active on this action."
+msgstr "Bu eylemde en az bir görünüm etkin kalmalıdır."
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/search_canvas.xml:0
+msgid "Autocompletion Fields"
+msgstr "Otomatik Tamamlama Alanları"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_base_automation
+msgid "Automation Rule"
+msgstr "Otomasyon Kuralı"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Automation Rules"
+msgstr "Otomasyon Kuralları"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Average"
+msgstr "Ortalama"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.xml:0
+msgid "Back to Studio Home Menu"
+msgstr "Studio Ana Menüsüne Dön"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "Background Color"
+msgstr "Arka Plan Rengi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "Background color"
+msgstr "Arka plan rengi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Backwards"
+msgstr "Geriye Doğru"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Bar"
+msgstr "Çubuk"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_base
+msgid "Base"
+msgstr "Temel"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+msgid "Blank"
+msgstr "Boş"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "Build your custom app"
+msgstr "Özel uygulamanızı oluşturun"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Can Create"
+msgstr "Oluşturabilir"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Can Delete"
+msgstr "Silebilir"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Can Duplicate"
+msgstr "Kopyalayabilir"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Can Edit"
+msgstr "Düzenleyebilir"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__can_validate
+msgid "Can Validate"
+msgstr "Doğrulayabilir"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+#: code:addons/web_studio/static/src/dialogs/new_model_dialog.xml:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_delegate_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Cannot change the target model, method, or action of an approval rule that already has recorded decisions."
+msgstr "Zaten kayıtlı kararları olan bir onay kuralının hedef modeli, yöntemi veya eylemi değiştirilemez."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Cannot create stored custom fields on SQL view model '%s'."
+msgstr "SQL görünüm modeli '%s' üzerinde saklanan özel alan oluşturulamaz."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.xml:0
+msgid "Change Background"
+msgstr "Arka Planı Değiştir"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__child_ids
+msgid "Child Rules"
+msgstr "Alt Kurallar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "Choose a model..."
+msgstr "Bir model seç..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "Choose an app name"
+msgstr "Bir uygulama adı seçin"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Choose an inverse Many2One field..."
+msgstr "Bir ters Many2One alanı seçin..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "Choose icon"
+msgstr "Simge seç"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Choose measure..."
+msgstr "Ölçü seç..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "Choose the name of the menu"
+msgstr "Menünün adını seçin"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Churn"
+msgstr "Kayıp"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Class"
+msgstr "Sınıf"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+msgid "Clean canvas with no company header or footer."
+msgstr "Firma üstbilgisi veya altbilgisi olmayan temiz tuval."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/approval/studio_approval.xml:0
+#: code:addons/web_studio/static/src/client_action/studio_navbar.xml:0
+#: code:addons/web_studio/static/src/editor/xml_editor_panel.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Color"
+msgstr "Renk"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Column Width (px)"
+msgstr "Sütun Genişliği (px)"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+#: model:ir.model,name:web_studio.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Company Default"
+msgstr "Firma Varsayılanı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_add.xml:0
+msgid "Components"
+msgstr "Bileşenler"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Conditional"
+msgstr "Koşullu"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__conditional
+msgid "Conditional Rule"
+msgstr "Koşullu Kural"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_tracking.py:0
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/view_editor.js:0
+msgid "Configure %s"
+msgstr "%s Yapılandır"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/new_model_dialog.xml:0
+msgid "Configure & Create"
+msgstr "Yapılandır ve Oluştur"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.js:0
+msgid "Confirm Selection Update"
+msgstr "Seçim Güncellemesini Onayla"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Contact Field"
+msgstr "Kontak Alanı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid ""
+"Create a dedicated workspace with your own icon, data model, views,\n"
+"                            and workflows in just a few guided steps."
+msgstr ""
+"Yalnızca birkaç rehberli adımda kendi simgeniz, veri modeliniz, görünümleriniz\n"
+"                            ve iş akışlarınızla özel bir çalışma alanı oluşturun."
+
+#. module: web_studio
+#: model:ir.module.module,summary:base.module_web_studio
+msgid "Create and customize applications, fields, views, reports, approvals, and exports"
+msgstr "Uygulamalar, alanlar, görünümler, raporlar, onaylar ve dışa aktarımlar oluşturun ve özelleştirin"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "Create your App"
+msgstr "Uygulamanızı Oluşturun"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "Create your app ›"
+msgstr "Uygulamanızı oluşturun ›"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Create your first %s record."
+msgstr "İlk %s kaydınızı oluşturun."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "Create your first menu"
+msgstr "İlk menünüzü oluşturun"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__create_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__create_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__create_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__create_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__create_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__create_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__create_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__create_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__create_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__create_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__create_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__create_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__create_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__create_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_base_module_uninstall__custom_fields
+msgid "Custom Fields"
+msgstr "Özel Alanlar"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_base_module_uninstall_studio
+msgid "Custom Fields:"
+msgstr "Özel Alanlar:"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_base_module_uninstall__custom_models
+msgid "Custom Models"
+msgstr "Özel Modeller"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_base_module_uninstall_studio
+msgid "Custom Models:"
+msgstr "Özel Modeller:"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_base_module_uninstall__custom_reports
+msgid "Custom Reports"
+msgstr "Özel Raporlar"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_base_module_uninstall_studio
+msgid "Custom Reports:"
+msgstr "Özel Raporlar:"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_base_module_uninstall__custom_views
+msgid "Custom Views"
+msgstr "Özel Görünümler"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_base_module_uninstall_studio
+msgid "Custom Views:"
+msgstr "Özel Görünümler:"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Custom field '%s' not found."
+msgstr "Özel alan '%s' bulunamadı."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_tracking.py:0
+msgid "Custom field names may not contain double underscores ('__')."
+msgstr "Özel alan adları çift alt çizgi ('__') içeremez."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Custom field technical names must start with 'x_'."
+msgstr "Özel alan teknik adları 'x_' ile başlamalıdır."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_entry_list
+msgid "Date"
+msgstr "Tarih"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Day"
+msgstr "Gün"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.js:0
+msgid "Default %s view restored."
+msgstr "Varsayılan %s görünümü geri yüklendi."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Default ("
+msgstr "Varsayılan ("
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Default Display Mode"
+msgstr "Varsayılan Görünüm Modu"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Default Group By"
+msgstr "Varsayılan Gruplama"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Default Scale"
+msgstr "Varsayılan Ölçek"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_default
+msgid "Default Value"
+msgstr "Varsayılan Değer"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.js:0
+msgid "Default background restored."
+msgstr "Varsayılan arka plan geri yüklendi."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Default order"
+msgstr "Varsayılan sıralama"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Default value"
+msgstr "Varsayılan değer"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "Default view"
+msgstr "Varsayılan görünüm"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/view_editor.js:0
+msgid "Default view restored."
+msgstr "Varsayılan görünüm geri yüklendi."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Define the choices available for this Selection field."
+msgstr "Bu Seçim alanı için kullanılabilir seçenekleri tanımlayın."
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_delegate_form
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_form
+msgid "Delegate"
+msgstr "Yetkilendir"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_delegate_form
+msgid "Delegate Approval"
+msgstr "Onayı Yetkilendir"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_studio_approval_rule_delegate
+msgid "Delegate Approval Rule"
+msgstr "Onay Kuralı Yetkilendirme"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__approver_ids
+msgid "Delegate To"
+msgstr "Kime Yetkilendirilecek"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__is_delegation
+msgid "Delegated"
+msgstr "Yetkilendirildi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "Delete menu"
+msgstr "Menüyü sil"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Delete step"
+msgstr "Adımı sil"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__is_demo_data
+msgid "Demo Data"
+msgstr "Demo Verisi"
+
+#. module: web_studio
+#. odoo-javascript
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "Design your Icon"
+msgstr "Simgenizi Tasarlayın"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Direct value"
+msgstr "Doğrudan değer"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "Disable View"
+msgstr "Görünümü Devre Dışı Bırak"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_export_wizard_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Discard Report Changes"
+msgstr "Rapor Değişikliklerini Sil"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Discard all unsaved edits on this report template?"
+msgstr "Bu rapor şablonundaki kaydedilmemiş tüm düzenlemeler silinsin mi?"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/xml_editor_panel.xml:0
+msgid "Dismiss"
+msgstr "Yoksay"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_base_automation__display_name
+#: model:ir.model.fields,field_description:web_studio.field_base_module_uninstall__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_access__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_actions_act_window__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_actions_act_window_view__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_actions_server__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_default__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_filters__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_http__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_model__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_model_data__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_model_fields__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_qweb__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:web_studio.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:web_studio.field_mail_activity__display_name
+#: model:ir.model.fields,field_description:web_studio.field_mail_template__display_name
+#: model:ir.model.fields,field_description:web_studio.field_mail_thread__display_name
+#: model:ir.model.fields,field_description:web_studio.field_report_paperformat__display_name
+#: model:ir.model.fields,field_description:web_studio.field_res_company__display_name
+#: model:ir.model.fields,field_description:web_studio.field_res_groups__display_name
+#: model:ir.model.fields,field_description:web_studio.field_reset_view_arch_wizard__display_name
+#: model:ir.model.fields,field_description:web_studio.field_sms_template__display_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__display_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__display_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__display_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__display_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__display_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__display_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__display_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__display_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_mixin__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__domain
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__domain
+msgid "Domain"
+msgstr "Filtre"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "Drag to reorder or nest"
+msgstr "Yeniden sıralamak veya iç içe yerleştirmek için sürükleyin"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+msgid "Duplicate report"
+msgstr "Raporu kopyala"
+
+#. module: web_studio
+#: model:ir.model.constraint,message:web_studio.constraint_studio_export_model_unique_model
+msgid "Each model may only appear once in the Studio export configuration."
+msgstr "Her model Studio dışa aktarım yapılandırmasında yalnızca bir kez yer alabilir."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/studio_editor.xml:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_home_menu.xml:0
+msgid "Edit Application Icon"
+msgstr "Uygulama Simgesini Düzenle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.xml:0
+msgid "Edit Menu"
+msgstr "Menüyü Düzenle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Edit Values"
+msgstr "Değerleri Düzenle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "Edit menu"
+msgstr "Menüyü düzenle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/xml_editor_panel.xml:0
+msgid "Editing raw view XML directly may break inheritance if XPath locators change."
+msgstr "Ham görünüm XML'ini doğrudan düzenlemek, XPath konumlandırıcıları değişirse kalıtımı bozabilir."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Editor"
+msgstr "Düzenleyici"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Email"
+msgstr "E-posta"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_mail_template
+msgid "Email Template"
+msgstr "E-posta Şablonu"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_mail_thread
+msgid "Email Thread"
+msgstr "E-posta Dizisi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "Empty List Message"
+msgstr "Boş Liste Mesajı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Enable Mass Editing"
+msgstr "Toplu Düzenlemeyi Etkinleştir"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__entry_ids
+#: model:ir.ui.menu,name:web_studio.menu_studio_approval_entries
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_form
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_list
+msgid "Entries"
+msgstr "Kayıtlar"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__name
+msgid "Entry"
+msgstr "Kayıt"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/editor_menu.xml:0
+msgid "Error"
+msgstr "Hata"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__excluded_fields
+msgid "Excluded Fields"
+msgstr "Hariç Tutulan Alanlar"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_kanban
+msgid "Exclusive"
+msgstr "Özel"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__exclusive_user
+msgid "Exclusive Approval"
+msgstr "Özel Onay"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Exclusive Approval is enabled: the same person cannot validate more than one step on this action."
+msgstr "Özel Onay etkin: aynı kişi bu eylemde birden fazla adımı doğrulayamaz."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/approval/studio_approval.xml:0
+msgid "Exclusive approval"
+msgstr "Özel onay"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_add.xml:0
+msgid "Existing Fields"
+msgstr "Mevcut Alanlar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "Existing Model"
+msgstr "Mevcut Model"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.xml:0
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_export_model_list
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_export_wizard_form
+msgid "Export"
+msgstr "Dışa Aktar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+msgid "External"
+msgstr "Dış"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/search_canvas.xml:0
+msgid "Favourites"
+msgstr "Yıldızlı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+#: model:ir.model,name:web_studio.model_ir_model_fields
+msgid "Field"
+msgstr "Alan"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Field '%s' not found on '%s'."
+msgstr "'%s' alanı '%s' üzerinde bulunamadı."
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_filters
+msgid "Filter"
+msgstr "Filtre"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Filter Label"
+msgstr "Filtre Etiketi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Filter Rules"
+msgstr "Filtre Kuralları"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Filter condition"
+msgstr "Filtre koşulu"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/search_canvas.xml:0
+msgid "Filters"
+msgstr "Filtreler"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Folded in Kanban"
+msgstr "Kanban'da Katlanmış"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/xml_editor_panel.xml:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Format"
+msgstr "Biçim"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Forward"
+msgstr "İleriye Doğru"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+msgid "Full business header and footer with company logo and address."
+msgstr "Firma logosu ve adresiyle tam kurumsal üstbilgi ve altbilgi."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Group '%s' does not have a valid external identifier."
+msgstr "'%s' grubunun geçerli bir harici tanımlayıcısı yok."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/search_canvas.xml:0
+msgid "Group by"
+msgstr "Grupla"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_kanban
+msgid "Group:"
+msgstr "Grup:"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Groups"
+msgstr "Gruplar"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Help Tooltip"
+msgstr "Yardım İpucu"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Hidden"
+msgstr "Gizli"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Hide Address"
+msgstr "Adresi Gizle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Hide Name"
+msgstr "Adı Gizle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Hide by default"
+msgstr "Varsayılan olarak gizle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Highlight Color Field"
+msgstr "Vurgu Renk Alanı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "History / Reset"
+msgstr "Geçmiş / Sıfırla"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_res_company__background_image
+msgid "Home Menu Background Image"
+msgstr "Ana Menü Arka Plan Görseli"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.js:0
+msgid "Home Menu background updated."
+msgstr "Ana Menü arka planı güncellendi."
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_base_automation__id
+#: model:ir.model.fields,field_description:web_studio.field_base_module_uninstall__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_access__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_actions_act_window__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_actions_act_window_view__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_actions_server__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_default__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_filters__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_http__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_model__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_model_data__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_model_fields__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_module_module__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_qweb__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:web_studio.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:web_studio.field_mail_activity__id
+#: model:ir.model.fields,field_description:web_studio.field_mail_template__id
+#: model:ir.model.fields,field_description:web_studio.field_mail_thread__id
+#: model:ir.model.fields,field_description:web_studio.field_report_paperformat__id
+#: model:ir.model.fields,field_description:web_studio.field_res_company__id
+#: model:ir.model.fields,field_description:web_studio.field_res_groups__id
+#: model:ir.model.fields,field_description:web_studio.field_reset_view_arch_wizard__id
+#: model:ir.model.fields,field_description:web_studio.field_sms_template__id
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__id
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__id
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__id
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__id
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__id
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__id
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__id
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__id
+#: model:ir.model.fields,field_description:web_studio.field_studio_mixin__id
+msgid "ID"
+msgstr "ID"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Icon"
+msgstr "Simge"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "Icon Color"
+msgstr "Simge Rengi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "Icon color"
+msgstr "Simge rengi"
+
+#. module: web_studio
+#: model:ir.model.fields,help:web_studio.field_studio_approval_rule__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: web_studio
+#: model:ir.model.fields,help:web_studio.field_studio_approval_rule__message_has_error
+#: model:ir.model.fields,help:web_studio.field_studio_approval_rule__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Image"
+msgstr "Görsel"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.xml:0
+msgid "Import"
+msgstr "İçe Aktar"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__include_attachment
+msgid "Include Attachments"
+msgstr "Ekleri Dahil Et"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__include_additional_data
+msgid "Include Data"
+msgstr "Verileri Dahil Et"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__include_demo_data
+msgid "Include Demo Data"
+msgstr "Demo Verilerini Dahil Et"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Insert"
+msgstr "Ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Insert Dynamic Content"
+msgstr "Dinamik İçerik Ekle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Inserted Dynamic Field (%s) into report template."
+msgstr "Rapor şablonuna Dinamik Alan (%s) eklendi."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Inserted Dynamic Table (%s) into report template."
+msgstr "Rapor şablonuna Dinamik Tablo (%s) eklendi."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+msgid "Internal"
+msgstr "İç"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Interval"
+msgstr "Aralık"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_ui_view_studio.py:0
+msgid "Invalid QWeb template XML: %s"
+msgstr "Geçersiz QWeb şablonu XML: %s"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Invalid related field chain '%s'."
+msgstr "Geçersiz ilişkili alan zinciri '%s'."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Invisible"
+msgstr "Görünmez"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__is_demo_data
+msgid "Is Demo Data"
+msgstr "Demo Verisi mi"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_base_module_uninstall__is_studio
+msgid "Is Studio"
+msgstr "Studio mu"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__kanban_color
+msgid "Kanban Color"
+msgstr "Kanban Rengi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Kanban State"
+msgstr "Kanban Durumu"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Label"
+msgstr "Etiket"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Label / Title"
+msgstr "Etiket / Başlık"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__write_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__write_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__write_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__write_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__write_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__write_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__write_uid
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__write_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__write_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__write_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__write_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__write_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__write_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__write_date
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "Limit visibility to groups"
+msgstr "Görünürlüğü gruplarla sınırla"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Line"
+msgstr "Çizgi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Lines"
+msgstr "Çizgiler"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Loaded %s translatable template term(s)."
+msgstr "%s çevrilebilir şablon terimi yüklendi."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/view_editor.xml:0
+msgid "Loading Studio canvas..."
+msgstr "Studio tuvali yükleniyor..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/approval/studio_approval.xml:0
+msgid "Loading approval status"
+msgstr "Onay durumu yükleniyor"
+
+#. module: web_studio
+#: model:ir.model.fields,help:web_studio.field_ir_model_data__studio
+msgid "Marks records created or modified through Studio."
+msgstr "Studio aracılığıyla oluşturulan veya değiştirilen kayıtları işaretler."
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menü"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "Menu Name"
+msgstr "Menü Adı"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Menu not found."
+msgstr "Menü bulunamadı."
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__method
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__method
+msgid "Method"
+msgstr "Yöntem"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Method '%s' cannot be governed by an approval rule."
+msgstr "'%s' yöntemi bir onay kuralıyla yönetilemez."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Method '%s' does not exist on model '%s'."
+msgstr "'%s' yöntemi '%s' modelinde mevcut değil."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+msgid "Minimal internal document header and page numbers."
+msgstr "Sayfa numaralarıyla minimal dahili belge üstbilgisi."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Mode"
+msgstr "Mod"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_model
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__model
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__model
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__model_id
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__model_id
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__model
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_search
+msgid "Model"
+msgstr "Model"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Model '%s' could not be found."
+msgstr "'%s' modeli bulunamadı."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Model '%s' does not exist."
+msgstr "'%s' modeli mevcut değil."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/report.py:0
+msgid "Model '%s' not found."
+msgstr "'%s' modeli bulunamadı."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Model '%s' was not found."
+msgstr "'%s' modeli bulunamadı."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/new_model_dialog.xml:0
+msgid "Model / Menu Name"
+msgstr "Model / Menü Adı"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_model_data
+msgid "Model Data"
+msgstr "Model Verisi"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_export_model_form
+msgid "Model Export Configuration"
+msgstr "Model Dışa Aktarım Yapılandırması"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__model_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__model_name
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__model_name
+msgid "Model Name"
+msgstr "Model Adı"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Model metadata for '%s' not found."
+msgstr "'%s' için model üst verisi bulunamadı."
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_export_model_list
+msgid "Models to Export"
+msgstr "Dışa Aktarılacak Modeller"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_module_module
+msgid "Module"
+msgstr "Modül"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_base_module_uninstall
+msgid "Module Uninstall"
+msgstr "Modül Kaldırma"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Monetary Value"
+msgstr "Parasal Değer"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Month"
+msgstr "Ay"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "More"
+msgstr "Daha"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "NEXT ›"
+msgstr "SONRAKİ ›"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: web_studio
+#. odoo-javascript
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_home_menu.xml:0
+msgid "New App"
+msgstr "Yeni Uygulama"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "New Button"
+msgstr "Yeni Düğme"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_add.xml:0
+msgid "New Fields"
+msgstr "Yeni Alanlar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "New Menu"
+msgstr "Yeni Menü"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+#: code:addons/web_studio/static/src/client_action/studio_navbar.xml:0
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "New Model"
+msgstr "Yeni Model"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "New custom model name (optional)"
+msgstr "Yeni özel model adı (isteğe bağlı)"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Next ›"
+msgstr "Sonraki ›"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "No aggregation"
+msgstr "Toplama yok"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "No background image was provided."
+msgstr "Arka plan görseli sağlanmadı."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "No other model currently links to this model via a Many2One field. Add a Many2One field on the related model first."
+msgstr "Şu anda başka hiçbir model bu modele bir Many2One alanıyla bağlanmıyor. Önce ilgili modelde bir Many2One alanı ekleyin."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/studio_editor.xml:0
+msgid "No records configured for"
+msgstr "Henüz kayıt yapılandırılmadı:"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/list_canvas.xml:0
+msgid "No records yet. Drag fields onto column dividers to customize this list."
+msgstr "Henüz kayıt yok. Bu listeyi özelleştirmek için alanları sütun ayırıcılarına sürükleyin."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "None"
+msgstr "Hiçbiri"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Notes"
+msgstr "Notlar"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__entries_count
+msgid "Number of Entries"
+msgstr "Kayıt Sayısı"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: web_studio
+#: model:ir.model.fields,help:web_studio.field_studio_approval_rule__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: web_studio
+#: model:ir.model.fields,help:web_studio.field_studio_approval_rule__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "One approval step is still required before continuing."
+msgstr "Devam etmeden önce bir onay adımı daha gereklidir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "One2Many fields require an existing Many2one field on the target model."
+msgstr "One2Many alanları hedef modelde mevcut bir Many2one alanı gerektirir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Only System Administrators can create Studio models."
+msgstr "Studio modellerini yalnızca Sistem Yöneticileri oluşturabilir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Only System Administrators can create approval rules."
+msgstr "Onay kurallarını yalnızca Sistem Yöneticileri oluşturabilir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_tracking.py:0
+msgid "Only System Administrators can edit application menus."
+msgstr "Uygulama menülerini yalnızca Sistem Yöneticileri düzenleyebilir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/export.py:0
+msgid "Only System Administrators can export Studio customizations."
+msgstr "Studio özelleştirmelerini yalnızca Sistem Yöneticileri dışa aktarabilir."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_service.js:0
+msgid "Only System Administrators can open Studio."
+msgstr "Studio'yu yalnızca Sistem Yöneticileri açabilir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/report.py:0
+msgid "Only System Administrators may edit Studio reports or XML resources."
+msgstr "Studio raporlarını veya XML kaynaklarını yalnızca Sistem Yöneticileri düzenleyebilir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Only System Administrators may perform Studio customizations."
+msgstr "Studio özelleştirmelerini yalnızca Sistem Yöneticileri gerçekleştirebilir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Only an active validator of this rule can delegate approval."
+msgstr "Onayı yalnızca bu kuralın etkin bir doğrulayıcısı yetkilendirebilir."
+
+#. module: web_studio
+#: model:ir.model.constraint,message:web_studio.constraint_studio_approval_entry_uniq_combination
+msgid "Only one decision per approval rule and record is allowed."
+msgstr "Onay kuralı ve kayıt başına yalnızca bir karara izin verilir."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Open"
+msgstr "Açık"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/studio_editor.xml:0
+msgid "Open Full Manager"
+msgstr "Tam Yöneticiyi Aç"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_entry_list
+msgid "Open Record"
+msgstr "Kaydı Aç"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Open Record On Click"
+msgstr "Tıklamada Kaydı Aç"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Open approval rules kanban"
+msgstr "Onay kuralları kanbanını aç"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Open form"
+msgstr "Formu aç"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Option label"
+msgstr "Seçenek etiketi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Optional"
+msgstr "İsteğe bağlı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Or quick-create a new custom model:"
+msgstr "Veya hızla yeni bir özel model oluşturun:"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/reports_kanban.xml:0
+msgid "PDF Reports"
+msgstr "PDF Raporları"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_report_paperformat
+msgid "Paper Format Config"
+msgstr "Kağıt Biçimi Yapılandırması"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "Parent Menu"
+msgstr "Üst Menü"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__parent_id
+msgid "Parent Rule"
+msgstr "Üst Kural"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Parent view not found."
+msgstr "Üst görünüm bulunamadı."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/canvas/form_canvas.xml:0
+msgid "Picture"
+msgstr "Resim"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Pie"
+msgstr "Pasta"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Placeholder"
+msgstr "Yer Tutucu"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__post
+msgid "Post"
+msgstr "Sonra"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__pre
+msgid "Pre"
+msgstr "Ön"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_export_model_list
+msgid "Preset"
+msgstr "Ön Ayar"
+
+#. module: web_studio
+#: model:ir.model.fields,help:web_studio.field_studio_approval_rule__exclusive_user
+msgid "Prevent the same person from approving both this step and another step on the same button."
+msgstr "Aynı kişinin hem bu adımı hem de aynı düğmedeki başka bir adımı onaylamasını engelleyin."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Preview"
+msgstr "Önizle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Preview Record"
+msgstr "Kaydı Önizle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "Previous"
+msgstr "Önceki"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Print Menu"
+msgstr "Yazdır Menüsü"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Priority"
+msgstr "Öncelik"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/view_editor.xml:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Properties"
+msgstr "Özellikler"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Quarter"
+msgstr "Çeyrek"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Quick Create"
+msgstr "Hızlı Oluştur"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_qweb
+msgid "Qweb"
+msgstr "QWeb"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Rainbow Effect"
+msgstr "Gökkuşağı Efekti"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Rainbow Man"
+msgstr "Gökkuşağı Adamı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Readonly"
+msgstr "Salt Okunur"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__record_display_name
+msgid "Record"
+msgstr "Kayıt"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__res_id
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_request__res_id
+msgid "Record ID"
+msgstr "Kayıt ID"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__records_count
+msgid "Records"
+msgstr "Kayıtlar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/editor_menu.xml:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Redo"
+msgstr "Yinele"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__reference
+msgid "Reference"
+msgstr "Referans"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/approval/studio_approval.xml:0
+msgid "Reject"
+msgstr "Reddet"
+
+#. module: web_studio
+#: model:ir.model.fields.selection,name:web_studio.selection__studio_approval_entry__state__rejected
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_entry_search
+msgid "Rejected"
+msgstr "Reddedildi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Related Field"
+msgstr "İlişkili Alan"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Related Field (optional)"
+msgstr "İlişkili Alan (isteğe bağlı)"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Related Field Path"
+msgstr "İlişkili Alan Yolu"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Related Model"
+msgstr "İlişkili Model"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Relational field '%s' not found."
+msgstr "İlişkisel alan '%s' bulunamadı."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.js:0
+msgid "Remove"
+msgstr "Kaldır"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/view_editor.js:0
+msgid "Remove all Studio customizations on this view and restore the original layout?"
+msgstr "Bu görünümdeki tüm Studio özelleştirmeleri kaldırılıp özgün düzen geri yüklensin mi?"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.js:0
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Remove from View"
+msgstr "Görünümden Kaldır"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.js:0
+msgid "Remove the custom company Home Menu wallpaper and restore the default backdrop?"
+msgstr "Özel firma Ana Menü duvar kağıdı kaldırılıp varsayılan arka plan geri yüklensin mi?"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.js:0
+msgid "Remove this element from the current view layout?"
+msgstr "Bu öğe geçerli görünüm düzeninden kaldırılsın mı?"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Removing these options will clear the value on %s existing record(s)."
+msgstr "Bu seçenekleri kaldırmak %s mevcut kayıttaki değeri temizleyecek."
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_actions_report
+msgid "Report Action"
+msgstr "Rapor Eylemi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Report WYSIWYG Preview"
+msgstr "Rapor WYSIWYG Önizlemesi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/report.py:0
+msgid "Report not found."
+msgstr "Rapor bulunamadı."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Report reset to default."
+msgstr "Rapor varsayılana sıfırlandı."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Report saved."
+msgstr "Rapor kaydedildi."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/report.py:0
+msgid "Report template error: %s"
+msgstr "Rapor şablonu hatası: %s"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Reports"
+msgstr "Raporlar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Required"
+msgstr "Zorunlu"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__res_id
+msgid "Res"
+msgstr "Kayıt"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.js:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Reset"
+msgstr "Sıfırla"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.js:0
+#: code:addons/web_studio/static/src/client_action/studio_navbar.xml:0
+msgid "Reset Default Background"
+msgstr "Varsayılan Arka Planı Sıfırla"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Reset Report Customizations"
+msgstr "Rapor Özelleştirmelerini Sıfırla"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.js:0
+msgid "Reset Studio QWeb customizations on this report to its standard layout?"
+msgstr "Bu rapordaki Studio QWeb özelleştirmeleri standart düzenine sıfırlansın mı?"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_reset_view_arch_wizard
+msgid "Reset View Architecture Wizard"
+msgstr "Görünüm Mimarisini Sıfırlama Sihirbazı"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+#: code:addons/web_studio/static/src/editor/view_editor.js:0
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "Restore Default View"
+msgstr "Varsayılan Görünümü Geri Yükle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Retention"
+msgstr "Elde Tutma"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/approval/studio_approval.xml:0
+msgid "Revoke"
+msgstr "Geri Al"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Routing"
+msgstr "Yönlendirme"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__rule_id
+msgid "Rule"
+msgstr "Kural"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__name
+msgid "Rule Name"
+msgstr "Kural Adı"
+
+#. module: web_studio
+#: model:ir.ui.menu,name:web_studio.menu_studio_approval_rules
+msgid "Rules"
+msgstr "Kurallar"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_sms_template
+msgid "SMS Templates"
+msgstr "SMS Şablonları"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/xml_editor_panel.xml:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/editor_menu.xml:0
+msgid "Saving..."
+msgstr "Kaydediliyor..."
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_entry_search
+msgid "Search Approval Entries"
+msgstr "Onay Kayıtlarını Ara"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_search
+msgid "Search Approval Rules"
+msgstr "Onay Kurallarını Ara"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Search field..."
+msgstr "Arama alanı..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "Search icons..."
+msgstr "Simgeleri ara..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_add.xml:0
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "Select Model"
+msgstr "Model Seç"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "Select a model..."
+msgstr "Bir model seç..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Select an element on the canvas to inspect its properties."
+msgstr "Özelliklerini incelemek için tuvalde bir öğe seçin."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Select an existing model..."
+msgstr "Mevcut bir model seç..."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Selected model was not found."
+msgstr "Seçilen model bulunamadı."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_ir_actions_server
+msgid "Server Action"
+msgstr "Sunucu Eylemi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Server Actions"
+msgstr "Sunucu Eylemleri"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "Set As Default"
+msgstr "Varsayılan Olarak Ayarla"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Show Invisible Elements"
+msgstr "Görünmez Öğeleri Göster"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Show by default"
+msgstr "Varsayılan olarak göster"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Show link to record"
+msgstr "Kayıt bağlantısını göster"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Sort By"
+msgstr "Sıralama Ölçütü"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Sources"
+msgstr "Kaynaklar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Stacked"
+msgstr "Yığılmış"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Stage"
+msgstr "Aşama"
+
+#. module: web_studio
+#. odoo-javascript
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Start Date Field"
+msgstr "Başlangıç Tarihi Alanı"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__state
+msgid "Status"
+msgstr "Durum"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_kanban
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_list
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_search
+msgid "Step"
+msgstr "Adım"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Stop Date"
+msgstr "Bitiş Tarihi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Stop Date Field"
+msgstr "Bitiş Tarihi Alanı"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__studio
+#: model:ir.module.module,shortdesc:base.module_web_studio
+msgid "Studio"
+msgstr "Studio"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "Studio App Builder"
+msgstr "Studio Uygulama Oluşturucu"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_studio_approval_entry
+msgid "Studio Approval Entry"
+msgstr "Studio Onay Kaydı"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_studio_approval_request
+msgid "Studio Approval Request"
+msgstr "Studio Onay Talebi"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_studio_approval_rule
+msgid "Studio Approval Rule"
+msgstr "Studio Onay Kuralı"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_studio_approval_rule_approver
+msgid "Studio Approval Rule Approver"
+msgstr "Studio Onay Kuralı Onaylayanı"
+
+#. module: web_studio
+#: model:ir.ui.menu,name:web_studio.menu_studio_approvals_root
+msgid "Studio Approvals"
+msgstr "Studio Onayları"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_ir_ui_menu__is_studio_configuration
+msgid "Studio Configuration Menu"
+msgstr "Studio Yapılandırma Menüsü"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_ir_model_data__studio
+msgid "Studio Customization"
+msgstr "Studio Özelleştirmesi"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_studio_mixin
+msgid "Studio Customization Tracking Mixin"
+msgstr "Studio Özelleştirme Takip Mixin'i"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard__default_export_data
+#: model_terms:ir.ui.view,arch_db:web_studio.view_model_data_search_studio
+msgid "Studio Customizations"
+msgstr "Studio Özelleştirmeleri"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_export_wizard_form
+msgid "Studio Customizations will be exported"
+msgstr "Studio Özelleştirmeleri dışa aktarılacak"
+
+#. module: web_studio
+#: model:ir.actions.act_window,name:web_studio.action_models_to_export
+#: model:ir.actions.act_window,name:web_studio.action_studio_export_wizard
+#: model:ir.ui.menu,name:web_studio.menu_studio_export
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_export_wizard_form
+msgid "Studio Export"
+msgstr "Studio Dışa Aktarımı"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_studio_export_wizard_data
+msgid "Studio Export Data Line"
+msgstr "Studio Dışa Aktarım Veri Satırı"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_studio_export_model
+msgid "Studio Export Model Configuration"
+msgstr "Studio Dışa Aktarım Model Yapılandırması"
+
+#. module: web_studio
+#: model:ir.model,name:web_studio.model_studio_export_wizard
+msgid "Studio Export Wizard"
+msgstr "Studio Dışa Aktarım Sihirbazı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_navbar.xml:0
+msgid "Studio Home Menu"
+msgstr "Studio Ana Menüsü"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+#: code:addons/web_studio/static/src/dialogs/new_model_dialog.xml:0
+msgid "Suggested features for your new model"
+msgstr "Yeni modeliniz için önerilen özellikler"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Sum"
+msgstr "Toplam"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_model_studio.py:0
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "Target Method or Action"
+msgstr "Hedef Yöntem veya Eylem"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Target model '%s' is unavailable."
+msgstr "Hedef model '%s' kullanılamıyor."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "Target record no longer exists."
+msgstr "Hedef kayıt artık mevcut değil."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Technical Name"
+msgstr "Teknik Ad"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Template Structure"
+msgstr "Şablon Yapısı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_add.xml:0
+msgid "The following fields are currently not in the view."
+msgstr "Aşağıdaki alanlar şu anda görünümde değil."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_service.js:0
+msgid "The selected menu cannot be customized in Studio."
+msgstr "Seçilen menü Studio'da özelleştirilemez."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "This action is blocked because an approval rule governs the primary workflow."
+msgstr "Bir onay kuralı birincil iş akışını yönettiği için bu eylem engellendi."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "This approval rule already has historical decisions and cannot be deleted. Archive it instead."
+msgstr "Bu onay kuralının zaten geçmiş kararları var ve silinemez. Bunun yerine arşivleyin."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "This model has no Contact (res.partner) field. Add a Contact Many2One field before activating Map view."
+msgstr "Bu modelin Kontak (res.partner) alanı yok. Harita görünümünü etkinleştirmeden önce bir Kontak Many2One alanı ekleyin."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_service.js:0
+msgid "This screen cannot be customized in Studio."
+msgstr "Bu ekran Studio'da özelleştirilemez."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/studio_service.js:0
+msgid "This view cannot be customized in Studio."
+msgstr "Bu görünüm Studio'da özelleştirilemez."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Timeline"
+msgstr "Zaman Çizelgesi"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "Tip: drag a menu vertically to reorder, or drag horizontally toward the right to nest it under the row above (up to 5 levels)."
+msgstr "İpucu: yeniden sıralamak için bir menüyü dikey olarak sürükleyin veya üstteki satırın altına yerleştirmek için yatay olarak sağa doğru sürükleyin (en fazla 5 düzey)."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/systray_item/systray_item.xml:0
+msgid "Toggle Studio"
+msgstr "Studio'yu Aç/Kapat"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Track in chatter"
+msgstr "Chatter'da takip et"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Translate"
+msgstr "Çevir"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Type"
+msgstr "Tür"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/editor_menu.xml:0
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Undo"
+msgstr "Geri Al"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Unknown Studio section '%s'."
+msgstr "Bilinmeyen Studio bölümü '%s'."
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_model__updatable
+msgid "Updatable"
+msgstr "Güncellenebilir"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.js:0
+msgid "Update Anyway"
+msgstr "Yine de Güncelle"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/view_editor.js:0
+msgid "Use Edit Stages in Properties to configure pipeline stages."
+msgstr "Pipeline aşamalarını yapılandırmak için Özellikler'deki Aşamaları Düzenle'yi kullanın."
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__user_id
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__users_to_notify
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__users_to_notify
+msgid "Users to Notify"
+msgstr "Bilgilendirilecek Kullanıcılar"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_approver__date_to
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule_delegate__date_to
+msgid "Valid Until"
+msgstr "Geçerlilik Bitişi"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_approval_entry__user_id
+msgid "Validator"
+msgstr "Doğrulayıcı"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/view_editor.xml:0
+#: model:ir.model,name:web_studio.model_ir_ui_view
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "View %s not found."
+msgstr "Görünüm %s bulunamadı."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/approval/studio_approval.xml:0
+msgid "View approval rules"
+msgstr "Onay kurallarını görüntüle"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+#: code:addons/web_studio/controllers/report.py:0
+msgid "View not found."
+msgstr "Görünüm bulunamadı."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/views_overview.xml:0
+msgid "View options"
+msgstr "Görünüm seçenekleri"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Visibility"
+msgstr "Görünürlük"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "Visible"
+msgstr "Görünür"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+#: model:ir.actions.act_window,name:web_studio.webhook_automation_act
+msgid "Webhooks"
+msgstr "Webhook'lar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Week"
+msgstr "Hafta"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "When Creating Record"
+msgstr "Kayıt Oluştururken"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Why approval is needed..."
+msgstr "Onay neden gerekiyor..."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "Widget"
+msgstr "Bileşen"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/controllers/main.py:0
+msgid "Window action not found."
+msgstr "Pencere eylemi bulunamadı."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "XML"
+msgstr "XML"
+
+#. module: web_studio
+#: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__xmlid
+msgid "Xmlid"
+msgstr "XML Kimliği"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_view.xml:0
+msgid "Year"
+msgstr "Yıl"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "You are not allowed to revoke this approval decision."
+msgstr "Bu onay kararını geri alma izniniz yok."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "You are not authorized to validate this approval step."
+msgstr "Bu onay adımını doğrulama yetkiniz yok."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "[('state', '=', 'draft')]"
+msgstr "[('state', '=', 'draft')]"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "auto"
+msgstr "otomatik"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "e.g. Confirm"
+msgstr "örn. Onayla"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "e.g. Fleet Assets"
+msgstr "örn. Filo Varlıkları"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/edit_menu_dialog.xml:0
+msgid "e.g. Fleet Logs"
+msgstr "örn. Filo Günlükleri"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "e.g. High Priority"
+msgstr "örn. Yüksek Öncelik"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/new_model_dialog.xml:0
+msgid "e.g. Service Inspections"
+msgstr "örn. Servis Denetimleri"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/app_creator.xml:0
+msgid "e.g. Vehicles"
+msgstr "örn. Araçlar"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "e.g. action_confirm"
+msgstr "örn. action_confirm"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "e.g. base.group_user"
+msgstr "örn. base.group_user"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/sidebar_properties.xml:0
+msgid "e.g. check"
+msgstr "örn. check"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/dialogs/field_config_dialogs.xml:0
+msgid "e.g. partner_id.email"
+msgstr "örn. partner_id.email"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_approval_rule_kanban
+msgid "entries"
+msgstr "kayıt"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "or"
+msgstr "veya"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/app_creator/icon_designer.xml:0
+msgid "upload it"
+msgstr "yükleyin"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/studio_editor.xml:0
+msgid "yet."
+msgstr "için."
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/report_editor/report_editor.xml:0
+msgid "‹ Previous"
+msgstr "‹ Önceki"
+
+#. module: web_studio
+#: model_terms:ir.ui.view,arch_db:web_studio.view_studio_export_wizard_form
+msgid "→ Configure data and demo data to export"
+msgstr "→ Dışa aktarılacak verileri ve demo verilerini yapılandırın"
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/editor/editor_menu.xml:0
+msgid "✓ Saved"
+msgstr "✓ Kaydedildi"
