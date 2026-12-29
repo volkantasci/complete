@@ -360,3 +360,69 @@ class TestSubscriptionRefundUpsell(TransactionCase):
         self.assertEqual(sub.subscription_state, "5_renewed")
         renewed_reason = self.env.ref("sale_subscription.close_reason_renewed")
         self.assertEqual(sub.close_reason_id, renewed_reason)
+
+    def test_r30_draft_invoice_cancelled_for_payment_transaction(self):
+        provider = self.env["payment.provider"].create(
+            {"name": "Dummy 048 Provider", "code": "none", "is_published": True}
+        )
+        method = self.env["payment.method"].create(
+            {"name": "Dummy 048 Method", "code": "dummy048", "provider_id": provider.id}
+        )
+        sub = self._create_sub()
+        sub.action_confirm()
+        draft_inv = sub._create_invoices()
+        self.assertEqual(draft_inv.state, "draft")
+        tx = self.env["payment.transaction"].create(
+            {
+                "provider_id": provider.id,
+                "payment_method_id": method.id,
+                "amount": sub.amount_total,
+                "currency_id": sub.currency_id.id,
+                "partner_id": sub.partner_id.id,
+                "reference": "SUB-TX-048",
+                "operation": "online_token",
+                "sale_order_ids": [Command.set(sub.ids)],
+            }
+        )
+        self.assertIn(sub, tx.sale_order_ids)
+        # a subscription transaction to be invoiced cancels the linked draft invoice first
+        tx._cancel_subscription_draft_invoices()
+        self.assertEqual(draft_inv.state, "cancel")
+
+    def test_r30_non_subscription_order_untouched(self):
+        provider = self.env["payment.provider"].create(
+            {"name": "Dummy 048 Provider 2", "code": "none", "is_published": True}
+        )
+        method = self.env["payment.method"].create(
+            {"name": "Dummy 048 Method 2", "code": "dummy048b", "provider_id": provider.id}
+        )
+        regular = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": self.product2.id,
+                            "product_uom_qty": 1.0,
+                            "price_unit": 50.0,
+                        }
+                    )
+                ],
+            }
+        )
+        regular.action_confirm()
+        draft_inv = regular._create_invoices()
+        tx = self.env["payment.transaction"].create(
+            {
+                "provider_id": provider.id,
+                "payment_method_id": method.id,
+                "amount": regular.amount_total,
+                "currency_id": regular.currency_id.id,
+                "partner_id": regular.partner_id.id,
+                "reference": "REG-TX-048",
+                "operation": "online_token",
+                "sale_order_ids": [Command.set(regular.ids)],
+            }
+        )
+        tx._cancel_subscription_draft_invoices()
+        self.assertEqual(draft_inv.state, "draft")
