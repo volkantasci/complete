@@ -1,0 +1,128 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_purchase_order_line_list_accrual" model="ir.ui.view">
+        <field name="name">purchase.order.line.list.accrual</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority" eval="40"/>
+        <field name="arch" type="xml">
+            <list string="Accrual Lines" js_class="account_reports.AccrualListView"
+                  create="0" edit="0" delete="0">
+                <field name="order_id"/>
+                <field name="partner_id" string="Vendor"/>
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="product_qty"/>
+                <field name="uom_id" optional="show"/>
+                <field name="qty_received_at_date" string="Received"/>
+                <field name="qty_invoiced_at_date" string="Billed"/>
+                <field name="amount_to_invoice_at_date" string="Amount" widget="monetary"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_line_search_accrual" model="ir.ui.view">
+        <field name="name">purchase.order.line.search.accrual</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority" eval="40"/>
+        <field name="arch" type="xml">
+            <search string="Accrual Lines">
+                <field name="order_id"/>
+                <field name="partner_id" string="Vendor"/>
+                <field name="product_id"/>
+                <field name="name"/>
+                <filter name="hide_cancelled" string="Hide cancelled"
+                        domain="[('state', '!=', 'cancel')]"/>
+                <filter name="bill_to_receive" string="Bills to Receive"
+                        domain="[('bill_to_receive', 'in', [True])]"/>
+                <filter name="prepaid_expense" string="Billed Not Received"
+                        domain="[('prepaid_expense', 'in', [True])]"/>
+                <group>
+                    <filter name="groupby_vendor" string="Vendor"
+                            context="{'group_by': 'partner_id'}"/>
+                    <filter name="groupby_product" string="Product"
+                            context="{'group_by': 'product_id'}"/>
+                    <filter name="groupby_order" string="Order Reference"
+                            context="{'group_by': 'order_id'}"/>
+                    <filter name="groupby_date_order" string="Order Date"
+                            context="{'group_by': 'date_order'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_line_pivot_accrual" model="ir.ui.view">
+        <field name="name">purchase.order.line.pivot.accrual</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority" eval="40"/>
+        <field name="arch" type="xml">
+            <pivot string="Accrual Analysis">
+                <field name="partner_id" type="row"/>
+                <field name="product_id" type="row"/>
+                <field name="qty_received_at_date" type="measure"/>
+                <field name="qty_invoiced_at_date" type="measure"/>
+                <field name="amount_to_invoice_at_date" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_purchase_order_line_accrual_bill_to_receive" model="ir.actions.act_window">
+        <field name="name">Bills To Receive</field>
+        <field name="res_model">purchase.order.line</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_purchase_order_line_list_accrual')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_purchase_order_line_pivot_accrual')})]"/>
+        <field name="search_view_id" ref="view_purchase_order_line_search_accrual"/>
+        <field name="domain">[('bill_to_receive', 'in', [True]), ('state', '=', 'purchase')]</field>
+        <field name="context">{'search_default_bill_to_receive': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No purchase lines to accrue.
+            </p>
+            <p>
+                Lines whose received quantity is ahead of their billed quantity at the accrual date.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_purchase_order_line_accrual_billed_not_received" model="ir.actions.act_window">
+        <field name="name">Billed Not Received</field>
+        <field name="res_model">purchase.order.line</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_purchase_order_line_list_accrual')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_purchase_order_line_pivot_accrual')})]"/>
+        <field name="search_view_id" ref="view_purchase_order_line_search_accrual"/>
+        <field name="domain">[('prepaid_expense', 'in', [True]), ('state', '=', 'purchase')]</field>
+        <field name="context">{'search_default_prepaid_expense': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No prepaid purchase lines.
+            </p>
+            <p>
+                Lines billed ahead of receipt at the accrual date (prepaid expenses).
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_purchase_accrual"
+              name="Purchases"
+              parent="account.account_audit_menu"
+              sequence="30"
+              groups="account.group_account_readonly,account.group_account_basic"/>
+    <menuitem id="menu_purchase_bills_to_receive"
+              name="Bills To Receive"
+              parent="menu_purchase_accrual"
+              action="action_purchase_order_line_accrual_bill_to_receive"
+              sequence="10"
+              groups="account.group_account_readonly,account.group_account_basic"/>
+    <menuitem id="menu_purchase_billed_not_received"
+              name="Billed Not Received"
+              parent="menu_purchase_accrual"
+              action="action_purchase_order_line_accrual_billed_not_received"
+              sequence="20"
+              groups="account.group_account_readonly,account.group_account_basic"/>
+</odoo>

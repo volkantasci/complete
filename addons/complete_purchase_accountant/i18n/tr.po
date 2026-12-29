@@ -35,3 +35,84 @@ msgstr "Tahakkuk Kayıtları"
 #: code:addons/complete_purchase_accountant/models/purchase_order_line.py:0
 msgid "Make Accrual Entries"
 msgstr "Tahakkuk Girişleri Yap"
+
+#. module: complete_purchase_accountant
+#: model:ir.actions.act_window,name:complete_purchase_accountant.action_purchase_order_line_accrual_bill_to_receive
+#: model:ir.ui.menu,name:complete_purchase_accountant.menu_purchase_bills_to_receive
+msgid "Bills To Receive"
+msgstr "Alınacak Faturalar"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Bills to Receive"
+msgstr "Alınacak Faturalar"
+
+#. module: complete_purchase_accountant
+#: model:ir.actions.act_window,name:complete_purchase_accountant.action_purchase_order_line_accrual_billed_not_received
+#: model:ir.ui.menu,name:complete_purchase_accountant.menu_purchase_billed_not_received
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Billed Not Received"
+msgstr "Faturalanan Alınmayanlar"
+
+#. module: complete_purchase_accountant
+#: model:ir.ui.menu,name:complete_purchase_accountant.menu_purchase_accrual
+msgid "Purchases"
+msgstr "Satınalmalar"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.res_config_settings_view_form_purchase_accountant
+msgid "Purchase Accrual Accounts:"
+msgstr "Satınalma Tahakkuk Hesapları:"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+msgid "Accrual Lines"
+msgstr "Tahakkuk Satırları"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_pivot_accrual
+msgid "Accrual Analysis"
+msgstr "Tahakkuk Analizi"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Hide cancelled"
+msgstr "İptalleri gizle"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Vendor"
+msgstr "Tedarikçi"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Product"
+msgstr "Ürün"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Order Reference"
+msgstr "Sipariş Referansı"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Order Date"
+msgstr "Sipariş Tarihi"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+msgid "Received"
+msgstr "Alınan"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_pivot_accrual
+msgid "Billed"
+msgstr "Faturalanan"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+msgid "Amount"
+msgstr "Tutar"
