@@ -1,0 +1,952 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_batch_payment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:30+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_batch_payment
+#: model:ir.module.module,description:base.module_account_batch_payment
+msgid ""
+"# Batch Payments (Complete Clean-Room Edition)\n"
+"\n"
+"Groups confirmed customer and vendor payments (`inbound` / `outbound`) from a shared bank journal\n"
+"and payment method into sequenced batch deposits (`BATCH/IN/` and `BATCH/OUT/`) for unified bank\n"
+"statement reconciliation, file export tracking, validation/warning dialogs, double-batch guards,\n"
+"printable QWeb PDF batch summaries, and Odoo 20 `is_matched` settlement tracking.\n"
+"\n"
+"- **Batch typing and candidates:** the batch type follows the first payment's method type, mixed\n"
+"  inbound/outbound payments under one method/journal are accepted, and candidate selection no\n"
+"  longer filters by payment direction.\n"
+"- **Suggestions and ordering:** sent-batch suggestions match currency and residual amount within\n"
+"  currency rounding, with a preferred-ids ordering hook for the selection dialog.\n"
+"- **List, report and unreconciliation:** the list hides Amount by default and shows Residual\n"
+"  Amount; the report formats the date and unsigned total; unreconciling a batch payment resets and\n"
+"  reposts payments without touching linked invoices or the batch itself; the error wizard uses the\n"
+"  payment model's current valid states.\n"
+"\n"
+"License: AGPL-3.0-only.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/sepa_payments/`:\n"
+"\n"
+"![Batch Payments List](../../docs/assets/sepa_payments/03-batch-payments-list.png)\n"
+"\n"
+"![Batch Payment Sent](../../docs/assets/sepa_payments/04-batch-payment-sent.png)\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/account_batch_payment/`:\n"
+"\n"
+"![Customer Batch Payments List](../../docs/assets/account_batch_payment/01-batch-payments-list.png)\n"
+"\n"
+"![Customer Batch Payments List (Dark)](../../docs/assets/account_batch_payment/02-batch-payments-list-dark.png)\n"
+"\n"
+"![Customer Batch Payments List (Mobile)](../../docs/assets/account_batch_payment/03-batch-payments-list.mobile.png)\n"
+"\n"
+"![Batch Payment Form](../../docs/assets/account_batch_payment/04-batch-payment-sent.png)\n"
+msgstr ""
+"# Toplu Ödemeler (Complete Temiz Oda Sürümü)\n"
+"\n"
+"Onaylanmış müşteri ve tedarikçi ödemelerini (`inbound` / `outbound`) ortak bir banka yevmiyesi\n"
+"ve ödeme yönteminden sıralı toplu yatırımlara (`BATCH/IN/` ve `BATCH/OUT/`) gruplayarak birleşik banka\n"
+"ekstre mutabakatı, dosya dışa aktarım takibi, doğrulama/uyarı iletişim kutuları, çift toplu ödeme\n"
+"korumaları, yazdırılabilir QWeb PDF toplu ödeme özetleri ve Odoo 20 `is_matched` kapatma takibi sağlar.\n"
+"\n"
+"- **Toplu ödeme türü ve adaylar:** toplu ödeme türü ilk ödemenin yöntem türünü izler, tek yöntem/yevmiye\n"
+"  altında karışık gelen/giden ödemeler kabul edilir ve aday seçimi artık ödeme yönüne göre filtreleme yapmaz.\n"
+"- **Öneriler ve sıralama:** gönderilmiş toplu ödeme önerileri, döviz yuvarlaması dahilinde para birimi ve\n"
+"  kalan tutarı eşleştirir; seçim iletişim kutusu için tercih edilen kimlikler sıralama kancası bulunur.\n"
+"- **Liste, rapor ve mutabakat kaldırma:** liste varsayılan olarak Tutarı gizler ve Kalan Tutarı gösterir;\n"
+"  rapor tarihi ve işaretsiz toplamı biçimlendirir; bir toplu ödemenin mutabakatını kaldırmak, bağlı faturalara\n"
+"  ve toplu ödemenin kendisine dokunmadan ödemeleri sıfırlar ve yeniden kaydeder; hata sihirbazı ödeme\n"
+"  modelinin geçerli durumlarını kullanır.\n"
+"\n"
+"Lisans: AGPL-3.0-only.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil) `docs/assets/sepa_payments/` altında yakalandı:\n"
+"\n"
+"![Toplu Ödemeler Listesi](../../docs/assets/sepa_payments/03-batch-payments-list.png)\n"
+"\n"
+"![Gönderilmiş Toplu Ödeme](../../docs/assets/sepa_payments/04-batch-payment-sent.png)\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil) `docs/assets/account_batch_payment/` altında yakalandı:\n"
+"\n"
+"![Müşteri Toplu Ödemeleri Listesi](../../docs/assets/account_batch_payment/01-batch-payments-list.png)\n"
+"\n"
+"![Müşteri Toplu Ödemeleri Listesi (Koyu)](../../docs/assets/account_batch_payment/02-batch-payments-list-dark.png)\n"
+"\n"
+"![Müşteri Toplu Ödemeleri Listesi (Mobil)](../../docs/assets/account_batch_payment/03-batch-payments-list.mobile.png)\n"
+"\n"
+"![Toplu Ödeme Formu](../../docs/assets/account_batch_payment/04-batch-payment-sent.png)\n"
+
+#. module: account_batch_payment
+#: model:ir.actions.report,print_report_name:account_batch_payment.action_print_batch_payment
+msgid "'Batch_' + (object.name or '').replace('/', '_')"
+msgstr "'Toplu_' + (object.name or '').replace('/', '_')"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_account_payment_form_batch
+msgid "<span class=\"o_stat_text o_bp_lbl\">Batch payment</span>"
+msgstr "<span class=\"o_stat_text o_bp_lbl\">Toplu ödeme</span>"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "<span class=\"text-muted\">Total:</span>"
+msgstr "<span class=\"text-muted\">Toplam:</span>"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+msgid "<strong>Bank Journal:</strong>"
+msgstr "<strong>Banka Yevmiyesi:</strong>"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Tarih:</strong>"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+msgid "<strong>Direction:</strong>"
+msgstr "<strong>Yön:</strong>"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+msgid "<strong>Export File:</strong>"
+msgstr "<strong>Dışa Aktarım Dosyası:</strong>"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+msgid "<strong>Payment Method:</strong>"
+msgstr "<strong>Ödeme Yöntemi:</strong>"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+msgid "<strong>Status:</strong>"
+msgstr "<strong>Durum:</strong>"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü İmgesi"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Add at least one payment before validating this batch."
+msgstr "Bu toplu ödemeyi doğrulamadan önce en az bir ödeme ekleyin."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__payment_ids
+msgid "Affected Payments"
+msgstr "Etkilenen Ödemeler"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "All selected payments must be confirmed (Paid)."
+msgstr "Seçilen tüm ödemeler onaylanmış (Ödendi) olmalıdır."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "All selected payments must belong to the same bank journal."
+msgstr "Seçilen tüm ödemeler aynı banka yevmiyesine ait olmalıdır."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "All selected payments must have the same entry presence."
+msgstr "Seçilen tüm ödemeler aynı yevmiye kaydı durumuna sahip olmalıdır."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "All selected payments must share the same payment method."
+msgstr "Seçilen tüm ödemeler aynı ödeme yöntemini paylaşmalıdır."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__amount
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_list
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "Amount"
+msgstr "Tutar"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__available_payment_method_ids
+msgid "Available Payment Method"
+msgstr "Kullanılabilir Ödeme Yöntemi"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__journal_id
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_list
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "Bank"
+msgstr "Banka"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "Bank Journal"
+msgstr "Banka Yevmiyesi"
+
+#. module: account_batch_payment
+#: model:ir.model,name:account_batch_payment.model_account_bank_statement_line
+msgid "Bank Transaction"
+msgstr "Banka İşlemi"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard__batch_payment_id
+msgid "Batch"
+msgstr "Toplu Ödeme"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Batch %(ref)s already has an exported bank file and sent payments, so it cannot be deleted."
+msgstr "%(ref)s toplu ödemesinin dışa aktarılmış bir banka dosyası ve gönderilmiş ödemeleri olduğundan silinemez."
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Batch Content"
+msgstr "Toplu Ödeme İçeriği"
+
+#. module: account_batch_payment
+#: model:ir.model,name:account_batch_payment.model_account_create_batch_error_wizard
+msgid "Batch Creation Issue Notice"
+msgstr "Toplu Ödeme Oluşturma Sorunu Bildirimi"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_payment__batch_payment_id
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Batch Payment"
+msgstr "Toplu Ödeme"
+
+#. module: account_batch_payment
+#: model:ir.actions.report,name:account_batch_payment.action_print_batch_payment
+msgid "Batch Payment Summary"
+msgstr "Toplu Ödeme Özeti"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+msgid "Batch Payment Summary —"
+msgstr "Toplu Ödeme Özeti —"
+
+#. module: account_batch_payment
+#: model:ir.model,name:account_batch_payment.model_account_batch_error_wizard_line
+msgid "Batch Payment Validation Finding"
+msgstr "Toplu Ödeme Doğrulama Bulgusu"
+
+#. module: account_batch_payment
+#: model:ir.model,name:account_batch_payment.model_account_batch_error_wizard
+msgid "Batch Payment Validation Summary"
+msgstr "Toplu Ödeme Doğrulama Özeti"
+
+#. module: account_batch_payment
+#: model:ir.module.module,shortdesc:base.module_account_batch_payment
+#: model:ir.ui.menu,name:account_batch_payment.menu_batch_payment_purchases
+#: model:ir.ui.menu,name:account_batch_payment.menu_batch_payment_sales
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.res_config_settings_view_form_batch
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_list
+msgid "Batch Payments"
+msgstr "Toplu Ödemeler"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_payment__batch_payment_count
+msgid "Batch Size"
+msgstr "Toplu Ödeme Sayısı"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__batch_type
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Batch Type"
+msgstr "Toplu Ödeme Türü"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_error_wizard_form
+msgid "Batch Validation Check"
+msgstr "Toplu Ödeme Doğrulama Denetimi"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Batch type %(btype)s does not match the direction of its selected payments."
+msgstr "%(btype)s toplu ödeme türü, seçilen ödemelerinin yönüyle eşleşmiyor."
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_error_wizard_form
+msgid "Blocking"
+msgstr "Engelleyici"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__is_error
+msgid "Blocking Error"
+msgstr "Engelleyici Hata"
+
+#. module: account_batch_payment
+#: model_terms:ir.actions.act_window,help:account_batch_payment.action_batch_payment_in
+msgid "Bundle confirmed customer payments from one bank journal for deposit tracking and XML export."
+msgstr "Onaylanmış müşteri ödemelerini tek bir banka yevmiyesinden toplayarak banka yatırım takibi ve XML dışa aktarımı için gruplayın."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_create_batch_error_wizard_form
+msgid "Cannot Create Batch Payment"
+msgstr "Toplu Ödeme Oluşturulamıyor"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_error_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_create_batch_error_wizard_form
+msgid "Close"
+msgstr "Kapat"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__company_currency_id
+msgid "Company Currency"
+msgstr "Firma Para Birimi"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__company_id
+msgid "Company related to this journal"
+msgstr "Bu yevmiyeyle ilişkili firma"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Confirm or remove draft, cancelled, or rejected payments."
+msgstr "Taslak, iptal edilmiş veya reddedilmiş ödemeleri onaylayın ya da kaldırın."
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_error_wizard_form
+msgid "Continue Anyway"
+msgstr "Yine de Devam Et"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_create_batch_error_wizard_form
+msgid "Create Batch"
+msgstr "Toplu Ödeme Oluştur"
+
+#. module: account_batch_payment
+#: model_terms:ir.actions.act_window,help:account_batch_payment.action_batch_payment_in
+msgid "Create a customer batch payment"
+msgstr "Müşteri toplu ödemesi oluştur"
+
+#. module: account_batch_payment
+#: model:ir.actions.server,name:account_batch_payment.action_account_create_batch_payment
+msgid "Create batch payment"
+msgstr "Toplu ödeme oluştur"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard__create_uid
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__create_uid
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__create_uid
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_create_batch_error_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard__create_date
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__create_date
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__create_date
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_create_batch_error_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__currency_id
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: account_batch_payment
+#: model:ir.actions.act_window,name:account_batch_payment.action_batch_payment_in
+msgid "Customer Batch Payments"
+msgstr "Müşteri Toplu Ödemeleri"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Customer/Vendor"
+msgstr "Müşteri/Tedarikçi"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__date
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_list
+msgid "Date"
+msgstr "Tarih"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_create_batch_error_wizard__error_message
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard__display_name
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__display_name
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__display_name
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_create_batch_error_wizard__display_name
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_payment__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Every payment in batch %(ref)s must share payment method %(pm)s."
+msgstr "%(ref)s toplu ödemesindeki her ödeme, %(pm)s ödeme yöntemini paylaşmalıdır."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__export_file_attachment_id
+msgid "Export Attachment"
+msgstr "Dışa Aktarım Eki"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__export_file
+msgid "Export File"
+msgstr "Dışa Aktarım Dosyası"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__export_filename
+msgid "Export Filename"
+msgstr "Dışa Aktarım Dosya Adı"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__file_generation_enabled
+msgid "File Generation Enabled"
+msgstr "Dosya Oluşturma Etkin"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard__error_line_ids
+msgid "Findings"
+msgstr "Bulgular"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__export_file_create_date
+msgid "Generated On"
+msgstr "Oluşturulma Tarihi"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Generated bank export file %(fname)s."
+msgstr "%(fname)s banka dışa aktarım dosyası oluşturuldu."
+
+#. module: account_batch_payment
+#: model:ir.module.module,summary:base.module_account_batch_payment
+msgid "Group customer and vendor payments into batches for bank deposit and file export"
+msgstr "Müşteri ve tedarikçi ödemelerini banka yatırımı ve dosya dışa aktarımı için toplu ödemelerde gruplayın"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.res_config_settings_view_form_batch
+msgid "Group payments into a single batch to simplify bank deposit and reconciliation"
+msgstr "Banka yatırımını ve mutabakatı kolaylaştırmak için ödemeleri tek bir toplu ödemede gruplayın"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__help_message
+msgid "Guidance"
+msgstr "Yönlendirme"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard__has_blocking_errors
+msgid "Has Blocking Errors"
+msgstr "Engelleyici Hatalar Var"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard__id
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__id
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__id
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_create_batch_error_wizard__id
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_payment__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisnai bir etkinliği belirtmek için kullanılan simge."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretliyse, yeni mesajlar dikkatinizi gerektirir."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__message_has_error
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretliyse, bazı mesajlarda teslimat hatası vardır."
+
+#. module: account_batch_payment
+#: model:ir.model.fields.selection,name:account_batch_payment.selection__account_batch_payment__batch_type__inbound
+msgid "Inbound"
+msgstr "Gelen"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Included Payments"
+msgstr "Dahil Edilen Ödemeler"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Included in batch payment"
+msgstr "Toplu ödemeye dahil"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard__write_uid
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__write_uid
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__write_uid
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_create_batch_error_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard__write_date
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__write_date
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__write_date
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_create_batch_error_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, ör. kontrol listesi"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Memo"
+msgstr "Açıklama Notu"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__description
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__payment_method_code
+msgid "Method Code"
+msgstr "Yöntem Kodu"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: account_batch_payment
+#: model:ir.model.fields.selection,name:account_batch_payment.selection__account_batch_payment__state__draft
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "New"
+msgstr "Yeni"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvim Etkinliği"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Number"
+msgstr "Numara"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata Sayısı"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon Gerektiren Mesaj Sayısı"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat Hatası Olan Mesaj Sayısı"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Only batches in New status can be validated."
+msgstr "Yalnızca Yeni durumundaki toplu ödemeler doğrulanabilir."
+
+#. module: account_batch_payment
+#: model:ir.model.fields.selection,name:account_batch_payment.selection__account_batch_payment__batch_type__outbound
+msgid "Outbound"
+msgstr "Giden"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+msgid "Partner"
+msgstr "Cari"
+
+#. module: account_batch_payment
+#: model:ir.model,name:account_batch_payment.model_account_payment
+msgid "Payment"
+msgstr "Ödeme"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Payment %(name)s has a zero amount and cannot be included in a batch."
+msgstr "%(name)s ödemesinin tutarı sıfır olduğundan bir toplu ödemeye dahil edilemez."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Payment %(name)s uses journal %(pj)s, which does not match batch journal %(bj)s."
+msgstr "%(name)s ödemesi, toplu ödeme yevmiyesi %(bj)s ile eşleşmeyen %(pj)s yevmiyesini kullanıyor."
+
+#. module: account_batch_payment
+#: model:ir.model,name:account_batch_payment.model_account_batch_payment
+msgid "Payment Batch"
+msgstr "Ödeme Toplusu"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__payment_method_id
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Payment Method"
+msgstr "Ödeme Yöntemi"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "Payment(s) %(names)s already belong to another batch payment."
+msgstr "%(names)s ödemesi/ödemeleri zaten başka bir toplu ödemeye ait."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__payment_ids
+msgid "Payments"
+msgstr "Ödemeler"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Payments must be confirmed (Paid) before batch validation."
+msgstr "Ödemeler toplu ödeme doğrulamasından önce onaylanmış (Ödendi) olmalıdır."
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Re-generate Export File"
+msgstr "Dışa Aktarım Dosyasını Yeniden Oluştur"
+
+#. module: account_batch_payment
+#: model:ir.model.fields.selection,name:account_batch_payment.selection__account_batch_payment__state__reconciled
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "Reconciled"
+msgstr "Mutabakat Yapıldı"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__name
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_list
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "Reference"
+msgstr "Referans"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Remove already settled payments from this batch."
+msgstr "Zaten kapatılmış ödemeleri bu toplu ödemeden kaldır."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Remove previously transmitted payments from this batch."
+msgstr "Daha önce gönderilmiş ödemeleri bu toplu ödemeden kaldır."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__amount_residual
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_list
+msgid "Residual Amount"
+msgstr "Kalan Tutar"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__amount_residual_currency
+msgid "Residual Amount (Currency)"
+msgstr "Kalan Tutar (Döviz)"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_error_wizard_form
+msgid "Resolve the blocking items listed below before validating this batch."
+msgstr "Bu toplu ödemeyi doğrulamadan önce aşağıda listelenen engelleyici maddeleri çözün."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_error_wizard_form
+msgid "Review the notices below. You may continue if everything looks accurate."
+msgstr "Aşağıdaki bildirimleri gözden geçirin. Her şey doğru görünüyorsa devam edebilirsiniz."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "Search Batch Payments"
+msgstr "Toplu Ödeme Ara"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "Select at least one payment to create a batch."
+msgstr "Toplu ödeme oluşturmak için en az bir ödeme seçin."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_create_batch_error_wizard__payment_ids
+msgid "Selected Payments"
+msgstr "Seçilen Ödemeler"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "Selected payments must not already be marked as sent."
+msgstr "Seçilen ödemeler zaten gönderildi olarak işaretlenmiş olmamalıdır."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "Selected payments must not already be matched on a bank statement."
+msgstr "Seçilen ödemeler zaten bir banka ekstresinde eşleştirilmiş olmamalıdır."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "Selected payments must not already belong to a batch."
+msgstr "Seçilen ödemeler zaten bir toplu ödemeye ait olmamalıdır."
+
+#. module: account_batch_payment
+#: model:ir.model.fields.selection,name:account_batch_payment.selection__account_batch_payment__state__sent
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "Sent"
+msgstr "Gönderildi"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__payment_method_id
+msgid "Shared payment method applied across all bundled items in this batch."
+msgstr "Bu toplu ödemede gruplanan tüm kalemlere uygulanan ortak ödeme yöntemi."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Some payments are already marked as sent."
+msgstr "Bazı ödemeler zaten gönderildi olarak işaretli."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Some payments are already matched to a bank statement."
+msgstr "Bazı ödemeler zaten bir banka ekstresiyle eşleştirilmiş."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__state
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_list
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "State"
+msgstr "Durum"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktiviteleri temel alan durum\n"
+"Gecikmiş: Son tarih geçmiş\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlanmış: Gelecek aktiviteler."
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_error_wizard_line__wizard_id
+msgid "Summary Dialog"
+msgstr "Özet İletişim Kutusu"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__payment_method_code
+msgid "This code is used in the code of the Odoo module that handles this payment method. Therefore, if you change it, the generation of the payment file may fail."
+msgstr "Bu kod, bu ödeme yöntemini işleyen Odoo modülünün kodunda kullanılır. Bu nedenle değiştirirseniz ödeme dosyasının oluşturulması başarısız olabilir."
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.print_batch_payment_document
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_list
+msgid "Total"
+msgstr "Toplam"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_search
+msgid "Unreconciled"
+msgstr "Mutabakat Yapılmadı"
+
+#. module: account_batch_payment
+#: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__amount_unsigned
+msgid "Unsigned Amount"
+msgstr "İşaretsiz Tutar"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "Validate"
+msgstr "Doğrula"
+
+#. module: account_batch_payment
+#: model:ir.actions.act_window,name:account_batch_payment.action_batch_payment_out
+msgid "Vendor Batch Payments"
+msgstr "Tedarikçi Toplu Ödemeleri"
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/batch_payment.py:0
+msgid "Zero or negative payment amounts are not permitted in a batch."
+msgstr "Bir toplu ödemede sıfır veya negatif ödeme tutarlarına izin verilmez."
+
+#. module: account_batch_payment
+#. odoo-python
+#: code:addons/account_batch_payment/models/account_payment.py:0
+msgid "Zero-amount payments cannot be added to a batch."
+msgstr "Sıfır tutarlı ödemeler bir toplu ödemeye eklenemez."
+
+#. module: account_batch_payment
+#: model_terms:ir.ui.view,arch_db:account_batch_payment.view_account_payment_form_batch
+msgid "payments"
+msgstr "ödemeler"
