@@ -328,3 +328,85 @@ class TestAccountBudget(TransactionCase):
         })
         with self.assertRaises(UserError):
             empty_draft.action_open()
+
+    def test_11_negative_plan_signed_commitment(self):
+        # Use the second analytic account so the setUpClass positive budget does not
+        # also match the same POs (a PO line contributes to every matching budget).
+        budget = self.env['complete.account.budget'].create({
+            'name': 'Cost Savings Budget',
+            'plan_id': self.plan.id,
+            'company_id': self.company.id,
+            'date_from': self.date_from,
+            'date_to': self.date_to,
+            'line_ids': [Command.create({
+                'analytic_account_id': self.other_account.id,
+                'planned_amount': -1000.0,
+            })],
+        })
+        budget.action_open()
+        self.assertEqual(budget.state, 'open')
+        move = self._post_expense_move(300.0, analytic_account=self.other_account)
+        self.assertTrue(move)
+        budget.invalidate_recordset()
+        budget.line_ids.invalidate_recordset()
+        self.assertAlmostEqual(budget.achieved_amount, -300.0, places=2)
+        self.assertAlmostEqual(budget.committed_amount, 0.0, places=2)
+        self.assertFalse(budget.is_above_budget)
+        po1 = self._make_po(600.0, analytic_account=self.other_account)
+        budget.invalidate_recordset()
+        budget.line_ids.invalidate_recordset()
+        po1.invalidate_recordset()
+        po1.order_line.invalidate_recordset()
+        self.assertAlmostEqual(budget.committed_amount, -600.0, places=2)
+        self.assertAlmostEqual(budget.line_ids[0].committed_amount, -600.0, places=2)
+        self.assertAlmostEqual(budget.total_amount, -900.0, places=2)
+        self.assertAlmostEqual(budget.variance_amount, -100.0, places=2)
+        self.assertAlmostEqual(po1.budget_commitment, -600.0, places=2)
+        self.assertAlmostEqual(po1.order_line[0].budget_commitment, -600.0, places=2)
+        self.assertFalse(budget.is_above_budget)
+        self.assertFalse(budget.line_ids[0].is_above_budget)
+        self.assertFalse(po1.is_above_budget)
+        po2 = self._make_po(500.0, analytic_account=self.other_account)
+        budget.invalidate_recordset()
+        budget.line_ids.invalidate_recordset()
+        po1.invalidate_recordset()
+        po2.invalidate_recordset()
+        po1.order_line.invalidate_recordset(['budget_commitment', 'is_above_budget'])
+        po2.order_line.invalidate_recordset(['budget_commitment', 'is_above_budget'])
+        self.assertAlmostEqual(budget.committed_amount, -1100.0, places=2)
+        self.assertAlmostEqual(budget.total_amount, -1400.0, places=2)
+        self.assertAlmostEqual(budget.variance_amount, 400.0, places=2)
+        self.assertTrue(budget.is_above_budget)
+        self.assertTrue(budget.line_ids[0].is_above_budget)
+        self.assertAlmostEqual(po1.budget_commitment, -600.0, places=2)
+        self.assertAlmostEqual(po2.budget_commitment, -500.0, places=2)
+        self.assertAlmostEqual(po1.order_line[0].budget_commitment, -600.0, places=2)
+        self.assertTrue(po1.is_above_budget)
+        self.assertTrue(po2.is_above_budget)
+        Report = self.env['complete.account.budget.report']
+        Report.refresh_report(company_ids=[self.company.id])
+        row = Report.search([('budget_id', '=', budget.id)])
+        self.assertEqual(len(row), 1)
+        self.assertAlmostEqual(row.planned_amount, -1000.0, places=2)
+        self.assertAlmostEqual(row.achieved_amount, -300.0, places=2)
+        self.assertAlmostEqual(row.committed_amount, -1100.0, places=2)
+        self.assertAlmostEqual(row.total_amount, -1400.0, places=2)
+        self.assertTrue(row.is_above_budget)
+        po1.button_cancel()
+        po2.button_cancel()
+        budget.invalidate_recordset()
+        budget.line_ids.invalidate_recordset()
+        po1.invalidate_recordset()
+        po2.invalidate_recordset()
+        po1.order_line.invalidate_recordset(['budget_commitment', 'is_above_budget'])
+        po2.order_line.invalidate_recordset(['budget_commitment', 'is_above_budget'])
+        self.assertAlmostEqual(budget.committed_amount, 0.0, places=2)
+        self.assertAlmostEqual(budget.total_amount, -300.0, places=2)
+        self.assertFalse(budget.is_above_budget)
+        self.assertFalse(budget.line_ids[0].is_above_budget)
+        self.assertFalse(po1.is_above_budget)
+        self.assertAlmostEqual(po1.budget_commitment, 0.0, places=2)
+        Report.refresh_report(company_ids=[self.company.id])
+        row = Report.search([('budget_id', '=', budget.id)])
+        self.assertAlmostEqual(row.committed_amount, 0.0, places=2)
+        self.assertFalse(row.is_above_budget)

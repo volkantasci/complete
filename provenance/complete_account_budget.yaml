@@ -20,4 +20,4 @@ dates:
 approvals:
 - 'owner: R2 program and 050a analytic budget scope approved (2026-12-29)'
 - 'implementer: original module thin on CE analytic/purchase APIs; no EE source or spec package read; mis_builder_budget and account.report.budget untouched'
-- 'tests: PASS — 12/12 complete_account_budget tests on a fresh DB (make test MODULES=complete_account_budget; 0 failed, 0 errors)'
+- 'tests: PASS — 13/13 complete_account_budget tests on a fresh DB (make test MODULES=complete_account_budget; 0 failed, 0 errors)'

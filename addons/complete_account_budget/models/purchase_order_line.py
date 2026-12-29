@@ -13,8 +13,8 @@ class PurchaseOrderLine(models.Model):
         compute='_compute_budget_commitment',
         string='Budget Commitment',
         currency_field='budget_currency_id',
-        help='Amount of this line counted as committed in matching analytic budgets '
-             '(company currency).',
+        help='Signed amount of this line counted as committed in matching analytic budgets '
+             '(follows each budget line planned direction, company currency).',
     )
     is_above_budget = fields.Boolean(
         compute='_compute_budget_commitment',
@@ -74,7 +74,10 @@ class PurchaseOrderLine(models.Model):
             for budget_line in matching:
                 budget = budget_line.budget_id
                 commitment += budget_line._po_line_committed_amount(
-                    line, {budget_line.analytic_account_id.id}, budget
+                    line,
+                    {budget_line.analytic_account_id.id},
+                    budget,
+                    planned_amount=budget_line.planned_amount,
                 )
             if any(budget_line.is_above_budget for budget_line in matching):
                 above = True

@@ -10,8 +10,8 @@ class PurchaseOrder(models.Model):
         compute='_compute_budget',
         string='Budget Commitment',
         currency_field='company_currency_id',
-        help='Sum of confirmed order line commitments in matching analytic budgets '
-             '(company currency).',
+        help='Signed sum of confirmed order line commitments in matching analytic budgets '
+             '(follows each budget line planned direction, company currency).',
     )
     is_above_budget = fields.Boolean(
         compute='_compute_budget',

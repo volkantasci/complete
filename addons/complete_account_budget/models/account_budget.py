@@ -358,10 +358,12 @@ class AccountBudgetLine(models.Model):
                 if not (budget.date_from <= order_date <= budget.date_to):
                     continue
                 for po_line in order.order_line:
-                    total += line._po_line_committed_amount(po_line, account_ids, budget)
+                    total += line._po_line_committed_amount(
+                        po_line, account_ids, budget, planned_amount=line.planned_amount
+                    )
         return total
 
-    def _po_line_committed_amount(self, po_line, account_ids, budget):
+    def _po_line_committed_amount(self, po_line, account_ids, budget, planned_amount=None):
         if po_line.display_type or not po_line.analytic_distribution:
             return 0.0
         amount = po_line.price_subtotal
@@ -381,6 +383,8 @@ class AccountBudgetLine(models.Model):
             }
             if key_ids & account_ids:
                 total += amount * percentage / 100.0
+        if planned_amount is not None and planned_amount < 0:
+            return -total
         return total
 
     @api.model_create_multi
