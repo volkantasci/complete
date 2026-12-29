@@ -46,7 +46,7 @@ Used for original modules written directly from public statutes, tax communiqué
 | `overlap.reviewed_matches` | Remaining matches reviewed and justified (boilerplate ORM declarations, public XML tags, etc.). |
 | `dates.implemented` | Date implementation finished. |
 | `dates.verified` | Date automated tests, review, and overlap verification passed. |
-| `approvals` | Owner approvals and any external review status (for example, pending accountant sign-off). |
+| `approvals` | Owner approvals and any external review status. For `track: regulatory` records the statutory rules are verified internally against the cited public sources and the automated suite; **owner decision (2026-12-26): no separate SMMM (certified accountant) sign-off is required**, so an external accountant approval is not a pending key (an external SMMM review can still be commissioned by the owner — see the [SMMM checklist](../docs/modules/l10n_tr/smmm_review_checklist.md)). |
 
 ## Modules built over several slices
 

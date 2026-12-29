@@ -1,7 +1,7 @@
 # Turkish i18n rollout: inventory and tiers
 
-This page records the measured Turkish translation gap in the Complete repository and
-the rollout order. It is reproducible with
+This page records the measured Turkish translation inventory in the Complete repository
+and the rollout order. It is reproducible with
 `python -m tools.i18n_tools inventory` (see [i18n-terms-tr.md](i18n-terms-tr.md) for
 the terminology and tool usage).
 
@@ -15,16 +15,19 @@ modules under `oca/` that were ported without a Turkish file. Complete does not
 duplicate Community translations; it translates its own English msgids, using
 Community Turkish for terminology consistency.
 
-## Measured gap (source extractor)
+## Measured inventory after T0 + T1 (source extractor)
 
-Measured at base `080c692f` plus the two pilot `tr.po` files of this track (the
-`excluded` tier accounts for 58 modules and 5,378 terms of the totals below):
+Recomputed on local main `017721ea` with `python -m tools.i18n_tools inventory`. The tool
+scans `addons/` and `oca/` modules that carry a manifest (322 modules = 213 `addons/` +
+109 `oca/`); `upstream/` modules keep their upstream translations and are not part of the
+inventory table. Repo-wide `tr.po` files: **252** (140 `addons/` + 109 `oca/` + 3
+`upstream/`), including the new `049` module `complete_workcenter_costing`.
 
-| Area | Modules | With `tr.po` | Missing `tr.po` | Translatable terms in missing modules |
+| Area | Modules scanned | With `tr.po` | Missing `tr.po` | Translatable terms in missing modules |
 |---|---:|---:|---:|---:|
-| `addons/` | 212 | 24 | 188 | 15,202 |
-| `oca/` | 109 | 51 | 58 | 1,293 |
-| **Total** | **321** | **75** | **246** | **16,495** |
+| `addons/` | 213 | 140 | 73 | 5,970 |
+| `oca/` | 109 | 109 | 0 | 0 |
+| **Total** | **322** | **249** | **73** | **5,970** |
 
 Term counts come from the documented source extractor in `tools/i18n_tools.py`
 (`_()`/`_lt()` Python literals, `_t()` JavaScript calls, QWeb text and translated
@@ -34,72 +37,58 @@ XML constraint messages). It does not need a database; it reproduces the same
 msgid set as Odoo 20 `i18n export` minus database-derived labels (model names,
 inherited field help) and without duplicates across modules.
 
-The pilot modules `web_enterprise` and `mrp_workorder` are no longer missing:
-their `tr.po` files cover 23/23 and 317/317 Odoo-exported msgids (100 %), see
-[pilot coverage](#pilot-coverage).
+Pilots: `web_enterprise` and `mrp_workorder` were the first two `tr.po` files of the
+track (23/23 and 317/317 Odoo-exported msgids, 100 %); see [pilot coverage](#pilot-coverage).
 
 ## Tiers
 
-### T0 — shell, accounting and factory daily use (missing: 16 modules, 3,093 terms)
+Every tier except T2 and the excluded set is **done**: `inventory --tier` reports
+**T0 18/18 modules with `tr.po`** and **T1 228/228 modules with `tr.po`** at `017721ea`.
 
-In rollout order (largest first for planning):
+### T0 — shell, accounting and factory daily use (18 modules incl. pilots, 3,399 source terms)
 
-| Module | Terms |
-|---|---:|
-| `web_studio` | 476 |
-| `account_reports` | 429 |
-| `planning` | 383 |
-| `mrp_plm` | 370 |
-| `stock_barcode` | 279 |
-| `timesheet_grid` | 183 |
-| `planning_field_service` | 180 |
-| `mrp_mps` | 147 |
-| `account_accountant` | 143 |
-| `quality_control` | 129 |
-| `quality` | 107 |
-| `stock_barcode_mrp` | 96 |
-| `project_enterprise` | 95 |
-| `quality_mrp` | 20 |
-| `maintenance_enterprise` | 8 |
-| `accountant` | 3 |
+All translated in the T0-a/b/c waves: `accountant`, `account_reports`,
+`account_accountant`, `web_studio` (T0-a); `mrp_plm`, `mrp_mps`, `quality`,
+`quality_control`, `quality_mrp`, `stock_barcode`, `stock_barcode_mrp`,
+`maintenance_enterprise` (T0-b); `planning`, `planning_field_service`,
+`timesheet_grid`, `project_enterprise` (T0-c); plus the two pilots `web_enterprise`
+and `mrp_workorder`. 4,066 POT msgids in total (1,506 + 1,342 + 878 across T0-a/b/c,
+plus 340 for the two pilots).
 
-Already done in this track: `web_enterprise` (23) and `mrp_workorder` (317).
-`mrp_account_enterprise` is T0 but excluded from the initial rollout (see below).
+### T1 — other user-facing apps and bridges (157 modules / 7,471 source terms — complete)
 
-### T1 — other user-facing apps and bridges (missing: 157 modules, 7,471 terms)
-
-This is the bulk of the remaining modules. Largest missing first: `esg` (795),
-`hr_payroll` (571), `appointment` (529), `dms` (294), `hr_referral` (289),
-`hr_appraisal` (278), `equity` (262), `hr_contract_salary` (242), `sale_renting`
-(192), `approvals` (170), `mrp_multi_level` (160), `account_direct_debit` (138),
-`room` (127), `data_cleaning` (124), `hr_appraisal_survey` (117). The full list is
-`python -m tools.i18n_tools inventory --tier T1 --format table`.
+All 157 T1 modules are translated and merged, in split buckets: A 30, B 31, C 31, D 32,
+E 33 modules (waves A2/B3/C2/D2/E2a/E2b). Every bucket was validated with
+`tools.i18n_tools validate`, covered 100 % of its Odoo-exported POT msgids and loaded
+into a scratch `tr_TR` database; all reviews were 100/100 TRUSTED WITH NOTES and raw
+test runs ended 0 failed. The inventory at `017721ea` shows 228 T1 modules with `tr.po`
+(157 originally-missing T1 plus modules that already shipped or were reclassified).
 
 ### T2 — small bridges, demo-only and developer tools (missing: 15 modules, 553 terms)
 
-`test_web_gantt` (119), `databases` (117), `pos_settle_due` (77), `web_map` (50),
-`web_cohort` (32), `crm_helpdesk` (26), `l10n_tr_nilvera_edispatch_quality` (26),
+`test_web_gantt` (119), `databases` (119), `pos_settle_due` (77), `web_map` (50),
+`web_cohort` (32), `crm_helpdesk` (30), `l10n_tr_nilvera_edispatch_quality` (26),
 `test_timer` (25), `web_grid` (24), `timer` (13), `web_mobile` (12),
 `product_unspsc` (11), `databases_auth` (8), `pos_hr_mobile` (4),
-`l10n_tr_nilvera_einvoice_subscription_sale` (3).
+`l10n_tr_nilvera_einvoice_subscription_sale` (3). Three other T2 modules already ship
+`tr.po` (`complete_ai_gateway`, `complete_l10n_tr_rates`, `complete_ocr`).
 
-### Excluded from the initial rollout (58 modules, 5,378 terms)
+### Excluded from the initial rollout (58 modules, 5,417 terms)
 
-Modules whose English strings are still changing in R1 batches 043/048, plus
-`mrp_account_enterprise` (batch 049 adds new strings there; translate it only
-after 049 or with a note):
+Modules whose English strings were still changing in R1 batches 043/048, plus
+`mrp_account_enterprise` (batch 049 changed strings there; translate it only after the
+strings freeze):
 
 - `documents*`, `sign`, `hr_recruitment_sign`, `spreadsheet_edition*`,
   `spreadsheet_dashboard_edition`, `spreadsheet_dashboard_documents`,
 - `knowledge`, `website_helpdesk*`, `website_knowledge`, `website_helpdesk_slides*`,
 - `pos_enterprise*`, `pos_restaurant_preparation_display`, `helpdesk*`,
 - `frontdesk`, `whatsapp*`, `marketing_automation`, `social*`, `sale_subscription`,
-  `voip`,
-- `mrp_account_enterprise`.
+  `voip`, `mrp_account_enterprise`.
 
-Translating them now would create obsolete msgids that the next English edit
-breaks; they return to the inventory once their strings are frozen (the tool
-classifies them under the `excluded` tier).
+Translating them now would create obsolete msgids that the next English edit breaks;
+they return to the inventory once their strings are frozen (the tool classifies them
+under the `excluded` tier). T2 and the excluded modules remain for a later wave.
 
 ## Pilot coverage
 
@@ -134,30 +123,24 @@ database (`r2_i18n_scratch`, `tr_TR` active):
   `Uygulama veya menü bul`, `My WO` → `İş Emirlerim`, `Pass` → `Geçti`, `Produce` →
   `Üret`, `Reload Data` → `Verileri Yeniden Yükle`.
 
-## Recommended wave order and effort
+## Delivered waves and remaining order
 
-Measured pilot throughput: 340 Odoo-exported msgids plus ~510 lines of module
-description were authored, validated and loaded in one focused implementer session
-(roughly 1.5–2 h including tooling, glossary and DB round-trip, i.e. about 250–340
-msgids per focused session for modules of this size; small modules are faster per
-term). Based on that:
-
-1. **Wave T0-a (shell/accounting, ~1,300 terms):** `accountant`, `account_reports`,
-   `account_accountant`, then `web_studio`. These are the screens every user opens
-   daily, and `account_reports` reuses the accounting glossary already in place.
-2. **Wave T0-b (factory, ~1,700 terms):** `mrp_plm`, `mrp_mps`, `quality`,
-   `quality_control`, `quality_mrp`, `stock_barcode`, `stock_barcode_mrp` —
-   `mrp_workorder` already establishes the Shop Floor vocabulary.
-3. **Wave T0-c (planning/timesheet/project, ~760 terms):** `planning`,
-   `planning_field_service`, `timesheet_grid`, `project_enterprise`,
-   `maintenance_enterprise`.
-4. **Wave T1:** other user-facing apps and bridges, largest first (7,429 terms).
-5. **Wave T2:** small bridges, demo-only and developer tools (553 terms).
-6. **Deferred:** the 58 excluded modules (5,378 terms) once 043/048 (and 049 for
+1. **T0-a (shell/accounting):** `accountant`, `account_reports`, `account_accountant`,
+   `web_studio` — done (`1221bc1d`, 1,506 msgids).
+2. **T0-b (factory):** `mrp_plm`, `mrp_mps`, `quality`, `quality_control`,
+   `quality_mrp`, `stock_barcode`, `stock_barcode_mrp`, `maintenance_enterprise` —
+   done (`58ccb481`, 1,342 msgids).
+3. **T0-c (planning/timesheet/project):** `planning`, `planning_field_service`,
+   `timesheet_grid`, `project_enterprise` — done (`196f7ef5`, 878 msgids).
+4. **T1:** 157 modules in five buckets (30/31/31/32/33 modules), all done and
+   reviewed; see the [delivery history](../delivery-history.md) (R2 section).
+5. **T2 (later wave):** 15 missing modules / 553 terms (list above).
+6. **Deferred:** the 58 excluded modules (5,417 terms) once 043/048 (and 049 for
    `mrp_account_enterprise`) freeze their strings.
 
-Rough effort at the measured pilot rate: T0 3,093 terms ≈ 3–4 focused sessions
-(1–2 working days); T1 7,471 terms ≈ 6–8 sessions (3–4 days); T2 553 terms ≈
-half a session; excluded 5,378 terms ≈ 4–6 sessions after the freeze. Every module
-must pass `python -m tools.i18n_tools validate` and the `coverage` check against an
-Odoo 20 POT exported from a scratch DB before it is committed.
+All T0/T1 translations are AI-authored and need native-speaker/owner spot review.
+Every module must pass `python -m tools.i18n_tools validate` and the `coverage` check
+against an Odoo 20 POT exported from a scratch DB before it is committed. A known
+packaging follow-up (LESSONS L062): stale Odoo 19 sibling `.pot` files in some OCA
+modules cause PoFileReader to drop metadata on plain import; the `.po` files themselves
+are correct.
