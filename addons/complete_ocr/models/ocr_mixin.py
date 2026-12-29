@@ -96,6 +96,16 @@ class CompleteOcrMixin(models.AbstractModel):
         return default
 
     @staticmethod
+    def _ocr_selected_list(result: dict[str, Any], key: str) -> list:
+        """Return a plain list payload (such as statement_lines) from an OCR result."""
+        value = result.get(key)
+        if value is None:
+            extraction = result.get("extraction")
+            if isinstance(extraction, dict):
+                value = extraction.get(key)
+        return value if isinstance(value, list) else []
+
+    @staticmethod
     def _ocr_parse_float(value: Any, default: float = 0.0) -> float:
         if value is None or value == "":
             return default

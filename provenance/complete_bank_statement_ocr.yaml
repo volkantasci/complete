@@ -1,0 +1,27 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_bank_statement_ocr
+track: original
+design_doc: docs/modules/accounting/bank_statement_ocr.md
+public_sources:
+- 'owner R2 requirement: Complete-side bank statement OCR via odoo-ai-gateway bank_statement type'
+- 'Odoo 20 Community account and account_statement_base public APIs'
+- 'odoo-ai-gateway bank_statement contract (/api/extract/bank_statement/2/parse|get_result|validate)'
+implementer_sessions:
+- 9864fff6-c732-4e2a-af1f-915e4d4c36d6
+overlap:
+  ratio: 0.0049
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_bank_statement_ocr/models/account_bank_statement.py
+    line: 79
+    reason: generic Odoo multi-company partner domain boilerplate
+  - file: addons/complete_bank_statement_ocr/views/account_bank_statement_views.xml
+    line: 53
+    reason: generic Odoo list view create attribute boilerplate
+dates:
+  implemented: '2026-12-29'
+  verified: '2026-12-29'
+approvals:
+- 'owner: Phase 2 AI & OCR scope approved (2026-12-29)'
+- 'odoo_tests: PASS (7 complete_bank_statement_ocr tests; raw 0 failed, 0 error(s) of 19 tests across complete_bank_statement_ocr,complete_ocr,complete_ai_gateway,complete_account_ocr on Odoo 20.0-20261223 fast template DB)'

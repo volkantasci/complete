@@ -13,6 +13,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: complete_ocr
 msgid "OCR Jobs"
@@ -33,3 +34,7 @@ msgstr "Kaydı Aç"
 #. module: complete_ocr
 msgid "Document OCR completed."
 msgstr "Belge OCR işlemi tamamlandı."
+
+#. module: complete_ocr
+msgid "Bank Statement"
+msgstr "Banka Ekstresi"

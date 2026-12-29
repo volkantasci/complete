@@ -1,0 +1,196 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_bank_statement_ocr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"POT-Creation-Date: 2026-12-29 12:00+0000\n"
+"PO-Revision-Date: 2026-12-29 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: complete_bank_statement_ocr
+msgid "Complete Bank Statement OCR"
+msgstr "Complete Banka Ekstresi OCR"
+
+#. module: complete_bank_statement_ocr
+msgid "Digitize bank statements with Complete AI Gateway OCR into draft bank statements and statement lines with partner matching, balance checks, and chatter audit notes"
+msgstr "Complete AI Gateway OCR ile banka ekstrelerini banka ekstresi ve ekstre satırı taslaklarına, taraf eşleştirme, bakiye denetimi ve sohbet denetim notlarıyla dijitalleştirin"
+
+#. module: complete_bank_statement_ocr
+msgid "Digitize bank statements with Complete AI Gateway OCR into draft bank statements "
+msgstr "Complete AI Gateway OCR ile banka ekstrelerini banka ekstresi taslaklarına dijitalleştirin "
+
+#. module: complete_bank_statement_ocr
+msgid "and statement lines with partner matching, balance checks, and chatter audit notes"
+msgstr "ve taraf eşleştirme, bakiye denetimi ve sohbet denetim notlarıyla ekstre satırları"
+
+#. module: complete_bank_statement_ocr
+msgid "Digitize with OCR"
+msgstr "OCR ile Dijitalleştir"
+
+#. module: complete_bank_statement_ocr
+msgid "Refresh OCR"
+msgstr "OCR Yenile"
+
+#. module: complete_bank_statement_ocr
+msgid "Unmatched Line"
+msgstr "Eşleşmeyen Satır"
+
+#. module: complete_bank_statement_ocr
+msgid "Unmatched OCR Lines"
+msgstr "Eşleşmeyen OCR Satırları"
+
+#. module: complete_bank_statement_ocr
+msgid "OCR Match"
+msgstr "OCR Eşleşmesi"
+
+#. module: complete_bank_statement_ocr
+msgid "Matched"
+msgstr "Eşleşti"
+
+#. module: complete_bank_statement_ocr
+msgid "OCR Line Key"
+msgstr "OCR Satır Anahtarı"
+
+#. module: complete_bank_statement_ocr
+msgid "Upload &amp; Digitize Bank Statements (OCR)"
+msgstr "Banka Ekstresi Yükle ve Dijitalleştir (OCR)"
+
+#. module: complete_bank_statement_ocr
+msgid "Upload Bank Statements (OCR)"
+msgstr "Banka Ekstresi Yükle (OCR)"
+
+#. module: complete_bank_statement_ocr
+msgid "Upload & Digitize"
+msgstr "Yükle ve Dijitalleştir"
+
+#. module: complete_bank_statement_ocr
+msgid "Bank Journal"
+msgstr "Banka Günlüğü"
+
+#. module: complete_bank_statement_ocr
+msgid "PDF / Image Statements"
+msgstr "PDF / Görsel Ekstreler"
+
+#. module: complete_bank_statement_ocr
+msgid "Start OCR Immediately"
+msgstr "OCR İşlemini Hemen Başlat"
+
+#. module: complete_bank_statement_ocr
+msgid "Digitized Bank Statement"
+msgstr "Dijitalleştirilmiş Banka Ekstresi"
+
+#. module: complete_bank_statement_ocr
+msgid "Digitized Bank Statements"
+msgstr "Dijitalleştirilmiş Banka Ekstreleri"
+
+#. module: complete_bank_statement_ocr
+msgid "Bank statement OCR is running via Complete AI Gateway. Results will appear automatically or when you click Refresh OCR."
+msgstr "Banka ekstresi OCR işlemi Complete AI Gateway üzerinden sürüyor. Sonuçlar otomatik olarak veya OCR Yenile düğmesine tıkladığınızda görünecek."
+
+#. module: complete_bank_statement_ocr
+msgid "Bank statement OCR failed:"
+msgstr "Banka ekstresi OCR başarısız:"
+
+#. module: complete_bank_statement_ocr
+msgid "Bank statement OCR digitization completed."
+msgstr "Banka ekstresi OCR dijitalleştirmesi tamamlandı."
+
+#. module: complete_bank_statement_ocr
+msgid "OCR result received, but statement is no longer a draft."
+msgstr "OCR sonucu alındı ancak ekstre artık taslak değil."
+
+#. module: complete_bank_statement_ocr
+msgid "OCR result is empty or unreadable; the bank statement could not be digitized."
+msgstr "OCR sonucu boş veya okunamaz; banka ekstresi dijitalleştirilemedi."
+
+#. module: complete_bank_statement_ocr
+msgid "OCR did not return any readable bank statement lines."
+msgstr "OCR okunabilir banka ekstresi satırı döndürmedi."
+
+#. module: complete_bank_statement_ocr
+msgid "OCR currency %s is not configured (or not active) in Odoo; activate the currency and retry the digitization."
+msgstr "OCR para birimi %s Odoo'da tanımlı (veya etkin) değil; para birimini etkinleştirip dijitalleştirmeyi yeniden deneyin."
+
+#. module: complete_bank_statement_ocr
+msgid "OCR bank statement currency %(ocr)s does not match the journal %(journal)s currency %(journal_currency)s."
+msgstr "OCR banka ekstresi para birimi %(ocr)s, %(journal)s günlüğünün %(journal_currency)s para birimiyle eşleşmiyor."
+
+#. module: complete_bank_statement_ocr
+msgid "No bank journal is configured for company %s; create one before digitizing bank statements."
+msgstr "%s şirketi için banka günlüğü yapılandırılmamış; banka ekstrelerini dijitalleştirmeden önce bir günlük oluşturun."
+
+#. module: complete_bank_statement_ocr
+msgid "Please upload at least one PDF or image file."
+msgstr "Lütfen en az bir PDF veya görsel dosya yükleyin."
+
+#. module: complete_bank_statement_ocr
+msgid "Bank: %s"
+msgstr "Banka: %s"
+
+#. module: complete_bank_statement_ocr
+msgid "Account: %s"
+msgstr "Hesap: %s"
+
+#. module: complete_bank_statement_ocr
+msgid "Statement date: %s"
+msgstr "Ekstre tarihi: %s"
+
+#. module: complete_bank_statement_ocr
+msgid "Opening balance: %s"
+msgstr "Açılış bakiyesi: %s"
+
+#. module: complete_bank_statement_ocr
+msgid "Ending balance (OCR): %s"
+msgstr "Kapanış bakiyesi (OCR): %s"
+
+#. module: complete_bank_statement_ocr
+msgid "Computed ending balance: %s"
+msgstr "Hesaplanan kapanış bakiyesi: %s"
+
+#. module: complete_bank_statement_ocr
+msgid "Lines added: %s (matched: %s, unmatched: %s)"
+msgstr "Eklenen satırlar: %s (eşleşen: %s, eşleşmeyen: %s)"
+
+#. module: complete_bank_statement_ocr
+msgid "Warning: opening balance not found in OCR; kept %s."
+msgstr "Uyarı: Açılış bakiyesi OCR'da bulunamadı; %s korundu."
+
+#. module: complete_bank_statement_ocr
+msgid "Warning: ending balance not found in OCR; using computed ending balance %s."
+msgstr "Uyarı: Kapanış bakiyesi OCR'da bulunamadı; hesaplanan kapanış bakiyesi %s kullanılıyor."
+
+#. module: complete_bank_statement_ocr
+msgid "Warning: OCR ending balance (%(ocr).2f) differs from computed ending balance (%(calc).2f). The statement is marked incomplete; please verify the statement lines."
+msgstr "Uyarı: OCR kapanış bakiyesi (%(ocr).2f) hesaplanan kapanış bakiyesinden (%(calc).2f) farklı. Ekstre eksik olarak işaretlendi; lütfen ekstre satırlarını doğrulayın."
+
+#. module: complete_bank_statement_ocr
+msgid "Warning: opening balance does not match the previous statement of this journal."
+msgstr "Uyarı: Açılış bakiyesi bu günlüğün önceki ekstresiyle eşleşmiyor."
+
+#. module: complete_bank_statement_ocr
+msgid "Warning: %s OCR statement line(s) with unreadable amounts were skipped."
+msgstr "Uyarı: Tutarı okunamayan %s OCR ekstre satırı atlandı."
+
+#. module: complete_bank_statement_ocr
+msgid "Unmatched lines: %s"
+msgstr "Eşleşmeyen satırlar: %s"
+
+#. module: complete_bank_statement_ocr
+msgid "OCR Line %s"
+msgstr "OCR Satırı %s"
+
+#. module: complete_bank_statement_ocr
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: complete_bank_statement_ocr
+msgid "Documents"
+msgstr "Belgeler"
