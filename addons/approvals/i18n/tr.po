@@ -1,0 +1,1497 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* approvals
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 14:41+0000\n"
+"PO-Revision-Date: 2026-12-29 18:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_category.py:0
+msgid "%(category)s — To Review"
+msgstr "%(category)s — İncelenecek"
+
+#. module: approvals
+#. odoo-javascript
+#: code:addons/approvals/static/src/components/approval_attach_widget.js:0
+msgid "%(count)s documents attached to this request."
+msgstr "Bu talebe eklenmiş %(count)s belge."
+
+#. module: approvals
+#: model:ir.actions.report,print_report_name:approvals.action_report_approval_request
+msgid "'Approval - %s' % (object.name or 'Request')"
+msgstr "'Onay - %s' % (object.name or 'Talep')"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_kanban
+msgid "<i data-icon=\"check\" class=\"oi me-1\"/>Approve"
+msgstr "<i data-icon=\"check\" class=\"oi me-1\"/>Onayla"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_kanban
+msgid "<i data-icon=\"close\" class=\"oi me-1\"/>Refuse"
+msgstr "<i data-icon=\"close\" class=\"oi me-1\"/>Reddet"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "<i title=\"Warning\" data-icon=\"warning\" class=\"oi mt-1 flex-shrink-0\"/>"
+msgstr "<i title=\"Uyarı\" data-icon=\"warning\" class=\"oi mt-1 flex-shrink-0\"/>"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "<span class=\"ms-3\">Submitted: </span>"
+msgstr "<span class=\"ms-3\">Gönderildi: </span>"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "<span>Requester: </span>"
+msgstr "<span>Talep Eden: </span>"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "<span>• </span>"
+msgstr "<span>• </span>"
+
+#. module: approvals
+#: model:ir.model.constraint,message:approvals.constraint_approval_approver_unique_request_user
+msgid "A user can only be assigned once as an approver on the same request."
+msgstr "Bir kullanıcı aynı talebe yalnızca bir kez onaylayan olarak atanabilir."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "A user cannot be added more than once as an approver on the same request."
+msgstr "Bir kullanıcı aynı talebe onaylayan olarak birden fazla kez eklenemez."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_category.py:0
+msgid "A user cannot be listed more than once in the same approval category."
+msgstr "Bir kullanıcı aynı onay kategorisinde birden fazla kez listelenemez."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__active
+#: model:ir.model.fields,field_description:approvals.field_approval_request__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: approvals
+#: model:ir.model,name:approvals.model_mail_activity
+msgid "Activity"
+msgstr "Aktivite"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: approvals
+#: model:ir.model,name:approvals.model_mail_activity_type
+msgid "Activity Type"
+msgstr "Aktivite Türü"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_product_template_action
+msgid "Add a purchasable product"
+msgstr "Satın alınabilir bir ürün ekle"
+
+#. module: approvals
+#: model:res.groups,name:approvals.group_approval_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: approvals
+#: model:ir.actions.act_window,name:approvals.approval_request_action_all
+#: model:ir.ui.menu,name:approvals.approvals_menu_all_approvals
+msgid "All Approvals"
+msgstr "Tüm Onaylar"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_request_action_all
+msgid "All requests accessible to your role across allowed companies are summarized here."
+msgstr "Rolünüzün erişebildiği tüm firmalardaki talepler burada özetlenir."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__existing_user_ids
+msgid "Already Listed Users"
+msgstr "Zaten Listelenen Kullanıcılar"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__has_amount
+#: model:ir.model.fields,field_description:approvals.field_approval_request__amount
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Amount"
+msgstr "Tutar"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_amount
+msgid "Amount Policy"
+msgstr "Tutar İlkesi"
+
+#. module: approvals
+#: model:mail.activity.type,name:approvals.mail_activity_data_approval
+msgid "Approval"
+msgstr "Onay"
+
+#. module: approvals
+#: model:ir.actions.act_window,name:approvals.approval_category_action_config
+#: model:ir.ui.menu,name:approvals.approvals_menu_config_categories
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_list
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_search
+msgid "Approval Categories"
+msgstr "Onay Kategorileri"
+
+#. module: approvals
+#: model:ir.model,name:approvals.model_approval_category
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_list
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_search
+msgid "Approval Category"
+msgstr "Onay Kategorisi"
+
+#. module: approvals
+#: model:ir.model,name:approvals.model_approval_category_approver
+msgid "Approval Category Approver"
+msgstr "Onay Kategorisi Onaylayanı"
+
+#. module: approvals
+#: model:ir.model,name:approvals.model_approval_product_line
+msgid "Approval Product Line"
+msgstr "Onay Ürün Satırı"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__approval_properties_definition
+msgid "Approval Properties"
+msgstr "Onay Özellikleri"
+
+#. module: approvals
+#: model:ir.actions.report,name:approvals.action_report_approval_request
+#: model:ir.model,name:approvals.model_approval_request
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__approval_request_id
+#: model:ir.model.fields,field_description:approvals.field_mail_activity__approval_request_id
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "Approval Request"
+msgstr "Onay Talebi"
+
+#. module: approvals
+#: model:ir.model,name:approvals.model_approval_approver
+msgid "Approval Request Approver"
+msgstr "Onay Talebi Onaylayanı"
+
+#. module: approvals
+#: model:mail.message.subtype,name:approvals.mt_approval_request_status
+msgid "Approval Status Change"
+msgstr "Onay Durumu Değişikliği"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__name
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_list
+msgid "Approval Subject"
+msgstr "Onay Konusu"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Approval request %(subject)s has been approved."
+msgstr "Onay talebi %(subject)s onaylandı."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Approval request %(subject)s has been refused."
+msgstr "Onay talebi %(subject)s reddedildi."
+
+#. module: approvals
+#: model:mail.message.subtype,description:approvals.mt_approval_request_status
+msgid "Approval request status updated"
+msgstr "Onay talebi durumu güncellendi"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Approval requests cannot be created directly as Approved or Refused."
+msgstr "Onay talepleri doğrudan Onaylandı veya Reddedildi olarak oluşturulamaz."
+
+#. module: approvals
+#: model:ir.module.module,shortdesc:base.module_approvals
+#: model:ir.ui.menu,name:approvals.approvals_menu_root
+#: model:res.groups.privilege,name:approvals.res_groups_privilege_approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_list
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "Approvals"
+msgstr "Onaylar"
+
+#. module: approvals
+#: model:ir.actions.act_window,name:approvals.approval_request_action_to_review
+#: model:ir.ui.menu,name:approvals.approvals_menu_to_review
+msgid "Approvals to Review"
+msgstr "İncelenecek Onaylar"
+
+#. module: approvals
+#. odoo-javascript
+#: code:addons/approvals/static/src/components/approval_activity_actions.xml:0
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "Approve"
+msgstr "Onayla"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+#: model:ir.model.fields.selection,name:approvals.selection__approval_approver__status__approved
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__request_status__approved
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__user_status__approved
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Approved"
+msgstr "Onaylandı"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Approved requests cannot be deleted. Please archive them instead."
+msgstr "Onaylanan talepler silinemez. Lütfen bunun yerine arşivleyin."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__user_id
+#: model:ir.model.fields,field_description:approvals.field_mail_activity__approver_id
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Approver"
+msgstr "Onaylayan"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__user_ids
+msgid "Approver Users"
+msgstr "Onaylayan Kullanıcılar"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_approver.py:0
+msgid "Approver lines cannot be reassigned to a different approval request."
+msgstr "Onaylayan satırları farklı bir onay talebine yeniden atanamaz."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Approver(s)"
+msgstr "Onaylayan(lar)"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__approver_ids
+#: model:ir.model.fields,field_description:approvals.field_approval_request__approver_ids
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_list
+msgid "Approvers"
+msgstr "Onaylayanlar"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_kanban
+msgid "Archive"
+msgstr "Arşivle"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_kanban
+msgid "Archive this approval category? Existing requests stay accessible, and you can restore the category from the Archived filter."
+msgstr "Bu onay kategorisi arşivlensin mi? Mevcut talepler erişilebilir kalır ve kategoriyi Arşivlendi filtresinden geri yükleyebilirsiniz."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_search
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_category__automated_sequence
+#: model:ir.model.fields,help:approvals.field_approval_request__automated_sequence
+msgid "Assign each new request subject automatically using a prefixed counter."
+msgstr "Her yeni talep konusunu önekli bir sayaç kullanarak otomatik olarak atayın."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "At least %(minimum)s approver(s) must be assigned before submitting this request."
+msgstr "Bu talebi göndermeden önce en az %(minimum)s onaylayan atanmalıdır."
+
+#. module: approvals
+#. odoo-javascript
+#: code:addons/approvals/static/src/components/approval_attach_widget.xml:0
+msgid "Attach Document"
+msgstr "Belge Ekle"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Attach at least one supporting document before submitting this request."
+msgstr "Bu talebi göndermeden önce en az bir destekleyici belge ekleyin."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Attached Documents"
+msgstr "Ekli Belgeler"
+
+#. module: approvals
+#: model:ir.model,name:approvals.model_ir_attachment
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__attachment_ids
+msgid "Attachments"
+msgstr "Ekler"
+
+#. module: approvals
+#: model:approval.category,description:approvals.approval_category_data_procurement
+msgid "Authorize ordering new inventory, software, or capital goods."
+msgstr "Yeni stok, yazılım veya sermaye malı siparişine yetki verin."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__automated_sequence
+#: model:ir.model.fields,field_description:approvals.field_approval_request__automated_sequence
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "Automated Sequence"
+msgstr "Otomatik Sıra"
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_category__manager_approval
+msgid "Automatically include the requester's HR manager as a required approver."
+msgstr "Talep edenin İK yöneticisini otomatik olarak zorunlu bir onaylayan olarak ekleyin."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "Back To Draft"
+msgstr "Taslağa Dön"
+
+#. module: approvals
+#: model:approval.category,name:approvals.approval_category_data_borrow_items
+msgid "Borrow Items"
+msgstr "Ödünç Eşya"
+
+#. module: approvals
+#: model:approval.category,name:approvals.approval_category_data_business_trip
+msgid "Business Trip"
+msgstr "İş Gezisi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__can_edit
+msgid "Can Edit Line"
+msgstr "Satırı Düzenleyebilir"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__can_edit_user_id
+msgid "Can Edit User"
+msgstr "Kullanıcıyı Düzenleyebilir"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__change_request_owner
+msgid "Can Reassign Owner"
+msgstr "Sahibi Yeniden Atayabilir"
+
+#. module: approvals
+#: model:ir.model.fields.selection,name:approvals.selection__approval_approver__status__cancel
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_product_line.py:0
+msgid "Cancel the approval request and return it to draft before modifying product lines."
+msgstr "Ürün satırlarını değiştirmeden önce onay talebini iptal edin ve taslağa döndürün."
+
+#. module: approvals
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__request_status__cancel
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__user_status__cancel
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Canceled"
+msgstr "İptal Edildi"
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_category__has_reference
+#: model:ir.model.fields,help:approvals.field_approval_request__has_reference
+msgid "Capture an external document, contract, or order reference code."
+msgstr "Harici bir belge, sözleşme veya sipariş referans kodunu kaydedin."
+
+#. module: approvals
+#: model:approval.category,name:approvals.approval_category_data_car_rental
+msgid "Car Rental Application"
+msgstr "Araç Kiralama Başvurusu"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__category_id
+#: model:ir.model.fields,field_description:approvals.field_approval_request__category_id
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_list
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "Category"
+msgstr "Kategori"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__category_image
+msgid "Category Illustration"
+msgstr "Kategori Görseli"
+
+#. module: approvals
+#: model:approval.category,description:approvals.approval_category_data_borrow_items
+msgid "Check out shared hardware, instruments, or office gear temporarily."
+msgstr "Paylaşılan donanım, alet veya ofis ekipmanını geçici olarak ödünç alın."
+
+#. module: approvals
+#: model:ir.module.module,description:base.module_approvals
+msgid "Clean-room AGPL-3 Approvals application providing a category dashboard, dynamic per-category request fields and product lines, automated numbering, parallel multi-approver thresholds with optional manager sign-off, officer force-approval overrides, document preview with post-decision attachment locks, inline chatter and activity-popover decisions, and PDF summaries."
+msgstr "Kategori gösterge paneli, kategori başına dinamik talep alanları ve ürün satırları, otomatik numaralandırma, isteğe bağlı yönetici onayıyla paralel çoklu onaylayan eşikleri, onay görevlisi zorla onay geçersiz kılmaları, karar sonrası ek kilitleriyle belge önizlemesi, satır içi yazışma ve aktivite açılır penceresi kararları ve PDF özetleri sunan temiz oda AGPL-3 Onay uygulaması."
+
+#. module: approvals
+#: model:approval.category,description:approvals.approval_category_data_payment
+msgid "Clear supplier invoices, deposits, or scheduled payouts."
+msgstr "Tedarikçi faturalarını, depozitoları veya planlanmış ödemeleri kapatın."
+
+#. module: approvals
+#: model:approval.category,description:approvals.approval_category_data_contract_approval
+msgid "Collect legal and commercial approval ahead of signing agreements."
+msgstr "Anlaşmaları imzalamadan önce hukuki ve ticari onay alın."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__company_id
+#: model:ir.model.fields,field_description:approvals.field_approval_category__company_id
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__company_id
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__company_id
+#: model:ir.model.fields,field_description:approvals.field_approval_request__company_id
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_search
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Company"
+msgstr "Firma"
+
+#. module: approvals
+#: model:ir.module.module,summary:base.module_approvals
+msgid "Configurable internal approval workflows with parallel sign-off"
+msgstr "Paralel onaylı, yapılandırılabilir dahili onay iş akışları"
+
+#. module: approvals
+#: model:ir.ui.menu,name:approvals.approvals_menu_config
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__has_partner
+#: model:ir.model.fields,field_description:approvals.field_approval_request__partner_id
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Contact"
+msgstr "İletişim Kişisi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_partner
+msgid "Contact Policy"
+msgstr "İletişim Kişisi İlkesi"
+
+#. module: approvals
+#: model:approval.category,name:approvals.approval_category_data_contract_approval
+msgid "Contract Approval"
+msgstr "Sözleşme Onayı"
+
+#. module: approvals
+#. odoo-javascript
+#: code:addons/approvals/static/src/components/approval_attach_widget.js:0
+msgid "Could not upload the selected document."
+msgstr "Seçilen belge yüklenemedi."
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_category_action_config
+msgid "Create an approval category"
+msgstr "Bir onay kategorisi oluştur"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__create_uid
+#: model:ir.model.fields,field_description:approvals.field_approval_category__create_uid
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__create_uid
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__create_uid
+#: model:ir.model.fields,field_description:approvals.field_approval_request__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__create_date
+#: model:ir.model.fields,field_description:approvals.field_approval_category__create_date
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__create_date
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__create_date
+#: model:ir.model.fields,field_description:approvals.field_approval_request__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: approvals
+#: model:ir.actions.act_window,name:approvals.approval_category_action
+#: model:ir.ui.menu,name:approvals.approvals_menu_dashboard
+msgid "Dashboard"
+msgstr "Gösterge Paneli"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__has_date
+#: model:ir.model.fields,field_description:approvals.field_approval_request__date
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Date"
+msgstr "Tarih"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_list
+msgid "Date End"
+msgstr "Bitiş Tarihi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_date
+msgid "Date Policy"
+msgstr "Tarih İlkesi"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_list
+msgid "Date Start"
+msgstr "Başlangıç Tarihi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__user_ids
+msgid "Default Approver Users"
+msgstr "Varsayılan Onaylayan Kullanıcılar"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_category_action_config
+msgid "Define required fields, automated prefixes, default approvers, and minimum approval counts for each request workflow."
+msgstr "Her talep iş akışı için zorunlu alanları, otomatik önekleri, varsayılan onaylayanları ve minimum onay sayılarını tanımlayın."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "Describe the context, business justification, and key details for reviewers..."
+msgstr "İnceleyenler için bağlamı, iş gerekçesini ve temel ayrıntıları açıklayın..."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__description
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__description
+#: model:ir.model.fields,field_description:approvals.field_approval_request__reason
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_search
+#: model_terms:ir.ui.view,arch_db:approvals.approval_product_line_view_list
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__display_name
+#: model:ir.model.fields,field_description:approvals.field_approval_category__display_name
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__display_name
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__display_name
+#: model:ir.model.fields,field_description:approvals.field_approval_request__display_name
+#: model:ir.model.fields,field_description:approvals.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:approvals.field_mail_activity__display_name
+#: model:ir.model.fields,field_description:approvals.field_mail_activity_type__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__requirer_document
+#: model:ir.model.fields,field_description:approvals.field_approval_request__requirer_document
+msgid "Document"
+msgstr "Belge"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__attachment_number
+msgid "Document Count"
+msgstr "Belge Sayısı"
+
+#. module: approvals
+#. odoo-javascript
+#: code:addons/approvals/static/src/components/approval_attach_widget.js:0
+msgid "Document attached to this request."
+msgstr "Bu talebe eklenmiş belge."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/ir_attachment.py:0
+msgid "Documents linked to approved, refused, or canceled approval requests cannot be deleted or detached."
+msgstr "Onaylanmış, reddedilmiş veya iptal edilmiş onay taleplerine bağlı belgeler silinemez veya ayrılamaz."
+
+#. module: approvals
+#: model:ir.model.constraint,message:approvals.constraint_approval_category_approver_unique_category_user
+msgid "Each user may appear only once per approval category."
+msgstr "Her kullanıcı onay kategorisi başına yalnızca bir kez yer alabilir."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_approver.py:0
+msgid "Each user may only be assigned once as an approver on a request."
+msgstr "Her kullanıcı bir talebe yalnızca bir kez onaylayan olarak atanabilir."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_kanban
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__manager_approval
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "Employee's Manager"
+msgstr "Çalışanın Yöneticisi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__existing_request_user_ids
+msgid "Excluded Users"
+msgstr "Hariç Tutulan Kullanıcılar"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: approvals
+#: model:ir.actions.server,name:approvals.action_force_approval
+msgid "Force Approval"
+msgstr "Zorla Onayla"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Force approval applied by %(actor)s (officer override)."
+msgstr "%(actor)s tarafından zorla onay uygulandı (onay görevlisi geçersiz kılması)."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__category_approver
+msgid "From Category"
+msgstr "Kategoriden"
+
+#. module: approvals
+#: model:res.groups,comment:approvals.group_approval_manager
+msgid "Full administrative control over approval categories, sequences, default approvers, and company requests."
+msgstr "Onay kategorileri, sıralar, varsayılan onaylayanlar ve firma talepleri üzerinde tam yönetici denetimi."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "Future Activities"
+msgstr "Gelecek Aktiviteler"
+
+#. module: approvals
+#: model:approval.category,name:approvals.approval_category_data_general
+msgid "General Approval"
+msgstr "Genel Onay"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__id
+#: model:ir.model.fields,field_description:approvals.field_approval_category__id
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__id
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__id
+#: model:ir.model.fields,field_description:approvals.field_approval_request__id
+#: model:ir.model.fields,field_description:approvals.field_ir_attachment__id
+#: model:ir.model.fields,field_description:approvals.field_mail_activity__id
+#: model:ir.model.fields,field_description:approvals.field_mail_activity_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösterecek simge."
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_request__message_has_error
+#: model:ir.model.fields,help:approvals.field_approval_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__image
+msgid "Image"
+msgstr "Görsel"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi"
+
+#. module: approvals
+#: model:approval.category,name:approvals.approval_category_data_referral
+msgid "Job Referral Award"
+msgstr "İş Referansı Ödülü"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__write_uid
+#: model:ir.model.fields,field_description:approvals.field_approval_category__write_uid
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__write_uid
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__write_uid
+#: model:ir.model.fields,field_description:approvals.field_approval_request__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__write_date
+#: model:ir.model.fields,field_description:approvals.field_approval_category__write_date
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__write_date
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__write_date
+#: model:ir.model.fields,field_description:approvals.field_approval_request__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "Late Activities"
+msgstr "Geciken Aktiviteler"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__has_location
+#: model:ir.model.fields,field_description:approvals.field_approval_request__location
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Location"
+msgstr "Konum"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_location
+msgid "Location Policy"
+msgstr "Konum İlkesi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Ana Ek"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_product_template_action
+msgid "Maintain catalog items that requesters can pick inside approval request product lines."
+msgstr "Talep edenlerin onay talebi ürün satırlarında seçebileceği katalog öğelerini yönetin."
+
+#. module: approvals
+#: model:ir.ui.menu,name:approvals.approvals_menu_manager
+msgid "Manager"
+msgstr "Yönetici"
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_request__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, örn. checklist"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__approval_minimum
+#: model:ir.model.fields,field_description:approvals.field_approval_request__approval_minimum
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "Minimum Approval"
+msgstr "Minimum Onay"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_category.py:0
+msgid "Minimum Approval (%(minimum)s) cannot be less than the count of required default approvers (%(required)s)."
+msgstr "Minimum Onay (%(minimum)s), zorunlu varsayılan onaylayanların sayısından (%(required)s) az olamaz."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_category.py:0
+msgid "Minimum Approval (%(needed)s) is higher than the default approver pool (%(pool)s). Add default approvers or lower the threshold before submitting."
+msgstr "Minimum Onay (%(needed)s), varsayılan onaylayan havuzundan (%(pool)s) yüksek. Göndermeden önce varsayılan onaylayan ekleyin veya eşiği düşürün."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_category.py:0
+msgid "Minimum Approval must be at least 1."
+msgstr "Minimum Onay en az 1 olmalıdır."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__invalid_minimum
+msgid "Minimum Exceeds Pool"
+msgstr "Minimum Havuzu Aşıyor"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__invalid_minimum_warning
+msgid "Minimum Warning"
+msgstr "Minimum Uyarısı"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: approvals
+#: model:ir.ui.menu,name:approvals.approvals_menu_my_approvals
+msgid "My Approvals"
+msgstr "Onaylarım"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "My Approvals to Review"
+msgstr "İnceleyeceğim Onaylar"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__user_status
+msgid "My Decision"
+msgstr "Kararım"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "My Request"
+msgstr "Talebim"
+
+#. module: approvals
+#: model:ir.actions.act_window,name:approvals.approval_request_action
+#: model:ir.ui.menu,name:approvals.approvals_menu_my_requests
+msgid "My Requests"
+msgstr "Taleplerim"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_category.py:0
+#: code:addons/approvals/models/approval_request.py:0
+#: model:ir.model.fields.selection,name:approvals.selection__approval_approver__status__new
+msgid "New"
+msgstr "Yeni"
+
+#. module: approvals
+#. odoo-javascript
+#. odoo-python
+#: code:addons/approvals/models/approval_category.py:0
+#: code:addons/approvals/static/src/views/category_kanban_view.js:0
+#: code:addons/approvals/static/src/views/category_kanban_view.xml:0
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_kanban
+msgid "New Request"
+msgstr "Yeni Talep"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: approvals
+#: model:res.groups.privilege,placeholder:approvals.res_groups_privilege_approvals
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "No"
+msgstr "Hayır"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_category_action
+msgid "No approval categories configured yet"
+msgstr "Henüz onay kategorisi yapılandırılmadı"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_request_action_all
+msgid "No approval requests found"
+msgstr "Onay talebi bulunamadı"
+
+#. module: approvals
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_amount__no
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_date__no
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_location__no
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_partner__no
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_payment_method__no
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_period__no
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_product__no
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_quantity__no
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_reference__no
+msgid "None"
+msgstr "Hiçbiri"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_request_action_to_review
+msgid "Nothing waiting for your decision"
+msgstr "Kararınızı bekleyen bir şey yok"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: approvals
+#: model:approval.category,description:approvals.approval_category_data_business_trip
+msgid "Obtain clearance before booking flights, lodging, or client travel."
+msgstr "Uçuş, konaklama veya müşteri seyahati rezervasyonu yapmadan önce onay alın."
+
+#. module: approvals
+#: model:res.groups,name:approvals.group_approval_user
+msgid "Officer: Approve all requests"
+msgstr "Görevli: Tüm talepleri onayla"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Only Approval Officers can execute Force Approval."
+msgstr "Zorla Onayla işlemini yalnızca Onay Görevlileri yürütebilir."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_approver.py:0
+msgid "Only Approval Officers may change whether an approver is required."
+msgstr "Bir onaylayanın zorunlu olup olmadığını yalnızca Onay Görevlileri değiştirebilir."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Only an assigned approver or an Approval Officer can move a canceled request back to draft."
+msgstr "İptal edilmiş bir talebi taslağa yalnızca atanmış bir onaylayan veya bir Onay Görevlisi taşıyabilir."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Only the request owner or an Approval Officer can cancel this request."
+msgstr "Bu talebi yalnızca talep sahibi veya bir Onay Görevlisi iptal edebilir."
+
+#. module: approvals
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_amount__optional
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_date__optional
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_location__optional
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_partner__optional
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_payment_method__optional
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_period__optional
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_product__optional
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_quantity__optional
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_reference__optional
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__requirer_document__optional
+msgid "Optional"
+msgstr "İsteğe Bağlı"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "Options"
+msgstr "Seçenekler"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_access_to_request
+msgid "Owner With Officer Rights"
+msgstr "Görevli Haklarına Sahip Sahip"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__has_payment_method
+msgid "Payment"
+msgstr "Ödeme"
+
+#. module: approvals
+#: model:approval.category,name:approvals.approval_category_data_payment
+msgid "Payment Application"
+msgstr "Ödeme Başvurusu"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_payment_method
+msgid "Payment Policy"
+msgstr "Ödeme İlkesi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__has_period
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Period"
+msgstr "Dönem"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_period
+msgid "Period Policy"
+msgstr "Dönem İlkesi"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_category.py:0
+msgid "Please provide a Prefix Code when Automated Sequence is enabled."
+msgstr "Otomatik Sıra etkinleştirildiğinde lütfen bir Önek Kodu girin."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__sequence_code
+msgid "Prefix Code"
+msgstr "Önek Kodu"
+
+#. module: approvals
+#: model:approval.category,name:approvals.approval_category_data_procurement
+msgid "Procurement"
+msgstr "Satın Alma"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__has_product
+#: model_terms:ir.ui.view,arch_db:approvals.approval_product_line_view_list
+msgid "Product"
+msgstr "Ürün"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_product_line_view_list
+msgid "Product Lines"
+msgstr "Ürün Satırları"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_product
+msgid "Product Policy"
+msgstr "Ürün İlkesi"
+
+#. module: approvals
+#: model:ir.actions.act_window,name:approvals.approval_product_template_action
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__product_id
+#: model:ir.model.fields,field_description:approvals.field_approval_request__product_line_ids
+#: model:ir.ui.menu,name:approvals.approvals_menu_config_products
+#: model:ir.ui.menu,name:approvals.approvals_menu_config_products_group
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__approval_properties
+msgid "Properties"
+msgstr "Özellikler"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__has_quantity
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__quantity
+#: model:ir.model.fields,field_description:approvals.field_approval_request__quantity
+#: model_terms:ir.ui.view,arch_db:approvals.approval_product_line_view_list
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_quantity
+msgid "Quantity Policy"
+msgstr "Miktar İlkesi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__has_reference
+#: model:ir.model.fields,field_description:approvals.field_approval_request__reference
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Reference"
+msgstr "Referans"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__has_reference
+msgid "Reference Policy"
+msgstr "Referans İlkesi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__sequence_id
+msgid "Reference Sequence"
+msgstr "Referans Sırası"
+
+#. module: approvals
+#. odoo-javascript
+#: code:addons/approvals/static/src/components/approval_activity_actions.xml:0
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "Refuse"
+msgstr "Reddet"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+#: model:ir.model.fields.selection,name:approvals.selection__approval_approver__status__refused
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__request_status__refused
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__user_status__refused
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Refused"
+msgstr "Reddedildi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__request_id
+msgid "Request"
+msgstr "Talep"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__request_owner_id
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "Request Owner"
+msgstr "Talep Sahibi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__date_start
+msgid "Request Start"
+msgstr "Talep Başlangıcı"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__request_status
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "Request Status"
+msgstr "Talep Durumu"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__date_end
+msgid "Request To"
+msgstr "Talep Bitişi"
+
+#. module: approvals
+#: model:approval.category,description:approvals.approval_category_data_car_rental
+msgid "Request a fleet or rented vehicle for off-site assignments."
+msgstr "Saha dışı görevler için bir filo veya kiralık araç talep edin."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Request status cannot be changed directly to Approved or Refused."
+msgstr "Talep durumu doğrudan Onaylandı veya Reddedildi olarak değiştirilemez."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__request_to_validate_count
+msgid "Requests To Review"
+msgstr "İncelenecek Talepler"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__required
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_amount__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_date__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_location__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_partner__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_payment_method__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_period__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_product__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_quantity__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__has_reference__required
+#: model:ir.model.fields.selection,name:approvals.selection__approval_category__requirer_document__required
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Required"
+msgstr "Zorunlu"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: approvals
+#: model:approval.category,description:approvals.approval_category_data_general
+msgid "Route miscellaneous internal requests for leadership review."
+msgstr "Çeşitli dahili talepleri liderlik incelemesine yönlendirin."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_category_action
+msgid "Set up approval categories under Configuration to let colleagues launch requests from this dashboard."
+msgstr "Meslektaşların bu gösterge panelinden talep başlatabilmesi için Yapılandırma altında onay kategorileri kurun."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "Short summary displayed on the Dashboard card..."
+msgstr "Gösterge Paneli kartında gösterilen kısa özet..."
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_category__has_product
+#: model:ir.model.fields,help:approvals.field_approval_request__has_product
+msgid "Show the Products line tab on requests; moves Quantity onto each line."
+msgstr "Taleplerde Ürünler satır sekmesini gösterir; Miktar'ı her satıra taşır."
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_approver__status
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Status"
+msgstr "Durum"
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktiviteler göre durum\n"
+"Gecikmiş: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecek aktiviteler."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "Subject"
+msgstr "Konu"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "Submission blocked: %(manager)s must remain in the approvers list for this category."
+msgstr "Gönderim engellendi: %(manager)s bu kategorinin onaylayanlar listesinde kalmalıdır."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "Submit"
+msgstr "Gönder"
+
+#. module: approvals
+#: model:approval.category,description:approvals.approval_category_data_referral
+msgid "Submit an eligible candidate referral for bonus payout."
+msgstr "Bonus ödemesi için uygun bir aday referansı gönderin."
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_request_action
+msgid "Submit your first approval request"
+msgstr "İlk onay talebinizi gönderin"
+
+#. module: approvals
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__request_status__pending
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__user_status__pending
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Submitted"
+msgstr "Gönderildi"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_request__date_confirmed
+msgid "Submitted Date"
+msgstr "Gönderim Tarihi"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_request_action_to_review
+msgid "Submitted requests assigned to you for sign-off appear in this queue automatically."
+msgstr "Onayınız için size atanmış gönderilmiş talepler bu kuyrukta otomatik olarak görünür."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "The Request Start date and time cannot be later than Request To."
+msgstr "Talep Başlangıç tarihi ve saati, Talep Bitişi'nden geç olamaz."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/mail_activity.py:0
+msgid "The built-in Approval activity type cannot be deleted."
+msgstr "Yerleşik Onay aktivite türü silinemez."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "This category requires approval from %(manager)s, who does not have a linked user account."
+msgstr "Bu kategori, bağlı bir kullanıcı hesabı olmayan %(manager)s kişisinin onayını gerektirir."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "This category requires approval from the requester's manager, but %(owner)s has no manager configured on their employee record."
+msgstr "Bu kategori talep edenin yöneticisinin onayını gerektirir, ancak %(owner)s çalışan kaydında yapılandırılmış bir yöneticiye sahip değil."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "This request is already %(stage)s. Cancel it and move it back to draft before editing."
+msgstr "Bu talep zaten %(stage)s. Düzenlemeden önce iptal edin ve taslağa döndürün."
+
+#. module: approvals
+#: model:ir.model.fields.selection,name:approvals.selection__approval_approver__status__pending
+msgid "To Approve"
+msgstr "Onaylanacak"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_kanban
+msgid "To Review:"
+msgstr "İncelenecek:"
+
+#. module: approvals
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__request_status__new
+#: model:ir.model.fields.selection,name:approvals.selection__approval_request__user_status__new
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "To Submit"
+msgstr "Gönderilecek"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_search
+msgid "Today Activities"
+msgstr "Bugünkü Aktiviteler"
+
+#. module: approvals
+#: model_terms:ir.actions.act_window,help:approvals.approval_request_action
+msgid "Track draft, pending, approved, refused, and canceled requests you created across every category."
+msgstr "Her kategoride oluşturduğunuz taslak, bekleyen, onaylanmış, reddedilmiş ve iptal edilmiş talepleri izleyin."
+
+#. module: approvals
+#: model:ir.model.fields,help:approvals.field_approval_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: approvals
+#. odoo-javascript
+#: code:addons/approvals/static/src/components/approval_activity_actions.js:0
+msgid "Unable to record your approval decision."
+msgstr "Onay kararınız kaydedilemedi."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_kanban
+msgid "Unarchive"
+msgstr "Arşivden Çıkar"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_product_line__product_uom_id
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Unit"
+msgstr "Birim"
+
+#. module: approvals
+#: model:ir.model.fields,field_description:approvals.field_approval_category_approver__user_id
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: approvals
+#: model:res.groups,comment:approvals.group_approval_user
+msgid "View and manage all company approval requests, reassign owners, edit draft approvers, and trigger force approvals."
+msgstr "Tüm firma onay taleplerini görüntüleyin ve yönetin, sahipleri yeniden atayın, taslak onaylayanları düzenleyin ve zorla onayları tetikleyin."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "Withdraw"
+msgstr "Geri Çek"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.report_approval_request
+msgid "Yes"
+msgstr "Evet"
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "You can only withdraw your own approval decision."
+msgstr "Yalnızca kendi onay kararınızı geri çekebilirsiniz."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "You cannot approve or refuse your own approval request."
+msgstr "Kendi onay talebinizi onaylayamaz veya reddedemezsiniz."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_approver.py:0
+msgid "You cannot remove yourself as an assigned approver once saved."
+msgstr "Kaydedildikten sonra kendinizi atanmış bir onaylayan olarak kaldıramazsınız."
+
+#. module: approvals
+#. odoo-python
+#: code:addons/approvals/models/approval_request.py:0
+msgid "You may only submit a decision for your own approver line."
+msgstr "Yalnızca kendi onaylayan satırınız için karar gönderebilirsiniz."
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "e.g. CNT-"
+msgstr "örn. CNT-"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "e.g. Conference Equipment Loan"
+msgstr "örn. Konferans Ekipmanı Ödüncü"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_category_view_form
+msgid "e.g. Travel Authorization"
+msgstr "örn. Seyahat Yetkilendirmesi"
+
+#. module: approvals
+#: model_terms:ir.ui.view,arch_db:approvals.approval_request_view_form
+msgid "e.g. Zurich, Switzerland"
+msgstr "örn. Zürih, İsviçre"
+
