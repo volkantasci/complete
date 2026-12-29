@@ -36,6 +36,7 @@ class CompleteOcrJob(models.Model):
             ("invoice", "Invoice / Vendor Bill"),
             ("expense", "Expense Receipt"),
             ("applicant", "Applicant CV / Resume"),
+            ("bank_statement", "Bank Statement"),
         ],
         required=True,
         index=True,

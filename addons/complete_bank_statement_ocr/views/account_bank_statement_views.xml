@@ -1,0 +1,79 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_bank_statement_form_complete_ocr" model="ir.ui.view">
+        <field name="name">account.bank.statement.form.complete.bank.ocr</field>
+        <field name="model">account.bank.statement</field>
+        <field name="inherit_id" ref="account_statement_base.view_bank_statement_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <field name="ocr_state" invisible="1"/>
+                    <button
+                        name="action_ocr_digitize"
+                        type="object"
+                        string="Digitize with OCR"
+                        class="btn-secondary"
+                        groups="account.group_account_invoice"
+                        invisible="ocr_state == 'processing' or is_statement_posted"
+                    />
+                    <button
+                        name="action_ocr_refresh"
+                        type="object"
+                        string="Refresh OCR"
+                        class="btn-secondary"
+                        groups="account.group_account_invoice"
+                        invisible="ocr_state != 'processing'"
+                    />
+                </header>
+                <div
+                    class="alert alert-info mb-0"
+                    role="status"
+                    invisible="ocr_state != 'processing'"
+                >
+                    Bank statement OCR is running via Complete AI Gateway. Results will appear automatically or when you click Refresh OCR.
+                </div>
+                <div
+                    class="alert alert-danger mb-0"
+                    role="alert"
+                    invisible="ocr_state != 'error'"
+                >
+                    Bank statement OCR failed: <field name="ocr_error" readonly="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <chatter/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_bank_statement_tree_complete_ocr" model="ir.ui.view">
+        <field name="name">account.bank.statement.list.complete.bank.ocr</field>
+        <field name="model">account.bank.statement</field>
+        <field name="inherit_id" ref="account.view_bank_statement_tree"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="create">true</attribute>
+            </list>
+            <xpath expr="//field[@name='balance_end_real']" position="after">
+                <field name="ocr_state" widget="badge" decoration-info="ocr_state == 'processing'" decoration-success="ocr_state == 'done'" decoration-danger="ocr_state == 'error'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_complete_bank_statement_ocr_upload_wizard" model="ir.actions.act_window">
+        <field name="name">Upload &amp; Digitize Bank Statements (OCR)</field>
+        <field name="res_model">complete.bank.statement.ocr.upload.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_complete_bank_statement_ocr_upload"
+        name="Upload Bank Statements (OCR)"
+        parent="account.menu_finance_entries"
+        action="action_complete_bank_statement_ocr_upload_wizard"
+        groups="account.group_account_invoice"
+        sequence="71"
+    />
+</odoo>

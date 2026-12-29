@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="account_bank_statement_line_tree_complete_ocr" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.list.complete.ocr</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="inherit_id" ref="account_statement_base.account_bank_statement_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount']" position="after">
+                <field name="ocr_match_state" optional="show" decoration-danger="ocr_match_state == 'unmatched'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_bank_statement_line_search_complete_ocr" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.search.complete.ocr</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="inherit_id" ref="account_statement_base.account_bank_statement_line_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='not_reconciled']" position="after">
+                <filter name="ocr_unmatched" string="Unmatched OCR Lines" domain="[('ocr_match_state', '=', 'unmatched')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

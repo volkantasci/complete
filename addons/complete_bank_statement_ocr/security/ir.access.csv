@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+bank_statement_ocr_upload_wizard_user,Complete Bank Statement OCR Upload Wizard: invoice users,complete.bank.statement.ocr.upload.wizard,account.group_account_invoice,crud,

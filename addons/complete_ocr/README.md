@@ -7,3 +7,4 @@ Used by:
 - `complete_account_ocr` (vendor bills & customer invoices)
 - `complete_hr_expense_ocr` (expense receipts)
 - `complete_hr_recruitment_ocr` (applicant CVs & resumes)
+- `complete_bank_statement_ocr` (bank statements)

@@ -26,7 +26,7 @@ PARAM_WEBHOOK_SECRET = "complete_ai_gateway.webhook_secret"
 PARAM_WEBHOOK_BASE = "complete_ai_gateway.webhook_base_url"
 
 CALLBACK_METHOD_PREFIX = "_on_ai_completion_"
-VALID_OCR_DOC_TYPES = frozenset({"invoice", "expense", "applicant"})
+VALID_OCR_DOC_TYPES = frozenset({"invoice", "expense", "applicant", "bank_statement"})
 
 
 def _extract_assistant_text(result: Any) -> str:
