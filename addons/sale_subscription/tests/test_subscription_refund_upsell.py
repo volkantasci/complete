@@ -310,13 +310,16 @@ class TestSubscriptionRefundUpsell(TransactionCase):
         parent_by_name = {ln.name: ln for ln in sub.order_line}
         for up_line in upsell.order_line.filtered(lambda ln: not ln.display_type):
             self.assertEqual(up_line.parent_line_id, parent_by_name[up_line.name])
-        middle = upsell.order_line.filtered(lambda ln: ln.name == "Middle node")
-        new_qty = 3.0
-        middle.write({"product_uom_qty": new_qty})
-        self.assertEqual(middle.parent_line_id, parent_by_name["Middle node"])
+        for name, new_qty in (("First node", 5.0), ("Middle node", 3.0), ("Last node", 4.0)):
+            line = upsell.order_line.filtered(lambda ln, name=name: ln.name == name)
+            line.write({"product_uom_qty": new_qty})
+            self.assertEqual(line.parent_line_id, parent_by_name[name])
         upsell.action_confirm()
-        # parent started with qty 1.0; confirming adds the edited upsell quantity
-        self.assertEqual(parent_by_name["Middle node"].product_uom_qty, 1.0 + new_qty)
+        # parent lines started with qty 1.0; confirming adds each edited upsell quantity
+        # to the parent line of the same description
+        self.assertEqual(parent_by_name["First node"].product_uom_qty, 1.0 + 5.0)
+        self.assertEqual(parent_by_name["Middle node"].product_uom_qty, 1.0 + 3.0)
+        self.assertEqual(parent_by_name["Last node"].product_uom_qty, 1.0 + 4.0)
 
     def test_r33_end_date_tracking_subtype(self):
         sub = self._create_sub()

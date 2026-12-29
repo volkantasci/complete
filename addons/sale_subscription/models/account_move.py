@@ -78,7 +78,7 @@ class AccountMove(models.Model):
         )
 
     def _get_earliest_deferred_period(self):
-        """Earliest deferred start and the matching period end of this move's lines."""
+        """Earliest deferred start date and the end date of that period's lines."""
         self.ensure_one()
         dated = [
             (ln.deferred_start_date, ln.deferred_end_date)
@@ -88,7 +88,7 @@ class AccountMove(models.Model):
         if not dated:
             return False, False
         start_dt = min(start for start, _end in dated)
-        end_dt = max(end for _start, end in dated)
+        end_dt = max(end for start, end in dated if start == start_dt)
         return start_dt, end_dt
 
     def _post_subscription_effect(self):
@@ -148,6 +148,8 @@ class AccountMove(models.Model):
         for move in self:
             if move.state == "posted":
                 continue
+            if not move.posted_before:
+                continue
             resettable_move = move.move_type == "out_invoice" or (
                 move.move_type == "out_refund" and move._is_subscription_refund_resettable()
             )
@@ -166,14 +168,14 @@ class AccountMove(models.Model):
             for sub in subs:
                 if sub in reset_subs:
                     body = _(
-                        "Document %(move)s was reset to draft; the next invoice date was "
-                        "reset to %(date)s.",
+                        "Document %(move)s was unposted; the next invoice date was reset "
+                        "to %(date)s.",
                         move=move.display_name,
                         date=start_dt,
                     )
                 else:
                     body = _(
-                        "Document %(move)s was reset to draft; the next invoice date was left "
+                        "Document %(move)s was unposted; the next invoice date was left "
                         "unchanged. Please check the next billing date.",
                         move=move.display_name,
                     )
