@@ -33,3 +33,4 @@ dates:
 approvals:
 - 'owner: R2 program and 050a complete_mrp_accountant settings bridge scope approved (2026-12-29)'
 - 'odoo_tests: complete_mrp_accountant suite 11/11 on Odoo 20 Community (2026-12-29)'
+- 'supervisor: overlap provenance_check on EE 20261223/CE 20261223 = 5/272 lines, ratio 0.0184, longest_run 1 (PASS); make test MODULES=complete_mrp_accountant,mrp_account,mrp_account_enterprise,stock_account = 0 failed, 0 errors of 336 tests (complete_mrp_accountant 15, mrp_account 69, mrp_account_enterprise 9, stock_account 281, web 6); make gate 781 passed; ruff clean (2026-12-29)'
