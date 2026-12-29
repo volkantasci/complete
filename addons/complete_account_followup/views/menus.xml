@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_followup_root" name="Customer Follow-up"
+              parent="account.menu_finance" sequence="60"
+              groups="account.group_account_invoice,account.group_account_readonly,account.group_account_manager"/>
+    <menuitem id="menu_followup_partners" name="Follow-up List"
+              parent="menu_followup_root" sequence="10"
+              action="action_partner_followup"/>
+    <menuitem id="menu_followup_send" name="Send Reminder"
+              parent="menu_followup_root" sequence="20"
+              action="account_credit_control.credit_control_line_action"
+              groups="account_credit_control.group_account_credit_control_user,account.group_account_manager"/>
+</odoo>

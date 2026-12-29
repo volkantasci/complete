@@ -1,0 +1,105 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="mutabakat_report" model="ir.actions.report">
+        <field name="name">Cari Hesap Mutabakat Formu</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_account_followup.mutabakat_report_document</field>
+        <field name="print_report_name">'Cari Hesap Mutabakat Formu - %s' % (', '.join(docs.mapped('name')))</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="mutabakat_report_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="partner">
+                <t t-call="web.external_layout">
+                    <t t-set="partner_row" t-value="partner_rows.get(partner.id, {})"/>
+                    <div class="page">
+                        <h2 class="text-center">Cari Hesap Mutabakat Formu</h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <strong>Firma / Company: </strong><span t-out="company.name"/><br/>
+                                <strong>Vergi No / Tax ID: </strong><span t-out="company.vat or ''"/><br/>
+                                <strong>Adres / Address: </strong><span t-out="company.street or ''"/>
+                                <span t-out="company.city or ''"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Tarih / Date: </strong><span t-out="report_date"/><br/>
+                                <strong>Sayın / To: </strong><span t-out="partner.name"/><br/>
+                                <strong>Vergi No / Tax ID: </strong><span t-out="partner.vat or ''"/><br/>
+                                <strong>Adres / Address: </strong><span t-out="partner.street or ''"/>
+                                <span t-out="partner.city or ''"/>
+                            </div>
+                        </div>
+                        <p>
+                            Sayın yetkili, <strong>6762 sayılı Türk Ticaret Kanunu</strong> ve
+                            ilgili mevzuat hükümleri uyarınca, firmamız ile aranızdaki cari
+                            hesap mutabakatını teyit etmek üzere bu formu tarafınıza
+                            sunuyoruz. Aşağıdaki bakiyeyi <strong>30 gün</strong> içinde
+                            kontrol ederek onaylamanızı, mutabık değilseniz farkı belirten
+                            açıklamayı yazılı olarak bildirmenizi rica ederiz.
+                        </p>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Belge / Reference</th>
+                                    <th>Tarih / Date</th>
+                                    <th>Vade / Due Date</th>
+                                    <th>Fatura / Invoice</th>
+                                    <th class="text-end">Tutar / Amount</th>
+                                    <th class="text-end">Bakiye / Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="partner_row.get('lines', [])" t-as="line">
+                                    <td><span t-out="line.move_id.name or ''"/></td>
+                                    <td><span t-out="line.date"/></td>
+                                    <td><span t-out="line.date_maturity or ''"/></td>
+                                    <td><span t-out="line.move_id.name or ''"/></td>
+                                    <td class="text-end">
+                                        <span t-out="line.balance"
+                                              t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="line.amount_residual"
+                                              t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"><strong>Mutabakat Bakiyesi / Confirmed Balance</strong></td>
+                                    <td class="text-end" colspan="2">
+                                        <strong>
+                                            <span t-out="partner_row.get('balance', 0.0)"
+                                                  t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>
+                            Yukarıda belirtilen bakiye <strong>30 gün</strong> içinde tarafımızca
+                            saklanacak olup, işbu formun onaylanması halinde söz konusu bakiyenin
+                            kesin mutabakatını teşkil edecektir.
+                        </p>
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <strong>Firmamız / Our Company</strong><br/>
+                                <span t-out="company.name"/><br/>
+                                <br/>
+                                Kaşe / İmza (Stamp / Signature): ____________________
+                            </div>
+                            <div class="col-6">
+                                <strong>Müşteri / Tedarikçi / Customer / Vendor</strong><br/>
+                                <span t-out="partner.name"/><br/>
+                                <br/>
+                                Kaşe / İmza (Stamp / Signature): ____________________
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

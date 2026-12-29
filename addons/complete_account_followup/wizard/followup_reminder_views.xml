@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="followup_reminder_wizard_form" model="ir.ui.view">
+        <field name="name">complete.followup.reminder.wizard.form</field>
+        <field name="model">complete.followup.reminder.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send Payment Reminder">
+                <group>
+                    <group>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                        <field name="invoice_ids" widget="many2many_tags" invisible="not invoice_ids"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group>
+                        <field name="channel" widget="radio" options="{'horizontal': true}"/>
+                        <field name="include_mutabakat"/>
+                        <field name="invoice_count"/>
+                        <field name="overdue_amount"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <group string="Message">
+                    <field name="subject"/>
+                    <field name="body" widget="html"/>
+                </group>
+                <group string="Overdue Invoices">
+                    <field name="preview" nolabel="1" readonly="1" colspan="2"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Send Reminder"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

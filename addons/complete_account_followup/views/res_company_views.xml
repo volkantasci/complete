@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_followup" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.followup</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="credit_control" position="inside">
+                <setting id="followup_auto_reminder_setting"
+                         string="Automatic payment reminders"
+                         help="Run the credit control policy daily and send the ready reminders.">
+                    <field name="followup_auto_reminder"/>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>

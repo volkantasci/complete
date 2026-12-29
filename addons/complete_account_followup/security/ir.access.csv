@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+followup_reminder_invoice,Follow-up reminder: invoicing,complete.followup.reminder.wizard,account.group_account_invoice,crud,
+followup_reminder_readonly,Follow-up reminder: readonly,complete.followup.reminder.wizard,account.group_account_readonly,r,
+followup_reminder_manager,Follow-up reminder: manager,complete.followup.reminder.wizard,account.group_account_manager,crud,
