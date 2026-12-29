@@ -380,6 +380,11 @@ $sign-role-palettes: (
         display: block;
         width: 100%;
         height: 100%;
+        // PDF content is always LTR: keep the canvas 2D context from inheriting
+        // the page direction under RTL (Arabic) UIs (issue #3). rtlcss must not
+        // flip this rule when the asset bundle is compiled for an RTL language.
+        /*rtl:ignore*/
+        direction: ltr;
     }
 }
 

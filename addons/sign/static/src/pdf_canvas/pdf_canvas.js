@@ -218,6 +218,15 @@ export class SignPdfCanvas extends Component {
             if (!canvas) {
                 continue;
             }
+            // PDF page coordinates are always laid out left-to-right, regardless
+            // of the UI language. A canvas 2D context inherits CSS `direction`
+            // from its element ("inherit" by default); under an RTL page (Arabic
+            // UI, `.o_web_client`/html dir=rtl) every per-glyph `fillText` call
+            // then anchors the glyph's right edge at x instead of its left edge,
+            // scattering letters ("INVOICE" -> "NVO CE"). Pin the canvas and its
+            // context to LTR before painting; also reset after each resize since
+            // changing canvas.width/height resets the context state.
+            canvas.style.direction = "ltr";
             const vp = meta.page.getViewport({ scale: meta.scale * dpr });
             canvas.width = Math.round(vp.width);
             canvas.height = Math.round(vp.height);
@@ -225,6 +234,7 @@ export class SignPdfCanvas extends Component {
             canvas.style.height = `${meta.height}px`;
             const ctx = canvas.getContext("2d");
             if (ctx) {
+                ctx.direction = "ltr";
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 const renderTask = meta.page.render({ canvasContext: ctx, viewport: vp });
