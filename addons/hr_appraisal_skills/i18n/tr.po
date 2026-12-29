@@ -1,0 +1,497 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_appraisal_skills
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 09:00+0000\n"
+"PO-Revision-Date: 2026-12-29 17:40+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_appraisal_skills
+#: model:ir.module.module,description:base.module_hr_appraisal_skills
+msgid ""
+"# Appraisal - Skills (`hr_appraisal_skills`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Appraisals** (`hr_appraisal`) with **Skills Management** (`hr_skills`).\n"
+"\n"
+"- **Dependencies:** `hr_appraisal`, `hr_skills`\n"
+"- **Post-init hook:** `_populate_skills_for_confirmed`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Snapshots active employee skills onto `hr.appraisal.skill` records when an appraisal enters **Ongoing** state (preserving `previous_skill_level_id` and backfilling already-ongoing appraisals via `_populate_skills_for_confirmed`).\n"
+"- Adds **Target Job** (`target_job_id`) gap generation with grouped Owl list rendering (`appraisal_skills_one2many`), tabular green/red **Job Target** progress comparisons, interactive **Current Goals** completion bars (`goal_progressbar`), and **Recommend Goals** links launching matching goal templates.\n"
+"- Synchronizes rated changes back to the employee profile with a structured chatter diff upon marking the appraisal **Done**, and provides the company-scoped **Skills Evolution** SQL report (`hr.appraisal.skill.evolution.report`) in list, line graph, and pivot views.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Appraisal Skills tab with Target Job gaps, grouped skills, and Recommend Goals](../../docs/assets/hr_appraisal_skills/13-hr-appraisal-skills-tab.png)\n"
+"\n"
+"![Skills Evolution grouped report](../../docs/assets/hr_appraisal_skills/14-hr-appraisal-skills-evolution-report.png)\n"
+"\n"
+"![Appraisal Skills tab in dark mode](../../docs/assets/hr_appraisal_skills/22-hr-appraisal-skills-tab.dark.png)\n"
+"\n"
+"![Appraisal Skills tab on mobile touch viewport](../../docs/assets/hr_appraisal_skills/25-hr-appraisal-skills-tab.mobile.png)\n"
+""
+msgstr ""
+"# Değerlendirme - Yetenekler (`hr_appraisal_skills`)\n"
+"\n"
+"**Değerlendirmeler** (`hr_appraisal`) ile **Yetenek Yönetimi** (`hr_skills`) arasında bağlantı kuran otomatik kurulan köprü (`auto_install: True`).\n"
+"\n"
+"- **Bağımlılıklar:** `hr_appraisal`, `hr_skills`\n"
+"- **Kurulum sonrası kanca:** `_populate_skills_for_confirmed`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Bir değerlendirme **Devam Ediyor** durumuna girdiğinde etkin çalışan yeteneklerini `hr.appraisal.skill` kayıtlarına anlık görüntü olarak kaydeder (`previous_skill_level_id` korunur ve `_populate_skills_for_confirmed` ile zaten devam eden değerlendirmeler doldurulur).\n"
+"- Gruplandırılmış Owl liste görünümüyle (`appraisal_skills_one2many`) **Hedef İş** (`target_job_id`) boşluk üretimi, sekmeli yeşil/kırmızı **İş Hedefi** ilerleme karşılaştırmaları, etkileşimli **Güncel Hedefler** tamamlanma çubukları (`goal_progressbar`) ve eşleşen hedef şablonlarını başlatan **Hedef Öner** bağlantıları ekler.\n"
+"- Değerlendirme **Yapıldı** olarak işaretlendiğinde derecelendirilen değişiklikleri yapılandırılmış bir sohbet farkıyla çalışan profiline geri eşitler ve şirket kapsamlı **Yetenek Gelişimi** SQL raporunu (`hr.appraisal.skill.evolution.report`) liste, çizgi grafik ve pivot görünümlerinde sunar.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Target Job boşlukları, gruplandırılmış yetenekler ve Recommend Goals ile Appraisal Skills sekmesi](../../docs/assets/hr_appraisal_skills/13-hr-appraisal-skills-tab.png)\n"
+"\n"
+"![Skills Evolution gruplandırılmış raporu](../../docs/assets/hr_appraisal_skills/14-hr-appraisal-skills-evolution-report.png)\n"
+"\n"
+"![Koyu modda Appraisal Skills sekmesi](../../docs/assets/hr_appraisal_skills/22-hr-appraisal-skills-tab.dark.png)\n"
+"\n"
+"![Mobil dokunma görünümünde Appraisal Skills sekmesi](../../docs/assets/hr_appraisal_skills/25-hr-appraisal-skills-tab.mobile.png)\n"
+""
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.appraisal_skills_update_template
+msgid "(previously"
+msgstr "(önceki"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_goal_view_hierarchy_inherit_skills
+msgid "<span class=\"text-muted\">Skills:</span>"
+msgstr "<span class=\"text-muted\">Yetenekler:</span>"
+
+#. module: hr_appraisal_skills
+#. odoo-javascript
+#: code:addons/hr_appraisal_skills/static/src/components/appraisal_skills_one2many.xml:0
+msgid "Add new skills"
+msgstr "Yeni yetenekler ekle"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.appraisal_skills_update_template
+msgid "Added skills"
+msgstr "Eklenen yetenekler"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__appraisal_id
+msgid "Appraisal"
+msgstr "Değerlendirme"
+
+#. module: hr_appraisal_skills
+#: model:ir.module.module,shortdesc:base.module_hr_appraisal_skills
+msgid "Appraisal - Skills"
+msgstr "Değerlendirme - Yetenekler"
+
+#. module: hr_appraisal_skills
+#: model:ir.model,name:hr_appraisal_skills.model_hr_appraisal_goal
+msgid "Appraisal Goal"
+msgstr "Değerlendirme Hedefi"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skills_view_form
+msgid "Appraisal Skill"
+msgstr "Değerlendirme Yeteneği"
+
+#. module: hr_appraisal_skills
+#: model:ir.model,name:hr_appraisal_skills.model_hr_appraisal_skill
+msgid "Appraisal Skill Assessment"
+msgstr "Değerlendirme Yetenek Değerlendirmesi"
+
+#. module: hr_appraisal_skills
+#: model:ir.model,name:hr_appraisal_skills.model_hr_appraisal_skill_evolution_report
+msgid "Appraisal Skills Evolution Report"
+msgstr "Değerlendirme Yetenek Gelişim Raporu"
+
+#. module: hr_appraisal_skills
+#. odoo-javascript
+#: code:addons/hr_appraisal_skills/static/src/components/appraisal_skills_one2many.js:0
+msgid "Assess Skill"
+msgstr "Yeteneği Değerlendir"
+
+#. module: hr_appraisal_skills
+#: model:ir.module.module,summary:base.module_hr_appraisal_skills
+msgid "Assess skills against target jobs, link goals, and report skill evolution"
+msgstr "Yetenekleri hedef işlere göre değerlendirin, hedefleri bağlayın ve yetenek gelişimini raporlayın"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_list
+msgid "Average"
+msgstr "Ortalama"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__level_progress_average
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_list
+msgid "Average Progress (%)"
+msgstr "Ortalama İlerleme (%)"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__certificate_file
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__certificate_file
+msgid "Certificate"
+msgstr "Sertifika"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__color
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__color
+msgid "Color"
+msgstr "Renk"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__company_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: hr_appraisal_skills
+#. odoo-javascript
+#: code:addons/hr_appraisal_skills/static/src/components/appraisal_skills_one2many.xml:0
+msgid "Create Skills"
+msgstr "Yetenek Oluştur"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__level_progress
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Current"
+msgstr "Güncel"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__goal_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Current Goals"
+msgstr "Güncel Hedefler"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal__current_appraisal_skill_ids
+msgid "Current Skills"
+msgstr "Güncel Yetenekler"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__date
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_search
+msgid "Date"
+msgstr "Tarih"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__department_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_search
+msgid "Department"
+msgstr "Departman"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__display_warning_message
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__display_warning_message
+msgid "Display Warning Message"
+msgstr "Uyarı Mesajını Görüntüle"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__employee_id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__employee_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_search
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: hr_appraisal_skills
+#: model:ir.model,name:hr_appraisal_skills.model_hr_appraisal
+msgid "Employee Appraisal"
+msgstr "Çalışan Değerlendirmesi"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.appraisal_skills_update_template
+msgid "Employee skills synchronized after completing this appraisal:"
+msgstr "Bu değerlendirme tamamlandıktan sonra eşitlenen çalışan yetenekleri:"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_goal_skill_view_form
+msgid "Expected Skill"
+msgstr "Beklenen Yetenek"
+
+#. module: hr_appraisal_skills
+#: model:ir.model,name:hr_appraisal_skills.model_hr_appraisal_goal_skill
+msgid "Expected Skill for Appraisal Goal"
+msgstr "Değerlendirme Hedefi için Beklenen Yetenek"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal__current_goal_skill_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_goal_template_view_form_inherit_skills
+msgid "Expected Skills"
+msgstr "Beklenen Yetenekler"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__goal_id
+msgid "Goal"
+msgstr "Hedef"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__goals_completion_percentage
+msgid "Goal Completion (%)"
+msgstr "Hedef Tamamlanma (%)"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.constraint,message:hr_appraisal_skills.constraint_hr_appraisal_skill_goals_pct_bounds
+msgid "Goal completion percentage must stay between 0 and 100."
+msgstr "Hedef tamamlanma yüzdesi 0 ile 100 arasında kalmalıdır."
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal__id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal__id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__target_job_skill_progress
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Job Target"
+msgstr "İş Hedefi"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__justification
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Justification"
+msgstr "Gerekçe"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__levels_count
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__levels_count
+msgid "Levels Count"
+msgstr "Seviye Sayısı"
+
+#. module: hr_appraisal_skills
+#. odoo-javascript
+#: code:addons/hr_appraisal_skills/static/src/components/appraisal_skills_one2many.xml:0
+msgid "No skill types have been set up yet."
+msgstr "Henüz hiçbir yetenek türü ayarlanmadı."
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skills_view_form
+msgid "Notes supporting this rating..."
+msgstr "Bu değerlendirmeyi destekleyen notlar..."
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,help:hr_appraisal_skills.field_hr_appraisal_goal_skill__levels_count
+#: model:ir.model.fields,help:hr_appraisal_skills.field_hr_appraisal_skill__levels_count
+msgid "Number of levels linked to this skill type"
+msgstr "Bu yetenek türüne bağlı seviye sayısı"
+
+#. module: hr_appraisal_skills
+#. odoo-javascript
+#: code:addons/hr_appraisal_skills/static/src/components/appraisal_skills_one2many.js:0
+msgid "Other"
+msgstr "Diğer"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__previous_skill_level_id
+msgid "Previous Level"
+msgstr "Önceki Seviye"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__level_progress
+msgid "Progress"
+msgstr "İlerleme"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,help:hr_appraisal_skills.field_hr_appraisal_goal_skill__level_progress
+msgid "Progress from zero knowledge (0%) to fully mastered (100%)."
+msgstr "Sıfır bilgiden (%0) tamamen ustalaşmaya (%100) ilerleme."
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Recommend Goals"
+msgstr "Hedef Öner"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__number_of_recommended_goals
+msgid "Recommended Goal Count"
+msgstr "Önerilen Hedef Sayısı"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_goal_template_view_list_inherit_skills
+msgid "Recommended for"
+msgstr "Şunun için önerilir"
+
+#. module: hr_appraisal_skills
+#. odoo-javascript
+#: code:addons/hr_appraisal_skills/static/src/components/appraisal_skills_one2many.xml:0
+msgid "Record employee skills to track progress against role expectations."
+msgstr "Rol beklentilerine göre ilerlemeyi izlemek için çalışan yeteneklerini kaydedin."
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.appraisal_skills_update_template
+msgid "Removed skills"
+msgstr "Kaldırılan yetenekler"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__skill_id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__skill_id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__skill_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Skill"
+msgstr "Yetenek"
+
+#. module: hr_appraisal_skills
+#. odoo-python
+#: code:addons/hr_appraisal_skills/models/appraisal_skills.py:0
+msgid "Skill '%(skill)s' does not belong to skill type '%(stype)s'."
+msgstr "'%(skill)s' yeteneği '%(stype)s' yetenek türüne ait değil."
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__skill_level_id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__skill_level_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Skill Level"
+msgstr "Yetenek Seviyesi"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__skill_type_id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__skill_type_id
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__skill_type_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_search
+msgid "Skill Type"
+msgstr "Yetenek Türü"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__skill_type_name
+msgid "Skill Type Name"
+msgstr "Yetenek Türü Adı"
+
+#. module: hr_appraisal_skills
+#. odoo-python
+#: code:addons/hr_appraisal_skills/models/appraisal_skills.py:0
+msgid "Skill level '%(lvl)s' does not match skill type '%(stype)s'."
+msgstr "'%(lvl)s' yetenek seviyesi '%(stype)s' yetenek türüyle eşleşmiyor."
+
+#. module: hr_appraisal_skills
+#: model:ir.actions.act_window,name:hr_appraisal_skills.hr_skill_type_action_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal__appraisal_skill_ids
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal__goal_skill_ids
+#: model:ir.ui.menu,name:hr_appraisal_skills.menu_hr_appraisal_skills_config
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_goal_view_form_inherit_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_goal_view_list_inherit_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_goal_view_search_inherit_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Skills"
+msgstr "Yetenekler"
+
+#. module: hr_appraisal_skills
+#: model:ir.actions.act_window,name:hr_appraisal_skills.hr_appraisal_skill_evolution_report_action
+#: model:ir.ui.menu,name:hr_appraisal_skills.menu_hr_appraisal_skill_evolution_report
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_graph
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_pivot
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_search
+msgid "Skills Evolution"
+msgstr "Yetenek Gelişimi"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal__target_job_id
+msgid "Target Job"
+msgstr "Hedef İş"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.constraint,message:hr_appraisal_skills.constraint_hr_appraisal_skill_target_progress_bounds
+msgid "Target job skill progress must stay between 0 and 1."
+msgstr "Hedef iş yetenek ilerlemesi 0 ile 1 arasında kalmalıdır."
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_list
+msgid "Total"
+msgstr "Toplam"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill_evolution_report__level_progress_count
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_skill_evolution_report_view_list
+msgid "Total Assessed"
+msgstr "Toplam Değerlendirilen"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.appraisal_skills_update_template
+msgid "Updated skills"
+msgstr "Güncellenen yetenekler"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Valid From"
+msgstr "Geçerlilik Başlangıcı"
+
+#. module: hr_appraisal_skills
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_skills.hr_appraisal_view_form_inherit_skills
+msgid "Valid To"
+msgstr "Geçerlilik Bitişi"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__valid_from
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__valid_from
+msgid "Validity Start"
+msgstr "Geçerlilik Başlangıcı"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_goal_skill__valid_to
+#: model:ir.model.fields,field_description:hr_appraisal_skills.field_hr_appraisal_skill__valid_to
+msgid "Validity Stop"
+msgstr "Geçerlilik Bitişi"
+
+#. module: hr_appraisal_skills
+#. odoo-javascript
+#: code:addons/hr_appraisal_skills/static/src/components/goal_progressbar.xml:0
+msgid "View matching employee goals"
+msgstr "Eşleşen çalışan hedeflerini görüntüle"
+
+#. module: hr_appraisal_skills
+#: model:ir.model.fields,help:hr_appraisal_skills.field_hr_appraisal_goal_skill__is_certification
+#: model:ir.model.fields,help:hr_appraisal_skills.field_hr_appraisal_skill__is_certification
+msgid "if checked the skill type become a certification type"
+msgstr "işaretlenirse yetenek türü bir sertifika türü haline gelir"
