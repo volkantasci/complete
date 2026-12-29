@@ -33,10 +33,13 @@ patch(PosStore.prototype, {
         const context = super.getSyncAllOrdersContext(orders, options);
         return mergePendingPrepContext(context, orders);
     },
-    async postSyncAllOrders(orders) {
-        const result = await super.postSyncAllOrders(orders);
-        clearPendingPrepContext(orders);
-        return result;
+    removePendingOrder(order) {
+        // Called by syncAllOrders with the local order right after a successful
+        // sync, so the pending preparation context is cleared once the sync has
+        // completed. A failed/offline sync keeps the order pending and the
+        // context stored for the next attempt.
+        clearPendingPrepContext([order]);
+        return super.removePendingOrder(order);
     },
     hasDevice(opts = {}) {
         return Boolean(super.hasDevice(opts) || this.models["pos.prep.display"]?.length);
