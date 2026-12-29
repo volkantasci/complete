@@ -23,8 +23,8 @@ msgstr "Satınalma Muhasebesi"
 
 #. module: complete_purchase_accountant
 #: model:ir.module.module,summary:base.module_complete_purchase_accountant
-msgid "Purchase accrual entry point: accrual wizard from purchase order lines and accrual smart button on purchase orders"
-msgstr "Satınalma tahakkuk giriş noktası: satınalma siparişi satırlarından tahakkuk sihirbazı ve satınalma siparişlerinde tahakkuk akıllı düğmesi"
+msgid "Purchase accrual entry point: accrual wizard from purchase order lines, Bills To Receive / Billed Not Received lists and purchase accrual settings"
+msgstr "Satınalma tahakkuk giriş noktası: satınalma siparişi satırlarından tahakkuk sihirbazı, Alınacak Faturalar / Faturalanan Alınmayanlar listeleri ve satınalma tahakkuk ayarları"
 
 #. module: complete_purchase_accountant
 #: model:ir.model.fields,field_description:complete_purchase_accountant.field_purchase_order__accrual_move_count
@@ -35,3 +35,230 @@ msgstr "Tahakkuk Kayıtları"
 #: code:addons/complete_purchase_accountant/models/purchase_order_line.py:0
 msgid "Make Accrual Entries"
 msgstr "Tahakkuk Girişleri Yap"
+
+#. module: complete_purchase_accountant
+#: model:ir.actions.act_window,name:complete_purchase_accountant.action_purchase_order_line_accrual_bill_to_receive
+#: model:ir.ui.menu,name:complete_purchase_accountant.menu_purchase_bills_to_receive
+msgid "Bills To Receive"
+msgstr "Alınacak Faturalar"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Bills to Receive"
+msgstr "Alınacak Faturalar"
+
+#. module: complete_purchase_accountant
+#: model:ir.actions.act_window,name:complete_purchase_accountant.action_purchase_order_line_accrual_billed_not_received
+#: model:ir.ui.menu,name:complete_purchase_accountant.menu_purchase_billed_not_received
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Billed Not Received"
+msgstr "Faturalanan Alınmayanlar"
+
+#. module: complete_purchase_accountant
+#: model:ir.ui.menu,name:complete_purchase_accountant.menu_purchase_accrual
+msgid "Purchases"
+msgstr "Satınalmalar"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.res_config_settings_view_form_purchase_accountant
+msgid "Purchase Accrual Accounts:"
+msgstr "Satınalma Tahakkuk Hesapları:"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+msgid "Accrual Lines"
+msgstr "Tahakkuk Satırları"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_pivot_accrual
+msgid "Accrual Analysis"
+msgstr "Tahakkuk Analizi"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Hide cancelled"
+msgstr "İptalleri gizle"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Vendor"
+msgstr "Tedarikçi"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Product"
+msgstr "Ürün"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Order Reference"
+msgstr "Sipariş Referansı"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_search_accrual
+msgid "Order Date"
+msgstr "Sipariş Tarihi"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+msgid "Received"
+msgstr "Alınan"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_pivot_accrual
+msgid "Billed"
+msgstr "Faturalanan"
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.view_purchase_order_line_list_accrual
+msgid "Amount"
+msgstr "Tutar"
+
+#. module: complete_purchase_accountant
+#: model:ir.model.fields,help:complete_purchase_accountant.field_res_config_settings__account_bills_to_receive_id
+msgid "Account holding the accrued value of goods received but not billed yet."
+msgstr "Alınan ancak henüz faturalanmayan malların tahakkuk değerini tutan hesap."
+
+#. module: complete_purchase_accountant
+#: model:ir.model.fields,help:complete_purchase_accountant.field_res_config_settings__account_billed_not_received_id
+msgid "Account holding the accrued value of goods billed but not received yet."
+msgstr "Faturalanan ancak henüz alınmayan malların tahakkuk değerini tutan hesap."
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.res_config_settings_view_form_purchase_accountant
+msgid "Accounts used by the purchase accrual entry for goods received but not billed yet, and billed but not received yet."
+msgstr "Alınan ancak henüz faturalanmayan ve faturalanan ancak henüz alınmayan mallar için satınalma tahakkuk kaydında kullanılan hesaplar."
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.action_purchase_order_line_accrual_bill_to_receive
+msgid "No purchase lines to accrue."
+msgstr "Tahakkuk ettirilecek satınalma satırı yok."
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.action_purchase_order_line_accrual_bill_to_receive
+msgid "Lines whose received quantity is ahead of their billed quantity at the accrual date."
+msgstr "Tahakkuk tarihinde alınan miktarı faturalanan miktarından fazla olan satırlar."
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.action_purchase_order_line_accrual_billed_not_received
+msgid "No prepaid purchase lines."
+msgstr "Peşin ödenmiş satınalma satırı yok."
+
+#. module: complete_purchase_accountant
+#: model_terms:ir.ui.view,arch_db:complete_purchase_accountant.action_purchase_order_line_accrual_billed_not_received
+msgid "Lines billed ahead of receipt at the accrual date (prepaid expenses)."
+msgstr "Tahakkuk tarihinde alımdan önce faturalanan satırlar (peşin ödenmiş giderler)."
+
+#. module: complete_purchase_accountant
+#: model:ir.module.module,description:base.module_complete_purchase_accountant
+msgid ""
+"# complete_purchase_accountant\n"
+"\n"
+"Purchase accrual entry point on Odoo 20 Community: opens Community's accrual wizard\n"
+"from the selected purchase order lines, adds an accrual smart button to purchase\n"
+"orders, Bills To Receive / Billed Not Received accrual lists on purchase order lines,\n"
+"and the purchase accrual accounts in Settings. Original Complete feature (not an\n"
+"Enterprise parity module); the accrual engine is Community's\n"
+"`account.accrued.orders.wizard`.\n"
+"\n"
+"## Features\n"
+"- **Accrual wizard from purchase order lines** (`purchase.order.line.action_open_accrual_wizard`):\n"
+"  supplies the method that Community's *Accrued Expense Entry* server action\n"
+"  (`purchase.action_accrued_expense_entry_purchase_order_line`) calls. It returns an\n"
+"  `ir.actions.act_window` for `account.accrued.orders.wizard` (target new, form view)\n"
+"  with the selected lines as `active_ids`, today as the accrual entry date, and the\n"
+"  accrual type chosen from the lines (`bills to receive`, or `billed not received`\n"
+"  for prepaid expense candidates).\n"
+"- **Purchase order accrual smart button** (`purchase.order.accrual_move_count`,\n"
+"  `purchase.order.action_open_accrual_moves`): shows the active accrual entries linked\n"
+"  to the order's lines and opens them in the accounting accrual list\n"
+"  (`account_reports.AccrualListView`). Visible to account users when there is an\n"
+"  accrual entry; no crash when there is none.\n"
+"- **Bills To Receive / Billed Not Received lists**\n"
+"  (`purchase.order.line` actions `action_purchase_order_line_accrual_bill_to_receive`\n"
+"  and `action_purchase_order_line_accrual_billed_not_received`): list, search and\n"
+"  pivot views using Complete's `account_reports.AccrualListView` list widget, filtered\n"
+"  by the Community `bill_to_receive` / `prepaid_expense` search fields (which only\n"
+"  accept the `in` operator), under **Invoicing > Review > Purchases**.\n"
+"- **Purchase accrual settings**: `account_bills_to_receive_id` and\n"
+"  `account_billed_not_received_id` on `res.config.settings` (related to the Community\n"
+"  company fields, per company), shown in **Invoicing > Settings > Default Accounts**\n"
+"  after **Product Accounts**.\n"
+"- **At-date pivot aggregates**: `_read_group_select` /\n"
+"  `_read_group_postprocess_aggregate` on `purchase.order.line` aggregate the non-stored\n"
+"  `qty_received_at_date`, `qty_invoiced_at_date` and `amount_to_invoice_at_date` from\n"
+"  the computed records in the current `accrual_entry_date` context (sum, avg, min,\n"
+"  max).\n"
+"\n"
+"## Dependencies\n"
+"`purchase`, `account`, `account_reports` (Complete accounting reports provide the\n"
+"accrual list view, widget and action).\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=complete_purchase_accountant\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) instead of `make test`.\n"
+"\n"
+"## Provenance\n"
+"The provenance record is [provenance/complete_purchase_accountant.yaml](../../provenance/complete_purchase_accountant.yaml).\n"
+"See [docs/module-authoring.md](../../docs/module-authoring.md)."
+msgstr ""
+"# complete_purchase_accountant\n"
+"\n"
+"Odoo 20 Community üzerinde satınalma tahakkuk giriş noktası: seçili satınalma siparişi\n"
+"satırlarından Community tahakkuk sihirbazını açar, satınalma siparişlerine tahakkuk akıllı\n"
+"düğmesi ekler, satınalma siparişi satırlarında Alınacak Faturalar / Faturalanan\n"
+"Alınmayanlar tahakkuk listelerini ve Ayarlar'da satınalma tahakkuk hesaplarını sunar.\n"
+"Özgün Complete özelliğidir (Kurumsal eşdeğerlik modülü değildir); tahakkuk motoru\n"
+"Community'nin `account.accrued.orders.wizard` modelidir.\n"
+"\n"
+"## Özellikler\n"
+"- **Satınalma siparişi satırlarından tahakkuk sihirbazı**\n"
+"  (`purchase.order.line.action_open_accrual_wizard`): Community'nin *Tahakkuk Girişi*\n"
+"  sunucu eyleminin (`purchase.action_accrued_expense_entry_purchase_order_line`) çağırdığı\n"
+"  yöntemi sağlar. Seçili satırları `active_ids`, bugünü tahakkuk tarihi ve satırlardan\n"
+"  seçilen tahakkuk türünü (`bills to receive` veya peşin gider adayları için `billed not\n"
+"  received`) içeren bir `account.accrued.orders.wizard` penceresi (hedef yeni, form\n"
+"  görünümü) döndürür.\n"
+"- **Satınalma siparişi tahakkuk akıllı düğmesi** (`purchase.order.accrual_move_count`,\n"
+"  `purchase.order.action_open_accrual_moves`): sipariş satırlarına bağlı etkin tahakkuk\n"
+"  kayıtlarını gösterir ve bunları muhasebe tahakkuk listesinde\n"
+"  (`account_reports.AccrualListView`) açar. Muhasebe kullanıcılarına tahakkuk kaydı\n"
+"  olduğunda görünür; olmadığında hata vermez.\n"
+"- **Alınacak Faturalar / Faturalanan Alınmayanlar listeleri**\n"
+"  (`purchase.order.line` eylemleri `action_purchase_order_line_accrual_bill_to_receive`\n"
+"  ve `action_purchase_order_line_accrual_billed_not_received`): Complete'in\n"
+"  `account_reports.AccrualListView` liste bileşenini kullanan liste, arama ve pivot\n"
+"  görünümleri; CE `bill_to_receive` / `prepaid_expense` alanlarına göre süzülür (arama\n"
+"  alanları yalnızca `in` işlecini kabul eder) ve Faturalama > İnceleme > Satınalmalar\n"
+"  altında yer alır.\n"
+"- **Satınalma tahakkuk ayarları**: `res.config.settings` üzerinde\n"
+"  `account_bills_to_receive_id` ve `account_billed_not_received_id` (CE şirket\n"
+"  alanlarına bağlı, şirket bazında); Faturalama > Ayarlar > Varsayılan Hesaplar\n"
+"  bölümünde **Ürün Hesapları**'ndan sonra gösterilir.\n"
+"- **Tarih bazlı pivot toplamları**: `purchase.order.line` üzerinde\n"
+"  `_read_group_select` / `_read_group_postprocess_aggregate`, saklanmayan\n"
+"  `qty_received_at_date`, `qty_invoiced_at_date` ve `amount_to_invoice_at_date`\n"
+"  alanlarını geçerli `accrual_entry_date` bağlamındaki hesaplanmış kayıtlardan toplar\n"
+"  (sum, avg, min, max).\n"
+"\n"
+"## Bağımlılıklar\n"
+"`purchase`, `account`, `account_reports` (Complete muhasebe raporları tahakkuk liste\n"
+"görünümünü, bileşenini ve eylemini sağlar).\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=complete_purchase_accountant\n"
+"```\n"
+"\n"
+"## Kaynakça\n"
+"Kaynakça kaydı: [provenance/complete_purchase_accountant.yaml](../../provenance/complete_purchase_accountant.yaml).\n"
+"Bkz. [docs/module-authoring.md](../../docs/module-authoring.md)."

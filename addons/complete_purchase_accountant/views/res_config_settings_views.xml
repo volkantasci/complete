@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_purchase_accountant" model="ir.ui.view">
+        <field name="name">res.config.settings.form.complete.purchase.accountant</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='product_accounts']" position="after">
+                <setting id="complete_purchase_accrual_accounts"
+                         string="Purchase Accrual Accounts:"
+                         company_dependent="1"
+                         help="Accounts used by the purchase accrual entry for goods received but not billed yet, and billed but not received yet.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="account_bills_to_receive_id" class="col-lg-5 o_light_label"/>
+                            <field name="account_bills_to_receive_id"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="account_billed_not_received_id" class="col-lg-5 o_light_label"/>
+                            <field name="account_billed_not_received_id"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,9 +1,11 @@
 # complete_purchase_accountant
 
 Purchase accrual entry point on Odoo 20 Community: opens Community's accrual wizard
-from the selected purchase order lines and adds an accrual smart button to purchase
-orders. Original Complete feature (not an Enterprise parity module); the accrual
-engine is Community's `account.accrued.orders.wizard`.
+from the selected purchase order lines, adds an accrual smart button to purchase
+orders, Bills To Receive / Billed Not Received accrual lists on purchase order lines,
+and the purchase accrual accounts in Settings. Original Complete feature (not an
+Enterprise parity module); the accrual engine is Community's
+`account.accrued.orders.wizard`.
 
 ## Features
 - **Accrual wizard from purchase order lines** (`purchase.order.line.action_open_accrual_wizard`):
@@ -18,22 +20,30 @@ engine is Community's `account.accrued.orders.wizard`.
   to the order's lines and opens them in the accounting accrual list
   (`account_reports.AccrualListView`). Visible to account users when there is an
   accrual entry; no crash when there is none.
+- **Bills To Receive / Billed Not Received lists**
+  (`purchase.order.line` actions `action_purchase_order_line_accrual_bill_to_receive`
+  and `action_purchase_order_line_accrual_billed_not_received`): list, search and
+  pivot views using Complete's `account_reports.AccrualListView` list widget, filtered
+  by the Community `bill_to_receive` / `prepaid_expense` search fields (which only
+  accept the `in` operator), under **Invoicing > Review > Purchases**.
+- **Purchase accrual settings**: `account_bills_to_receive_id` and
+  `account_billed_not_received_id` on `res.config.settings` (related to the Community
+  company fields, per company), shown in **Invoicing > Settings > Default Accounts**
+  after **Product Accounts**.
+- **At-date pivot aggregates**: `_read_group_select` /
+  `_read_group_postprocess_aggregate` on `purchase.order.line` aggregate the non-stored
+  `qty_received_at_date`, `qty_invoiced_at_date` and `amount_to_invoice_at_date` from
+  the computed records in the current `accrual_entry_date` context (sum, avg, min,
+  max).
 
 ## Dependencies
 `purchase`, `account`, `account_reports` (Complete accounting reports provide the
-accrual list view and action the smart button opens).
-
-## Scope of this chunk
-Chunk 1 delivers the scaffold, the wizard entry point, the purchase order smart button,
-tests, the Turkish terms and the provenance record. Deferred to later chunks: Bills To
-Receive / Billed Not Received lists and menus built on `AccrualListView`, the purchase
-accrual settings block, and `_read_group_select` at-date pivot support. See
-[docs/modules/accounting/purchase_accountant.md](../../docs/modules/accounting/purchase_accountant.md).
+accrual list view, widget and action).
 
 ## Tests
 
 ```
-make test MODULES=complete_purchase_accountant,purchase,account,account_reports
+make test MODULES=complete_purchase_accountant
 ```
 
 In a guarded session use the podman command in

@@ -3,8 +3,8 @@
 {
     'name': 'Purchase Accountant',
     'summary': (
-        'Purchase accrual entry point: accrual wizard from purchase order lines and '
-        'accrual smart button on purchase orders'
+        'Purchase accrual entry point: accrual wizard from purchase order lines, '
+        'Bills To Receive / Billed Not Received lists and purchase accrual settings'
     ),
     'version': '20.0.1.0.0',
     'category': 'Accounting/Accounting',
@@ -14,6 +14,8 @@
     'depends': ['purchase', 'account', 'account_reports'],
     'data': [
         'views/purchase_order_views.xml',
+        'views/accrual_views.xml',
+        'views/res_config_settings_views.xml',
     ],
     'installable': True,
     'application': False,
