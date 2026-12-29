@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id='menu_budget_root' name='Budgets' parent='account.menu_finance' sequence='62'
+              groups='account.group_account_readonly,account.group_account_invoice'/>
+    <menuitem id='menu_account_budget' name='Analytic Budgets' parent='menu_budget_root'
+              action='action_account_budget' sequence='10'
+              groups='account.group_account_readonly,account.group_account_invoice'/>
+    <menuitem id='menu_account_budget_report' name='Budget Report' parent='menu_budget_root'
+              action='action_account_budget_report' sequence='20'
+              groups='account.group_account_readonly,account.group_account_invoice'/>
+    <menuitem id='menu_account_budget_report_refresh' name='Refresh Budget Report' parent='menu_budget_root'
+              action='action_account_budget_report_refresh' sequence='30'
+              groups='account.group_account_readonly,account.group_account_invoice'/>
+</odoo>

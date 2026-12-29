@@ -1,0 +1,54 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id='purchase_order_form_budget' model='ir.ui.view'>
+        <field name='name'>purchase.order.form.budget</field>
+        <field name='model'>purchase.order</field>
+        <field name='inherit_id' ref='purchase.purchase_order_form'/>
+        <field name='arch' type='xml'>
+            <data>
+                <xpath expr="//div[@name='button_box']" position='inside'>
+                    <button class='oe_stat_button' name='action_open_budget_report' type='object' icon='account_balance_wallet' invisible='not has_budget'>
+                        <field name='budget_commitment' widget='statinfo' string='Budget'/>
+                        <field name='has_budget' invisible='1'/>
+                    </button>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/list/field[@name='analytic_distribution']" position='after'>
+                    <field name='budget_currency_id' column_invisible='1'/>
+                    <field name='budget_commitment' optional='show' readonly='1'/>
+                    <field name='is_above_budget' optional='show' readonly='1'/>
+                </xpath>
+            </data>
+        </field>
+    </record>
+    <record id='purchase_order_view_tree_budget' model='ir.ui.view'>
+        <field name='name'>purchase.order.view.list.budget</field>
+        <field name='model'>purchase.order</field>
+        <field name='inherit_id' ref='purchase.purchase_order_view_tree'/>
+        <field name='arch' type='xml'>
+            <data>
+                <xpath expr="//list" position='attributes'>
+                    <attribute name='decoration-danger'>is_above_budget</attribute>
+                </xpath>
+                <xpath expr="//field[@name='state']" position='before'>
+                    <field name='is_above_budget' column_invisible='1'/>
+                </xpath>
+            </data>
+        </field>
+    </record>
+    <record id='purchase_order_kpis_tree_budget' model='ir.ui.view'>
+        <field name='name'>purchase.order.kpis.list.budget</field>
+        <field name='model'>purchase.order</field>
+        <field name='inherit_id' ref='purchase.purchase_order_kpis_tree'/>
+        <field name='arch' type='xml'>
+            <data>
+                <xpath expr="//list" position='attributes'>
+                    <attribute name='decoration-danger'>is_above_budget</attribute>
+                </xpath>
+                <xpath expr="//field[@name='state']" position='before'>
+                    <field name='is_above_budget' column_invisible='1'/>
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>
