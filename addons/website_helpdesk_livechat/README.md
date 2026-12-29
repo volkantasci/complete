@@ -7,6 +7,10 @@ and `/search_tickets` commands with paginated **Load More** support, adds a
 **Create Ticket** conversation header action and visitor **Open tickets**
 sidebar section, supplies the `create_ticket` chatbot step and seeded **Helpdesk
 Bot**, and extends `im_livechat.report.channel` with `tickets_created`.
+Chatbot script saves validate every conversation path reaching **Create Ticket**
+passes a **Question Email** step first (path-based, branch-aware, sequence
+independent), and the ticket origin-channel read guard runs from create-values
+preparation so context-provided default channels are checked too.
 
 ## License
 

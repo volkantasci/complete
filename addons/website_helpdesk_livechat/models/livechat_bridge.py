@@ -134,11 +134,15 @@ class HelpdeskTicketLivechatBridge(models.Model):
         for ch in channels:
             ch.check_access("read")
 
-    @api.model_create_multi
-    def create(self, vals_list):
-        cids = [int(v["origin_channel_id"]) for v in vals_list if v.get("origin_channel_id")]
+    def _prepare_create_values(self, vals_list):
+        vals_list = super()._prepare_create_values(vals_list)
+        cids = [
+            int(v["origin_channel_id"])
+            for v in vals_list
+            if v.get("origin_channel_id")
+        ]
         self._assert_channel_readable(cids)
-        return super().create(vals_list)
+        return vals_list
 
     def write(self, vals):
         if vals.get("origin_channel_id"):
@@ -429,19 +433,64 @@ class ChatbotScriptHelpdeskBridge(models.Model):
 
     @api.constrains("script_step_ids")
     def _ensure_email_precedes_ticket(self) -> None:
+        self._validate_script_steps()
+
+    def _validate_script_steps(self) -> None:
+        """Raise when any script path reaches Create Ticket before an Email question."""
         for script in self:
-            seen_email = False
-            for step in script.script_step_ids.sorted(key=lambda s: (s.sequence, s.id)):
-                if step.step_type == "question_email":
-                    seen_email = True
-                elif step.step_type == "create_ticket" and not seen_email:
-                    raise ValidationError(
-                        self.env._(
-                            "Add an Email question step earlier in script '%s' "
-                            "before a Create Ticket step.",
-                            script.title,
-                        )
+            if script._can_create_ticket_without_email():
+                raise ValidationError(
+                    self.env._(
+                        "Add an Email question step earlier in script '%s' "
+                        "before a Create Ticket step.",
+                        script.title,
                     )
+                )
+
+    def _can_create_ticket_without_email(self) -> bool:
+        """Return whether a conversation path reaches Create Ticket before an Email question."""
+        self.ensure_one()
+        steps = self.script_step_ids.sorted(key=lambda s: (s.sequence, s.id))
+        if not any(step.step_type == "create_ticket" for step in steps):
+            return False
+        first_step = steps[0]
+        future_triggers = {}
+        for index, step in enumerate(steps):
+            answers = set()
+            for later_step in steps[index + 1 :]:
+                answers.update(later_step.triggering_answer_ids.ids)
+            future_triggers[step.id] = answers
+        memo = {}
+
+        def walk(step, selected_answers, seen_email):
+            selected_id_set = set(selected_answers.ids)
+            relevant = selected_id_set & future_triggers.get(step.id, set())
+            key = (step.id, frozenset(relevant), seen_email)
+            if key in memo:
+                return memo[key]
+            if step.step_type == "create_ticket":
+                result = not seen_email
+            elif step.step_type == "question_selection":
+                result = False
+                next_seen_email = seen_email or False
+                for answer in step.answer_ids.sorted(key=lambda a: (a.sequence, a.id)):
+                    next_selected = selected_answers | answer
+                    next_step = step._fetch_next_step(next_selected)
+                    if next_step and walk(
+                        next_step, next_selected, next_seen_email
+                    ):
+                        result = True
+                        break
+            else:
+                next_seen_email = seen_email or step.step_type == "question_email"
+                next_step = step._fetch_next_step(selected_answers)
+                result = bool(
+                    next_step and walk(next_step, selected_answers, next_seen_email)
+                )
+            memo[key] = result
+            return result
+
+        return walk(first_step, self.env["chatbot.script.answer"], False)
 
     def action_view_tickets(self) -> dict:
         self.ensure_one()

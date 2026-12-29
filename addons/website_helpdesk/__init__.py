@@ -9,8 +9,12 @@ def _configure_teams(env):
     """Enable Website Form on an initial portal team, or provision a default public team."""
     team_model = env["helpdesk.team"].sudo()
     portal_team = team_model.search(
-        [("active", "=", True), ("privacy_visibility", "=", "portal")],
-        order="sequence asc, id asc",
+        [
+            ("active", "=", True),
+            ("privacy_visibility", "=", "portal"),
+            ("company_id", "=", env.company.id),
+        ],
+        order="sequence asc, name asc, id asc",
         limit=1,
     )
     if portal_team:

@@ -11,6 +11,7 @@ export class EmbeddedArticleIndexComponent extends Component {
     props = useProps({
         host: t.object(),
         articleId: t.any().optional(false),
+        articles: t.array(t.object()).optional([]),
         showNested: t.boolean().optional(true),
         readonly: t.boolean().optional(false),
     });

@@ -597,15 +597,58 @@ class KnowledgeArticle(models.Model):
         )
         all_in_trees._calc_section_category()
 
-    @api.depends("parent_id", "parent_id.is_article_visible_by_everyone")
+    @api.depends(
+        "parent_id",
+        "parent_id.is_article_visible_by_everyone",
+        "root_article_id.is_article_visible_by_everyone",
+        "category",
+    )
     def _calc_everyone_visibility(self):
         for article in self:
-            if article.parent_id:
+            if article.category != "workspace":
+                article.is_article_visible_by_everyone = False
+            elif article.parent_id:
                 article.is_article_visible_by_everyone = (
                     article.parent_id.is_article_visible_by_everyone
                 )
             elif article.is_article_visible_by_everyone is None:
                 article.is_article_visible_by_everyone = True
+
+    def _enforce_workspace_only_visibility(self):
+        """Synchronise the visible-by-everyone flag across the affected trees.
+
+        Only Workspace articles may stay visible to everyone; descendants of a
+        Workspace root inherit the root flag, while Shared/Private articles are
+        always forced off.
+        """
+        if not self or self.env.context.get("knowledge_skip_visible_sync"):
+            return
+        roots = self.mapped("root_article_id") | self.filtered(lambda a: not a.parent_id)
+        articles = (
+            self.sudo()
+            .with_context(active_test=False)
+            .search([("root_article_id", "in", roots.ids)])
+            | roots.sudo().with_context(active_test=False)
+        )
+        before = {a.id: bool(a.is_article_visible_by_everyone) for a in articles}
+        ordered = articles.sorted(lambda a: (a.parent_path or "", a.id))
+        values = {}
+        for article in ordered:
+            if article.category != "workspace":
+                value = False
+            elif article.parent_id:
+                value = bool(values.get(article.parent_id.id, False))
+            else:
+                value = bool(before.get(article.id, True))
+            values[article.id] = value
+        for article in ordered:
+            value = values[article.id]
+            if value != before.get(article.id):
+                article.sudo().with_context(
+                    knowledge_skip_visible_sync=True,
+                    knowledge_skip_writer_check=True,
+                    knowledge_bypass_lock=True,
+                ).write({"is_article_visible_by_everyone": value})
 
     def _calc_child_kind_flags(self):
         if not self.ids:
@@ -975,7 +1018,7 @@ class KnowledgeArticle(models.Model):
             if True in vals and False in vals:
                 return [(1, "=", 1)] if operator == "in" else [(0, "=", 1)]
         want = _want_true(operator, value)
-        if self.env.su or self.env.user.has_group("base.group_system"):
+        if self.env.user.has_group("base.group_system"):
             return [(1, "=", 1)] if want else [(0, "=", 1)]
         perm_map = self._query_user_effective_permissions()
         allowed_ids = [aid for aid, perm in perm_map.items() if perm in ("read", "write")]
@@ -987,7 +1030,7 @@ class KnowledgeArticle(models.Model):
             if True in vals and False in vals:
                 return [(1, "=", 1)] if operator == "in" else [(0, "=", 1)]
         want = _want_true(operator, value)
-        if self.env.su or self.env.user.has_group("base.group_system"):
+        if self.env.user.has_group("base.group_system"):
             return [(1, "=", 1)] if want else [(0, "=", 1)]
         perm_map = self._query_user_effective_permissions()
         allowed_ids = [aid for aid, perm in perm_map.items() if perm == "write"]
@@ -996,6 +1039,7 @@ class KnowledgeArticle(models.Model):
     @api.depends_context("uid")
     @api.depends(
         "is_article_visible_by_everyone",
+        "category",
         "article_member_ids.partner_id",
         "article_member_ids.permission",
         "root_article_id.article_member_ids.partner_id",
@@ -1015,7 +1059,11 @@ class KnowledgeArticle(models.Model):
         for article in self:
             if not article.user_has_access:
                 article.is_article_visible = False
-            elif is_internal and article.is_article_visible_by_everyone:
+            elif (
+                is_internal
+                and article.is_article_visible_by_everyone
+                and article.category == "workspace"
+            ):
                 article.is_article_visible = True
             else:
                 root_id = article.root_article_id.id if article.root_article_id else article.id
@@ -1038,6 +1086,8 @@ class KnowledgeArticle(models.Model):
         if is_internal:
             dom = [
                 "|",
+                "&",
+                ("category", "=", "workspace"),
                 ("is_article_visible_by_everyone", "=", True),
                 "|",
                 ("id", "in", member_art_ids),
@@ -1146,6 +1196,16 @@ class KnowledgeArticle(models.Model):
         now = fields.Datetime.now()
 
         vals_list = [self._prepare_article_create_values(dict(v)) for v in vals_list]
+        cover_ids = set()
+        for vals in vals_list:
+            cover_id = vals.get("cover_image_id")
+            if cover_id is None:
+                default_cover = self.default_get(["cover_image_id"]).get("cover_image_id")
+                cover_id = default_cover
+            if cover_id:
+                cover_ids.add(int(cover_id))
+        if cover_ids and not self.env.su:
+            self.env["knowledge.cover"].browse(sorted(cover_ids)).check_access("read")
         for vals in vals_list:
             if vals.get("is_template") and not is_admin:
                 raise AccessError(_("Only system administrators can create built-in templates."))
@@ -1222,6 +1282,8 @@ class KnowledgeArticle(models.Model):
             records.check_access("create")
         else:
             records = super().create(vals_list)
+        if not self.env.context.get("knowledge_skip_visible_sync"):
+            records.sudo()._enforce_workspace_only_visibility()
         return records
 
     def write(self, vals):
@@ -1272,12 +1334,28 @@ class KnowledgeArticle(models.Model):
             write_vals["last_edition_uid"] = self.env.uid
             write_vals["last_edition_date"] = fields.Datetime.now()
 
+        if write_vals.get("cover_image_id") and not self.env.su:
+            self.env["knowledge.cover"].browse(
+                int(write_vals["cover_image_id"])
+            ).check_access("read")
+
         res = super().write(write_vals)
 
         if "sequence" in write_vals and not self.env.context.get("knowledge_skip_resequence"):
             self._resolve_sequence_collisions()
         if "internal_permission" in write_vals or "parent_id" in write_vals:
             self.sudo()._recompute_tree_categories()
+        if (
+            not self.env.context.get("knowledge_skip_visible_sync")
+            and (
+                "internal_permission" in write_vals
+                or "parent_id" in write_vals
+                or "is_desynchronized" in write_vals
+                or "article_member_ids" in write_vals
+                or "is_article_visible_by_everyone" in write_vals
+            )
+        ):
+            self.sudo()._enforce_workspace_only_visibility()
         return res
 
     def _resolve_sequence_collisions(self):

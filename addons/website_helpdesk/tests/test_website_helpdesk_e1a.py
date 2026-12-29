@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 import json
+import re
 
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests.common import HttpCase, tagged
@@ -307,3 +308,187 @@ class TestWebsiteHelpdeskBundle(HttpCase):
 
         team.write({"use_website_helpdesk_livechat": False})
         self.assertNotIn(lc_group, helpdesk_user_group.implied_ids)
+
+    def test_07_install_hook_company_team_and_ticket_form_guards(self):
+        """R32 company-scoped hook ordering and R33 email/visitor-field guards."""
+        Team = self.env["helpdesk.team"]
+        Team.search([("use_website_helpdesk_form", "=", True)]).write(
+            {"use_website_helpdesk_form": False, "is_published": False}
+        )
+        # Disable any pre-existing portal team so the hook selection is observable.
+        Team.search(
+            [
+                ("company_id", "=", self.company_main.id),
+                ("privacy_visibility", "=", "portal"),
+            ]
+        ).write({"active": False})
+        alt_site_team = Team.create(
+            {
+                "name": "AAA Alt Company Desk",
+                "company_id": self.company_alt.id,
+                "privacy_visibility": "portal",
+                "sequence": 1,
+            }
+        )
+        main_b = Team.create(
+            {
+                "name": "Beta Main Desk",
+                "company_id": self.company_main.id,
+                "privacy_visibility": "portal",
+                "sequence": 5,
+            }
+        )
+        main_a = Team.create(
+            {
+                "name": "Alpha Main Desk",
+                "company_id": self.company_main.id,
+                "privacy_visibility": "portal",
+                "sequence": 5,
+            }
+        )
+        from odoo.addons.website_helpdesk import _configure_teams
+
+        _configure_teams(self.env)
+        main_a.invalidate_recordset(["use_website_helpdesk_form", "is_published"])
+        main_b.invalidate_recordset(["use_website_helpdesk_form", "is_published"])
+        alt_site_team.invalidate_recordset(["use_website_helpdesk_form", "is_published"])
+        self.assertTrue(main_a.use_website_helpdesk_form)
+        self.assertTrue(main_a.is_published)
+        self.assertFalse(main_b.use_website_helpdesk_form)
+        self.assertFalse(alt_site_team.use_website_helpdesk_form)
+
+        # R33: invalid email is rejected with a validation error message, no ticket/partner.
+        team = self.env["helpdesk.team"].create(
+            {
+                "name": "Guarded Intake Desk",
+                "privacy_visibility": "portal",
+                "use_website_helpdesk_form": True,
+                "website_id": self.site_main.id,
+                "is_published": True,
+            }
+        )
+        tickets_before = self.env["helpdesk.ticket"].search_count([])
+        partners_before = self.env["res.partner"].search_count([])
+        bad_resp = self.url_open(
+            "/website/form/helpdesk.ticket",
+            data={
+                "team_id": team.id,
+                "partner_name": "Bad Email Visitor",
+                "partner_email": "not-an-email",
+                "name": "Invalid Email Ticket",
+                "description": "Should not be created.",
+            },
+        )
+        self.assertEqual(bad_resp.status_code, 200)
+        bad_payload = json.loads(bad_resp.text)
+        self.assertIn("error", bad_payload)
+        self.assertIn("valid email", bad_payload["error"].lower())
+        self.assertEqual(self.env["helpdesk.ticket"].search_count([]), tickets_before)
+        self.assertEqual(self.env["res.partner"].search_count([]), partners_before)
+
+        # Valid email is strictly normalised (case + surrounding spaces).
+        existing = self.env["res.partner"].create(
+            {
+                "name": "Neutral Contact",
+                "email": "visitor.norm@example.test",
+                "phone": "",
+            }
+        )
+        norm_resp = self.url_open(
+            "/website/form/helpdesk.ticket",
+            data={
+                "team_id": team.id,
+                "partner_name": "Neutral Contact",
+                "partner_email": "  Visitor.Norm@Example.TEST ",
+                "partner_phone": "+15557778888",
+                "partner_company_name": "Injected LLC",
+                "name": "Normalised Visitor Ticket",
+                "description": "Visitor tries to alter the contact.",
+            },
+        )
+        self.assertEqual(norm_resp.status_code, 200)
+        norm_payload = json.loads(norm_resp.text)
+        ticket = self.env["helpdesk.ticket"].browse(norm_payload["id"]).exists()
+        self.assertTrue(ticket)
+        self.assertEqual(ticket.partner_id, existing)
+        existing.invalidate_recordset(["phone", "parent_name", "email"])
+        self.assertEqual(existing.phone, "")
+        self.assertEqual(existing.parent_name or "", "")
+
+        # Existing partner with email is not modified by visitor phone/company-name,
+        # even when the visitor supplies no phone value at all.
+        existing.write({"phone": "+15551112222"})
+        second_resp = self.url_open(
+            "/website/form/helpdesk.ticket",
+            data={
+                "team_id": team.id,
+                "partner_name": "Neutral Contact",
+                "partner_email": "visitor.norm@example.test",
+                "partner_company_name": "Overwrite LLC",
+                "name": "Second Visitor Ticket",
+                "description": "No phone supplied.",
+            },
+        )
+        self.assertEqual(second_resp.status_code, 200)
+        second_ticket = self.env["helpdesk.ticket"].browse(
+            json.loads(second_resp.text)["id"]
+        ).exists()
+        self.assertTrue(second_ticket)
+        existing.invalidate_recordset(["phone", "parent_name"])
+        self.assertEqual(existing.phone, "+15551112222")
+        self.assertEqual(existing.parent_name or "", "")
+
+        # Internal users keep the baseline values (phone inverse still applies).
+        internal_email = "internal.form@example.test"
+        self.env["res.partner"].create(
+            {"name": "Internal Contact", "email": internal_email, "phone": "+15550000000"}
+        )
+        internal_user = self.env["res.users"].create(
+            {
+                "name": "Internal Form User",
+                "login": "internal_form_user_e1a",
+                "password": "internal_form_user_e1a",
+                "email": internal_email,
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.env.ref("base.group_user").id,
+                            self.env.ref("base.group_user_regular").id,
+                        ],
+                    )
+                ],
+            }
+        )
+        internal_user.partner_id.write({"email": internal_email, "phone": "+15550000000"})
+        self.authenticate("internal_form_user_e1a", "internal_form_user_e1a")
+        form_page = self.url_open(team.website_url)
+        self.assertEqual(form_page.status_code, 200)
+        csrf_match = re.search(
+            r'name="csrf_token"[^>]*value="([^"]+)"', form_page.text
+        )
+        self.assertTrue(csrf_match, "Ticket form should expose a CSRF token")
+        internal_resp = self.url_open(
+            "/website/form/helpdesk.ticket",
+            data={
+                "csrf_token": csrf_match.group(1),
+                "team_id": team.id,
+                "partner_name": "Internal Contact",
+                "partner_email": internal_email,
+                "partner_phone": "+15553334444",
+                "partner_company_name": "Internal LLC",
+                "name": "Internal Ticket",
+                "description": "Internal user submits with phone.",
+            },
+        )
+        self.assertEqual(internal_resp.status_code, 200)
+        internal_ticket = self.env["helpdesk.ticket"].browse(
+            json.loads(internal_resp.text)["id"]
+        ).exists()
+        self.assertTrue(internal_ticket)
+        if internal_ticket.partner_id == internal_user.partner_id:
+            internal_user.partner_id.invalidate_recordset(["phone"])
+            self.assertEqual(internal_user.partner_id.phone, "+15553334444")
+        else:
+            self.fail("Internal user's own partner should resolve by matching email")

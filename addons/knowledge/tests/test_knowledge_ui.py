@@ -503,6 +503,253 @@ class TestKnowledgeHttpAndPortal(HttpCase):
             timeout=120,
         )
 
+    def test_readonly_embedded_view_and_first_line_delete_protection(self):
+        """R30: readonly embedded view opens row forms; first body line cannot be deleted."""
+        Article = self.env["knowledge.article"]
+        parent = Article.create(
+            {
+                "name": "Readonly Embedded Playbook",
+                "internal_permission": "write",
+                "body": "<h1>Readonly Embedded Playbook</h1>",
+            }
+        )
+        Article.create(
+            {
+                "name": "Readonly Seed Item",
+                "parent_id": parent.id,
+                "is_article_item": True,
+                "internal_permission": "write",
+            }
+        )
+        item_list_view = self.env.ref("knowledge.knowledge_article_item_view_list")
+        props = {
+            "viewProps": {
+                "resModel": "knowledge.article",
+                "viewType": "list",
+                "viewId": item_list_view.id,
+                "domain": [
+                    ["parent_id", "=", parent.id],
+                    ["is_article_item", "=", True],
+                ],
+                "context": {
+                    "active_id": parent.id,
+                    "default_parent_id": parent.id,
+                    "default_is_article_item": True,
+                },
+            }
+        }
+        embedded = (
+            "<div data-embedded='view' data-embedded-props='"
+            + json.dumps(props)
+            + "'></div>"
+        )
+        parent.write({"body": f"<h1>Readonly Embedded Playbook</h1>{embedded}"})
+
+        # Lock the article: the editor body becomes read-only, exercising the
+        # read-only embedded-view path while the form view still resolves.
+        parent.action_set_lock()
+        parent.invalidate_recordset(["is_locked"])
+        self.assertTrue(parent.is_locked)
+
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 25000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    await waitFor(
+        () => document.querySelector(".o_knowledge_behavior_type_embedded_view .o_list_view"),
+        "readonly embedded list view"
+    );
+    await waitFor(
+        () => document.querySelector(".o_knowledge_behavior_type_embedded_view .o_data_row"),
+        "readonly embedded list row"
+    );
+    const rowCell =
+        document.querySelector('.o_knowledge_behavior_type_embedded_view .o_data_row td[name="display_name"]') ||
+        document.querySelector(".o_knowledge_behavior_type_embedded_view .o_data_row td");
+    rowCell.click();
+    await waitFor(
+        () => document.querySelector(".modal-content .o_form_view"),
+        "readonly embedded row form dialog"
+    );
+    const cancel = document.querySelector(".modal-footer .btn-secondary");
+    if (cancel) cancel.click();
+    await waitFor(() => !document.querySelector(".modal-content"), "row dialog closed");
+    if (document.body.textContent.includes("TypeError") || document.querySelector(".o_error_dialog")) {
+        throw new Error("Readonly embedded view raised an error");
+    }
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/odoo/action-knowledge.knowledge_article_action_form/{parent.id}",
+            code,
+            login="admin",
+            timeout=120,
+        )
+
+    def test_first_line_deletion_protection(self):
+        """R30: Backspace at the very start of the leading H1 keeps the title line."""
+        Article = self.env["knowledge.article"]
+        article = Article.create(
+            {
+                "name": "Protected First Line",
+                "internal_permission": "write",
+                "body": "<h1>Protected First Line</h1><p>Body content here.</p>",
+            }
+        )
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 25000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    const editable = await waitFor(
+        () => document.querySelector(".o_knowledge_editor_editable"),
+        "knowledge editor editable"
+    );
+    const h1 = await waitFor(
+        () => editable.querySelector("h1"),
+        "leading H1 editor line"
+    );
+    editable.focus();
+    // Place the caret at the very beginning of the H1 text.
+    const range = document.createRange();
+    range.setStart(h1.firstChild, 0);
+    range.collapse(true);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    if (!editable.contains(document.activeElement) && document.activeElement !== editable) {
+        throw new Error("Editable did not receive focus: " + (document.activeElement?.className || document.activeElement?.tagName));
+    }
+    // Backspace at the very start of the H1 must not remove the title line.
+    for (let i = 0; i < 3; i++) {
+        document.activeElement.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Backspace", code: "Backspace", bubbles: true, cancelable: true })
+        );
+    }
+    await new Promise((r) => setTimeout(r, 300));
+    const first = editable.querySelector("h1");
+    if (!first || !(first.textContent || "").includes("Protected First Line")) {
+        throw new Error("Leading title line was removed or altered");
+    }
+    // Control: Backspace inside the paragraph still deletes the previous character.
+    const para = editable.querySelector("p");
+    const textNode = para.firstChild;
+    const end = textNode.textContent.length;
+    const ctrlRange = document.createRange();
+    ctrlRange.setStart(textNode, end);
+    ctrlRange.collapse(true);
+    const ctrlSel = window.getSelection();
+    ctrlSel.removeAllRanges();
+    ctrlSel.addRange(ctrlRange);
+    document.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Backspace", code: "Backspace", bubbles: true, cancelable: true })
+    );
+    await new Promise((r) => setTimeout(r, 300));
+    const ctrlText = editable.querySelector("p")?.textContent || "";
+    if (ctrlText.includes("here.")) {
+        throw new Error("Control backspace did not delete paragraph text: " + ctrlText);
+    }
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/odoo/action-knowledge.knowledge_article_action_form/{article.id}",
+            code,
+            login="admin",
+            timeout=120,
+        )
+
+    def test_options_toggle_template_gallery_saves_before_write(self):
+        """R30/A24: options toggle saves the dirty form, writes by resId, reloads, notifies."""
+        Article = self.env["knowledge.article"]
+        article = Article.create(
+            {
+                "name": "Template Toggle Article",
+                "internal_permission": "write",
+                "body": "<h1>Template Toggle Article</h1><p>Draft body.</p>",
+            }
+        )
+        code = """
+(async () => {
+    const waitFor = async (fn, label, ms = 25000) => {
+        const end = Date.now() + ms;
+        while (Date.now() < end) {
+            const res = fn();
+            if (res) return res;
+            await new Promise((r) => setTimeout(r, 120));
+        }
+        throw new Error("Timeout waiting for " + label);
+    };
+    // Dirty the form through the title input (in-line save on blur).
+    const titleInput = await waitFor(
+        () => document.querySelector(".o_knowledge_bc_title_input"),
+        "inline title input"
+    );
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        "value"
+    ).set;
+    nativeSetter.call(titleInput, "Template Toggle Article Renamed");
+    titleInput.dispatchEvent(new Event("input", { bubbles: true }));
+    await waitFor(
+        () => document.querySelector(".o_knowledge_save_btn") || document.querySelector(".o_knowledge_bc_title_input").value.includes("Renamed"),
+        "dirty form state"
+    );
+    // Open the options dropdown and toggle Add to Templates.
+    document.querySelector(".o_knowledge_options_btn").click();
+    const addItem = await waitFor(() => {
+        const items = [...document.querySelectorAll(".o_knowledge_options_menu .o-dropdown-item, .o_knowledge_options_menu .dropdown-item")];
+        return items.find((el) => (el.textContent || "").includes("Add to Templates"));
+    }, "Add to Templates menu item");
+    addItem.click();
+    await waitFor(
+        () => [...document.querySelectorAll(".o_notification")].some((el) => (el.textContent || "").includes("Article added to Shared Templates")),
+        "template added notification"
+    );
+    // After save + reload the form should no longer be dirty and the menu
+    // should now offer removing it from templates.
+    await waitFor(
+        () => document.querySelector(".o_knowledge_bc_title_input").value === "Template Toggle Article Renamed",
+        "saved renamed title reloaded"
+    );
+    await new Promise((r) => setTimeout(r, 400));
+    document.querySelector(".o_knowledge_options_btn").click();
+    const removeItem = await waitFor(() => {
+        const items = [...document.querySelectorAll(".o_knowledge_options_menu .o-dropdown-item, .o_knowledge_options_menu .dropdown-item")];
+        return items.find((el) => (el.textContent || "").includes("Remove from Templates"));
+    }, "Remove from Templates menu item after reload");
+    removeItem.click();
+    await waitFor(
+        () => [...document.querySelectorAll(".o_notification")].some((el) => (el.textContent || "").includes("Article removed from Shared Templates")),
+        "template removed notification"
+    );
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        self.browser_js(
+            f"/odoo/action-knowledge.knowledge_article_action_form/{article.id}",
+            code,
+            login="admin",
+            timeout=120,
+        )
+        article.invalidate_recordset(["name", "is_listed_in_templates_gallery"])
+        self.assertEqual(article.name, "Template Toggle Article Renamed")
+        self.assertFalse(article.is_listed_in_templates_gallery)
+
 @tagged("post_install", "-at_install")
 class TestKnowledgeMobileUi(HttpCase):
     """Issue #6: the mobile Knowledge workspace never overflows horizontally and its drawers

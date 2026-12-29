@@ -7,6 +7,12 @@ navigation menu lifecycle with reserved-URL guard, Help Center landing and
 unified search framework (`/helpdesk/<team>/knowledgebase`), live autocomplete,
 and public ticket partner/attachment resolution.
 
+The post-install team hook selects a portal-visibility team from the current
+company (ordered by sequence, name, id) before provisioning a default team, and
+the public ticket form strictly normalises submitted emails (rejecting invalid
+addresses before any partner/ticket is created) while stripping visitor phone
+and company-name values from non-internal ticket submissions.
+
 ## License
 
 `AGPL-3.0-only`
