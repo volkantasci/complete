@@ -202,13 +202,26 @@ class WhatsAppTemplate(models.Model):
             [("allowed_company_ids", "in", self.env.companies.ids)], limit=1
         )
 
-    @api.depends("name", "wa_account_id.name")
+    @api.depends("name", "active", "status", "wa_account_id.name")
     def _compute_display_name(self):
         for tpl in self:
-            if tpl.wa_account_id:
-                tpl.display_name = f"{tpl.name or ''} [{tpl.wa_account_id.name}]"
-            else:
-                tpl.display_name = tpl.name or ""
+            if not tpl.name:
+                tpl.display_name = ""
+                continue
+            label = tpl.name
+            if tpl.wa_account_id and tpl.wa_account_id.name:
+                label = f"{label} [{tpl.wa_account_id.name}]"
+            if not tpl.active:
+                label = f"{label} {_('(Archived)')}"
+            elif tpl.status != "approved":
+                label = f"{label} {_('(Draft)')}"
+            tpl.display_name = label
+
+    def copy(self, default=None):
+        default = dict(default or {})
+        if not self.name and "name" not in default:
+            default["name"] = _("Unnamed (copy)")
+        return super().copy(default)
 
     @api.depends("name", "status", "wa_template_uid")
     def _calc_template_name(self):

@@ -12,7 +12,7 @@ class WhatsAppBaseTemplate(models.AbstractModel):
     _description = "WhatsApp Base Template"
     _inherit = ["mail.thread"]
 
-    name = fields.Char(required=True, string="Name", tracking=True)
+    name = fields.Char(string="Name", tracking=True)
     active = fields.Boolean(default=True)
     body = fields.Text(string="Template Body", required=True, tracking=True)
     header_type = fields.Selection(

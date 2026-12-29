@@ -10,6 +10,7 @@ import {
     MENU_TABS,
     MessagingMenu,
 } from "@mail/core/public_web/messaging_menu/messaging_menu_model";
+import "@mail/discuss/core/public_web/messaging_menu_model_patch";
 import { MEMBER_CATEGORIES } from "@mail/discuss/core/common/channel_member_list";
 import { DiscussChannel } from "@mail/discuss/core/common/discuss_channel_model";
 import { fields } from "@mail/model/export";
@@ -68,6 +69,20 @@ patch(MessagingMenu.prototype, {
             compute: buildWhatsAppTab,
             eager: true,
         });
+    },
+    /** @override */
+    get allTabChannelTypes() {
+        if (!this.whatsappTab) {
+            return super.allTabChannelTypes;
+        }
+        return [
+            ...super.allTabChannelTypes,
+            {
+                id: "whatsapp",
+                label: _t("WhatsApp"),
+                icon: "oi_whatsapp",
+            },
+        ];
     },
 });
 
