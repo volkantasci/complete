@@ -1,0 +1,544 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* social_push_notifications
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:55+0000\n"
+"PO-Revision-Date: 2026-12-30 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.res_config_settings_view_form_push_notifications
+msgid "<span class=\"text-muted\">seconds</span>"
+msgstr "<span class=\"text-muted\">saniye</span>"
+
+#. module: social_push_notifications
+#: model:ir.model.constraint,message:social_push_notifications.constraint_website_visitor_push_subscription_endpoint_unique
+msgid "A browser push endpoint can only be registered once."
+msgstr "Bir tarayıcı push uç noktası yalnızca bir kez kaydedilebilir."
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/js/push_notification_request.js:0
+msgid "Allow browser notifications to hear about new content right away."
+msgstr ""
+"Yeni içerikten hemen haberdar olmak için tarayıcı bildirimlerine izin "
+"verin."
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/xml/push_notification_request.xml:0
+msgid "Allow notifications"
+msgstr "Bildirimlere izin ver"
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/xml/push_visitor_domain.xml:0
+msgid "Apply"
+msgstr "Uygula"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.res_config_settings_view_form_push_notifications
+msgid "Body"
+msgstr "Gövde"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor_push_subscription__keys
+msgid "Browser Keys"
+msgstr "Tarayıcı Anahtarları"
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/xml/push_visitor_domain.xml:0
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: social_push_notifications
+#: model:ir.module.module,description:base.module_social_push_notifications
+msgid ""
+"Clean-room Web Push notifications using local VAPID keys and the standard "
+"RFC 8291/8292 push protocol. Configures website opt-in prompts, serves the "
+"Service Worker and public subscription endpoints, extends Social Posts with "
+"a push composer and desktop preview, and dispatches batched notifications "
+"through the scheduled publishing cron."
+msgstr ""
+"Yerel VAPID anahtarları ve standart RFC 8291/8292 push protokolüyle "
+"temiz oda Web Push bildirimleri. Web sitesi katılım istemlerini "
+"yapılandırır, Service Worker'ı ve genel abonelik uç noktalarını sunar, "
+"Sosyal Gönderileri push oluşturucu ve masaüstü önizlemesiyle genişletir "
+"ve toplu bildirimleri zamanlanmış yayınlama zamanlayıcısı aracılığıyla "
+"gönderir."
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor_push_subscription__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor_push_subscription__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.res_config_settings_view_form_push_notifications
+msgid "Delay"
+msgstr "Gecikme"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_ir_config_parameter__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_account__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_live_post__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_media__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_utm_campaign__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_utm_mixin__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_website__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor__display_name
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor_push_subscription__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__display_push_notifications_preview
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__display_push_notifications_preview
+msgid "Display Push Notifications Preview"
+msgstr "Push Bildirimleri Önizlemesini Göster"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,help:social_push_notifications.field_social_post__visitor_domain
+#: model:ir.model.fields,help:social_push_notifications.field_social_post_template__visitor_domain
+msgid "Domain of the website visitors that should receive this notification."
+msgstr "Bu bildirimi alması gereken web sitesi ziyaretçilerinin alan adı."
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor_push_subscription__endpoint
+msgid "Endpoint"
+msgstr "Uç Nokta"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor__has_push_notifications
+msgid "Has Push Notifications"
+msgstr "Push Bildirimleri Var"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__has_push_notifications_account
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__has_push_notifications_account
+msgid "Has Push Notifications Account"
+msgstr "Push Bildirimleri Hesabı Var"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_ir_config_parameter__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_res_config_settings__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_account__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_live_post__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_media__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_utm_campaign__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_utm_mixin__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_website__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor__id
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor_push_subscription__id
+msgid "ID"
+msgstr "ID"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.res_config_settings_view_form_push_notifications
+msgid "Icon"
+msgstr "Simge"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_live_post__push_notification_image
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__push_notification_image
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__push_notification_image
+msgid "Icon Image"
+msgstr "Simge Görseli"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.social_post_form_push_notifications
+msgid "Immediately"
+msgstr "Hemen"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_live_post__last_push_subscription_id
+msgid "Last Push Subscription"
+msgstr "Son Push Aboneliği"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor_push_subscription__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor_push_subscription__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.res_config_settings_view_form_push_notifications
+msgid "Let visitors opt in to browser notifications for new content."
+msgstr ""
+"Ziyaretçilerin yeni içerik için tarayıcı bildirimlerine katılmasına "
+"izin verin."
+
+#. module: social_push_notifications
+#: model:ir.model.fields,help:social_push_notifications.field_res_config_settings__enable_push_notifications
+#: model:ir.model.fields,help:social_push_notifications.field_website__enable_push_notifications
+msgid "Let visitors opt in to browser push notifications for this website."
+msgstr ""
+"Ziyaretçilerin bu web sitesi için tarayıcı push bildirimlerine "
+"katılmasına izin verin."
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_media__media_type
+msgid "Media Type"
+msgstr "Medya Türü"
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/models/website.py:0
+msgid "My Website"
+msgstr "Web Sitem"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.utm_campaign_form_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.utm_campaign_kanban_push_notifications
+msgid "New Push"
+msgstr "Yeni Push"
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/models/utm_campaign.py:0
+#: code:addons/social_push_notifications/models/website_visitor.py:0
+msgid "New Push Notification"
+msgstr "Yeni Push Bildirimi"
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/xml/push_notification_request.xml:0
+msgid "Not now"
+msgstr "Şimdi değil"
+
+#. module: social_push_notifications
+#. odoo-javascript
+#. odoo-python
+#: code:addons/social_push_notifications/models/social_live_post.py:0
+#: code:addons/social_push_notifications/models/social_post_template.py:0
+#: code:addons/social_push_notifications/static/src/xml/push_notification_request.xml:0
+msgid "Notification"
+msgstr "Bildirim"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_res_config_settings__notification_request_body
+#: model:ir.model.fields,field_description:social_push_notifications.field_website__notification_request_body
+msgid "Notification Request Body"
+msgstr "Bildirim İsteği Gövdesi"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_res_config_settings__notification_request_delay
+#: model:ir.model.fields,field_description:social_push_notifications.field_website__notification_request_delay
+msgid "Notification Request Delay"
+msgstr "Bildirim İsteği Gecikmesi"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_res_config_settings__notification_request_icon
+#: model:ir.model.fields,field_description:social_push_notifications.field_website__notification_request_icon
+msgid "Notification Request Icon"
+msgstr "Bildirim İsteği Simgesi"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_res_config_settings__notification_request_title
+#: model:ir.model.fields,field_description:social_push_notifications.field_website__notification_request_title
+msgid "Notification Request Title"
+msgstr "Bildirim İsteği Başlığı"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_live_post__push_notification_title
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__push_notification_title
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__push_notification_title
+msgid "Notification Title"
+msgstr "Bildirim Başlığı"
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/xml/push_notification_request.xml:0
+msgid "Notification icon"
+msgstr "Bildirim simgesi"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.utm_campaign_form_push_notifications
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/js/push_notification_request.js:0
+msgid "Notifications could not be enabled."
+msgstr "Bildirimler etkinleştirilemedi."
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/models/social_post_template.py:0
+msgid "Please enter a message for the push notification."
+msgstr "Lütfen push bildirimi için bir mesaj girin."
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/models/social_post_template.py:0
+msgid "Please enter a post message or attach at least one image."
+msgstr "Lütfen bir gönderi mesajı girin veya en az bir görsel ekleyin."
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/xml/push_notification_request.xml:0
+msgid "Please wait…"
+msgstr "Lütfen bekleyin…"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.social_post_form_push_notifications
+msgid "Post On"
+msgstr "Gönderim Tarihi"
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/xml/push_notification_preview.xml:0
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.social_post_form_push_notifications
+msgid "Preview"
+msgstr "Önizle"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.utm_campaign_kanban_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.website_visitor_view_form_push
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.website_visitor_view_kanban_push
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.website_visitor_view_tree_push
+msgid "Push"
+msgstr "Push"
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.social_post_form_push_notifications
+msgid "Push Notification"
+msgstr "Push Bildirimi"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_live_post__push_notification_message
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__push_notification_message
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__push_notification_message
+msgid "Push Notification Message"
+msgstr "Push Bildirim Mesajı"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__push_notifications_scheduled_date
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__push_notifications_scheduled_date
+msgid "Push Notification Post On"
+msgstr "Push Bildirimi Gönderim Tarihi"
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/models/utm_campaign.py:0
+#: model:ir.model.fields,field_description:social_push_notifications.field_marketing_campaign__social_push_notification_ids
+#: model:ir.model.fields,field_description:social_push_notifications.field_res_config_settings__enable_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_utm_campaign__social_push_notification_ids
+#: model:ir.model.fields,field_description:social_push_notifications.field_website__enable_push_notifications
+#: model:ir.model.fields.selection,name:social_push_notifications.selection__social_media__media_type__push_notifications
+#: model:social.media,name:social_push_notifications.social_media_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.res_config_settings_view_form_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.utm_campaign_form_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.website_visitor_view_search_push
+msgid "Push Notifications"
+msgstr "Push Bildirimleri"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_marketing_campaign__social_push_notifications_count
+#: model:ir.model.fields,field_description:social_push_notifications.field_utm_campaign__social_push_notifications_count
+msgid "Push Notifications Count"
+msgstr "Push Bildirimleri Sayısı"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__push_notifications_preview
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__push_notifications_preview
+msgid "Push Notifications Preview"
+msgstr "Push Bildirimleri Önizlemesi"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor__push_subscription_ids
+msgid "Push Subscriptions"
+msgstr "Push Abonelikleri"
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/models/social_live_post.py:0
+msgid "Push notifications are disabled for this website."
+msgstr "Bu web sitesi için push bildirimleri devre dışı."
+
+#. module: social_push_notifications
+#: model:ir.model.fields,help:social_push_notifications.field_res_config_settings__notification_request_delay
+#: model:ir.model.fields,help:social_push_notifications.field_website__notification_request_delay
+msgid "Seconds to wait before showing the browser notification opt-in prompt."
+msgstr ""
+"Tarayıcı bildirim katılım istemi gösterilmeden önce beklenecek saniye."
+
+#. module: social_push_notifications
+#: model:ir.actions.server,name:social_push_notifications.social_send_push_notifications_action_server
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.website_visitor_view_form_push
+msgid "Send Push Notifications"
+msgstr "Push Bildirimlerini Gönder"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_social_account
+msgid "Social Account"
+msgstr "Sosyal Hesap"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_social_live_post
+msgid "Social Live Post"
+msgstr "Sosyal Canlı Gönderi"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_social_media
+msgid "Social Media"
+msgstr "Sosyal Medya"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_social_post
+msgid "Social Post"
+msgstr "Sosyal Gönderi"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_social_post_template
+msgid "Social Post Template"
+msgstr "Sosyal Gönderi Şablonu"
+
+#. module: social_push_notifications
+#: model:ir.module.module,shortdesc:base.module_social_push_notifications
+msgid "Social Push Notifications"
+msgstr "Sosyal Anlık Bildirimler"
+
+#. module: social_push_notifications
+#: model:ir.module.module,summary:base.module_social_push_notifications
+msgid "Standards-based browser Web Push notifications for website visitors"
+msgstr ""
+"Web sitesi ziyaretçileri için standartlara dayalı tarayıcı Web Push "
+"bildirimleri"
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/js/push_notification_request.js:0
+msgid "Stay informed"
+msgstr "Haberdar ol"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_ir_config_parameter
+msgid "System Parameter"
+msgstr "Sistem Parametresi"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_live_post__push_notification_target_url
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__push_notification_target_url
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__push_notification_target_url
+msgid "Target URL"
+msgstr "Hedef URL"
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/controllers/social_push_notifications.py:0
+msgid "The browser push endpoint is invalid."
+msgstr "Tarayıcı push uç noktası geçersiz."
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/controllers/social_push_notifications.py:0
+msgid "The browser subscription keys are incomplete."
+msgstr "Tarayıcı abonelik anahtarları eksik."
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/controllers/social_push_notifications.py:0
+msgid "The browser subscription keys are invalid."
+msgstr "Tarayıcı abonelik anahtarları geçersiz."
+
+#. module: social_push_notifications
+#. odoo-python
+#: code:addons/social_push_notifications/controllers/social_push_notifications.py:0
+msgid ""
+"This push subscription uses an outdated application key. Reload the page and"
+" try again."
+msgstr ""
+"Bu push aboneliği güncelliğini yitirmiş bir uygulama anahtarı "
+"kullanıyor. Sayfayı yeniden yükleyip tekrar deneyin."
+
+#. module: social_push_notifications
+#: model_terms:ir.ui.view,arch_db:social_push_notifications.res_config_settings_view_form_push_notifications
+msgid "Title"
+msgstr "Başlık"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_utm_campaign
+msgid "UTM Campaign"
+msgstr "UTM Kampanyası"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_utm_mixin
+msgid "UTM Mixin"
+msgstr "UTM Mixin"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__push_notifications_visitor_count
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__push_notifications_visitor_count
+msgid "Visitor Count"
+msgstr "Ziyaretçi Sayısı"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post__visitor_domain
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_post_template__visitor_domain
+msgid "Visitor Domain"
+msgstr "Ziyaretçi Alan Adı"
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/xml/push_visitor_domain.xml:0
+msgid "Visitor filter"
+msgstr "Ziyaretçi filtresi"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_website
+#: model:ir.model.fields,field_description:social_push_notifications.field_social_account__website_id
+msgid "Website"
+msgstr "Web Sitesi"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_website_visitor
+#: model:ir.model.fields,field_description:social_push_notifications.field_website_visitor_push_subscription__website_visitor_id
+msgid "Website Visitor"
+msgstr "Web Sitesi Ziyaretçisi"
+
+#. module: social_push_notifications
+#: model:ir.model,name:social_push_notifications.model_website_visitor_push_subscription
+msgid "Website Visitor Push Subscription"
+msgstr "Web Sitesi Ziyaretçisi Push Aboneliği"
+
+#. module: social_push_notifications
+#: model:ir.model.fields,help:social_push_notifications.field_social_account__website_id
+msgid "Website whose visitors receive push notifications from this account."
+msgstr "Bu hesaptan push bildirimleri alan ziyaretçilere sahip web sitesi."
+
+#. module: social_push_notifications
+#. odoo-javascript
+#: code:addons/social_push_notifications/static/src/xml/push_visitor_domain.xml:0
+msgid "record(s)"
+msgstr "kayıt(lar)"
