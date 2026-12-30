@@ -46,8 +46,8 @@ msgstr ""
 "# Yardım Masası Satış Sonrası\n"
 "\n"
 "`helpdesk` modülünü `sale_management` ile eşleştiren otomatik kurulan köprü.\n"
-"Yardım Masası taleplerini müşteri satış siparişlerine bağlar, müşteri ve ana şirket\n"
-"satış uyarılarını gösterir, Talep Analizi ve SLA Durum Analizi SQL raporlarını\n"
+"Yardım Masası biletlerini müşteri satış siparişlerine bağlar, müşteri ve ana şirket\n"
+"satış uyarılarını gösterir, Bilet Analizi ve SLA Durum Analizi SQL raporlarını\n"
 "satış siparişi referansıyla genişletir, Saat Faturalaması özellik grubunu sağlar ve\n"
 "diğer Yardım Masası köprülerinin genişlettiği bağımsız **Satış Sonrası** ekip ayarları\n"
 "bölümünü ekler.\n"
@@ -59,7 +59,7 @@ msgstr ""
 "## Ekran Görüntüleri\n"
 "\n"
 "- [yardım masası ekip satış sonrası ayarları](../../docs/assets/helpdesk_bridges/02-helpdesk-team-after-sales-settings.png)\n"
-"- [yardım masası talep satış uyarısı](../../docs/assets/helpdesk_bridges/04-helpdesk-ticket-sale-warning.png)\n"
+"- [yardım masası bilet satış uyarısı](../../docs/assets/helpdesk_bridges/04-helpdesk-ticket-sale-warning.png)\n"
 "- [yardım masası ekip satış sonrası.mobile](../../docs/assets/helpdesk_bridges/21-helpdesk-team-after-sales.mobile.png)\n"
 "\n"
 "## Köken\n"
@@ -75,7 +75,7 @@ msgstr "Satış Sonrası"
 #. module: helpdesk_sale
 #: model:ir.model,website_form_label:helpdesk_sale.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Talep Oluştur"
+msgstr "Bilet Oluştur"
 
 #. module: helpdesk_sale
 #: model:ir.model.fields,field_description:helpdesk_sale.field_helpdesk_sla_report_analysis__display_name
@@ -98,7 +98,7 @@ msgstr "Yardım Masası Ekibi"
 #. module: helpdesk_sale
 #: model:ir.model,name:helpdesk_sale.model_helpdesk_ticket
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Talebi"
+msgstr "Yardım Masası Bileti"
 
 #. module: helpdesk_sale
 #: model:ir.model.fields,field_description:helpdesk_sale.field_helpdesk_ticket__sale_warning_text
@@ -116,7 +116,7 @@ msgstr "ID"
 #. module: helpdesk_sale
 #: model:ir.module.module,summary:base.module_helpdesk_sale
 msgid "Link helpdesk tickets to sales orders with warnings and after-sales settings"
-msgstr "Yardım masası taleplerini uyarılar ve satış sonrası ayarlarıyla satış siparişlerine bağlayın"
+msgstr "Yardım masası biletlerini uyarılar ve satış sonrası ayarlarıyla satış siparişlerine bağlayın"
 
 #. module: helpdesk_sale
 #: model:ir.model,name:helpdesk_sale.model_helpdesk_sla_report_analysis
@@ -139,7 +139,7 @@ msgstr "Satış Siparişi Durumu"
 #. module: helpdesk_sale
 #: model:ir.model,name:helpdesk_sale.model_helpdesk_ticket_report_analysis
 msgid "Ticket Analysis"
-msgstr "Talep Analizi"
+msgstr "Bilet Analizi"
 
 #. module: helpdesk_sale
 #: model:res.groups,name:helpdesk_sale.group_use_helpdesk_sale_timesheet

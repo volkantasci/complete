@@ -38,12 +38,12 @@ msgstr ""
 "# Yardım Masası Saha Servisi\n"
 "\n"
 "`helpdesk` ile `planning_field_service` modüllerini eşleştiren otomatik kurulan köprü.\n"
-"Taleplere **Müdahale Planla** ve **Vardiyalar / Tamamlanan** işlemleri, müdahalelere\n"
-"bir **Talep** akıllı düğmesi, tamamlama sohbeti geri bildirimi, bağlı müdahalelerden\n"
-"talep planlanan tarih hesaplaması ve talepler ile müdahale raporları arasında portal\n"
+"Biletlere **Müdahale Planla** ve **Vardiyalar / Tamamlanan** işlemleri, müdahalelere\n"
+"bir **Bilet** akıllı düğmesi, tamamlama sohbeti geri bildirimi, bağlı müdahalelerden\n"
+"bilet planlanan tarih hesaplaması ve biletler ile müdahale raporları arasında portal\n"
 "çapraz bağlantıları ekler. Planlama dilimi arama görünümü, saha servisi dilim arama\n"
-"görünümünü devralır ve dilim adından sonra gizli bir **Talep** alanı\n"
-"(`helpdesk_ticket_id`) ekler; böylece talep bağlamındaki dilim aramaları ikinci bir\n"
+"görünümünü devralır ve dilim adından sonra gizli bir **Bilet** alanı\n"
+"(`helpdesk_ticket_id`) ekler; böylece bilet bağlamındaki dilim aramaları ikinci bir\n"
 "görünür arama girdisi olmadan çalışmaya devam eder.\n"
 "\n"
 "## Lisans\n"
@@ -54,7 +54,7 @@ msgstr ""
 #. module: helpdesk_planning_field_service
 #: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.portal_field_service_detail_helpdesk
 msgid "<i class=\"oi me-1\" data-icon=\"support\"/>Ticket"
-msgstr "<i class=\"oi me-1\" data-icon=\"support\"/>Talep"
+msgstr "<i class=\"oi me-1\" data-icon=\"support\"/>Bilet"
 
 #. module: helpdesk_planning_field_service
 #: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.helpdesk_ticket_view_form_helpdesk_planning_field_service
@@ -64,7 +64,7 @@ msgstr "<span class=\"o_stat_text\">Vardiyalar / Tamamlanan</span>"
 #. module: helpdesk_planning_field_service
 #: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.field_service_slot_form_view_helpdesk
 msgid "<span class=\"o_stat_text\">Ticket</span>"
-msgstr "<span class=\"o_stat_text\">Talep</span>"
+msgstr "<span class=\"o_stat_text\">Bilet</span>"
 
 #. module: helpdesk_planning_field_service
 #. odoo-python
@@ -81,7 +81,7 @@ msgstr "Tamamlandı"
 #. module: helpdesk_planning_field_service
 #: model:ir.model,website_form_label:helpdesk_planning_field_service.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Talep Oluştur"
+msgstr "Bilet Oluştur"
 
 #. module: helpdesk_planning_field_service
 #: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_team__display_name
@@ -117,7 +117,7 @@ msgstr "Yardım Masası Ekibi"
 #: model:ir.model,name:helpdesk_planning_field_service.model_helpdesk_ticket
 #: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_planning_slot__helpdesk_ticket_id
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Talebi"
+msgstr "Yardım Masası Bileti"
 
 #. module: helpdesk_planning_field_service
 #: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_team__id
@@ -166,12 +166,12 @@ msgstr "Planlama Vardiyası"
 #. module: helpdesk_planning_field_service
 #: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.helpdesk_team_view_form_helpdesk_planning_field_service
 msgid "Schedule onsite interventions and track their completion from team tickets"
-msgstr "Ekip taleplerinden yerinde müdahaleler planlayın ve tamamlanmalarını takip edin"
+msgstr "Ekip biletlerinden yerinde müdahaleler planlayın ve tamamlanmalarını takip edin"
 
 #. module: helpdesk_planning_field_service
 #: model:ir.module.module,summary:base.module_helpdesk_planning_field_service
 msgid "Schedule onsite interventions from Helpdesk tickets and link reports back"
-msgstr "Yardım Masası taleplerinden yerinde müdahaleler planlayın ve raporları geri bağlayın"
+msgstr "Yardım Masası biletlerinden yerinde müdahaleler planlayın ve raporları geri bağlayın"
 
 #. module: helpdesk_planning_field_service
 #: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_ticket__scheduled_datetime
@@ -186,4 +186,4 @@ msgstr "Vardiyalar"
 #. module: helpdesk_planning_field_service
 #: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.complete_planning_slot_search_helpdesk
 msgid "Ticket"
-msgstr "Talep"
+msgstr "Bilet"

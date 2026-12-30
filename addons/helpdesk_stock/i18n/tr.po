@@ -49,9 +49,9 @@ msgid ""
 msgstr ""
 "# Yardım Masası Stok\n"
 "\n"
-"`helpdesk` modülünü `stock` ve satış sonrası iadelerle eşleştiren köprü. Taleplere\n"
+"`helpdesk` modülünü `stock` ve satış sonrası iadelerle eşleştiren köprü. Biletlere\n"
 "**İade** sihirbazı ve **Değişim** işlemi ekler, iade ve değişim toplamalarını akıllı\n"
-"düğmelerle talebe geri bağlar, sohbet bildirimleri ve özel ekipler için gizlilik\n"
+"düğmelerle bilete geri bağlar, sohbet bildirimleri ve özel ekipler için gizlilik\n"
 "korumaları sağlar.\n"
 "\n"
 "## Bağımlılıklar\n"
@@ -117,7 +117,7 @@ msgstr ""
 "                <p>\n"
 "                    Bir değişim teslimatı\n"
 "                    <t t-if=\"replacement\" t-out=\"replacement._get_helpdesk_html_link()\"></t>\n"
-"                    bu talep için oluşturuldu.\n"
+"                    bu bilet için oluşturuldu.\n"
 "                </p>\n"
 "            </div>\n"
 "        "
@@ -125,17 +125,17 @@ msgstr ""
 #. module: helpdesk_stock
 #: model:ir.model,website_form_label:helpdesk_stock.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Talep Oluştur"
+msgstr "Bilet Oluştur"
 
 #. module: helpdesk_stock
 #: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_team_view_form_stock
 msgid "Create and track product return transfers from tickets handled by this team"
-msgstr "Bu ekibin yönettiği taleplerden ürün iade transferleri oluşturun ve takip edin"
+msgstr "Bu ekibin yönettiği biletlerden ürün iade transferleri oluşturun ve takip edin"
 
 #. module: helpdesk_stock
 #: model:ir.module.module,summary:base.module_helpdesk_stock
 msgid "Create product returns and replacement deliveries from helpdesk tickets"
-msgstr "Yardım masası taleplerinden ürün iadeleri ve değişim teslimatları oluşturun"
+msgstr "Yardım masası biletlerinden ürün iadeleri ve değişim teslimatları oluşturun"
 
 #. module: helpdesk_stock
 #: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__create_uid
@@ -189,7 +189,7 @@ msgstr "Yardım Masası Stok"
 #: model:ir.model.fields,field_description:helpdesk_stock.field_stock_picking__ticket_id
 #: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__ticket_id
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Talebi"
+msgstr "Yardım Masası Bileti"
 
 #. module: helpdesk_stock
 #: model:mail.template,name:helpdesk_stock.replacement_creation_picking
@@ -199,7 +199,7 @@ msgstr "Yardım Masası: Değişim Teslimatı Oluşturuldu"
 #. module: helpdesk_stock
 #: model:mail.template,name:helpdesk_stock.replacement_creation_ticket
 msgid "Helpdesk: Replacement Delivery for Ticket"
-msgstr "Yardım Masası: Talep İçin Değişim Teslimatı"
+msgstr "Yardım Masası: Bilet İçin Değişim Teslimatı"
 
 #. module: helpdesk_stock
 #: model:ir.model.fields,field_description:helpdesk_stock.field_helpdesk_ticket__id
@@ -282,7 +282,7 @@ msgstr "İadeler"
 #. odoo-python
 #: code:addons/helpdesk_stock/wizard/stock_return_picking_helpdesk.py:0
 msgid "Returns can only be processed for one helpdesk ticket at a time."
-msgstr "İadeler aynı anda yalnızca bir yardım masası talebi için işlenebilir."
+msgstr "İadeler aynı anda yalnızca bir yardım masası bileti için işlenebilir."
 
 #. module: helpdesk_stock
 #: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__sale_order_id
@@ -292,7 +292,7 @@ msgstr "Satış Siparişi"
 #. module: helpdesk_stock
 #: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_team_view_form_stock
 msgid "Send replacement deliveries for tickets handled by this team"
-msgstr "Bu ekibin yönettiği talepler için değişim teslimatları gönderin"
+msgstr "Bu ekibin yönettiği biletler için değişim teslimatları gönderin"
 
 #. module: helpdesk_stock
 #: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__suitable_picking_ids
@@ -307,12 +307,12 @@ msgstr "Uygun Satış Siparişleri"
 #. module: helpdesk_stock
 #: model_terms:ir.ui.view,arch_db:helpdesk_stock.view_picking_form_helpdesk
 msgid "Ticket"
-msgstr "Talep"
+msgstr "Bilet"
 
 #. module: helpdesk_stock
 #: model:ir.model.fields,field_description:helpdesk_stock.field_stock_picking__ticket_visibility
 msgid "Ticket Visibility"
-msgstr "Talep Görünürlüğü"
+msgstr "Bilet Görünürlüğü"
 
 #. module: helpdesk_stock
 #: model:ir.model,name:helpdesk_stock.model_stock_picking

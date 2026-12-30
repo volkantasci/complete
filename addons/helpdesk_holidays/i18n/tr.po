@@ -34,7 +34,7 @@ msgstr ""
 "# Yardım Masası İzin\n"
 "\n"
 "`helpdesk` ile `hr_holidays_gantt` modüllerini eşleştiren otomatik kurulan köprü.\n"
-"Çalışan izin aralıklarını (bekleyen onaylanmamış istekler dahil) otomatik talep\n"
+"Çalışan izin aralıklarını (bekleyen onaylanmamış istekler dahil) otomatik bilet\n"
 "atamasında kullanılan çalışma aralıklarından çıkarır ve Otomatik Atama ekip üyesi\n"
 "seçicisinin altına kısa bir not ekler.\n"
 "\n"
@@ -50,7 +50,7 @@ msgid ""
 "                    <span>Team members on approved or pending time off are left out when tickets are assigned automatically.</span>"
 msgstr ""
 "<i class=\"oi\" data-icon=\"lightbulb\" title=\"İpucu\"/>\n"
-"                    <span>Onaylanmış veya bekleyen izinde olan ekip üyeleri, talepler otomatik olarak atanırken dışarıda bırakılır.</span>"
+"                    <span>Onaylanmış veya bekleyen izinde olan ekip üyeleri, biletler otomatik olarak atanırken dışarıda bırakılır.</span>"
 
 #. module: helpdesk_holidays
 #: model:ir.model.fields,field_description:helpdesk_holidays.field_res_users__display_name
@@ -70,7 +70,7 @@ msgstr "ID"
 #. module: helpdesk_holidays
 #: model:ir.module.module,summary:base.module_helpdesk_holidays
 msgid "Skip agents on time off when tickets are assigned automatically"
-msgstr "Talepler otomatik atanırken izindeki temsilcileri atla"
+msgstr "Biletler otomatik atanırken izindeki temsilcileri atla"
 
 #. module: helpdesk_holidays
 #: model:ir.model,name:helpdesk_holidays.model_res_users

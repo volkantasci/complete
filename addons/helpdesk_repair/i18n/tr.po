@@ -41,8 +41,8 @@ msgid ""
 msgstr ""
 "# Yardım Masası Onarım\n"
 "\n"
-"`helpdesk` ile `repair` modüllerini eşleştiren köprü. Taleplere **Onarım Oluştur**\n"
-"ve onarım siparişi akıllı düğmeleri, onarım siparişlerine talep kaynak bağlantıları\n"
+"`helpdesk` ile `repair` modüllerini eşleştiren köprü. Biletlere **Onarım Oluştur**\n"
+"ve onarım siparişi akıllı düğmeleri, onarım siparişlerine bilet kaynak bağlantıları\n"
 "ve durum bildirimleri, varsayılan onarım kullanıcısı için bir teklif koruması ekler.\n"
 "\n"
 "## Bağımlılıklar\n"
@@ -61,17 +61,17 @@ msgstr ""
 #. module: helpdesk_repair
 #: model:ir.model,website_form_label:helpdesk_repair.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Talep Oluştur"
+msgstr "Bilet Oluştur"
 
 #. module: helpdesk_repair
 #: model:ir.module.module,summary:base.module_helpdesk_repair
 msgid "Create and track repair orders directly from helpdesk tickets"
-msgstr "Onarım siparişlerini doğrudan yardım masası taleplerinden oluşturun ve takip edin"
+msgstr "Onarım siparişlerini doğrudan yardım masası biletlerinden oluşturun ve takip edin"
 
 #. module: helpdesk_repair
 #: model_terms:ir.ui.view,arch_db:helpdesk_repair.helpdesk_team_view_form_repair
 msgid "Create and track repair orders from tickets handled by this team"
-msgstr "Bu ekibin yönettiği taleplerden onarım siparişleri oluşturun ve takip edin"
+msgstr "Bu ekibin yönettiği biletlerden onarım siparişleri oluşturun ve takip edin"
 
 #. module: helpdesk_repair
 #: model:ir.model.fields,field_description:helpdesk_repair.field_repair_order__description
@@ -93,7 +93,7 @@ msgstr "Yardım Masası Onarım"
 #: model:ir.model,name:helpdesk_repair.model_helpdesk_ticket
 #: model:ir.model.fields,field_description:helpdesk_repair.field_repair_order__ticket_id
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Talebi"
+msgstr "Yardım Masası Bileti"
 
 #. module: helpdesk_repair
 #: model:ir.model.fields,field_description:helpdesk_repair.field_helpdesk_ticket__id
@@ -105,7 +105,7 @@ msgstr "ID"
 #. odoo-python
 #: code:addons/helpdesk_repair/models/repair_order.py:0
 msgid "Related helpdesk ticket:"
-msgstr "İlgili yardım masası talebi:"
+msgstr "İlgili yardım masası bileti:"
 
 #. module: helpdesk_repair
 #. odoo-python
