@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: spreadsheet_edition_account
+#: model:ir.module.module,description:base.module_spreadsheet_edition_account
+msgid ""
+"# Spreadsheet Edition Accounting (`spreadsheet_edition_account`)\n"
+"\n"
+"Clean-room AGPL-3 bridge injecting active company fiscal-year bounds into\n"
+"`spreadsheet_edition` metadata and editor model config so accounting fiscal-year\n"
+"global date filters evaluate cleanly inside the interactive Spreadsheet Editor.\n"
+msgstr ""
+"# Hesap Tablosu Sürümü Muhasebe (`spreadsheet_edition_account`)\n"
+"\n"
+"Aktif firma mali yıl sınırlarını `spreadsheet_edition` meta verisine ve düzenleyici model yapılandırmasına\n"
+"ekleyen temiz oda AGPL-3 köprüsü; böylece muhasebe mali yılı global tarih filtreleri\n"
+"etkileşimli Hesap Tablosu Düzenleyicisi içinde sorunsuz değerlendirilir.\n"
+
+#. module: spreadsheet_edition_account
+#: model:ir.model.fields,field_description:spreadsheet_edition_account.field_spreadsheet_mixin__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: spreadsheet_edition_account
+#: model:ir.module.module,summary:base.module_spreadsheet_edition_account
+msgid "Fiscal-year metadata bridge for accounting date filters in Spreadsheet Editor"
+msgstr ""
+"Hesap Tablosu Düzenleyicisinde muhasebe tarih filtreleri için mali yıl meta verisi köprüsü"
+
+#. module: spreadsheet_edition_account
+#: model:ir.model.fields,field_description:spreadsheet_edition_account.field_spreadsheet_mixin__id
+msgid "ID"
+msgstr "ID"
+
+#. module: spreadsheet_edition_account
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_edition_account
+msgid "Spreadsheet Edition Accounting"
+msgstr "Hesap Tablosu Sürümü Muhasebe"
+
+#. module: spreadsheet_edition_account
+#: model:ir.model,name:spreadsheet_edition_account.model_spreadsheet_mixin
+msgid "Spreadsheet mixin"
+msgstr "Hesap Tablosu karışımı"
+

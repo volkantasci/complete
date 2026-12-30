@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.module.module,description:base.module_spreadsheet_dashboard_documents
+msgid ""
+"# Spreadsheet Documents (`spreadsheet_dashboard_documents`)\n"
+"\n"
+"Auto-installed bridge linking **Documents Spreadsheet** (`documents_spreadsheet`) and **Spreadsheet Dashboard Edition** (`spreadsheet_dashboard_edition`).\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Exposes **File -> Add to Dashboard** inside active, non-frozen collaborative Documents spreadsheets for internal users authorized to create `spreadsheet.dashboard` records.\n"
+"- Launches the **Name your dashboard and select its section** wizard (`spreadsheet.document.to.dashboard`) with a trash warning notice, prefilled dashboard name, target dashboard section picker, and access group assignment; creating the dashboard transfers existing cell discussion threads from the Document to the new Dashboard, strips embedded comments, archives the source spreadsheet to Trash, and navigates directly to the created Dashboard.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Add to Dashboard wizard modal](../../docs/assets/spreadsheet_dashboard_documents/15-add-to-dashboard-wizard.png)\n"
+"\n"
+"![Dashboards view focused on the newly promoted dashboard](../../docs/assets/spreadsheet_dashboard_documents/16-dashboard-created-view.png)\n"
+"\n"
+"![Dark mode Add to Dashboard wizard modal](../../docs/assets/spreadsheet_dashboard_documents/19-add-to-dashboard-wizard.dark.png)\n"
+msgstr ""
+"# Hesap Tablosu Belgeleri (`spreadsheet_dashboard_documents`)\n"
+"\n"
+"**Belgeler Hesap Tablosu** (`documents_spreadsheet`) ile **Hesap Tablosu Panosu Sürümü** (`spreadsheet_dashboard_edition`) arasında otomatik kurulan köprü.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- `spreadsheet.dashboard` kayıtlarını oluşturma yetkisine sahip dahili kullanıcılar için etkin, dondurulmamış işbirlikli Belgeler hesap tablolarında **Dosya -> Panoya Ekle** seçeneğini sunar.\n"
+"- **Panonuzu adlandırın ve bölümünü seçin** sihirbazını (`spreadsheet.document.to.dashboard`) çöp kutusu uyarı bildirimi, önceden doldurulmuş pano adı, hedef pano bölümü seçici ve erişim grubu atamasıyla başlatır; pano oluşturulduğunda mevcut hücre tartışma konularını Belgeden yeni Panoya aktarır, gömülü yorumları temizler, kaynak hesap tablosunu Çöp Kutusu'na arşivler ve doğrudan oluşturulan Panoya gider.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Panoya Ekle sihirbazı penceresi](../../docs/assets/spreadsheet_dashboard_documents/15-add-to-dashboard-wizard.png)\n"
+"\n"
+"![Yeni yükseltilen panoya odaklanan Panolar görünümü](../../docs/assets/spreadsheet_dashboard_documents/16-dashboard-created-view.png)\n"
+"\n"
+"![Koyu mod Panoya Ekle sihirbazı penceresi](../../docs/assets/spreadsheet_dashboard_documents/19-add-to-dashboard-wizard.dark.png)\n"
+
+#. module: spreadsheet_dashboard_documents
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_documents.spreadsheet_document_to_dashboard_view_form
+msgid ""
+"<i class=\"oi mt-1 flex-shrink-0\" data-icon=\"warning\"/>\n"
+"                    <span>\n"
+"                        Publishing moves the original spreadsheet into Trash while keeping a copy\n"
+"                        inside Dashboards. Any later adjustments can be opened through Dashboard\n"
+"                        configuration.\n"
+"                    </span>"
+msgstr ""
+"<i class=\"oi mt-1 flex-shrink-0\" data-icon=\"warning\"/>\n"
+"                    <span>\n"
+"                        Yayımlamak, özgün hesap tablosunu Çöp Kutusu'na taşırken bir kopyasını\n"
+"                        Panolar içinde tutar. Daha sonraki düzenlemeler Pano\n"
+"                        yapılandırmasından açılabilir.\n"
+"                    </span>"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__group_ids
+msgid "Access Groups"
+msgstr "Erişim Grupları"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model,name:spreadsheet_dashboard_documents.model_spreadsheet_document_to_dashboard
+msgid "Add Spreadsheet Document to Dashboard"
+msgstr "Hesap Tablosu Belgesini Panoya Ekle"
+
+#. module: spreadsheet_dashboard_documents
+#: code:addons/spreadsheet_dashboard_documents/static/src/add_to_dashboard.js:0
+#. odoo-javascript
+msgid "Add to Dashboard"
+msgstr "Panoya Ekle"
+
+#. module: spreadsheet_dashboard_documents
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_documents.spreadsheet_document_to_dashboard_view_form
+msgid "Create"
+msgstr "Oluştur"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: spreadsheet_dashboard_documents
+#: code:addons/spreadsheet_dashboard_documents/static/src/add_to_dashboard.js:0
+#: code:addons/spreadsheet_dashboard_documents/wizard/spreadsheet_document_to_dashboard.py:0
+#. odoo-javascript
+#. odoo-python
+msgid "Dashboard"
+msgstr "Pano"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__name
+msgid "Dashboard Name"
+msgstr "Pano Adı"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__dashboard_group_id
+msgid "Dashboard Section"
+msgstr "Pano Bölümü"
+
+#. module: spreadsheet_dashboard_documents
+#: code:addons/spreadsheet_dashboard_documents/wizard/spreadsheet_document_to_dashboard.py:0
+#. odoo-python
+msgid "Dashboards"
+msgstr "Panolar"
+
+#. module: spreadsheet_dashboard_documents
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_documents.spreadsheet_document_to_dashboard_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_documents_document__display_name
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model,name:spreadsheet_dashboard_documents.model_documents_document
+msgid "Document"
+msgstr "Belge"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_documents_document__id
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: spreadsheet_dashboard_documents
+#: code:addons/spreadsheet_dashboard_documents/static/src/add_to_dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_documents.spreadsheet_document_to_dashboard_view_form
+#. odoo-javascript
+msgid "Name your dashboard and select its section"
+msgstr "Panonuzu adlandırın ve bölümünü seçin"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.module.module,summary:base.module_spreadsheet_dashboard_documents
+msgid "Promote Documents spreadsheets into managed Dashboards with thread transfer"
+msgstr "Belgeler hesap tablolarını konu aktarımıyla yönetilen Panolara yükseltin"
+
+#. module: spreadsheet_dashboard_documents
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_documents.spreadsheet_document_to_dashboard_view_form
+msgid "Select a section..."
+msgstr "Bölüm seçin..."
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__document_id
+msgid "Source Spreadsheet"
+msgstr "Kaynak Hesap Tablosu"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_documents.field_spreadsheet_document_to_dashboard__spreadsheet_data
+msgid "Spreadsheet Data"
+msgstr "Hesap Tablosu Verisi"
+
+#. module: spreadsheet_dashboard_documents
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_dashboard_documents
+msgid "Spreadsheet Documents"
+msgstr "Hesap Tablosu Belgeleri"
+

@@ -1,0 +1,160 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.module.module,description:base.module_spreadsheet_dashboard_edition
+msgid ""
+"# Spreadsheet Dashboard Edition (`spreadsheet_dashboard_edition`)\n"
+"\n"
+"Clean-room AGPL-3 extension connecting `spreadsheet_dashboard` with\n"
+"`spreadsheet_edition` for live collaborative editing of Dashboards, inline\n"
+"**Published** toggle, Configuration **New** / **Edit in Spreadsheet** actions,\n"
+"Developer Mode sidebar pencil triggers, and the **Dashboards** target tab in\n"
+"**Insert in Spreadsheet**.\n"
+msgstr ""
+"# Hesap Tablosu Panosu Sürümü (`spreadsheet_dashboard_edition`)\n"
+"\n"
+"`spreadsheet_dashboard` ile `spreadsheet_edition` arasında bağlantı kuran temiz oda AGPL-3\n"
+"uzantısı; Panoların canlı işbirlikli düzenlenmesini, satır içi\n"
+"**Yayımlandı** anahtarını, Yapılandırma **Yeni** / **Hesap Tablosunda Düzenle** eylemlerini,\n"
+"Geliştirici Modu kenar çubuğu kalem tetikleyicilerini ve\n"
+"**Hesap Tablosuna Ekle** içindeki **Panolar** hedef sekmesini sağlar.\n"
+
+#. module: spreadsheet_dashboard_edition
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_edition.spreadsheet_dashboard_creation_dialog_view_form
+msgid "Access Groups"
+msgstr "Erişim Grupları"
+
+#. module: spreadsheet_dashboard_edition
+#: code:addons/spreadsheet_dashboard_edition/static/src/bundle/sidebar/dashboard_edit_button.js:0
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_edition.spreadsheet_dashboard_view_list
+#. odoo-javascript
+msgid ""
+"Built-in dashboard: direct modifications may be overwritten on future upgrades. Consider duplicating it first."
+msgstr ""
+"Yerleşik pano: doğrudan değişiklikler gelecekteki yükseltmelerde üzerine yazılabilir. Önce kopyalamayı düşünün."
+
+#. module: spreadsheet_dashboard_edition
+#: code:addons/spreadsheet_dashboard_edition/static/src/assets/dashboard_selector_panel.js:0
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_edition.spreadsheet_dashboard_creation_dialog_view_form
+#. odoo-javascript
+msgid "Create a New Dashboard"
+msgstr "Yeni Pano Oluştur"
+
+#. module: spreadsheet_dashboard_edition
+#: code:addons/spreadsheet_dashboard_edition/static/src/assets/dashboard_edit_action_loader.js:0
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_edition.field_spreadsheet_cell_thread__dashboard_id
+#. odoo-javascript
+msgid "Dashboard"
+msgstr "Pano"
+
+#. module: spreadsheet_dashboard_edition
+#: code:addons/spreadsheet_dashboard_edition/models/spreadsheet_dashboard.py:0
+#: code:addons/spreadsheet_dashboard_edition/static/src/bundle/action/dashboard_edit_action.js:0
+#. odoo-javascript
+#. odoo-python
+msgid "Dashboards"
+msgstr "Panolar"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_edition.field_ir_http__display_name
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_edition.field_spreadsheet_cell_thread__display_name
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_edition.field_spreadsheet_dashboard__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: spreadsheet_dashboard_edition
+#: code:addons/spreadsheet_dashboard_edition/static/src/bundle/sidebar/dashboard_edit_button.js:0
+#. odoo-javascript
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.actions.server,name:spreadsheet_dashboard_edition.action_spreadsheet_dashboard_edit
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_edition.spreadsheet_dashboard_kanban_view_inherit
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_edition.spreadsheet_dashboard_view_list
+msgid "Edit in Spreadsheet"
+msgstr "Hesap Tablosunda Düzenle"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.model,name:spreadsheet_dashboard_edition.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_edition.field_ir_http__id
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_edition.field_spreadsheet_cell_thread__id
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_edition.field_spreadsheet_dashboard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.module.module,summary:base.module_spreadsheet_dashboard_edition
+msgid "Live spreadsheet authoring and configuration editing for Dashboards"
+msgstr "Panolar için canlı hesap tablosu yazımı ve yapılandırma düzenlemesi"
+
+#. module: spreadsheet_dashboard_edition
+#: code:addons/spreadsheet_dashboard_edition/static/src/assets/dashboard_selector_panel.js:0
+#. odoo-javascript
+msgid "New Dashboard"
+msgstr "Yeni Pano"
+
+#. module: spreadsheet_dashboard_edition
+#: code:addons/spreadsheet_dashboard_edition/static/src/bundle/topbar/dashboard_publish_switch.js:0
+#. odoo-javascript
+msgid "Published"
+msgstr "Yayımlandı"
+
+#. module: spreadsheet_dashboard_edition
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_edition.spreadsheet_dashboard_creation_dialog_view_form
+msgid "Section"
+msgstr "Bölüm"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.model,name:spreadsheet_dashboard_edition.model_spreadsheet_cell_thread
+msgid "Spreadsheet Cell Discussion Thread"
+msgstr "Hesap Tablosu Hücre Tartışma Konusu"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.model,name:spreadsheet_dashboard_edition.model_spreadsheet_dashboard
+msgid "Spreadsheet Dashboard"
+msgstr "Hesap Tablosu Panosu"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_dashboard_edition
+msgid "Spreadsheet Dashboard Edition"
+msgstr "Hesap Tablosu Panosu Sürümü"
+
+#. module: spreadsheet_dashboard_edition
+#: model:ir.model.fields,field_description:spreadsheet_dashboard_edition.field_spreadsheet_dashboard__is_from_data
+msgid "Standard Dashboard"
+msgstr "Standart Pano"
+
+#. module: spreadsheet_dashboard_edition
+#: code:addons/spreadsheet_dashboard_edition/static/src/bundle/topbar/dashboard_publish_switch.js:0
+#. odoo-javascript
+msgid "Unpublished"
+msgstr "Yayınlanmadı"
+
+#. module: spreadsheet_dashboard_edition
+#: code:addons/spreadsheet_dashboard_edition/models/spreadsheet_dashboard.py:0
+#. odoo-python
+msgid "Untitled dashboard"
+msgstr "Adsız pano"
+
+#. module: spreadsheet_dashboard_edition
+#: model_terms:ir.ui.view,arch_db:spreadsheet_dashboard_edition.spreadsheet_dashboard_creation_dialog_view_form
+msgid "e.g. Regional Sales"
+msgstr "örn. Bölgesel Satışlar"
+
