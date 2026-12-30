@@ -1,0 +1,3330 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* knowledge
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:54+0000\n"
+"PO-Revision-Date: 2026-12-30 13:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.xml:0
+msgid "\" under:"
+msgstr "\" altında:"
+
+#. module: knowledge
+#: model:ir.module.module,description:base.module_knowledge
+msgid ""
+"# Knowledge\n"
+"\n"
+"Clean-room AGPL-3 collaborative wiki, hierarchical knowledge base, and structured Item database application for Odoo 20 Community.\n"
+"\n"
+"## Capabilities\n"
+"- Split-pane workspace with resizable/collapsible left article tree (**Favorites**, **Workspace**, **Shared**, **Private**, **Templates**, **Trash**), drag-and-drop reorganization, and right-hand collapsible side panels (**Properties**, **Table of Contents**, **Inline Comments**, **Discussions/Chatter**).\n"
+"- Hierarchical permission inheritance, desynchronization, sharing popover, invite wizard with HMAC guest links, and standalone Portal Knowledge webclient (`/knowledge/home`, `/knowledge/article/<id>`).\n"
+"- \"Visible by everyone\" is a Workspace-only flag: Shared/Private articles always keep it off (including after moves), and the category-aware sidebar lists only Workspace articles to non-members while published Shared/Private articles remain readable.\n"
+"- Covers are access-controlled: a user can link only a readable cover to an article (create, write, or context default), covers are readable/editable according to their linked articles or creator, and writing a cover refreshes its attachment access token.\n"
+"- Rich `html_editor` extensions: `/article` global link command, **Clipboard**, **Foldable Section**, **Index**, and embedded **Item Kanban / Cards / List / Calendar** & external Odoo views, plus cross-app Form Knowledge search and Cog Menu view insertion.\n"
+"- PostgreSQL full-text search configuration (`knowledge_config`) with GIN indexing, Command Palette (`?` / `$`), Version History, built-in & shared Templates Gallery, browser print PDF export, dark theme, and responsive mobile layout.\n"
+"- Options dropdown \"Add/Remove from Shared Templates\" saves the article form before writing the gallery flag; the embedded Article Index validates its `articles` prop; the read-only embedded view opens record forms from the action's form view entry; the title plugin declares the base-container dependency for first-line editing.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/knowledge/`:\n"
+"\n"
+"![Workspace (Dark)](../../docs/assets/knowledge/01-workspace-dark.png)\n"
+"\n"
+"![Workspace (Mobile)](../../docs/assets/knowledge/01-workspace.mobile.png)\n"
+"\n"
+"![Workspace](../../docs/assets/knowledge/01-workspace.png)\n"
+"\n"
+"![TOC And Blocks](../../docs/assets/knowledge/02-toc-and-blocks.png)\n"
+"\n"
+"![Command Powerbox](../../docs/assets/knowledge/03-command-powerbox.png)\n"
+"\n"
+"![Template Picker](../../docs/assets/knowledge/04-template-picker.png)\n"
+"\n"
+"![Share Popover (Dark)](../../docs/assets/knowledge/05-share-popover-dark.png)\n"
+"\n"
+"![Sidebar (Mobile)](../../docs/assets/knowledge/06-sidebar.mobile.png)\n"
+msgstr ""
+"# Bilgi Birikimi\n"
+"\n"
+"Odoo 20 Community için temiz oda AGPL-3 işbirlikçi wiki, hiyerarşik bilgi tabanı ve yapılandırılmış Öğe veritabanı uygulaması.\n"
+"\n"
+"## Yetenekler\n"
+"- Yeniden boyutlandırılabilir/daraltılabilir sol makale ağacı (**Favoriler**, **Çalışma Alanı**, **Paylaşılan**, **Özel**, **Şablonlar**, **Çöp Kutusu**), sürükle-bırak düzenleme ve sağda daraltılabilir yan paneller (**Özellikler**, **İçindekiler**, **Satır İçi Yorumlar**, **Tartışmalar/Sohbet**) ile bölünmüş pencere çalışma alanı.\n"
+"- Hiyerarşik izin devralma, eşitlemeden çıkma, paylaşım açılır penceresi, HMAC misafir bağlantılarıyla davet sihirbazı ve bağımsız Portal Bilgi Birikimi web istemcisi (`/knowledge/home`, `/knowledge/article/<id>`).\n"
+"- \"Herkes tarafından görülebilir\" yalnızca Çalışma Alanı bayrağıdır: Paylaşılan/Özel makaleler onu her zaman kapalı tutar (taşımalardan sonra bile) ve kategoriye duyarlı kenar çubuğu üye olmayanlara yalnızca Çalışma Alanı makalelerini listeler; yayınlanmış Paylaşılan/Özel makaleler okunabilir kalır.\n"
+"- Kapaklar erişim kontrollüdür: bir kullanıcı bir makaleye yalnızca okuyabildiği bir kapak bağlayabilir (oluşturma, yazma veya bağlam varsayılanı), kapaklar bağlı makalelerine veya oluşturana göre okunabilir/düzenlenebilirdir ve bir kapağı yazmak ek erişim belirtecini yeniler.\n"
+"- Zengin `html_editor` uzantıları: `/article` genel bağlantı komutu, **Pano**, **Katlanabilir Bölüm**, **Dizin** ve gömülü **Öğe Kanban / Kartlar / Liste / Takvim** & harici Odoo görünümleri, ayrıca uygulamalar arası Form Bilgi Birikimi araması ve Dişli Menü görünüm ekleme.\n"
+"- GIN indekslemeli PostgreSQL tam metin arama yapılandırması (`knowledge_config`), Komut Paleti (`?` / `$`), Sürüm Geçmişi, yerleşik ve paylaşılan Şablon Galerisi, tarayıcı yazdırma PDF dışa aktarımı, koyu tema ve duyarlı mobil düzen.\n"
+"- Seçenekler açılır listesi \"Paylaşılan Şablonlardan Ekle/Kaldır\" galeri bayrağını yazmadan önce makale formunu kaydeder; gömülü Makale Dizini `articles` özelliğini doğrular; salt okunur gömülü görünüm, eylemin form görünümü girdisinden kayıt formlarını açar; başlık eklentisi ilk satır düzenlemesi için temel kapsayıcı bağımlılığını bildirir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community (`1600x900` masaüstü açık/koyu, `390x844` mobil) üzerinde `docs/assets/knowledge/` altında alınmıştır:\n"
+"\n"
+"![Çalışma Alanı (Koyu)](../../docs/assets/knowledge/01-workspace-dark.png)\n"
+"\n"
+"![Çalışma Alanı (Mobil)](../../docs/assets/knowledge/01-workspace.mobile.png)\n"
+"\n"
+"![Çalışma Alanı](../../docs/assets/knowledge/01-workspace.png)\n"
+"\n"
+"![İçindekiler ve Bloklar](../../docs/assets/knowledge/02-toc-and-blocks.png)\n"
+"\n"
+"![Komut Powerbox'ı](../../docs/assets/knowledge/03-command-powerbox.png)\n"
+"\n"
+"![Şablon Seçici](../../docs/assets/knowledge/04-template-picker.png)\n"
+"\n"
+"![Paylaşım Açılır Penceresi (Koyu)](../../docs/assets/knowledge/05-share-popover-dark.png)\n"
+"\n"
+"![Kenar Çubuğu (Mobil)](../../docs/assets/knowledge/06-sidebar.mobile.png)\n"
+""
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "%s (copy)"
+msgstr "%s (kopya)"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "%s moved Knowledge articles to Trash"
+msgstr "%s Bilgi Birikimi makalelerini Çöp Kutusuna taşıdı"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "%s shared an article with you: %s"
+msgstr "%s sizinle bir makale paylaştı: %s"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "(Guest)"
+msgstr "(Misafir)"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "(You)"
+msgstr "(Siz)"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid "+ Add Property"
+msgstr "+ Özellik Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+msgid ""
+"A Shared root article requires at least two active members. Share the "
+"article first."
+msgstr "Paylaşılan kök makale en az iki etkin üye gerektirir. Önce makaleyi paylaşın."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+msgid ""
+"A Shared root article requires at least two active members. Use the Share "
+"menu first before placing it in Shared."
+msgstr "Paylaşılan kök makale en az iki etkin üye gerektirir. Paylaşılan'a yerleştirmeden önce önce Paylaş menüsünü kullanın."
+
+#. module: knowledge
+#: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_member_unique_article_partner
+msgid "A partner can only hold one explicit membership entry per article."
+msgstr "Bir iş ortağı her makale için yalnızca bir açık üyelik girdisi tutabilir."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands.xml:0
+msgid "ALT"
+msgstr "ALT"
+
+#. module: knowledge
+#: model:portal.entry,description:knowledge.portal_knowledge_entry
+msgid "Access and collaborate on shared articles"
+msgstr "Paylaşılan makalelerde erişin ve işbirliği yapın"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "Access is independent from"
+msgstr "Erişim şundan bağımsızdır:"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_needaction
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "Add"
+msgstr "Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Add Cover"
+msgstr "Kapak Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Add Icon"
+msgstr "Simge Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Add Properties"
+msgstr "Özellik Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "Add URL"
+msgstr "URL Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid "Add a Comment..."
+msgstr "Yorum Ekle..."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Add a copyable snippet block"
+msgstr "Kopyalanabilir bir snippet bloğu ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Add a title to your section"
+msgstr "Bölümünüze bir başlık ekleyin"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/article_index/article_index.xml:0
+msgid "Add an Article"
+msgstr "Makale Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_comments_plugin.js:0
+msgid "Add an inline comment on selected text"
+msgstr "Seçili metne satır içi yorum ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid "Add headings (H1–H6) to generate an article outline."
+msgstr "Makale ana hattı oluşturmak için başlıklar (H1–H6) ekleyin."
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_invite_view_form
+msgid "Add people or email addresses"
+msgstr "Kişi veya e-posta adresleri ekleyin"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Add to Favorites"
+msgstr "Favorilere Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Add to Templates"
+msgstr "Şablonlara Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "Administrator override grants edit access on this article."
+msgstr "Yönetici geçersiz kılması bu makalede düzenleme erişimi verir."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands_service.js:0
+msgid "Advanced Search"
+msgstr "Gelişmiş Arama"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid "All"
+msgstr "Tümü"
+
+#. module: knowledge
+#: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_constraint_item_parent
+msgid "An Article Item must belong to a parent article."
+msgstr "Bir Makale Öğesi bir üst makaleye ait olmalıdır."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "An Article Item's stage must belong to its parent article."
+msgstr "Bir Makale Öğesi'nin aşaması üst makalesine ait olmalıdır."
+
+#. module: knowledge
+#: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_favorite_unique_article_user
+msgid "An article can only be favorited once per user."
+msgstr "Bir makale kullanıcı başına yalnızca bir kez favorilenebilir."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__article_anchor_text
+msgid "Anchor Text"
+msgstr "Bağlantı Metni"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_article_link_plugin.js:0
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__article_id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__article_id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__article_id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__article_id
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_form
+msgid "Article"
+msgstr "Makale"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__cover_image_id
+msgid "Article Cover"
+msgstr "Makale Kapağı"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_knowledge_article_thread
+msgid "Article Discussion Thread"
+msgstr "Makale Tartışma Dizisi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_item_action
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_item_action_stages
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_list
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Article Items"
+msgstr "Makale Öğeleri"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.js:0
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_action_item_calendar
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_calendar
+msgid "Article Items Calendar"
+msgstr "Makale Öğeleri Takvimi"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_knowledge_article_member
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_member_view_form
+msgid "Article Member"
+msgstr "Makale Üyesi"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_member_view_list
+msgid "Article Members"
+msgstr "Makale Üyeleri"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__article_permission
+msgid "Article Permission"
+msgstr "Makale İzni"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__article_properties_definition
+msgid "Article Properties Definition"
+msgstr "Makale Özellikleri Tanımı"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_view_form
+msgid "Article Template"
+msgstr "Makale Şablonu"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_knowledge_article_template_category
+msgid "Article Template Category"
+msgstr "Makale Şablonu Kategorisi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__article_url
+msgid "Article URL"
+msgstr "Makale URL'si"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.js:0
+msgid "Article added to Shared Templates."
+msgstr "Makale Paylaşılan Şablonlara eklendi."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Article cover"
+msgstr "Makale kapağı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Article hierarchy"
+msgstr "Makale hiyerarşisi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.js:0
+msgid "Article moved to Trash."
+msgstr "Makale Çöp Kutusuna taşındı."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Article options"
+msgstr "Makale seçenekleri"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.js:0
+msgid "Article removed from Shared Templates."
+msgstr "Makale Paylaşılan Şablonlardan kaldırıldı."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_action
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_articles
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+msgid "Articles"
+msgstr "Makaleler"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__article_ids
+msgid "Articles Using Cover"
+msgstr "Kapağı Kullanan Makaleler"
+
+#. module: knowledge
+#: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_action_trashed
+msgid ""
+"Articles moved to Trash remain recoverable here for 30 days before permanent"
+" cleanup."
+msgstr "Çöp Kutusuna taşınan makaleler kalıcı temizlemeden önce 30 gün boyunca burada kurtarılabilir."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article_member.py:0
+msgid ""
+"At least one editor must remain on '%s'. Assign another editor before "
+"removing this member."
+msgstr "'%s' üzerinde en az bir düzenleyici kalmalıdır. Bu üyeyi kaldırmadan önce başka bir düzenleyici atayın."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/file_macros_patch.xml:0
+msgid "Attach"
+msgstr "Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/file_macros_patch.xml:0
+msgid "Attach to record"
+msgstr "Kayda ekle"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_ir_attachment
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_attachment_count
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__article_member_avatar
+msgid "Avatar"
+msgstr "Avatar"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands.xml:0
+msgid "B"
+msgstr "B"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "Back to My Account"
+msgstr "Hesabıma Dön"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Base Color On"
+msgstr "Temel Renk Kaynağı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "Based on"
+msgstr "Şuna dayalı:"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__body
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_view_form
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Body"
+msgstr "Gövde"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Build an Item database"
+msgstr "Bir Öğe veritabanı oluştur"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands.xml:0
+msgid "CTRL"
+msgstr "CTRL"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Calendar"
+msgstr "Takvim"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_can_write
+msgid "Can Edit"
+msgstr "Düzenleyebilir"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_can_read
+msgid "Can Read"
+msgstr "Okuyabilir"
+
+#. module: knowledge
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__inherited_permission__write
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__internal_permission__write
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__user_permission__write
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article_member__permission__write
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_invite__permission__write
+msgid "Can edit"
+msgstr "Düzenleyebilir"
+
+#. module: knowledge
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__inherited_permission__read
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__internal_permission__read
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__user_permission__read
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article_member__permission__read
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_invite__permission__read
+msgid "Can read"
+msgstr "Okuyabilir"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+msgid "Cannot Move Article"
+msgstr "Makale Taşınamıyor"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid ""
+"Cannot create an article beneath an Article Item. Convert the target item to"
+" a regular article first."
+msgstr "Bir Makale Öğesi altında makale oluşturulamaz. Önce hedef öğeyi normal bir makaleye dönüştürün."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid ""
+"Cannot move an article under an Article Item. Convert the target item into a"
+" regular article first."
+msgstr "Bir Makale Öğesi altına makale taşınamaz. Önce hedef öğeyi normal bir makaleye dönüştürün."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid ""
+"Cannot move an article underneath an Article Item. Convert the target item "
+"into a regular article first."
+msgstr "Bir Makale Öğesi'nin altına makale taşınamaz. Önce hedef öğeyi normal bir makaleye dönüştürün."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid ""
+"Centralize team guides, notes, and structured databases in one collaborative"
+" space."
+msgstr "Ekip kılavuzlarını, notları ve yapılandırılmış veritabanlarını tek bir işbirlikçi alanda merkezileştirin."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Change icon"
+msgstr "Simgeyi değiştir"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__child_ids
+msgid "Child Articles"
+msgstr "Alt Makaleler"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Circular article hierarchies are not allowed."
+msgstr "Döngüsel makale hiyerarşilerine izin verilmez."
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_user_onboarding
+msgid ""
+"Click <strong>Share</strong> in the top bar whenever you want to invite "
+"teammates or external guests."
+msgstr "Ekip arkadaşlarınızı veya harici misafirleri davet etmek istediğinizde üst çubukta <strong>Paylaş</strong>'a tıklayın."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/clipboard/clipboard.xml:0
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Clipboard"
+msgstr "Pano"
+
+#. module: knowledge
+#: model:ir.module.module,summary:base.module_knowledge
+msgid ""
+"Collaborative wiki, structured knowledge base, and embedded item databases"
+msgstr "İşbirlikçi wiki, yapılandırılmış bilgi tabanı ve gömülü öğe veritabanları"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_comments_plugin.js:0
+msgid "Comment"
+msgstr "Yorum"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Comment author"
+msgstr "Yorum yazarı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.js:0
+msgid "Comments"
+msgstr "Yorumlar"
+
+#. module: knowledge
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_configuration
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+msgid "Confirm Permission Change"
+msgstr "İzin Değişikliğini Onayla"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_res_partner
+msgid "Contact"
+msgstr "Kişi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/clipboard/clipboard.js:0
+msgid "Content copied to clipboard."
+msgstr "İçerik panoya kopyalandı."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Convert into Article"
+msgstr "Makaleye Dönüştür"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Convert into Article Item"
+msgstr "Makale Öğesine Dönüştür"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/clipboard/clipboard.js:0
+msgid "Copied content."
+msgstr "İçerik kopyalandı."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/clipboard/clipboard.xml:0
+#: code:addons/knowledge/static/src/editor/embedded_components/view_link/view_link.xml:0
+msgid "Copy"
+msgstr "Kopyala"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.js:0
+msgid "Could not save the provided image URL."
+msgstr "Sağlanan görsel URL'si kaydedilemedi."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__attachment_id
+msgid "Cover Attachment"
+msgstr "Kapak Eki"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__cover_image_url
+msgid "Cover Image URL"
+msgstr "Kapak Görseli URL'si"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__attachment_url
+msgid "Cover URL"
+msgstr "Kapak URL'si"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__cover_image_position
+msgid "Cover Vertical Offset"
+msgstr "Kapak Dikey Kayması"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "Cover option"
+msgstr "Kapak seçeneği"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/article_search_dialog/article_search_dialog.xml:0
+msgid "Create \""
+msgstr "Oluştur \""
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands_service.js:0
+msgid "Create \"%s\""
+msgstr "\"%s\" Oluştur"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__template_child_default_create
+msgid "Create Child by Default"
+msgstr "Varsayılan Olarak Alt Öğe Oluştur"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Create a Copy"
+msgstr "Kopya Oluştur"
+
+#. module: knowledge
+#: model:ir.model,website_form_label:knowledge.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "Create a Private article"
+msgstr "Özel bir makale oluştur"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Create an Article inside"
+msgstr "İçinde Makale Oluştur"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Create an article"
+msgstr "Bir makale oluştur"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "Create an article in Workspace"
+msgstr "Çalışma Alanında bir makale oluştur"
+
+#. module: knowledge
+#: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_action
+msgid ""
+"Create your first Knowledge article from the Home workspace to organize team"
+" guides and notes."
+msgstr "Ekip kılavuzlarını ve notlarını düzenlemek için Ana çalışma alanından ilk Bilgi Birikimi makalenizi oluşturun."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__create_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__create_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__create_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__create_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_template_category__create_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__create_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__create_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__create_uid
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_list
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__create_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__create_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__create_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__create_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_template_category__create_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__create_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__create_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__create_date
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.js:0
+msgid "Creation Date"
+msgstr "Oluşturma Tarihi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Day"
+msgstr "Gün"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Default Scale"
+msgstr "Varsayılan Ölçek"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/template_picker_dialog/template_picker_dialog.xml:0
+msgid "Delete Template"
+msgstr "Şablonu Sil"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "Delete cover"
+msgstr "Kapağı sil"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__deletion_date
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree_trash
+msgid "Deletion Date"
+msgstr "Silme Tarihi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_desynchronized
+msgid "Desynchronized"
+msgstr "Eşitlemeden Çıkarıldı"
+
+#. module: knowledge
+#: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_constraint_desync_perm
+msgid "Desynchronized articles must define an explicit internal permission."
+msgstr "Eşitlemeden çıkarılan makaleler açık bir dahili izin tanımlamalıdır."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/annexe_picker_dialog/annexe_picker_dialog.xml:0
+#: code:addons/knowledge/static/src/components/article_search_dialog/article_search_dialog.xml:0
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.xml:0
+#: code:addons/knowledge/static/src/components/template_picker_dialog/template_picker_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_invite_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Discard changes"
+msgstr "Değişiklikleri iptal et"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article_thread.py:0
+msgid "Discussion threads must be resolved or reopened one at a time."
+msgstr "Tartışma dizileri birer birer çözülmeli veya yeniden açılmalıdır."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.js:0
+msgid "Discussions"
+msgstr "Tartışmalar"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Discussions (D)"
+msgstr "Tartışmalar (D)"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__display_name
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__display_name
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__display_name
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__display_name
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_template_category__display_name
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__display_name
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__display_name
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__display_name
+#: model:ir.model.fields,field_description:knowledge.field_res_partner__display_name
+#: model:ir.model.fields,field_description:knowledge.field_res_users__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Download PDF"
+msgstr "PDF İndir"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "Drop here to delete this article"
+msgstr "Bu makaleyi silmek için buraya bırakın"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/dynamic_placeholder/dynamic_placeholder.xml:0
+msgid "Dynamic element"
+msgstr "Dinamik öğe"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/embedded_view/embedded_view.xml:0
+#: code:addons/knowledge/static/src/editor/embedded_components/view_link/view_link.xml:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/view_link/view_link.js:0
+msgid "Edit view link label"
+msgstr "Görünüm bağlantısı etiketini düzenle"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_permission
+msgid "Effective Permission"
+msgstr "Geçerli İzin"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/embedded_view/embedded_view.js:0
+msgid "Embedded View"
+msgstr "Gömülü Görünüm"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__icon
+msgid "Emoji"
+msgstr "Emoji"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Every restricted article must keep at least one editor ('%s')."
+msgstr "Kısıtlı her makale en az bir düzenleyici ('%s') tutmalıdır."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "Everyone"
+msgstr "Herkes"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_invite_view_form
+msgid ""
+"External portal contacts do not have access unless granted Read or Edit "
+"rights."
+msgstr "Harici portal kişileri Okuma veya Düzenleme hakkı verilmedikçe erişime sahip olmaz."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__message
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_invite_view_form
+msgid "Extra Comment"
+msgstr "Ek Yorum"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_user_favorite
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Favorite"
+msgstr "Favori"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_knowledge_article_favorite
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_favorite_view_form
+msgid "Favorite Article"
+msgstr "Favori Makale"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__favorite_count
+msgid "Favorite Count"
+msgstr "Favori Sayısı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_favorite_action
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__favorite_ids
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_config_favorites
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_favorite_view_list
+msgid "Favorites"
+msgstr "Favoriler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_macros_service.js:0
+msgid "File attached to record."
+msgstr "Dosya kayda eklendi."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_macros_service.js:0
+msgid "File shared in Chatter."
+msgstr "Dosya Sohbette paylaşıldı."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Foldable Section"
+msgstr "Katlanabilir Bölüm"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__fold
+msgid "Folded"
+msgstr "Katlandı"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_follower_ids
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_partner_ids
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__full_width
+msgid "Full Width"
+msgstr "Tam Genişlik"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Future Activities"
+msgstr "Gelecek Aktiviteler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "General Access"
+msgstr "Genel Erişim"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Get started with:"
+msgstr "Şununla başlayın:"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_user_onboarding
+msgid "Getting Started"
+msgstr "Başlarken"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_has_access
+msgid "Has Access"
+msgstr "Erişimi Var"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_has_access_parent_path
+msgid "Has Ancestor Access"
+msgstr "Üst Öğe Erişimi Var"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__has_article_children
+msgid "Has Article Children"
+msgstr "Makale Alt Öğeleri Var"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__have_share_partners
+msgid "Has External Partners"
+msgstr "Harici İş Ortakları Var"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__has_item_children
+msgid "Has Item Children"
+msgstr "Öğe Alt Öğeleri Var"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__has_message
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_has_write_access
+msgid "Has Write Access"
+msgstr "Yazma Erişimi Var"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/article_index/article_index.xml:0
+msgid "Hide Sub-Articles"
+msgstr "Alt Makaleleri Gizle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Hide details inside a collapsible switch block"
+msgstr "Ayrıntıları katlanabilir bir anahtar bloğunda gizle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "Hide sidebar"
+msgstr "Kenar çubuğunu gizle"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__html_field_history
+msgid "History data"
+msgstr "Geçmiş verisi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__html_field_history_metadata
+msgid "History metadata"
+msgstr "Geçmiş meta verisi"
+
+#. module: knowledge
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_home
+msgid "Home"
+msgstr "Ana Sayfa"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Hours Display (End)"
+msgstr "Saat Gösterimi (Bitiş)"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Hours Display (Start)"
+msgstr "Saat Gösterimi (Başlangıç)"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_ir_attachment__id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_template_category__id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__id
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__id
+#: model:ir.model.fields,field_description:knowledge.field_res_partner__id
+#: model:ir.model.fields,field_description:knowledge.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: knowledge
+#: model:ir.model.fields,help:knowledge.field_knowledge_article__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisnai bir etkinliği belirtmek için kullanılan simge."
+
+#. module: knowledge
+#: model:ir.model.fields,help:knowledge.field_knowledge_article__message_needaction
+#: model:ir.model.fields,help:knowledge.field_knowledge_article_thread__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretliyse, yeni mesajlar dikkatinizi gerektirir."
+
+#. module: knowledge
+#: model:ir.model.fields,help:knowledge.field_knowledge_article__message_has_error
+#: model:ir.model.fields,help:knowledge.field_knowledge_article__message_has_sms_error
+#: model:ir.model.fields,help:knowledge.field_knowledge_article_thread__message_has_error
+#: model:ir.model.fields,help:knowledge.field_knowledge_article_thread__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretliyse, bazı mesajlarda teslimat hatası vardır."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/article_index/article_index.xml:0
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Index"
+msgstr "Dizin"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__inherited_permission
+msgid "Inherited Permission"
+msgstr "Devralınan İzin"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Insert"
+msgstr "Ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Insert a Calendar view of article items"
+msgstr "Makale öğelerinin Takvim görünümünü ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Insert a Card view of article items"
+msgstr "Makale öğelerinin Kart görünümünü ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Insert a Kanban view of article items"
+msgstr "Makale öğelerinin Kanban görünümünü ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Insert a List view of article items"
+msgstr "Makale öğelerinin Liste görünümünü ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_article_link_plugin.js:0
+msgid "Insert a link to a Knowledge article"
+msgstr "Bir Bilgi Birikimi makalesine bağlantı ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/cross_app/cog_menu_knowledge.xml:0
+msgid "Insert link in article"
+msgstr "Makaleye bağlantı ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/cross_app/cog_menu_knowledge.xml:0
+msgid "Insert view in article"
+msgstr "Makaleye görünüm ekle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_macros_service.js:0
+msgid "Inserted snippet into %s."
+msgstr "Snippet %s içine eklendi."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/cross_app/cog_menu_knowledge.js:0
+msgid "Inserted view into %s."
+msgstr "Görünüm %s içine eklendi."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/cross_app/cog_menu_knowledge.js:0
+msgid "Inserted view link into %s."
+msgstr "Görünüm bağlantısı %s içine eklendi."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__internal_permission
+msgid "Internal Permission"
+msgstr "Dahili İzin"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_cover.py:0
+msgid "Invalid image payload."
+msgstr "Geçersiz görsel yükü."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Invalid permission level."
+msgstr "Geçersiz izin düzeyi."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Invalid permission value."
+msgstr "Geçersiz izin değeri."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__is_article_active
+msgid "Is Article Active"
+msgstr "Makale Etkin mi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_template
+msgid "Is Built-in Template"
+msgstr "Yerleşik Şablon mu"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_is_follower
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_article_item
+msgid "Is Item"
+msgstr "Öğe mi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Item Calendar"
+msgstr "Öğe Takvimi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Item Cards"
+msgstr "Öğe Kartları"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Item Kanban"
+msgstr "Öğe Kanban"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Item List"
+msgstr "Öğe Listesi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__stage_id
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_stage_view_form
+msgid "Item Stage"
+msgstr "Öğe Aşaması"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_stage_view_list
+msgid "Item Stages"
+msgstr "Öğe Aşamaları"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_quick_create_form
+msgid "Item title..."
+msgstr "Öğe başlığı..."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Join"
+msgstr "Katıl"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "Join a hidden article"
+msgstr "Gizli bir makaleye katıl"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Kanban"
+msgstr "Kanban"
+
+#. module: knowledge
+#. odoo-javascript
+#. odoo-python
+#: code:addons/knowledge/controllers/main.py:0
+#: code:addons/knowledge/static/src/cross_app/cog_menu_knowledge.xml:0
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_action_form
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_action_form_show_resolved
+#: model:ir.actions.server,name:knowledge.ir_actions_server_knowledge_home_page
+#: model:ir.module.module,shortdesc:base.module_knowledge
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_root
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_technical
+#: model:portal.entry,name:knowledge.portal_knowledge_entry
+msgid "Knowledge"
+msgstr "Bilgi Birikimi"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_knowledge_article
+msgid "Knowledge Article"
+msgstr "Bilgi Birikimi Makalesi"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_knowledge_cover
+msgid "Knowledge Cover"
+msgstr "Bilgi Birikimi Kapağı"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_knowledge_invite
+msgid "Knowledge Invite Wizard"
+msgstr "Bilgi Birikimi Davet Sihirbazı"
+
+#. module: knowledge
+#: model:ir.model,name:knowledge.model_knowledge_article_stage
+msgid "Knowledge Stage"
+msgstr "Bilgi Birikimi Aşaması"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__last_edition_date
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_list
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree_trash
+msgid "Last Edit Date"
+msgstr "Son Düzenleme Tarihi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__last_edition_uid
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree_trash
+msgid "Last Edited by"
+msgstr "Son Düzenleyen"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__last_edition_user_avatar
+msgid "Last Editor Avatar"
+msgstr "Son Düzenleyici Avatarı"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__last_edition_user_name
+msgid "Last Editor Name"
+msgstr "Son Düzenleyici Adı"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__write_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__write_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__write_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__write_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_template_category__write_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__write_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__write_uid
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__write_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__write_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__write_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__write_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_template_category__write_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__write_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__write_date
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Last edited by"
+msgstr "Son düzenleyen"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Late Activities"
+msgstr "Geciken Aktiviteler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "Leave"
+msgstr "Ayrıl"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+msgid "Leaving your sole private article moves it to Trash. Continue?"
+msgstr "Tek özel makalenizden ayrılmak onu Çöp Kutusuna taşır. Devam edilsin mi?"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_article_link_plugin.js:0
+msgid "Link an Article"
+msgstr "Bir Makaleyi Bağla"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "List"
+msgstr "Liste"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_listed_in_templates_gallery
+msgid "Listed in Template Gallery"
+msgstr "Şablon Galerisinde Listelendi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/template_picker_dialog/template_picker_dialog.xml:0
+msgid "Load Template"
+msgstr "Şablon Yükle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/article_index/article_index.xml:0
+msgid "Load a Template"
+msgstr "Şablon Yükle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/annexe_picker_dialog/annexe_picker_dialog.xml:0
+msgid "Loaded"
+msgstr "Yüklendi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/article_search_dialog/article_search_dialog.xml:0
+#: code:addons/knowledge/static/src/editor/embedded_components/article_index/article_index.xml:0
+msgid "Loading articles..."
+msgstr "Makaleler yükleniyor..."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/annexe_picker_dialog/annexe_picker_dialog.xml:0
+msgid "Loading available sub-templates..."
+msgstr "Kullanılabilir alt şablonlar yükleniyor..."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/embedded_view/embedded_view.xml:0
+msgid "Loading embedded view..."
+msgstr "Gömülü görünüm yükleniyor..."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "Loading permissions..."
+msgstr "İzinler yükleniyor..."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/template_picker_dialog/template_picker_dialog.xml:0
+msgid "Loading templates..."
+msgstr "Şablonlar yükleniyor..."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Lock Content"
+msgstr "İçeriği Kilitle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_locked
+msgid "Locked"
+msgstr "Kilitli"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+msgid ""
+"Lowering access on this sub-article stops inheriting permissions from its "
+"parent article. Continue?"
+msgstr "Bu alt makaledeki erişimi düşürmek üst makalesinden izin devralmayı durdurur. Devam edilsin mi?"
+
+#. module: knowledge
+#: model:ir.model.fields,help:knowledge.field_knowledge_article__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, ör. kontrol listesi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_member_action
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__article_member_ids
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_config_members
+msgid "Members"
+msgstr "Üyeler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "Members only"
+msgstr "Yalnızca üyeler"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__root_article_id
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+msgid "Menu Article"
+msgstr "Menü Makalesi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_has_error
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_ids
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Month"
+msgstr "Ay"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "More actions"
+msgstr "Diğer eylemler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.xml:0
+msgid "Move \""
+msgstr "Taşı \""
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.xml:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+msgid "Move Article"
+msgstr "Makale Taşı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Move To"
+msgstr "Şuraya Taşı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+msgid "Move to Trash"
+msgstr "Çöp Kutusuna Taşı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+msgid ""
+"Moving '%s' into %s will change its visibility and sharing permissions. "
+"Continue?"
+msgstr "'%s' öğesini %s içine taşımak görünürlüğünü ve paylaşım izinlerini değiştirir. Devam edilsin mi?"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+msgid "Moving '%s' into %s will change who can access it. Continue?"
+msgstr "'%s' öğesini %s içine taşımak ona kimin erişebileceğini değiştirir. Devam edilsin mi?"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
+msgid ""
+"Moving this article into %s will update who can view or edit it. Continue?"
+msgstr "Bu makaleyi %s içine taşımak onu kimin görüntüleyebileceğini veya düzenleyebileceğini günceller. Devam edilsin mi?"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+msgid "My Favorites"
+msgstr "Favorilerim"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+msgid "My Items"
+msgstr "Öğelerim"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__name
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_list
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree_trash
+msgid "Name"
+msgstr "Ad"
+
+#. module: knowledge
+#: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_2
+msgid ""
+"Nest sub-articles in the sidebar, define custom Properties on a parent "
+"article, and insert an Item Kanban, List, Cards, or Calendar view straight "
+"inside the document body."
+msgstr "Alt makaleleri kenar çubuğunda iç içe yerleştirin, bir üst makalede özel Özellikler tanımlayın ve doğrudan belge gövdesinin içine bir Öğe Kanban, Liste, Kartlar veya Takvim görünümü ekleyin."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "New article"
+msgstr "Yeni makale"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "New private article (N)"
+msgstr "Yeni özel makale (N)"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvim Etkinliği"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "No Access"
+msgstr "Erişim Yok"
+
+#. module: knowledge
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__inherited_permission__none
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__internal_permission__none
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__user_permission__none
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article_member__permission__none
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_invite__permission__none
+msgid "No access"
+msgstr "Erişim yok"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/annexe_picker_dialog/annexe_picker_dialog.xml:0
+msgid "No additional sub-templates are configured for this article."
+msgstr "Bu makale için yapılandırılmış ek alt şablon yok."
+
+#. module: knowledge
+#: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_action
+msgid "No articles found yet"
+msgstr "Henüz makale bulunamadı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "No articles in Workspace yet."
+msgstr "Çalışma Alanında henüz makale yok."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid ""
+"No comments in this view yet. Highlight text in the article to start a "
+"comment thread."
+msgstr "Bu görünümde henüz yorum yok. Yorum dizisi başlatmak için makaledeki metni vurgulayın."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "No explicit members listed."
+msgstr "Listelenen açık üye yok."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands_service.js:0
+msgid "No hidden workspace articles found."
+msgstr "Gizli çalışma alanı makalesi bulunamadı."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/article_search_dialog/article_search_dialog.xml:0
+#: code:addons/knowledge/static/src/services/knowledge_commands_service.js:0
+msgid "No matching articles found."
+msgstr "Eşleşen makale bulunamadı."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "No private articles yet."
+msgstr "Henüz özel makale yok."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid "No properties have been added to this section yet."
+msgstr "Bu bölüme henüz özellik eklenmedi."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/article_index/article_index.xml:0
+msgid "No sub-articles yet."
+msgstr "Henüz alt makale yok."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.js:0
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "None"
+msgstr "Hiçbiri"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_needaction_counter
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_has_error_counter
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: knowledge
+#: model:ir.model.fields,help:knowledge.field_knowledge_article__message_needaction_counter
+#: model:ir.model.fields,help:knowledge.field_knowledge_article_thread__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: knowledge
+#: model:ir.model.fields,help:knowledge.field_knowledge_article__message_has_error_counter
+#: model:ir.model.fields,help:knowledge.field_knowledge_article_thread__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat hatası olan mesaj sayısı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+msgid "OK"
+msgstr "Tamam"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Ongoing"
+msgstr "Devam Ediyor"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Only system administrators can create built-in templates."
+msgstr "Yalnızca sistem yöneticileri yerleşik şablonlar oluşturabilir."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Only system administrators can modify built-in templates."
+msgstr "Yalnızca sistem yöneticileri yerleşik şablonları değiştirebilir."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article_favorite.py:0
+msgid ""
+"Only system administrators may reassign a favorite entry to another user or "
+"article."
+msgstr "Yalnızca sistem yöneticileri bir favori girdisini başka bir kullanıcıya veya makaleye yeniden atayabilir."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article_member.py:0
+msgid ""
+"Only system administrators may reassign a membership record to a different "
+"article or partner."
+msgstr "Yalnızca sistem yöneticileri bir üyelik kaydını farklı bir makaleye veya iş ortağına yeniden atayabilir."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/embedded_view/embedded_view.xml:0
+#: code:addons/knowledge/static/src/editor/embedded_components/view_link/view_link.xml:0
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid "Open"
+msgstr "Aç"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_mail_invite
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_mail_notification_layout
+msgid "Open Article"
+msgstr "Makaleyi Aç"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Open Version History"
+msgstr "Sürüm Geçmişini Aç"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Open in new tab"
+msgstr "Yeni sekmede aç"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__origin_template_id
+msgid "Origin Template"
+msgstr "Kaynak Şablon"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__parent_id
+msgid "Owner Article"
+msgstr "Sahip Makale"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__parent_id
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree_trash
+msgid "Parent Article"
+msgstr "Üst Makale"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__parent_emoji
+msgid "Parent Emoji"
+msgstr "Üst Emoji"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__has_item_parent
+msgid "Parent Is Item"
+msgstr "Üst Öğe mi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__parent_path
+msgid "Parent Path"
+msgstr "Üst Yol"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__partner_id
+msgid "Partner"
+msgstr "İş Ortağı"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_member__permission
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__permission
+msgid "Permission"
+msgstr "İzin"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__inherited_permission_parent_id
+msgid "Permission Origin Article"
+msgstr "İzin Kaynağı Makalesi"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Portal users cannot create Workspace root articles."
+msgstr "Portal kullanıcıları Çalışma Alanı kök makaleleri oluşturamaz."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Portal users cannot join hidden Workspace articles."
+msgstr "Portal kullanıcıları gizli Çalışma Alanı makalelerine katılamaz."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Portal users cannot modify restricted article fields: %s"
+msgstr "Portal kullanıcıları kısıtlı makale alanlarını değiştiremez: %s"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_cover.py:0
+msgid "Portal users cannot upload Knowledge cover images."
+msgstr "Portal kullanıcıları Bilgi Birikimi kapak görselleri yükleyemez."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid ""
+"Portal users may only assign themselves as writer on a new private article."
+msgstr "Portal kullanıcıları yalnızca yeni bir özel makalede kendilerini yazar olarak atayabilir."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Portal users may only create private root articles."
+msgstr "Portal kullanıcıları yalnızca özel kök makaleler oluşturabilir."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid ""
+"Portal users may only organize articles under Private or writable parents."
+msgstr "Portal kullanıcıları makaleleri yalnızca Özel veya yazılabilir üst öğeler altında düzenleyebilir."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Portal users may only trash their own Private articles."
+msgstr "Portal kullanıcıları yalnızca kendi Özel makalelerini çöp kutusuna taşıyabilir."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_macros_service.js:0
+msgid "Posted snippet to Chatter."
+msgstr "Snippet Sohbete gönderildi."
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_view_form
+msgid "Preview"
+msgstr "Önizle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__category__private
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Private"
+msgstr "Özel"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.js:0
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__article_properties
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Properties"
+msgstr "Özellikler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Properties (O)"
+msgstr "Özellikler (O)"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid ""
+"Properties are shared among sub-articles of a parent article. Open or create"
+" a child article to configure properties."
+msgstr "Özellikler bir üst makalenin alt makaleleri arasında paylaşılır. Özellikleri yapılandırmak için bir alt makale açın veya oluşturun."
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_quick_create_form
+msgid "Quick Create Item"
+msgstr "Hızlı Öğe Oluştur"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__rating_ids
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Read"
+msgstr "Oku"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_invite__partner_ids
+msgid "Recipients"
+msgstr "Alıcılar"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/article_index/article_index.xml:0
+msgid "Refresh"
+msgstr "Yenile"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+#: code:addons/knowledge/static/src/editor/embedded_components/embedded_view/embedded_view.xml:0
+#: code:addons/knowledge/static/src/editor/embedded_components/view_link/view_link.xml:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Remove"
+msgstr "Kaldır"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Remove Cover"
+msgstr "Kapağı Kaldır"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Remove Icon"
+msgstr "Simgeyi Kaldır"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Remove cover"
+msgstr "Kapağı kaldır"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Remove from Favorites"
+msgstr "Favorilerden Kaldır"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/template_picker_dialog/template_picker_dialog.xml:0
+msgid "Remove from Shared Templates"
+msgstr "Paylaşılan Şablonlardan Kaldır"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Remove from Templates"
+msgstr "Şablonlardan Kaldır"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Rename"
+msgstr "Yeniden Adlandır"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Replace"
+msgstr "Değiştir"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Replace cover"
+msgstr "Kapağı değiştir"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Reposition"
+msgstr "Yeniden Konumlandır"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid "Resolved"
+msgstr "Çözüldü"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree_trash
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+msgid "Restore Inherited Permissions"
+msgstr "Devralınan İzinleri Geri Yükle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Restore from Trash"
+msgstr "Çöp Kutusundan Geri Yükle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+msgid "Restrict Access"
+msgstr "Erişimi Kısıtla"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+msgid ""
+"Restricting an inherited member stops synchronizing permissions from the "
+"parent article. Continue?"
+msgstr "Devralınan bir üyeyi kısıtlamak izinlerin üst makaleden eşitlenmesini durdurur. Devam edilsin mi?"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
+msgid "Root Categories"
+msgstr "Kök Kategorileri"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__root_article_emoji
+msgid "Root Emoji"
+msgstr "Kök Emoji"
+
+#. module: knowledge
+#: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_constraint_root_sync
+msgid "Root articles cannot be marked as desynchronized."
+msgstr "Kök makaleler eşitlemeden çıkarılmış olarak işaretlenemez."
+
+#. module: knowledge
+#: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_constraint_root_perm
+msgid "Root articles must specify an explicit internal permission."
+msgstr "Kök makaleler açık bir dahili izin belirtmelidir."
+
+#. module: knowledge
+#: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_check_template_category_on_root
+msgid "Root templates must belong to a template category."
+msgstr "Kök şablonlar bir şablon kategorisine ait olmalıdır."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_has_sms_error
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Save manually (Ctrl+S)"
+msgstr "Manuel kaydet (Ctrl+S)"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Save position"
+msgstr "Konumu kaydet"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.js:0
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Search Articles"
+msgstr "Makalelerde Ara"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+msgid "Search Items"
+msgstr "Öğelerde Ara"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/cross_app/form_knowledge_button.xml:0
+msgid "Search Knowledge Articles"
+msgstr "Bilgi Birikimi Makalelerinde Ara"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "Search Results"
+msgstr "Arama Sonuçları"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_view_search
+msgid "Search Templates"
+msgstr "Şablonlarda Ara"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid ""
+"Search above or upload a custom banner image to personalize your article."
+msgstr "Kişiselleştirmek için yukarıda arayın veya özel bir kapak görseli yükleyin."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/article_search_dialog/article_search_dialog.js:0
+msgid "Search an Article"
+msgstr "Bir Makale Ara"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/article_search_dialog/article_search_dialog.xml:0
+#: code:addons/knowledge/static/src/services/knowledge_commands_service.js:0
+msgid "Search an article..."
+msgstr "Bir makale ara..."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "Search an image"
+msgstr "Bir görsel ara"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "Search articles"
+msgstr "Makalelerde ara"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+msgid "Search articles (F)"
+msgstr "Makalelerde ara (F)"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands_service.js:0
+msgid "Search hidden workspace articles to join..."
+msgstr "Katılmak için gizli çalışma alanı makalelerinde ara..."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__category
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree
+msgid "Section"
+msgstr "Bölüm"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Selected member record no longer exists."
+msgstr "Seçilen üye kaydı artık mevcut değil."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Selected template annexe was not found."
+msgstr "Seçilen şablon eki bulunamadı."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Selected template was not found."
+msgstr "Seçilen şablon bulunamadı."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/file_macros_patch.xml:0
+msgid "Send"
+msgstr "Gönder"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/clipboard/clipboard.xml:0
+msgid "Send as Message"
+msgstr "Mesaj Olarak Gönder"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/file_macros_patch.xml:0
+msgid "Send in Chatter"
+msgstr "Sohbette Gönder"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+msgid "Send to Trash"
+msgstr "Çöp Kutusuna Gönder"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__sequence
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__sequence
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_stage__sequence
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_template_category__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.xml:0
+#: model:ir.actions.act_window,name:knowledge.knowledge_invite_action_from_article
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_invite_view_form
+msgid "Share"
+msgstr "Paylaş"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Share & Permissions"
+msgstr "Paylaş ve İzinler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__category__shared
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Shared"
+msgstr "Paylaşılan"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/template_picker_dialog/template_picker_dialog.xml:0
+msgid "Shared Templates"
+msgstr "Paylaşılan Şablonlar"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid "Show Less"
+msgstr "Daha Az Göster"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.xml:0
+msgid "Show More"
+msgstr "Daha Fazla Göster"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/article_index/article_index.xml:0
+msgid "Show Sub-Articles"
+msgstr "Alt Makaleleri Göster"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Show Weekends?"
+msgstr "Hafta Sonlarını Göster?"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.xml:0
+msgid "Show in Workspace"
+msgstr "Çalışma Alanında Göster"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Show nested articles"
+msgstr "İç içe makaleleri göster"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Show sidebar"
+msgstr "Kenar çubuğunu göster"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+msgid "Stage"
+msgstr "Aşama"
+
+#. module: knowledge
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_stage_action
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_config_stages
+msgid "Stages"
+msgstr "Aşamalar"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_user_onboarding
+msgid ""
+"Star your most-used documents to pin them under <strong>Favorites</strong> "
+"in the sidebar."
+msgstr "En çok kullandığınız belgeleri kenar çubuğunda <strong>Favoriler</strong> altına sabitlemek için yıldızlayın."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: knowledge
+#: model:ir.model.fields,help:knowledge.field_knowledge_article__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktiviteleri temel alan durum\n"
+"Gecikmiş: Son tarih geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecek aktiviteler."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Stop Date"
+msgstr "Bitiş Tarihi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__summary
+msgid "Summary"
+msgstr "Özet"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.js:0
+msgid "Table of Contents"
+msgstr "İçindekiler"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_view_search
+msgid "Template"
+msgstr "Şablon"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__template_body
+msgid "Template Body"
+msgstr "Şablon Gövdesi"
+
+#. module: knowledge
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_template_category_action
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_technical_template_categories
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_category_view_list
+msgid "Template Categories"
+msgstr "Şablon Kategorileri"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__template_category_id
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_category_view_form
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_view_search
+msgid "Template Category"
+msgstr "Şablon Kategorisi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__template_category_sequence
+msgid "Template Category Sequence"
+msgstr "Şablon Kategorisi Sırası"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__template_description
+msgid "Template Description"
+msgstr "Şablon Açıklaması"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_view_search
+msgid "Template Items"
+msgstr "Şablon Öğeleri"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__template_name
+msgid "Template Name"
+msgstr "Şablon Adı"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__template_preview
+msgid "Template Preview"
+msgstr "Şablon Önizlemesi"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__template_sequence
+msgid "Template Sequence"
+msgstr "Şablon Sırası"
+
+#. module: knowledge
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_template_stage_action
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_technical_template_stages
+msgid "Template Stages"
+msgstr "Şablon Aşamaları"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/template_picker_dialog/template_picker_dialog.xml:0
+msgid "Template cover"
+msgstr "Şablon kapağı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_template_action
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_technical_templates
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_template_view_list
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Templates"
+msgstr "Şablonlar"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Templates and regular articles cannot be nested inside each other."
+msgstr "Şablonlar ve normal makaleler birbirinin içine yerleştirilemez."
+
+#. module: knowledge
+#: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_check_template_name_required
+msgid "Templates must have a template name."
+msgstr "Şablonların bir şablon adı olmalıdır."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid ""
+"This Article Item cannot be restored while its parent article is still in "
+"Trash. Restore the parent article first."
+msgstr "Bu Makale Öğesi, üst makalesi hâlâ Çöp Kutusundayken geri yüklenemez. Önce üst makaleyi geri yükleyin."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "This article is archived and currently read-only."
+msgstr "Bu makale arşivlendi ve şu anda salt okunur."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "This article is in Trash and scheduled for permanent deletion"
+msgstr "Bu makale Çöp Kutusunda ve kalıcı olarak silinmek üzere planlandı"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "This article is locked. Unlock it before editing its content."
+msgstr "Bu makale kilitli. İçeriğini düzenlemeden önce kilidini açın."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/embedded_view/embedded_view.xml:0
+msgid "This embedded view is currently unavailable or cannot be accessed."
+msgstr "Bu gömülü görünüm şu anda kullanılamıyor veya erişilemiyor."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/controllers/main.py:0
+msgid "This invitation link is invalid or has expired."
+msgstr "Bu davet bağlantısı geçersiz veya süresi dolmuş."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/share_popover/share_popover.js:0
+msgid ""
+"This sub-article will resume inheriting permissions and members from its "
+"parent article. Continue?"
+msgstr "Bu alt makale izinleri ve üyeleri üst makalesinden devralmaya devam edecek. Devam edilsin mi?"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid ""
+"This workspace article is hidden from your sidebar. Join it to add it to "
+"your Workspace tree."
+msgstr "Bu çalışma alanı makalesi kenar çubuğunuzdan gizli. Çalışma Alanı ağacınıza eklemek için katılın."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__is_resolved
+msgid "Thread Closed"
+msgstr "Dizi Kapandı"
+
+#. module: knowledge
+#: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_1
+msgid "Tip: Build reusable snippets with /clipboard"
+msgstr "İpucu: /clipboard ile yeniden kullanılabilir snippet'ler oluşturun"
+
+#. module: knowledge
+#: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_0
+msgid "Tip: Control access on every Knowledge article"
+msgstr "İpucu: Her Bilgi Birikimi makalesinde erişimi kontrol edin"
+
+#. module: knowledge
+#: model:digest.tip,name:knowledge.digest_tip_knowledge_0
+msgid "Tip: Fine-tune Knowledge access per user"
+msgstr "İpucu: Bilgi Birikimi erişimini kullanıcı başına ince ayarlayın"
+
+#. module: knowledge
+#: model:digest.tip,name:knowledge.digest_tip_knowledge_2
+msgid "Tip: Organize team guides with nested articles and items"
+msgstr "İpucu: Ekip kılavuzlarını iç içe makaleler ve öğelerle düzenleyin"
+
+#. module: knowledge
+#: model:digest.tip,name:knowledge.digest_tip_knowledge_1
+msgid "Tip: Reuse formatted answers with Clipboard blocks"
+msgstr "İpucu: Biçimlendirilmiş yanıtları Pano bloklarıyla yeniden kullanın"
+
+#. module: knowledge
+#: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_2
+msgid "Tip: Structure documentation with Item databases"
+msgstr "İpucu: Belgelendirmeyi Öğe veritabanlarıyla yapılandırın"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__name
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_template_category__name
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_search
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Title"
+msgstr "Başlık"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Today Activities"
+msgstr "Bugünkü Aktiviteler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Toggle Favorite"
+msgstr "Favoriyi Aç/Kapat"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Toggle Favorite (T)"
+msgstr "Favoriyi Aç/Kapat (T)"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/foldable_section/foldable_section.xml:0
+msgid "Toggle section"
+msgstr "Bölümü aç/kapat"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+#: model:ir.actions.act_window,name:knowledge.knowledge_article_action_trashed
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_item_view_list
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_tree_trash
+msgid "Trash"
+msgstr "Çöp Kutusu"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__to_delete
+#: model:ir.ui.menu,name:knowledge.knowledge_menu_config_trashed
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Trashed"
+msgstr "Çöpe Atıldı"
+
+#. module: knowledge
+#: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_constraint_trash_archived
+msgid "Trashed articles must be archived."
+msgstr "Çöpe atılan makaleler arşivlenmelidir."
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_trash_notification
+msgid "Trashed items remain recoverable for"
+msgstr "Çöpe atılan öğeler şu süre boyunca kurtarılabilir kalır:"
+
+#. module: knowledge
+#: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_1
+msgid ""
+"Type /clipboard inside any Knowledge article to insert a copyable snippet "
+"card. When opened from another record's form view, you can inject it "
+"directly into a message or description."
+msgstr "Yeniden kullanılabilir bir snippet kartı eklemek için herhangi bir Bilgi Birikimi makalesinin içine /clipboard yazın. Başka bir kaydın form görünümünden açıldığında, doğrudan bir mesaj veya açıklamaya ekleyebilirsiniz."
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_user_onboarding
+msgid ""
+"Type <strong>/</strong> anywhere in the page to insert headings, checklists,"
+" callouts, Clipboard blocks, Foldable Sections, or Item databases."
+msgstr "Başlıklar, kontrol listeleri, çağrılar, Pano blokları, Katlanabilir Bölümler veya Öğe veritabanları eklemek için sayfanın herhangi bir yerine <strong>/</strong> yazın."
+
+#. module: knowledge
+#: model:ir.model.fields,help:knowledge.field_knowledge_article__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "Type something inside this section"
+msgstr "Bu bölümün içine bir şey yazın"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.js:0
+msgid "Unable to upload cover image."
+msgstr "Kapak görseli yüklenemedi."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Unarchive"
+msgstr "Arşivden Çıkar"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/options_menu/options_menu.xml:0
+msgid "Unlock"
+msgstr "Kilidi Aç"
+
+#. module: knowledge
+#. odoo-javascript
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_article_link_plugin.js:0
+#: code:addons/knowledge/static/src/services/knowledge_commands_service.js:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.js:0
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar_row.js:0
+msgid "Untitled"
+msgstr "Başlıksız"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "Upload an image"
+msgstr "Bir görsel yükle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "Uploaded Covers"
+msgstr "Yüklenen Kapaklar"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_cover.py:0
+msgid "Uploaded cover image is empty."
+msgstr "Yüklenen kapak görseli boş."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/clipboard/clipboard.xml:0
+msgid "Use as"
+msgstr "Şu olarak kullan:"
+
+#. module: knowledge
+#: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_0
+msgid ""
+"Use the Share button in the article header to set default Workspace "
+"permissions, keep drafts Private, or invite teammates and portal guests with"
+" Read or Edit rights."
+msgstr "Varsayılan Çalışma Alanı izinlerini ayarlamak, taslakları Özel tutmak veya ekip arkadaşlarını ve portal misafirlerini Okuma veya Düzenleme haklarıyla davet etmek için makale başlığındaki Paylaş düğmesini kullanın."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/panels/knowledge_side_panels.js:0
+#: model:ir.model,name:knowledge.model_res_users
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article_favorite__user_id
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_favorite_sequence
+msgid "User Favorite Sequence"
+msgstr "Kullanıcı Favori Sırası"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/view_link/view_link.js:0
+msgid "View Link"
+msgstr "Görünüm Bağlantısı"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_trash_notification
+msgid "View Trash"
+msgstr "Çöp Kutusunu Görüntüle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/embedded_view/embedded_view.xml:0
+msgid "View actions"
+msgstr "Görünüm eylemleri"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "View inline comment"
+msgstr "Satır içi yorumu görüntüle"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/embedded_components/view_link/view_link.js:0
+msgid "View link copied."
+msgstr "Görünüm bağlantısı kopyalandı."
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_article_visible
+msgid "Visible in Sidebar"
+msgstr "Kenar Çubuğunda Görünür"
+
+#. module: knowledge
+#: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_article_visible_by_everyone
+msgid "Visible to Everyone"
+msgstr "Herkes Tarafından Görülebilir"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Week"
+msgstr "Hafta"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "Welcome to Knowledge"
+msgstr "Bilgi Birikimi'ne Hoş Geldiniz"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_user_onboarding
+msgid ""
+"Welcome to your personal Knowledge workspace. Use this private space to "
+"draft notes, collect quick references, or start team handbooks before moving"
+" them into Workspace."
+msgstr "Kişisel Bilgi Birikimi çalışma alanınıza hoş geldiniz. Not taslağı çıkarmak, hızlı referanslar toplamak veya Çalışma Alanına taşımadan önce ekip el kitaplarına başlamak için bu özel alanı kullanın."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "What do you want to manage?"
+msgstr "Neyi yönetmek istiyorsunuz?"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.xml:0
+#: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__category__workspace
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
+msgid "Workspace"
+msgstr "Çalışma Alanı"
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Workspace visibility can only be changed on root articles."
+msgstr "Çalışma Alanı görünürlüğü yalnızca kök makalelerde değiştirilebilir."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "Write"
+msgstr "Yaz"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/calendar_config_dialog/calendar_config_dialog.xml:0
+msgid "Year"
+msgstr "Yıl"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "You can also paste a direct image address via Add URL."
+msgstr "URL Ekle ile doğrudan bir görsel adresi de yapıştırabilirsiniz."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/controllers/main.py:0
+msgid "You do not have access to comment on this article."
+msgstr "Bu makaleye yorum yapma erişiminiz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You do not have access to this article's ancestor path."
+msgstr "Bu makalenin üst öğe yoluna erişiminiz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/controllers/main.py:0
+msgid "You do not have access to this article."
+msgstr "Bu makaleye erişiminiz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You do not have access to this shared template."
+msgstr "Bu paylaşılan şablona erişiminiz yok."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/sidebar/knowledge_sidebar.js:0
+msgid "You do not have edit permissions on the selected drop destination."
+msgstr "Seçilen bırakma hedefinde düzenleme izinleriniz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You do not have edit rights on the destination parent article."
+msgstr "Hedef üst makalede düzenleme haklarınız yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You do not have permission to change General Access on this article."
+msgstr "Bu makalede Genel Erişimi değiştirme izniniz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You do not have permission to change member access."
+msgstr "Üye erişimini değiştirme izniniz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/controllers/main.py:0
+msgid "You do not have permission to change this article's cover."
+msgstr "Bu makalenin kapağını değiştirme izniniz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You do not have permission to change workspace visibility."
+msgstr "Çalışma Alanı görünürlüğünü değiştirme izniniz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You do not have permission to invite members to this article."
+msgstr "Bu makaleye üye davet etme izniniz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You do not have permission to remove members from this article."
+msgstr "Bu makaleden üye kaldırma izniniz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You do not have permission to restore inherited access."
+msgstr "Devralınan erişimi geri yükleme izniniz yok."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You need edit rights on the parent article to create a sub-article."
+msgstr "Alt makale oluşturmak için üst makalede düzenleme haklarına ihtiyacınız var."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You need edit rights to add a template annexe here."
+msgstr "Buraya şablon eki eklemek için düzenleme haklarına ihtiyacınız var."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You need edit rights to apply a template to this article."
+msgstr "Bu makaleye şablon uygulamak için düzenleme haklarına ihtiyacınız var."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You need edit rights to archive '%s'."
+msgstr "'%s' öğesini arşivlemek için düzenleme haklarına ihtiyacınız var."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You need edit rights to configure stages on this article."
+msgstr "Bu makalede aşamaları yapılandırmak için düzenleme haklarına ihtiyacınız var."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You need edit rights to lock or unlock this article."
+msgstr "Bu makaleyi kilitlemek veya kilidini açmak için düzenleme haklarına ihtiyacınız var."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You need edit rights to move '%s' to Trash."
+msgstr "'%s' öğesini Çöp Kutusuna taşımak için düzenleme haklarına ihtiyacınız var."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You need edit rights to move this article."
+msgstr "Bu makaleyi taşımak için düzenleme haklarına ihtiyacınız var."
+
+#. module: knowledge
+#. odoo-python
+#: code:addons/knowledge/models/knowledge_article.py:0
+msgid "You need edit rights to restore '%s'."
+msgstr "'%s' öğesini geri yüklemek için düzenleme haklarına ihtiyacınız var."
+
+#. module: knowledge
+#: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_action_trashed
+msgid "Your Trash is empty"
+msgstr "Çöp Kutunuz boş"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "accordion"
+msgstr "akordeon"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands_service.js:0
+msgid "articles"
+msgstr "makaleler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "board"
+msgstr "pano"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "cards"
+msgstr "kartlar"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "children"
+msgstr "alt makaleler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "collapse"
+msgstr "katlanabilir"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "copy"
+msgstr "kopyala"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "database"
+msgstr "veritabanı"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "dates"
+msgstr "tarihler"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_trash_notification
+msgid "days before automatic permanent removal."
+msgstr "gün; sonrasında otomatik olarak kalıcı silinir."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "gallery"
+msgstr "galeri"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands_service.js:0
+msgid "hidden articles"
+msgstr "gizli makaleler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/components/cover_selector_dialog/cover_selector_dialog.xml:0
+msgid "https://example.com/cover.jpg"
+msgstr "https://example.com/cover.jpg"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_mail_invite
+msgid "invited you to access"
+msgstr "sizi şu makaleye erişmeye davet etti:"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "items"
+msgstr "öğeler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_article_link_plugin.js:0
+msgid "knowledge"
+msgstr "bilgi"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_article_link_plugin.js:0
+msgid "link"
+msgstr "bağlantı"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_mail_notification_layout
+msgid "mentioned you in an inline comment:"
+msgstr "satır içi yorumda sizden bahsetti:"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_trash_notification
+msgid "moved the following Knowledge article(s) to Trash:"
+msgstr "aşağıdaki Bilgi Birikimi makalesini/makalelerini Çöp Kutusuna taşıdı:"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/services/knowledge_commands.xml:0
+msgid "new tab"
+msgstr "yeni sekme"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/views/article_form/knowledge_article_form_controller.xml:0
+msgid "on"
+msgstr "şu tarihte:"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_article_link_plugin.js:0
+msgid "page"
+msgstr "sayfa"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_mail_invite
+msgid "permission."
+msgstr "izniyle."
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "schedule"
+msgstr "takvim"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "snippet"
+msgstr "snippet"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "stages"
+msgstr "aşamalar"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "sub-articles"
+msgstr "alt makaleler"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "table"
+msgstr "tablo"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "template"
+msgstr "şablon"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "toggle"
+msgstr "aç/kapat"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_powerbox_plugin.js:0
+msgid "tree"
+msgstr "ağaç"
+
+#. module: knowledge
+#. odoo-javascript
+#: code:addons/knowledge/static/src/editor/plugins/knowledge_article_link_plugin.js:0
+msgid "wiki"
+msgstr "wiki"
+
+#. module: knowledge
+#: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_mail_invite
+msgid "with"
+msgstr "—"
