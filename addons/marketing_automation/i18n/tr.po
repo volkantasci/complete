@@ -1,0 +1,3525 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* marketing_automation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: marketing_automation
+#: model:ir.module.module,description:base.module_marketing_automation
+msgid ""
+"# Marketing Automation (`marketing_automation`)\n"
+"\n"
+"Clean-room AGPL-3 implementation of automated multi-step marketing campaigns for\n"
+"Odoo 20 Community, built on top of `mass_mailing` and `resource`.\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- **Re-enrollment & Synchronization:** A completed or rejected participant blocks manual\n"
+"  enrollment unless the campaign allows re-enrollment and is not a Filter campaign\n"
+"  (Filter campaigns ignore the re-enroll flag); a running participant is never duplicated.\n"
+"  The participant-sync cron selects never-synchronized campaigns and campaigns written\n"
+"  more than `marketing_automation.cron_sync_delay_hours` hours ago (default 6), processes\n"
+"  the oldest-written first, writes the failure timestamp before syncing and clears it on\n"
+"  success. The activities cron writes the execution-failure timestamp back only when it\n"
+"  was set.\n"
+"- **Anniversary Matching:** Anniversary campaigns match the record month/day against the\n"
+"  delay-shifted reference date (29 February matches 1 March in non-leap years and only\n"
+"  29 February in leap years), and the existing-participant year filter uses the\n"
+"  anniversary year as a UTC range stored on the participant.\n"
+"- **Step Dialogs:** Create Step opens with the expand-to-full-screen toggle disabled; the\n"
+"  activity step forms open at medium dialog size from their own form arch (delay, log\n"
+"  note, server action, subscribe, trigger) and the Update server-action form opens at\n"
+"  large size with the flexible update-path field.\n"
+"\n"
+"- **Horizontal Flow Editor:** Pan-and-zoom dotted-grid canvas with draggable\n"
+"  nodes, cubic Bezier SVG connectors, circular `+` edge insertion buttons,\n"
+"  three-category step palette (**Communicate**, **Flow Rules**, **Actions**),\n"
+"  **Global Reply Path**, parallel **New Path** forks, zoom toolbar, **Tidy Up**\n"
+"  auto-layout, and a collapsible right-hand Chatter panel.\n"
+"- **Six Enrollment Modes:** Filter (with Dynamic Lists), Event (Mailing List\n"
+"  subscription), Date, Anniversary, Manual, and administrator-managed stateless\n"
+"  JSON Webhook endpoints (`/mkauto/webhook/<id>/<uuid>` and `/test` dry run).\n"
+"- **Participant Trace Runner:** Isolated **Launch a Test** wizard and color-coded\n"
+"  **Participant Trace Flow** view with inline **Run** / **Cancel** actions and\n"
+"  trace detail dialogs.\n"
+"- **Cross-App Enrollment & Analytics:** List view **Send to Campaign**, Form cog\n"
+"  menu **Marketing** submenu (**Add to Campaign** / **See Participants**),\n"
+"  Templates library, Link Tracker, Traces, and Participants reporting views.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile\n"
+"touch) under `docs/assets/marketing_automation/`:\n"
+"\n"
+"- **Campaigns Kanban (Draft / Running / Stopped)**\n"
+"\n"
+"  ![Campaigns Kanban](../../docs/assets/marketing_automation/01-campaigns-kanban.png)\n"
+"\n"
+"- **New Campaign Onboarding & Built-in Template Picker**\n"
+"\n"
+"  ![Campaign Onboarding](../../docs/assets/marketing_automation/02-campaign-onboarding.png)\n"
+"\n"
+"  ![Campaign Template Picker](../../docs/assets/marketing_automation/03-campaign-template-picker.png)\n"
+"\n"
+"- **Horizontal Flow Editor (Light, Dark & Mobile)**\n"
+"\n"
+"  ![Running Campaign Flow (Light)](../../docs/assets/marketing_automation/04-campaign-flow-running.png)\n"
+"\n"
+"  ![Running Campaign Flow (Dark)](../../docs/assets/marketing_automation/04-campaign-flow-running-dark.png)\n"
+"\n"
+"  ![Running Campaign Flow (Mobile)](../../docs/assets/marketing_automation/04-campaign-flow-running.mobile.png)\n"
+"\n"
+"- **Three-Category Add Step Menu (10 Actions, Auto-Flipping Popover)**\n"
+"\n"
+"  ![Add Step Menu](../../docs/assets/marketing_automation/05-add-step-menu.png)\n"
+"\n"
+"- **Streamlined Step Modals (Send Email Light/Dark & Compact Delay)**\n"
+"\n"
+"  ![Send Email Step Modal (Light)](../../docs/assets/marketing_automation/06-step-modal-email.png)\n"
+"\n"
+"  ![Send Email Step Modal (Dark)](../../docs/assets/marketing_automation/06-step-modal-email-dark.png)\n"
+"\n"
+"  ![Delay Step Modal](../../docs/assets/marketing_automation/07-step-modal-delay.png)\n"
+"\n"
+"- **Participant Trace Flow (Live Test Execution)**\n"
+"\n"
+"  ![Participant Trace Flow](../../docs/assets/marketing_automation/08-participant-trace-flow.png)\n"
+msgstr ""
+"# Pazarlama Otomasyonu (`marketing_automation`)\n"
+"\n"
+"Odoo 20 Community için otomatik çok adımlı pazarlama kampanyalarının temiz oda AGPL-3 uygulaması; `mass_mailing` ve `resource` üzerine kuruludur.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- **Yeniden Kayıt ve Eşitleme:** Tamamlanmış veya reddedilmiş bir katılımcı, kampanya yeniden kayda izin vermiyorsa ve Filtre kampanyası değilse (Filtre kampanyaları yeniden kayıt bayrağını yok sayar) manuel kaydı engeller; devam eden bir katılımcı asla çoğaltılmaz.\n"
+"  Katılımcı eşitleme zamanlanmış görevi hiç eşitlenmemiş kampanyaları ve `marketing_automation.cron_sync_delay_hours` saatten (varsayılan 6) daha uzun süre önce yazılmış kampanyaları seçer, en eski yazılanı önce işler, hatanın zaman damgasını eşitlemeden önce yazar ve başarıda temizler. Aktiviteler zamanlanmış görevi yürütme hatası zaman damgasını yalnızca önceden ayarlanmışsa geri yazar.\n"
+"- **Yıl Dönümü Eşleştirmesi:** Yıl Dönümü kampanyaları kaydın ay/gün değerini gecikmeyle kaydırılmış referans tarihle eşleştirir (29 Şubat artık olmayan yıllarda 1 Mart'la, artık yıllarda yalnızca 29 Şubat'la eşleşir) ve mevcut katılımcı yıl filtresi yıl dönümü yılını katılımcıda saklanan UTC aralığı olarak kullanır.\n"
+"- **Adım Pencereleri:** Adım Oluştur, tam ekrana genişletme anahtarı devre dışı olarak açılır; aktivite adım formları kendi form mimarilerinden orta pencere boyutunda açılır (gecikme, kayıt notu, sunucu eylemi, abone ol, tetikleyici) ve Sunucu Eylemini Güncelle formu esnek güncelleme yolu alanıyla büyük boyutta açılır.\n"
+"\n"
+"- **Yatay Akış Düzenleyici:** Sürüklenebilir düğümler, kübik Bezier SVG bağlayıcıları, dairesel `+` kenar ekleme düğmeleri, üç kategorili adım paleti (**İletişim**, **Akış Kuralları**, **Aksiyonlar**), **Genel Yanıt Yolu**, paralel **Yeni Yol** çatalları, yakınlaştırma araç çubuğu, **Toparla** otomatik yerleşimi ve daraltılabilir sağ taraftaki Chatter paneli ile kaydırılıp yakınlaştırılabilen noktalı ızgara tuvali.\n"
+"- **Altı Kayıt Modu:** Filtre (Dinamik Listelerle), Etkinlik (E-Posta Grubu aboneliği), Tarih, Yıl Dönümü, Manuel ve yönetici tarafından yönetilen durumsuz JSON Webhook uç noktaları (`/mkauto/webhook/<id>/<uuid>` ve `/test` deneme çalıştırması).\n"
+"- **Katılımcı İz Çalıştırıcısı:** İzole **Test Başlat** sihirbazı ve satır içi **Çalıştır** / **İptal** eylemleri ile iz ayrıntı pencerelerine sahip renk kodlu **Katılımcı İz Akışı** görünümü.\n"
+"- **Uygulamalar Arası Kayıt ve Analitik:** Liste görünümünde **Kampanyaya Gönder**, Form dişli menüsünde **Pazarlama** alt menüsü (**Kampanyaya Ekle** / **Katılımcıları Gör**), Şablon kütüphanesi, Bağlantı İzleyici, İzler ve Katılımcılar raporlama görünümleri.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde yakalandı (`1600x900` masaüstü açık/koyu, `390x844` mobil\n"
+" dokunmatik) `docs/assets/marketing_automation/` altında:\n"
+"\n"
+"- **Kampanyalar Kanban (Taslak / Devam Eden / Durduruldu)**\n"
+"\n"
+"  ![Campaigns Kanban](../../docs/assets/marketing_automation/01-campaigns-kanban.png)\n"
+"\n"
+"- **Yeni Kampanya Başlangıcı ve Yerleşik Şablon Seçici**\n"
+"\n"
+"  ![Campaign Onboarding](../../docs/assets/marketing_automation/02-campaign-onboarding.png)\n"
+"\n"
+"  ![Campaign Template Picker](../../docs/assets/marketing_automation/03-campaign-template-picker.png)\n"
+"\n"
+"- **Yatay Akış Düzenleyici (Açık, Koyu ve Mobil)**\n"
+"\n"
+"  ![Running Campaign Flow (Light)](../../docs/assets/marketing_automation/04-campaign-flow-running.png)\n"
+"\n"
+"  ![Running Campaign Flow (Dark)](../../docs/assets/marketing_automation/04-campaign-flow-running-dark.png)\n"
+"\n"
+"  ![Running Campaign Flow (Mobile)](../../docs/assets/marketing_automation/04-campaign-flow-running.mobile.png)\n"
+"\n"
+"- **Üç Kategorili Adım Ekleme Menüsü (10 Aksiyon, Otomatik Yön Değiştiren Popover)**\n"
+"\n"
+"  ![Add Step Menu](../../docs/assets/marketing_automation/05-add-step-menu.png)\n"
+"\n"
+"- **Sadeleştirilmiş Adım Pencereleri (E-posta Gönder Açık/Koyu ve Kompakt Gecikme)**\n"
+"\n"
+"  ![Send Email Step Modal (Light)](../../docs/assets/marketing_automation/06-step-modal-email.png)\n"
+"\n"
+"  ![Send Email Step Modal (Dark)](../../docs/assets/marketing_automation/06-step-modal-email-dark.png)\n"
+"\n"
+"  ![Delay Step Modal](../../docs/assets/marketing_automation/07-step-modal-delay.png)\n"
+"\n"
+"- **Katılımcı İz Akışı (Canlı Test Yürütmesi)**\n"
+"\n"
+"  ![Participant Trace Flow](../../docs/assets/marketing_automation/08-participant-trace-flow.png)\n"
+""
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/cross_app_enrollment.js:0
+msgid "%(count)s participants enrolled in %(name)s."
+msgstr "%(count)s katılımcı %(name)s kampanyasına kaydedildi."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "%(title)s (copy)"
+msgstr "%(title)s (kopya)"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/controllers/webhook.py:0
+msgid "'search_domain' must be a JSON list."
+msgstr "'search_domain' bir JSON listesi olmalıdır."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/cross_app_enrollment.js:0
+msgid "1 participant enrolled in %(name)s."
+msgstr "%(name)s kampanyasına 1 katılımcı kaydedildi."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid ""
+"<code>[[\"email_normalized\", \"ilike\", \"%@example.org\"], "
+"[\"company_id\", \"=\", 1]]</code>"
+msgstr ""
+"<code>[[\"email_normalized\", \"ilike\", \"%@example.org\"], [\"company_id\", \"=\", 1]]</code>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "<code>[{\"name\": \"Jordan Patel\", \"email\": \"jordan.patel@example.org\"}]</code>"
+msgstr ""
+"<code>[{\"name\": \"Jordan Patel\", \"email\": \"jordan.patel@example.org\"}]</code>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid ""
+"<code>create_values</code>: field map (or list of maps) created when no "
+"record matches and Allow Create is enabled"
+msgstr ""
+"<code>create_values</code>: hiçbir kayıt eşleşmediğinde ve Oluşturmaya İzin Ver etkin olduğunda oluşturulan alan haritası (veya harita listesi)"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "<code>search_domain</code>: filter domain locating records to enroll"
+msgstr ""
+"<code>search_domain</code>: kaydedilecek kayıtları bulan filtre etki alanı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"info\" title=\"Webhook payload guide\"/>\n"
+"                                        Post a JSON object to this URL to enroll existing or newly created records into the campaign:"
+msgstr ""
+"<i class=\"oi me-1\" data-icon=\"info\" title=\"Webhook yükü kılavuzu\"/>\n"
+"                                        Mevcut veya yeni oluşturulan kayıtları kampanyaya kaydetmek için bu URL'ye bir JSON nesnesi gönderin:"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"warning\" title=\"Campaign not running\"/>\n"
+"                                        Start the campaign before sending live enrollments; paused or draft campaigns reject live requests."
+msgstr ""
+"<i class=\"oi me-1\" data-icon=\"warning\" title=\"Kampanya çalışmıyor\"/>\n"
+"                                        Canlı kayıtları göndermeden önce kampanyayı başlatın; duraklatılmış veya taslak kampanyalar canlı istekleri reddeder."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_subscribe
+msgid ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-"
+"icon=\"contact_mail\" title=\"Update Subscription\"/></span>"
+msgstr ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"contact_mail\" title=\"Aboneliği Güncelle\"/></span>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.ir_actions_server_view_form_update_record
+msgid ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"edit\" "
+"title=\"Update Record\"/></span>"
+msgstr ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"edit\" title=\"Kaydı Güncelle\"/></span>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_log_note
+msgid ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-"
+"icon=\"edit_square\" title=\"Log Note\"/></span>"
+msgstr ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"edit_square\" title=\"Kayıt Notu\"/></span>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_delay
+msgid ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-"
+"icon=\"hourglass_empty\" title=\"Delay\"/></span>"
+msgstr ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"hourglass_empty\" title=\"Gecikme\"/></span>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_mail
+msgid ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"mail\" "
+"title=\"Send Email\"/></span>"
+msgstr ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"mail\" title=\"E-posta Gönder\"/></span>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-"
+"icon=\"pause_circle\" title=\"Condition Delay\"/></span>"
+msgstr ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"pause_circle\" title=\"Koşul Gecikmesi\"/></span>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_action
+msgid ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"settings\" "
+"title=\"Server Action\"/></span>"
+msgstr ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"settings\" title=\"Sunucu Eylemi\"/></span>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_split
+msgid ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"signpost\" "
+"title=\"If/Else Split\"/></span>"
+msgstr ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"signpost\" title=\"Eğer/Değilse Böl\"/></span>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.ir_actions_server_view_form_create_activity
+msgid ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"verified\" "
+"title=\"Create an Activity\"/></span>"
+msgstr ""
+"<span class=\"o_mkauto_modal_icon\"><i class=\"oi\" data-icon=\"verified\" title=\"Aktivite Oluştur\"/></span>"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid "<span class=\"text-nowrap\">before cancelling</span>"
+msgstr "<span class=\"text-nowrap\">iptal etmeden önce</span>"
+
+#. module: marketing_automation
+#: model:ir.model.constraint,message:marketing_automation.constraint_marketing_activity_log_note_requires_body
+msgid "A Log Note step must contain note text."
+msgstr "Kayıt Notu adımı not metni içermelidir."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__ab_testing_winner_mailing_id
+msgid "A/B Campaign Winner Mailing"
+msgstr "A/B Kampanyası Kazanan E-postası"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__ab_testing_mailings_count
+msgid "A/B Test Mailings #"
+msgstr "A/B Test E-postaları #"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__ab_testing_completed
+msgid "A/B Testing Campaign Finished"
+msgstr "A/B Test Kampanyası Tamamlandı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Action State"
+msgstr "Aksiyon Durumu"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+msgid "Actions"
+msgstr "Aksiyonlar"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: marketing_automation
+#: model:ir.actions.act_window,name:marketing_automation.marketing_activity_action
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_ids
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_config_activities_menu
+#: model_terms:ir.ui.view,arch_db:marketing_automation.mailing_mailing_view_form_mkauto
+#: model_terms:ir.ui.view,arch_db:marketing_automation.mailing_mailing_view_list_mkauto
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_list
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__activity_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_search
+msgid "Activity"
+msgstr "Aktivite"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__activity_domain
+msgid "Activity Filter"
+msgstr "Aktivite Filtresi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__name
+msgid "Activity Name"
+msgstr "Aktivite Adı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__activity_type
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__activity_type
+msgid "Activity Type"
+msgstr "Aktivite Türü"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__subscribe_to_list_action__add
+msgid "Add"
+msgstr "Ekle"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Add Global Reply Path"
+msgstr "Genel Yanıt Yolu Ekle"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Add Step"
+msgstr "Adım Ekle"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/wizard/marketing_campaign_test.py:0
+msgid "Add at least one workflow step before launching a test."
+msgstr "Test başlatmadan önce en az bir iş akışı adımı ekleyin."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Add participant to"
+msgstr "Katılımcı ekle:"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Add to Campaign"
+msgstr "Kampanyaya Ekle"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Add to Confirmed List"
+msgstr "Onaylı Listeye Ekle"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_date_delay_order__after
+msgid "After"
+msgstr "Sonra"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__activity
+msgid "After another activity"
+msgstr "Başka bir aktiviteden sonra"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "All selected Dynamic Lists must target the same model as the campaign."
+msgstr "Seçilen tüm Dinamik Listeler kampanyayla aynı modeli hedeflemelidir."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__webhook_allow_create
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Allow Create"
+msgstr "Oluşturmaya İzin Ver"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__enroll_multiple
+msgid "Allow records to enter this campaign more than once over time."
+msgstr ""
+"Kayıtların zaman içinde bu kampanyaya birden fazla kez girmesine izin verin."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__allowed_parent_ids
+msgid "Allowed Parent"
+msgstr "İzin Verilen Üst"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__allowed_trigger_type_ui
+msgid "Allowed Trigger Type Ui"
+msgstr "İzin Verilen Tetikleyici Türü Arayüzü"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__is_auto_campaign
+msgid "Allows us to filter relevant Campaigns"
+msgstr "İlgili Kampanyaları filtrelememize olanak tanır"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid ""
+"An If/Else Split cannot be inserted directly ahead of multiple parallel "
+"branches."
+msgstr ""
+"Bir Eğer/Değilse Böl, birden fazla paralel dalın hemen önüne eklenemez."
+
+#. module: marketing_automation
+#: model:ir.model.constraint,message:marketing_automation.constraint_marketing_activity_subscribe_requires_list
+msgid ""
+"An Update Subscription step requires both a mailing list and an action."
+msgstr ""
+"Aboneliği Güncelle adımı hem bir posta listesi hem de bir eylem gerektirir."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "An activity cannot be triggered by itself."
+msgstr "Bir aktivite kendisi tarafından tetiklenemez."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_type__anniversary
+msgid "Anniversary"
+msgstr "Yıl Dönümü"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__anniversary_dt
+msgid "Anniversary Enrollment Date"
+msgstr "Yıl Dönümü Kayıt Tarihi"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid ""
+"Append <code>/test</code> for a dry run that rolls back all writes. While "
+"the campaign is Draft, matched or created record IDs are echoed in the "
+"response."
+msgstr ""
+"Tüm yazmaları geri alan bir deneme çalıştırması için <code>/test</code> ekleyin. Kampanya Taslak durumundayken eşleşen veya oluşturulan kayıt kimlikleri yanıtta geri yansıtılır."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid ""
+"As a new subscriber, you receive early access to release notes and a special"
+" welcome discount on your next order."
+msgstr ""
+"Yeni bir abone olarak sürüm notlarına erken erişim ve bir sonraki siparişinizde özel bir hoş geldin indirimi alırsınız."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid ""
+"Ask new newsletter subscribers to verify their email address and add "
+"confirmed contacts to a dedicated list."
+msgstr ""
+"Yeni bülten abonelerinden e-posta adreslerini doğrulamalarını isteyin ve onaylanmış kontakları özel bir listeye ekleyin."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+msgid "Audience Filter"
+msgstr "Hedef Kitle Filtresi"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/campaign_flow_view.js:0
+msgid "Auto-size Text"
+msgstr "Metni Otomatik Boyutlandır"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__is_auto_campaign
+msgid "Automatically Generated Campaign"
+msgstr "Otomatik Olarak Oluşturulan Kampanya"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_search
+msgid "Automation Campaign"
+msgstr "Otomasyon Kampanyası"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_date_delay_order__before
+msgid "Before"
+msgstr "Önce"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__begin
+msgid "Beginning of workflow"
+msgstr "İş akışının başı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__subscribe_to_list_action
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_subscribe
+msgid "Behavior"
+msgstr "Davranış"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Blacklist Bounced Address"
+msgstr "İletilemeyen Adresi Kara Listeye Al"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__blacklisted_enroll_type
+msgid "Blacklisted Enroll Type"
+msgstr "Kara Listeye Alınan Kayıt Türü"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type_ui__bounce
+msgid "Bounced"
+msgstr "İletilmeyen"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__bounced_ratio
+msgid "Bounced Ratio"
+msgstr "İletilmeyen Oranı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Bounces"
+msgstr "İletilemeyenler"
+
+#. module: marketing_automation
+#: model:ir.module.module,summary:base.module_marketing_automation
+msgid ""
+"Build automated branching email and action journeys with a visual horizontal"
+" flow editor, multi-mode enrollment, webhooks, and trace analytics"
+msgstr ""
+"Görsel yatay akış düzenleyici, çok modlu kayıt, webhook'lar ve iz analitiği ile otomatik dallanan e-posta ve eylem yolculukları oluşturun"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_kanban
+msgid "COMPLETED"
+msgstr "TAMAMLANDI"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__campaign_id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__campaign_id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__campaign_id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__campaign_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_search
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_search
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
+msgid "Campaign"
+msgstr "Kampanya"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "Campaign '%(camp)s' targets %(expected)s, not %(got)s."
+msgstr "'%(camp)s' kampanyası %(got)s değil %(expected)s hedefliyor."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/campaign_flow_view.js:0
+msgid "Campaign Flow"
+msgstr "Kampanya Akışı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__name
+msgid "Campaign Identifier"
+msgstr "Kampanya Tanımlayıcı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__title
+msgid "Campaign Name"
+msgstr "Kampanya Adı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__campaign_title
+msgid "Campaign Title"
+msgstr "Kampanya Başlığı"
+
+#. module: marketing_automation
+#: model:ir.actions.act_window,name:marketing_automation.marketing_campaign_action
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_campaigns_menu
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_list
+msgid "Campaigns"
+msgstr "Kampanyalar"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__can_be_triggering_activity
+msgid "Can Be Triggering Activity"
+msgstr "Tetikleyen Aktivite Olabilir"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__collect_reply_early_end
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_reply_trigger
+msgid "Cancel main workflow when triggered?"
+msgstr "Tetiklenince ana iş akışı iptal edilsin mi?"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_activity__validity_duration
+msgid ""
+"Cancel pending executions once the configured window passes after "
+"scheduling."
+msgstr ""
+"Planlamadan sonra yapılandırılan süre geçtiğinde bekleyen yürütmeleri iptal et."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_participant__state__canceled
+msgid "Canceled"
+msgstr "İptal Edildi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_trace.py:0
+msgid "Canceled after email event '%(evt)s' occurred."
+msgstr "'%(evt)s' e-posta olayı gerçekleştikten sonra iptal edildi."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_trace.py:0
+msgid "Canceled because an upstream branch terminated."
+msgstr "Üst akış dalı sonlandığı için iptal edildi."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_trace.py:0
+msgid "Canceled because participant replied to an email."
+msgstr "Katılımcı bir e-postaya yanıt verdiği için iptal edildi."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_trace.py:0
+msgid "Canceled manually by user."
+msgstr "Kullanıcı tarafından manuel olarak iptal edildi."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_trace__state__canceled
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/community_extensions.py:0
+msgid ""
+"Cannot delete UTM campaign(s) linked to Marketing Automation campaign(s): "
+"%(names)s."
+msgstr ""
+"Pazarlama Otomasyonu kampanyalarına bağlı UTM kampanyaları silinemez: %(names)s."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/community_extensions.py:0
+msgid ""
+"Cannot delete a mailing that is still attached to marketing automation "
+"step(s): %(steps)s."
+msgstr ""
+"Pazarlama otomasyonu adımlarına hâlâ bağlı olan bir e-posta silinemez: %(steps)s."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid ""
+"Cannot move step '%(step)s' to a different parent after real participant "
+"traces exist."
+msgstr ""
+"Gerçek katılımcı izleri varken '%(step)s' adımı farklı bir üst öğeye taşınamaz."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Cannot update mailing list subscription without an email address."
+msgstr "E-posta adresi olmadan posta listesi aboneliği güncellenemez."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__view_coordinates
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__view_coordinates
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Canvas Coordinates"
+msgstr "Tuval Koordinatları"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Canvas coordinates must be stored as a JSON object."
+msgstr "Tuval koordinatları bir JSON nesnesi olarak saklanmalıdır."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__child_ids
+msgid "Child Activities"
+msgstr "Alt Aktiviteler"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__child_ids
+msgid "Child Traces"
+msgstr "Alt İzler"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_test_view_form
+msgid "Choose a sample"
+msgstr "Bir örnek seçin"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Choose how you would like to begin this workflow"
+msgstr "Bu iş akışına nasıl başlamak istediğinizi seçin"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Choose mailing lists..."
+msgstr "Posta listeleri seçin..."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Claim Welcome Offer"
+msgstr "Hoş Geldin Teklifini Al"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid ""
+"Click the button below to verify your email address and finish joining our "
+"newsletter updates list."
+msgstr ""
+"E-posta adresinizi doğrulamak ve bülten güncelleme listemize katılmayı tamamlamak için aşağıdaki düğmeye tıklayın."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type_ui__click
+msgid "Clicked"
+msgstr "Tıklandı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Clicked At"
+msgstr "Tıklanma Zamanı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__links_click_datetime
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Clicked On"
+msgstr "Tıklandığı Tarih"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Clicked Participants"
+msgstr "Tıklayan Katılımcılar"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__link_tracker_click_count
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_list
+msgid "Clicks"
+msgstr "Tıklamalar"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__color
+msgid "Color Index"
+msgstr "Renk Dizini"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Commercial prospection"
+msgstr "Ticari Prospeksiyon"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+msgid "Communicate"
+msgstr "İletişim"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_participant__state__completed
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_search
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__completed_participant_count
+msgid "Completed Participant Count"
+msgstr "Tamamlanan Katılımcı Sayısı"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid "Condition Delay"
+msgstr "Koşul Gecikmesi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__trigger_type_category
+msgid "Condition Mode"
+msgstr "Koşul Modu"
+
+#. module: marketing_automation
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_configuration_menu
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: model:ir.actions.act_window,name:marketing_automation.marketing_campaign_create_reply_trigger
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_reply_trigger
+msgid "Configure Reply Path"
+msgstr "Yanıt Yolunu Yapılandır"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "Configure at least one workflow step before starting the campaign."
+msgstr "Kampanyayı başlatmadan önce en az bir iş akışı adımı yapılandırın."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Configure email"
+msgstr "E-postayı yapılandır"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Confirm Subscription"
+msgstr "Aboneliği Onayla"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Confirm Your Email Address"
+msgstr "E-posta Adresinizi Onaylayın"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Contact replied to our partnership outreach. Follow up promptly."
+msgstr "Kontak ortaklık iletişimize yanıt verdi. Hemen takip edin."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/community_extensions.py:0
+msgid "Contact unsubscribed from the linked mailing list."
+msgstr "Kontak bağlı posta listesinden çıktı."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Coordinate '%(key)s.%(axis)s' must be numeric."
+msgstr "'%(key)s.%(axis)s' koordinatı sayısal olmalıdır."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Coordinate entry '%(key)s' must define numeric x and y values."
+msgstr "'%(key)s' koordinat girişi sayısal x ve y değerleri tanımlamalıdır."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/cross_app_enrollment.js:0
+msgid "Could not enroll participants."
+msgstr "Katılımcılar kaydedilemedi."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
+msgid "Create Date"
+msgstr "Oluşturma Tarihi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_action
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_delay
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_log_note
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_mail
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_split
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_subscribe
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid "Create Step"
+msgstr "Adım Oluştur"
+
+#. module: marketing_automation
+#: model_terms:ir.actions.act_window,help:marketing_automation.marketing_campaign_action
+msgid "Create a Campaign"
+msgstr "Kampanya Oluştur"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/campaign_template_dialog.js:0
+msgid "Create a Marketing Automation Campaign"
+msgstr "Pazarlama Otomasyonu Kampanyası Oluştur"
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.ir_actions_server_view_form_create_activity
+msgid "Create an Activity"
+msgstr "Aktivite Oluştur"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__webhook_allow_create
+msgid "Create records from create_values when search_domain matches nothing."
+msgstr ""
+"search_domain hiçbir şeyle eşleşmediğinde create_values değerlerinden kayıt oluştur."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__create_uid
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__create_uid
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__create_uid
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__create_uid
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__create_date
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__create_date
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__create_date
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__create_date
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_type__date
+msgid "Date"
+msgstr "Tarih"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_date_field_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Date Field"
+msgstr "Tarih Alanı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__ab_testing_schedule_datetime
+msgid ""
+"Date that will be used to know when to determine and send the winner mailing"
+msgstr ""
+"Kazanan e-postanın ne zaman belirlenip gönderileceğini bilmek için kullanılacak tarih"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__interval_type__days
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__validity_duration_type__days
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_date_delay_type__days
+msgid "Days"
+msgstr "Günler"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid ""
+"Deduplication field must be a stored char, text, integer, selection, or "
+"many2one field on the target model."
+msgstr ""
+"Tekilleştirme alanı hedef modelde saklanan bir char, text, integer, selection veya many2one alanı olmalıdır."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_unique_field_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Deduplication via"
+msgstr "Tekilleştirme Alanı"
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+#: model:ir.actions.act_window,name:marketing_automation.marketing_campaign_create_trigger
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Define a Trigger"
+msgstr "Tetikleyici Tanımla"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_date_delay_number
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_delay
+msgid "Delay"
+msgstr "Gecikme"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Delay Count"
+msgstr "Gecikme Sayısı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_date_delay_order
+msgid "Delay Order"
+msgstr "Gecikme Sırası"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__interval_type
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_date_delay_type
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Delay Unit"
+msgstr "Gecikme Birimi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_participant.py:0
+msgid "Deleted record #%(rid)s"
+msgstr "Silinen kayıt #%(rid)s"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid ""
+"Deliver an introductory catalog and a week-later partnership check-in, "
+"logging an internal note whenever a contact replies."
+msgstr ""
+"Bir tanıtım kataloğu ve bir hafta sonra ortaklık takibi gönderin; bir kontak yanıt verdiğinde dahili bir not kaydedin."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Delivery Logs"
+msgstr "Teslimat Günlükleri"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Delivery Metrics"
+msgstr "Teslimat Ölçümleri"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Delivery Status"
+msgstr "Teslimat Durumu"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__description
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: marketing_automation
+#: model:res.groups,comment:marketing_automation.group_marketing_automation_user
+msgid ""
+"Design automated marketing flows, manage participants, run tests, and review"
+" trace analytics."
+msgstr ""
+"Otomatik pazarlama akışları tasarlayın, katılımcıları yönetin, testler çalıştırın ve iz analitiğini inceleyin."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.ir_actions_server_view_form_update_record
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_action
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_delay
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_log_note
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_mail
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_split
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_subscribe
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_test_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_reply_trigger
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Discard"
+msgstr "Sil"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Discover our product catalog"
+msgstr "Ürün kataloğumuzu keşfedin"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_ir_actions_server__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_filter__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_list__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_mailing__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_trace__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_trace_report__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__display_name
+#: model:ir.model.fields,field_description:marketing_automation.field_utm_campaign__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Double Opt-in"
+msgstr "Çift Onay"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__state__draft
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__mailing_filter_ids
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_config_dynamic_lists_menu
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Dynamic Lists"
+msgstr "Dinamik Listeler"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Each filter condition must contain a field, operator, and value."
+msgstr "Her filtre koşulu bir alan, operatör ve değer içermelidir."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__activity_type__mail
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__mass_mailing_id_mailing_type__mail
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_category__mail
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_category_ui__mail
+msgid "Email"
+msgstr "E-posta"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Email Template"
+msgstr "E-posta Şablonu"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr "E-posta yazma sihirbazı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Email delivery error."
+msgstr "E-posta teslimat hatası."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/community_extensions.py:0
+msgid "Email sending failed."
+msgstr "E-posta gönderimi başarısız."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Email sending was canceled."
+msgstr "E-posta gönderimi iptal edildi."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__cron_enroll_failure_dt
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_list
+msgid "Enroll Failure"
+msgstr "Kayıt Hatası"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_recipients_count
+msgid "Enroll Recipients Count"
+msgstr "Kaydedilen Alıcı Sayısı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Enrollment"
+msgstr "Kayıt"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "Enrollment date delay must be zero or greater."
+msgstr "Kayıt tarihi gecikmesi sıfır veya daha büyük olmalıdır."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid ""
+"Enrollment date field must be a stored date or datetime field on the target "
+"model."
+msgstr ""
+"Kayıt tarihi alanı hedef modelde saklanan bir date veya datetime alanı olmalıdır."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_trace__state__error
+msgid "Error"
+msgstr "Hata"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_type__action
+msgid "Event"
+msgstr "Etkinlik"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_action_type
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Event Type"
+msgstr "Etkinlik Türü"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Every entry in create_values must be a non-empty JSON object."
+msgstr ""
+"create_values içindeki her giriş boş olmayan bir JSON nesnesi olmalıdır."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_search
+msgid "Exclude Test"
+msgstr "Testi Hariç Tut"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__cron_activities_failure_dt
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_list
+msgid "Execution Failure"
+msgstr "Yürütme Hatası"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/participant_trace_flow_view.js:0
+msgid "Execution failed."
+msgstr "Yürütme başarısız."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid ""
+"Existing workflow steps may reference fields or mailings designed for the "
+"previous target model. Review or replace them before starting."
+msgstr ""
+"Mevcut iş akışı adımları önceki hedef model için tasarlanmış alanlara veya e-postalara başvurabilir. Başlamadan önce bunları inceleyin veya değiştirin."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Explore Resources"
+msgstr "Kaynakları Keşfet"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid ""
+"Explore our curated lineup of solutions built to streamline team "
+"productivity and lower operating costs."
+msgstr ""
+"Ekip verimliliğini artırmak ve işletme maliyetlerini düşürmek için tasarlanmış özenle seçilmiş çözümlerimize göz atın."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Exploring a potential partnership"
+msgstr "Potansiyel bir ortaklığı keşfetme"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Extra Filter"
+msgstr "Ek Filtre"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_search
+msgid "Failed Cron"
+msgstr "Başarısız Zamanlanmış Görev"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/community_extensions.py:0
+msgid ""
+"Failed deliveries for Marketing Automation mailings must be managed from the"
+" campaign workflow rather than retried directly."
+msgstr ""
+"Pazarlama Otomasyonu e-postalarının başarısız teslimatları doğrudan yeniden denenmek yerine kampanya iş akışından yönetilmelidir."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Failure Note"
+msgstr "Başarısızlık Notu"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Field '%(field)s' expects an integer record ID."
+msgstr "'%(field)s' alanı bir tamsayı kayıt kimliği bekler."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_domain
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type_category__domain
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_type__domain
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Filter"
+msgstr "Filtre"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+msgid "Filter Domain"
+msgstr "Filtre Etki Alanı"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Fit Graph to View"
+msgstr "Grafiği Görünüme Sığdır"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+msgid "Flow Rules"
+msgstr "Akış Kuralları"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid ""
+"Following up on our catalog note—reply directly if you would like a short "
+"walkthrough or tailored pricing proposal."
+msgstr ""
+"Katalog notumuzu takip ediyoruz—kısa bir tanıtım turu veya size özel bir fiyat teklifi isterseniz doğrudan yanıtlayın."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Generate participants"
+msgstr "Katılımcıları Oluştur"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Glad to Have You With Us"
+msgstr "Bize Katıldığınız İçin Memnunuz"
+
+#. module: marketing_automation
+#: model:ir.model.constraint,message:marketing_automation.constraint_marketing_activity_collect_reply_must_be_root
+msgid "Global Reply Path steps cannot have a parent activity."
+msgstr "Genel Yanıt Yolu adımlarının üst aktivitesi olamaz."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Global Reply Path steps must remain at the top level."
+msgstr "Genel Yanıt Yolu adımları üst düzeyde kalmalıdır."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__collect_reply
+msgid "Global reply"
+msgstr "Genel yanıt"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid ""
+"Greet eligible contacts by email, label engaged clickers as Hot, and "
+"schedule verification for bounced addresses."
+msgstr ""
+"Uygun kontaklara e-posta ile selam verin, etkileşimli tıklayıcıları Sıcak olarak etiketleyin ve iletilmeyen adresler için doğrulama planlayın."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Has Limit"
+msgstr "Sınır Var"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__interval_type__hours
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__validity_duration_type__hours
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_date_delay_type__hours
+msgid "Hours"
+msgstr "Saat"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_ir_actions_server__id
+#: model:ir.model.fields,field_description:marketing_automation.field_mail_compose_message__id
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_filter__id
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_list__id
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_mailing__id
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_trace__id
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_trace_report__id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__id
+#: model:ir.model.fields,field_description:marketing_automation.field_utm_campaign__id
+msgid "ID"
+msgstr "ID"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösterecek simge."
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__message_has_error
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_split
+msgid "If/Else Split"
+msgstr "Eğer/Değilse Böl"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid ""
+"If/Else Splits and Condition Delays cannot be added directly as the first "
+"root step. Insert a Delay or Email step first."
+msgstr ""
+"Eğer/Değilse Böl ve Koşul Gecikmesi doğrudan ilk kök adım olarak eklenemez. Önce bir Gecikme veya E-posta adımı ekleyin."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid ""
+"If/Else Splits and Condition Delays cannot be inserted directly as the first"
+" root step."
+msgstr ""
+"Eğer/Değilse Böl ve Koşul Gecikmesi doğrudan ilk kök adım olarak eklenemez."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type_category__interaction
+msgid "Interaction"
+msgstr "Etkileşim"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Invalid relational command on field '%(field)s'."
+msgstr "'%(field)s' alanında geçersiz ilişkisel komut."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__is_admin_and_debug
+msgid "Is Admin And Debug"
+msgstr "Yönetici ve Hata Ayıklama"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__is_mailing_campaign_activated
+msgid "Is Mailing Campaign Activated"
+msgstr "Posta Kampanyası Etkinleştirildi mi"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Kind"
+msgstr "Tür"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__last_sync_date
+msgid "Last Sync"
+msgstr "Son Eşitleme"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__write_uid
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__write_uid
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__write_uid
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__write_uid
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__write_date
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__write_date
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__write_date
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__write_date
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_test_view_form
+msgid "Launch"
+msgstr "Başlat"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_marketing_campaign_test
+msgid "Launch Marketing Campaign Test"
+msgstr "Pazarlama Kampanyası Testini Başlat"
+
+#. module: marketing_automation
+#: model:ir.actions.act_window,name:marketing_automation.marketing_campaign_test_action
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_test_view_form
+msgid "Launch a test"
+msgstr "Test başlat"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__crm_lead_count
+msgid "Leads/Opportunities count"
+msgstr "Adaylar/Fırsatlar sayısı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Let's Start a Conversation"
+msgstr "Bir Konuşma Başlayalım"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Limit Count"
+msgstr "Sınır Sayısı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Limit Unit"
+msgstr "Sınır Birimi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: model:ir.actions.act_window,name:marketing_automation.link_tracker_action_marketing_campaign
+#: model_terms:ir.ui.view,arch_db:marketing_automation.link_tracker_view_graph_mkauto
+msgid "Link Statistics"
+msgstr "Bağlantı İstatistikleri"
+
+#. module: marketing_automation
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_reporting_link_menu
+msgid "Link Tracker"
+msgstr "Bağlantı İzleyici"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_search
+msgid "Linked Mailing"
+msgstr "Bağlı E-posta Gönderimi"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_search
+msgid "Linked Server Action"
+msgstr "Bağlı Sunucu Eylemi"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+msgid "List Action"
+msgstr "Liste Eylemi"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Load a Template"
+msgstr "Şablon Yükle"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__webhook_log_calls
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Log Calls"
+msgstr "Çağrıları Kaydet"
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__activity_type__log_note
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_log_note
+msgid "Log Note"
+msgstr "Kayıt Notu"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Log Sales Reply Note"
+msgstr "Satış Yanıtı Notu Kaydet"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Log on record:"
+msgstr "Kayda işle:"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__mail_bounce
+msgid "Mail: bounced"
+msgstr "E-posta: iletilmedi"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__mail_click
+msgid "Mail: clicked"
+msgstr "E-posta: tıklandı"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__mail_not_click
+msgid "Mail: not clicked"
+msgstr "E-posta: tıklanmadı"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__mail_not_open
+msgid "Mail: not opened"
+msgstr "E-posta: açılmadı"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__mail_not_reply
+msgid "Mail: not replied"
+msgstr "E-posta: yanıtlanmadı"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__mail_open
+msgid "Mail: opened"
+msgstr "E-posta: açıldı"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__mail_reply
+msgid "Mail: replied"
+msgstr "E-posta: yanıtlandı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__mass_mailing_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_mail
+msgid "Mailing"
+msgstr "E-posta Gönderimi"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_mailing_filter
+msgid "Mailing Dynamic List"
+msgstr "Posta Dinamik Listesi"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_mailing_list
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__subscribe_to_list_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_subscribe
+msgid "Mailing List"
+msgstr "E-Posta Grubu"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__activity_type__subscribe_to_list
+msgid "Mailing List Subscription"
+msgstr "Posta Listesi Aboneliği"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__mailing_list_ids
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Mailing Lists"
+msgstr "E-Posta Grupları"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_mailing_trace
+msgid "Mailing Statistics"
+msgstr "Posta İstatistikleri"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__mailing_trace_status
+msgid "Mailing Status"
+msgstr "Posta Durumu"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "Mailing list subscription triggers are only supported for Contacts."
+msgstr ""
+"Posta listesi aboneliği tetikleyicileri yalnızca Kontaklar için desteklenir."
+
+#. module: marketing_automation
+#: model:ir.actions.act_window,name:marketing_automation.mailing_mailing_action
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__campaign_mass_mailing_count
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__mass_mailing_count
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_config_mailings_menu
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_list
+msgid "Mailings"
+msgstr "Postalamalar"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_type__on_demand
+msgid "Manual"
+msgstr "Manuel"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Marketing"
+msgstr "Pazarlama"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_ir_actions_server__marketing_activity_ids
+#: model:ir.model.fields,field_description:marketing_automation.field_ir_cron__marketing_activity_ids
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_mailing__marketing_activity_ids
+msgid "Marketing Activities"
+msgstr "Pazarlama Aktiviteleri"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_marketing_activity
+#: model:ir.model.fields,field_description:marketing_automation.field_mail_compose_message__marketing_activity_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+msgid "Marketing Activity"
+msgstr "Pazarlama Aktivitesi"
+
+#. module: marketing_automation
+#: model:ir.module.module,shortdesc:base.module_marketing_automation
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_menu
+#: model:res.groups.privilege,name:marketing_automation.res_groups_privilege_automation
+msgid "Marketing Automation"
+msgstr "Pazarlama Otomasyonu"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+#: model:ir.actions.act_window,name:marketing_automation.mailing_mailing_action_view_form
+msgid "Marketing Automation Mailing"
+msgstr "Pazarlama Otomasyonu E-posta Gönderimi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: model:ir.actions.act_window,name:marketing_automation.mail_mass_mailing_action_marketing_automation
+msgid "Marketing Automation Mailings"
+msgstr "Pazarlama Otomasyonu E-posta Gönderimleri"
+
+#. module: marketing_automation
+#: model:ir.actions.server,name:marketing_automation.ir_cron_activity_check_activities_status_ir_actions_server
+msgid "Marketing Automation: check activities status"
+msgstr "Pazarlama Otomasyonu: aktivite durumlarını denetle"
+
+#. module: marketing_automation
+#: model:ir.actions.server,name:marketing_automation.ir_cron_campaign_execute_activities_ir_actions_server
+msgid "Marketing Automation: execute activities"
+msgstr "Pazarlama Otomasyonu: aktiviteleri yürüt"
+
+#. module: marketing_automation
+#: model:ir.actions.server,name:marketing_automation.ir_cron_campaign_sync_participants_ir_actions_server
+msgid "Marketing Automation: sync participants"
+msgstr "Pazarlama Otomasyonu: katılımcıları eşitle"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_marketing_campaign
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Marketing Campaign"
+msgstr "Pazarlama Kampanyası"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_marketing_participant
+msgid "Marketing Participant"
+msgstr "Pazarlama Katılımcısı"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/participant_trace_flow_view.js:0
+#: model:ir.model,name:marketing_automation.model_marketing_trace
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_trace__marketing_trace_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Marketing Trace"
+msgstr "Pazarlama İzi"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_mailing_mailing
+msgid "Mass Mailing"
+msgstr "Toplu E-Posta"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__mass_mailing_id_mailing_type
+msgid "Mass Mailing Id Mailing Type"
+msgstr "Toplu E-posta Kimliği Posta Türü"
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_mailing_trace_report
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__mailing_trace_ids
+msgid "Mass Mailing Statistics"
+msgstr "Toplu Postalama İstatistikleri"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__mailing_mail_ids
+msgid "Mass Mailings"
+msgstr "Toplu Postalamalar"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Matches filter rules"
+msgstr "Filtre kurallarıyla eşleşiyor"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, ör. kontrol listesi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__model_name
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
+msgid "Model"
+msgstr "Model"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__model_name
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__model_name
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__model_name
+msgid "Model Name"
+msgstr "Model Adı"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__interval_type__months
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__validity_duration_type__months
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_date_delay_type__months
+msgid "Months"
+msgstr "Aylar"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_list
+msgid "Name"
+msgstr "Adı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Negative Branch"
+msgstr "Olumsuz Dal"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_search
+msgid "New"
+msgstr "Yeni"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "New Email"
+msgstr "Yeni E-posta"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+msgid "New Path"
+msgstr "Yeni Yol"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Nice to meet you"
+msgstr "Tanıştığımıza Memnun Oldum"
+
+#. module: marketing_automation
+#: model:res.groups.privilege,placeholder:marketing_automation.res_groups_privilege_automation
+msgid "No"
+msgstr "Hayır"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__is_split_no
+msgid "No Branch"
+msgstr "Dal Yok"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "No email mailing is assigned to this step."
+msgstr "Bu adıma atanmış bir e-posta gönderimi yok."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "No mailing list is assigned to this step."
+msgstr "Bu adıma atanmış bir posta listesi yok."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "No server action is assigned to this step."
+msgstr "Bu adıma atanmış bir sunucu eylemi yok."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type_ui__not_click
+msgid "Not clicked"
+msgstr "Tıklanmadı"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type_ui__not_open
+msgid "Not opened"
+msgstr "Açılmadı"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type_ui__not_reply
+msgid "Not replied"
+msgstr "Yanıtlanmadı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+msgid "Note Text"
+msgstr "Not Metni"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__log_note_body
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_log_note
+msgid "Note to Log"
+msgstr "Kaydedilecek Not"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__mailing_mail_count
+msgid "Number of Mass Mailing"
+msgstr "Toplu Posta Sayısı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__click_count
+msgid "Number of clicks generated by the campaign"
+msgstr "Kampanya tarafından oluşturulan tıklamaların sayısı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "İşlem gerektiren mesaj sayısı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__trigger_type_ui
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_split
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid "On"
+msgstr "Tetikleyen Olay"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid ""
+"Only System Administrators may configure, modify, or rotate webhook "
+"triggers."
+msgstr ""
+"Webhook tetikleyicilerini yalnızca Sistem Yöneticileri yapılandırabilir, değiştirebilir veya yenileyebilir."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Only link commands are permitted on field '%(field)s' via webhook."
+msgstr ""
+"Webhook aracılığıyla '%(field)s' alanında yalnızca bağlantı komutlarına izin verilir."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type_ui__open
+msgid "Opened"
+msgstr "Açıldı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Opened At"
+msgstr "Açılma Zamanı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Opened Participants"
+msgstr "Açan Katılımcılar"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__opened_ratio
+msgid "Opened Ratio"
+msgstr "Açılma Oranı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Opens"
+msgstr "Açılmalar"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Options"
+msgstr "Seçenekler"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Our Latest Catalog Is Ready"
+msgstr "En Son Kataloğumuz Hazır"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__parent_id
+msgid "Parent Activity"
+msgstr "Üst Aktivite"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Parent Step"
+msgstr "Üst Adım"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__parent_id
+msgid "Parent Trace"
+msgstr "Üst İz"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__participant_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_search
+msgid "Participant"
+msgstr "Katılımcı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_participant.py:0
+msgid "Participant #%(pid)s"
+msgstr "Katılımcı #%(pid)s"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__resource_ref
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_list
+msgid "Participant Name"
+msgstr "Katılımcı Adı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_participant.py:0
+msgid "Participant enrollment was canceled."
+msgstr "Katılımcı kaydı iptal edildi."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_participant.py:0
+msgid "Participant marked as completed."
+msgstr "Katılımcı tamamlandı olarak işaretlendi."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "Participant synchronization failed: %(err)s"
+msgstr "Katılımcı eşitlemesi başarısız: %(err)s"
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: code:addons/marketing_automation/static/src/js/cross_app_enrollment.js:0
+#: model:ir.actions.act_window,name:marketing_automation.marketing_participant_action_campaign
+#: model:ir.actions.act_window,name:marketing_automation.marketing_participants_action_mail
+#: model:ir.actions.act_window,name:marketing_automation.marketing_participants_action_reporting
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__participant_ids
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_reporting_participants_menu
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_graph
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_pivot
+msgid "Participants"
+msgstr "Katılımcılar"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_multiple
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Participants can re-enroll"
+msgstr "Katılımcılar yeniden kaydolabilir"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__responsible_partner_id
+msgid "Partner-related data of the user"
+msgstr "Kullanıcının iş ortağıyla ilgili verileri"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Partnership Follow-Up"
+msgstr "Ortaklık Takibi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/controllers/webhook.py:0
+msgid "Payload must include 'search_domain' and/or 'create_values'."
+msgstr "Yük 'search_domain' ve/veya 'create_values' içermelidir."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Please confirm your subscription"
+msgstr "Lütfen aboneliğinizi onaylayın"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__enroll_unique_field_id
+msgid ""
+"Prevent enrolling multiple records that share the same value on this field."
+msgstr ""
+"Bu alanda aynı değeri paylaşan birden fazla kaydın kaydedilmesini önleyin."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__processed
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_trace__state__processed
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Processed"
+msgstr "İşlendi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__processed_triggers
+msgid "Processed Triggers"
+msgstr "İşlenen Tetikleyiciler"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_kanban
+msgid "RUNNING"
+msgstr "DEVAM EDİYOR"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__received_ratio
+msgid "Received Ratio"
+msgstr "Alınma Oranı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Recipient Email"
+msgstr "Alıcı E-postası"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_filter__mailing_model_id
+msgid "Recipients Model"
+msgstr "Alıcı Modeli"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__resource_ref
+msgid "Record"
+msgstr "Kayıt"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__res_id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__res_id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__res_id
+msgid "Record ID"
+msgstr "Kayıt ID"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Record ID only"
+msgstr "Yalnızca Kayıt ID"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/controllers/webhook.py:0
+msgid "Record creation is disabled on this webhook campaign."
+msgstr "Bu webhook kampanyasında kayıt oluşturma devre dışı."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Record did not match the activity filter domain."
+msgstr "Kayıt, aktivite filtresi etki alanıyla eşleşmedi."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_participant.py:0
+msgid "Record no longer satisfies the enrollment criteria."
+msgstr "Kayıt artık kayıt ölçütlerini karşılamıyor."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__rejected
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_participant__state__rejected
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_trace__state__rejected
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Rejected"
+msgstr "Reddedildi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Relational field '%(field)s' must be a list of link commands."
+msgstr "'%(field)s' ilişkisel alanı bir bağlantı komutları listesi olmalıdır."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__subscribe_to_list_action__remove
+#: model_terms:ir.ui.view,arch_db:marketing_automation.ir_actions_server_view_form_update_record
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_action
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_delay
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_log_note
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_mail
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_split
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_subscribe
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid "Remove"
+msgstr "Kaldır"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Remove participant from"
+msgstr "Katılımcıyı kaldır:"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Renew"
+msgstr "Yenile"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type_ui__reply
+msgid "Replied"
+msgstr "Cevaplandı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Replied At"
+msgstr "Yanıtlanma Zamanı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Replied Participants"
+msgstr "Yanıtlayan Katılımcılar"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__replied_ratio
+msgid "Replied Ratio"
+msgstr "Cevaplanma Oranı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Replies"
+msgstr "Cevaplar"
+
+#. module: marketing_automation
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_reporting_menu
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Request Details"
+msgstr "Ayrıntıları İste"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__require_sync
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__require_sync
+msgid "Require Sync"
+msgstr "Eşitleme Gerekli"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Reset Zoom to 100%"
+msgstr "Yakınlaştırmayı %100'e Sıfırla"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
+msgid "Resource Name"
+msgstr "Kaynak Adı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__user_id
+#: model:ir.model.fields,field_description:marketing_automation.field_utm_campaign__user_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__responsible_partner_id
+msgid "Responsible Partner"
+msgstr "Sorumlu Cari"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_reply_trigger
+msgid ""
+"Route participants onto a dedicated branch whenever they reply to any "
+"campaign email."
+msgstr ""
+"Katılımcılar herhangi bir kampanya e-postasına yanıt verdiğinde onları özel bir dala yönlendir."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Run"
+msgstr "Çalıştır"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__state__running
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_participant__state__running
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_search
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_search
+msgid "Running"
+msgstr "Devam Eden"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/cross_app_enrollment.js:0
+msgid "Running Campaigns"
+msgstr "Devam Eden Kampanyalar"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__running_participant_count
+msgid "Running Participant Count"
+msgstr "Devam Eden Katılımcı Sayısı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.ir_actions_server_view_form_update_record
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_action
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_delay
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_log_note
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_mail
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_split
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_subscribe
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_reply_trigger
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.mailing_mailing_view_form_mkauto
+msgid "Save and Go Back"
+msgstr "Kaydet ve Geri Dön"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__schedule_date
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_search
+msgid "Schedule Date"
+msgstr "Planlanan Tarih"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__scheduling_calendar_id
+msgid ""
+"Schedule hour and day delays strictly within this calendar's working hours."
+msgstr ""
+"Saat ve gün gecikmelerini yalnızca bu takvimin çalışma saatleri içinde planlayın."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_trace__state__scheduled
+msgid "Scheduled"
+msgstr "Planlandı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Scheduled On"
+msgstr "Planlanmış"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "Scheduled activity execution failed: %(err)s"
+msgstr "Planlanan aktivite yürütmesi başarısız: %(err)s"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+msgid "Scheduling & Conditions"
+msgstr "Planlama ve Koşullar"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_search
+msgid "Search Campaigns"
+msgstr "Kampanyalarda Ara"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
+msgid "Search Participants"
+msgstr "Katılımcılarda Ara"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_search
+msgid "Search Traces"
+msgstr "İzlerde Ara"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_search
+msgid "Search Workflow Steps"
+msgstr "İş Akışı Adımlarında Ara"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "See Participants"
+msgstr "Katılımcıları Gör"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/cross_app_enrollment.js:0
+msgid "Select a campaign"
+msgstr "Bir kampanya seçin"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/wizard/marketing_campaign_test.py:0
+msgid "Select a record to run the test against."
+msgstr "Testi çalıştırmak için bir kayıt seçin."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Select dynamic lists..."
+msgstr "Dinamik listeler seçin..."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Select server action"
+msgstr "Sunucu eylemi seçin"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__ab_testing_winner_selection
+msgid "Selection to determine the winner mailing that will be sent."
+msgstr "Gönderilecek kazanan e-postayı belirlemek için seçim."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Send Confirmation Email"
+msgstr "Onay E-postası Gönder"
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_mail
+msgid "Send Email"
+msgstr "E-posta Gönder"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__ab_testing_schedule_datetime
+msgid "Send Final On"
+msgstr "Son Gönderim Tarihi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__webhook_url
+msgid "Send HTTP POST JSON payloads to enroll matching records."
+msgstr "Eşleşen kayıtları kaydetmek için HTTP POST JSON yükleri gönderin."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Send Offer Catalog"
+msgstr "Teklif Kataloğu Gönder"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Send Welcome Discount"
+msgstr "Hoş Geldin İndirimi Gönder"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Send Welcome Email"
+msgstr "Hoş Geldin E-postası Gönder"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid ""
+"Send a warm welcome offer to fresh mailing subscribers and automatically "
+"suppress addresses that bounce."
+msgstr ""
+"Yeni posta abonelerine sıcak bir karşılama teklifi gönderin ve iletilmeyen adresleri otomatik olarak bastırın."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/cross_app_enrollment.js:0
+msgid "Send to Campaign"
+msgstr "Kampanyaya Gönder"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Sent"
+msgstr "Gönderildi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Sent Participants"
+msgstr "Gönderilen Katılımcılar"
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+#: model:ir.model,name:marketing_automation.model_ir_actions_server
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__server_action_id
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__activity_type__action
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_action
+msgid "Server Action"
+msgstr "Sunucu Eylemi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_mailing_mailing__use_in_marketing_automation
+msgid "Specific Mailing for Marketing Automation"
+msgstr "Pazarlama Otomasyonu için Özel E-posta Gönderimi"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__activity_type__split
+msgid "Split"
+msgstr "Böl"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__split_domain
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_split
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Split Filter"
+msgstr "Bölme Filtresi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__stage_id
+msgid "Stage"
+msgstr "Aşama"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Standard 7-day week"
+msgstr "Standart 7 günlük hafta"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__interval_standardized
+msgid "Standardized Delay (Hours)"
+msgstr "Standartlaştırılmış Gecikme (Saat)"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Start"
+msgstr "Başlat"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Start Designing"
+msgstr "Tasarlamaya Başla"
+
+#. module: marketing_automation
+#: model_terms:ir.actions.act_window,help:marketing_automation.marketing_campaign_action
+msgid ""
+"Start an automated journey from scratch or choose one of the built-in "
+"blueprints to reach your audience on schedule."
+msgstr ""
+"Sıfırdan otomatik bir yolculuk başlatın veya hedef kitlenize zamanında ulaşmak için yerleşik planlardan birini seçin."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__state
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__state
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__state
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_list
+msgid "State"
+msgstr "Durum"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__state_msg
+msgid "State Message"
+msgstr "Durum Mesajı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__statistics_graph_data
+msgid "Statistics Graph Data"
+msgstr "İstatistik Grafiği Verileri"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Status"
+msgstr "Durum"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere dayalı durum\n"
+"Gecikmiş: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecekteki aktiviteler."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_search
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_form
+msgid "Step"
+msgstr "Adım"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+msgid "Step Configuration"
+msgstr "Adım Yapılandırması"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Step Label"
+msgstr "Adım Etiketi"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_list
+msgid "Step Name"
+msgstr "Adım Adı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_list
+msgid "Step Type"
+msgstr "Adım Türü"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Step delay cannot be negative."
+msgstr "Adım gecikmesi negatif olamaz."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_form
+msgid "Stop"
+msgstr "Durdur"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__state__stopped
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_search
+msgid "Stopped"
+msgstr "Durduruldu"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_participant.py:0
+msgid "Stopped manually by user."
+msgstr "Kullanıcı tarafından manuel olarak durduruldu."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__activity_type__structure
+msgid "Structure"
+msgstr "Yapı"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_action_type__subscribe
+msgid "Subscribed to List"
+msgstr "Listeye Abone"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Summary"
+msgstr "Özet"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/wizard/marketing_campaign_test.py:0
+msgid "Superseded by a newer test run for this record."
+msgstr ""
+"Bu kayıt için daha yeni bir test çalıştırması tarafından geçersiz kılındı."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Suppress Bounced Email"
+msgstr "İletilemeyen E-postayı Bastır"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Sync Traces"
+msgstr "İzleri Eşitle"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid ""
+"System-restricted field '%(field)s' cannot be referenced in marketing "
+"automation filters."
+msgstr ""
+"Sistem tarafından kısıtlanan '%(field)s' alanı pazarlama otomasyonu filtrelerinde referans alınamaz."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_kanban
+msgid "TOTAL"
+msgstr "TOPLAM"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Tag Contact as Hot"
+msgstr "Kontağı Sıcak Olarak Etiketle"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Tag Hot"
+msgstr "Sıcak Etiketle"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Tag Hot Contacts"
+msgstr "Sıcak Kontakları Etiketle"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__tag_ids
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__model_id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__model_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_search
+msgid "Target"
+msgstr "Hedef"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+msgid "Target List"
+msgstr "Hedef Liste"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign_test__model_id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__model_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_list
+msgid "Target Model"
+msgstr "Hedef Model"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "Target Model Changed"
+msgstr "Hedef Model Değişti"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Target record no longer exists or is archived."
+msgstr "Hedef kayıt artık mevcut değil veya arşivlendi."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "Target workflow step was not found."
+msgstr "Hedef iş akışı adımı bulunamadı."
+
+#. module: marketing_automation
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_templates_menu
+msgid "Templates"
+msgstr "Şablonlar"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Test"
+msgstr "Test"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: model:ir.actions.act_window,name:marketing_automation.marketing_participant_action_campaign_test
+msgid "Test Participants"
+msgstr "Test Katılımcıları"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__is_test
+msgid "Test Record"
+msgstr "Test Kaydı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__is_test
+msgid "Test Trace"
+msgstr "Test İzi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__test_participant_count
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Tests"
+msgstr "Testler"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid ""
+"Thank you for connecting with our team. Browse our latest resources and "
+"discover tools tailored to your daily operations."
+msgstr ""
+"Ekibimizle iletişime geçtiğiniz için teşekkürler. En son kaynaklarımıza göz atın ve günlük operasyonlarınıza uygun araçları keşfedin."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "The %(label)s domain must evaluate to a list of conditions."
+msgstr "%(label)s etki alanı bir koşul listesi olarak değerlendirilmelidir."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "The %(label)s domain syntax is invalid: %(err)s"
+msgstr "%(label)s etki alanı sözdizimi geçersiz: %(err)s"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "There are no recipients selected."
+msgstr "Seçili alıcı yok."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/campaign_flow_view.js:0
+msgid "This step type cannot be inserted at the selected position."
+msgstr "Bu adım türü seçilen konuma eklenemez."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Tidy Up"
+msgstr "Toparla"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__validity_duration
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid "Time limit"
+msgstr "Zaman sınırı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Time limit duration cannot be negative."
+msgstr "Zaman sınırı süresi negatif olamaz."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Toggle Chatter"
+msgstr "Chatter'ı Aç/Kapat"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Top-level step '%(step)s' cannot use a child trigger condition."
+msgstr "Üst düzey '%(step)s' adımı alt tetikleyici koşulu kullanamaz."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid ""
+"Top-level step(s) need a valid start trigger before starting: %(names)s."
+msgstr ""
+"Başlamadan önce üst düzey adım(lar)ın geçerli bir başlangıç tetikleyicisine ihtiyacı var: %(names)s."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__total_bounce
+msgid "Total Bounce"
+msgstr "Toplam İletilmeyen"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__total_click
+msgid "Total Click"
+msgstr "Toplam Tıklama"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__total_open
+msgid "Total Open"
+msgstr "Toplam Açılma"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__total_participant_count
+msgid "Total Participants"
+msgstr "Toplam Katılımcı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__total_reply
+msgid "Total Reply"
+msgstr "Toplam Cevaplama"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__total_sent
+msgid "Total Sent"
+msgstr "Toplam Gönderilen"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Trace expired past its configured time limit."
+msgstr "İz, yapılandırılan zaman sınırını aşarak sona erdi."
+
+#. module: marketing_automation
+#: model:ir.actions.act_window,name:marketing_automation.marketing_trace_action
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__trace_ids
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__trace_ids
+#: model:ir.ui.menu,name:marketing_automation.marketing_automation_reporting_traces_menu
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_graph
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_trace_view_pivot
+msgid "Traces"
+msgstr "İzler"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__trigger_category
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__trigger_category
+msgid "Trigger Category"
+msgstr "Tetikleyici Kategorisi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__trigger_category_ui
+msgid "Trigger Category Ui"
+msgstr "Tetikleyici Kategorisi Arayüzü"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Trigger Delay"
+msgstr "Tetikleyici Gecikmesi"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_list
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Trigger Mode"
+msgstr "Tetikleyici Modu"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Trigger Source"
+msgstr "Tetikleyici Kaynağı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__trigger_type
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__trigger_type
+msgid "Trigger Type"
+msgstr "Tetikleyici Türü"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__enroll_type
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Trigger type"
+msgstr "Tetikleyici türü"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__triggered_activity_ids
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__triggered_activity_ids
+msgid "Triggered Activities"
+msgstr "Tetiklenen Aktiviteler"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__triggered_trace_ids
+msgid "Triggered Traces"
+msgstr "Tetiklenen İzler"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__triggering_activity_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_split
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid "Triggering Activity"
+msgstr "Tetikleyen Aktivite"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__triggering_activity_allowed_ids
+msgid "Triggering Activity Allowed"
+msgstr "İzin Verilen Tetikleyen Aktivite"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__triggering_trace_id
+msgid "Triggering Trace"
+msgstr "Tetikleyen İz"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Triggering activities cannot form a cycle."
+msgstr "Tetikleyen aktiviteler bir döngü oluşturamaz."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Triggering activity must be an Email step."
+msgstr "Tetikleyen aktivite bir E-posta adımı olmalıdır."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Triggering activity must belong to the same campaign."
+msgstr "Tetikleyen aktivite aynı kampanyaya ait olmalıdır."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__server_action_state
+msgid "Type"
+msgstr "Tür"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_activity__server_action_state
+msgid ""
+"Type of server action. The following values are available:\n"
+"- 'Update a Record': update the values of a record\n"
+"- 'Create Activity': create an activity (Discuss)\n"
+"- 'Send Email': post a message, a note or send an email (Discuss)\n"
+"- 'Send SMS': send SMS, log them on documents (SMS)- 'Add/Remove Followers': add or remove followers to a record (Discuss)\n"
+"- 'Create Record': create a new record with new values\n"
+"- 'Execute Code': a block of Python code that will be executed\n"
+"- 'Send Webhook Notification': send a POST request to an external system, also known as a Webhook\n"
+"- 'Multi Actions': define an action that triggers several other server actions\n"
+msgstr ""
+"Sunucu eylemi türü. Aşağıdaki değerler kullanılabilir:\n"
+"- 'Kaydı Güncelle': bir kaydın değerlerini günceller\n"
+"- 'Aktivite Oluştur': bir aktivite oluşturur (Discuss)\n"
+"- 'E-posta Gönder': bir mesaj veya not gönderir ya da e-posta yollar (Discuss)\n"
+"- 'SMS Gönder': SMS gönderir, bunları belgelere kaydeder (SMS)- 'Takipçi Ekle/Kaldır': bir kayda takipçi ekler veya kaldırır (Discuss)\n"
+"- 'Kayıt Oluştur': yeni değerlerle yeni bir kayıt oluşturur\n"
+"- 'Kod Yürüt': yürütülecek bir Python kodu bloğu\n"
+"- 'Webhook Bildirimi Gönder': harici bir sisteme POST isteği gönderir, Webhook olarak da bilinir\n"
+"- 'Çoklu Eylemler': birkaç başka sunucu eylemini tetikleyen bir eylem tanımlar\n"
+""
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_campaign__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: marketing_automation
+#: model:ir.model,name:marketing_automation.model_utm_campaign
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__utm_campaign_id
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__utm_campaign_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_search
+msgid "UTM Campaign"
+msgstr "UTM Kampanyası"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_participant.py:0
+msgid "Underlying target record was removed."
+msgstr "Alttaki hedef kayıt kaldırıldı."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "Unexpected coordinate key(s): %(keys)s."
+msgstr "Beklenmeyen koordinat anahtar(lar)ı: %(keys)s."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Unknown campaign template key: %(key)s."
+msgstr "Bilinmeyen kampanya şablonu anahtarı: %(key)s."
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_participant__state__unlinked
+msgid "Unlinked"
+msgstr "Bağlantı Kesildi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Unsupported activity type: %(kind)s."
+msgstr "Desteklenmeyen aktivite türü: %(kind)s."
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: code:addons/marketing_automation/static/src/js/campaign_flow_view.js:0
+msgid "Untitled Campaign"
+msgstr "Adsız Kampanya"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Update"
+msgstr "Güncelle"
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.ir_actions_server_view_form_update_record
+msgid "Update Record"
+msgstr "Kaydı Güncelle"
+
+#. module: marketing_automation
+#. odoo-javascript
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+#: code:addons/marketing_automation/static/src/js/add_step_popover.js:0
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_subscribe
+msgid "Update Subscription"
+msgstr "Aboneliği Güncelle"
+
+#. module: marketing_automation
+#: model:ir.model.fields,help:marketing_automation.field_marketing_activity__triggering_activity_id
+msgid "Upstream email step whose recipient reaction drives this condition."
+msgstr "Alıcı tepkisi bu koşulu yönlendiren üst akış e-posta adımı."
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__scheduling_calendar_id
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Use Calendar"
+msgstr "Takvim Kullan"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__use_leads
+msgid "Use Leads"
+msgstr "Adayları Kullan"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form
+msgid "Use Time Limit"
+msgstr "Zaman Sınırı Kullan"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Use this Template"
+msgstr "Bu Şablonu Kullan"
+
+#. module: marketing_automation
+#: model:res.groups,name:marketing_automation.group_marketing_automation_user
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__validity_duration_number
+msgid "Valid for"
+msgstr "Geçerlilik"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__validity_duration_type
+msgid "Validity Unit"
+msgstr "Geçerlilik Birimi"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Verify Email Address"
+msgstr "E-posta Adresini Doğrula"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Verify bounced contact email"
+msgstr "İletilemeyen kontak e-postasını doğrula"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Verify bounced email address"
+msgstr "İletilemeyen e-posta adresini doğrula"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "View Catalog"
+msgstr "Kataloğu Gör"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "View Logs"
+msgstr "Günlükleri Gör"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid "Wait"
+msgstr "Bekle"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__wait_value_domain
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_trigger
+msgid "Wait Condition"
+msgstr "Bekleme Koşulu"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_list
+msgid "Wait Count"
+msgstr "Bekleme Sayısı"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Wait Filter"
+msgstr "Bekleme Filtresi"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_list
+msgid "Wait Unit"
+msgstr "Bekleme Birimi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_activity__interval_number
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_delay
+msgid "Wait for"
+msgstr "Bekleme Süresi"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__wait_value
+msgid "Wait for filter match"
+msgstr "Filtre eşleşmesini bekle"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_trace__state__waiting
+msgid "Waiting"
+msgstr "Bekleyen"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_type__webhook
+msgid "Webhook"
+msgstr "Webhook"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/controllers/webhook.py:0
+msgid "Webhook JSON payload cannot be empty."
+msgstr "Webhook JSON yükü boş olamaz."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "Webhook Logs"
+msgstr "Webhook Günlükleri"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__webhook_uuid
+msgid "Webhook Secret"
+msgstr "Webhook Gizli Anahtarı"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__webhook_url
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "Webhook URL"
+msgstr "Webhook URL'si"
+
+#. module: marketing_automation
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__interval_type__weeks
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__validity_duration_type__weeks
+#: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_campaign__enroll_date_delay_type__weeks
+msgid "Weeks"
+msgstr "Haftalar"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Welcome Flow"
+msgstr "Karşılama Akışı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Welcome to our community"
+msgstr "Topluluğumuza Hoş Geldiniz"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Welcome to your Automation Campaign!"
+msgstr "Otomasyon Kampanyanıza Hoş Geldiniz!"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_templates.py:0
+msgid "Welcome—enjoy your starter voucher"
+msgstr "Hoş geldiniz—başlangıç kuponunuzun tadını çıkarın"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__ab_testing_winner_selection
+msgid "Winner Selection"
+msgstr "Kazanan Seçimi"
+
+#. module: marketing_automation
+#: model:ir.model.fields,field_description:marketing_automation.field_marketing_campaign__marketing_activity_ids
+msgid "Workflow Activities"
+msgstr "İş Akışı Aktiviteleri"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "Workflow Nodes"
+msgstr "İş Akışı Düğümleri"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Workflow Step"
+msgstr "İş Akışı Adımı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Workflow activities cannot form a circular parent loop."
+msgstr "İş akışı aktiviteleri döngüsel bir üst halkası oluşturamaz."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_view_form_log_note
+msgid "Write an internal note to post on the record..."
+msgstr "Kayda gönderilecek dahili bir not yazın..."
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Zoom In"
+msgstr "Yakınlaştır"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "Zoom Out"
+msgstr "Uzaklaştır"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/js/cross_app_enrollment.js:0
+msgid "campaign"
+msgstr "kampanya"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "create_values contains no writable fields for %(model)s."
+msgstr "create_values, %(model)s için yazılabilir alan içermiyor."
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/domain_guard.py:0
+msgid "create_values must be a JSON object or a non-empty list of objects."
+msgstr ""
+"create_values bir JSON nesnesi veya boş olmayan bir nesne listesi olmalıdır."
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form_trigger
+msgid "e.g. \"Customer Welcome Flow\""
+msgstr "ör. \"Müşteri Karşılama Akışı\""
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
+msgid "e.g. Quarterly Welcome Flow"
+msgstr "ör. Üç Aylık Karşılama Akışı"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "list"
+msgstr "liste"
+
+#. module: marketing_automation
+#. odoo-javascript
+#: code:addons/marketing_automation/static/src/xml/marketing_automation_templates.xml:0
+msgid "or"
+msgstr "veya"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "record"
+msgstr "kayıt"
+
+#. module: marketing_automation
+#: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_test_view_form
+msgid "record to create an isolated test participant:"
+msgstr "kaydını izole bir test katılımcısı oluşturmak için seçin:"
