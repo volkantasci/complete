@@ -1,0 +1,2720 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* social
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_live_post.py:0
+msgid "%(h)d hours ago"
+msgstr "%(h)d saat önce"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream_post.py:0
+msgid "%(hours)d hours"
+msgstr "%(hours)d saat"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_live_post.py:0
+msgid "%(m)d minutes ago"
+msgstr "%(m)d dakika önce"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream_post.py:0
+msgid "%(minutes)d minutes"
+msgstr "%(minutes)d dakika"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+msgid "%(title)s (Draft)"
+msgstr "%(title)s (Taslak)"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream_post.py:0
+msgid "1 hour"
+msgstr "1 saat"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_live_post.py:0
+msgid "1 hour ago"
+msgstr "1 saat önce"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_kanban
+msgid "<i class=\"oi me-1\" data-icon=\"chat_bubble\" title=\"Comments\"/>"
+msgstr "<i class=\"oi me-1\" data-icon=\"chat_bubble\" title=\"Yorumlar\"/>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_kanban_social
+msgid "<i class=\"oi me-1\" data-icon=\"forum\" title=\"Awaiting Social Chats\"/>"
+msgstr ""
+"<i class=\"oi me-1\" data-icon=\"forum\" title=\"Bekleyen Sosyal Sohbetler\"/>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_media_kanban
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"link\" title=\"Link Account\"/>\n"
+"                                        Link Account"
+msgstr ""
+"<i class=\"oi me-1\" data-icon=\"link\" title=\"Hesap Bağla\"/>\n"
+"                                        Hesap Bağla"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid ""
+"<i class=\"oi o_social_empty_preview_icon mb-2\" data-icon=\"visibility\" "
+"title=\"Preview\"/>"
+msgstr ""
+"<i class=\"oi o_social_empty_preview_icon mb-2\" data-icon=\"visibility\" title=\"Önizle\"/>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "<i class=\"oi\" data-icon=\"chat_bubble\" title=\"Comments\"/>"
+msgstr "<i class=\"oi\" data-icon=\"chat_bubble\" title=\"Yorumlar\"/>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "<i class=\"oi\" data-icon=\"schedule\" title=\"Scheduled\"/>"
+msgstr "<i class=\"oi\" data-icon=\"schedule\" title=\"Planlandı\"/>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_kanban
+msgid "<i class=\"oi\" data-icon=\"share\" title=\"Shares\"/>"
+msgstr "<i class=\"oi\" data-icon=\"share\" title=\"Paylaşımlar\"/>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_kanban
+msgid "<i class=\"oi\" data-icon=\"thumb_up\" title=\"Like\"/>"
+msgstr "<i class=\"oi\" data-icon=\"thumb_up\" title=\"Beğen\"/>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "<i class=\"oi\" data-icon=\"thumb_up\" title=\"Likes\"/>"
+msgstr "<i class=\"oi\" data-icon=\"thumb_up\" title=\"Beğeniler\"/>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_kanban
+msgid "<i class=\"oi\" data-icon=\"visibility\" title=\"Views\"/>"
+msgstr "<i class=\"oi\" data-icon=\"visibility\" title=\"Görüntülemeler\"/>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "<span class=\"text-muted\">Clicks</span>"
+msgstr "<span class=\"text-muted\">Tıklamalar</span>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "<span class=\"text-muted\">Comments</span>"
+msgstr "<span class=\"text-muted\">Yorumlar</span>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "<span class=\"text-muted\">Likes</span>"
+msgstr "<span class=\"text-muted\">Beğeniler</span>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "<span class=\"text-muted\">Pending dispatch…</span>"
+msgstr "<span class=\"text-muted\">Gönderim bekleniyor…</span>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "<span class=\"text-muted\">Posted</span>"
+msgstr "<span class=\"text-muted\">Paylaşıldı</span>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "<span class=\"text-muted\">Scheduled</span>"
+msgstr "<span class=\"text-muted\">Planlandı</span>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "<span class=\"text-muted\">Shares</span>"
+msgstr "<span class=\"text-muted\">Paylaşımlar</span>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "<span>Posts Preview</span>"
+msgstr "<span>Gönderi Önizlemesi</span>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid ""
+"<span>Your post is being published to the selected social accounts.</span>"
+msgstr "<span>Gönderiniz seçilen sosyal hesaplara yayımlanıyor.</span>"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.social_http_authentication_done
+msgid "Account Connected"
+msgstr "Hesap Bağlandı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__accounts_count
+msgid "Account Count"
+msgstr "Hesap Sayısı"
+
+#. module: social
+#: model:social.stream.type,name:social.stream_type_sandbox_microblog_posts
+msgid "Account Posts"
+msgstr "Hesap Gönderileri"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_form
+msgid "Account Statistics"
+msgstr "Hesap İstatistikleri"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_needaction
+#: model:ir.model.fields,field_description:social.field_social_post__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü Simgesi"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "Add"
+msgstr "Ekle"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "Add Stream"
+msgstr "Akış Ekle"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid "Add a Stream"
+msgstr "Akış Ekle"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.js:0
+msgid "Add a Stream from an existing account"
+msgstr "Mevcut bir hesaptan akış ekle"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Add a photo caption and #hashtags…"
+msgstr "Fotoğraf açıklaması ve #etiketler ekleyin…"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Add emoji"
+msgstr "Emoji ekle"
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_stream
+msgid "Add streams from the Feed dashboard using the + Add button."
+msgstr "Akışları + Ekle düğmesini kullanarak Akış panosundan ekleyin."
+
+#. module: social
+#: model:res.groups,name:social.group_social_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.xml:0
+msgid "All Companies"
+msgstr "Tüm Firmalar"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__account_allowed_ids
+msgid "Allowed Accounts"
+msgstr "İzin Verilen Hesaplar"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Are you sure you want to publish all scheduled posts immediately?"
+msgstr ""
+"Planlanmış tüm gönderileri hemen yayımlamak istediğinizden emin misiniz?"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.js:0
+msgid "Are you sure you want to remove %(name)s and its associated streams?"
+msgstr "%(name)s ve ilişkili akışlarını kaldırmak istediğinizden emin misiniz?"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__image_ids
+#: model:ir.model.fields,field_description:social.field_social_post_template__image_ids
+msgid "Attach Images"
+msgstr "Görsel Ekle"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Attach image"
+msgstr "Görsel ekle"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__image_ids
+msgid "Attached Images"
+msgstr "Eklenen Görseller"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/fields/social_fields.xml:0
+msgid "Attached image"
+msgstr "Eklenen görsel"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+#: model:ir.model.fields,field_description:social.field_social_post_image__attachment_id
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_attachment_count
+#: model:ir.model.fields,field_description:social.field_social_post__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__stream_post_attachment_ids
+msgid "Attachments"
+msgstr "Ekler"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+#: model:ir.model.fields,field_description:social.field_social_account__audience
+msgid "Audience"
+msgstr "İzleyici"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__audience_trend
+msgid "Audience Trend"
+msgstr "İzleyici Eğilimi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__author_avatar_url
+msgid "Author Avatar URL"
+msgstr "Yazar Avatar URL'si"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__author_link
+msgid "Author Link"
+msgstr "Yazar Bağlantısı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__author_name
+msgid "Author Name"
+msgstr "Yazar Adı"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
+msgid "Automatic message sent to social visitors when no operator is online…"
+msgstr ""
+"Çevrimiçi operatör yokken sosyal ziyaretçilere gönderilen otomatik mesaj…"
+
+#. module: social
+#: model:ir.model.fields,help:social.field_im_livechat_channel__social_away_message
+msgid ""
+"Automatic reply sent on social direct messages when no operator is "
+"available."
+msgstr ""
+"Kullanılabilir operatör yokken sosyal doğrudan mesajlara gönderilen otomatik yanıt."
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__image
+msgid "Avatar"
+msgstr "Avatar"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_form
+msgid "Awaiting Chats"
+msgstr "Bekleyen Sohbetler"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_account.py:0
+#: model:ir.model.fields,field_description:social.field_social_account__livechat_awaiting_discuss_channel_ids
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_kanban_social
+msgid "Awaiting Social Chats"
+msgstr "Bekleyen Sosyal Sohbetler"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__livechat_awaiting_discuss_channel_count
+msgid "Awaiting Social Chats Count"
+msgstr "Bekleyen Sosyal Sohbet Sayısı"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/livechat_extensions.py:0
+#: model:ir.model.fields,field_description:social.field_im_livechat_channel__social_discuss_channel_need_action_ids
+msgid "Awaiting Social Conversations"
+msgstr "Bekleyen Sosyal Konuşmalar"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_im_livechat_channel__social_discuss_channel_need_action_count
+msgid "Awaiting Social Conversations Count"
+msgstr "Bekleyen Sosyal Konuşma Sayısı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_im_livechat_channel__social_away_message
+msgid "Away Message"
+msgstr "Uzakta Mesajı"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_search
+msgid "By Stream"
+msgstr "Akışa Göre"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__csrf_token
+msgid "CSRF Token"
+msgstr "CSRF Belirteci"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_search
+msgid "Calendar Date"
+msgstr "Takvim Tarihi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__max_calendar_date
+msgid "Calendar End"
+msgstr "Takvim Bitişi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__min_calendar_date
+msgid "Calendar Start"
+msgstr "Takvim Başlangıcı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__utm_campaign_id
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_list
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_search
+msgid "Campaign"
+msgstr "Kampanya"
+
+#. module: social
+#: model:ir.actions.act_window,name:social.action_social_campaign
+#: model:ir.ui.menu,name:social.menu_social_campaigns
+msgid "Campaigns"
+msgstr "Kampanyalar"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__can_link_accounts
+msgid "Can Link Accounts"
+msgstr "Hesap Bağlayabilir"
+
+#. module: social
+#: model:res.groups,comment:social.group_social_user
+msgid ""
+"Can monitor streams, compose and publish social posts, and manage campaigns."
+msgstr ""
+"Akışları izleyebilir, sosyal gönderiler oluşturup yayımlayabilir ve kampanyaları yönetebilir."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:social.complete_social_live_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_live_post__state__cancel
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.res_config_settings_view_form_social
+msgid ""
+"Caution: Demo Mode routes account linking and publishing through local "
+"sandbox channels only."
+msgstr ""
+"Dikkat: Demo Modu, hesap bağlamayı ve yayımlamayı yalnızca yerel sandbox kanalları üzerinden yönlendirir."
+
+#. module: social
+#: model:ir.ui.menu,name:social.menu_social_channels
+msgid "Channels"
+msgstr "Kanallar"
+
+#. module: social
+#: model:ir.module.module,description:base.module_social
+msgid ""
+"Clean-room Social Marketing application providing a multi-column live Feed "
+"dashboard with account KPIs, interactive comments and media lightbox modals,"
+" unified and split-per-network post composer with live previews, scheduling "
+"and live post tracking, UTM campaign and Link Tracker click attribution, "
+"Digest KPIs, and Live Chat social channel routing."
+msgstr ""
+"Çok sütunlu canlı Akış panosunu hesap KPI'larıyla sunan, etkileşimli yorum ve medya lightbox pencereleri, canlı önizlemeli birleşik ve ağa göre bölünmüş gönderi oluşturucu, planlama ve canlı gönderi takibi, UTM kampanyası ve Bağlantı İzleyici tıklama atıfı, Özet KPI'ları ve Canlı Sohbet sosyal kanal yönlendirmesi içeren temiz oda Social Marketing uygulaması."
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__click_count
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Clicks"
+msgstr "Tıklamalar"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.social_http_authentication_error
+msgid "Close"
+msgstr "Kapat"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_kanban
+msgid "Comment"
+msgstr "Yorum"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Comment attachment"
+msgstr "Yorum eki"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream_post.py:0
+msgid "Comment not found."
+msgstr "Yorum bulunamadı."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Comment options"
+msgstr "Yorum seçenekleri"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream_post.py:0
+msgid "Comment text cannot be empty."
+msgstr "Yorum metni boş olamaz."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+#: model:ir.model.fields,field_description:social.field_social_live_post__comments_count
+#: model:ir.model.fields,field_description:social.field_social_post__comments_count
+#: model:ir.model.fields,field_description:social.field_social_stream_post__comments_count
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_kanban
+msgid "Comments"
+msgstr "Yorumlar"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__sandbox_comments_json
+msgid "Comments Data"
+msgstr "Yorum Verileri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__comments_disabled
+msgid "Comments Disabled"
+msgstr "Yorumlar Devre Dışı"
+
+#. module: social
+#. odoo-javascript
+#. odoo-python
+#: code:addons/social/models/social_stream_post.py:0
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Comments are disabled for this post."
+msgstr "Bu gönderi için yorumlar devre dışı."
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_media__media_type__sandbox_community
+#: model:social.media,name:social.social_media_sandbox_community
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Community Page"
+msgstr "Topluluk Sayfası"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_community_first_comment
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_community_first_comment
+msgid "Community Page First Comment"
+msgstr "Topluluk Sayfası İlk Yorum"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_community_image_ids
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_community_image_ids
+msgid "Community Page Images"
+msgstr "Topluluk Sayfası Görselleri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_community_message
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_community_message
+msgid "Community Page Message"
+msgstr "Topluluk Sayfası Mesajı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_community_scheduled_date
+msgid "Community Page Post On"
+msgstr "Topluluk Sayfası Gönderim Tarihi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_community_preview
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_community_preview
+msgid "Community Page Preview"
+msgstr "Topluluk Sayfası Önizlemesi"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.xml:0
+#: model:ir.model.fields,field_description:social.field_social_account__company_id
+#: model:ir.model.fields,field_description:social.field_social_live_post__company_id
+#: model:ir.model.fields,field_description:social.field_social_post__company_id
+#: model:ir.model.fields,field_description:social.field_social_stream__company_id
+#: model:ir.model.fields,field_description:social.field_social_stream_post__company_id
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_search
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_search
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_post
+msgid ""
+"Compose, preview, schedule, and publish messages across all your connected "
+"accounts."
+msgstr ""
+"Bağlı tüm hesaplarınızda mesaj oluşturun, önizleyin, planlayın ve yayımlayın."
+
+#. module: social
+#: model:ir.model,name:social.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: social
+#: model:ir.ui.menu,name:social.menu_social_configuration
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.js:0
+msgid "Connect a new Account"
+msgstr "Yeni Hesap Bağla"
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_account
+msgid "Connect accounts from Feed or Configuration &gt; Social Media."
+msgstr ""
+"Hesapları Akış veya Yapılandırma &gt; Sosyal Medya bölümünden bağlayın."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "Connect an Account"
+msgstr "Hesap Bağla"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
+msgid "Connected"
+msgstr "Bağlandı"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_list
+msgid "Connected By"
+msgstr "Bağlayan"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
+msgid "Connected Social Accounts"
+msgstr "Bağlı Sosyal Hesaplar"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_search_social
+msgid "Connected to Social"
+msgstr "Sosyal'e Bağlı"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.social_http_authentication_redirect
+msgid "Connecting"
+msgstr "Bağlanıyor"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "Connection problem"
+msgstr "Bağlantı sorunu"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "Connection problem — click to reconnect"
+msgstr "Bağlantı sorunu — yeniden bağlanmak için tıklayın"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__attachment_content_type
+msgid "Content Type"
+msgstr "İçerik Türü"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__content_url
+msgid "Content URL"
+msgstr "İçerik URL'si"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.social_http_authentication_error
+msgid "Could Not Connect Account"
+msgstr "Hesap Bağlanamadı"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.js:0
+msgid "Could not post reply."
+msgstr "Yanıt gönderilemedi."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.js:0
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid "Could not update like."
+msgstr "Beğeni güncellenemedi."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.js:0
+msgid "Could not update reaction."
+msgstr "Tepki güncellenemedi."
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_campaign
+msgid "Create a campaign"
+msgstr "Kampanya oluştur"
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_post
+msgid "Create your first social post"
+msgstr "İlk sosyal gönderinizi oluşturun"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__create_uid
+#: model:ir.model.fields,field_description:social.field_social_live_post__create_uid
+#: model:ir.model.fields,field_description:social.field_social_media__create_uid
+#: model:ir.model.fields,field_description:social.field_social_post__create_uid
+#: model:ir.model.fields,field_description:social.field_social_post_image__create_uid
+#: model:ir.model.fields,field_description:social.field_social_post_template__create_uid
+#: model:ir.model.fields,field_description:social.field_social_stream__create_uid
+#: model:ir.model.fields,field_description:social.field_social_stream_post__create_uid
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__create_uid
+#: model:ir.model.fields,field_description:social.field_social_stream_type__create_uid
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_list
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__create_date
+#: model:ir.model.fields,field_description:social.field_social_live_post__create_date
+#: model:ir.model.fields,field_description:social.field_social_media__create_date
+#: model:ir.model.fields,field_description:social.field_social_post__create_date
+#: model:ir.model.fields,field_description:social.field_social_post_image__create_date
+#: model:ir.model.fields,field_description:social.field_social_post_template__create_date
+#: model:ir.model.fields,field_description:social.field_social_stream__create_date
+#: model:ir.model.fields,field_description:social.field_social_stream_post__create_date
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__create_date
+#: model:ir.model.fields,field_description:social.field_social_stream_type__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_form
+msgid "Delete Livechat Webhook"
+msgstr "Canlı Sohbet Webhook'unu Sil"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.res_config_settings_view_form_social
+msgid "Demo Mode"
+msgstr "Demo Modu"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__media_description
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.res_config_settings_view_form_social
+msgid "Developer Accounts"
+msgstr "Geliştirici Hesapları"
+
+#. module: social
+#: model:ir.model,name:social.model_digest_digest
+msgid "Digest"
+msgstr "Özet"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__is_media_disconnected
+msgid "Disconnected"
+msgstr "Bağlantı Kesildi"
+
+#. module: social
+#: model:ir.model,name:social.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Mesajlaşma Kanalı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__display_message
+#: model:ir.model.fields,field_description:social.field_social_post_template__display_message
+msgid "Display Message"
+msgstr "Görüntülenen Mesaj"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_digest_digest__display_name
+#: model:ir.model.fields,field_description:social.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:social.field_im_livechat_channel__display_name
+#: model:ir.model.fields,field_description:social.field_mail_message__display_name
+#: model:ir.model.fields,field_description:social.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:social.field_social_account__display_name
+#: model:ir.model.fields,field_description:social.field_social_live_post__display_name
+#: model:ir.model.fields,field_description:social.field_social_media__display_name
+#: model:ir.model.fields,field_description:social.field_social_post__display_name
+#: model:ir.model.fields,field_description:social.field_social_post_image__display_name
+#: model:ir.model.fields,field_description:social.field_social_post_template__display_name
+#: model:ir.model.fields,field_description:social.field_social_stream__display_name
+#: model:ir.model.fields,field_description:social.field_social_stream_post__display_name
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__display_name
+#: model:ir.model.fields,field_description:social.field_social_stream_type__display_name
+#: model:ir.model.fields,field_description:social.field_utm_campaign__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__display_sandbox_community_preview
+#: model:ir.model.fields,field_description:social.field_social_post_template__display_sandbox_community_preview
+msgid "Display Sandbox Community Preview"
+msgstr "Sandbox Topluluk Önizlemesini Göster"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__display_sandbox_gallery_preview
+#: model:ir.model.fields,field_description:social.field_social_post_template__display_sandbox_gallery_preview
+msgid "Display Sandbox Gallery Preview"
+msgstr "Sandbox Galeri Önizlemesini Göster"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__display_sandbox_microblog_preview
+#: model:ir.model.fields,field_description:social.field_social_post_template__display_sandbox_microblog_preview
+msgid "Display Sandbox Microblog Preview"
+msgstr "Sandbox Mikroblog Önizlemesini Göster"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__display_sandbox_network_preview
+#: model:ir.model.fields,field_description:social.field_social_post_template__display_sandbox_network_preview
+msgid "Display Sandbox Network Preview"
+msgstr "Sandbox Ağ Önizlemesini Göster"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_post__state__draft
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Duplicate"
+msgstr "Kopyala"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_res_config_settings__module_social_demo
+msgid "Enable Demo Mode"
+msgstr "Demo Modunu Etkinleştir"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+#: model:ir.model.fields,field_description:social.field_marketing_campaign__social_engagement
+#: model:ir.model.fields,field_description:social.field_social_account__engagement
+#: model:ir.model.fields,field_description:social.field_utm_campaign__social_engagement
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "Engagement"
+msgstr "Etkileşim"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__engagement_trend
+msgid "Engagement Trend"
+msgstr "Etkileşim Eğilimi"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_live_post__state__failed
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "Failed"
+msgstr "Başarısız"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__failure_reason
+#: model_terms:ir.ui.view,arch_db:social.complete_social_live_post_form
+msgid "Failure Reason"
+msgstr "Başarısızlık Nedeni"
+
+#. module: social
+#: model:ir.actions.act_window,name:social.action_social_stream_post
+#: model:ir.ui.menu,name:social.menu_social_feed
+msgid "Feed"
+msgstr "Akış"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+#: model:ir.model.fields,field_description:social.field_social_post__stream_posts_count
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Feed Posts"
+msgstr "Akış Gönderileri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post_image__raw
+msgid "File Content (raw)"
+msgstr "Dosya İçeriği (ham)"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post_image__file_size
+msgid "File Size"
+msgstr "Dosya Boyutu"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_follower_ids
+#: model:ir.model.fields,field_description:social.field_social_post__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_partner_ids
+#: model:ir.model.fields,field_description:social.field_social_post__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__formatted_published_date
+#: model:ir.model.fields,field_description:social.field_social_stream_post__formatted_published_date
+msgid "Formatted Published Date"
+msgstr "Biçimlendirilmiş Yayın Tarihi"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream.py:0
+msgid ""
+"Fresh studio dispatch from %(account)s — behind-the-scenes craftsmanship "
+"update! #studio #craft"
+msgstr ""
+"%(account)s hesabından yeni stüdyo gönderisi — sahne arkasından zanaat güncellemesi! #studio #craft"
+
+#. module: social
+#: model:res.groups,comment:social.group_social_manager
+msgid ""
+"Full access to social media channels, accounts, streams, posts, webhooks, "
+"and configuration."
+msgstr ""
+"Sosyal medya kanallarına, hesaplara, akışlara, gönderilere, webhook'lara ve yapılandırmaya tam erişim."
+
+#. module: social
+#: model:social.stream.type,name:social.stream_type_sandbox_gallery_posts
+msgid "Gallery Posts"
+msgstr "Galeri Gönderileri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__social_account_handle
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_list
+msgid "Handle / Short Name"
+msgstr "Tanıtıcı / Kısa Ad"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__has_account_stats
+msgid "Has Account Stats"
+msgstr "Hesap İstatistikleri Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__has_active_accounts
+#: model:ir.model.fields,field_description:social.field_social_post_template__has_active_accounts
+msgid "Has Active Accounts"
+msgstr "Etkin Hesaplar Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_im_livechat_channel__has_active_accounts
+msgid "Has Active Social Accounts"
+msgstr "Etkin Sosyal Hesaplar Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__has_comments
+msgid "Has Comments"
+msgstr "Yorum Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__has_likes
+msgid "Has Likes"
+msgstr "Beğeni Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__has_livechat
+#: model:ir.model.fields,field_description:social.field_social_media__has_livechat
+msgid "Has Livechat"
+msgstr "Canlı Sohbet Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__has_message
+#: model:ir.model.fields,field_description:social.field_social_post__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__has_post_errors
+msgid "Has Post Errors"
+msgstr "Gönderi Hataları Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__has_posting_without_schedule
+msgid "Has Posting Without Schedule"
+msgstr "Planlama Olmadan Gönderim Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__has_scheduled_date
+msgid "Has Scheduled Date"
+msgstr "Planlanmış Tarih Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__has_shares
+msgid "Has Shares"
+msgstr "Paylaşım Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__has_trends
+msgid "Has Trends"
+msgstr "Eğilim Var"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__is_hatched
+msgid "Hatched in Calendar"
+msgstr "Takvimde Taralı"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Hide replies"
+msgstr "Yanıtları gizle"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_digest_digest__id
+#: model:ir.model.fields,field_description:social.field_discuss_channel__id
+#: model:ir.model.fields,field_description:social.field_im_livechat_channel__id
+#: model:ir.model.fields,field_description:social.field_mail_message__id
+#: model:ir.model.fields,field_description:social.field_res_config_settings__id
+#: model:ir.model.fields,field_description:social.field_social_account__id
+#: model:ir.model.fields,field_description:social.field_social_live_post__id
+#: model:ir.model.fields,field_description:social.field_social_media__id
+#: model:ir.model.fields,field_description:social.field_social_post__id
+#: model:ir.model.fields,field_description:social.field_social_post_image__id
+#: model:ir.model.fields,field_description:social.field_social_post_template__id
+#: model:ir.model.fields,field_description:social.field_social_stream__id
+#: model:ir.model.fields,field_description:social.field_social_stream_post__id
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__id
+#: model:ir.model.fields,field_description:social.field_social_stream_type__id
+#: model:ir.model.fields,field_description:social.field_utm_campaign__id
+msgid "ID"
+msgstr "ID"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: social
+#: model:ir.model.fields,help:social.field_social_post__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösterecek simge."
+
+#. module: social
+#: model:ir.model.fields,help:social.field_social_media__message_needaction
+#: model:ir.model.fields,help:social.field_social_post__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: social
+#: model:ir.model.fields,help:social.field_social_media__message_has_error
+#: model:ir.model.fields,help:social.field_social_media__message_has_sms_error
+#: model:ir.model.fields,help:social.field_social_post__message_has_error
+#: model:ir.model.fields,help:social.field_social_post__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__image
+#: model:ir.model.fields,field_description:social.field_social_stream__media_image
+#: model:ir.model.fields.selection,name:social.selection__social_stream_post_attachment__attachment_content_type__image
+msgid "Image"
+msgstr "Görsel"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__image_urls
+#: model:ir.model.fields,field_description:social.field_social_post_template__image_urls
+msgid "Image URLs"
+msgstr "Görsel URL'leri"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Immediately"
+msgstr "Hemen"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "Insights"
+msgstr "İçgörüler"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__stats_link
+msgid "Insights Link"
+msgstr "İçgörü Bağlantısı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__is_author
+msgid "Is Author"
+msgstr "Yazar mı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_is_follower
+#: model:ir.model.fields,field_description:social.field_social_post__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_live_post.py:0
+#: code:addons/social/models/social_stream_post.py:0
+msgid "Just now"
+msgstr "Az önce"
+
+#. module: social
+#: model:social.stream.type,name:social.stream_type_sandbox_microblog_keyword
+msgid "Keyword"
+msgstr "Anahtar Kelime"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream__search_keyword
+msgid "Keyword / Hashtag"
+msgstr "Anahtar Kelime / Etiket"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__write_uid
+#: model:ir.model.fields,field_description:social.field_social_live_post__write_uid
+#: model:ir.model.fields,field_description:social.field_social_media__write_uid
+#: model:ir.model.fields,field_description:social.field_social_post__write_uid
+#: model:ir.model.fields,field_description:social.field_social_post_image__write_uid
+#: model:ir.model.fields,field_description:social.field_social_post_template__write_uid
+#: model:ir.model.fields,field_description:social.field_social_stream__write_uid
+#: model:ir.model.fields,field_description:social.field_social_stream_post__write_uid
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__write_uid
+#: model:ir.model.fields,field_description:social.field_social_stream_type__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__write_date
+#: model:ir.model.fields,field_description:social.field_social_live_post__write_date
+#: model:ir.model.fields,field_description:social.field_social_media__write_date
+#: model:ir.model.fields,field_description:social.field_social_post__write_date
+#: model:ir.model.fields,field_description:social.field_social_post_image__write_date
+#: model:ir.model.fields,field_description:social.field_social_post_template__write_date
+#: model:ir.model.fields,field_description:social.field_social_stream__write_date
+#: model:ir.model.fields,field_description:social.field_social_stream_post__write_date
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__write_date
+#: model:ir.model.fields,field_description:social.field_social_stream_type__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Like"
+msgstr "Beğen"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__user_likes
+msgid "Liked by Account"
+msgstr "Hesap Tarafından Beğenildi"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+#: model:ir.model.fields,field_description:social.field_social_live_post__likes_count
+#: model:ir.model.fields,field_description:social.field_social_post__likes_count
+#: model:ir.model.fields,field_description:social.field_social_stream_post__likes_count
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Likes"
+msgstr "Beğeniler"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_media_form
+msgid "Link Account"
+msgstr "Hesap Bağla"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__link_description
+msgid "Link Description"
+msgstr "Bağlantı Açıklaması"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__link_image_url
+msgid "Link Image URL"
+msgstr "Bağlantı Görseli URL'si"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+msgid "Link Statistics"
+msgstr "Bağlantı İstatistikleri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__link_title
+msgid "Link Title"
+msgstr "Bağlantı Başlığı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__link_url
+msgid "Link URL"
+msgstr "Bağlantı URL'si"
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_livechat_channel
+msgid ""
+"Link a livechat-enabled social account to a Live Chat channel to answer "
+"direct messages in Discuss."
+msgstr ""
+"Doğrudan mesajları Discuss'ta yanıtlamak için canlı sohbet destekli bir sosyal hesabı Canlı Sohbet kanalına bağlayın."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_kanban
+msgid "Link preview"
+msgstr "Bağlantı önizlemesi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__livechat_channel_id
+msgid "Live Chat Channel"
+msgstr "Canlı Sohbet Kanalı"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_live_post.py:0
+msgid "Live Post"
+msgstr "Canlı Gönderi"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_live_post_form
+msgid "Live Post Details"
+msgstr "Canlı Gönderi Ayrıntıları"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Live Post Preview"
+msgstr "Canlı Gönderi Önizlemesi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__live_post_ids
+msgid "Live Posts"
+msgstr "Canlı Gönderiler"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__live_posts_by_media
+msgid "Live Posts by Media"
+msgstr "Medyaya Göre Canlı Gönderiler"
+
+#. module: social
+#: model:ir.model,name:social.model_im_livechat_channel
+msgid "Livechat Channel"
+msgstr "Canlı Sohbet Kanalı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__is_livechat_webhook_registered
+msgid "Livechat Webhook Registered"
+msgstr "Canlı Sohbet Webhook'u Kaydedildi"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Load more comments…"
+msgstr "Daha fazla yorum yükle…"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.xml:0
+msgid "Loading channels…"
+msgstr "Kanallar yükleniyor…"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Loading post details…"
+msgstr "Gönderi ayrıntıları yükleniyor…"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__live_post_id
+msgid "Matching Live Post"
+msgstr "Eşleşen Canlı Gönderi"
+
+#. module: social
+#: model:ir.model.fields,help:social.field_social_post__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, ör. kontrol listesi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__max_post_length
+msgid "Max Post Length"
+msgstr "Maksimum Gönderi Uzunluğu"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__max_post_length_per_media
+#: model:ir.model.fields,field_description:social.field_social_post_template__max_post_length_per_media
+msgid "Max Post Length Per Media"
+msgstr "Medya Başına Maksimum Gönderi Uzunluğu"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Media"
+msgstr "Medya"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post__stream_post_content_json
+msgid "Media JSON"
+msgstr "Medya JSON"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__media_type
+#: model:ir.model.fields,field_description:social.field_social_live_post__media_type
+#: model:ir.model.fields,field_description:social.field_social_media__media_type
+#: model:ir.model.fields,field_description:social.field_social_stream_post__media_type
+msgid "Media Type"
+msgstr "Medya Türü"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__media_ids
+msgid "Medias"
+msgstr "Medyalar"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/fields/social_fields.xml:0
+msgid "Mention an account (@)"
+msgstr "Bir hesaptan bahset (@)"
+
+#. module: social
+#: model:social.stream.type,name:social.stream_type_sandbox_community_mentions
+msgid "Mentions"
+msgstr "Bahsedilenler"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__social_post_mentions
+#: model:ir.model.fields,field_description:social.field_social_post_template__social_post_mentions
+msgid "Mentions by Media"
+msgstr "Medyaya Göre Bahsedilenler"
+
+#. module: social
+#: model:ir.model,name:social.model_mail_message
+#: model:ir.model.fields,field_description:social.field_social_live_post__message
+#: model:ir.model.fields,field_description:social.field_social_post__message
+#: model:ir.model.fields,field_description:social.field_social_post_template__message
+#: model:ir.model.fields,field_description:social.field_social_stream_post__message
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_list
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_has_error
+#: model:ir.model.fields,field_description:social.field_social_post__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+msgid "Message partially posted. Issues detected: %(details)s"
+msgstr "Mesaj kısmen paylaşıldı. Algılanan sorunlar: %(details)s"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream.py:0
+msgid ""
+"Message partially posted. Issues detected: [Microblog] Nordic Craft: Failed"
+msgstr ""
+"Mesaj kısmen paylaşıldı. Algılanan sorunlar: [Mikroblog] Nordic Craft: Başarısız"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+#: code:addons/social/models/social_stream.py:0
+msgid "Message posted"
+msgstr "Mesaj paylaşıldı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_ids
+#: model:ir.model.fields,field_description:social.field_social_post__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_media__media_type__sandbox_microblog
+#: model:social.media,name:social.social_media_sandbox_microblog
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Microblog"
+msgstr "Mikroblog"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_microblog_first_comment
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_microblog_first_comment
+msgid "Microblog First Comment"
+msgstr "Mikroblog İlk Yorum"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_microblog_image_ids
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_microblog_image_ids
+msgid "Microblog Images"
+msgstr "Mikroblog Görselleri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_microblog_message
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_microblog_message
+msgid "Microblog Message"
+msgstr "Mikroblog Mesajı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_microblog_scheduled_date
+msgid "Microblog Post On"
+msgstr "Mikroblog Gönderim Tarihi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_microblog_preview
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_microblog_preview
+msgid "Microblog Preview"
+msgstr "Mikroblog Önizlemesi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post_image__mimetype
+msgid "Mime Type"
+msgstr "Mime Türü"
+
+#. module: social
+#: model:ir.module.module,summary:base.module_social
+msgid "Monitor social streams, schedule posts, and track campaign engagement"
+msgstr ""
+"Sosyal akışları izleyin, gönderileri planlayın ve kampanya etkileşimini takip edin"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid ""
+"Monitor your live channels side by side, schedule multi-network posts,\n"
+"                    and track clicks and engagement from one workspace."
+msgstr ""
+"Canlı kanallarınızı yan yana izleyin, çoklu ağ gönderilerini planlayın\n"
+"                    ve tıklamaları ile etkileşimi tek çalışma alanından takip edin."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "More actions"
+msgstr "Daha fazla eylem"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_search
+msgid "My Posts"
+msgstr "Gönderilerim"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_search
+msgid "My Streams"
+msgstr "Akışlarım"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__name
+#: model:ir.model.fields,field_description:social.field_social_media__name
+#: model:ir.model.fields,field_description:social.field_social_post_image__name
+#: model:ir.model.fields,field_description:social.field_social_stream_type__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.xml:0
+#: code:addons/social/static/src/js/fields/social_fields.xml:0
+#: code:addons/social/static/src/js/views/post_calendar.xml:0
+msgid "Network"
+msgstr "Ağ"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "New Post"
+msgstr "Yeni Gönderi"
+
+#. module: social
+#. odoo-javascript
+#. odoo-python
+#: code:addons/social/models/utm_campaign.py:0
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid "New Social Post"
+msgstr "Yeni Sosyal Gönderi"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "New content available — Click to refresh"
+msgstr "Yeni içerik var — Yenilemek için tıklayın"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/media_carousel_dialog.xml:0
+msgid "Next"
+msgstr "Sonraki"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvimi Etkinliği"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/media_carousel_dialog.xml:0
+msgid "Next slide"
+msgstr "Sonraki slayt"
+
+#. module: social
+#: model:res.groups.privilege,placeholder:social.res_groups_privilege_social_marketing
+msgid "No"
+msgstr "Hayır"
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_livechat_channel
+msgid "No Live Chat channels connected to Social Marketing yet"
+msgstr "Henüz Sosyal Pazarlama'ya bağlı Canlı Sohbet kanalı yok"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "No comments yet. Start the conversation above."
+msgstr "Henüz yorum yok. Konuşmayı yukarıdan başlatın."
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_live_post.py:0
+msgid "No connector is installed to dispatch posts for %s."
+msgstr "%s için gönderileri dağıtacak bir bağlayıcı kurulu değil."
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid ""
+"No social accounts are connected yet. Link an account from\n"
+"                                    <strong>Configuration &gt; Social Media</strong> or the Feed dashboard."
+msgstr ""
+"Henüz bağlı sosyal hesap yok. Bir hesabı\n"
+"                                    <strong>Yapılandırma &gt; Sosyal Medya</strong> bölümünden veya Akış panosundan bağlayın."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid ""
+"No social accounts are connected yet. Please ask a Social Marketing Manager "
+"to connect an account."
+msgstr ""
+"Henüz bağlı sosyal hesap yok. Lütfen bir hesap bağlamak için Sosyal Pazarlama Yöneticisinden isteyin."
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_account
+msgid "No social accounts connected yet"
+msgstr "Henüz bağlı sosyal hesap yok"
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_media
+msgid "No social media channels configured"
+msgstr "Yapılandırılmış sosyal medya kanalı yok"
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_stream
+msgid "No streams configured yet"
+msgstr "Henüz yapılandırılmış akış yok"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_needaction_counter
+#: model:ir.model.fields,field_description:social.field_social_post__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_has_error_counter
+#: model:ir.model.fields,field_description:social.field_social_post__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: social
+#: model:ir.model.fields,help:social.field_social_media__message_needaction_counter
+#: model:ir.model.fields,help:social.field_social_post__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "İşlem gerektiren mesaj sayısı"
+
+#. module: social
+#: model:ir.model.fields,help:social.field_social_media__message_has_error_counter
+#: model:ir.model.fields,help:social.field_social_post__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/controllers/social.py:0
+msgid "Only Social Marketing Managers can connect accounts."
+msgstr "Hesapları yalnızca Sosyal Pazarlama Yöneticileri bağlayabilir."
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_account.py:0
+msgid "Only Social Marketing Managers can manage Live Chat webhooks."
+msgstr ""
+"Canlı Sohbet webhook'larını yalnızca Sosyal Pazarlama Yöneticileri yönetebilir."
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_form
+msgid "Optional custom stream title"
+msgstr "İsteğe bağlı özel akış başlığı"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Optional first comment…"
+msgstr "İsteğe bağlı ilk yorum…"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Optional first reply…"
+msgstr "İsteğe bağlı ilk yanıt…"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.res_config_settings_view_form_social
+msgid ""
+"Optional third-party connector modules register custom developer credentials"
+" here when installed."
+msgstr ""
+"İsteğe bağlı üçüncü taraf bağlayıcı modülleri, kurulduklarında özel geliştirici kimlik bilgilerini buraya kaydeder."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.xml:0
+msgid "Or add a stream from an existing account"
+msgstr "Veya mevcut bir hesaptan akış ekleyin"
+
+#. module: social
+#: model_terms:ir.actions.act_window,help:social.action_social_campaign
+msgid ""
+"Organize social posts under campaigns to measure clicks and engagement "
+"together."
+msgstr ""
+"Tıklamaları ve etkileşimi birlikte ölçmek için sosyal gönderileri kampanyalar altında düzenleyin."
+
+#. module: social
+#: model:social.stream.type,name:social.stream_type_sandbox_community_posts
+msgid "Page Posts"
+msgstr "Sayfa Gönderileri"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_media__media_type__sandbox_gallery
+#: model:social.media,name:social.social_media_sandbox_gallery
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Photo Gallery"
+msgstr "Foto Galeri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_gallery_first_comment
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_gallery_first_comment
+msgid "Photo Gallery First Comment"
+msgstr "Foto Galeri İlk Yorum"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_gallery_image_ids
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_gallery_image_ids
+msgid "Photo Gallery Images"
+msgstr "Foto Galeri Görselleri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_gallery_message
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_gallery_message
+msgid "Photo Gallery Message"
+msgstr "Foto Galeri Mesajı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_gallery_scheduled_date
+msgid "Photo Gallery Post On"
+msgstr "Foto Galeri Gönderim Tarihi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_gallery_preview
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_gallery_preview
+msgid "Photo Gallery Preview"
+msgstr "Foto Galeri Önizlemesi"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream_post.py:0
+msgid "Please enter a comment or attach an image."
+msgstr "Lütfen bir yorum girin veya bir görsel ekleyin."
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post_template.py:0
+msgid "Please enter a post message or attach at least one image."
+msgstr "Lütfen bir gönderi mesajı girin veya en az bir görsel ekleyin."
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+msgid ""
+"Please select at least one social account before publishing or scheduling."
+msgstr ""
+"Yayımlamadan veya planlamadan önce lütfen en az bir sosyal hesap seçin."
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.social_http_authentication_redirect
+msgid "Please wait while we finish linking your social account."
+msgstr "Sosyal hesabınızı bağlamayı tamamlarken lütfen bekleyin."
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+msgid "Post"
+msgstr "Gönderi"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.js:0
+msgid "Post Comments"
+msgstr "Gönderi Yorumları"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/fields/social_fields.js:0
+#: code:addons/social/static/src/js/views/post_kanban.js:0
+msgid "Post Images"
+msgstr "Gönderi Görselleri"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Post Info"
+msgstr "Gönderi Bilgisi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__live_post_link
+#: model:ir.model.fields,field_description:social.field_social_stream_post__post_link
+msgid "Post Link"
+msgstr "Gönderi Bağlantısı"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/media_carousel_dialog.js:0
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.js:0
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid "Post Medias"
+msgstr "Gönderi Medyaları"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_search
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_search
+msgid "Post Message"
+msgstr "Gönderi Mesajı"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Post Now"
+msgstr "Şimdi Gönder"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__scheduled_date
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_list
+msgid "Post On"
+msgstr "Gönderim Tarihi"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid "Post attachment"
+msgstr "Gönderi eki"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/post_kanban.js:0
+msgid "Post image"
+msgstr "Gönderi görseli"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/media_carousel_dialog.xml:0
+msgid "Post media"
+msgstr "Gönderi medyası"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream_post.py:0
+msgid "Post message cannot be empty."
+msgstr "Gönderi mesajı boş olamaz."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Post options"
+msgstr "Gönderi seçenekleri"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_live_post__state__posted
+#: model:ir.model.fields.selection,name:social.selection__social_post__state__posted
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "Posted"
+msgstr "Paylaşıldı"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_live_post__state__posting
+#: model:ir.model.fields.selection,name:social.selection__social_post__state__posting
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+msgid "Posting"
+msgstr "Paylaşılıyor"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream__stream_post_ids
+#: model:ir.ui.menu,name:social.menu_social_post
+#: model:social.stream.type,name:social.stream_type_sandbox_network_posts
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_kanban_social
+msgid "Posts"
+msgstr "Gönderiler"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Press Enter to post, Shift+Enter for a new line."
+msgstr "Paylaşmak için Enter'a, yeni satır için Shift+Enter'a basın."
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Preview"
+msgstr "Önizle"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/media_carousel_dialog.xml:0
+msgid "Previous"
+msgstr "Önceki"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/media_carousel_dialog.xml:0
+msgid "Previous slide"
+msgstr "Önceki slayt"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_media__media_type__sandbox_network
+#: model:social.media,name:social.social_media_sandbox_network
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Pro Network"
+msgstr "Pro Ağ"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_network_first_comment
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_network_first_comment
+msgid "Pro Network First Comment"
+msgstr "Pro Ağ İlk Yorum"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_network_image_ids
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_network_image_ids
+msgid "Pro Network Images"
+msgstr "Pro Ağ Görselleri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_network_message
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_network_message
+msgid "Pro Network Message"
+msgstr "Pro Ağ Mesajı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_network_scheduled_date
+msgid "Pro Network Post On"
+msgstr "Pro Ağ Gönderim Tarihi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__sandbox_network_preview
+#: model:ir.model.fields,field_description:social.field_social_post_template__sandbox_network_preview
+msgid "Pro Network Preview"
+msgstr "Pro Ağ Önizlemesi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__user_link
+#: model:ir.model.fields,field_description:social.field_social_live_post__account_link
+msgid "Profile Link"
+msgstr "Profil Bağlantısı"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_search
+msgid "Published By"
+msgstr "Yayımlayan"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_live_post_form
+msgid "Published Content"
+msgstr "Yayımlanan İçerik"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__published_date
+#: model:ir.model.fields,field_description:social.field_social_stream_post__published_date
+msgid "Published Date"
+msgstr "Yayın Tarihi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__stream_post_ids
+msgid "Published Feed Posts"
+msgstr "Yayımlanan Akış Gönderileri"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Published On"
+msgstr "Yayımlanma Tarihi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__rating_ids
+#: model:ir.model.fields,field_description:social.field_social_post__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_live_post__state__ready
+msgid "Ready"
+msgstr "Hazır"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Refresh"
+msgstr "Yenile"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "Refresh feed"
+msgstr "Akışı yenile"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_form
+msgid "Register Webhook"
+msgstr "Webhook Kaydet"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.js:0
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Remove"
+msgstr "Kaldır"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.xml:0
+msgid "Remove Account"
+msgstr "Hesabı Kaldır"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/add_stream_dialog.js:0
+msgid "Remove Social Account"
+msgstr "Sosyal Hesabı Kaldır"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Remove attachment"
+msgstr "Eki kaldır"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Reply"
+msgstr "Yanıtla"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/controllers/social.py:0
+msgid "Requested social network could not be found."
+msgstr "İstenen sosyal ağ bulunamadı."
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Reset to Draft"
+msgstr "Taslağa Sıfırla"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_live_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Retry"
+msgstr "Yinele"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.social_http_authentication_done
+msgid "Return to Social Marketing"
+msgstr "Sosyal Pazarlama'ya Dön"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__message_has_sms_error
+#: model:ir.model.fields,field_description:social.field_social_post__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Schedule"
+msgstr "Planla"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_post__state__scheduled
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "Scheduled"
+msgstr "Planlandı"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__scheduled_date
+msgid "Scheduled Date"
+msgstr "Planlanan Tarih"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Scheduled First Comment"
+msgstr "Planlanmış İlk Yorum"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__first_comment
+#: model:ir.model.fields,field_description:social.field_social_post_template__first_comment
+msgid "Scheduled first comment"
+msgstr "Planlanmış ilk yorum"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "See Error Details"
+msgstr "Hata Ayrıntılarını Gör"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid ""
+"Select accounts and write your message to preview how it will appear.\n"
+"                                    Links in your post are automatically shortened for click tracking upon publishing."
+msgstr ""
+"Nasıl görüneceğini önizlemek için hesapları seçin ve mesajınızı yazın.\n"
+"                                    Gönderinizdeki bağlantılar, yayımlandığında tıklama takibi için otomatik olarak kısaltılır."
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post_image__sequence
+#: model:ir.model.fields,field_description:social.field_social_stream__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: social
+#: model:ir.actions.act_window,name:social.action_social_config_settings
+#: model:ir.ui.menu,name:social.menu_social_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Share a professional update…"
+msgstr "Profesyonel bir güncelleme paylaşın…"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_form
+msgid "Shared across all companies"
+msgstr "Tüm firmalarla paylaşılır"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+#: model:ir.model.fields,field_description:social.field_social_live_post__shares_count
+#: model:ir.model.fields,field_description:social.field_social_post__shares_count
+#: model:ir.model.fields,field_description:social.field_social_stream_post__shares_count
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_kanban
+msgid "Shares"
+msgstr "Paylaşımlar"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__display_empty_preview
+#: model:ir.model.fields,field_description:social.field_social_post_template__display_empty_preview
+msgid "Show Empty Preview Placeholder"
+msgstr "Boş Önizleme Yer Tutucusunu Göster"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/fields/social_fields.xml:0
+msgid "Show all options"
+msgstr "Tüm seçenekleri göster"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__sandbox_should_fail
+msgid "Simulate Publish Failure"
+msgstr "Yayınlama Hatasını Simüle Et"
+
+#. module: social
+#: model:ir.model.fields,help:social.field_social_account__sandbox_should_fail
+msgid "Simulate a delivery failure when publishing to this sandbox account."
+msgstr "Bu sandbox hesabına yayımlarken bir teslimat hatası simüle edin."
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_live_post.py:0
+msgid ""
+"Simulated delivery error on %(account)s: rate limit exceeded. Use Retry once"
+" resolved."
+msgstr ""
+"%(account)s hesabında simüle edilmiş teslimat hatası: hız limiti aşıldı. Sorun çözüldükten sonra Yinele'yi kullanın."
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
+msgid "Social"
+msgstr "Sosyal"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post_template.py:0
+#: model:ir.model,name:social.model_social_account
+#: model:ir.model.fields,field_description:social.field_discuss_channel__livechat_social_account_id
+#: model:ir.model.fields,field_description:social.field_social_live_post__account_id
+#: model:ir.model.fields,field_description:social.field_social_stream__account_id
+#: model:ir.model.fields,field_description:social.field_social_stream_post__account_id
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_form
+msgid "Social Account"
+msgstr "Sosyal Hesap"
+
+#. module: social
+#: model:ir.actions.act_window,name:social.action_social_account
+#: model:ir.model.fields,field_description:social.field_im_livechat_channel__social_account_ids
+#: model:ir.model.fields,field_description:social.field_social_media__account_ids
+#: model:ir.model.fields,field_description:social.field_social_post__account_ids
+#: model:ir.model.fields,field_description:social.field_social_post_template__account_ids
+#: model:ir.ui.menu,name:social.menu_social_account
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_list
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_search
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_list
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_search
+msgid "Social Accounts"
+msgstr "Sosyal Hesaplar"
+
+#. module: social
+#: model:ir.actions.act_window,name:social.action_social_livechat_channel
+msgid "Social Channels"
+msgstr "Sosyal Kanallar"
+
+#. module: social
+#: model:ir.model,name:social.model_social_live_post
+msgid "Social Live Post"
+msgstr "Sosyal Canlı Gönderi"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+#: model:ir.module.module,shortdesc:base.module_social
+#: model:ir.ui.menu,name:social.menu_social_global
+#: model:res.groups.privilege,name:social.res_groups_privilege_social_marketing
+#: model_terms:ir.ui.view,arch_db:social.digest_digest_view_form_social
+#: model_terms:ir.ui.view,arch_db:social.res_config_settings_view_form_social
+msgid "Social Marketing"
+msgstr "Sosyal Pazarlama"
+
+#. module: social
+#: model:ir.actions.act_window,name:social.action_social_media
+#: model:ir.model,name:social.model_social_media
+#: model:ir.model.fields,field_description:social.field_social_account__media_id
+#: model:ir.model.fields,field_description:social.field_social_live_post__media_id
+#: model:ir.model.fields,field_description:social.field_social_stream__media_id
+#: model:ir.model.fields,field_description:social.field_social_stream_post__media_id
+#: model:ir.model.fields,field_description:social.field_social_stream_type__media_id
+#: model:ir.ui.menu,name:social.menu_social_media
+#: model_terms:ir.ui.view,arch_db:social.complete_social_account_search
+#: model_terms:ir.ui.view,arch_db:social.complete_social_media_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_search
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "Social Media"
+msgstr "Sosyal Medya"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_digest_digest__kpi_nbr_of_clicks
+msgid "Social Media Clicks"
+msgstr "Sosyal Medya Tıklamaları"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_digest_digest__kpi_nbr_of_clicks_value
+msgid "Social Media Clicks Value"
+msgstr "Sosyal Medya Tıklamaları Değeri"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_kanban
+#: model_terms:ir.ui.view,arch_db:social.complete_utm_campaign_form_social
+msgid "Social Network"
+msgstr "Sosyal Ağ"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+#: code:addons/social/models/social_post_template.py:0
+#: model:ir.model,name:social.model_social_post
+#: model:ir.model.fields,field_description:social.field_social_live_post__post_id
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Social Post"
+msgstr "Sosyal Gönderi"
+
+#. module: social
+#: model:ir.model,name:social.model_social_post_image
+msgid "Social Post Image"
+msgstr "Sosyal Gönderi Görseli"
+
+#. module: social
+#: model:ir.model,name:social.model_social_post_template
+msgid "Social Post Template"
+msgstr "Sosyal Gönderi Şablonu"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/utm_campaign.py:0
+#: model:ir.actions.act_window,name:social.action_social_post
+#: model:ir.model.fields,field_description:social.field_marketing_campaign__social_post_ids
+#: model:ir.model.fields,field_description:social.field_utm_campaign__social_post_ids
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_calendar
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_list
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_search
+msgid "Social Posts"
+msgstr "Sosyal Gönderiler"
+
+#. module: social
+#: model:ir.actions.act_window,name:social.action_social_post_pivot
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_pivot
+msgid "Social Posts Analysis"
+msgstr "Sosyal Gönderi Analizi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_marketing_campaign__social_posts_count
+#: model:ir.model.fields,field_description:social.field_utm_campaign__social_posts_count
+msgid "Social Posts Count"
+msgstr "Sosyal Gönderi Sayısı"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid "Social Posts — %(account)s"
+msgstr "Sosyal Gönderiler — %(account)s"
+
+#. module: social
+#: model:ir.model,name:social.model_social_stream
+#: model:ir.model.fields,field_description:social.field_social_stream_post__stream_id
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_form
+msgid "Social Stream"
+msgstr "Sosyal Akış"
+
+#. module: social
+#: model:ir.model,name:social.model_social_stream_post
+msgid "Social Stream Post"
+msgstr "Sosyal Akış Gönderisi"
+
+#. module: social
+#: model:ir.model,name:social.model_social_stream_post_attachment
+msgid "Social Stream Post Attachment"
+msgstr "Sosyal Akış Gönderisi Eki"
+
+#. module: social
+#: model:ir.model,name:social.model_social_stream_type
+msgid "Social Stream Type"
+msgstr "Sosyal Akış Türü"
+
+#. module: social
+#: model:ir.actions.act_window,name:social.action_social_stream
+#: model:ir.ui.menu,name:social.menu_social_stream
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_list
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_search
+msgid "Social Streams"
+msgstr "Sosyal Akışlar"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/livechat_extensions.py:0
+msgid "Social Visitor"
+msgstr "Sosyal Ziyaretçi"
+
+#. module: social
+#: model:ir.actions.server,name:social.ir_cron_post_scheduled_ir_actions_server
+msgid "Social: Publish Scheduled Posts"
+msgstr "Sosyal: Planlanmış Gönderileri Yayımla"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid ""
+"Some streams could not be refreshed right now. Please try again shortly."
+msgstr "Bazı akışlar şu anda yenilenemedi. Lütfen birazdan tekrar deneyin."
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_post__is_split_per_media
+#: model:ir.model.fields,field_description:social.field_social_post_template__is_split_per_media
+msgid "Split Per Network"
+msgstr "Ağa Göre Böl"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/fields/social_fields.xml:0
+msgid "Split per network"
+msgstr "Ağa göre böl"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/fields/social_fields.xml:0
+msgid "Split your post per network to mention specific accounts."
+msgstr "Belirli hesaplardan bahsetmek için gönderinizi ağa göre bölün."
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_live_post__state
+#: model:ir.model.fields,field_description:social.field_social_post__state
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_list
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: social
+#: model:ir.model.fields,help:social.field_social_post__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere dayalı durum\n"
+"Gecikmiş: Son tarih zaten geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlandı: Gelecekteki aktiviteler."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+#: model:ir.model.fields,field_description:social.field_social_account__stories
+msgid "Stories"
+msgstr "Hikayeler"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_account__stories_trend
+msgid "Stories Trend"
+msgstr "Hikaye Eğilimi"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__stream_post_id
+msgid "Stream Post"
+msgstr "Akış Gönderisi"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_search
+msgid "Stream Posts"
+msgstr "Akış Gönderileri"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream__stream_type_type
+#: model:ir.model.fields,field_description:social.field_social_stream_type__stream_type
+msgid "Stream Type"
+msgstr "Akış Türü"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__stream_type_ids
+msgid "Stream Types"
+msgstr "Akış Türleri"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_stream.py:0
+msgid ""
+"Stream connected for %(account)s. New updates and community highlights will "
+"appear here automatically. #nordiccraft"
+msgstr ""
+"%(account)s için akış bağlandı. Yeni güncellemeler ve topluluk öne çıkanları burada otomatik olarak görünecek. #nordiccraft"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid ""
+"Stream created! It will appear in your Feed automatically as soon as posts "
+"arrive."
+msgstr ""
+"Akış oluşturuldu! Gönderiler geldiğinde otomatik olarak Akış'ınızda görünecek."
+
+#. module: social
+#. odoo-python
+#: code:addons/social/controllers/social.py:0
+msgid "Stream post not found."
+msgstr "Akış gönderisi bulunamadı."
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_media__has_streams
+msgid "Streams Enabled"
+msgstr "Akışlar Etkin"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_media.py:0
+msgid "Studio"
+msgstr "Stüdyo"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
+msgid "Test &amp; Confirm"
+msgstr "Test Et ve Onayla"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_live_post.py:0
+msgid "The connected account authorization has expired. Please reconnect."
+msgstr "Bağlı hesap yetkilendirmesinin süresi doldu. Lütfen yeniden bağlanın."
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_account.py:0
+msgid ""
+"The following social accounts belong to a different company and cannot be "
+"used: %s"
+msgstr ""
+"Aşağıdaki sosyal hesaplar farklı bir firmaya aittir ve kullanılamaz: %s"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+msgid ""
+"The message for %(media)s is %(actual)d characters long, which exceeds the "
+"maximum of %(limit)d characters. Please shorten your text."
+msgstr ""
+"%(media)s için mesaj %(actual)d karakter uzunluğunda ve bu, en fazla %(limit)d karakter sınırını aşıyor. Lütfen metninizi kısaltın."
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
+msgid "There are"
+msgstr "Temsilci bekleyen"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream_post_attachment__thumbnail_url
+msgid "Thumbnail URL"
+msgstr "Küçük Resim URL'si"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream__name
+msgid "Title"
+msgstr "Başlık"
+
+#. module: social
+#: model:ir.model.fields,field_description:social.field_social_stream__stream_type_id
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_list
+msgid "Type"
+msgstr "Tür"
+
+#. module: social
+#: model:ir.model.fields,help:social.field_social_post__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: social
+#: model:ir.model,name:social.model_utm_campaign
+msgid "UTM Campaign"
+msgstr "UTM Kampanyası"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/social_connect_action.js:0
+msgid "Unable to start account connection: missing redirect URL."
+msgstr "Hesap bağlantısı başlatılamadı: yönlendirme URL'si eksik."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.js:0
+msgid "Unable to submit comment right now."
+msgstr "Şu anda yorum gönderilemiyor."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Unlike"
+msgstr "Beğeniyi Geri Al"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/controllers/social.py:0
+msgid "Unsupported sandbox social network."
+msgstr "Desteklenmeyen sandbox sosyal ağı."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Upload preview"
+msgstr "Önizleme yükle"
+
+#. module: social
+#: model:ir.model.fields,help:social.field_res_config_settings__module_social_demo
+msgid ""
+"Use built-in local sandbox social channels without connecting external "
+"accounts."
+msgstr ""
+"Harici hesapları bağlamadan yerleşik yerel sandbox sosyal kanallarını kullanın."
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.res_config_settings_view_form_social
+msgid ""
+"Use local sandbox social channels and sample feeds without connecting "
+"external accounts."
+msgstr ""
+"Harici hesapları bağlamadan yerel sandbox sosyal kanallarını ve örnek akışları kullanın."
+
+#. module: social
+#: model:res.groups,name:social.group_social_user
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: social
+#: model:ir.model.fields.selection,name:social.selection__social_stream_post_attachment__attachment_content_type__video
+msgid "Video"
+msgstr "Video"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
+msgid "View Conversations"
+msgstr "Konuşmaları Görüntüle"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+#: model:ir.model.fields,field_description:social.field_social_stream_post__views_count
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_post_kanban
+msgid "Views"
+msgstr "Görüntülemeler"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Visible to all"
+msgstr "Herkese görünür"
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/livechat_extensions.py:0
+msgid "Visitor"
+msgstr "Ziyaretçi"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
+msgid "Welcome to Social Marketing"
+msgstr "Sosyal Pazarlama'ya Hoş Geldiniz"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "What do you want to say?"
+msgstr "Ne söylemek istiyorsunuz?"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "What do you want to share on Community Page?"
+msgstr "Topluluk Sayfasında ne paylaşmak istiyorsunuz?"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Write a comment to publish automatically right after your post…"
+msgstr ""
+"Gönderinizden hemen sonra otomatik olarak yayımlanacak bir yorum yazın…"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Write a comment…"
+msgstr "Bir yorum yazın…"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_post_form
+msgid "Write a concise update (up to 280 characters)…"
+msgstr "Kısa bir güncelleme yazın (en fazla 280 karakter)…"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "Write a reply…"
+msgstr "Bir yanıt yazın…"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/post_calendar.js:0
+msgid "You cannot schedule a post in the past. Please choose a future date."
+msgstr ""
+"Geçmiş tarihe gönderi planlayamazsınız. Lütfen gelecekteki bir tarih seçin."
+
+#. module: social
+#. odoo-python
+#: code:addons/social/models/social_post.py:0
+msgid ""
+"You cannot schedule a post in the past. Please pick a future date and time."
+msgstr ""
+"Geçmiş tarihe gönderi planlayamazsınız. Lütfen gelecekteki bir tarih ve saat seçin."
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/views/stream_post_kanban.js:0
+msgid ""
+"You do not have permission to reconnect this social account. Please contact "
+"an administrator."
+msgstr ""
+"Bu sosyal hesabı yeniden bağlama izniniz yok. Lütfen bir yöneticiyle iletişime geçin."
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_media_kanban
+msgid "connected"
+msgstr "bağlandı"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_social_stream_form
+msgid "e.g. #nordiccraft"
+msgstr "ör. #nordiccraft"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.social_http_authentication_done
+msgid "has been linked on"
+msgstr "şurada bağlandı:"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "replies…"
+msgstr "yanıt…"
+
+#. module: social
+#. odoo-javascript
+#: code:addons/social/static/src/js/dialogs/stream_post_comments_dialog.xml:0
+msgid "reply…"
+msgstr "yanıt…"
+
+#. module: social
+#: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
+msgid "unassigned social conversation(s) waiting for an agent."
+msgstr "atanmamış sosyal konuşma(lar) var."
