@@ -1,0 +1,1437 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: spreadsheet_edition
+#: model:ir.module.module,description:base.module_spreadsheet_edition
+msgid ""
+"# Spreadsheet Edition (`spreadsheet_edition`)\n"
+"\n"
+"Clean-room AGPL-3 collaborative spreadsheet editing framework built on Odoo 20\n"
+"Community's `spreadsheet` (`o-spreadsheet`) engine, adding real-time collaborative\n"
+"revisions, snapshots, Version History replay/fork/restore, cell comment threads,\n"
+"Odoo Global Filters / Pivot / List / Chart authoring panels, view-level Insert in\n"
+"Spreadsheet bridges, and restricted public collaborative editing.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/spreadsheet/`:\n"
+"\n"
+"![Dashboards (Dark)](../../docs/assets/spreadsheet/01-dashboards-dark.png)\n"
+"\n"
+"![Dashboards (Mobile)](../../docs/assets/spreadsheet/01-dashboards.mobile.png)\n"
+"\n"
+"![Dashboards](../../docs/assets/spreadsheet/01-dashboards.png)\n"
+"\n"
+"![Dashboard Invoicing](../../docs/assets/spreadsheet/02-dashboard-invoicing.png)\n"
+"\n"
+"![Spreadsheet Editor](../../docs/assets/spreadsheet/03-spreadsheet-editor.png)\n"
+"\n"
+"## Behaviour notes (R1 batch 043 deltas)\n"
+"\n"
+"- **Archived records:** the spreadsheet data route (`/spreadsheet/data/<model>/<id>`) returns 404 for archived records on models with an active field (even with a valid shared access token).\n"
+"- **Missing snapshot files:** reading a snapshot whose attachment file is missing from the filestore yields an empty JSON object (`{}`), so the editor opens an empty workbook instead of failing.\n"
+"- **Pivot layout configurator:** dimension availability follows the shared pivot registry's groupable test (the Community 20261223 engine consumed by this module).\n"
+"- Pivot formula autofill structure changes are Community-side engine behaviour; the shared engine is consumed as built by the 20261223 Community spreadsheet.\n"
+msgstr ""
+"# Hesap Tablosu Sürümü (`spreadsheet_edition`)\n"
+"\n"
+"Odoo 20 Topluluk `spreadsheet` (`o-spreadsheet`) motoru üzerine kurulu temiz oda AGPL-3\n"
+"işbirlikli hesap tablosu düzenleme çatısı; gerçek zamanlı işbirlikli\n"
+"revizyonlar, anlık görüntüler, Sürüm Geçmişi oynatma/çatallama/geri yükleme, hücre yorum konuları,\n"
+"Odoo Global Filtreler / Pivot / Liste / Grafik yazım panelleri, görünüm düzeyinde Hesap Tablosuna Ekle\n"
+"köprüleri ve kısıtlı herkese açık işbirlikli düzenleme ekler.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Topluluk'ta yakalandı (`1600x900` masaüstü açık/koyu, `390x844` mobil); `docs/assets/spreadsheet/` altında:\n"
+"\n"
+"![Panolar (Koyu)](../../docs/assets/spreadsheet/01-dashboards-dark.png)\n"
+"\n"
+"![Panolar (Mobil)](../../docs/assets/spreadsheet/01-dashboards.mobile.png)\n"
+"\n"
+"![Panolar](../../docs/assets/spreadsheet/01-dashboards.png)\n"
+"\n"
+"![Pano Faturalama](../../docs/assets/spreadsheet/02-dashboard-invoicing.png)\n"
+"\n"
+"![Hesap Tablosu Düzenleyicisi](../../docs/assets/spreadsheet/03-spreadsheet-editor.png)\n"
+"\n"
+"## Davranış notları (R1 toplu 043 farkları)\n"
+"\n"
+"- **Arşivlenmiş kayıtlar:** hesap tablosu veri yolu (`/spreadsheet/data/<model>/<id>`), etkin alanı olan modellerde arşivlenmiş kayıtlar için 404 döndürür (geçerli bir paylaşımlı erişim anahtarıyla bile).\n"
+"- **Eksik anlık görüntü dosyaları:** ek dosyası dosya deposunda eksik olan bir anlık görüntüyü okumak boş bir JSON nesnesi (`{}`) döndürür; böylece düzenleyici hata vermek yerine boş bir çalışma kitabı açar.\n"
+"- **Pivot düzen yapılandırıcısı:** boyut kullanılabilirliği, paylaşılan pivot kayıt defterinin gruplanabilirlik testini izler (bu modülün tükettiği Topluluk 20261223 motoru).\n"
+"- Pivot formül otomatik doldurma yapısı değişiklikleri Topluluk tarafındaki motor davranışıdır; paylaşılan motor 20261223 Topluluk hesap tablosunun derlendiği haliyle tüketilir.\n"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.js:0
+#. odoo-javascript
+msgid "%(title)s by %(field)s"
+msgstr "%(title)s, %(field)s değerine göre"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.js:0
+#. odoo-javascript
+msgid "%(title)s by %(field)s (%(granularity)s)"
+msgstr "%(title)s, %(field)s değerine göre (%(granularity)s)"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/abstract_spreadsheet_action.js:0
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.js:0
+#. odoo-javascript
+msgid "%s (Copy)"
+msgstr "%s (Kopya)"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.js:0
+#. odoo-javascript
+msgid "%s threads"
+msgstr "%s konu"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "+ Add calculated column"
+msgstr "+ Hesaplanan sütun ekle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.js:0
+#. odoo-javascript
+msgid "1 thread"
+msgstr "1 konu"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "2 periods ago (-2)"
+msgstr "2 dönem önce (-2)"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "=formula"
+msgstr "=formül"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "A concurrent update occurred while restoring this version. Please try again."
+msgstr ""
+"Bu sürüm geri yüklenirken eşzamanlı bir güncelleme oluştu. Lütfen tekrar deneyin."
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Add"
+msgstr "Ekle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comment_popover.xml:0
+#. odoo-javascript
+msgid "Add a comment..."
+msgstr "Yorum ekle..."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Add field..."
+msgstr "Alan ekle..."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "All Comments"
+msgstr "Tüm Yorumlar"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.xml:0
+#. odoo-javascript
+msgid "All sheets"
+msgstr "Tüm sayfalar"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/abstract_spreadsheet_action.js:0
+#. odoo-javascript
+msgid "Anonymous"
+msgstr "İsimsiz"
+
+#. module: spreadsheet_edition
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Ascending"
+msgstr "Artan"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__author_id
+msgid "Author"
+msgstr "Yazar"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/navbar/spreadsheet_navbar.xml:0
+#. odoo-javascript
+msgid "Back"
+msgstr "Geri"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.js:0
+#. odoo-javascript
+msgid "Back to editor"
+msgstr "Düzenleyiciye dön"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_panel.js:0
+#. odoo-javascript
+msgid "Blank dashboard"
+msgstr "Boş pano"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_panel.js:0
+#. odoo-javascript
+msgid "Blank spreadsheet"
+msgstr "Boş hesap tablosu"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Charts"
+msgstr "Grafikler"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Click to rename this version"
+msgstr "Bu sürümü yeniden adlandırmak için tıklayın"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Close Version History"
+msgstr "Sürüm Geçmişini Kapat"
+
+#. module: spreadsheet_edition
+#: model:ir.model,name:spreadsheet_edition.model_spreadsheet_revision
+msgid "Collaborative Spreadsheet Revision"
+msgstr "İşbirlikli Hesap Tablosu Revizyonu"
+
+#. module: spreadsheet_edition
+#: model:ir.module.module,summary:base.module_spreadsheet_edition
+msgid "Collaborative spreadsheet editing, Odoo data panels, comments, and history"
+msgstr "İşbirlikli hesap tablosu düzenleme, Odoo veri panelleri, yorumlar ve geçmiş"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Column name"
+msgstr "Sütun adı"
+
+#. module: spreadsheet_edition
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_form
+msgid "Command Payload"
+msgstr "Komut Yükü"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__commands
+msgid "Commands"
+msgstr "Komutlar"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.xml:0
+#. odoo-javascript
+msgid "Comment thread options"
+msgstr "Yorum konusu seçenekleri"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.js:0
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Comments"
+msgstr "Yorumlar"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Could not save filter. Check that its label is unique and values are valid."
+msgstr ""
+"Filtre kaydedilemedi. Etiketinin benzersiz ve değerlerinin geçerli olduğunu doğrulayın."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.xml:0
+#. odoo-javascript
+msgid "Create filter"
+msgstr "Filtre oluştur"
+
+#. module: spreadsheet_edition
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_list
+msgid "Created On"
+msgstr "Oluşturulma"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__create_uid
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__create_date
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Current"
+msgstr "Güncel"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard__current_revision_uuid
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard_share__current_revision_uuid
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_mixin__current_revision_uuid
+msgid "Current Revision UUID"
+msgstr "Geçerli Revizyon UUID'si"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.xml:0
+#. odoo-javascript
+msgid "Current sheet"
+msgstr "Geçerli sayfa"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.js:0
+#. odoo-javascript
+msgid "Date"
+msgstr "Tarih"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Date Filter"
+msgstr "Tarih Filtresi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Default order"
+msgstr "Varsayılan sıralama"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "Default value"
+msgstr "Varsayılan değer"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Delete"
+msgstr "Sil"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/chart/odoo_chart_side_panel.xml:0
+#. odoo-javascript
+msgid "Delete Chart"
+msgstr "Grafiği Sil"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Delete List"
+msgstr "Listeyi Sil"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/pivot/odoo_pivot_side_panel.xml:0
+#. odoo-javascript
+msgid "Delete Pivot"
+msgstr "Pivotu Sil"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Descending"
+msgstr "Azalan"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_dialog.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Discard"
+msgstr "Sil"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_ir_websocket__display_name
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__display_name
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_mixin__display_name
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard__display_thumbnail
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard_share__display_thumbnail
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_mixin__display_thumbnail
+msgid "Display Thumbnail"
+msgstr "Küçük Resmi Göster"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Documentation"
+msgstr "Belgeleme"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Download"
+msgstr "İndir"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Download as JSON"
+msgstr "JSON olarak indir"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Duplicate"
+msgstr "Kopyala"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.js:0
+#. odoo-javascript
+msgid "Duplicate group-by fields cannot be inserted into a spreadsheet."
+msgstr "Yinelenen gruplama alanları bir hesap tablosuna eklenemez."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.xml:0
+#. odoo-javascript
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/chart/odoo_chart_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/pivot/odoo_pivot_side_panel.xml:0
+#. odoo-javascript
+msgid "Edit domain"
+msgstr "Alan adını düzenle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "External users are not permitted to execute command '%s'."
+msgstr "Harici kullanıcıların '%s' komutunu yürütmesine izin verilmez."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "External users cannot dispatch malformed commands."
+msgstr "Harici kullanıcılar hatalı biçimli komutlar gönderemez."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "External users cannot duplicate version history."
+msgstr "Harici kullanıcılar sürüm geçmişini kopyalayamaz."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "External users cannot restore spreadsheet versions."
+msgstr "Harici kullanıcılar hesap tablosu sürümlerini geri yükleyemez."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Fetch more records ("
+msgstr "Daha fazla kayıt getir ("
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "Field matching"
+msgstr "Alan eşleştirme"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.xml:0
+#. odoo-javascript
+msgid "Filter comments"
+msgstr "Yorumları filtrele"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "Filter label"
+msgstr "Filtre etiketi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.xml:0
+#. odoo-javascript
+msgid "Filter options"
+msgstr "Filtre seçenekleri"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.js:0
+#: code:addons/spreadsheet_edition/static/src/bundle/topbar_widgets/topbar_widgets.xml:0
+#. odoo-javascript
+msgid "Filters"
+msgstr "Filtreler"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "From Odoo data"
+msgstr "Odoo verilerinden"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "From range"
+msgstr "Aralıktan"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/graph_insert.js:0
+#. odoo-javascript
+msgid "Graph"
+msgstr "Grafik"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_dialog.js:0
+#. odoo-javascript
+msgid "Graph name"
+msgstr "Grafik adı"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Help"
+msgstr "Yardım"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/navbar/spreadsheet_navbar.xml:0
+#. odoo-javascript
+msgid "Home Menu"
+msgstr "Ana Menü"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.js:0
+#. odoo-javascript
+msgid "Hourly grouping is not supported in spreadsheet pivots."
+msgstr "Hesap tablosu pivotlarında saatlik gruplama desteklenmez."
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_ir_websocket__id
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__id
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_mixin__id
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__id
+msgid "ID"
+msgstr "ID"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,help:spreadsheet_edition.field_spreadsheet_cell_thread__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,help:spreadsheet_edition.field_spreadsheet_cell_thread__message_has_error
+#: model:ir.model.fields,help:spreadsheet_edition.field_spreadsheet_cell_thread__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_dialog.xml:0
+#. odoo-javascript
+msgid "Insert"
+msgstr "Ekle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/new_odoo_list_side_panel.xml:0
+#. odoo-javascript
+msgid "Insert List"
+msgstr "Liste Ekle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/pivot/new_odoo_pivot_side_panel.xml:0
+#. odoo-javascript
+msgid "Insert Pivot"
+msgstr "Pivot Ekle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Insert comment"
+msgstr "Yorum ekle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/graph_insert.xml:0
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.xml:0
+#. odoo-javascript
+msgid "Insert in Spreadsheet"
+msgstr "Hesap Tablosuna Ekle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/list_kanban_action_insert.js:0
+#. odoo-javascript
+msgid "Insert in spreadsheet"
+msgstr "Hesap tablosuna ekle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/cog_menu_insert.xml:0
+#. odoo-javascript
+msgid "Insert list in spreadsheet"
+msgstr "Hesap tablosuna liste ekle"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "Label"
+msgstr "Etiket"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__write_uid
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__write_date
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/chart/odoo_chart_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/pivot/odoo_pivot_side_panel.xml:0
+#. odoo-javascript
+msgid "Last updated at"
+msgstr "Son güncelleme zamanı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/cog_menu_insert.xml:0
+#. odoo-javascript
+msgid "Link menu in spreadsheet"
+msgstr "Hesap tablosundaki bağlantı menüsü"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_dialog.js:0
+#. odoo-javascript
+msgid "Link name"
+msgstr "Bağlantı adı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/cog_menu_insert.js:0
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/list_kanban_action_insert.js:0
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "List"
+msgstr "Liste"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.js:0
+#. odoo-javascript
+msgid "List #%s"
+msgstr "Liste #%s"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_dialog.js:0
+#. odoo-javascript
+msgid "List name"
+msgstr "Liste adı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "List options"
+msgstr "Liste seçenekleri"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Load More"
+msgstr "Daha Fazla Yükle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.js:0
+#. odoo-javascript
+msgid "Load recent changes"
+msgstr "Son değişiklikleri yükle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/topbar_widgets/topbar_widgets.xml:0
+#. odoo-javascript
+msgid "Locale mismatch"
+msgstr "Yerel ayar uyuşmazlığı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Make a copy"
+msgstr "Kopya oluştur"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Make a copy instead"
+msgstr "Bunun yerine kopya oluştur"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__res_model
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_list
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_search
+#. odoo-javascript
+msgid "Model"
+msgstr "Model"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_dialog.js:0
+#. odoo-javascript
+msgid "Name"
+msgstr "Adı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Name this version..."
+msgstr "Bu sürümü adlandır..."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "New"
+msgstr "Yeni"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/new_odoo_list_side_panel.js:0
+#. odoo-javascript
+msgid "New Odoo List"
+msgstr "Yeni Odoo Listesi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/pivot/new_odoo_pivot_side_panel.js:0
+#. odoo-javascript
+msgid "New Odoo Pivot"
+msgstr "Yeni Odoo Pivotu"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Next period (+1)"
+msgstr "Sonraki dönem (+1)"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.js:0
+#. odoo-javascript
+msgid "No data is available to insert into a spreadsheet."
+msgstr "Hesap tablosuna eklenecek veri yok."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "No offset"
+msgstr "Kaydırma yok"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_panel.xml:0
+#. odoo-javascript
+msgid "No preview"
+msgstr "Önizleme yok"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "No sorting"
+msgstr "Sıralama yok"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_dialog.xml:0
+#. odoo-javascript
+msgid "No spreadsheet destination is available for your user permissions."
+msgstr "Kullanıcı izinleriniz için kullanılabilir hesap tablosu hedefi yok."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/chart/odoo_chart_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "None"
+msgstr "Hiçbiri"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,help:spreadsheet_edition.field_spreadsheet_cell_thread__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,help:spreadsheet_edition.field_spreadsheet_cell_thread__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.js:0
+#. odoo-javascript
+msgid "Numeric"
+msgstr "Sayısal"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Numeric Filter"
+msgstr "Sayısal Filtre"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/cog_menu_insert.js:0
+#. odoo-javascript
+msgid "Odoo View"
+msgstr "Odoo Görünümü"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Odoo list"
+msgstr "Odoo listesi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Odoo pivot"
+msgstr "Odoo pivotu"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.js:0
+#. odoo-javascript
+msgid ""
+"Older archived revisions could not be replayed from initial data. Load only the changes since the latest snapshot?"
+msgstr ""
+"Daha eski arşivlenmiş revizyonlar başlangıç verilerinden yeniden oynatılamadı. Yalnızca en son anlık görüntüden bu yana yapılan değişiklikler yüklensin mi?"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "Only internal users may create spreadsheet snapshots."
+msgstr "Yalnızca dahili kullanıcılar hesap tablosu anlık görüntüleri oluşturabilir."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "Only the original author may undo or redo this revision."
+msgstr "Bu revizyonu yalnızca özgün yazar geri alabilir veya yineleyebilir."
+
+#. module: spreadsheet_edition
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.mail_notification_layout
+msgid "Open Spreadsheet"
+msgstr "Hesap Tablosunu Aç"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comment_popover.xml:0
+#. odoo-javascript
+msgid "Open all comments"
+msgstr "Tüm yorumları aç"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Original data"
+msgstr "Özgün veri"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__parent_revision_id
+msgid "Parent Revision"
+msgstr "Üst Revizyon"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "Period offset"
+msgstr "Dönem kaydırması"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.js:0
+#. odoo-javascript
+msgid "Pivot"
+msgstr "Pivot"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.js:0
+#. odoo-javascript
+msgid "Pivot data is not available."
+msgstr "Pivot verisi kullanılamıyor."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_dialog.js:0
+#. odoo-javascript
+msgid "Pivot name"
+msgstr "Pivot adı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Please provide a label for this filter."
+msgstr "Lütfen bu filtre için bir etiket girin."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Previous period (-1)"
+msgstr "Önceki dönem (-1)"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Quick access"
+msgstr "Hızlı erişim"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Re-insert dynamic list"
+msgstr "Dinamik listeyi yeniden ekle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Re-insert static list"
+msgstr "Statik listeyi yeniden ekle"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__res_id
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_list
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_search
+msgid "Record ID"
+msgstr "Kayıt ID"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_dialog.xml:0
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/list_kanban_action_insert.js:0
+#: code:addons/spreadsheet_edition/static/src/bundle/list/new_odoo_list_side_panel.xml:0
+#. odoo-javascript
+msgid "Records"
+msgstr "Kayıtlar"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Refresh all data"
+msgstr "Tüm verileri yenile"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "Related model"
+msgstr "İlgili model"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.js:0
+#. odoo-javascript
+msgid "Relation"
+msgstr "İlişki"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Relation Filter"
+msgstr "İlişki Filtresi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Remove column"
+msgstr "Sütunu kaldır"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.xml:0
+#. odoo-javascript
+msgid "Reopen"
+msgstr "Yeniden Aç"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.xml:0
+#. odoo-javascript
+msgid "Resolve"
+msgstr "Çöz"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.xml:0
+#. odoo-javascript
+msgid "Resolved"
+msgstr "Çözüldü"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Restore this version"
+msgstr "Bu sürümü geri yükle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid ""
+"Restoring this version will replace newer edits on this spreadsheet. You can also create a separate copy instead."
+msgstr ""
+"Bu sürümü geri yüklemek, bu hesap tablosundaki daha yeni düzenlemelerin üzerine yazar. Bunun yerine ayrı bir kopya da oluşturabilirsiniz."
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__revision_date
+msgid "Revision Date"
+msgstr "Revizyon Tarihi"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__name
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_form
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_list
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_search
+msgid "Revision Name"
+msgstr "Revizyon Adı"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_revision__revision_uuid
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_list
+#: model_terms:ir.ui.view,arch_db:spreadsheet_edition.spreadsheet_revision_view_search
+msgid "Revision UUID"
+msgstr "Revizyon UUID'si"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "Revision could not be found for this spreadsheet."
+msgstr "Bu hesap tablosu için revizyon bulunamadı."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Revision options"
+msgstr "Revizyon seçenekleri"
+
+#. module: spreadsheet_edition
+#: model:ir.actions.act_window,name:spreadsheet_edition.spreadsheet_revision_action
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard__spreadsheet_revision_ids
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard_share__spreadsheet_revision_ids
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_mixin__spreadsheet_revision_ids
+#: model:ir.ui.menu,name:spreadsheet_edition.menu_spreadsheet_revisions
+msgid "Revisions"
+msgstr "Revizyonlar"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_cell_thread__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.js:0
+#. odoo-javascript
+msgid "Sample data cannot be inserted into a spreadsheet."
+msgstr "Örnek veriler bir hesap tablosuna eklenemez."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Save as template"
+msgstr "Şablon olarak kaydet"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Save column"
+msgstr "Sütunu kaydet"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/navbar/spreadsheet_navbar.js:0
+#. odoo-javascript
+msgid "Saved"
+msgstr "Kaydedildi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/navbar/spreadsheet_navbar.js:0
+#. odoo-javascript
+msgid "Saving"
+msgstr "Kaydediliyor"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/new_odoo_list_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/pivot/new_odoo_pivot_side_panel.xml:0
+#. odoo-javascript
+msgid "Search model..."
+msgstr "Model ara..."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/spreadsheet_selector_dialog/spreadsheet_selector_panel.xml:0
+#. odoo-javascript
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "See list properties"
+msgstr "Liste özelliklerini gör"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "See version history"
+msgstr "Sürüm geçmişini gör"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/new_odoo_list_side_panel.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/pivot/new_odoo_pivot_side_panel.xml:0
+#. odoo-javascript
+msgid "Select a model"
+msgstr "Bir model seçin"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.js:0
+#. odoo-javascript
+msgid "Select at least one measure before inserting into a spreadsheet."
+msgstr "Hesap tablosuna eklemeden önce en az bir ölçü seçin."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "Selected revision was not found."
+msgstr "Seçilen revizyon bulunamadı."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.js:0
+#. odoo-javascript
+msgid "Selection"
+msgstr "Seçim"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Selection Filter"
+msgstr "Seçim Filtresi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "Selection field"
+msgstr "Seçim alanı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comment_popover.xml:0
+#. odoo-javascript
+msgid "Send comment"
+msgstr "Yorum gönder"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Set as filter"
+msgstr "Filtre olarak ayarla"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Snapshot"
+msgstr "Anlık Görüntü"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/menus/topbar_menus.js:0
+#. odoo-javascript
+msgid "Sort list"
+msgstr "Listeyi sırala"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/cog_menu_insert.xml:0
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/graph_insert.xml:0
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/list_kanban_action_insert.js:0
+#: code:addons/spreadsheet_edition/static/src/assets/view_insertions/pivot_insert.xml:0
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/abstract_spreadsheet_action.js:0
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.js:0
+#: code:addons/spreadsheet_edition/static/src/bundle/navbar/spreadsheet_navbar.xml:0
+#: model:ir.ui.menu,name:spreadsheet_edition.menu_spreadsheet_technical_root
+#. odoo-javascript
+msgid "Spreadsheet"
+msgstr "Hesap Tablosu"
+
+#. module: spreadsheet_edition
+#: model:ir.model,name:spreadsheet_edition.model_spreadsheet_cell_thread
+msgid "Spreadsheet Cell Discussion Thread"
+msgstr "Hesap Tablosu Hücre Tartışma Konusu"
+
+#. module: spreadsheet_edition
+#: model:ir.module.module,shortdesc:base.module_spreadsheet_edition
+msgid "Spreadsheet Edition"
+msgstr "Hesap Tablosu Sürümü"
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard__spreadsheet_snapshot
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard_share__spreadsheet_snapshot
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_mixin__spreadsheet_snapshot
+msgid "Spreadsheet Snapshot"
+msgstr "Hesap Tablosu Anlık Görüntüsü"
+
+#. module: spreadsheet_edition
+#: model:ir.model,name:spreadsheet_edition.model_spreadsheet_mixin
+msgid "Spreadsheet mixin"
+msgstr "Hesap Tablosu karışımı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/navbar/spreadsheet_navbar.xml:0
+#. odoo-javascript
+msgid "Spreadsheet title"
+msgstr "Hesap Tablosu başlığı"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.js:0
+#. odoo-javascript
+msgid "Spreadsheet version restored."
+msgstr "Hesap tablosu sürümü geri yüklendi."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/abstract_spreadsheet_action.js:0
+#. odoo-javascript
+msgid "Spreadsheets"
+msgstr "Hesap Tabloları"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "Subclasses must implement action_open_spreadsheet."
+msgstr "Alt sınıflar action_open_spreadsheet yöntemini uygulamalıdır."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.xml:0
+#. odoo-javascript
+msgid "Suggestions"
+msgstr "Öneriler"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.js:0
+#. odoo-javascript
+msgid "Text"
+msgstr "Metin"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Text Filter"
+msgstr "Metin Filtresi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/chart/odoo_chart_side_panel.xml:0
+#. odoo-javascript
+msgid "The model for this chart is no longer available."
+msgstr "Bu grafiğin modeli artık kullanılamıyor."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "The model for this list is no longer available."
+msgstr "Bu listenin modeli artık kullanılamıyor."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/pivot/odoo_pivot_side_panel.xml:0
+#. odoo-javascript
+msgid "The model for this pivot is no longer available."
+msgstr "Bu pivotun modeli artık kullanılamıyor."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/public_spreadsheet/public_collaborative_spreadsheet.xml:0
+#. odoo-javascript
+msgid "This configuration panel is available only to signed-in internal users."
+msgstr ""
+"Bu yapılandırma paneli yalnızca oturum açmış dahili kullanıcılar için kullanılabilir."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/pivot/odoo_pivot_side_panel.xml:0
+#. odoo-javascript
+msgid "This pivot is not referenced by any cell in this workbook."
+msgstr "Bu pivot, bu çalışma kitabındaki hiçbir hücre tarafından başvurulmuyor."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/abstract_spreadsheet_action.js:0
+#. odoo-javascript
+msgid ""
+"This spreadsheet could not be opened. It may have been removed or you may lack access rights."
+msgstr ""
+"Bu hesap tablosu açılamadı. Kaldırılmış olabilir veya erişim hakkınız olmayabilir."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/list/list_properties_side_panel.xml:0
+#. odoo-javascript
+msgid "Toggle visibility"
+msgstr "Görünürlüğü değiştir"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/comments/comments_side_panel.xml:0
+#. odoo-javascript
+msgid "Unresolved"
+msgstr "Çözülmedi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "Unsupported collaborative message type '%s'."
+msgstr "Desteklenmeyen işbirlikli mesaj türü '%s'."
+
+#. module: spreadsheet_edition
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard__spreadsheet_image_ids
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_dashboard_share__spreadsheet_image_ids
+#: model:ir.model.fields,field_description:spreadsheet_edition.field_spreadsheet_mixin__spreadsheet_image_ids
+msgid "Uploaded Images"
+msgstr "Yüklenen Görseller"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/assets/action_loaders.js:0
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.js:0
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Version History"
+msgstr "Sürüm Geçmişi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.js:0
+#. odoo-javascript
+msgid "Version history could not be reconstructed for this spreadsheet."
+msgstr "Bu hesap tablosu için sürüm geçmişi yeniden oluşturulamadı."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/topbar_widgets/topbar_widgets.js:0
+#. odoo-javascript
+msgid ""
+"Workbook locale (%(sheetDate)s, decimal '%(sheetDec)s') differs from your profile locale (%(userDate)s, decimal '%(userDec)s')."
+msgstr ""
+"Çalışma kitabı yerel ayarı (%(sheetDate)s, ondalık '%(sheetDec)s') profil yerel ayarınızdan (%(userDate)s, ondalık '%(userDec)s') farklı."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/actions/version_history_action.xml:0
+#. odoo-javascript
+msgid "Yes, restore"
+msgstr "Evet, geri yükle"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/global_filters_side_panel.js:0
+#. odoo-javascript
+msgid "Yes/No"
+msgstr "Evet/Hayır"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.js:0
+#. odoo-javascript
+msgid "Yes/No Filter"
+msgstr "Evet/Hayır Filtresi"
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/controllers/main.py:0
+#. odoo-python
+msgid "You do not have export permissions to download spreadsheet files."
+msgstr "Hesap tablosu dosyalarını indirme iznine sahip değilsiniz."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/models/spreadsheet_mixin.py:0
+#. odoo-python
+msgid "You do not have permission to access this spreadsheet."
+msgstr "Bu hesap tablosuna erişim izniniz yok."
+
+#. module: spreadsheet_edition
+#: code:addons/spreadsheet_edition/static/src/bundle/global_filters/filter_editor_side_panel.xml:0
+#. odoo-javascript
+msgid "e.g. res.partner"
+msgstr "örn. res.partner"
+
+#. module: spreadsheet_edition
+#: model:ir.model,name:spreadsheet_edition.model_ir_websocket
+msgid "websocket message handling"
+msgstr "websocket ileti işleme"
+
