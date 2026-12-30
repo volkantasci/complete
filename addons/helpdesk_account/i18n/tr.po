@@ -1,0 +1,223 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* helpdesk_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:53+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: helpdesk_account
+#: model:ir.module.module,description:base.module_helpdesk_account
+msgid ""
+"# Helpdesk Account\n"
+"\n"
+"Bridge pairing `helpdesk` with `account` for after-sales refunds. Adds the\n"
+"**Refund** action and **Credit Notes** smart button on tickets, a\n"
+"Helpdesk-specific credit-note reversal wizard (primary-mode view), ticket\n"
+"links and chatter updates on credit notes, and customer-portal sidebar\n"
+"links with a `/my/tickets/<id>/invoices` listing.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`helpdesk_sale`, `account`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [helpdesk account refund wizard](../../docs/assets/helpdesk_bridges/07-helpdesk-account-refund-wizard.png)\n"
+"- [helpdesk account credit note form](../../docs/assets/helpdesk_bridges/08-helpdesk-account-credit-note-form.png)\n"
+"- [helpdesk portal ticket links](../../docs/assets/helpdesk_bridges/16-helpdesk-portal-ticket-links.png)\n"
+"- [helpdesk account refund wizard.dark](../../docs/assets/helpdesk_bridges/19-helpdesk-account-refund-wizard.dark.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 039-wave-e5a-helpdesk-bridges from the locked slice specification.\n"
+""
+msgstr ""
+"# Yardım Masası Muhasebe\n"
+"\n"
+"`helpdesk` modülünü satış sonrası geri ödemeler için `account` ile eşleştiren köprü.\n"
+"Biletlere **Geri Ödeme** işlemi ve **Alacak Notları** akıllı düğmesi, Yardım Masası'na\n"
+"özgü bir alacak notu ters kayıt sihirbazı (birincil mod görünümü), alacak notlarında\n"
+"bilet bağlantıları ve sohbet güncellemeleri, ayrıca `/my/tickets/<id>/invoices`\n"
+"listesiyle müşteri portalı kenar çubuğu bağlantıları ekler.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`helpdesk_sale`, `account`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [yardım masası muhasebe geri ödeme sihirbazı](../../docs/assets/helpdesk_bridges/07-helpdesk-account-refund-wizard.png)\n"
+"- [yardım masası muhasebe alacak notu formu](../../docs/assets/helpdesk_bridges/08-helpdesk-account-credit-note-form.png)\n"
+"- [yardım masası portal bilet bağlantıları](../../docs/assets/helpdesk_bridges/16-helpdesk-portal-ticket-links.png)\n"
+"- [yardım masası muhasebe geri ödeme sihirbazı.dark](../../docs/assets/helpdesk_bridges/19-helpdesk-account-refund-wizard.dark.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"Kilitlenmiş dilim belirtiminden 039-wave-e5a-helpdesk-bridges dilimi için temiz oda uygulaması.\n"
+""
+
+#. module: helpdesk_account
+#. odoo-python
+#: code:addons/helpdesk_account/models/account_move.py:0
+msgid "A credit note linked to a helpdesk ticket must contain at least one invoice line."
+msgstr "Bir yardım masası biletine bağlı alacak notu en az bir fatura satırı içermelidir."
+
+#. module: helpdesk_account
+#. odoo-python
+#: code:addons/helpdesk_account/models/account_move.py:0
+msgid "A credit note was created for this ticket:"
+msgstr "Bu bilet için bir alacak notu oluşturuldu:"
+
+#. module: helpdesk_account
+#: model:ir.model,website_form_label:helpdesk_account.model_helpdesk_ticket
+msgid "Create a Ticket"
+msgstr "Bilet Oluştur"
+
+#. module: helpdesk_account
+#: model_terms:ir.ui.view,arch_db:helpdesk_account.helpdesk_team_view_form_account
+msgid "Create credit notes for refunds directly from tickets handled by this team"
+msgstr "Bu ekibin yönettiği biletlerden doğrudan geri ödemeler için alacak notları oluşturun"
+
+#. module: helpdesk_account
+#. odoo-python
+#: code:addons/helpdesk_account/controllers/portal.py:0
+msgid "Credit Note"
+msgstr "Alacak Notu"
+
+#. module: helpdesk_account
+#. odoo-python
+#: code:addons/helpdesk_account/controllers/portal.py:0
+#: model:ir.model.fields,field_description:helpdesk_account.field_helpdesk_ticket__invoice_ids
+#: model_terms:ir.ui.view,arch_db:helpdesk_account.helpdesk_ticket_view_form_account
+msgid "Credit Notes"
+msgstr "Alacak Notları"
+
+#. module: helpdesk_account
+#: model:ir.model.fields,field_description:helpdesk_account.field_helpdesk_ticket__invoices_count
+msgid "Credit Notes Count"
+msgstr "Alacak Notu Sayısı"
+
+#. module: helpdesk_account
+#. odoo-python
+#: code:addons/helpdesk_account/models/account_move.py:0
+msgid "Credit note status updated to"
+msgstr "Alacak notu durumu şuna güncellendi:"
+
+#. module: helpdesk_account
+#: model:ir.module.module,summary:base.module_helpdesk_account
+msgid "Credit-note refunds from helpdesk tickets with portal links and status tracking"
+msgstr "Portal bağlantıları ve durum takibiyle yardım masası biletlerinden alacak notu geri ödemeleri"
+
+#. module: helpdesk_account
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move__display_name
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move_reversal__display_name
+#: model:ir.model.fields,field_description:helpdesk_account.field_helpdesk_ticket__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: helpdesk_account
+#: model:ir.module.module,shortdesc:base.module_helpdesk_account
+msgid "Helpdesk Account"
+msgstr "Yardım Masası Muhasebe"
+
+#. module: helpdesk_account
+#: model:ir.model,name:helpdesk_account.model_helpdesk_ticket
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_bank_statement_line__ticket_id
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move__ticket_id
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move_reversal__helpdesk_ticket_id
+msgid "Helpdesk Ticket"
+msgstr "Yardım Masası Bileti"
+
+#. module: helpdesk_account
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move__id
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move_reversal__id
+#: model:ir.model.fields,field_description:helpdesk_account.field_helpdesk_ticket__id
+msgid "ID"
+msgstr "ID"
+
+#. module: helpdesk_account
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move_reversal__move_ids
+msgid "Invoices to Refund"
+msgstr "Geri Ödenecek Faturalar"
+
+#. module: helpdesk_account
+#: model:ir.model,name:helpdesk_account.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: helpdesk_account
+#: model:ir.model,name:helpdesk_account.model_account_move_reversal
+msgid "Journal Entry Reversal"
+msgstr "Ters Yevmiye Kaydı"
+
+#. module: helpdesk_account
+#. odoo-python
+#: code:addons/helpdesk_account/models/account_move.py:0
+msgid "Linked helpdesk ticket:"
+msgstr "Bağlı yardım masası bileti:"
+
+#. module: helpdesk_account
+#. odoo-python
+#: code:addons/helpdesk_account/wizard/account_move_reversal.py:0
+#: model:ir.actions.act_window,name:helpdesk_account.helpdesk_ticket_action_refund
+#: model_terms:ir.ui.view,arch_db:helpdesk_account.helpdesk_ticket_view_form_account
+msgid "Refund"
+msgstr "Geri Ödeme"
+
+#. module: helpdesk_account
+#: model:mail.message.subtype,name:helpdesk_account.mt_ticket_refund_created
+msgid "Refund Created"
+msgstr "Geri Ödeme Oluşturuldu"
+
+#. module: helpdesk_account
+#: model:mail.message.subtype,description:helpdesk_account.mt_ticket_refund_created
+msgid "Refund created"
+msgstr "Geri ödeme oluşturuldu"
+
+#. module: helpdesk_account
+#. odoo-python
+#: code:addons/helpdesk_account/wizard/account_move_reversal.py:0
+msgid "Refund for ticket %s (ID %s)"
+msgstr "%s bileti için geri ödeme (ID %s)"
+
+#. module: helpdesk_account
+#: model_terms:ir.ui.view,arch_db:helpdesk_account.helpdesk_team_view_form_account
+msgid "Refunds"
+msgstr "Geri Ödemeler"
+
+#. module: helpdesk_account
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move_reversal__helpdesk_sale_order_id
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: helpdesk_account
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move_reversal__suitable_move_ids
+msgid "Suitable Invoices"
+msgstr "Uygun Faturalar"
+
+#. module: helpdesk_account
+#: model:ir.model.fields,field_description:helpdesk_account.field_account_move_reversal__suitable_sale_order_ids
+msgid "Suitable Sales Orders"
+msgstr "Uygun Satış Siparişleri"
+
+#. module: helpdesk_account
+#. odoo-python
+#: code:addons/helpdesk_account/wizard/account_move_reversal.py:0
+msgid "The selected journal must match the type of the reversed entry."
+msgstr "Seçilen yevmiye, ters kaydı yapılan kaydın türüyle eşleşmelidir."
+
+#. module: helpdesk_account
+#: model_terms:ir.ui.view,arch_db:helpdesk_account.view_move_form_helpdesk
+msgid "Ticket"
+msgstr "Bilet"

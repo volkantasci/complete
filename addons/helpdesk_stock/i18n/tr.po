@@ -1,0 +1,325 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* helpdesk_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:53+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: helpdesk_stock
+#: model:ir.module.module,description:base.module_helpdesk_stock
+msgid ""
+"# Helpdesk Stock\n"
+"\n"
+"Bridge pairing `helpdesk` with `stock` and after-sales returns. Adds the\n"
+"**Return** wizard and **Replacement** action on tickets, links return and\n"
+"replacement pickings back to the ticket with smart buttons, chatter\n"
+"notifications, and privacy guards for private teams.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`helpdesk_sale`, `stock`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [helpdesk stock return wizard](../../docs/assets/helpdesk_bridges/09-helpdesk-stock-return-wizard.png)\n"
+"- [helpdesk stock picking form](../../docs/assets/helpdesk_bridges/10-helpdesk-stock-picking-form.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 039-wave-e5a-helpdesk-bridges from the locked slice specification.\n"
+"\n"
+"## Demo data\n"
+"\n"
+"Slice 048 R14 (confirming the integration demo sale orders through the shared\n"
+"`sale.order._action_confirm_demo` helper) is reference-only on Complete: this\n"
+"module ships no demo data and its manifest declares no `demo` files, so no\n"
+"runtime or demo change applies here.\n"
+""
+msgstr ""
+"# Yardım Masası Stok\n"
+"\n"
+"`helpdesk` modülünü `stock` ve satış sonrası iadelerle eşleştiren köprü. Biletlere\n"
+"**İade** sihirbazı ve **Değişim** işlemi ekler, iade ve değişim toplamalarını akıllı\n"
+"düğmelerle bilete geri bağlar, sohbet bildirimleri ve özel ekipler için gizlilik\n"
+"korumaları sağlar.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`helpdesk_sale`, `stock`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [yardım masası stok iade sihirbazı](../../docs/assets/helpdesk_bridges/09-helpdesk-stock-return-wizard.png)\n"
+"- [yardım masası stok toplama formu](../../docs/assets/helpdesk_bridges/10-helpdesk-stock-picking-form.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"Kilitlenmiş dilim belirtiminden 039-wave-e5a-helpdesk-bridges dilimi için temiz oda uygulaması.\n"
+"\n"
+"## Demo verileri\n"
+"\n"
+"Dilim 048 R14 (paylaşılan `sale.order._action_confirm_demo` yardımcısı üzerinden\n"
+"entegrasyon demo satış siparişlerini onaylama) Complete'te yalnızca referanstır: bu\n"
+"modül demo verisi içermez ve manifesti hiçbir `demo` dosyası bildirmez, bu nedenle\n"
+"burada çalışma zamanı veya demo değişikliği uygulanmaz.\n"
+""
+
+#. module: helpdesk_stock
+#: model:mail.template,body_html:helpdesk_stock.replacement_creation_picking
+msgid ""
+"<div>\n"
+"                <p>\n"
+"                    A replacement delivery <t t-out=\"object.name\"></t> has been created\n"
+"                    <t t-if=\"object.ticket_id\">\n"
+"                        from <t t-out=\"object.ticket_id._get_html_link()\"></t>\n"
+"                    </t>\n"
+"                    .\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>\n"
+"                    Bir değişim teslimatı <t t-out=\"object.name\"></t> oluşturuldu\n"
+"                    <t t-if=\"object.ticket_id\">\n"
+"                        kaynak: <t t-out=\"object.ticket_id._get_html_link()\"></t>\n"
+"                    </t>.\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: helpdesk_stock
+#: model:mail.template,body_html:helpdesk_stock.replacement_creation_ticket
+msgid ""
+"<div>\n"
+"                <t t-set=\"replacement\" t-value=\"object.picking_ids.filtered('is_replacement').sorted('id')[-1:]\"></t>\n"
+"                <p>\n"
+"                    A replacement delivery\n"
+"                    <t t-if=\"replacement\" t-out=\"replacement._get_helpdesk_html_link()\"></t>\n"
+"                    has been created for this ticket.\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <t t-set=\"replacement\" t-value=\"object.picking_ids.filtered('is_replacement').sorted('id')[-1:]\"></t>\n"
+"                <p>\n"
+"                    Bir değişim teslimatı\n"
+"                    <t t-if=\"replacement\" t-out=\"replacement._get_helpdesk_html_link()\"></t>\n"
+"                    bu bilet için oluşturuldu.\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: helpdesk_stock
+#: model:ir.model,website_form_label:helpdesk_stock.model_helpdesk_ticket
+msgid "Create a Ticket"
+msgstr "Bilet Oluştur"
+
+#. module: helpdesk_stock
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_team_view_form_stock
+msgid "Create and track product return transfers from tickets handled by this team"
+msgstr "Bu ekibin yönettiği biletlerden ürün iade transferleri oluşturun ve takip edin"
+
+#. module: helpdesk_stock
+#: model:ir.module.module,summary:base.module_helpdesk_stock
+msgid "Create product returns and replacement deliveries from helpdesk tickets"
+msgstr "Yardım masası biletlerinden ürün iadeleri ve değişim teslimatları oluşturun"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__partner_id
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: helpdesk_stock
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_ticket_view_form_stock
+msgid "Deliveries"
+msgstr "Teslimatlar"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__picking_id
+msgid "Delivery to Return"
+msgstr "İade Edilecek Teslimat"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_helpdesk_ticket__has_partner_picking
+msgid "Has Customer Transfers"
+msgstr "Müşteri Transferleri Var"
+
+#. module: helpdesk_stock
+#: model:ir.model,name:helpdesk_stock.model_stock_return_picking_helpdesk
+msgid "Helpdesk Return Picking"
+msgstr "Yardım Masası İade Toplaması"
+
+#. module: helpdesk_stock
+#: model:ir.module.module,shortdesc:base.module_helpdesk_stock
+msgid "Helpdesk Stock"
+msgstr "Yardım Masası Stok"
+
+#. module: helpdesk_stock
+#: model:ir.model,name:helpdesk_stock.model_helpdesk_ticket
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_picking__ticket_id
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__ticket_id
+msgid "Helpdesk Ticket"
+msgstr "Yardım Masası Bileti"
+
+#. module: helpdesk_stock
+#: model:mail.template,name:helpdesk_stock.replacement_creation_picking
+msgid "Helpdesk: Replacement Delivery Created"
+msgstr "Yardım Masası: Değişim Teslimatı Oluşturuldu"
+
+#. module: helpdesk_stock
+#: model:mail.template,name:helpdesk_stock.replacement_creation_ticket
+msgid "Helpdesk: Replacement Delivery for Ticket"
+msgstr "Yardım Masası: Bilet İçin Değişim Teslimatı"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_picking__id
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__id
+msgid "ID"
+msgstr "ID"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: helpdesk_stock
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_ticket_view_form_stock
+msgid "Replace"
+msgstr "Değiştir"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_helpdesk_ticket__replacement_count
+msgid "Replacement Count"
+msgstr "Değişim Sayısı"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_picking__is_replacement
+msgid "Replacement Delivery"
+msgstr "Değişim Teslimatı"
+
+#. module: helpdesk_stock
+#: model:mail.template,subject:helpdesk_stock.replacement_creation_ticket
+msgid "Replacement delivery for {{ object.display_name }}"
+msgstr "{{ object.display_name }} için değişim teslimatı"
+
+#. module: helpdesk_stock
+#. odoo-python
+#: code:addons/helpdesk_stock/models/stock_picking.py:0
+msgid "Replacement delivery status updated"
+msgstr "Değişim teslimatı durumu güncellendi"
+
+#. module: helpdesk_stock
+#: model:mail.template,subject:helpdesk_stock.replacement_creation_picking
+msgid "Replacement delivery {{ object.name }}"
+msgstr "Değişim teslimatı {{ object.name }}"
+
+#. module: helpdesk_stock
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_team_view_form_stock
+msgid "Replacements"
+msgstr "Değişimler"
+
+#. module: helpdesk_stock
+#: model:ir.actions.act_window,name:helpdesk_stock.action_stock_return_picking
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_ticket_view_form_stock
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.view_stock_return_picking_form
+msgid "Return"
+msgstr "İade"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_helpdesk_ticket__pickings_count
+msgid "Return Count"
+msgstr "İade Sayısı"
+
+#. module: helpdesk_stock
+#. odoo-python
+#: code:addons/helpdesk_stock/models/stock_picking.py:0
+msgid "Return transfer status updated"
+msgstr "İade transferi durumu güncellendi"
+
+#. module: helpdesk_stock
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_team_view_form_stock
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_ticket_view_form_stock
+msgid "Returns"
+msgstr "İadeler"
+
+#. module: helpdesk_stock
+#. odoo-python
+#: code:addons/helpdesk_stock/wizard/stock_return_picking_helpdesk.py:0
+msgid "Returns can only be processed for one helpdesk ticket at a time."
+msgstr "İadeler aynı anda yalnızca bir yardım masası bileti için işlenebilir."
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__sale_order_id
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: helpdesk_stock
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.helpdesk_team_view_form_stock
+msgid "Send replacement deliveries for tickets handled by this team"
+msgstr "Bu ekibin yönettiği biletler için değişim teslimatları gönderin"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__suitable_picking_ids
+msgid "Suitable Deliveries"
+msgstr "Uygun Teslimatlar"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_return_picking_helpdesk__suitable_sale_order_ids
+msgid "Suitable Sales Orders"
+msgstr "Uygun Satış Siparişleri"
+
+#. module: helpdesk_stock
+#: model_terms:ir.ui.view,arch_db:helpdesk_stock.view_picking_form_helpdesk
+msgid "Ticket"
+msgstr "Bilet"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_stock_picking__ticket_visibility
+msgid "Ticket Visibility"
+msgstr "Bilet Görünürlüğü"
+
+#. module: helpdesk_stock
+#: model:ir.model,name:helpdesk_stock.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: helpdesk_stock
+#: model:ir.model.fields,field_description:helpdesk_stock.field_helpdesk_ticket__picking_ids
+msgid "Transfers"
+msgstr "Transferler"
