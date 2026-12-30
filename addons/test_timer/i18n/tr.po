@@ -1,0 +1,320 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* test_timer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:55+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: test_timer
+#: model:ir.module.module,description:base.module_test_timer
+msgid ""
+"# Timer Tests (`test_timer`)\n"
+"\n"
+"Hidden test module for [Timer](../timer/README.md). It is not meant for\n"
+"production databases. The name `test_timer` is kept from the original test\n"
+"module for compatibility (see\n"
+"[docs/module-authoring.md](../../docs/module-authoring.md#naming)).\n"
+"\n"
+"## Contents\n"
+"\n"
+"- **Test models.** Two documents that use the timer behaviour: `timer.test`\n"
+"  (\"Timer Model\", with a name and an \"Hours Already Logged\" field) and\n"
+"  `timer.test.interruption`, whose running timer is stopped instead of paused\n"
+"  when another timer starts. Three more models exist only for tests:\n"
+"  `timer.test.parent` and `timer.test.parent.empty` (parent timer behaviour,\n"
+"  with and without a child document) and `timer.test.restricted` (documents\n"
+"  some users may read but not delete).\n"
+"- **Host screens.** A \"Timer Tests\" menu with a list and a form of\n"
+"  `timer.test`. They show the running clock, a start/stop button in each list\n"
+"  row and Start, Pause, Resume and Stop buttons in the form. They exist to run\n"
+"  the browser tests, take screenshots and let a reviewer try the timer.\n"
+"- **Demo data.** Five `timer.test` documents, loaded with `--with-demo`.\n"
+"  \"Write report\" has 1.5 hours already logged.\n"
+"- **Tests.** Test names carry the id of the acceptance scenario or spec rule\n"
+"  they check (for example `test_A7_stop_on_paused_counts_to_pause`).\n"
+"\n"
+"| File | Covers |\n"
+"|---|---|\n"
+"| `tests/test_timer_record.py` | timer record, rounding helper, server clock, access (A11, A12, A20, A21, A31) |\n"
+"| `tests/test_timer_mixin.py` | start, pause, resume, stop, interruption (A1–A10, A13, A14, A22, A23, A26, A28–A30) |\n"
+"| `tests/test_timer_delete.py` | deletion and rights (A17–A19, A27) |\n"
+"| `tests/test_timer_search.py` | searches (A15, A16) |\n"
+"| `tests/test_timer_parent.py` | parent timer behaviour (A24, A25, A32) |\n"
+"| `tests/test_js.py` | runs the JavaScript unit tests in `addons/timer/static/tests/` in headless Chrome (U1–U10, R19–R22, V1) |\n"
+"| `tests/test_tours.py` | browser tours on the host screens (U1–U3, U5, U8, U9) |\n"
+"\n"
+"## Running\n"
+"\n"
+"```\n"
+"make test MODULES=timer,test_timer\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers). The browser tests\n"
+"need the Chrome layer of `docker/Dockerfile`; without Chrome, Odoo skips them.\n"
+msgstr ""
+"# Zamanlayıcı Testleri (`test_timer`)\n"
+"\n"
+"[Timer](../timer/README.md) için gizli test modülü. Üretim veritabanları için\n"
+"tasarlanmamıştır. `test_timer` adı, uyumluluk için orijinal test modülünden\n"
+"korunmuştur (bkz.\n"
+"[docs/module-authoring.md](../../docs/module-authoring.md#naming)).\n"
+"\n"
+"## İçerik\n"
+"\n"
+"- **Test modelleri.** Zamanlayıcı davranışını kullanan iki belge: `timer.test`\n"
+"  (\"Zamanlayıcı Modeli\", bir ad ve bir \"Zaten Kaydedilen Saatler\" alanıyla) ve\n"
+"  başka bir zamanlayıcı başladığında çalışan zamanlayıcısı duraklatılmak yerine\n"
+"  durdurulan `timer.test.interruption`. Yalnızca testler için üç model daha\n"
+"  vardır: `timer.test.parent` ve `timer.test.parent.empty` (alt belgeyle ve\n"
+"  alt belge olmadan üst zamanlayıcı davranışı) ve `timer.test.restricted`\n"
+"  (bazı kullanıcıların okuyabildiği ancak silemediği belgeler).\n"
+"- **Ana ekranlar.** `timer.test` listesi ve formu olan bir \"Zamanlayıcı\n"
+"  Testleri\" menüsü. Çalışan saati, her liste satırında bir başlat/durdur\n"
+"  düğmesini ve formda Başla, Duraklat, Devam Et ve Durdur düğmelerini\n"
+"  gösterirler. Tarayıcı testlerini çalıştırmak, ekran görüntüsü almak ve bir\n"
+"  incelemecinin zamanlayıcıyı denemesine izin vermek için vardırlar.\n"
+"- **Demo verileri.** `--with-demo` ile yüklenen beş `timer.test` belgesi.\n"
+"  \"Rapor yaz\" belgesinde 1,5 saat zaten kayıtlıdır.\n"
+"- **Testler.** Test adları, denetledikleri kabul senaryosunun veya spec\n"
+"  kuralının kimliğini taşır (örneğin `test_A7_stop_on_paused_counts_to_pause`).\n"
+"\n"
+"| Dosya | Kapsam |\n"
+"|---|---|\n"
+"| `tests/test_timer_record.py` | zamanlayıcı kaydı, yuvarlama yardımcısı, sunucu saati, erişim (A11, A12, A20, A21, A31) |\n"
+"| `tests/test_timer_mixin.py` | başlatma, duraklatma, devam ettirme, durdurma, kesinti (A1–A10, A13, A14, A22, A23, A26, A28–A30) |\n"
+"| `tests/test_timer_delete.py` | silme ve haklar (A17–A19, A27) |\n"
+"| `tests/test_timer_search.py` | aramalar (A15, A16) |\n"
+"| `tests/test_timer_parent.py` | üst zamanlayıcı davranışı (A24, A25, A32) |\n"
+"| `tests/test_js.py` | `addons/timer/static/tests/` içindeki JavaScript birim testlerini başsız Chrome'da çalıştırır (U1–U10, R19–R22, V1) |\n"
+"| `tests/test_tours.py` | ana ekranlarda tarayıcı turları (U1–U3, U5, U8, U9) |\n"
+"\n"
+"## Çalıştırma\n"
+"\n"
+"```\n"
+"make test MODULES=timer,test_timer\n"
+"```\n"
+"\n"
+"Korumalı bir oturumda\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) içindeki podman komutunu kullanın. Tarayıcı testleri\n"
+"`docker/Dockerfile` dosyasının Chrome katmanına ihtiyaç duyar; Chrome olmadan Odoo bunları atlar.\n"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__create_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__create_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__create_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__create_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__create_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__create_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__create_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__create_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__create_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__create_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__display_name
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__display_name
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__display_name
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__display_name
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__display_name
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__hours_logged
+msgid "Hours Already Logged"
+msgstr "Zaten Kaydedilen Saatler"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__id
+msgid "ID"
+msgstr "ID"
+
+#. module: test_timer
+#: model:ir.model,name:test_timer.model_timer_test_interruption
+msgid "Interruption Timer Model"
+msgstr "Kesinti Zamanlayıcısı Modeli"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__is_timer_running
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__is_timer_running
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__is_timer_running
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__is_timer_running
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__is_timer_running
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__is_timer_running
+msgid "Is Timer Running"
+msgstr "Zamanlayıcı Çalışıyor"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__write_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__write_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__write_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__write_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__write_uid
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__write_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__write_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__write_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__write_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__write_date
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__name
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__name
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__name
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__name
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__name
+msgid "Name"
+msgstr "Ad"
+
+#. module: test_timer
+#: model:ir.model,name:test_timer.model_timer_test_parent
+msgid "Parent Timer Model"
+msgstr "Üst Zamanlayıcı Modeli"
+
+#. module: test_timer
+#: model:ir.model,name:test_timer.model_timer_test_parent_empty
+msgid "Parent Timer Model Without Child"
+msgstr "Alt Belgesiz Üst Zamanlayıcı Modeli"
+
+#. module: test_timer
+#: model_terms:ir.ui.view,arch_db:test_timer.timer_test_view_form
+msgid "Pause"
+msgstr "Duraklat"
+
+#. module: test_timer
+#: model:ir.model,name:test_timer.model_timer_test_parent_restricted
+msgid "Restricted Parent Timer Model"
+msgstr "Kısıtlı Üst Zamanlayıcı Modeli"
+
+#. module: test_timer
+#: model:ir.model,name:test_timer.model_timer_test_restricted
+msgid "Restricted Timer Model"
+msgstr "Kısıtlı Zamanlayıcı Modeli"
+
+#. module: test_timer
+#: model_terms:ir.ui.view,arch_db:test_timer.timer_test_view_form
+msgid "Resume"
+msgstr "Devam Et"
+
+#. module: test_timer
+#: model_terms:ir.ui.view,arch_db:test_timer.timer_test_view_form
+msgid "Start"
+msgstr "Başla"
+
+#. module: test_timer
+#: model_terms:ir.ui.view,arch_db:test_timer.timer_test_view_list
+msgid "Start/Stop"
+msgstr "Başlat/Durdur"
+
+#. module: test_timer
+#: model_terms:ir.ui.view,arch_db:test_timer.timer_test_view_form
+msgid "Stop"
+msgstr "Durdur"
+
+#. module: test_timer
+#: model_terms:ir.ui.view,arch_db:test_timer.timer_test_view_form
+#: model_terms:ir.ui.view,arch_db:test_timer.timer_test_view_list
+msgid "Timer"
+msgstr "Zamanlayıcı"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__timer_pause
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__timer_pause
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__timer_pause
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__timer_pause
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__timer_pause
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__timer_pause
+msgid "Timer Last Pause"
+msgstr "Zamanlayıcı Son Duraklatma"
+
+#. module: test_timer
+#: model:ir.model,name:test_timer.model_timer_test
+msgid "Timer Model"
+msgstr "Zamanlayıcı Modeli"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__timer_start
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__timer_start
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__timer_start
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__timer_start
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__timer_start
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__timer_start
+msgid "Timer Start"
+msgstr "Zamanlayıcı Başlangıcı"
+
+#. module: test_timer
+#: model_terms:ir.ui.view,arch_db:test_timer.timer_test_view_form
+msgid "Timer Test"
+msgstr "Zamanlayıcı Testi"
+
+#. module: test_timer
+#: model:ir.actions.act_window,name:test_timer.action_timer_test
+#: model:ir.module.module,shortdesc:base.module_test_timer
+#: model:ir.ui.menu,name:test_timer.menu_timer_test
+#: model_terms:ir.ui.view,arch_db:test_timer.timer_test_view_list
+msgid "Timer Tests"
+msgstr "Zamanlayıcı Testleri"
+
+#. module: test_timer
+#: model:ir.module.module,summary:base.module_test_timer
+msgid "Timer feature and behaviour tests"
+msgstr "Zamanlayıcı özellik ve davranış testleri"
+
+#. module: test_timer
+#: model:res.groups,name:test_timer.group_timer_test_manager
+msgid "Timer test: manager"
+msgstr "Zamanlayıcı testi: yönetici"
+
+#. module: test_timer
+#: model:res.groups,name:test_timer.group_timer_test_reader
+msgid "Timer test: reader"
+msgstr "Zamanlayıcı testi: okuyucu"
+
+#. module: test_timer
+#. odoo-javascript
+#: code:addons/test_timer/static/src/timer_test_toggle.js:0
+msgid "Timer toggle"
+msgstr "Zamanlayıcı aç/kapat"
+
+#. module: test_timer
+#: model:ir.model.fields,field_description:test_timer.field_timer_test__user_timer_id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_interruption__user_timer_id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent__user_timer_id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_empty__user_timer_id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_parent_restricted__user_timer_id
+#: model:ir.model.fields,field_description:test_timer.field_timer_test_restricted__user_timer_id
+msgid "User Timer"
+msgstr "Kullanıcı Zamanlayıcısı"
