@@ -112,7 +112,10 @@ class TestDocumentsR1Guards(TransactionCase):
         self.assertEqual(created.sudo().mapped("owner_id"), owner)
 
     def test_a2_trash_cleanup_keeps_protected_and_ancestors(self):
-        if "account.journal" not in self.env:
+        if (
+            "account.journal" not in self.env
+            or "documents.account.folder.setting" not in self.env
+        ):
             self.skipTest("accounting bridge not installed in this module subset")
         parent = self.env["documents.document"].create(
             {"name": "R2 Parent", "type": "folder", "folder_id": self.inbox.id}

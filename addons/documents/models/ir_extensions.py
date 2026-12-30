@@ -143,7 +143,9 @@ class CompleteDocumentsAttachment(models.Model):
                 if doc.res_model and doc.res_id and doc.res_model in self.env:
                     if not self.env[doc.res_model].sudo().browse(doc.res_id).exists():
                         write_vals.update({"res_model": False, "res_id": 0})
-                doc.with_context(no_document=True, tracking_disable=True).write(write_vals)
+                doc.with_context(
+                    no_document=True, tracking_disable=True, documents_trashing=True
+                ).write(write_vals)
                 doc.message_post(
                     body=_(
                         "Original attachment was removed from its source record; "

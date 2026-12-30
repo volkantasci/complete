@@ -360,17 +360,21 @@ class SignRequestItemWhatsApp(models.Model):
         item_su.write({"sign_link": url})
         return url
 
-    def send_signature_accesses(self, user_id=None):
+    def send_signature_accesses(self, user_id=None, force_send=True):
         wa_items = self.sudo().filtered(lambda ri: ri.sign_request_id.send_channel == _WA_CHANNEL)
         regular_items = self.browse(set(self.ids) - set(wa_items.ids))
         if regular_items:
-            super(SignRequestItemWhatsApp, regular_items).send_signature_accesses(user_id=user_id)
+            super(SignRequestItemWhatsApp, regular_items).send_signature_accesses(
+                user_id=user_id, force_send=force_send
+            )
         for item in wa_items:
             if item.state != "sent":
                 continue
             company = item.sign_request_id.communication_company_id or self.env.company
             if not company._check_if_whatsapp_sign_is_enabled(require_approved=True):
-                super(SignRequestItemWhatsApp, item).send_signature_accesses(user_id=user_id)
+                super(SignRequestItemWhatsApp, item).send_signature_accesses(
+                    user_id=user_id, force_send=force_send
+                )
                 continue
             item._check_partner_id()
             item._refresh_expiring_sign_link()
@@ -380,7 +384,9 @@ class SignRequestItemWhatsApp(models.Model):
             if sent:
                 item.write({"is_mail_sent": True})
             else:
-                super(SignRequestItemWhatsApp, item).send_signature_accesses(user_id=user_id)
+                super(SignRequestItemWhatsApp, item).send_signature_accesses(
+                    user_id=user_id, force_send=force_send
+                )
         return True
 
 

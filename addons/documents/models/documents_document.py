@@ -836,12 +836,19 @@ class CompleteDocumentsDocument(models.Model):
         if "company_id" in vals and not self.env.context.get("documents_company_syncing"):
             for rec in self:
                 rec._update_company(rec.company_id.id)
-        if "raw" in vals or "attachment_id" in vals or "type" in vals:
+        if (
+            "raw" in vals or "attachment_id" in vals or "type" in vals
+        ) and not self.env.context.get("documents_trashing"):
             for rec in self:
                 rec_sudo = rec.sudo()
                 if rec_sudo.attachment_id:
                     att = rec_sudo.attachment_id.sudo()
-                    if att.res_model != rec._name or att.res_id != rec.id:
+                    # Binary-field attachments (res_field set) stay owned by their
+                    # source record; relinking them to documents.document would
+                    # break the source field (e.g. Nilvera PDF/XML attachments).
+                    if not att.res_field and (
+                        att.res_model != rec._name or att.res_id != rec.id
+                    ):
                         att.with_context(no_document=True).write(
                             {"res_model": rec._name, "res_id": rec.id}
                         )
@@ -871,7 +878,9 @@ class CompleteDocumentsDocument(models.Model):
                     rec_sudo = rec.sudo()
                     if rec_sudo.attachment_id:
                         att = rec_sudo.attachment_id.sudo()
-                        if att.res_model != rec._name or att.res_id != rec.id:
+                        if not att.res_field and (
+                            att.res_model != rec._name or att.res_id != rec.id
+                        ):
                             att.with_context(no_document=True).write(
                                 {"res_model": rec._name, "res_id": rec.id}
                             )

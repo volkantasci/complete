@@ -39,6 +39,12 @@ class TestMrpSubcontractingQuality(TransactionCase):
         cls.portal_plain.partner_id = cls.env["res.partner"].create(
             {"name": "Plain Portal Contact", "email": "plain_portal@example.com"}
         )
+        # Keep both test users strictly portal-only: in the full co-install some
+        # modules extend user defaults, and the bridge's scope guarantee must be
+        # tested against a plain portal user.
+        portal_group = cls.env.ref("base.group_portal")
+        for user in (cls.portal_sub, cls.portal_plain):
+            user.write({"group_ids": [Command.set([portal_group.id])]})
 
     def _picking_with_check(self, partner):
         picking = self.env["stock.picking"].create(

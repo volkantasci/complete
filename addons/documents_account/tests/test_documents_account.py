@@ -366,8 +366,16 @@ class TestHubDocumentsAccount(HttpCase):
         )
         Lang = self.env["res.lang"].sudo()
         extra = Lang.with_context(active_test=False).search([("code", "=", "tr_TR")], limit=1)
+        if extra and extra.active:
+            # The full suite runs with tr_TR already active (Türkiye localisation);
+            # pick any installed-but-inactive language so the "uninstalled language"
+            # copy filter is exercised without assuming a specific locale is absent.
+            extra = Lang.with_context(active_test=False).search(
+                [("active", "=", False), ("code", "!=", "en_US")], limit=1
+            )
         if not extra:
             extra = Lang.create({"name": "Turkish (R9)", "code": "tr_TR", "iso_code": "tr"})
+        code = extra.code
         was_active = extra.active
         extra.write({"active": True})
         try:
@@ -380,18 +388,18 @@ class TestHubDocumentsAccount(HttpCase):
             # Store an English value and a translation in a language that is installed
             # while writing but uninstalled before the copy runs.
             source.sudo().update_field_translations(
-                "name", {"en_US": "Source Name", "tr_TR": "Kaynak Ad"}
+                "name", {"en_US": "Source Name", code: "Kaynak Ad"}
             )
         finally:
             extra.write({"active": was_active})
         installed_codes = {code for code, _name in self.env["res.lang"].get_installed()}
-        self.assertNotIn("tr_TR", installed_codes)
+        self.assertNotIn(code, installed_codes)
         target._copy_translations(source)
         target.invalidate_recordset(["name"])
         stored = target.sudo()._get_stored_translations("name")
         self.assertTrue(stored)
         self.assertEqual(stored["en_US"], "Source Name")
-        self.assertNotIn("tr_TR", dict(stored))
+        self.assertNotIn(code, dict(stored))
         # Journal copy uses the same translation duplication helper and keeps working
         # when a copied journal has a stored translation for an uninstalled language.
         copied = journal.copy()
