@@ -64,6 +64,21 @@
                         </Dropdown>
                     </div>
 
+                    <!-- Mobile compact back / breadcrumb (issue #3) -->
+                    <a
+                        href="#"
+                        class="o_sign_mobile_back d-md-none"
+                        aria-label="Back to Templates"
+                        t-on-click.prevent="this.onBackToTemplates"
+                    >
+                        <i class="oi o_sign_mobile_back_icon" data-icon="arrow_back"/>
+                        <span class="o_sign_mobile_back_text">
+                            <span class="o_sign_mobile_back_parent">Templates</span>
+                            <span class="o_sign_mobile_back_sep">/</span>
+                            <span class="o_sign_mobile_back_title" t-out="this.state.tpl.name"/>
+                        </span>
+                    </a>
+
                     <!-- Breadcrumb + Cog Menu -->
                     <div class="o_sign_cb_breadcrumb">
                         <a

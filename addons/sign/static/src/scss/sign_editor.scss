@@ -58,6 +58,7 @@ $sign-role-palettes: (
         align-items: center;
         gap: 10px;
         min-width: 0;
+        flex: 1 1 auto;
     }
 
     .o_sign_cb_breadcrumb {
@@ -101,6 +102,75 @@ $sign-role-palettes: (
     min-height: 0;
     overflow: hidden;
     position: relative;
+}
+
+/* Mobile compact back/breadcrumb (issue #3: 390px LTR/RTL) */
+.o_sign_mobile_back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 auto;
+    padding: 4px 2px;
+    color: #017e84;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.2;
+    overflow: hidden;
+
+    &:hover,
+    &:focus {
+        color: #016065;
+        text-decoration: none;
+    }
+
+    .o_sign_mobile_back_icon {
+        flex: 0 0 auto;
+        font-size: 18px;
+        /* Material Symbols arrow_back is mirrored under .o_rtl by Odoo's own icon rules. */
+        /*rtl:begin:ignore*/
+        transform: scaleX(1);
+        /*rtl:end:ignore*/
+    }
+
+    .o_sign_mobile_back_text {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 4px;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .o_sign_mobile_back_parent {
+        flex: 0 0 auto;
+        font-weight: 600;
+    }
+
+    .o_sign_mobile_back_sep {
+        flex: 0 0 auto;
+        color: #adb5bd;
+    }
+
+    .o_sign_mobile_back_title {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: #212529;
+    }
+}
+
+/* Mirror the back arrow under RTL (Odoo writes the bundle with rtlcss; keep both
+   the compiled .o_rtl bundle and a runtime dir=rtl fallback working). */
+.o_rtl .o_sign_mobile_back_icon,
+[dir="rtl"] .o_sign_mobile_back_icon {
+    /*rtl:begin:ignore*/
+    transform: scaleX(-1);
+    /*rtl:end:ignore*/
 }
 
 /* Left Desktop Sidebar (320px max, matching 04-template-editor.png) */
@@ -328,6 +398,19 @@ $sign-role-palettes: (
     position: relative;
     display: flex;
     justify-content: center;
+    // Flex column cross-axis alignment would shrink/content-size the pages column
+    // and break vertical scrolling/clipping at the end (issue #3). Keep the pages
+    // column at its intrinsic height; horizontal centering is handled by its own
+    // flex alignment so it works in both LTR and RTL.
+    align-self: stretch;
+
+    @media (max-width: 767.98px) {
+        // Reserve the vertical scrollbar gutter up front so the first PDF.js
+        // fit pass already computes the scale with the final client width
+        // (classic scrollbars otherwise appear after the first page paint and
+        // shift the page off-center by half the scrollbar width; issue #3).
+        scrollbar-gutter: stable;
+    }
 }
 
 .o_sign_pdf_thumbs {
@@ -366,6 +449,16 @@ $sign-role-palettes: (
     align-items: center;
     gap: 18px;
     position: relative;
+    align-self: flex-start;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    @media (max-width: 767.98px) {
+        // Extra bottom padding keeps the full last page reachable above the
+        // fixed collapsed mobile bottom sheet (~71px tall).
+        padding: 14px 12px 112px;
+    }
 }
 
 .o_sign_pdf_page_wrap {

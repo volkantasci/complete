@@ -196,6 +196,71 @@
     }
 }
 
+/* Templates Library Mobile Stack (issue #3: 390px LTR/RTL cards) */
+@media (max-width: 991.98px) {
+    .o_sign_template_kanban {
+        .o_kanban_renderer {
+            padding: 8px 12px;
+        }
+
+        .o_kanban_record:not(.o_kanban_ghost) {
+            flex-grow: 0 !important;
+            margin: 0 0 8px !important;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            width: 100% !important;
+        }
+
+        .o_sign_tpl_row {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 8px !important;
+            min-height: 0;
+            padding: 10px 12px !important;
+        }
+
+        .o_sign_tpl_identity {
+            width: 100%;
+            flex: 0 0 auto;
+            min-width: 0;
+        }
+
+        // Reserve space for the absolutely positioned kanban menu at the inline-end corner.
+        .o_sign_tpl_identity > div {
+            padding-inline-end: 38px;
+        }
+
+        .o_sign_tpl_identity a {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .o_sign_tpl_identity > div:last-child {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .o_sign_tpl_actions {
+            width: 100%;
+            min-width: 0 !important;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            flex-shrink: 1 !important;
+        }
+
+        // Touch/narrow screens must always expose the record menu.
+        .o_dropdown_kanban {
+            visibility: visible !important;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_sign_template_kanban .o_sign_tpl_row {
+        padding: 8px 10px !important;
+    }
+}
+
 /* Drag-and-Drop PDF Upload Overlay */
 .o_sign_drop_overlay {
     position: fixed;

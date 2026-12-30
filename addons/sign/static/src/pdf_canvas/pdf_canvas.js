@@ -146,10 +146,41 @@ export class SignPdfCanvas extends Component {
         }
     }
 
-    _computeScaleForPage(baseViewport) {
+    _getScrollGeometry() {
         const scroller = this.scrollRef();
-        const availW = scroller ? Math.max(280, scroller.clientWidth - 48) : 820;
-        const availH = scroller ? Math.max(360, scroller.clientHeight - 40) : 760;
+        if (!scroller) {
+            return { availW: 820, availH: 760 };
+        }
+        // Use the actual computed paddings of the pages column (responsive:
+        // 24px desktop, 12px mobile, plus the mobile bottom-sheet clearance)
+        // instead of a hard-coded 48px so the PDF fits the real available width
+        // and centers in both LTR and RTL at 390px (issue #3).
+        const col = scroller.querySelector(".o_sign_pdf_pages_col");
+        const isMobile = window.matchMedia("(max-width: 767.98px)").matches;
+        let padX = 48;
+        // Keep the desktop page-fit height calculation unchanged; on mobile
+        // include the responsive top/bottom padding (bottom-sheet clearance).
+        let padY = 40;
+        if (col) {
+            const cs = window.getComputedStyle(col);
+            padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+            if (isMobile) {
+                padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+            }
+        } else if (isMobile) {
+            // Initial render before the pages column is mounted: mirror the
+            // mobile responsive padding from sign_editor.scss.
+            padX = 24;
+            padY = 126;
+        }
+        return {
+            availW: Math.max(280, scroller.clientWidth - padX),
+            availH: Math.max(360, scroller.clientHeight - padY),
+        };
+    }
+
+    _computeScaleForPage(baseViewport) {
+        const { availW, availH } = this._getScrollGeometry();
         if (this.state.zoomMode === "auto") {
             const fitW = Math.min(availW, 900) / baseViewport.width;
             return Math.max(0.45, Math.min(1.5, fitW));
