@@ -3,7 +3,7 @@
 {
     "name": "Complete Apps Store & Settings Bridge",
     "summary": "Removes Enterprise upsells from Apps and Settings and bridges Complete settings",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Hidden",
     "author": "Complete contributors",
     "website": "https://github.com/volkantasci/complete",
@@ -11,10 +11,11 @@
     "depends": [
         "base",
         "web",
-        "web_enterprise",
+        "base_setup",
     ],
     "auto_install": True,
     "data": [
+        "data/ir_module_catalog.xml",
         "views/ir_module_views.xml",
     ],
     "assets": {

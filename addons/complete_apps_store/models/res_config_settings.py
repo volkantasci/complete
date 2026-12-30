@@ -7,7 +7,7 @@ from odoo.exceptions import UserError
 # technical names point at proprietary modules to their open-source Complete
 # or OCA equivalents already shipped in the suite.
 COMPLETE_SETTINGS_MODULE_MAP = {
-    "account_budget": "mis_builder_budget",
+    "account_budget": "complete_account_budget",
     "account_extract": "complete_account_ocr",
     "hr_expense_extract": "complete_hr_expense_ocr",
     "hr_recruitment_extract": "complete_hr_recruitment_ocr",

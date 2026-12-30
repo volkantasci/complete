@@ -6,6 +6,7 @@ design_doc: docs/modules/platform/apps_store_and_compatibility.md
 public_sources:
 - Odoo 20 Community base/views/ir_module_views.xml and base/models/res_config.py
 - Odoo 20 Community web/static/src/webclient/settings_form_view/fields/upgrade_boolean_field.js
+- 'Owner R2 naming decision (2026-12-30): Apps list must contain no EE Upgrade marketing and Complete modules must directly replace EE apps'
 implementer_sessions:
 - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:
@@ -18,3 +19,5 @@ dates:
 approvals:
 - 'owner: Sprint 2 Clean Apps Store and exact technical app names approved (2026-11-30)'
 - 'odoo_tests: PASS (33/33 incl. headless Chrome Apps & Settings UI tests on Odoo 20)'
+- 'owner: R2 naming/apps-list requirement approved (2026-12-30) — no EE Upgrade marketing in Apps; Complete modules take the EE app slots'
+- 'tests: PASS — fresh-DB make test MODULES=complete_apps_store: 10 tests, 0 failed, 0 errors (complete_apps_store stats 12, web 6), incl. headless Chrome Apps/Settings checks without requiring web_enterprise; 17 canonical EE app names + web_mobile/payment_sepa_direct_debit provided locally, all to_buy placeholders removed, website summary neutralised; provenance_check on EE 20261223/CE 20261223: 0/211 lines, ratio 0.0, longest_run 0 PASS (2026-12-30)'

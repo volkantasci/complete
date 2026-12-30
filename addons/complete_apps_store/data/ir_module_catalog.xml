@@ -1,0 +1,6 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Remove remaining EE Upgrade placeholders and EE marketing summaries. -->
+    <function model="ir.module.module" name="_complete_sanitize_app_catalog"/>
+</odoo>

@@ -1,24 +1,30 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+from odoo.addons.complete_apps_store.models.res_config_settings import (
+    COMPLETE_SETTINGS_MODULE_MAP,
+)
 from odoo.exceptions import UserError
 from odoo.tests import HttpCase, TransactionCase, tagged
 from odoo.tools.safe_eval import safe_eval
 
 EXACT_NAME_APPS = (
     "accountant",
+    "appointment",
     "web_studio",
     "timesheet_grid",
     "knowledge",
     "helpdesk",
     "hr_appraisal",
     "marketing_automation",
+    "mrp_workorder",
     "mrp_plm",
     "quality_control",
     "planning",
     "sale_subscription",
     "sign",
+    "social",
     "stock_barcode",
-    "mrp_workorder",
+    "voip",
 )
 
 
@@ -45,6 +51,50 @@ class TestCompleteAppsStore(TransactionCase):
             self.assertFalse(mod.to_buy, f"{mod.name} must not be marked to_buy")
             self.assertEqual(mod.license, "AGPL-3", f"{mod.name} must carry AGPL-3 license")
             self.assertTrue(mod.application, f"{mod.name} must be listed as an App")
+
+    def test_enterprise_placeholders_and_marketing_are_removed(self):
+        IrModule = self.env["ir.module.module"].sudo()
+        IrModule.update_list()
+        # Non-application EE technical names are still occupied by local
+        # Complete modules (hidden infrastructure), so no EE stub remains.
+        for name in ("web_mobile", "payment_sepa_direct_debit"):
+            local = IrModule.search([("name", "=", name)], limit=1)
+            self.assertTrue(local, f"{name} must be provided locally")
+            self.assertFalse(local.to_buy, f"{name} must not be an EE placeholder")
+        # No EE placeholder may remain: every remaining app is a local module.
+        self.assertFalse(IrModule.search([("to_buy", "=", True)]))
+        # The one vendor app without a local Complete counterpart is hidden
+        # (not offered as an Upgrade card).
+        self.assertFalse(IrModule.search([("name", "=", "sale_amazon")]))
+        # EE sales wording in a CE app summary must be neutralised.
+        website = IrModule.search([("name", "=", "website")], limit=1)
+        if website:
+            self.assertEqual(website.summary, "Website builder")
+        apps = IrModule.search([("application", "=", True), ("to_buy", "=", False)])
+        for mod in apps:
+            marketing = f"{mod.shortdesc or ''} {mod.summary or ''}".lower()
+            for word in ("enterprise", "upgrade", "pricing"):
+                self.assertNotIn(
+                    word,
+                    marketing,
+                    f"EE marketing word {word!r} in app card {mod.name}: "
+                    f"{mod.shortdesc} / {mod.summary}",
+                )
+
+    def test_budget_toggle_maps_to_complete_account_budget(self):
+        self.assertEqual(
+            COMPLETE_SETTINGS_MODULE_MAP.get("account_budget"),
+            "complete_account_budget",
+        )
+        Settings = self.env["res.config.settings"]
+        if "module_account_budget" in Settings._fields:
+            IrModule = self.env["ir.module.module"].sudo()
+            defaults = Settings.default_get(["module_account_budget"])
+            budget_mod = IrModule._get("complete_account_budget")
+            expected = bool(
+                budget_mod and budget_mod.state in ("installed", "to install", "to upgrade")
+            )
+            self.assertEqual(defaults.get("module_account_budget"), expected)
 
     def test_settings_refuses_to_buy_stub_install(self):
         stub = self.env["ir.module.module"].search([("to_buy", "=", True)], limit=1)
@@ -83,6 +133,12 @@ class TestCompleteAppsStoreUI(HttpCase):
                 const upsellLinks = document.querySelectorAll('a[href*="odoo.com/pricing"]');
                 if (upsellLinks.length) {
                     throw new Error("Found pricing upsell links in Apps: " + upsellLinks.length);
+                }
+                const cards = document.querySelector('.o_modules_kanban');
+                const text = cards ? cards.innerText : '';
+                const marketing = text.match(/enterprise|upgrade to|odoo\.com\/pricing/ig) || [];
+                if (marketing.length) {
+                    throw new Error("Found EE marketing text in Apps: " + marketing.join(', '));
                 }
                 console.log("test successful");
             })().catch((e) => { console.error(e); });
