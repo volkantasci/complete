@@ -1,0 +1,97 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents_project_sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 17:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: documents_project_sign
+#: model:ir.module.module,description:base.module_documents_project_sign
+msgid ""
+"# Documents - Project - Sign (`documents_project_sign`)\n"
+"\n"
+"Auto-installed bridge linking **Documents - Project** "
+"(`documents_project`) and **Documents - Signatures** "
+"(`documents_sign`).\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Pins the direct **Sign** workflow action onto the shared **Projects** "
+"root folder and all existing project folders (inherited automatically by "
+"newly provisioned project folders).\n"
+"- Routes `sign.request` attachment additions referenced against a "
+"`project.project` or `project.task` directly into the corresponding "
+"project's Documents folder.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Project form linked to its Documents workspace supporting direct Sign "
+"actions](../../docs/assets/documents_project/16-documents-project-form-se"
+"ttings.png)\n"
+msgstr ""
+"# Belgeler - Proje - İmza (`documents_project_sign`)\n"
+"\n"
+"**Belgeler - Proje** (`documents_project`) ile **Belgeler - İmzalar** "
+"(`documents_sign`) modüllerini birbirine bağlayan otomatik kurulan "
+"köprü.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Doğrudan **İmza** iş akışı eylemini paylaşılan **Projeler** kök "
+"klasörüne ve mevcut tüm proje klasörlerine sabitler (yeni oluşturulan "
+"proje klasörlerine otomatik olarak devralınır).\n"
+"- `project.project` veya `project.task` ile ilişkilendirilen "
+"`sign.request` ek eklemelerini doğrudan ilgili projenin Belgeler "
+"klasörüne yönlendirir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Belgeler çalışma alanına bağlı ve doğrudan İmza eylemlerini "
+"destekleyen proje "
+"formu](../../docs/assets/documents_project/16-documents-project-form-sett"
+"ings.png)\n"
+
+#. module: documents_project_sign
+#: model:ir.model,name:documents_project_sign.model_ir_attachment
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: documents_project_sign
+#: model:ir.model.fields,field_description:documents_project_sign.field_documents_document__display_name
+#: model:ir.model.fields,field_description:documents_project_sign.field_ir_attachment__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents_project_sign
+#: model:ir.model,name:documents_project_sign.model_documents_document
+msgid "Document"
+msgstr "Belge"
+
+#. module: documents_project_sign
+#: model:ir.module.module,shortdesc:base.module_documents_project_sign
+msgid "Documents Project Sign"
+msgstr "Belgeler Proje İmzası"
+
+#. module: documents_project_sign
+#: model:ir.model.fields,field_description:documents_project_sign.field_documents_document__id
+#: model:ir.model.fields,field_description:documents_project_sign.field_ir_attachment__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents_project_sign
+#: model:ir.module.module,summary:base.module_documents_project_sign
+msgid "Pin Sign on project folders and route project signature attachments back."
+msgstr ""
+"İmzayı proje klasörlerine sabitleyin ve proje imza eklerini geri "
+"yönlendirin."
