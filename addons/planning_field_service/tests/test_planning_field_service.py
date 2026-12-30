@@ -196,9 +196,13 @@ class TestPlanningFieldServiceBackend(TransactionCase):
         self.assertTrue(end_before_complete)
 
     def test_02_haversine_travel_and_reschedule(self):
-        # A3: offline Haversine travel estimate and daily rescheduling
-        base_day = fields.Datetime.now().replace(microsecond=0, minute=0, second=0) + timedelta(
-            days=1
+        # A3: offline Haversine travel estimate and daily rescheduling. Pin the
+        # slots to next Monday morning working hours so the result is independent
+        # of the time of day when the test runs.
+        now = fields.Datetime.now()
+        days_ahead = (7 - now.weekday()) % 7 or 7
+        base_day = (now + timedelta(days=days_ahead)).replace(
+            hour=9, minute=0, second=0, microsecond=0
         )
         slot1 = self._make_slot(
             start_datetime=base_day + timedelta(hours=1),
@@ -247,6 +251,51 @@ class TestPlanningFieldServiceBackend(TransactionCase):
             .sudo()
             .get_str("planning_field_service.mapbox_token", False)
         )
+
+    def test_02b_reschedule_keeps_allocated_hours_across_midnight(self):
+        """Regression: rescheduling across midnight/working hours keeps allocation.
+
+        The reschedule write runs with planning_keep_allocated_hours=True. If the
+        stored allocation fields are not flushed inside that context, the
+        percentage is recomputed lazily later and allocated_hours is derived from
+        the new working hours (this used to turn 2.6668 into 2.2856 when the shift
+        crossed midnight and moved outside working hours).
+        """
+        now = fields.Datetime.now()
+        days_ahead = (7 - now.weekday()) % 7 or 7
+        monday = (now + timedelta(days=days_ahead)).replace(
+            hour=0, minute=0, second=0, microsecond=0
+        )
+        slot1 = self._make_slot(
+            start_datetime=monday + timedelta(hours=21),
+            end_datetime=monday + timedelta(hours=23),
+            partner_id=self.partner.id,
+            state="1_draft",
+        )
+        slot2 = self._make_slot(
+            start_datetime=monday + timedelta(days=1),
+            end_datetime=monday + timedelta(days=1, hours=2),
+            partner_id=self.remote_partner.id,
+            state="1_draft",
+        )
+        # Explicit allocation larger than the 2h span: any recompute from the
+        # working hours of the rescheduled midnight window would change it.
+        slot2.allocated_hours = 2.6668
+        self.env["planning.slot"].with_context(planning_keep_travel_times=True).search(
+            [("id", "in", [slot1.id, slot2.id])]
+        ).update_slot_travel_times(reschedule=False)
+        allocated1, break1 = slot1.allocated_hours, slot1.break_time
+        allocated2, break2 = slot2.allocated_hours, slot2.break_time
+        (slot1 | slot2).with_context(
+            planning_keep_allocated_hours=True,
+            planning_keep_break_time=True,
+            planning_keep_travel_times=True,
+        )._reschedule_with_travel_times()
+        self.assertAlmostEqual(slot1.allocated_hours, allocated1, places=2)
+        self.assertAlmostEqual(slot1.break_time, break1, places=2)
+        self.assertAlmostEqual(slot2.allocated_hours, allocated2, places=2)
+        self.assertAlmostEqual(slot2.break_time, break2, places=2)
+        self.assertGreater(slot2.start_datetime, slot1.end_datetime)
 
     def test_03_live_geolocation_and_cron_cleanup(self):
         # A4: live location RPC, erase, 24h cleanup cron
