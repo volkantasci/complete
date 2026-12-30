@@ -15,19 +15,20 @@ modules under `oca/` that were ported without a Turkish file. Complete does not
 duplicate Community translations; it translates its own English msgids, using
 Community Turkish for terminology consistency.
 
-## Measured inventory after T0 + T1 (source extractor)
+## Measured inventory after all waves (source extractor)
 
-Recomputed on local main `017721ea` with `python -m tools.i18n_tools inventory`. The tool
-scans `addons/` and `oca/` modules that carry a manifest (322 modules = 213 `addons/` +
+Recomputed on local main `eecd4bbf` with `python -m tools.i18n_tools inventory`. The tool
+scans `addons/` and `oca/` modules that carry a manifest (328 modules = 219 `addons/` +
 109 `oca/`); `upstream/` modules keep their upstream translations and are not part of the
-inventory table. Repo-wide `tr.po` files: **252** (140 `addons/` + 109 `oca/` + 3
-`upstream/`), including the new `049` module `complete_workcenter_costing`.
+inventory table. Repo-wide `tr.po` files: **331** (219 `addons/` + 109 `oca/` + 3
+`upstream/`) — every repository module now has one. The R3 final wave translated the
+last 73 modules (T2 15 + excluded 58; 5,975 source terms).
 
 | Area | Modules scanned | With `tr.po` | Missing `tr.po` | Translatable terms in missing modules |
 |---|---:|---:|---:|---:|
-| `addons/` | 213 | 140 | 73 | 5,970 |
+| `addons/` | 219 | 219 | 0 | 0 |
 | `oca/` | 109 | 109 | 0 | 0 |
-| **Total** | **322** | **249** | **73** | **5,970** |
+| **Total** | **328** | **328** | **0** | **0** |
 
 Term counts come from the documented source extractor in `tools/i18n_tools.py`
 (`_()`/`_lt()` Python literals, `_t()` JavaScript calls, QWeb text and translated
@@ -42,8 +43,10 @@ track (23/23 and 317/317 Odoo-exported msgids, 100 %); see [pilot coverage](#pil
 
 ## Tiers
 
-Every tier except T2 and the excluded set is **done**: `inventory --tier` reports
-**T0 18/18 modules with `tr.po`** and **T1 228/228 modules with `tr.po`** at `017721ea`.
+**All tiers are done** at `eecd4bbf`: every module carries a `tr.po` — **T0 18/18**,
+**T1 234/234**, **T2 18/18** and **excluded 58/58** in the inventory (328 addons+oca; the
+3 upstream modules also ship `tr.po`), with missing 0. T0/T1 were delivered in R2; the
+remaining T2 + excluded modules in the R3 final wave.
 
 ### T0 — shell, accounting and factory daily use (18 modules incl. pilots, 3,399 source terms)
 
@@ -64,16 +67,17 @@ into a scratch `tr_TR` database; all reviews were 100/100 TRUSTED WITH NOTES and
 test runs ended 0 failed. The inventory at `017721ea` shows 228 T1 modules with `tr.po`
 (157 originally-missing T1 plus modules that already shipped or were reclassified).
 
-### T2 — small bridges, demo-only and developer tools (missing: 15 modules, 553 terms)
+### T2 — small bridges, demo-only and developer tools (15 missing modules, 553 terms — translated in R3)
 
 `test_web_gantt` (119), `databases` (119), `pos_settle_due` (77), `web_map` (50),
 `web_cohort` (32), `crm_helpdesk` (30), `l10n_tr_nilvera_edispatch_quality` (26),
 `test_timer` (25), `web_grid` (24), `timer` (13), `web_mobile` (12),
 `product_unspsc` (11), `databases_auth` (8), `pos_hr_mobile` (4),
 `l10n_tr_nilvera_einvoice_subscription_sale` (3). Three other T2 modules already ship
-`tr.po` (`complete_ai_gateway`, `complete_l10n_tr_rates`, `complete_ocr`).
+`tr.po` (`complete_ai_gateway`, `complete_l10n_tr_rates`, `complete_ocr`). All 18 T2
+modules are now translated; R3 covered the 15 missing ones with 100% Odoo-POT coverage.
 
-### Excluded from the initial rollout (58 modules, 5,417 terms)
+### Excluded from the initial rollout — translated in R3 (58 modules, 5,422 source terms)
 
 Modules whose English strings were still changing in R1 batches 043/048, plus
 `mrp_account_enterprise` (batch 049 changed strings there; translate it only after the
@@ -86,9 +90,10 @@ strings freeze):
 - `frontdesk`, `whatsapp*`, `marketing_automation`, `social*`, `sale_subscription`,
   `voip`, `mrp_account_enterprise`.
 
-Translating them now would create obsolete msgids that the next English edit breaks;
-they return to the inventory once their strings are frozen (the tool classifies them
-under the `excluded` tier). T2 and the excluded modules remain for a later wave.
+Translating them earlier would have created obsolete msgids while 043/048 (and 049 for
+`mrp_account_enterprise`) were still changing English strings. Those batches are merged and
+their strings are frozen; R3 translated all 58 modules (5,422 source terms; 100% POT
+coverage) in the final wave.
 
 ## Pilot coverage
 
@@ -134,11 +139,13 @@ database (`r2_i18n_scratch`, `tr_TR` active):
    `timesheet_grid`, `project_enterprise` — done (`196f7ef5`, 878 msgids).
 4. **T1:** 157 modules in five buckets (30/31/31/32/33 modules), all done and
    reviewed; see the [delivery history](../delivery-history.md) (R2 section).
-5. **T2 (later wave):** 15 missing modules / 553 terms (list above).
-6. **Deferred:** the 58 excluded modules (5,417 terms) once 043/048 (and 049 for
-   `mrp_account_enterprise`) freeze their strings.
+5. **R3 final wave — T2 + excluded:** the last 73 modules (T2 15 + excluded 58; 5,975
+   source terms) translated in buckets B1/B1b and B2–B8; every Odoo-POT msgid covered 100%;
+   all 73 files imported into scratch DB `local_all_r2` and rendered labels spot-checked;
+   merged locally; see the [delivery history](../delivery-history.md) (R3 section).
+6. **All 331 repository modules** now carry a `tr.po`; inventory missing 0.
 
-All T0/T1 translations are AI-authored and need native-speaker/owner spot review.
+All translations (T0, T1, T2 and excluded) are AI-authored and need native-speaker/owner spot review.
 Every module must pass `python -m tools.i18n_tools validate` and the `coverage` check
 against an Odoo 20 POT exported from a scratch DB before it is committed. A known
 packaging follow-up (LESSONS L062): stale Odoo 19 sibling `.pot` files in some OCA

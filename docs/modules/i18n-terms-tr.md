@@ -159,6 +159,35 @@ Fixed Asset = Duran Varlık, Tax = Vergi, Fiscal Year = Mali Yıl,
 Journal Entry = Yevmiye Kaydı. Use that file for every accounting module and
 copy its exact Turkish word; do not introduce a second word for the same concept.
 
+## Product terms from the R3 final wave
+
+Flagship apps use one Turkish name across their bridge families (see the R3 notes in
+[delivery-history.md](../delivery-history.md)):
+
+- Helpdesk = Yardım Masası, Ticket = Bilet (Helpdesk Ticket = Yardım Masası Bileti);
+  Team = Ekip, Stage = Aşama, Canned Response = Hazır Yanıt, SLA kept as SLA.
+- Knowledge = Bilgi Birikimi, Article = Makale, Item = Öğe,
+  Workspace = Çalışma Alanı, Trash = Çöp Kutusu.
+- Sign = İmza, Signature Request = İmza Talebi, Signer = İmzalayan,
+  Refusal = Ret.
+- Documents = Belgeler, Document = Belge, Request = Talep, Folder = Klasör.
+- Social = Sosyal Pazarlama, Post = Gönderi, Feed = Akış, Audience = İzleyici,
+  Insights = İçgörüler; Marketing Automation = Pazarlama Otomasyonu,
+  Participant = Katılımcı, Trace = İz.
+- Frontdesk = Resepsiyon, Visitor = Ziyaretçi; VoIP = Telefon, Call = Arama,
+  Voicemail = Sesli Posta.
+- WhatsApp = WhatsApp (brand kept), Template = Şablon;
+  Spreadsheet = Hesap Tablosu, Dashboard = Pano, Edition = Sürüm;
+  Subscription = Abonelik.
+
+Open terminology questions for native review:
+
+- `Credit Note` is "İade Faturası" in `documents_account` (per
+  [accounting-terms-tr.md](accounting-terms-tr.md)) but "Alacak Notu" in
+  `helpdesk_account` (legacy `hr_payroll`); the two are not reconciled yet.
+- `complete_spreadsheet_dashboard_finance` keeps the English summary
+  "Spreadsheet Dashboard" (outside the R3 module list; flagged by B8).
+
 ## Rules
 
 - Placeholders (`%s`, `%(name)s`, `{name}`, `{{...}}`, `#{...}`), HTML/XML tags,
