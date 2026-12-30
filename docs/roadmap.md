@@ -86,7 +86,7 @@ Owner order: translate **every** remaining module (T2 plus the excluded set) and
 
 | Track | Content | Status |
 |---|---|---|
-| **Turkish localisation (final wave)** | 73 missing modules / 5,975 source terms (T2 15 / 553 + excluded 58 / 5,422) translated in 9 buckets from authoritative Odoo POTs exported from scratch DB `local_all_r2`; 73/73 `validate` OK, 100% POT coverage per module, `make gate` 781 + static gates passed, all 73 files imported into `local_all_r2` and rendered labels spot-checked; repo now **331 `tr.po` files**, inventory 328/328 addons+oca modules, missing **0** (T0 18/18, T1 234/234, T2 18/18, excluded 58/58). All AI-authored; native-speaker/owner review pending. Terminology: Helpdesk = Yardım Masası, Ticket = Bilet (aligned across B1/B3/B4); Spreadsheet = Hesap Tablosu, Dashboard = Pano; open `Credit Note` inconsistency (İade Faturası vs Alacak Notu) recorded for review | **Complete**; pushed (`eecd4bbf`) |
+| **Turkish localisation (final wave)** | 73 missing modules / 5,975 source terms (T2 15 / 553 + excluded 58 / 5,422) translated in 9 buckets from authoritative Odoo POTs exported from scratch DB `local_all_r2`; 73/73 `validate` OK, 100% POT coverage per module, `make gate` 781 + static gates passed, all 73 files imported into `local_all_r2` and rendered labels spot-checked; repo now **331 `tr.po` files**, inventory 328/328 addons+oca modules, missing **0** (T0 18/18, T1 234/234, T2 18/18, excluded 58/58). All AI-authored; native-speaker/owner review pending. Owner decisions of 2026-12-30 applied in `81bd5d48`: Helpdesk Ticket = Talep, Social = Sosyal Medya; Spreadsheet = Hesap Tablosu and Dashboard = Pano confirmed; finance-dashboard summary uses Hesap Tablosu Panosu; `Credit Note` still open (owner decision pending) | **Complete**; pushed (`eecd4bbf`) |
 | **Docs** | README, delivery history, i18n rollout and roadmap updated to `eecd4bbf` counts and R3 evidence | Updated and pushed |
 | **GitHub issues check** | `#3` remaining mobile UI/layout feedback (PDF rendering confirmed fixed); `#6` awaiting reporter environment details; `#7` mirror/backup offer awaiting owner decision; no open PRs; no comments/labels/closes made | Triaged; owner decision + follow-up needed |
 | **Push / CI** | R3 translations + docs pushed to `origin/main` (`2da4aa8b..984f5e12`); CI run `52764377572` 6/6 green (all six jobs; ~63 min) | **Pushed; CI green** |
@@ -94,15 +94,16 @@ Owner order: translate **every** remaining module (T2 plus the excluded set) and
 
 ### Issue #3 mobile follow-up (2026-12-30)
 
-Owner asked to fix the remaining Documents/Sign mobile layout items from #3 and deferred the paid `om_file_preview` universal preview. State at code tip `ae8b5694` (R3 pushed; issue #3 mobile merged locally, push/CI pending owner approval):
+Owner asked to fix the remaining Documents/Sign mobile layout items from #3 and deferred the paid `om_file_preview` universal preview. State at code tip `81bd5d48` (R3 pushed; issue #3 mobile + owner terminology corrections merged locally, push/CI in progress):
 
 | Track | Content | Status |
 |---|---|---|
 | **Documents mobile** | Two-row mobile topbar with all 3 view buttons + full-screen Info details overlay/close; compact preview bar with always-visible Close, icon actions and single-line pinned action; edge-to-edge viewer; prev/next moved to the top with RTL-mirrored chevrons; RTL card icon/title alignment and hit-testable star; local file-type tiles for non-PDF/non-image cards. WOA `20261230-181344-803e31` (9 files, +741/-37, tests 6578->6581), review 100/100; commit `39e130cc`, merge `ae8b5694` | **Merged**; `/documents` 24 tests 0 failed/errors |
 | **Sign mobile** | Templates cards stack on mobile; Template Editor mobile breadcrumb/back with RTL-mirrored arrow; PDF centered/fit with full last page reachable above the bottom sheet; desktop preserved. WOA `20261230-181346-4cfb32` (6 files, +631/-4, tests 6578->6580), review 100/100; commit `f917129e`, merge `72ab18bd` | **Merged**; `/sign` 20 tests 0 failed/errors |
 | **Verification** | On `ae8b5694`: `/documents` 24 tests, `/sign` 20 tests, both 0 failed/errors/skipped; `make gate` 781 passed + static gates; 390x844 LTR + real Arabic RTL Chrome tests | **Passed** |
-| **Translation consultation** | Requested Gemini 4 Neon High route failed with provider TRANSPORT (4 attempts); OpenCode Go route only exposes DeepSeek/Hy4. No translation files changed; open terms (`Credit Note`, Helpdesk Ticket, Social Marketing, Spreadsheet/Dashboard, finance-dashboard summary phrase) await owner/native review | Pending owner/native review |
-| **Push / CI** | Local `main` at `ae8b5694`; origin at `78f74c68` (R3 state) | **Pending owner approval** |
+| **Translation consultation** | Requested Gemini 4 Neon High route failed with provider TRANSPORT (4 attempts); OpenCode Go route only exposes DeepSeek/Hy4. Owner then gave direct decisions on 2026-12-30; `Credit Note` remains open pending owner information | Replaced by owner decisions; Credit Note pending |
+| **Owner terminology corrections** | Commit `81bd5d48`: Helpdesk Ticket = Talep (16 helpdesk-family modules, 273 lines), Social = Sosyal Medya (`social`/`event_social`/`social_push_notifications`), finance-dashboard summary = Hesap Tablosu Panosu; Spreadsheet/Pano kept; Credit Note untouched. Validate 20/20 OK; coverage 100% for 18 POT-backed modules | **Applied**; push/CI with issue #3 fixes |
+| **Push / CI** | Local `main` at `81bd5d48` (code tip) + docs commit; origin at `78f74c68` (R3 state). Owner approved push on 2026-12-30; push/CI in progress; #3 comment after CI green | **Push approved; CI pending** |
 
 
 Back to the [README](../README.md) or the [process](process.md).
