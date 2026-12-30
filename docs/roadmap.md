@@ -64,7 +64,7 @@ The R1 refresh targets the 85 `addons/` modules with Odoo Enterprise changes bet
 
 ### R2 — Hygiene, Turkish localisation and original work (approved 2026-12-29)
 
-Owner-approved R2 order: hygiene/tests/docs+provenance → Turkish localisation → workcenter costing (`049`) → remaining R1 batches (`043` then `048`) → targeted accounting close-out; IoT/hardware follows a real device list. State at local main `528df007` (not yet pushed):
+Owner-approved R2 order: hygiene/tests/docs+provenance → Turkish localisation → workcenter costing (`049`) → remaining R1 batches (`043` then `048`) → targeted accounting close-out; IoT/hardware follows a real device list. State at local main `f3297d3d` (pushed to `origin/main`; R2 CI in progress):
 
 | Track | Content | Status |
 |---|---|---|
