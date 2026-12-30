@@ -1,0 +1,558 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: documents_account
+#: model:ir.module.module,description:base.module_documents_account
+msgid ""
+"# Documents - Accounting (`documents_account`)\n"
+"\n"
+"Auto-installed bridge linking **Documents** (`documents`), **Accounting / Invoicing** (`account`), and **Accounting Reports** (`account_reports`).\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Provisions and protects the shared **Finance** hierarchy (**Taxes**, **Annual Closing**, and current-year child folder) plus automatic per-journal subfolders (**Sales**, **Purchase**, **Bank**, **Miscellaneous**), matching tags, and editable `documents.account.folder.setting` mappings accessible from **Settings -> Documents -> Journals**.\n"
+"- Pins six accounting server actions (**Customer Invoice**, **Customer Credit Note**, **Vendor Bill**, **Vendor Refund**, **Import Statement**, **Misc Entry**) supporting single-document form redirects, batch list redirects, company-scoped journal validation, and strict server-action integrity checks.\n"
+"- Keeps journal entry attachments synchronized bidirectionally (partner, journal folder, tags, and main attachment updates, including keeping the attachment name in sync with the document name on move creation), displays the **Documents** smart button on `account.move` entries with linked files, and guards journal synchronization folders against non-manager edits or deletion. Copying a document or journal only keeps translations for installed languages.\n"
+"- Detects embedded base64 PDFs inside UBL XML invoices, streams the extracted PDF inline on `/documents/content/<token>` (disabling PDF splitting), and preserves the original raw XML on `?download=1`; extraction is centralized so it also works for documents the caller cannot read directly.\n"
+"- Adds **Copy to Documents** inside Accounting Reports (e.g., Profit and Loss) launching a centered export wizard to archive selected formats (`PDF`, `XLSX`) directly into **Finance** with chosen tags.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Documents workspace root folder hierarchy](../../docs/assets/documents_account/01-documents-workspace-folders.png)\n"
+"\n"
+"![Finance folder with expanded journal subfolders and accounting actions dropdown](../../docs/assets/documents_account/02-documents-finance-actions.png)\n"
+"\n"
+"![Documents Settings showing Trash Management and Files Centralization top section](../../docs/assets/documents_account/03-documents-settings-centralization-top.png)\n"
+"\n"
+"![Editable Journals to synchronize mapping list](../../docs/assets/documents_account/05-documents-account-journal-settings.png)\n"
+"\n"
+"![Posted Vendor Bill form with Documents smart button and live PDF split preview](../../docs/assets/documents_account/06-documents-account-move-smart-button.png)\n"
+"\n"
+"![Profit and Loss Copy to Documents export modal](../../docs/assets/documents_account/07-documents-account-report-export-wizard.png)\n"
+"\n"
+"![Dark mode Finance workspace with selected PDF card and inspector](../../docs/assets/documents_account/21-documents-finance-actions.dark.png)\n"
+"\n"
+"![Dark mode Documents Settings Files Centralization screen](../../docs/assets/documents_account/22-documents-settings-centralization.dark.png)\n"
+"\n"
+"![Mobile Documents workspace header and stacked cards](../../docs/assets/documents_account/24-documents-workspace.mobile.png)\n"
+"\n"
+"![Mobile Documents expanded folder drawer](../../docs/assets/documents_account/26-documents-folders-sheet.mobile.png)\n"
+msgstr ""
+"# Belgeler - Muhasebe (`documents_account`)\n"
+"\n"
+"**Belgeler** (`documents`), **Muhasebe / Faturalama** (`account`) ve **Muhasebe Raporları** (`account_reports`) modüllerini birbirine bağlayan otomatik kurulan köprü.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Paylaşılan **Finans** hiyerarşisini (**Vergiler**, **Yıl Sonu Kapanışı** ve cari yıl alt klasörü) artı yevmiye başına otomatik alt klasörleri (**Satış**, **Alış**, **Banka**, **Muhtelif**), eşleşen etiketleri ve **Ayarlar -> Belgeler -> Yevmiyeler** üzerinden erişilebilen düzenlenebilir `documents.account.folder.setting` eşlemelerini sağlar ve korur.\n"
+"- Altı muhasebe sunucu eylemini (**Müşteri Faturası**, **Müşteri Alacak Notu**, **Tedarikçi Faturası**, **Tedarikçi İadesi**, **Ekstre İçe Aktar**, **Muhtelif Kayıt**) tek belge form yönlendirmeleri, toplu liste yönlendirmeleri, firmaya özgü yevmiye doğrulaması ve sıkı sunucu eylemi bütünlük denetimleriyle sabitler.\n"
+"- Yevmiye kaydı eklerini çift yönlü eşitler (iş ortağı, yevmiye klasörü, etiketler ve ana ek güncellemeleri; taşıma oluşturmada ek adının belge adıyla eşitlenmesi dahil), bağlı dosyaları olan `account.move` kayıtlarında **Belgeler** akıllı düğmesini gösterir ve yevmiye eşitleme klasörlerini yönetici olmayan düzenlemelere veya silmeye karşı korur. Bir belgeyi veya yevmiyeyi kopyalamak yalnızca yüklü dillerin çevirilerini korur.\n"
+"- UBL XML faturalarındaki gömülü base64 PDF'leri algılar, çıkarılan PDF'yi `/documents/content/<token>` üzerinden satır içi akıtır (PDF bölmeyi devre dışı bırakır) ve özgün ham XML'i `?download=1` üzerinde korur; çıkarma merkezileştirildiğinden çağıranın doğrudan okuyamadığı belgelerde de çalışır.\n"
+"- Muhasebe Raporları içine (örn. Kâr ve Zarar) **Belgeler'e Kopyala** ekler ve seçilen biçimleri (`PDF`, `XLSX`) seçilen etiketlerle doğrudan **Finans**'a arşivlemek için ortalanmış bir dışa aktarma sihirbazı başlatır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Belgeler çalışma alanı kök klasör hiyerarşisi](../../docs/assets/documents_account/01-documents-workspace-folders.png)\n"
+"\n"
+"![Genişletilmiş yevmiye alt klasörleri ve muhasebe eylemleri açılır menüsüyle Finans klasörü](../../docs/assets/documents_account/02-documents-finance-actions.png)\n"
+"\n"
+"![Çöp Yönetimi ve Dosya Merkezileştirme üst bölümünü gösteren Belgeler Ayarları](../../docs/assets/documents_account/03-documents-settings-centralization-top.png)\n"
+"\n"
+"![Eşitlenecek düzenlenebilir Yevmiyeler eşleme listesi](../../docs/assets/documents_account/05-documents-account-journal-settings.png)\n"
+"\n"
+"![Belgeler akıllı düğmesi ve canlı PDF bölme önizlemeli onaylanmış Tedarikçi Faturası formu](../../docs/assets/documents_account/06-documents-account-move-smart-button.png)\n"
+"\n"
+"![Kâr ve Zarar Belgeler'e Kopyala dışa aktarma modalı](../../docs/assets/documents_account/07-documents-account-report-export-wizard.png)\n"
+"\n"
+"![Seçili PDF kartı ve denetçi ile koyu mod Finans çalışma alanı](../../docs/assets/documents_account/21-documents-finance-actions.dark.png)\n"
+"\n"
+"![Koyu mod Belgeler Ayarları Dosya Merkezileştirme ekranı](../../docs/assets/documents_account/22-documents-settings-centralization.dark.png)\n"
+"\n"
+"![Mobil Belgeler çalışma alanı başlığı ve yığılmış kartlar](../../docs/assets/documents_account/24-documents-workspace.mobile.png)\n"
+"\n"
+"![Mobil Belgeler genişletilmiş klasör çekmecesi](../../docs/assets/documents_account/26-documents-folders-sheet.mobile.png)\n"
+
+#. module: documents_account
+#: model_terms:ir.ui.view,arch_db:documents_account.view_move_form_inherit_documents_account
+msgid ""
+"<span>A matching bank suspense line is ready to be reconciled with this document.</span>"
+msgstr ""
+"<span>Bu belgeyle mutabık kılınmaya hazır eşleşen bir banka askı satırı var.</span>"
+
+#. module: documents_account
+#: model_terms:ir.ui.view,arch_db:documents_account.res_config_settings_view_form_documents_account
+msgid "Accounting"
+msgstr "Muhasebe"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_res_company__account_folder_id
+msgid "Accounting Folder"
+msgstr "Muhasebe Klasörü"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_documents_account_folder_setting
+msgid "Accounting Journal Documents Sync Mapping"
+msgstr "Muhasebe Yevmiyesi Belgeler Eşitleme Eşlemesi"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_account_report
+msgid "Accounting Report"
+msgstr "Muhasebe Raporu"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_account_reports_export_wizard_format
+msgid "Accounting Report Export Format Option"
+msgstr "Muhasebe Raporu Dışa Aktarım Biçimi Seçeneği"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_account_reports_export_wizard
+msgid "Accounting Report Multi-Format Export"
+msgstr "Muhasebe Raporu Çoklu Biçim Dışa Aktarımı"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/documents_document.py:0
+msgid ""
+"Accounting entries can only be generated from regular file documents, not from folders or shortcuts."
+msgstr ""
+"Muhasebe kayıtları yalnızca normal dosya belgelerinden oluşturulabilir; klasörlerden veya kısayollardan oluşturulamaz."
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__documents_add_tag_ids
+#: model:ir.model.fields,field_description:documents_account.field_ir_cron__documents_add_tag_ids
+msgid "Add Tags"
+msgstr "Etiket Ekle"
+
+#. module: documents_account
+#: model:documents.document,name:documents_account.document_finance_annual_closing_folder
+msgid "Annual Closing"
+msgstr "Yıl Sonu Kapanışı"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_ir_attachment
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/account_move.py:0
+msgid "Bank Reconciliation"
+msgstr "Banka Mutabakatı"
+
+#. module: documents_account
+#: model:ir.model.fields.selection,name:documents_account.selection__ir_actions_server__documents_account_create_model__account_bank_statement
+msgid "Bank Statement"
+msgstr "Banka Hesap Ekstresi"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/documents_document.py:0
+msgid "Bank Statements"
+msgstr "Banka Hesap Ekstreleri"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_account_document_import_mixin
+msgid "Business document import mixin"
+msgstr "İş belgesi içe aktarma mixin'i"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/ir_actions_server.py:0
+msgid "Cannot both add and remove the same tag(s): %s."
+msgstr "Aynı etiket(ler) hem eklenemez hem kaldırılamaz: %s."
+
+#. module: documents_account
+#: model:ir.module.module,summary:base.module_documents_account
+msgid ""
+"Centralize journal files, create accounting entries, and export reports."
+msgstr ""
+"Yevmiye dosyalarını merkezileştir, muhasebe kayıtları oluştur ve raporları dışa aktar."
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_res_company
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__company_account_folder_id
+msgid "Company Accounting Root"
+msgstr "Firma Muhasebe Kökü"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_documents_document__has_embedded_pdf
+msgid "Contains Embedded PDF"
+msgstr "Gömülü PDF İçerir"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/account_report.py:0
+msgid "Copy to Documents"
+msgstr "Belgeler'e Kopyala"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__documents_account_create_model
+#: model:ir.model.fields,field_description:documents_account.field_ir_cron__documents_account_create_model
+msgid "Create Record"
+msgstr "Kayıt Oluştur"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: documents_account
+#: model:ir.model.fields.selection,name:documents_account.selection__ir_actions_server__documents_account_create_model__account_move_out_refund
+msgid "Credit Note"
+msgstr "İade Faturası"
+
+#. module: documents_account
+#: model:ir.actions.server,name:documents_account.ir_actions_server_create_credit_note
+msgid "Customer Credit Note"
+msgstr "Müşteri İade Faturası"
+
+#. module: documents_account
+#: model:ir.actions.server,name:documents_account.ir_actions_server_create_customer_invoice
+#: model:ir.model.fields.selection,name:documents_account.selection__ir_actions_server__documents_account_create_model__account_move_out_invoice
+msgid "Customer Invoice"
+msgstr "Müşteri Faturası"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__documents_account_move_type
+#: model:ir.model.fields,field_description:documents_account.field_ir_cron__documents_account_move_type
+msgid "Derived Move Type"
+msgstr "Türetilen Hareket Türü"
+
+#. module: documents_account
+#: model:ir.model.fields,help:documents_account.field_account_reports_export_wizard__folder_id
+msgid ""
+"Destination workspace folder where the generated report files will be stored."
+msgstr "Oluşturulan rapor dosyalarının saklanacağı hedef çalışma alanı klasörü."
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_account_document_import_mixin__display_name
+#: model:ir.model.fields,field_description:documents_account.field_account_journal__display_name
+#: model:ir.model.fields,field_description:documents_account.field_account_move__display_name
+#: model:ir.model.fields,field_description:documents_account.field_account_report__display_name
+#: model:ir.model.fields,field_description:documents_account.field_account_reports_export_wizard__display_name
+#: model:ir.model.fields,field_description:documents_account.field_account_reports_export_wizard_format__display_name
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__display_name
+#: model:ir.model.fields,field_description:documents_account.field_documents_document__display_name
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__display_name
+#: model:ir.model.fields,field_description:documents_account.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:documents_account.field_res_company__display_name
+#: model:ir.model.fields,field_description:documents_account.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_documents_document
+msgid "Document"
+msgstr "Belge"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/account_move.py:0
+#: code:addons/documents_account/models/account_report.py:0
+#: model_terms:ir.ui.view,arch_db:documents_account.view_move_form_inherit_documents_account
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: documents_account
+#: model:ir.module.module,shortdesc:base.module_documents_account
+msgid "Documents - Accounting"
+msgstr "Belgeler - Muhasebe"
+
+#. module: documents_account
+#: model:ir.model.constraint,message:documents_account.constraint_documents_account_folder_setting_journal_unique
+msgid ""
+"Each accounting journal can only have one Documents synchronization rule."
+msgstr ""
+"Her muhasebe yevmiyesinin yalnızca bir Belgeler eşitleme kuralı olabilir."
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__documents_account_suitable_journal_ids
+#: model:ir.model.fields,field_description:documents_account.field_ir_cron__documents_account_suitable_journal_ids
+msgid "Eligible Journals"
+msgstr "Uygun Yevmiyeler"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/account_report.py:0
+msgid "Export"
+msgstr "Dışa Aktar"
+
+#. module: documents_account
+#: model:documents.document,name:documents_account.document_finance_folder
+msgid "Finance"
+msgstr "Finans"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_account_reports_export_wizard__folder_id
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__folder_id
+#: model:ir.model.fields,field_description:documents_account.field_res_config_settings__account_folder_id
+#: model_terms:ir.ui.view,arch_db:documents_account.documents_folder_setting_view_list
+#: model_terms:ir.ui.view,arch_db:documents_account.res_config_settings_view_form_documents_account
+#: model_terms:ir.ui.view,arch_db:documents_account.view_account_reports_export_wizard_documents
+msgid "Folder"
+msgstr "Klasör"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/ir_actions_server.py:0
+msgid ""
+"Follow-up steps on 'New Journal Entry' actions may only move the document folder or update its tags."
+msgstr ""
+"'Yeni Yevmiye Kaydı' eylemlerindeki izleme adımları yalnızca belge klasörünü taşıyabilir veya etiketlerini güncelleyebilir."
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_account_bank_statement_line__has_documents
+#: model:ir.model.fields,field_description:documents_account.field_account_move__has_documents
+msgid "Has Linked Documents"
+msgstr "Bağlı Belgeleri Var"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_account_document_import_mixin__id
+#: model:ir.model.fields,field_description:documents_account.field_account_journal__id
+#: model:ir.model.fields,field_description:documents_account.field_account_move__id
+#: model:ir.model.fields,field_description:documents_account.field_account_report__id
+#: model:ir.model.fields,field_description:documents_account.field_account_reports_export_wizard__id
+#: model:ir.model.fields,field_description:documents_account.field_account_reports_export_wizard_format__id
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__id
+#: model:ir.model.fields,field_description:documents_account.field_documents_document__id
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__id
+#: model:ir.model.fields,field_description:documents_account.field_ir_attachment__id
+#: model:ir.model.fields,field_description:documents_account.field_res_company__id
+#: model:ir.model.fields,field_description:documents_account.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents_account
+#: model:ir.actions.server,name:documents_account.ir_actions_server_bank_statement
+msgid "Import Statement"
+msgstr "Ekstre İçe Aktar"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_account_journal
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__journal_id
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__documents_account_journal_id
+#: model:ir.model.fields,field_description:documents_account.field_ir_cron__documents_account_journal_id
+#: model_terms:ir.ui.view,arch_db:documents_account.documents_folder_setting_view_list
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/documents_document.py:0
+msgid "Journal Entries"
+msgstr "Yevmiye Kayıtları"
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: documents_account
+#: model_terms:ir.ui.view,arch_db:documents_account.documents_folder_setting_view_form
+msgid "Journal Sync Mapping"
+msgstr "Yevmiye Eşitleme Eşlemesi"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_documents_document__account_setting_ids
+msgid "Journal Sync Rules"
+msgstr "Yevmiye Eşitleme Kuralları"
+
+#. module: documents_account
+#: model_terms:ir.ui.view,arch_db:documents_account.res_config_settings_view_form_documents_account
+msgid "Journals"
+msgstr "Yevmiyeler"
+
+#. module: documents_account
+#: model:ir.actions.act_window,name:documents_account.action_folder_settings_installer
+#: model_terms:ir.ui.view,arch_db:documents_account.documents_folder_setting_view_list
+msgid "Journals to synchronize"
+msgstr "Eşitlenecek yevmiyeler"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: documents_account
+#: model:ir.actions.server,name:documents_account.ir_actions_server_create_misc_entry
+msgid "Misc Entry"
+msgstr "Muhtelif Kayıt"
+
+#. module: documents_account
+#: model:ir.model.fields.selection,name:documents_account.selection__ir_actions_server__documents_account_create_model__account_move_entry
+msgid "Miscellaneous Operations"
+msgstr "Diğer İşlemler"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__documents_folder_id
+#: model:ir.model.fields,field_description:documents_account.field_ir_cron__documents_folder_id
+msgid "Move to Folder"
+msgstr "Klasöre Taşı"
+
+#. module: documents_account
+#: model:ir.model.fields.selection,name:documents_account.selection__ir_actions_server__state__documents_account_record_create
+msgid "New Journal Entry"
+msgstr "Yeni Yevmiye Kaydı"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/documents_document.py:0
+msgid "No %(jtype)s journal is configured for company '%(company)s'."
+msgstr "'%(company)s' firması için %(jtype)s yevmiyesi yapılandırılmamış."
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/documents_document.py:0
+msgid ""
+"Only a Documents Administrator inside the matching company may %(verb)s synchronized journal folder '%(name)s'."
+msgstr ""
+"Eşleşen firma içindeki bir Belgeler Yöneticisi, eşitlenmiş '%(name)s' yevmiye klasörünü %(verb)s yapabilir."
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/ir_actions_server.py:0
+msgid "Only one destination folder update may be configured."
+msgstr "Yalnızca bir hedef klasör güncellemesi yapılandırılabilir."
+
+#. module: documents_account
+#: model:ir.model.fields.selection,name:documents_account.selection__ir_actions_server__documents_account_create_model__account_move_in_receipt
+msgid "Purchase Receipt"
+msgstr "Satınalma Makbuzu"
+
+#. module: documents_account
+#: model_terms:ir.ui.view,arch_db:documents_account.view_move_form_inherit_documents_account
+msgid "Reconcile"
+msgstr "Mutabakat Yap"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__documents_remove_tag_ids
+#: model:ir.model.fields,field_description:documents_account.field_ir_cron__documents_remove_tag_ids
+msgid "Remove Tags"
+msgstr "Etiket Kaldır"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/account_report.py:0
+msgid "Select at least one format to export into Documents."
+msgstr "Belgeler'e dışa aktarmak için en az bir biçim seçin."
+
+#. module: documents_account
+#: model:ir.model,name:documents_account.model_ir_actions_server
+msgid "Server Action"
+msgstr "Sunucu Eylemi"
+
+#. module: documents_account
+#: model_terms:ir.ui.view,arch_db:documents_account.res_config_settings_view_form_documents_account
+msgid ""
+"Store journal attachments and financial records inside your accounting workspace."
+msgstr ""
+"Yevmiye eklerini ve mali kayıtları muhasebe çalışma alanınızda saklayın."
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_account_bank_statement_line__suspense_statement_line_id
+#: model:ir.model.fields,field_description:documents_account.field_account_move__suspense_statement_line_id
+msgid "Suspense Statement Line"
+msgstr "Geçici Ekstre Satırı"
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_account_reports_export_wizard__tag_ids
+#: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__tag_ids
+#: model_terms:ir.ui.view,arch_db:documents_account.documents_folder_setting_view_list
+#: model_terms:ir.ui.view,arch_db:documents_account.view_account_reports_export_wizard_documents
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: documents_account
+#: model:documents.document,name:documents_account.document_finance_taxes_folder
+msgid "Taxes"
+msgstr "Vergiler"
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/ir_actions_server.py:0
+msgid "The 'New Journal Entry' server action can only target Documents."
+msgstr "'Yeni Yevmiye Kaydı' sunucu eylemi yalnızca Belgeler'i hedefleyebilir."
+
+#. module: documents_account
+#. odoo-python
+#: code:addons/documents_account/models/ir_actions_server.py:0
+msgid "The same tag cannot appear in both Add Tags and Remove Tags."
+msgstr "Aynı etiket hem Etiket Ekle hem Etiket Kaldır içinde yer alamaz."
+
+#. module: documents_account
+#: model:ir.model.fields,field_description:documents_account.field_ir_actions_server__state
+#: model:ir.model.fields,field_description:documents_account.field_ir_cron__state
+msgid "Type"
+msgstr "Tür"
+
+#. module: documents_account
+#: model:ir.model.fields,help:documents_account.field_ir_actions_server__state
+#: model:ir.model.fields,help:documents_account.field_ir_cron__state
+msgid ""
+"Type of server action. The following values are available:\n"
+"- 'Update a Record': update the values of a record\n"
+"- 'Create Activity': create an activity (Discuss)\n"
+"- 'Send Email': post a message, a note or send an email (Discuss)\n"
+"- 'Send SMS': send SMS, log them on documents (SMS)- 'Add/Remove Followers': add or remove followers to a record (Discuss)\n"
+"- 'Create Record': create a new record with new values\n"
+"- 'Execute Code': a block of Python code that will be executed\n"
+"- 'Send Webhook Notification': send a POST request to an external system, also known as a Webhook\n"
+"- 'Multi Actions': define an action that triggers several other server actions\n"
+msgstr ""
+"Sunucu eyleminin türü. Aşağıdaki değerler kullanılabilir:\n"
+"- 'Kaydı Güncelle': bir kaydın değerlerini güncelleyin\n"
+"- 'Aktivite Oluştur': bir aktivite oluşturun (Tartışın)\n"
+"- 'E-posta Gönder': bir mesaj, bir not gönderin veya bir e-posta gönderin (Tartışın)\n"
+"- 'SMS Gönder': SMS gönderin, belgelere kaydedin (SMS)- 'Takipçi Ekle/Kaldır': bir kayda takipçi ekleyin veya kaldırın (Tartışın)\n"
+"- 'Kayıt Oluştur': yeni değerlerle yeni bir kayıt oluşturun\n"
+"- 'Execute Code': yürütülecek bir Python kodu bloğu\n"
+"- 'Webhook Bildirimi Gönder': Webhook olarak da bilinen harici bir sisteme POST isteği gönderme\n"
+"- 'Çoklu Eylemler': diğer birkaç sunucu eylemini tetikleyen bir eylem tanımlayın\n"
+
+#. module: documents_account
+#: model:ir.actions.server,name:documents_account.ir_actions_server_create_vendor_bill
+#: model:ir.model.fields.selection,name:documents_account.selection__ir_actions_server__documents_account_create_model__account_move_in_invoice
+msgid "Vendor Bill"
+msgstr "Tedarikçi Faturası"
+
+#. module: documents_account
+#: model:ir.actions.server,name:documents_account.ir_actions_server_create_vendor_refund
+#: model:ir.model.fields.selection,name:documents_account.selection__ir_actions_server__documents_account_create_model__account_move_in_refund
+msgid "Vendor Refund"
+msgstr "Tedarikçi İade Faturası"
