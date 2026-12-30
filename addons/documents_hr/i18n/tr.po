@@ -1,0 +1,234 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents_hr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: documents_hr
+#: model:ir.module.module,description:base.module_documents_hr
+msgid ""
+"# Documents - HR (`documents_hr`)\n"
+"\n"
+"Auto-installed bridge linking **Documents** (`documents`) and **Employees** (`hr`), including Odoo 20 employee version/contract synchronization.\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Provisions a per-company **Employees - &lt;Company&gt;** root folder, an `HR (&lt;Company&gt;)` functional access group, private per-employee subfolders (`access_internal=\"none\"`, `access_via_link=\"none\"`), and customizable comma-separated subfolders (preserving non-empty and reserved subfolders on updates).\n"
+"- Centralizes employee attachments and `hr.version` (contract) documents tagged with `Contracts (HR)` while enforcing strict privacy isolation from non-HR users.\n"
+"- Places the aggregated **Documents** smart button first in the Employee form button box, opening the employee's private folder with the `No shortcuts` facet active, and computes the employee document count only from folders reachable through the user's accessible folder tree with read permission on the employee folder field.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Documents Settings Files Centralization HR employee folder, access group, and subfolders](../../docs/assets/documents_hr/04-documents-settings-centralization-bottom.png)\n"
+"\n"
+"![Employee form with aggregated Documents smart button placed first in the button box](../../docs/assets/documents_hr/12-documents-hr-employee-form.png)\n"
+"\n"
+"![Employee private Documents folder opened with No shortcuts filter and subfolders](../../docs/assets/documents_hr/13-documents-hr-employees-folder.png)\n"
+"\n"
+"![Mobile Employee form stat-buttons bottom sheet displaying Documents count](../../docs/assets/documents_hr/25-documents-employee-form.mobile.png)\n"
+msgstr ""
+"# Belgeler - İK (`documents_hr`)\n"
+"\n"
+"**Belgeler** (`documents`) ile **Çalışanlar** (`hr`) modüllerini, Odoo 20 çalışan sürümü/sözleşme eşitlemesi dahil, birbirine bağlayan otomatik kurulan köprü.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Firma başına bir **Çalışanlar - &lt;Firma&gt;** kök klasörü, bir `HR (&lt;Firma&gt;)` işlevsel erişim grubu, çalışan başına özel alt klasörler (`access_internal=\"none\"`, `access_via_link=\"none\"`) ve özelleştirilebilir virgülle ayrılmış alt klasörler sağlar (güncellemelerde boş olmayan ve ayrılmış alt klasörleri korur).\n"
+"- Çalışan eklerini ve `Contracts (HR)` etiketli `hr.version` (sözleşme) belgelerini merkezileştirirken İK dışı kullanıcılara karşı sıkı gizlilik yalıtımı uygular.\n"
+"- Topluluk halindeki **Belgeler** akıllı düğmesini Çalışan formu düğme kutusunda ilk sıraya yerleştirir; çalışanın özel klasörünü `Kısayol yok` filtresi etkinken açar ve çalışan belge sayısını yalnızca kullanıcının erişebildiği klasör ağacından ulaşılabilen ve çalışan klasörü alanında okuma izni olan klasörlerden hesaplar.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Belgeler Ayarları Dosyalar Merkezileştirme İK çalışan klasörü, erişim grubu ve alt klasörler](../../docs/assets/documents_hr/04-documents-settings-centralization-bottom.png)\n"
+"\n"
+"![Düğme kutusunda ilk sıraya yerleştirilmiş toplu Belgeler akıllı düğmeli Çalışan formu](../../docs/assets/documents_hr/12-documents-hr-employee-form.png)\n"
+"\n"
+"![Kısayol yok filtresi ve alt klasörlerle açılmış Çalışan özel Belgeler klasörü](../../docs/assets/documents_hr/13-documents-hr-employees-folder.png)\n"
+"\n"
+"![Belge sayısını gösteren mobil Çalışan formu istatistik düğmeleri alt sayfası](../../docs/assets/documents_hr/25-documents-employee-form.mobile.png)\n"
+
+#. module: documents_hr
+#: model:documents.tag,name:documents_hr.documents_tag_absences
+msgid "Absences"
+msgstr "Devamsızlıklar"
+
+#. module: documents_hr
+#: model:documents.tag,name:documents_hr.documents_tag_certification
+msgid "Certifications"
+msgstr "Sertifikalar"
+
+#. module: documents_hr
+#: model:ir.model.fields,help:documents_hr.field_res_company__employee_subfolders
+#: model:ir.model.fields,help:documents_hr.field_res_config_settings__employee_subfolders
+msgid ""
+"Comma-separated subfolder names maintained inside each employee directory."
+msgstr "Her çalışan dizininde tutulan virgülle ayrılmış alt klasör adları."
+
+#. module: documents_hr
+#: model:ir.model,name:documents_hr.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: documents_hr
+#: model:ir.model,name:documents_hr.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: documents_hr
+#: model:ir.model.fields,field_description:documents_hr.field_res_company__documents_hr_contracts_tags
+#: model:ir.model.fields,field_description:documents_hr.field_res_config_settings__documents_hr_contracts_tags
+#: model_terms:ir.ui.view,arch_db:documents_hr.res_config_settings_view_form_documents_hr
+msgid "Contracts"
+msgstr "Sözleşmeler"
+
+#. module: documents_hr
+#: model:documents.tag,name:documents_hr.documents_hr_tag_contracts
+msgid "Contracts (HR)"
+msgstr "Sözleşmeler (İK)"
+
+#. module: documents_hr
+#: model_terms:ir.ui.view,arch_db:documents_hr.res_config_settings_view_form_documents_hr
+msgid "Default tags"
+msgstr "Varsayılan etiketler"
+
+#. module: documents_hr
+#: model:ir.model.fields,field_description:documents_hr.field_documents_document__display_name
+#: model:ir.model.fields,field_description:documents_hr.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:documents_hr.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:documents_hr.field_hr_version__display_name
+#: model:ir.model.fields,field_description:documents_hr.field_res_company__display_name
+#: model:ir.model.fields,field_description:documents_hr.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents_hr
+#: model:ir.model,name:documents_hr.model_documents_document
+msgid "Document"
+msgstr "Belge"
+
+#. module: documents_hr
+#: model:ir.model.fields,field_description:documents_hr.field_hr_employee__document_count
+#: model:ir.model.fields,field_description:documents_hr.field_hr_employee_public__document_count
+#: model_terms:ir.ui.view,arch_db:documents_hr.hr_employee_public_view_form_inherit_documents_hr
+#: model_terms:ir.ui.view,arch_db:documents_hr.view_employee_form_inherit_documents_hr
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: documents_hr
+#: model:ir.module.module,shortdesc:base.module_documents_hr
+msgid "Documents - HR"
+msgstr "Belgeler - İK"
+
+#. module: documents_hr
+#: model:ir.model.fields,field_description:documents_hr.field_hr_version__document_count
+msgid "Documents Count"
+msgstr "Belge Sayısı"
+
+#. module: documents_hr
+#: model:ir.model,name:documents_hr.model_hr_employee
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: documents_hr
+#: model:ir.model,name:documents_hr.model_hr_version
+msgid "Employee Contract"
+msgstr "Personel Sözleşmesi"
+
+#. module: documents_hr
+#: model:ir.model.fields,field_description:documents_hr.field_hr_employee__hr_employee_folder_id
+msgid "Employee Documents Folder"
+msgstr "Çalışan Belgeleri Klasörü"
+
+#. module: documents_hr
+#: model:documents.tag,name:documents_hr.documents_tag_employees
+msgid "Employees Documents"
+msgstr "Çalışan Belgeleri"
+
+#. module: documents_hr
+#: model:ir.model.fields,field_description:documents_hr.field_res_company__documents_employee_folder_id
+#: model:ir.model.fields,field_description:documents_hr.field_res_config_settings__documents_employee_folder_id
+#: model_terms:ir.ui.view,arch_db:documents_hr.res_config_settings_view_form_documents_hr
+msgid "Employees Folder"
+msgstr "Çalışanlar Klasörü"
+
+#. module: documents_hr
+#: model:ir.model.fields,field_description:documents_hr.field_res_company__employee_subfolders
+#: model:ir.model.fields,field_description:documents_hr.field_res_config_settings__employee_subfolders
+#: model_terms:ir.ui.view,arch_db:documents_hr.res_config_settings_view_form_documents_hr
+msgid "Employees Subfolders"
+msgstr "Çalışan Alt Klasörleri"
+
+#. module: documents_hr
+#. odoo-python
+#: code:addons/documents_hr/models/documents_document.py:0
+msgid "Folder '%s' belongs to an employee directory and cannot be deleted."
+msgstr "'%s' klasörü bir çalışan dizinine aittir ve silinemez."
+
+#. module: documents_hr
+#. odoo-python
+#: code:addons/documents_hr/models/documents_document.py:0
+msgid "Folder '%s' contains active employee directories and cannot be deleted."
+msgstr "'%s' klasörü etkin çalışan dizinleri içerir ve silinemez."
+
+#. module: documents_hr
+#: model:ir.model.fields,field_description:documents_hr.field_res_company__documents_hr_group_id
+#: model:ir.model.fields,field_description:documents_hr.field_res_config_settings__documents_hr_group_id
+#: model_terms:ir.ui.view,arch_db:documents_hr.res_config_settings_view_form_documents_hr
+msgid "HR Access Group"
+msgstr "İK Erişim Grubu"
+
+#. module: documents_hr
+#: model:ir.model.fields,field_description:documents_hr.field_documents_document__id
+#: model:ir.model.fields,field_description:documents_hr.field_hr_employee__id
+#: model:ir.model.fields,field_description:documents_hr.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:documents_hr.field_hr_version__id
+#: model:ir.model.fields,field_description:documents_hr.field_res_company__id
+#: model:ir.model.fields,field_description:documents_hr.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents_hr
+#: model_terms:ir.ui.view,arch_db:documents_hr.res_config_settings_view_form_documents_hr
+msgid "Onboarding, Reviews, Contracts"
+msgstr "İşe Alıştırma, Değerlendirmeler, Sözleşmeler"
+
+#. module: documents_hr
+#: model:ir.module.module,summary:base.module_documents_hr
+msgid "Provision private employee folders, access groups, and contract sync."
+msgstr "Özel çalışan klasörleri, erişim grupları ve sözleşme eşitlemesi sağla."
+
+#. module: documents_hr
+#: model:ir.model,name:documents_hr.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Herkese Açık Çalışan"
+
+#. module: documents_hr
+#. odoo-python
+#: code:addons/documents_hr/models/hr_employee.py:0
+msgid "You are not authorized to inspect this employee's documents."
+msgstr "Bu çalışanın belgelerini inceleme yetkiniz yok."
+
+#. module: documents_hr
+#. odoo-python
+#: code:addons/documents_hr/models/documents_document.py:0
+msgid "You are not permitted to access another employee's folder."
+msgstr "Başka bir çalışanın klasörüne erişim izniniz yok."
+
+#. module: documents_hr
+#. odoo-python
+#: code:addons/documents_hr/models/hr_employee.py:0
+msgid "You can only view your own employee Documents directory."
+msgstr "Yalnızca kendi çalışan Belgeler dizininizi görüntüleyebilirsiniz."

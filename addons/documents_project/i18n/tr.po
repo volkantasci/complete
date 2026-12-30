@@ -1,0 +1,289 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: documents_project
+#: model:ir.module.module,description:base.module_documents_project
+msgid ""
+"# Documents - Project (`documents_project`)\n"
+"\n"
+"Auto-installed bridge linking **Documents** (`documents`) and **Project** (`project`).\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Seeds and protects the cross-company **Projects** root folder (blocking deletion, archival, and company assignment), adds **Default Project Folder** configuration in **Settings -> Documents**, and provisions dedicated child folders inheriting pinned actions for both newly created and pre-existing (active and archived) projects.\n"
+"- Centralizes project and task attachments, exposes aggregated **Documents** smart buttons on `project.project` (with a **Documents Folder** field on the Settings tab) and `project.task`, registers embedded project actions, mirrors project privacy visibility and invited internal users onto folder access grants, propagates single-project customer contacts onto moved files, deep-clones folder trees when projects are copied, and archives orphaned folders upon project deletion. Folder creation on project creation can be disabled through the **Documents: disable project folder creation** setting or the `no_create_folder` context; the form smart button and card menu entry points stay hidden while the project folder is not reachable or the project has no documents.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Project form Settings tab with aggregated Documents smart button and Documents Folder selector](../../docs/assets/documents_project/16-documents-project-form-settings.png)\n"
+"\n"
+"![Project Task form displaying Documents smart button](../../docs/assets/documents_project/17-documents-project-task-form.png)\n"
+"\n"
+"![Dark mode Project form Settings tab with Documents smart button and Visibility controls](../../docs/assets/documents_project/23-documents-project-form.dark.png)\n"
+msgstr ""
+"# Belgeler - Proje (`documents_project`)\n"
+"\n"
+"**Belgeler** (`documents`) ile **Proje** (`project`) modüllerini birbirine bağlayan otomatik kurulan köprü.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Firmalar arası **Projeler** kök klasörünü tohumlar ve korur (silme, arşivleme ve firma atamasını engeller), **Ayarlar -> Belgeler** içinde **Varsayılan Proje Klasörü** yapılandırmasını ekler ve hem yeni oluşturulan hem de önceden var olan (etkin ve arşivli) projeler için sabitlenmiş eylemleri devralan özel alt klasörler sağlar.\n"
+"- Proje ve görev eklerini merkezileştirir, `project.project` (Ayarlar sekmesinde bir **Belgeler Klasörü** alanıyla) ve `project.task` üzerinde toplu **Belgeler** akıllı düğmelerini gösterir, gömülü proje eylemlerini kaydeder, proje gizlilik görünürlüğünü ve davet edilen dahili kullanıcıları klasör erişim izinlerine yansıtır, tek projeli müşteri kişilerini taşınan dosyalara yayar, projeler kopyalandığında klasör ağaçlarını derin kopyalar ve proje silindiğinde yetim klasörleri arşivler. Proje oluşturulurken klasör oluşturma **Belgeler: proje klasörü oluşturmayı devre dışı bırak** ayarı veya `no_create_folder` bağlamıyla devre dışı bırakılabilir; proje klasörüne ulaşılamadığında veya projede belge yoksa form akıllı düğmesi ve kart menü giriş noktaları gizli kalır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Toplu Belgeler akıllı düğmesi ve Belgeler Klasörü seçicili Proje formu Ayarlar sekmesi](../../docs/assets/documents_project/16-documents-project-form-settings.png)\n"
+"\n"
+"![Belgeler akıllı düğmesini gösteren Proje Görevi formu](../../docs/assets/documents_project/17-documents-project-task-form.png)\n"
+"\n"
+"![Belgeler akıllı düğmesi ve Görünürlük denetimli koyu mod Proje formu Ayarlar sekmesi](../../docs/assets/documents_project/23-documents-project-form.dark.png)\n"
+
+#. module: documents_project
+#: model:ir.model,name:documents_project.model_ir_attachment
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: documents_project
+#. odoo-python
+#: code:addons/documents_project/models/documents_document.py:0
+msgid "Cannot delete a folder linked to existing project(s): %s."
+msgstr "Mevcut proje(ler)e bağlı bir klasör silinemez: %s."
+
+#. module: documents_project
+#: model:ir.model,name:documents_project.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: documents_project
+#: model:ir.model,name:documents_project.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: documents_project
+#: model:ir.model,website_form_label:documents_project.model_project_task
+msgid "Create a Task"
+msgstr "Bir Görev Oluştur"
+
+#. module: documents_project
+#: model:ir.module.module,summary:base.module_documents_project
+msgid ""
+"Create synced project Documents workspaces with task routing and ACL sync."
+msgstr ""
+"Görev yönlendirme ve ACL eşitlemeli eşitlenmiş proje Belgeleri çalışma alanları oluştur."
+
+#. module: documents_project
+#: model:ir.model.fields,field_description:documents_project.field_res_company__documents_project_folder_id
+#: model:ir.model.fields,field_description:documents_project.field_res_config_settings__documents_project_folder_id
+#: model_terms:ir.ui.view,arch_db:documents_project.res_config_settings_view_form_documents_project
+msgid "Default Project Folder"
+msgstr "Varsayılan Proje Klasörü"
+
+#. module: documents_project
+#. odoo-python
+#: code:addons/documents_project/models/res_company.py:0
+msgid ""
+"Default project folder '%(folder)s' belongs to '%(owner)s' and cannot be assigned to '%(target)s'."
+msgstr ""
+"Varsayılan proje klasörü '%(folder)s', '%(owner)s' kuruluşuna aittir ve '%(target)s' kuruluşuna atanamaz."
+
+#. module: documents_project
+#: model_terms:ir.ui.view,arch_db:documents_project.res_config_settings_view_form_documents_project
+msgid "Disable Folder Creation"
+msgstr "Klasör Oluşturmayı Devre Dışı Bırak"
+
+#. module: documents_project
+#: model:ir.model.fields,field_description:documents_project.field_res_config_settings__documents_project_disable_folder_creation
+msgid "Disable Project Folder Creation"
+msgstr "Proje Klasörü Oluşturmayı Devre Dışı Bırak"
+
+#. module: documents_project
+#: model:ir.model.fields,field_description:documents_project.field_documents_document__display_name
+#: model:ir.model.fields,field_description:documents_project.field_documents_tag__display_name
+#: model:ir.model.fields,field_description:documents_project.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:documents_project.field_project_project__display_name
+#: model:ir.model.fields,field_description:documents_project.field_project_task__display_name
+#: model:ir.model.fields,field_description:documents_project.field_res_company__display_name
+#: model:ir.model.fields,field_description:documents_project.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents_project
+#: model:ir.model,name:documents_project.model_documents_document
+msgid "Document"
+msgstr "Belge"
+
+#. module: documents_project
+#: model:ir.model,name:documents_project.model_documents_tag
+msgid "Document Categorization Tag"
+msgstr "Belge Kategorileştirme Etiketi"
+
+#. module: documents_project
+#: model:ir.embedded.actions,name:documents_project.project_embedded_action_documents
+#: model:ir.embedded.actions,name:documents_project.project_embedded_action_documents_dashboard
+#: model:ir.model.fields,field_description:documents_project.field_project_project__document_count
+#: model_terms:ir.ui.view,arch_db:documents_project.edit_project_inherit_documents
+#: model_terms:ir.ui.view,arch_db:documents_project.view_project_card_inherit_documents
+#: model_terms:ir.ui.view,arch_db:documents_project.view_task_form2_inherit_documents
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: documents_project
+#: model:ir.module.module,shortdesc:base.module_documents_project
+msgid "Documents - Projects"
+msgstr "Belgeler - Projeler"
+
+#. module: documents_project
+#: model:ir.model.fields,field_description:documents_project.field_project_task__document_count
+msgid "Documents Count"
+msgstr "Belge Sayısı"
+
+#. module: documents_project
+#: model:ir.model.fields,field_description:documents_project.field_project_project__documents_folder_id
+#: model_terms:ir.ui.view,arch_db:documents_project.edit_project_inherit_documents
+msgid "Documents Folder"
+msgstr "Belgeler Klasörü"
+
+#. module: documents_project
+#: model_terms:ir.ui.view,arch_db:documents_project.res_config_settings_view_form_documents_project
+msgid "Folder"
+msgstr "Klasör"
+
+#. module: documents_project
+#. odoo-python
+#: code:addons/documents_project/models/documents_document.py:0
+msgid "Folder '%(folder)s' conflicts with linked project(s): %(projects)s."
+msgstr "'%(folder)s' klasörü bağlı proje(ler)le çakışıyor: %(projects)s."
+
+#. module: documents_project
+#. odoo-python
+#: code:addons/documents_project/models/documents_document.py:0
+msgid "Folder '%(folder)s' is the default project folder for: %(companies)s."
+msgstr ""
+"'%(folder)s' klasörü şu firmalar için varsayılan proje klasörüdür: %(companies)s."
+
+#. module: documents_project
+#: model:ir.model.fields,field_description:documents_project.field_project_project__documents_folder_user_permission
+msgid "Folder Permission"
+msgstr "Klasör İzni"
+
+#. module: documents_project
+#: model:ir.model.fields,field_description:documents_project.field_documents_document__id
+#: model:ir.model.fields,field_description:documents_project.field_documents_tag__id
+#: model:ir.model.fields,field_description:documents_project.field_ir_attachment__id
+#: model:ir.model.fields,field_description:documents_project.field_project_project__id
+#: model:ir.model.fields,field_description:documents_project.field_project_task__id
+#: model:ir.model.fields,field_description:documents_project.field_res_company__id
+#: model:ir.model.fields,field_description:documents_project.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents_project
+#: model:ir.model.fields,field_description:documents_project.field_documents_document__project_ids
+msgid "Linked Projects"
+msgstr "Bağlı Projeler"
+
+#. module: documents_project
+#: model_terms:ir.ui.view,arch_db:documents_project.res_config_settings_view_form_documents_project
+msgid "Parent directory where newly provisioned project folders are placed."
+msgstr "Yeni sağlanan proje klasörlerinin yerleştirildiği üst dizin."
+
+#. module: documents_project
+#: model:ir.model,name:documents_project.model_project_project
+msgid "Project"
+msgstr "Proje"
+
+#. module: documents_project
+#. odoo-python
+#: code:addons/documents_project/models/project_models.py:0
+msgid ""
+"Project '%(project)s' cannot use folder '%(folder)s' from company '%(company)s'."
+msgstr ""
+"'%(project)s' projesi, '%(company)s' firmasının '%(folder)s' klasörünü kullanamaz."
+
+#. module: documents_project
+#: model:ir.model.fields,field_description:documents_project.field_project_project__document_ids
+msgid "Project Documents"
+msgstr "Proje Belgeleri"
+
+#. module: documents_project
+#: model:documents.document,name:documents_project.document_project_folder
+msgid "Projects"
+msgstr "Projeler"
+
+#. module: documents_project
+#: model:ir.model,name:documents_project.model_project_task
+msgid "Task"
+msgstr "Görev"
+
+#. module: documents_project
+#. odoo-python
+#: code:addons/documents_project/models/documents_document.py:0
+msgid "The shared Projects root folder cannot be archived."
+msgstr "Paylaşılan Projeler kök klasörü arşivlenemez."
+
+#. module: documents_project
+#. odoo-python
+#: code:addons/documents_project/models/documents_document.py:0
+msgid "The shared Projects root folder cannot be deleted."
+msgstr "Paylaşılan Projeler kök klasörü silinemez."
+
+#. module: documents_project
+#. odoo-python
+#: code:addons/documents_project/models/documents_document.py:0
+msgid ""
+"The shared Projects root folder must remain visible across all companies."
+msgstr "Paylaşılan Projeler kök klasörü tüm firmalarda görünür kalmalıdır."
+
+#. module: documents_project
+#: model:ir.model.fields,help:documents_project.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Yeni görevler oluşturmak için başlıkta şu anahtar sözcükleri kullanın:\n"
+"\n"
+"        30h Göreve 30 saat ayır\n"
+"        #tags Göreve etiket ekle\n"
+"        @user Görevi bir kullanıcıya ata\n"
+"        ! Görevi orta öncelikli yap\n"
+"        !! Görevi yüksek öncelikli yap\n"
+"        !!! Görevi acil öncelikli yap\n"
+"\n"
+"        Doğru biçimi ve sırayı kullandığınızdan emin olun, örn. Yapılandırma ekranını iyileştir 5h #feature #v16 @Mitchell !"
+
+#. module: documents_project
+#: model:ir.model.fields,help:documents_project.field_res_config_settings__documents_project_disable_folder_creation
+msgid "When set, creating projects does not create their documents folders."
+msgstr ""
+"Ayarlandığında, proje oluşturmak bunların belge klasörlerini oluşturmaz."
+
+#. module: documents_project
+#: model:ir.model.fields,help:documents_project.field_project_project__documents_folder_id
+msgid ""
+"Workspace folder used to organize files for this project and all of its tasks."
+msgstr ""
+"Bu proje ve tüm görevlerinin dosyalarını düzenlemek için kullanılan çalışma alanı klasörü."

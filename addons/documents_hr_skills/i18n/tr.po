@@ -1,0 +1,93 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents_hr_skills
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: documents_hr_skills
+#: model:ir.module.module,description:base.module_documents_hr_skills
+msgid ""
+"# Documents - Skills (`documents_hr_skills`)\n"
+"\n"
+"Auto-installed bridge linking **Documents - HR** (`documents_hr`) and **Skills Management** (`hr_skills`).\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Maintains a reserved **Certificate** subfolder inside every employee's private Documents workspace (preserved even when company subfolder settings are cleared or changed).\n"
+"- Automatically archives `certificate_file` binary uploads from `hr.employee.skill` and `hr.resume.line` records into the employee's reserved **Certificate** subfolder.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Employee Documents folder showing the reserved Certificate subfolder alongside configured folders](../../docs/assets/documents_hr/13-documents-hr-employees-folder.png)\n"
+msgstr ""
+"# Belgeler - Yetenekler (`documents_hr_skills`)\n"
+"\n"
+"**Belgeler - İK** (`documents_hr`) ile **Yetenek Yönetimi** (`hr_skills`) modüllerini birbirine bağlayan otomatik kurulan köprü.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Her çalışanın özel Belgeler çalışma alanında **Sertifika** adlı ayrılmış bir alt klasör tutar (şirket alt klasör ayarları temizlendiğinde veya değiştirildiğinde bile korunur).\n"
+"- `hr.employee.skill` ve `hr.resume.line` kayıtlarından yapılan `certificate_file` ikili yüklemelerini çalışanın ayrılmış **Sertifika** alt klasörüne otomatik olarak arşivler.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Ayrılmış Sertifika alt klasörünü yapılandırılmış klasörlerin yanında gösteren Çalışan Belgeleri klasörü](../../docs/assets/documents_hr/13-documents-hr-employees-folder.png)\n"
+
+#. module: documents_hr_skills
+#: model:ir.model.fields,field_description:documents_hr_skills.field_hr_employee__hr_employee_certificate_folder_id
+msgid "Certificates Subfolder"
+msgstr "Sertifikalar Alt Klasörü"
+
+#. module: documents_hr_skills
+#: model:ir.model.fields,field_description:documents_hr_skills.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:documents_hr_skills.field_hr_employee_skill__display_name
+#: model:ir.model.fields,field_description:documents_hr_skills.field_hr_resume_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents_hr_skills
+#: model:ir.module.module,shortdesc:base.module_documents_hr_skills
+msgid "Documents - Certificates"
+msgstr "Belgeler - Sertifikalar"
+
+#. module: documents_hr_skills
+#: model:ir.model,name:documents_hr_skills.model_hr_employee
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: documents_hr_skills
+#: model:ir.model.fields,field_description:documents_hr_skills.field_hr_employee__id
+#: model:ir.model.fields,field_description:documents_hr_skills.field_hr_employee_skill__id
+#: model:ir.model.fields,field_description:documents_hr_skills.field_hr_resume_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents_hr_skills
+#: model:ir.module.module,summary:base.module_documents_hr_skills
+msgid ""
+"Maintain employee Certificate folders and archive skill/resume certificates."
+msgstr ""
+"Çalışan Sertifika klasörlerini yönetin ve yetenek/özgeçmiş sertifikalarını arşivleyin."
+
+#. module: documents_hr_skills
+#: model:ir.model,name:documents_hr_skills.model_hr_resume_line
+msgid "Resume line of an employee"
+msgstr "Çalışanın özgeçmiş satırı"
+
+#. module: documents_hr_skills
+#: model:ir.model,name:documents_hr_skills.model_hr_employee_skill
+msgid "Skill level for employee"
+msgstr "Çalışan için yetenek düzeyi"

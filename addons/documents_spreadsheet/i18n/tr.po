@@ -1,0 +1,1023 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents_spreadsheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: documents_spreadsheet
+#: model:ir.module.module,description:base.module_documents_spreadsheet
+msgid ""
+"# Documents Spreadsheet (`documents_spreadsheet`)\n"
+"\n"
+"Auto-installed bridge linking **Documents** (`documents`), **Spreadsheet Edition** (`spreadsheet_edition`), and **Base Import** (`base_import`) (`auto_install: [\"documents\"]`).\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Stores live collaborative spreadsheets (`handler=\"spreadsheet\"`, `application/o-spreadsheet`) and immutable frozen snapshots (`handler=\"frozen_spreadsheet\"`) directly inside Documents, with workspace filtering (`Spreadsheets`), **New -> Spreadsheet** creation (`Alt+X`), template gallery instantiation with locale synchronization (`UPDATE_LOCALE`), and contributor recency ranking in **Insert in Spreadsheet** (prioritized ahead of Dashboards and accounting working-file sheets).\n"
+"- Provides reusable `spreadsheet.template` definitions via **File -> Save as template** (stripping comments, assigning default internal access, storing the thumbnail on the creator's display thumbnail only, and cleaning transient context keys on creation), inline-editable template administration with `.osheet.json` downloads, and separate creator (`My Spreadsheet Templates`) versus Documents Manager menu/CRUD access control.\n"
+"- Converts multi-sheet `.xlsx` workbooks (preserving embedded images, `.rels` root relationship link references, and security guards against invalid, corrupt, or oversized archives) and delimited `.csv` files (via the interactive **File preview** separator and trash-source modal) into collaborative spreadsheets, supports `.osheet.json` uploads with JSON validation, and exports chatter/editor attachments to `.xlsx`.\n"
+"- Implements **Freeze and Share** to archive a read-only dated snapshot inside a sibling **Frozen spreadsheets** folder (`none`/`none`, no owner) with stored `.xlsx` export, viewer-only access constraints (enforced in ORM, SQL check constraints, and the inline share dialog guard), blocked collaborative dispatches, content downloads serving `.xlsx` (blocking raw live streams), and exclusion from parent-folder access cascades.\n"
+"- Handles trashed spreadsheets as read-only with a **File is in trash** countdown banner and **Take out of trash** recovery, supports shareable token-based routing (`/odoo/spreadsheet/<token>` redirecting internal users via `307` while preserving the token in the browser URL, and redirecting external users to `/documents/<token>`), exposes resized cached display thumbnails (`/documents/display_thumbnail/<token>`), and guards live Odoo data formulas when spreadsheets are shared externally.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Documents New dropdown showing Spreadsheet option](../../docs/assets/documents_spreadsheet/01-documents-new-spreadsheet-dropdown.png)\n"
+"\n"
+"![Spreadsheets filter active with Freeze and Share toolbar action](../../docs/assets/documents_spreadsheet/02-documents-spreadsheets-filter-freeze.png)\n"
+"\n"
+"![Create a Spreadsheet or select a Template gallery modal](../../docs/assets/documents_spreadsheet/03-new-spreadsheet-template-gallery.png)\n"
+"\n"
+"![Collaborative spreadsheet editor with open File menu](../../docs/assets/documents_spreadsheet/04-spreadsheet-editor-file-menu.png)\n"
+"\n"
+"![Save as template wizard dialog](../../docs/assets/documents_spreadsheet/05-save-as-template-wizard.png)\n"
+"\n"
+"![Spreadsheet Templates management list with .osheet.json links](../../docs/assets/documents_spreadsheet/06-spreadsheet-templates-list.png)\n"
+"\n"
+"![CSV File preview and import dialog](../../docs/assets/documents_spreadsheet/07-xlsx-csv-import-modal.png)\n"
+"\n"
+"![Frozen spreadsheet Share dialog with viewer-only defaults](../../docs/assets/documents_spreadsheet/08-frozen-spreadsheet-share-dialog.png)\n"
+"\n"
+"![Trashed spreadsheet opened read-only with File is in trash banner](../../docs/assets/documents_spreadsheet/09-trashed-spreadsheet-banner.png)\n"
+"\n"
+"![Insert in Spreadsheet selector modal placing Spreadsheets tab first](../../docs/assets/documents_spreadsheet/10-insert-in-spreadsheet-modal.png)\n"
+"\n"
+"![Dark mode New Spreadsheet template gallery modal](../../docs/assets/documents_spreadsheet/17-new-spreadsheet-template-gallery.dark.png)\n"
+"\n"
+"![Dark mode collaborative spreadsheet editor](../../docs/assets/documents_spreadsheet/18-spreadsheet-editor.dark.png)\n"
+"\n"
+"![Mobile Documents workspace view](../../docs/assets/documents_spreadsheet/20-documents-workspace-spreadsheets.mobile.png)\n"
+"\n"
+"![Mobile New Spreadsheet template gallery](../../docs/assets/documents_spreadsheet/21-new-spreadsheet-template-gallery.mobile.png)\n"
+"\n"
+"![Mobile collaborative spreadsheet editor](../../docs/assets/documents_spreadsheet/22-spreadsheet-editor.mobile.png)\n"
+msgstr ""
+"# Belgeler Hesap Tablosu (`documents_spreadsheet`)\n"
+"\n"
+"**Belgeler** (`documents`), **Hesap Tablosu Sürümü** (`spreadsheet_edition`) ve **Temel İçe Aktarma** (`base_import`) modüllerini birbirine bağlayan otomatik kurulan köprü (`auto_install: [\"documents\"]`).\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Canlı işbirlikçi hesap tablolarını (`handler=\"spreadsheet\"`, `application/o-spreadsheet`) ve değiştirilemez donmuş anlık görüntüleri (`handler=\"frozen_spreadsheet\"`) doğrudan Belgeler içinde saklar; çalışma alanı filtrelemesi (`Hesap Tabloları`), **Yeni -> Hesap Tablosu** oluşturma (`Alt+X`), yerel ayar eşitlemeli şablon galerisi başlatma (`UPDATE_LOCALE`) ve **Hesap Tablosuna Ekle** içinde katkıda bulunanların son kullanım sıralaması (Gösterge Panoları ve muhasebe çalışma dosyası sayfalarının önünde önceliklendirilir) sağlar.\n"
+"- **Dosya -> Şablon olarak kaydet** ile yeniden kullanılabilir `spreadsheet.template` tanımları (yorumları çıkarır, varsayılan dahili erişim atar, küçük resmi yalnızca oluşturucunun görüntüleme küçük resminde saklar ve oluşturmada geçici bağlam anahtarlarını temizler), satır içi düzenlenebilir şablon yönetimi ve `.osheet.json` indirmeleri, ayrıca oluşturucu (`Hesap Tablosu Şablonlarım`) ile Belgeler Yöneticisi menü/CRUD erişim denetimini ayırır.\n"
+"- Çok sayfalı `.xlsx` çalışma kitaplarını (gömülü görselleri, `.rels` kök ilişki bağlantı başvurularını korur ve geçersiz, bozuk veya aşırı büyük arşivlere karşı güvenlik korkulukları uygular) ve sınırlandırılmış `.csv` dosyalarını (etkileşimli **Dosya önizleme** ayırıcısı ve çöp kaynağı modalı aracılığıyla) işbirlikçi hesap tablolarına dönüştürür, JSON doğrulamalı `.osheet.json` yüklemelerini destekler ve sohbet/düzenleyici eklerini `.xlsx` olarak dışa aktarır.\n"
+"- Bir kardeş **Donmuş hesap tabloları** klasöründe (`none`/`none`, sahipsiz) saklanan `.xlsx` dışa aktarımıyla salt okunur tarihli bir anlık görüntü arşivlemek için **Dondur ve Paylaş** uygular; yalnızca görüntüleyici erişim kısıtları (ORM'de, SQL kontrol kısıtlarında ve satır içi paylaşım diyaloğu korkuluğunda uygulanır), engellenen işbirlikçi gönderimler, `.xlsx` sunan içerik indirmeleri (ham canlı akışları engeller) ve üst klasör erişim çağlayanlarından hariç tutma ile.\n"
+"- Çöp kutusundaki hesap tablolarını salt okunur olarak ele alır; **Dosya çöp kutusunda** geri sayım bandı ve **Çöp kutusundan çıkar** kurtarma sunar, paylaşılabilir belirteç tabanlı yönlendirmeyi destekler (`/odoo/spreadsheet/<token>` dahili kullanıcıları `307` ile yönlendirirken belirteci tarayıcı URL'sinde korur ve harici kullanıcıları `/documents/<token>` adresine yönlendirir), yeniden boyutlandırılmış önbelleğe alınmış görüntüleme küçük resimlerini (`/documents/display_thumbnail/<token>`) sunar ve hesap tabloları haricen paylaşıldığında canlı Odoo veri formüllerini korur.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Hesap Tablosu seçeneğini gösteren Belgeler Yeni açılır menüsü](../../docs/assets/documents_spreadsheet/01-documents-new-spreadsheet-dropdown.png)\n"
+"\n"
+"![Dondur ve Paylaş araç çubuğu eylemiyle etkin Hesap Tabloları filtresi](../../docs/assets/documents_spreadsheet/02-documents-spreadsheets-filter-freeze.png)\n"
+"\n"
+"![Bir Hesap Tablosu Oluştur veya bir Şablon seç galeri modalı](../../docs/assets/documents_spreadsheet/03-new-spreadsheet-template-gallery.png)\n"
+"\n"
+"![Açık Dosya menülü işbirlikçi hesap tablosu düzenleyicisi](../../docs/assets/documents_spreadsheet/04-spreadsheet-editor-file-menu.png)\n"
+"\n"
+"![Şablon olarak kaydet sihirbazı diyaloğu](../../docs/assets/documents_spreadsheet/05-save-as-template-wizard.png)\n"
+"\n"
+"![.osheet.json bağlantılı Hesap Tablosu Şablonları yönetim listesi](../../docs/assets/documents_spreadsheet/06-spreadsheet-templates-list.png)\n"
+"\n"
+"![CSV Dosya önizleme ve içe aktarma diyaloğu](../../docs/assets/documents_spreadsheet/07-xlsx-csv-import-modal.png)\n"
+"\n"
+"![Yalnızca görüntüleyici varsayılanlı donmuş hesap tablosu Paylaş diyaloğu](../../docs/assets/documents_spreadsheet/08-frozen-spreadsheet-share-dialog.png)\n"
+"\n"
+"![Dosya çöp kutusunda bandıyla salt okunur açılmış çöp kutusundaki hesap tablosu](../../docs/assets/documents_spreadsheet/09-trashed-spreadsheet-banner.png)\n"
+"\n"
+"![Hesap Tabloları sekmesini ilk sıraya yerleştiren Hesap Tablosuna Ekle seçici modalı](../../docs/assets/documents_spreadsheet/10-insert-in-spreadsheet-modal.png)\n"
+"\n"
+"![Koyu mod Yeni Hesap Tablosu şablon galerisi modalı](../../docs/assets/documents_spreadsheet/17-new-spreadsheet-template-gallery.dark.png)\n"
+"\n"
+"![Koyu mod işbirlikçi hesap tablosu düzenleyicisi](../../docs/assets/documents_spreadsheet/18-spreadsheet-editor.dark.png)\n"
+"\n"
+"![Mobil Belgeler çalışma alanı görünümü](../../docs/assets/documents_spreadsheet/20-documents-workspace-spreadsheets.mobile.png)\n"
+"\n"
+"![Mobil Yeni Hesap Tablosu şablon galerisi](../../docs/assets/documents_spreadsheet/21-new-spreadsheet-template-gallery.mobile.png)\n"
+"\n"
+"![Mobil işbirlikçi hesap tablosu düzenleyicisi](../../docs/assets/documents_spreadsheet/22-spreadsheet-editor.mobile.png)\n"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "%s (Copy)"
+msgstr "%s (Kopya)"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "%s - Template"
+msgstr "%s - Şablon"
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.save_spreadsheet_template_view_form
+msgid ""
+"<i class=\"oi mt-1 flex-shrink-0\" data-icon=\"info\"/>\n"
+"                    <span>\n"
+"                        Saved templates let teammates in the assigned access groups launch fresh\n"
+"                        workbooks preloaded with this layout and its formulas. Existing comment\n"
+"                        discussions are excluded automatically.\n"
+"                    </span>"
+msgstr ""
+"<i class=\"oi mt-1 flex-shrink-0\" data-icon=\"info\"/>\n"
+"                    <span>\n"
+"                        Kaydedilen şablonlar, atanmış erişim gruplarındaki ekip arkadaşlarının bu düzen\n"
+"                        ve formülleriyle önceden yüklenmiş yeni çalışma kitapları başlatmasını sağlar. Mevcut yorum\n"
+"                        tartışmaları otomatik olarak hariç tutulur.\n"
+"                    </span>"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__group_ids
+msgid "Access Groups"
+msgstr "Erişim Grupları"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Anyone holding this link can open the frozen copy as read-only."
+msgstr "Bu bağlantıya sahip herkes donmuş kopyayı salt okunur olarak açabilir."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid ""
+"Anyone with this link can edit standard cells (sensitive Odoo queries are blocked)."
+msgstr ""
+"Bu bağlantıya sahip herkes standart hücreleri düzenleyebilir (hassas Odoo sorguları engellenir)."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Anyone with this link can open a read-only view of this spreadsheet."
+msgstr ""
+"Bu bağlantıya sahip herkes bu hesap tablosunun salt okunur görünümünü açabilir."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/template_dialog.xml:0
+msgid "Blank spreadsheet"
+msgstr "Boş hesap tablosu"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__is_csv
+msgid "CSV Source"
+msgstr "CSV Kaynağı"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_access.py:0
+msgid ""
+"Cannot grant editor access on frozen spreadsheet '%(doc)s' to %(target)s."
+msgstr ""
+"Donmuş '%(doc)s' hesap tablosunda %(target)s için düzenleyici erişimi verilemez."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid ""
+"Changes cannot be saved while this spreadsheet is in Trash. Restore it first."
+msgstr ""
+"Bu hesap tablosu Çöp Kutusunda olduğu sürece değişiklikler kaydedilemez. Önce geri yükleyin."
+
+#. module: documents_spreadsheet
+#: model:ir.module.module,summary:base.module_documents_spreadsheet
+msgid ""
+"Collaborative spreadsheets, templates, XLSX/CSV import, and snapshots in Documents"
+msgstr ""
+"Belgeler içinde işbirlikçi hesap tabloları, şablonlar, XLSX/CSV içe aktarma ve anlık görüntüler"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields.selection,name:documents_spreadsheet.selection__documents_import_to_spreadsheet__csv_separator_type__comma
+msgid "Comma"
+msgstr "Virgül"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/template_dialog.xml:0
+msgid "Company"
+msgstr "Firma"
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.save_spreadsheet_template_view_form
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: documents_spreadsheet
+#: model:ir.actions.act_window,name:documents_spreadsheet.spreadsheet_contributor_action
+#: model:ir.ui.menu,name:documents_spreadsheet.menu_technical_spreadsheet_contributor
+msgid "Contributors"
+msgstr "Katkıda Bulunanlar"
+
+#. module: documents_spreadsheet
+#: model:ir.model,name:documents_spreadsheet.model_documents_import_to_spreadsheet
+msgid "Convert Document to Spreadsheet"
+msgstr "Belgeyi Hesap Tablosuna Dönüştür"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/template_dialog.xml:0
+msgid "Create"
+msgstr "Oluştur"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/template_dialog.js:0
+msgid "Create a Spreadsheet or select a Template"
+msgstr "Bir Hesap Tablosu Oluştur veya bir Şablon seç"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__create_uid
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__create_uid
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_contributor__create_uid
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__create_uid
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.spreadsheet_template_view_search
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__create_date
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__create_date
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_contributor__create_date
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__current_revision_uuid
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__current_revision_uuid
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__current_revision_uuid
+msgid "Current Revision UUID"
+msgstr "Geçerli Revizyon UUID'si"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields.selection,name:documents_spreadsheet.selection__documents_import_to_spreadsheet__csv_separator_type__custom
+msgid "Custom"
+msgstr "Özel"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__csv_separator
+msgid "Custom Separator"
+msgstr "Özel Ayırıcı"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields.selection,name:documents_spreadsheet.selection__documents_import_to_spreadsheet__csv_separator_type__auto_detect
+msgid "Detect automatically"
+msgstr "Otomatik algıla"
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.documents_import_to_spreadsheet_view_form
+msgid ""
+"Direct preview is unavailable for this tabular file. Convert it into an\n"
+"                    editable workbook to inspect, calculate, and collaborate directly inside\n"
+"                    Documents."
+msgstr ""
+"Bu tablo dosyası için doğrudan önizleme kullanılamıyor. İncelemek, hesaplamak ve doğrudan\n"
+"                    Belgeler içinde işbirliği yapmak için bunu düzenlenebilir bir çalışma kitabına\n"
+"                    dönüştürün."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_workspace_patch.js:0
+#: code:addons/documents_spreadsheet/static/src/assets/template_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.documents_import_to_spreadsheet_view_form
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.save_spreadsheet_template_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_access__display_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__display_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__display_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_ir_http__display_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__display_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_cell_thread__display_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_contributor__display_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__display_thumbnail
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__display_thumbnail
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__display_thumbnail
+msgid "Display Thumbnail"
+msgstr "Küçük Resmi Göster"
+
+#. module: documents_spreadsheet
+#: model:ir.model,name:documents_spreadsheet.model_documents_document
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_cell_thread__document_id
+msgid "Document"
+msgstr "Belge"
+
+#. module: documents_spreadsheet
+#: model:ir.model,name:documents_spreadsheet.model_documents_access
+msgid "Document Sharing Access Grant"
+msgstr "Belge Paylaşımı Erişim İzni"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: documents_spreadsheet
+#: model:ir.module.module,shortdesc:base.module_documents_spreadsheet
+msgid "Documents Spreadsheet"
+msgstr "Belgeler Hesap Tablosu"
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.public_share_page_spreadsheet
+msgid "Download"
+msgstr "İndir"
+
+#. module: documents_spreadsheet
+#: model:ir.model.constraint,message:documents_spreadsheet.constraint_spreadsheet_contributor_spreadsheet_user_unique
+msgid "Each user may appear only once per spreadsheet contributor list."
+msgstr ""
+"Her kullanıcı hesap tablosu katkıda bulunanlar listesinde yalnızca bir kez yer alabilir."
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.spreadsheet_template_view_list
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Editing is unavailable on frozen spreadsheet snapshots."
+msgstr "Donmuş hesap tablosu anlık görüntülerinde düzenleme kullanılamaz."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/spreadsheet_cell_thread.py:0
+msgid "Editor permission on '%s' is required to work with its comment threads."
+msgstr "Yorum dizileriyle çalışmak için '%s' üzerinde düzenleyici izni gerekir."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid ""
+"Editor rights cannot be granted on read-only frozen spreadsheet “%(sheet)s” (%(names)s)."
+msgstr ""
+"Salt okunur donmuş “%(sheet)s” hesap tablosunda düzenleyici hakları verilemez (%(names)s)."
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__spreadsheet_image_ids
+msgid "Embedded Spreadsheet Images"
+msgstr "Gömülü Hesap Tablosu Görselleri"
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.save_spreadsheet_template_view_form
+msgid "Enter a template name"
+msgstr "Bir şablon adı girin"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "External portal users cannot be assigned as the owner of a spreadsheet."
+msgstr ""
+"Harici portal kullanıcıları bir hesap tablosunun sahibi olarak atanamaz."
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__is_shared_externally
+msgid "Externally Shared"
+msgstr "Haricen Paylaşıldı"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/trash_banner.xml:0
+msgid "File is in trash"
+msgstr "Dosya çöp kutusunda"
+
+#. module: documents_spreadsheet
+#: model:ir.actions.act_window,name:documents_spreadsheet.import_to_spreadsheet_action
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.documents_import_to_spreadsheet_view_form
+msgid "File preview"
+msgstr "Dosya önizleme"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_workspace_patch.js:0
+msgid "File restored from Trash."
+msgstr "Dosya Çöp Kutusundan geri yüklendi."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/template_dialog.xml:0
+msgid "Folder"
+msgstr "Klasör"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_topbar.js:0
+msgid "Freeze and share"
+msgstr "Dondur ve paylaş"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__excel_export
+msgid "Frozen Excel Archive"
+msgstr "Donmuş Excel Arşivi"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields.selection,name:documents_spreadsheet.selection__documents_document__handler__frozen_spreadsheet
+msgid "Frozen Spreadsheet"
+msgstr "Donmuş Hesap Tablosu"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields.selection,name:documents_spreadsheet.selection__documents_document__handler__frozen_folder
+msgid "Frozen Spreadsheets"
+msgstr "Donmuş Hesap Tabloları"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "Frozen at %(date)s: %(title)s"
+msgstr "%(date)s tarihinde donduruldu: %(title)s"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Frozen snapshots cannot accept edits through shared links."
+msgstr ""
+"Donmuş anlık görüntüler paylaşılan bağlantılar üzerinden düzenleme kabul edemez."
+
+#. module: documents_spreadsheet
+#: model:ir.model.constraint,message:documents_spreadsheet.constraint_documents_document_frozen_spreadsheet_access_via_link__52cdd6ea
+msgid ""
+"Frozen spreadsheet snapshots are immutable and cannot grant editor rights."
+msgstr ""
+"Donmuş hesap tablosu anlık görüntüleri değiştirilemez ve düzenleyici hakları veremez."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "Frozen spreadsheet snapshots are read-only."
+msgstr "Donmuş hesap tablosu anlık görüntüleri salt okunurdur."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "Frozen spreadsheets"
+msgstr "Donmuş hesap tabloları"
+
+#. module: documents_spreadsheet
+#: model:ir.model,name:documents_spreadsheet.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__handler
+msgid "Handler"
+msgstr "İşleyici"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_access__id
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__id
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__id
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_ir_http__id
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__id
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_cell_thread__id
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_contributor__id
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Internal users"
+msgstr "Dahili kullanıcılar"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid ""
+"Internal users can inspect this frozen snapshot or download its Excel file."
+msgstr ""
+"Dahili kullanıcılar bu donmuş anlık görüntüyü inceleyebilir veya Excel dosyasını indirebilir."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Internal users can inspect values in read-only mode or copy it."
+msgstr ""
+"Dahili kullanıcılar değerleri salt okunur modda inceleyebilir veya kopyalayabilir."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Internal users can open, calculate, edit collaboratively, or rename."
+msgstr ""
+"Dahili kullanıcılar açabilir, hesaplayabilir, işbirliğiyle düzenleyebilir veya yeniden adlandırabilir."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Items left in Trash are permanently removed %s days after archival."
+msgstr ""
+"Çöp Kutusunda bırakılan öğeler arşivlendikten %s gün sonra kalıcı olarak kaldırılır."
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_contributor__last_update_date
+msgid "Last Updated"
+msgstr "Son Güncelleme"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__write_uid
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__write_uid
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_contributor__write_uid
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__write_date
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__write_date
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_contributor__write_date
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Link sharing is turned off for external visitors."
+msgstr "Harici ziyaretçiler için bağlantı paylaşımı kapalıdır."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Link visitors"
+msgstr "Bağlantı ziyaretçileri"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/controllers/documents_spreadsheet.py:0
+msgid "Live spreadsheets must be exported as Excel from the editor."
+msgstr "Canlı hesap tabloları düzenleyiciden Excel olarak dışa aktarılmalıdır."
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.spreadsheet_template_view_list
+msgid "Make a copy"
+msgstr "Kopya oluştur"
+
+#. module: documents_spreadsheet
+#: model:ir.model,name:documents_spreadsheet.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menü"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__archive_document
+msgid "Move source file to trash"
+msgstr "Kaynak dosyayı çöp kutusuna taşı"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_topbar.js:0
+msgid "Move to trash"
+msgstr "Çöp kutusuna taşı"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/template_dialog.xml:0
+msgid "My Drive"
+msgstr "Drive'ım"
+
+#. module: documents_spreadsheet
+#: model:ir.actions.act_window,name:documents_spreadsheet.spreadsheet_my_template_action
+#: model:ir.ui.menu,name:documents_spreadsheet.menu_technical_my_spreadsheet_template
+msgid "My Spreadsheet Templates"
+msgstr "Hesap Tablosu Şablonlarım"
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.spreadsheet_template_view_search
+msgid "My Templates"
+msgstr "Şablonlarım"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.spreadsheet_template_view_list
+msgid "New spreadsheet"
+msgstr "Yeni hesap tablosu"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "Only Excel (.xlsx) workbooks can be imported with this converter."
+msgstr ""
+"Bu dönüştürücüyle yalnızca Excel (.xlsx) çalışma kitapları içe aktarılabilir."
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.public_share_page_spreadsheet
+msgid "Open"
+msgstr "Aç"
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.documents_import_to_spreadsheet_view_form
+msgid "Open with Odoo Spreadsheet"
+msgstr "Odoo Hesap Tablosu ile Aç"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__thumbnail
+msgid "Preview Thumbnail"
+msgstr "Önizleme Küçük Resmi"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_workspace_patch.js:0
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_workspace_patch.js:0
+msgid "Restore file?"
+msgstr "Dosya geri yüklensin mi?"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid "Restricted to explicitly granted people."
+msgstr "Açıkça izin verilen kişilerle sınırlıdır."
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__spreadsheet_revision_ids
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__spreadsheet_revision_ids
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__spreadsheet_revision_ids
+msgid "Revisions"
+msgstr "Revizyonlar"
+
+#. module: documents_spreadsheet
+#: model:ir.model,name:documents_spreadsheet.model_save_spreadsheet_template
+msgid "Save Spreadsheet as Template"
+msgstr "Hesap Tablosunu Şablon Olarak Kaydet"
+
+#. module: documents_spreadsheet
+#: model:ir.actions.act_window,name:documents_spreadsheet.save_spreadsheet_template_action
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.save_spreadsheet_template_view_form
+msgid "Save as template"
+msgstr "Şablon olarak kaydet"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/template_dialog.xml:0
+msgid "Search templates"
+msgstr "Şablon ara"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/template_dialog.xml:0
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields.selection,name:documents_spreadsheet.selection__documents_import_to_spreadsheet__csv_separator_type__semicolon
+msgid "Semicolon"
+msgstr "Noktalı virgül"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__csv_separator_type
+msgid "Separator"
+msgstr "Ayırıcı"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_topbar.js:0
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_topbar.xml:0
+msgid "Share"
+msgstr "Paylaş"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_topbar.xml:0
+msgid "Shared externally"
+msgstr "Haricen paylaşıldı"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_topbar.js:0
+msgid ""
+"Shared externally via link or portal access. Restricted Odoo live formulas are disabled."
+msgstr ""
+"Bağlantı veya portal erişimiyle haricen paylaşıldı. Kısıtlı Odoo canlı formülleri devre dışıdır."
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_import_to_spreadsheet__document_id
+msgid "Source File"
+msgstr "Kaynak Dosya"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+#: code:addons/documents_spreadsheet/static/src/assets/action_loaders.js:0
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_contributor__document_id
+#: model:ir.model.fields.selection,name:documents_spreadsheet.selection__documents_document__handler__spreadsheet
+msgid "Spreadsheet"
+msgstr "Hesap Tablosu"
+
+#. module: documents_spreadsheet
+#: model:ir.model,name:documents_spreadsheet.model_spreadsheet_cell_thread
+msgid "Spreadsheet Cell Discussion Thread"
+msgstr "Hesap Tablosu Hücre Tartışma Dizisi"
+
+#. module: documents_spreadsheet
+#: model:ir.model,name:documents_spreadsheet.model_spreadsheet_contributor
+msgid "Spreadsheet Contributor"
+msgstr "Hesap Tablosu Katkıda Bulunanı"
+
+#. module: documents_spreadsheet
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.spreadsheet_contributor_view_list
+msgid "Spreadsheet Contributors"
+msgstr "Hesap Tablosu Katkıda Bulunanları"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__spreadsheet_data
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__spreadsheet_data
+msgid "Spreadsheet Data"
+msgstr "Hesap Tablosu Verisi"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__spreadsheet_file_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__spreadsheet_file_name
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__spreadsheet_file_name
+msgid "Spreadsheet File Name"
+msgstr "Hesap Tablosu Dosya Adı"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__spreadsheet_data
+msgid "Spreadsheet JSON"
+msgstr "Hesap Tablosu JSON"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__spreadsheet_binary_data
+msgid "Spreadsheet Payload"
+msgstr "Hesap Tablosu Yükü"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__spreadsheet_snapshot
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__spreadsheet_snapshot
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__spreadsheet_snapshot
+msgid "Spreadsheet Snapshot"
+msgstr "Hesap Tablosu Anlık Görüntüsü"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/spreadsheet_template.py:0
+#: code:addons/documents_spreadsheet/static/src/assets/action_loaders.js:0
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_template_action.js:0
+#: model:ir.model,name:documents_spreadsheet.model_spreadsheet_template
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_cell_thread__template_id
+msgid "Spreadsheet Template"
+msgstr "Hesap Tablosu Şablonu"
+
+#. module: documents_spreadsheet
+#: model:ir.actions.act_window,name:documents_spreadsheet.spreadsheet_template_action
+#: model:ir.ui.menu,name:documents_spreadsheet.menu_technical_spreadsheet_template
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.spreadsheet_template_view_list
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.spreadsheet_template_view_search
+msgid "Spreadsheet Templates"
+msgstr "Hesap Tablosu Şablonları"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_documents_document__spreadsheet_thumbnail_checksum
+msgid "Spreadsheet Thumbnail Checksum"
+msgstr "Hesap Tablosu Küçük Resim Sağlama Toplamı"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__spreadsheet_binary_data
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__spreadsheet_binary_data
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.spreadsheet_template_view_list
+msgid "Spreadsheet file"
+msgstr "Hesap Tablosu Dosyası"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "Spreadsheet restored from Trash."
+msgstr "Hesap tablosu Çöp Kutusundan geri yüklendi."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet.documents_document_view_search_spreadsheet
+msgid "Spreadsheets"
+msgstr "Hesap Tabloları"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields.selection,name:documents_spreadsheet.selection__documents_import_to_spreadsheet__csv_separator_type__tab
+msgid "Tab"
+msgstr "Sekme"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/trash_banner.xml:0
+msgid "Take out of trash"
+msgstr "Çöp kutusundan çıkar"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__file_name
+msgid "Template Export Filename"
+msgstr "Şablon Dışa Aktarma Dosya Adı"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__template_name
+msgid "Template Name"
+msgstr "Şablon Adı"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/wizard/save_spreadsheet_template.py:0
+msgid "Template saved"
+msgstr "Şablon kaydedildi"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_template_action.js:0
+msgid "Templates"
+msgstr "Şablonlar"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "The .xlsx archive is corrupted or missing required spreadsheet XML."
+msgstr ".xlsx arşivi bozuk veya gerekli hesap tablosu XML'i eksik."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "The requested document does not exist."
+msgstr "İstenen belge mevcut değil."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "The requested spreadsheet record does not exist."
+msgstr "İstenen hesap tablosu kaydı mevcut değil."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "The selected .xlsx file appears corrupted and cannot be unpacked."
+msgstr "Seçilen .xlsx dosyası bozuk görünüyor ve açılamıyor."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "The selected .xlsx file is damaged and could not be extracted."
+msgstr "Seçilen .xlsx dosyası hasarlı ve çıkarılamadı."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "The uncompressed .xlsx archive exceeds the 50 MB safety threshold."
+msgstr "Sıkıştırılmamış .xlsx arşivi 50 MB güvenlik eşiğini aşıyor."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/external_share_guard.js:0
+msgid "This Odoo live formula is unavailable while external sharing is active."
+msgstr "Harici paylaşım etkinken bu Odoo canlı formülü kullanılamaz."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "This file is not a valid Excel (.xlsx) workbook."
+msgstr "Bu dosya geçerli bir Excel (.xlsx) çalışma kitabı değil."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+#: code:addons/documents_spreadsheet/static/src/assets/documents_workspace_patch.js:0
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "This snapshot is already frozen and cannot be frozen again."
+msgstr "Bu anlık görüntü zaten dondurulmuş ve yeniden dondurulamaz."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "This workbook exceeds the limit of %(limit)s archived entries."
+msgstr "Bu çalışma kitabı %(limit)s arşivlenmiş giriş sınırını aşıyor."
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__thumbnail
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__thumbnail
+msgid "Thumbnail"
+msgstr "Küçük Resim"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/controllers/documents_spreadsheet.py:0
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+#: code:addons/documents_spreadsheet/models/spreadsheet_template.py:0
+msgid "Untitled spreadsheet"
+msgstr "Adsız hesap tablosu"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/spreadsheet_template.py:0
+#: code:addons/documents_spreadsheet/wizard/save_spreadsheet_template.py:0
+msgid "Untitled template"
+msgstr "Adsız şablon"
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_save_spreadsheet_template__spreadsheet_image_ids
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_template__spreadsheet_image_ids
+msgid "Uploaded Images"
+msgstr "Yüklenen Görseller"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/controllers/documents_spreadsheet.py:0
+msgid "Uploaded spreadsheet file '%s' is not valid JSON."
+msgstr "Yüklenen hesap tablosu dosyası '%s' geçerli JSON değil."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/controllers/documents_spreadsheet.py:0
+msgid "Uploaded spreadsheet file '%s' must contain a JSON object."
+msgstr "Yüklenen hesap tablosu dosyası '%s' bir JSON nesnesi içermelidir."
+
+#. module: documents_spreadsheet
+#: model:ir.model.fields,field_description:documents_spreadsheet.field_spreadsheet_contributor__user_id
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "Version restoration is blocked while this spreadsheet is in Trash."
+msgstr ""
+"Bu hesap tablosu Çöp Kutusunda olduğu sürece sürüm geri yükleme engellenir."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_document.py:0
+msgid "You need editor permission on folder '%s' to freeze this spreadsheet."
+msgstr ""
+"Bu hesap tablosunu dondurmak için '%s' klasöründe düzenleyici izni gerekir."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/spreadsheet_template.py:0
+msgid "template"
+msgstr "şablon"
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/models/documents_access.py:0
+msgid "the selected recipient"
+msgstr "seçilen alıcı"
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_share_dialog_patch.js:0
+msgid ""
+"“%(sheet)s” is a read-only frozen snapshot and does not allow editor access for: %(names)s."
+msgstr ""
+"“%(sheet)s” salt okunur donmuş bir anlık görüntüdür ve şunlar için düzenleyici erişimine izin vermez: %(names)s."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/assets/documents_workspace_patch.js:0
+msgid ""
+"“%s” is currently in Trash. Restore it to its folder before converting it into a spreadsheet."
+msgstr ""
+"“%s” şu anda Çöp Kutusunda. Hesap tablosuna dönüştürmeden önce klasörüne geri yükleyin."
+
+#. module: documents_spreadsheet
+#. odoo-python
+#: code:addons/documents_spreadsheet/wizard/save_spreadsheet_template.py:0
+msgid "“%s” is now ready in the spreadsheet template gallery."
+msgstr "“%s” artık hesap tablosu şablon galerisinde hazır."
+
+#. module: documents_spreadsheet
+#. odoo-javascript
+#: code:addons/documents_spreadsheet/static/src/bundle/spreadsheet_action.js:0
+msgid "“%s” was moved to Trash."
+msgstr "“%s” Çöp Kutusuna taşındı."

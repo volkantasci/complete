@@ -1,0 +1,125 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents_account_peppol
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: documents_account_peppol
+#: model:ir.module.module,description:base.module_documents_account_peppol
+msgid ""
+"# Documents - Import from Peppol (`documents_account_peppol`)\n"
+"\n"
+"Auto-installed bridge linking **Documents** (`documents`) and **PEPPOL Electronic Invoicing** (`account_peppol`).\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds **Peppol Reception Mode** (`Receive as Bills` vs `Receive as Documents`) inside **Settings -> Invoicing -> Electronic Invoicing**, hiding the incoming purchase journal requirement when routing into Documents and revealing **Document Folder** and **Document Tags** pickers.\n"
+"- Intercepts offline/proxy PEPPOL invoice imports when set to `documents`, storing incoming XML documents inside the configured Documents folder and tags with a chatter note recording the PEPPOL UUID instead of creating draft vendor bills.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Invoicing Settings displaying Peppol Reception Mode configured to Receive as Documents](../../docs/assets/documents_account_peppol/08-documents-account-peppol-settings.png)\n"
+msgstr ""
+"# Belgeler - Peppol'den İçe Aktarma (`documents_account_peppol`)\n"
+"\n"
+"**Belgeler** (`documents`) ile **PEPPOL Elektronik Faturalama** (`account_peppol`) modüllerini birbirine bağlayan otomatik kurulan köprü.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- **Ayarlar -> Faturalama -> Elektronik Faturalama** içinde **Peppol Alım Modu** (`Fatura Olarak Al` / `Belge Olarak Al`) seçeneğini ekler; Belgeler'e yönlendirmede gelen alım yevmiyesi gereksinimini gizler ve **Belge Klasörü** ile **Belge Etiketleri** seçicilerini gösterir.\n"
+"- `documents` olarak ayarlandığında çevrimdışı/proxy PEPPOL fatura içe aktarımlarını yakalar; gelen XML belgelerini yapılandırılmış Belgeler klasörü ve etiketlerinde saklar ve taslak tedarikçi faturaları oluşturmak yerine PEPPOL UUID'sini kaydeden bir sohbet notu düşer.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Peppol Alım Modu Belge Olarak Al şeklinde yapılandırılmış Faturalama Ayarları](../../docs/assets/documents_account_peppol/08-documents-account-peppol-settings.png)\n"
+
+#. module: documents_account_peppol
+#: model:ir.model,name:documents_account_peppol.model_account_edi_proxy_client_user
+msgid "Account EDI proxy user"
+msgstr "Hesap EDI proxy kullanıcısı"
+
+#. module: documents_account_peppol
+#: model:ir.model,name:documents_account_peppol.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: documents_account_peppol
+#: model:ir.model,name:documents_account_peppol.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: documents_account_peppol
+#: model:ir.model.fields,field_description:documents_account_peppol.field_account_edi_proxy_client_user__display_name
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_company__display_name
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents_account_peppol
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_company__documents_account_peppol_folder_id
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_config_settings__documents_account_peppol_folder_id
+#: model_terms:ir.ui.view,arch_db:documents_account_peppol.res_config_settings_view_form_peppol_documents
+msgid "Document Folder"
+msgstr "Belge Klasörü"
+
+#. module: documents_account_peppol
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_company__documents_account_peppol_tag_ids
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_config_settings__documents_account_peppol_tag_ids
+#: model_terms:ir.ui.view,arch_db:documents_account_peppol.res_config_settings_view_form_peppol_documents
+msgid "Document Tags"
+msgstr "Belge Etiketleri"
+
+#. module: documents_account_peppol
+#: model:ir.module.module,shortdesc:base.module_documents_account_peppol
+msgid "Documents - Import from Peppol"
+msgstr "Belgeler - Peppol'den İçe Aktarma"
+
+#. module: documents_account_peppol
+#: model:ir.model.fields,field_description:documents_account_peppol.field_account_edi_proxy_client_user__id
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_company__id
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents_account_peppol
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_company__peppol_reception_mode
+#: model:ir.model.fields,field_description:documents_account_peppol.field_res_config_settings__peppol_reception_mode
+#: model_terms:ir.ui.view,arch_db:documents_account_peppol.res_config_settings_view_form_peppol_documents
+msgid "Peppol Reception Mode"
+msgstr "Peppol Alım Modu"
+
+#. module: documents_account_peppol
+#: model:ir.model.fields.selection,name:documents_account_peppol.selection__res_company__peppol_reception_mode__journal
+msgid "Receive as Bills"
+msgstr "Fatura Olarak Al"
+
+#. module: documents_account_peppol
+#: model:ir.model.fields.selection,name:documents_account_peppol.selection__res_company__peppol_reception_mode__documents
+msgid "Receive as Documents"
+msgstr "Belge Olarak Al"
+
+#. module: documents_account_peppol
+#. odoo-python
+#: code:addons/documents_account_peppol/models/account_edi_proxy_user.py:0
+msgid "Received through Peppol network (UUID: %(msg_uuid)s, source: Peppol)."
+msgstr "Peppol ağı üzerinden alındı (UUID: %(msg_uuid)s, kaynak: Peppol)."
+
+#. module: documents_account_peppol
+#: model:ir.module.module,summary:base.module_documents_account_peppol
+msgid ""
+"Route incoming PEPPOL electronic invoices into a configured Documents folder."
+msgstr ""
+"Gelen PEPPOL elektronik faturalarını yapılandırılmış bir Belgeler klasörüne yönlendir."

@@ -1,0 +1,2577 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: documents
+#: model:ir.module.module,description:base.module_documents
+msgid ""
+"# Documents (`documents`)\n"
+"\n"
+"Standalone clean-room Odoo 20.0 Drive-style Documents application for Complete.\n"
+"Provides unified `documents.document` records (folders, binary files, URLs, and\n"
+"upload requests), Folders-only SearchPanel with virtual Drive roots, 3-pane\n"
+"Kanban/List/Activity workspace with right-hand Details + Chatter panel,\n"
+"non-modal side-by-side Preview Viewer, Share & File Request dialogs, version\n"
+"history, locking, Trash retention, pinned Server Actions, and public/portal\n"
+"routes. Coexists cleanly alongside `oca/dms*`.\n"
+"\n"
+"## GitHub issue #3 follow-up\n"
+"\n"
+"- Non-Latin (for example Arabic) document names no longer fail the public content endpoint: the\n"
+"  inline and download responses send an RFC 6266 UTF-8 `Content-Disposition` header instead of\n"
+"  raw Unicode in a latin-1 header (which returned a 500); the zip download uses the same helper.\n"
+"- Uploaded PDFs get a real card thumbnail like the seeded sample documents: the first page is\n"
+"  rendered in the browser with PDF.js and stored through the existing\n"
+"  `/documents/document/<id>/update_thumbnail` endpoint; failures are best-effort and keep the\n"
+"  generic file icon.\n"
+"\n"
+"## Wave R1 delta (batch 043)\n"
+"\n"
+"- **Duplicate guard:** only internal users see the Duplicate action (workspace selection and\n"
+"  preview cards). Copying into a folder where the user is not an editor, or to another owner,\n"
+"  raises an access error; a copy without an explicit destination lands in the user's own drive\n"
+"  when the source folder is not editable. Copying an unreadable attachment and setting an\n"
+"  alias without Documents Manager rights are refused.\n"
+"- **Split PDF owner:** splitting another user's PDF keeps the original owner on the new\n"
+"  documents while the editor keeps edit permission.\n"
+"- **Trash protection hierarchy:** the protected-folder domain also keeps the ancestors of\n"
+"  protected folders (accounting journal sync folders); the trash cleanup and removable\n"
+"  parent-folder checks use the same hierarchy domain.\n"
+"- **Bridge folder constraint:** a record folder field (on models using `documents.mixin`) cannot\n"
+"  be bound to a company bridge folder (employee, project, recruitment, product, fleet,\n"
+"  approvals or accounting root folders); a validation error is raised.\n"
+"- **Write guards:** empty writes are no-ops; writing raw content binds its attachment and\n"
+"  clears a dangling record link; activating a document re-links its attachment; the company\n"
+"  update runs before request conversions.\n"
+"- **Folder move chatter:** moving documents posts one \"moved in\" / \"moved out\" message per\n"
+"  tracking author on the source and destination folders.\n"
+"- **UI affordances:** select-all appears only with records, drag is disabled on mobile and\n"
+"  in trash/filtered views, moved counts are reported, and URL cards fill the preview area.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/documents/`:\n"
+"\n"
+"![Documents Kanban (Dark)](../../docs/assets/documents/01-documents-kanban-dark.png)\n"
+"\n"
+"![Documents Kanban (Mobile)](../../docs/assets/documents/01-documents-kanban.mobile.png)\n"
+"\n"
+"![Documents Kanban](../../docs/assets/documents/01-documents-kanban.png)\n"
+"\n"
+"![Documents List](../../docs/assets/documents/02-documents-list.png)\n"
+"\n"
+"![Document Preview](../../docs/assets/documents/03-document-preview.png)\n"
+"\n"
+"![Share Modal](../../docs/assets/documents/04-share-modal.png)\n"
+"\n"
+"![Request Modal](../../docs/assets/documents/05-request-modal.png)\n"
+msgstr ""
+"# Belgeler (`documents`)\n"
+"\n"
+"Complete için Odoo 20.0 sürümünde bağımsız temiz-oda Drive tarzı Belgeler uygulaması.\n"
+"Birleşik `documents.document` kayıtları (klasörler, ikili dosyalar, URL'ler ve\n"
+"yükleme talepleri), sanal Drive kökleriyle Yalnızca Klasörler AramaPaneli, sağda Ayrıntılar + Sohbet paneliyle 3 panelli\n"
+"Kanban/Liste/Aktivite çalışma alanı,\n"
+"modal olmayan yan yana Önizleme Görüntüleyicisi, Paylaşım ve Dosya Talebi diyalogları, sürüm\n"
+"geçmişi, kilitleme, Çöp Kutusu saklama süresi, sabitlenmiş Sunucu Eylemleri ve genel/portal\n"
+"yolları sağlar. `oca/dms*` ile temiz bir şekilde bir arada bulunur.\n"
+"\n"
+"## GitHub sorunu #3 takibi\n"
+"\n"
+"- Latin dışı (örneğin Arapça) belge adları artık genel içerik uç noktasını başarısız kılmıyor: satır içi ve indirme yanıtları\n"
+"  ham Unicode yerine RFC 6266 UTF-8 `Content-Disposition` başlığı gönderir (bir latin-1 başlığı\n"
+"  ham Unicode ile 500 döndürüyordu); zip indirmesi aynı yardımcıyı kullanır.\n"
+"- Yüklenen PDF'ler, tohumlanmış örnek belgeler gibi gerçek bir kart küçük resmi alır: ilk sayfa\n"
+"  tarayıcıda PDF.js ile işlenir ve mevcut\n"
+"  `/documents/document/<id>/update_thumbnail` uç noktası üzerinden saklanır; hatalar en iyi çaba esaslıdır ve\n"
+"  genel dosya simgesini korur.\n"
+"\n"
+"## Dalga R1 farkı (parti 043)\n"
+"\n"
+"- **Kopyalama koruması:** Kopyala eylemini yalnızca dahili kullanıcılar görür (çalışma alanı seçimi ve\n"
+"  önizleme kartları). Kullanıcının düzenleyici olmadığı bir klasöre veya başka bir sahibe kopyalamak\n"
+"  erişim hatası verir; açık hedefi olmayan bir kopya, kaynak klasör düzenlenebilir değilse kullanıcının kendi Drive'ına\n"
+"  yerleşir. Okunamayan bir eki kopyalamak ve Belgeler Yöneticisi hakkı olmadan\n"
+"  rumuz ayarlamak reddedilir.\n"
+"- **Bölünmüş PDF sahibi:** Başka bir kullanıcının PDF'sini bölmek yeni\n"
+"  belgelerde özgün sahibi korurken düzenleyici düzenleme iznini korur.\n"
+"- **Çöp Kutusu koruma hiyerarşisi:** Korumalı klasör alanı aynı zamanda\n"
+"  korumalı klasörlerin (muhasebe yevmiyesi eşitleme klasörleri) üst öğelerini de korur; çöp kutusu temizliği ve kaldırılabilir\n"
+"  üst klasör denetimleri aynı hiyerarşi alanını kullanır.\n"
+"- **Köprü klasörü kısıtı:** Bir kayıt klasörü alanı (`documents.mixin` kullanan modellerde)\n"
+"  bir firma köprüsü klasörüne (çalışan, proje, işe alım, ürün, filo,\n"
+"  onaylar veya muhasebe kök klasörleri) bağlanamaz; bir doğrulama hatası yükseltilir.\n"
+"- **Yazma korumaları:** Boş yazmalar işlem yapmaz; ham içerik yazmak ekini bağlar ve\n"
+"  sarkan bir kayıt bağlantısını temizler; bir belgeyi etkinleştirmek ekini yeniden bağlar; firma\n"
+"  güncellemesi talep dönüşümlerinden önce çalışır.\n"
+"- **Klasör taşıma sohbeti:** Belgeleri taşımak, kaynak ve hedef klasörlerde\n"
+"  izleme yazarı başına bir \"içeri taşındı\" / \"dışarı taşındı\" mesajı düşer.\n"
+"- **Kullanıcı arayüzü kolaylıkları:** Tümünü seç yalnızca kayıtlar varken görünür, sürükleme mobilde ve\n"
+"  çöp kutusu/filtreli görünümlerde devre dışıdır, taşınan sayılar bildirilir ve URL kartları önizleme alanını doldurur.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Topluluk üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil) `docs/assets/documents/` altında yakalandı:\n"
+"\n"
+"![Belgeler Kanban (Koyu)](../../docs/assets/documents/01-documents-kanban-dark.png)\n"
+"\n"
+"![Belgeler Kanban (Mobil)](../../docs/assets/documents/01-documents-kanban.mobile.png)\n"
+"\n"
+"![Belgeler Kanban](../../docs/assets/documents/01-documents-kanban.png)\n"
+"\n"
+"![Belgeler Listesi](../../docs/assets/documents/02-documents-list.png)\n"
+"\n"
+"![Belge Önizleme](../../docs/assets/documents/03-document-preview.png)\n"
+"\n"
+"![Paylaşım Modalı](../../docs/assets/documents/04-share-modal.png)\n"
+"\n"
+"![Talep Modalı](../../docs/assets/documents/05-request-modal.png)\n"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid ""
+"%(requester)s: the requested document '%(name)s' was uploaded by %(uploader)s."
+msgstr ""
+"%(requester)s: istenen '%(name)s' belgesi %(uploader)s tarafından yüklendi."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "1 document moved to %(folder)s."
+msgstr "1 belge %(folder)s klasörüne taşındı."
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__alias_defaults
+msgid ""
+"A Python dictionary that will be evaluated to provide default values when creating new records for this alias."
+msgstr ""
+"Bu rumuz için yeni kayıtlar oluşturulurken varsayılan değerleri sağlamak üzere değerlendirilecek bir Python sözlüğü."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "A folder cannot be moved into itself."
+msgstr "Bir klasör kendi içine taşınamaz."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_operation__acl_warning
+msgid "Access Change Notice"
+msgstr "Erişim Değişikliği Bildirimi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access_tracking__changes
+msgid "Access Changes"
+msgstr "Erişim Değişiklikleri"
+
+#. module: documents
+#: model:portal.entry,description:documents.portal_documents_entry
+msgid "Access files and folders shared with you"
+msgstr "Sizinle paylaşılan dosya ve klasörlere erişin"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.js:0
+msgid "Access granted."
+msgstr "Erişim verildi."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_access.py:0
+msgid "Access permissions updated: %s"
+msgstr "Erişim izinleri güncellendi: %s"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+msgid "Access through link"
+msgstr "Bağlantı üzerinden erişim"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.portal_documents_page
+msgid "Action"
+msgstr "Eylem"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Actions"
+msgstr "Eylemler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_ids
+#: model:ir.ui.menu,name:documents.menu_config_activities
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Activity"
+msgstr "Aktivite"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: documents
+#: model:ir.actions.act_window,name:documents.documents_activity_plan_action
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_plans_ids
+#: model:ir.ui.menu,name:documents.menu_config_activity_plans
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: documents
+#: model:ir.model,name:documents.model_mail_activity_type
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__activity_type_id
+msgid "Activity Type"
+msgstr "Aktivite Türü"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü İmgesi"
+
+#. module: documents
+#: model:ir.actions.act_window,name:documents.documents_activity_type_action
+#: model:ir.ui.menu,name:documents.menu_config_activity_types
+msgid "Activity Types"
+msgstr "Aktivite Türleri"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_url_view_form
+msgid "Add"
+msgstr "Ekle"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__invite_mode__groups
+msgid "Add Groups"
+msgstr "Grup Ekle"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__invite_mode__people
+msgid "Add People"
+msgstr "Kişi Ekle"
+
+#. module: documents
+#: model:ir.actions.act_window,name:documents.action_url_form
+#: model_terms:ir.ui.view,arch_db:documents.documents_url_view_form
+msgid "Add a Link"
+msgstr "Bağlantı Ekle"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "Add tag"
+msgstr "Etiket ekle"
+
+#. module: documents
+#: model:documents.document,name:documents.document_admin_folder
+msgid "Admin"
+msgstr "Yönetici"
+
+#. module: documents
+#: model:res.groups,name:documents.group_documents_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__alias_id
+msgid "Alias"
+msgstr "Rumuz"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__alias_tag_ids
+msgid "Alias Default Tags"
+msgstr "Rumuz Varsayılan Etiketleri"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__alias_domain_id
+msgid "Alias Domain"
+msgstr "Rumuz Etki Alanı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__alias_domain
+msgid "Alias Domain Name"
+msgstr "Rumuz Etki Alanı Adı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__alias_name
+msgid "Alias Name"
+msgstr "Rumuz Adı"
+
+#. module: documents
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "All"
+msgstr "Tümü"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "All companies"
+msgstr "Tüm şirketler"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.js:0
+msgid "Anyone on the internet with the link can edit."
+msgstr "İnternette bağlantıya sahip herkes düzenleyebilir."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.js:0
+msgid "Anyone on the internet with the link can view."
+msgstr "İnternette bağlantıya sahip herkes görüntüleyebilir."
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_operation_view_form
+msgid "Apply destination folder access permissions"
+msgstr "Hedef klasör erişim izinlerini uygula"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/ir_extensions.py:0
+msgid "Archived File"
+msgstr "Arşivlenmiş Dosya"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Are you sure you want to permanently delete the selected items?"
+msgstr "Seçilen öğeleri kalıcı olarak silmek istediğinizden emin misiniz?"
+
+#. module: documents
+#: model:ir.model,name:documents.model_ir_attachment
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__create_activity_user_id
+msgid "Auto-Create Activity Assignee"
+msgstr "Otomatik Oluşturma Aktivitesi Atananı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__create_activity_type_id
+msgid "Auto-Create Activity Type"
+msgstr "Otomatik Oluşturma Aktivitesi Türü"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__available_embedded_actions_ids
+msgid "Available Embedded Actions"
+msgstr "Kullanılabilir Gömülü Eylemler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__raw
+msgid "Binary Content"
+msgstr "İkili İçerik"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__user_can_move
+msgid "Can Move Item"
+msgstr "Öğeyi Taşıyabilir"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.js:0
+msgid "Can modify, delete, and rename."
+msgstr "Değiştirebilir, silebilir ve yeniden adlandırabilir."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.js:0
+msgid "Can view and download."
+msgstr "Görüntüleyebilir ve indirebilir."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.documents_folder_view_form
+#: model_terms:ir.ui.view,arch_db:documents.documents_link_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:documents.documents_operation_view_form
+#: model_terms:ir.ui.view,arch_db:documents.documents_url_view_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Cannot %s '%s' because it is locked by %s."
+msgstr "'%s' %s yapılamaz çünkü %s tarafından kilitlenmiş."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access_tracking__user_id
+msgid "Changed By"
+msgstr "Değiştiren"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Clear field filter"
+msgstr "Alan filtresini temizle"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Clear selection"
+msgstr "Seçimi temizle"
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__thumbnail_status__client_generated
+msgid "Client Generated"
+msgstr "İstemci Tarafından Oluşturuldu"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+msgid "Close preview"
+msgstr "Önizlemeyi kapat"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_tag__color
+msgid "Color Index"
+msgstr "Renk Endeksi"
+
+#. module: documents
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model,name:documents.model_res_company
+#: model:ir.model.fields,field_description:documents.field_documents_document__company_id
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__company_id
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__user_root__company
+msgid "Company"
+msgstr "Firma"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__is_company_allowed
+msgid "Company Allowed"
+msgstr "Firmaya İzin Verilir"
+
+#. module: documents
+#: model:ir.model,name:documents.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: documents
+#: model:ir.ui.menu,name:documents.Config
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_operation_view_form
+msgid "Confirm"
+msgstr "Onayla"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+#: model:ir.model.fields,field_description:documents.field_documents_operation__confirm_acl_change
+msgid "Confirm Access Rights Change"
+msgstr "Erişim Hakları Değişikliğini Onayla"
+
+#. module: documents
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields,field_description:documents.field_documents_access__partner_id
+#: model:ir.model.fields,field_description:documents.field_documents_document__partner_id
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__partner_id
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__partner_ids
+msgid "Contacts"
+msgstr "Kontaklar"
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_operation__operation__copy
+msgid "Copy"
+msgstr "Kopyala"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+msgid "Copy Link"
+msgstr "Bağlantıyı Kopyala"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Copy Links"
+msgstr "Bağlantıları Kopyala"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_folder_view_form
+msgid "Create Folder"
+msgstr "Klasör Oluştur"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_operation__operation__shortcut
+msgid "Create Shortcut"
+msgstr "Kısayol Oluştur"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: model:ir.model.fields,field_description:documents.field_documents_access__create_uid
+#: model:ir.model.fields,field_description:documents.field_documents_access_tracking__create_uid
+#: model:ir.model.fields,field_description:documents.field_documents_document__create_uid
+#: model:ir.model.fields,field_description:documents.field_documents_link_to_record_wizard__create_uid
+#: model:ir.model.fields,field_description:documents.field_documents_operation__create_uid
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__create_uid
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__create_uid
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__create_uid
+#: model:ir.model.fields,field_description:documents.field_documents_tag__create_uid
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access__create_date
+#: model:ir.model.fields,field_description:documents.field_documents_access_tracking__create_date
+#: model:ir.model.fields,field_description:documents.field_documents_document__create_date
+#: model:ir.model.fields,field_description:documents.field_documents_link_to_record_wizard__create_date
+#: model:ir.model.fields,field_description:documents.field_documents_operation__create_date
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__create_date
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__create_date
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__create_date
+#: model:ir.model.fields,field_description:documents.field_documents_tag__create_date
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__access_line_ids
+msgid "Current Access Grants"
+msgstr "Geçerli Erişim İzinleri"
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_request_wizard__activity_date_deadline_range_type__days
+msgid "Days"
+msgstr "Günler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_mail_activity_type__tag_ids
+msgid "Default Document Tags"
+msgstr "Varsayılan Belge Etiketleri"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_mail_activity_type__folder_id
+msgid "Default Target Folder"
+msgstr "Varsayılan Hedef Klasör"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__alias_defaults
+msgid "Default Values"
+msgstr "Varsayılan Değerler"
+
+#. module: documents
+#: model:ir.model,name:documents.model_documents_access_tracking
+msgid "Deferred Document Access Change Audit"
+msgstr "Ertelenmiş Belge Erişim Değişikliği Denetimi"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Delete Permanently"
+msgstr "Kalıcı Olarak Sil"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_res_config_settings__deletion_delay
+#: model_terms:ir.ui.view,arch_db:documents.res_config_settings_view_form_documents
+msgid "Deletion delay (days)"
+msgstr "Silme gecikmesi (gün)"
+
+#. module: documents
+#: model:documents.tag,name:documents.documents_tag_deprecated
+msgid "Deprecated"
+msgstr "Kullanımdan Kaldırıldı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_operation__destination_folder_id
+msgid "Destination Folder"
+msgstr "Hedef Klasör"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:documents.documents_sharing_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+msgid "Discoverable only with exact link"
+msgstr "Yalnızca tam bağlantıyla bulunabilir"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access__display_name
+#: model:ir.model.fields,field_description:documents.field_documents_access_tracking__display_name
+#: model:ir.model.fields,field_description:documents.field_documents_document__display_name
+#: model:ir.model.fields,field_description:documents.field_documents_link_to_record_wizard__display_name
+#: model:ir.model.fields,field_description:documents.field_documents_mixin__display_name
+#: model:ir.model.fields,field_description:documents.field_documents_operation__display_name
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__display_name
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__display_name
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__display_name
+#: model:ir.model.fields,field_description:documents.field_documents_tag__display_name
+#: model:ir.model.fields,field_description:documents.field_ir_actions_server__display_name
+#: model:ir.model.fields,field_description:documents.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:documents.field_mail_activity_type__display_name
+#: model:ir.model.fields,field_description:documents.field_res_company__display_name
+#: model:ir.model.fields,field_description:documents.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__sequence
+msgid "Display Order"
+msgstr "Görüntüleme Sırası"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model,name:documents.model_documents_document
+#: model:ir.model.fields,field_description:documents.field_documents_access__document_id
+msgid "Document"
+msgstr "Belge"
+
+#. module: documents
+#: model:ir.model,name:documents.model_documents_tag
+msgid "Document Categorization Tag"
+msgstr "Belge Kategorileştirme Etiketi"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_operation_view_form
+msgid "Document Folder Operation"
+msgstr "Belge Klasörü İşlemi"
+
+#. module: documents
+#: model:ir.model,name:documents.model_documents_operation
+msgid "Document Folder Operation Wizard"
+msgstr "Belge Klasörü İşlemi Sihirbazı"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_group_functional_view_form
+msgid "Document Group"
+msgstr "Belge Grubu"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access_tracking__documents
+msgid "Document IDs"
+msgstr "Belge Kimlikleri"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__name
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__name
+msgid "Document Name"
+msgstr "Belge Adı"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+msgid "Document Preview"
+msgstr "Belge Önizleme"
+
+#. module: documents
+#: model:ir.model,name:documents.model_documents_access
+msgid "Document Sharing Access Grant"
+msgstr "Belge Paylaşımı Erişim İzni"
+
+#. module: documents
+#: model:ir.model,name:documents.model_documents_sharing
+msgid "Document Sharing Dialog Wizard"
+msgstr "Belge Paylaşımı Diyaloğu Sihirbazı"
+
+#. module: documents
+#: model:ir.model,name:documents.model_documents_sharing_access
+msgid "Document Sharing Grant Line"
+msgstr "Belge Paylaşımı İzin Satırı"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_tag_view_form
+msgid "Document Tag"
+msgstr "Belge Etiketi"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Document created — Creator: %(creator)s | Original Name: %(fname)s"
+msgstr "Belge oluşturuldu — Oluşturan: %(creator)s | Özgün Ad: %(fname)s"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Document created — Original Name: %s | Source: User created"
+msgstr "Belge oluşturuldu — Özgün Ad: %s | Kaynak: Kullanıcı oluşturdu"
+
+#. module: documents
+#: model:ir.model.constraint,message:documents.constraint_documents_tag_unique_name
+msgid "Document tag names must be unique."
+msgstr "Belge etiket adları benzersiz olmalıdır."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_mixin.py:0
+#: model:ir.actions.act_window,name:documents.document_action
+#: model:ir.actions.client,name:documents.document_action_preference
+#: model:ir.model.fields,field_description:documents.field_documents_link_to_record_wizard__document_ids
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__document_ids
+#: model:ir.model.fields.selection,name:documents.selection__ir_actions_server__usage__documents_embedded
+#: model:ir.module.module,shortdesc:base.module_documents
+#: model:ir.ui.menu,name:documents.dashboard
+#: model:ir.ui.menu,name:documents.menu_root
+#: model:portal.entry,name:documents.portal_documents_entry
+#: model:res.groups.privilege,name:documents.res_groups_privilege_documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_activity
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_list
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_search
+#: model_terms:ir.ui.view,arch_db:documents.res_config_settings_view_form_documents
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_mixin__document_count
+msgid "Documents Count"
+msgstr "Belge Sayısı"
+
+#. module: documents
+#: model:ir.model,name:documents.model_res_group_functional
+msgid "Documents Functional Sharing Group"
+msgstr "Belgeler İşlevsel Paylaşım Grubu"
+
+#. module: documents
+#: model:ir.model,name:documents.model_documents_mixin
+msgid "Documents Record Centralization Mixin"
+msgstr "Belgeler Kayıt Merkezileştirme Mixin'i"
+
+#. module: documents
+#: model:ir.actions.server,name:documents.ir_cron_documents_access_tracking_ir_actions_server
+msgid "Documents: Flush Access Tracking Chatter Logs"
+msgstr "Belgeler: Erişim İzleme Sohbet Günlüklerini Boşalt"
+
+#. module: documents
+#: model:ir.actions.server,name:documents.ir_cron_documents_gc_bin_ir_actions_server
+msgid "Documents: Purge Expired Trash Items"
+msgstr "Belgeler: Süresi Dolmuş Çöp Kutusu Öğelerini Temizle"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.portal_documents_page
+#: model_terms:ir.ui.view,arch_db:documents.public_share_page
+msgid "Download"
+msgstr "İndir"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+msgid "Download File"
+msgstr "Dosyayı İndir"
+
+#. module: documents
+#: model:documents.tag,name:documents.documents_tag_draft
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__user_root
+msgid "Drive Root"
+msgstr "Drive Kökü"
+
+#. module: documents
+#: model:ir.module.module,summary:base.module_documents
+msgid ""
+"Drive-style 3-pane Documents workspace, file requests, sharing, and PDF preview"
+msgstr ""
+"Drive tarzı 3 panelli Belgeler çalışma alanı, dosya talepleri, paylaşım ve PDF önizleme"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Drop files here or use the New button to upload or request a file."
+msgstr ""
+"Dosyaları buraya bırakın veya dosya yüklemek ya da talep etmek için Yeni düğmesini kullanın."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__activity_date_deadline_range
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+msgid "Due Date In"
+msgstr "Vade Tarihi Aralığı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__activity_date_deadline_range_type
+msgid "Due Unit"
+msgstr "Vade Birimi"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Duplicate"
+msgstr "Kopyala"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_access__role__edit
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__access_internal__edit
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__access_via_link__edit
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__user_permission__edit
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__access_internal__edit
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__access_via_link__edit
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__invite_role__edit
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing_access__role__edit
+msgid "Editor"
+msgstr "Düzenleyici"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__user_permission
+msgid "Effective User Permission"
+msgstr "Etkin Kullanıcı İzni"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__alias_email
+msgid "Email Alias"
+msgstr "E-Posta Rumuzu"
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__alias_domain
+msgid "Email domain e.g. 'example.com' in 'odoo@example.com'"
+msgstr "E-posta etki alanı, örn. 'odoo@example.com' içindeki 'example.com'"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Embedded action not found."
+msgstr "Gömülü eylem bulunamadı."
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__thumbnail_status__error
+msgid "Error"
+msgstr "Hata"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__expiration_date
+msgid "Expiration Date"
+msgstr "Bitiş Tarihi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access__expiration_date
+msgid "Expires On"
+msgstr "Son Kullanma Tarihi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__access_ids
+msgid "Explicit Grants"
+msgstr "Açık İzinler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__url
+msgid "External URL"
+msgstr "Harici URL"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+msgid "Extra comments..."
+msgstr "Ek yorumlar..."
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__type__binary
+msgid "File"
+msgstr "Dosya"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__file_extension
+msgid "File Extension"
+msgstr "Dosya Uzantısı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__file_size
+msgid "File Size (Bytes)"
+msgstr "Dosya Boyutu (Bayt)"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/wizard/documents_wizards.py:0
+msgid "File requested from %(partner)s — Upload link: %(url)s"
+msgstr "%(partner)s kişisinden dosya istendi — Yükleme bağlantısı: %(url)s"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "File uploaded."
+msgstr "Dosya yüklendi."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Files"
+msgstr "Dosyalar"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.res_config_settings_view_form_documents
+msgid "Files Centralization"
+msgstr "Dosya Merkezileştirme"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Filters"
+msgstr "Filtreler"
+
+#. module: documents
+#: model:documents.document,name:documents.document_finance_folder
+msgid "Finance"
+msgstr "Finans"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__folder_id
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__type__folder
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+msgid "Folder"
+msgstr "Klasör"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_mixin.py:0
+msgid "Folder '%(folder)s' is already linked to another record."
+msgstr "'%(folder)s' klasörü zaten başka bir kayda bağlı."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_mixin.py:0
+msgid ""
+"Folder '%(folder)s' is reserved for company documents settings and cannot be bound to '%(record)s'."
+msgstr ""
+"'%(folder)s' klasörü firma belge ayarları için ayrılmıştır ve '%(record)s' kaydına bağlanamaz."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__children_ids
+msgid "Folder Items"
+msgstr "Klasör Öğeleri"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_folder_view_form
+msgid "Folder Name"
+msgstr "Klasör Adı"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Folder action executed."
+msgstr "Klasör eylemi çalıştırıldı."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Folder actions"
+msgstr "Klasör eylemleri"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_search
+msgid "Folders"
+msgstr "Klasörler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Freeze and Share"
+msgstr "Dondur ve Paylaş"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.documents_sharing_view_form
+msgid "General Access"
+msgstr "Genel Erişim"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access__group_id
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__group_id
+msgid "Group"
+msgstr "Grup"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__name
+msgid "Group Name"
+msgstr "Grup Adı"
+
+#. module: documents
+#: model:ir.actions.act_window,name:documents.group_functional_action
+#: model:ir.ui.menu,name:documents.menu_config_groups
+#: model_terms:ir.ui.view,arch_db:documents.documents_group_functional_view_list
+msgid "Groups"
+msgstr "Gruplar"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__is_access_via_link_hidden
+msgid "Hide From Discoverable Links"
+msgstr "Keşfedilebilir Bağlantılardan Gizle"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__parent_path
+msgid "Hierarchy Path"
+msgstr "Hiyerarşi Yolu"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access__id
+#: model:ir.model.fields,field_description:documents.field_documents_access_tracking__id
+#: model:ir.model.fields,field_description:documents.field_documents_document__id
+#: model:ir.model.fields,field_description:documents.field_documents_link_to_record_wizard__id
+#: model:ir.model.fields,field_description:documents.field_documents_mixin__id
+#: model:ir.model.fields,field_description:documents.field_documents_operation__id
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__id
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__id
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__id
+#: model:ir.model.fields,field_description:documents.field_documents_tag__id
+#: model:ir.model.fields,field_description:documents.field_ir_actions_server__id
+#: model:ir.model.fields,field_description:documents.field_ir_attachment__id
+#: model:ir.model.fields,field_description:documents.field_mail_activity_type__id
+#: model:ir.model.fields,field_description:documents.field_res_company__id
+#: model:ir.model.fields,field_description:documents.field_res_config_settings__id
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisnai bir etkinliği belirtmek için kullanılan simge."
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretliyse, yeni mesajlar dikkatinizi gerektirir."
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__message_has_error
+#: model:ir.model.fields,help:documents.field_documents_document__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretliyse, bazı mesajlarda teslimat hatası vardır."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__shortcut_ids
+msgid "Inbound Shortcuts"
+msgstr "Gelen Kısayollar"
+
+#. module: documents
+#: model:documents.document,name:documents.document_inbox_folder
+msgid "Inbox"
+msgstr "Gelen Kutusu"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Incoming Email Document"
+msgstr "Gelen E-posta Belgesi"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Indexed Content"
+msgstr "Dizinlenmiş İçerik"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__index_content
+msgid "Indexed Text"
+msgstr "Dizinlenmiş Metin"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Info & tags"
+msgstr "Bilgi ve etiketler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__access_internal
+msgid "Internal Access"
+msgstr "Dahili Erişim"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__document_token
+msgid "Internal Token"
+msgstr "Dahili Belirteç"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__access_internal
+msgid "Internal Users Role"
+msgstr "Dahili Kullanıcılar Rolü"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+msgid "Internal users"
+msgstr "Dahili kullanıcılar"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__invite_message
+msgid "Invitation Message"
+msgstr "Davet Mesajı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__invite_role
+msgid "Invitation Role"
+msgstr "Davet Rolü"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__invite_partner_ids
+msgid "Invite Contacts"
+msgstr "Kontak Davet Et"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__invite_group_ids
+msgid "Invite Groups"
+msgstr "Grup Davet Et"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__invite_mode
+msgid "Invite Mode"
+msgstr "Davet Modu"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__type
+msgid "Item Type"
+msgstr "Öğe Türü"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Kanban"
+msgstr "Kanban"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access__last_access_date
+msgid "Last Accessed"
+msgstr "Son Erişim"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_access__write_uid
+#: model:ir.model.fields,field_description:documents.field_documents_access_tracking__write_uid
+#: model:ir.model.fields,field_description:documents.field_documents_document__write_uid
+#: model:ir.model.fields,field_description:documents.field_documents_link_to_record_wizard__write_uid
+#: model:ir.model.fields,field_description:documents.field_documents_operation__write_uid
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__write_uid
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__write_uid
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__write_uid
+#: model:ir.model.fields,field_description:documents.field_documents_tag__write_uid
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields,field_description:documents.field_documents_access__write_date
+#: model:ir.model.fields,field_description:documents.field_documents_access_tracking__write_date
+#: model:ir.model.fields,field_description:documents.field_documents_document__write_date
+#: model:ir.model.fields,field_description:documents.field_documents_link_to_record_wizard__write_date
+#: model:ir.model.fields,field_description:documents.field_documents_operation__write_date
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__write_date
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__write_date
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__write_date
+#: model:ir.model.fields,field_description:documents.field_documents_tag__write_date
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__write_date
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_list
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: documents
+#: model:documents.document,name:documents.document_legal_folder
+msgid "Legal"
+msgstr "Yasal"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.documents_link_wizard_view_form
+msgid "Link"
+msgstr "Bağlantı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__access_via_link
+msgid "Link Access"
+msgstr "Bağlantı Erişimi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__access_via_link
+msgid "Link Access Role"
+msgstr "Bağlantı Erişim Rolü"
+
+#. module: documents
+#: model:ir.model,name:documents.model_documents_link_to_record_wizard
+msgid "Link Document to Record Wizard"
+msgstr "Belgeyi Kayda Bağlama Sihirbazı"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_url_view_form
+msgid "Link Name"
+msgstr "Bağlantı Adı"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_list
+msgid "Link to"
+msgstr "Bağlı Kayıt"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Link to Record"
+msgstr "Kayda Bağla"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: model_terms:ir.ui.view,arch_db:documents.documents_link_wizard_view_form
+msgid "Link to a record"
+msgstr "Bir kayda bağla"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Link(s) copied."
+msgstr "Bağlantı(lar) kopyalandı."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_ir_attachment__document_ids
+#: model:ir.model.fields,field_description:documents.field_product_document__document_ids
+msgid "Linked Documents"
+msgstr "Bağlı Belgeler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__res_model_name
+msgid "Linked Model Label"
+msgstr "Bağlı Model Etiketi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__res_model
+msgid "Linked Model Name"
+msgstr "Bağlı Model Adı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__res_id
+msgid "Linked Record ID"
+msgstr "Bağlı Kayıt Kimliği"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__res_name
+msgid "Linked Record Title"
+msgstr "Bağlı Kayıt Başlığı"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.js:0
+msgid "Linked record removed."
+msgstr "Bağlı kayıt kaldırıldı."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "List"
+msgstr "Liste"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Loading Documents..."
+msgstr "Belgeler yükleniyor..."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Lock / Unlock"
+msgstr "Kilitle / Kilidini Aç"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_search
+msgid "Locked"
+msgstr "Kilitlendi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__lock_uid
+msgid "Locked By"
+msgstr "Kilitleyen"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__mimetype
+msgid "MIME Type"
+msgstr "MIME Türü"
+
+#. module: documents
+#: model:documents.document,name:documents.document_marketing_folder
+msgid "Marketing"
+msgstr "Pazarlama"
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, ör. kontrol listesi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_res_group_functional__user_ids
+#: model_terms:ir.ui.view,arch_db:documents.documents_group_functional_view_form
+msgid "Members"
+msgstr "Üyeler"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__activity_note
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Model %s does not exist."
+msgstr "%s modeli mevcut değil."
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_request_wizard__activity_date_deadline_range_type__months
+msgid "Months"
+msgstr "Aylar"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "More"
+msgstr "Daha"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_operation__operation__move
+msgid "Move"
+msgstr "Taşı"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Move Documents"
+msgstr "Belgeleri Taşı"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Move to Trash"
+msgstr "Çöp Kutusuna Taşı"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Moved to Trash."
+msgstr "Çöp Kutusuna taşındı."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Moved to the trash: %s"
+msgstr "Çöp kutusuna taşındı: %s"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/wizard/documents_wizards.py:0
+msgid "Moving into '%s' changes internal or link access rights."
+msgstr "'%s' içine taşımak dahili veya bağlantı erişim haklarını değiştirir."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid ""
+"Moving to '%(folder)s' updates access permissions (Internal: %(internal)s, Link: %(link)s)."
+msgstr ""
+"'%(folder)s' klasörüne taşımak erişim izinlerini günceller (Dahili: %(internal)s, Bağlantı: %(link)s)."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__is_multipage
+msgid "Multi-page PDF"
+msgstr "Çok sayfalı PDF"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_search
+msgid "My Documents"
+msgstr "Belgelerim"
+
+#. module: documents
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__user_root__my
+msgid "My Drive"
+msgstr "Drive'ım"
+
+#. module: documents
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.portal_documents_page
+msgid "Name"
+msgstr "Adı"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: documents
+#: model:ir.actions.act_window,name:documents.action_folder_form
+#: model_terms:ir.ui.view,arch_db:documents.documents_folder_view_form
+msgid "New Folder"
+msgstr "Yeni Klasör"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "New Subfolder"
+msgstr "Yeni Alt Klasör"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Next"
+msgstr "Sonraki"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvim Etkinliği"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+msgid "Next document"
+msgstr "Sonraki belge"
+
+#. module: documents
+#: model:res.groups.privilege,placeholder:documents.res_groups_privilege_documents
+msgid "No"
+msgstr "Hayır"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "No PDF attachment found to split."
+msgstr "Bölünecek PDF eki bulunamadı."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "No contact"
+msgstr "Kontak yok"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "No document selected"
+msgstr "Belge seçilmedi"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.portal_documents_page
+msgid "No documents have been shared with you yet."
+msgstr "Henüz sizinle paylaşılan belge yok."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "No documents in this folder"
+msgstr "Bu klasörde belge yok"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/wizard/documents_wizards.py:0
+msgid "No documents selected."
+msgstr "Belge seçilmedi."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/controllers/documents.py:0
+msgid "No file provided."
+msgstr "Dosya sağlanmadı."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "No folder"
+msgstr "Klasör yok"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "No linked model"
+msgstr "Bağlı model yok"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.js:0
+msgid "No one on the internet can access"
+msgstr "İnternette hiç kimse erişemez"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "No owner"
+msgstr "Sahip yok"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_search
+msgid "No shortcuts"
+msgstr "Kısayol yok"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__access_internal__none
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__access_via_link__none
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__thumbnail_status__none
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__user_permission__none
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__access_internal__none
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__access_via_link__none
+msgid "None"
+msgstr "Hiçbiri"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__invite_notify
+msgid "Notify by Email"
+msgstr "E-posta ile Bildir"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+msgid "Notify people"
+msgstr "Kişileri bilgilendir"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.res_config_settings_view_form_documents
+msgid ""
+"Number of days before archived items in Trash are removed automatically."
+msgstr ""
+"Çöp Kutusundaki arşivlenmiş öğelerin otomatik olarak kaldırılmasından önceki gün sayısı."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata Sayısı"
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon Gerektiren Mesaj Sayısı"
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat Hatası Olan Mesaj Sayısı"
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__last_access_date_group__3_older
+msgid "Older"
+msgstr "Daha Eski"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid ""
+"One or more selected folders are assigned as active company centralization targets and cannot be deleted."
+msgstr ""
+"Seçilen bir veya daha fazla klasör etkin firma merkezileştirme hedefi olarak atanmış ve silinemez."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Only %s or a Documents Administrator can unlock '%s'."
+msgstr "'%s' kilidini yalnızca %s veya bir Belgeler Yöneticisi açabilir."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Only Documents Administrators can set an alias on a folder."
+msgstr "Yalnızca Belgeler Yöneticileri bir klasöre rumuz ayarlayabilir."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.js:0
+msgid "Only explicitly invited people can access."
+msgstr "Yalnızca açıkça davet edilen kişiler erişebilir."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Only internal users can duplicate documents."
+msgstr "Yalnızca dahili kullanıcılar belgeleri kopyalayabilir."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_mixin.py:0
+msgid "Only regular folders can be linked to '%s'."
+msgstr "'%s' kaydına yalnızca normal klasörler bağlanabilir."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Only server actions marked for Documents embedding can be pinned."
+msgstr ""
+"Yalnızca Belgeler gömme için işaretlenmiş sunucu eylemleri sabitlenebilir."
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.portal_documents_page
+msgid "Open"
+msgstr "Aç"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.public_share_page
+msgid "Open External Link:"
+msgstr "Harici Bağlantıyı Aç:"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_operation__operation
+msgid "Operation"
+msgstr "İşlem"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+msgid "Optional message..."
+msgstr "İsteğe bağlı mesaj..."
+
+#. module: documents
+#: model_terms:ir.actions.act_window,help:documents.document_action
+msgid ""
+"Organize folders, request files, share with internal teams or external partners, and collaborate in real time."
+msgstr ""
+"Klasörleri düzenleyin, dosya talep edin, dahili ekipler veya harici iş ortaklarıyla paylaşın ve gerçek zamanlı işbirliği yapın."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/ir_extensions.py:0
+msgid ""
+"Original attachment was removed from its source record; an unlinked copy has been archived in Trash."
+msgstr ""
+"Özgün ek kaynak kaydından kaldırıldı; bağlantısız bir kopya Çöp Kutusuna arşivlendi."
+
+#. module: documents
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields,field_description:documents.field_documents_document__owner_id
+msgid "Owner"
+msgstr "Sahip"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_search
+msgid "PDF / Documents"
+msgstr "PDF / Belgeler"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+msgid "PDF Preview"
+msgstr "PDF Önizleme"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__folder_id
+#: model_terms:ir.ui.view,arch_db:documents.documents_folder_view_form
+msgid "Parent Folder"
+msgstr "Üst Klasör"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+msgid "People with access"
+msgstr "Erişimi olan kişiler"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Pin Actions"
+msgstr "Eylemleri Sabitle"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__pinned_action_ids
+msgid "Pinned Folder Actions"
+msgstr "Sabitlenmiş Klasör Eylemleri"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Please choose a valid destination folder."
+msgstr "Lütfen geçerli bir hedef klasör seçin."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/wizard/documents_wizards.py:0
+msgid "Please confirm the access rights change before moving."
+msgstr "Taşımadan önce lütfen erişim hakları değişikliğini onaylayın."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/wizard/documents_wizards.py:0
+msgid "Please select both a model and record ID."
+msgstr "Lütfen hem bir model hem de kayıt kimliği seçin."
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__thumbnail_status__present
+msgid "Present"
+msgstr "Mevcut"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__thumbnail
+msgid "Preview Thumbnail"
+msgstr "Önizleme Küçük Resmi"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Previous"
+msgstr "Önceki"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+msgid "Previous document"
+msgstr "Önceki belge"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__attachment_id
+msgid "Primary Attachment"
+msgstr "Birincil Ek"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_ir_attachment__linked_document_id
+#: model:ir.model.fields,field_description:documents.field_product_document__linked_document_id
+msgid "Primary Document"
+msgstr "Birincil Belge"
+
+#. module: documents
+#: model:documents.document,name:documents.document_products_folder
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Protected folder(s) cannot be deleted: %s."
+msgstr "Korumalı klasör(ler) silinemez: %s."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.public_share_page
+msgid "Ready for preview or download."
+msgstr "Önizleme veya indirme için hazır."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__last_access_date_group
+msgid "Recency Bucket"
+msgstr "Yenilik Grubu"
+
+#. module: documents
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__user_root__recent
+msgid "Recent"
+msgstr "Son Kullanılan"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_link_to_record_wizard__res_id
+msgid "Record ID"
+msgstr "Kayıt ID"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_link_to_record_wizard__model_id
+msgid "Record Model"
+msgstr "Kayıt Modeli"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__to_remove
+msgid "Remove Access"
+msgstr "Erişimi Kaldır"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Remove Spreadsheets filter"
+msgstr "Hesap Tabloları filtresini kaldır"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+msgid "Remove access"
+msgstr "Erişimi kaldır"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Remove filter"
+msgstr "Filtreyi kaldır"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "Remove tag"
+msgstr "Etiketi kaldır"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Rename document:"
+msgstr "Belgeyi yeniden adlandır:"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Replace / New Version"
+msgstr "Değiştir / Yeni Sürüm"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__type__request
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+msgid "Request"
+msgstr "Talep"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__requestee_id
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+msgid "Request To"
+msgstr "Talep Edilecek Kişi"
+
+#. module: documents
+#: model:ir.model,name:documents.model_documents_request_wizard
+msgid "Request a File Wizard"
+msgstr "Dosya Talep Etme Sihirbazı"
+
+#. module: documents
+#: model:ir.actions.act_window,name:documents.action_request_form
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+msgid "Request a file"
+msgstr "Dosya talep et"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_search
+msgid "Requested"
+msgstr "Talep Edildi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__requestee_partner_id
+msgid "Requested Contact"
+msgstr "Talep Edilen Kontak"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Requested Document"
+msgstr "Talep Edilen Belge"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Requested document uploaded."
+msgstr "Talep edilen belge yüklendi."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing__is_access_via_link_hidden
+msgid "Require Exact Link"
+msgstr "Tam Bağlantı Gerektir"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Restored from Trash."
+msgstr "Çöp Kutusundan geri yüklendi."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model:ir.model.fields,field_description:documents.field_documents_access__role
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__role
+msgid "Role"
+msgstr "Rol"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__checksum
+msgid "SHA Checksum"
+msgstr "SHA Sağlama Toplamı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.documents_sharing_view_form
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Search"
+msgstr "Arama"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "Select a document or folder to inspect details and chatter."
+msgstr "Ayrıntıları ve sohbeti incelemek için bir belge veya klasör seçin."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Select a writable folder before uploading files."
+msgstr "Dosya yüklemeden önce yazılabilir bir klasör seçin."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_operation__document_ids
+msgid "Selected Documents"
+msgstr "Seçilen Belgeler"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Selected server action was not found."
+msgstr "Seçilen sunucu eylemi bulunamadı."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Selected version was not found in history."
+msgstr "Seçilen sürüm geçmişte bulunamadı."
+
+#. module: documents
+#: model:ir.actions.server,name:documents.ir_actions_server_send_to_finance
+msgid "Send to Finance"
+msgstr "Finans'a Gönder"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_tag__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: documents
+#: model:ir.model,name:documents.model_ir_actions_server
+msgid "Server Action"
+msgstr "Sunucu Eylemi"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Server actions can only be pinned to folders."
+msgstr "Sunucu eylemleri yalnızca klasörlere sabitlenebilir."
+
+#. module: documents
+#: model:ir.actions.act_window,name:documents.settings_action
+#: model:ir.ui.menu,name:documents.menu_config_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_preview_viewer.xml:0
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Share"
+msgstr "Paylaş"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__access_token
+msgid "Share Access Token"
+msgstr "Paylaşım Erişim Belirteci"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_sharing_view_form
+msgid "Share Document"
+msgstr "Belgeyi Paylaş"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Share Folder"
+msgstr "Klasörü Paylaş"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__access_url
+msgid "Share URL"
+msgstr "Paylaşım URL'si"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.js:0
+msgid "Share link copied to clipboard."
+msgstr "Paylaşım bağlantısı panoya kopyalandı."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.js:0
+msgid "Share: %s"
+msgstr "Paylaş: %s"
+
+#. module: documents
+#: model:ir.actions.act_window,name:documents.document_action_portal
+#: model_terms:ir.ui.view,arch_db:documents.portal_documents_page
+msgid "Shared Documents"
+msgstr "Paylaşılan Belgeler"
+
+#. module: documents
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__user_root__shared
+msgid "Shared with me"
+msgstr "Benimle paylaşılanlar"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_sharing_access__sharing_id
+msgid "Sharing Session"
+msgstr "Paylaşım Oturumu"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Shortcut"
+msgstr "Kısayol"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__shortcut_document_id
+msgid "Shortcut Target"
+msgstr "Kısayol Hedefi"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Shortcut created."
+msgstr "Kısayol oluşturuldu."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_list
+msgid "Size"
+msgstr "Boyut"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__res_model
+msgid "Source Model"
+msgstr "Kaynak Model"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__res_id
+msgid "Source Record ID"
+msgstr "Kaynak Kayıt Kimliği"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Spreadsheet"
+msgstr "Hesap Tablosu"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Spreadsheets"
+msgstr "Hesap Tabloları"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Star / Unstar"
+msgstr "Yıldızla / Yıldızı Kaldır"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Star document"
+msgstr "Belgeyi yıldızla"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__is_favorited
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_search
+msgid "Starred"
+msgstr "Yıldızlı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__favorited_ids
+msgid "Starred By"
+msgstr "Yıldızlayan"
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktiviteleri temel alan durum\n"
+"Gecikmiş: Son tarih geçmiş\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlanmış: Gelecek aktiviteler."
+
+#. module: documents
+#: model:res.groups,name:documents.group_documents_system
+msgid "System Administrator"
+msgstr "Sistem Yöneticisi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__is_protected
+msgid "System Protected"
+msgstr "Sistem Korumalı"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_tag.py:0
+msgid "Tag '%s' is referenced by pinned action '%s' and cannot be deleted."
+msgstr ""
+"'%s' etiketi sabitlenmiş '%s' eylemi tarafından başvuruluyor ve silinemez."
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_tag__name
+msgid "Tag Name"
+msgstr "Etiket Adı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_tag__document_ids
+msgid "Tagged Documents"
+msgstr "Etiketli Belgeler"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: model:ir.actions.act_window,name:documents.tag_action
+#: model:ir.model.fields,field_description:documents.field_documents_document__tag_ids
+#: model:ir.model.fields,field_description:documents.field_documents_request_wizard__tag_ids
+#: model:ir.ui.menu,name:documents.menu_config_tags
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:documents.documents_tag_view_list
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__alias_name
+msgid ""
+"The name of the email alias, e.g. 'jobs' if you want to catch emails for <jobs@example.odoo.com>"
+msgstr ""
+"E-posta rumuzunun adı; örn. <jobs@example.odoo.com> adresine gelen e-postaları yakalamak istiyorsanız 'jobs'"
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__last_access_date_group__2_month
+msgid "This Month"
+msgstr "Bu Ay"
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__last_access_date_group__1_week
+msgid "This Week"
+msgstr "Bu Hafta"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__thumbnail_status
+msgid "Thumbnail Status"
+msgstr "Küçük Resim Durumu"
+
+#. module: documents
+#: model:documents.tag,name:documents.documents_tag_to_validate
+msgid "To validate"
+msgstr "Doğrulanacak"
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__last_access_date_group__0_today
+msgid "Today"
+msgstr "Bugün"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Toggle optional columns"
+msgstr "İsteğe bağlı sütunları aç/kapat"
+
+#. module: documents
+#. odoo-javascript
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__user_root__trash
+#: model_terms:ir.ui.view,arch_db:documents.documents_document_view_search
+msgid "Trash"
+msgstr "Çöp Kutusu"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.res_config_settings_view_form_documents
+msgid "Trash Management"
+msgstr "Çöp Kutusu Yönetimi"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__trashed_date
+msgid "Trashed On"
+msgstr "Çöp Kutusuna Atılma"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+#: model_terms:ir.ui.view,arch_db:documents.portal_documents_page
+msgid "Type"
+msgstr "Tür"
+
+#. module: documents
+#: model:ir.model.fields,help:documents.field_documents_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__type__url
+msgid "URL"
+msgstr "URL"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__url_preview_image
+msgid "URL Preview Image"
+msgstr "URL Önizleme Görseli"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_details_panel.xml:0
+msgid "Unlink record"
+msgstr "Kaydın bağlantısını kaldır"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Untitled"
+msgstr "Adsız"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.portal_documents_page
+msgid "Updated"
+msgstr "Güncellendi"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model_terms:ir.ui.view,arch_db:documents.public_share_page
+msgid "Upload"
+msgstr "Yükle"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+#: model:mail.activity.type,name:documents.mail_documents_data_md
+msgid "Upload Document"
+msgstr "Belge Yükle"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__request_activity_id
+msgid "Upload Request Activity"
+msgstr "Yükleme Talebi Aktivitesi"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "Upload activity pending"
+msgstr "Yükleme aktivitesi beklemede"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "Upload failed."
+msgstr "Yükleme başarısız."
+
+#. module: documents
+#: model_terms:ir.actions.act_window,help:documents.document_action
+msgid "Upload or drop files here"
+msgstr "Dosyaları buraya yükleyin veya bırakın"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.public_share_page
+msgid "Upload the requested file directly below."
+msgstr "İstenen dosyayı doğrudan aşağıya yükleyin."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/controllers/documents.py:0
+msgid "Uploaded File"
+msgstr "Yüklenen Dosya"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "Uploaded new version: %s"
+msgstr "Yeni sürüm yüklendi: %s"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_ir_actions_server__usage
+#: model:ir.model.fields,field_description:documents.field_ir_cron__usage
+msgid "Usage"
+msgstr "Kullanım"
+
+#. module: documents
+#: model:res.groups,name:documents.group_documents_user
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: documents
+#: model:documents.tag,name:documents.documents_tag_validated
+msgid "Validated"
+msgstr "Doğrulandı"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__previous_attachment_ids
+msgid "Version History"
+msgstr "Sürüm Geçmişi"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "View switcher"
+msgstr "Görünüm değiştirici"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/components/documents_share_dialog.xml:0
+#: model:ir.model.fields.selection,name:documents.selection__documents_access__role__view
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__access_internal__view
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__access_via_link__view
+#: model:ir.model.fields.selection,name:documents.selection__documents_document__user_permission__view
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__access_internal__view
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__access_via_link__view
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing__invite_role__view
+#: model:ir.model.fields.selection,name:documents.selection__documents_sharing_access__role__view
+msgid "Viewer"
+msgstr "Görüntüleyici"
+
+#. module: documents
+#: model:ir.model.fields,field_description:documents.field_documents_document__user_folder_id
+msgid "Virtual Root Key"
+msgstr "Sanal Kök Anahtarı"
+
+#. module: documents
+#: model:ir.model.fields.selection,name:documents.selection__documents_request_wizard__activity_date_deadline_range_type__weeks
+msgid "Weeks"
+msgstr "Haftalar"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "X"
+msgstr "X"
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "You cannot copy a document to another owner."
+msgstr "Bir belgeyi başka bir sahibe kopyalayamazsınız."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "You cannot upload into this virtual or read-only folder."
+msgstr "Bu sanal veya salt okunur klasöre yükleyemezsiniz."
+
+#. module: documents
+#. odoo-python
+#: code:addons/documents/models/documents_document.py:0
+msgid "You do not have permission to copy documents into this folder."
+msgstr "Bu klasöre belge kopyalama izniniz yok."
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_request_wizard_view_form
+msgid "e.g. Missing Expense"
+msgstr "örn. Eksik Masraf"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "for:"
+msgstr "için:"
+
+#. module: documents
+#: model_terms:ir.ui.view,arch_db:documents.documents_url_view_form
+msgid "https://..."
+msgstr "https://..."
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.xml:0
+msgid "selected"
+msgstr "seçili"
+
+#. module: documents
+#. odoo-javascript
+#: code:addons/documents/static/src/views/documents_workspace_views.js:0
+msgid "the destination folder"
+msgstr "hedef klasör"
