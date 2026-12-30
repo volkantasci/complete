@@ -1,0 +1,240 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_knowledge
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:57+0000\n"
+"PO-Revision-Date: 2026-12-30 13:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid ""
+"<i class=\"oi\" data-icon=\"menu\"/>\n"
+"                                    <span>Show Sidebar</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"menu\"/>\n"
+"                                    <span>Kenar Çubuğunu Göster</span>"
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid ""
+"<span class=\"d-inline-flex align-items-center gap-2 text-muted\">\n"
+"                                <i class=\"oi\" data-icon=\"search\"/>\n"
+"                                <span>Search</span>\n"
+"                            </span>\n"
+"                            <kbd class=\"o_wk_kbd d-none d-md-inline\">Ctrl+K</kbd>"
+msgstr ""
+"<span class=\"d-inline-flex align-items-center gap-2 text-muted\">\n"
+"                                <i class=\"oi\" data-icon=\"search\"/>\n"
+"                                <span>Ara</span>\n"
+"                            </span>\n"
+"                            <kbd class=\"o_wk_kbd d-none d-md-inline\">Ctrl+K</kbd>"
+
+#. module: website_knowledge
+#. odoo-javascript
+#: code:addons/website_knowledge/static/src/js/share_popover_patch.js:0
+msgid "Anyone holding the link can view this page"
+msgstr "Bağlantıya sahip olan herkes bu sayfayı görüntüleyebilir"
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid "Article hierarchy"
+msgstr "Makale hiyerarşisi"
+
+#. module: website_knowledge
+#. odoo-javascript
+#: code:addons/website_knowledge/static/src/js/share_popover_patch.js:0
+msgid "Article shared to web"
+msgstr "Makale web ile paylaşıldı"
+
+#. module: website_knowledge
+#: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__publish_on
+msgid "Auto publish on"
+msgstr "Otomatik yayınla"
+
+#. module: website_knowledge
+#: model:ir.model.fields,help:website_knowledge.field_knowledge_article__publish_on
+msgid "Automatically publish the page on the chosen date and time."
+msgstr "Sayfayı seçilen tarih ve saatte otomatik olarak yayınla."
+
+#. module: website_knowledge
+#: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__can_publish
+msgid "Can Publish"
+msgstr "Yayınlanabilir"
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid "Close search"
+msgstr "Aramayı kapat"
+
+#. module: website_knowledge
+#. odoo-javascript
+#: code:addons/website_knowledge/static/src/xml/share_popover_patch.xml:0
+msgid "Copy Link"
+msgstr "Bağlantıyı Kopyala"
+
+#. module: website_knowledge
+#: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__display_name
+#: model:ir.model.fields,field_description:website_knowledge.field_website__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_knowledge
+#: model:ir.module.module,description:base.module_website_knowledge
+msgid ""
+"Extends Knowledge with web publishing, recursive sub-article publication, a "
+"standalone public reading view with hierarchical navigation and scoped "
+"search, and website-wide search integration."
+msgstr "Bilgi Birikimi'ni web yayını, özyinelemeli alt makale yayını, hiyerarşik gezinme ve kapsamlı aramaya sahip bağımsız bir genel okuma görünümü ve web sitesi genelinde arama entegrasyonuyla genişletir."
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid "Hide Sidebar"
+msgstr "Kenar Çubuğunu Gizle"
+
+#. module: website_knowledge
+#: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__id
+#: model:ir.model.fields,field_description:website_knowledge.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_knowledge
+#: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__is_published
+#: model_terms:ir.ui.view,arch_db:website_knowledge.knowledge_article_view_search_website
+msgid "Is Published"
+msgstr "Yayınlandı"
+
+#. module: website_knowledge
+#. odoo-python
+#: code:addons/website_knowledge/models/knowledge_website.py:0
+#: model:ir.model,name:website_knowledge.model_knowledge_article
+msgid "Knowledge Article"
+msgstr "Bilgi Birikimi Makalesi"
+
+#. module: website_knowledge
+#: model:ir.module.module,shortdesc:base.module_website_knowledge
+msgid "Knowledge Website"
+msgstr "Bilgi Birikimi Web Sitesi"
+
+#. module: website_knowledge
+#. odoo-python
+#: code:addons/website_knowledge/models/knowledge_website.py:0
+msgid "Knowledge articles"
+msgstr "Bilgi Birikimi makaleleri"
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid "Knowledge articles navigation"
+msgstr "Bilgi Birikimi makaleleri gezinmesi"
+
+#. module: website_knowledge
+#. odoo-javascript
+#: code:addons/website_knowledge/static/src/js/share_popover_patch.js:0
+msgid "Public article link copied to clipboard."
+msgstr "Genel makale bağlantısı panoya kopyalandı."
+
+#. module: website_knowledge
+#: model:ir.actions.server,name:website_knowledge.knowledge_action_publish_articles
+msgid "Publish Articles"
+msgstr "Makaleleri Yayınla"
+
+#. module: website_knowledge
+#: model:ir.module.module,summary:base.module_website_knowledge
+msgid ""
+"Publish Knowledge articles publicly with a frameless reader and search "
+"integration"
+msgstr "Bilgi Birikimi makalelerini çerçevesiz bir okuyucu ve arama entegrasyonuyla herkese açık yayınlayın"
+
+#. module: website_knowledge
+#. odoo-javascript
+#: code:addons/website_knowledge/static/src/js/share_popover_patch.js:0
+msgid "Publish a read-only link for visitors"
+msgstr "Ziyaretçiler için salt okunur bir bağlantı yayınla"
+
+#. module: website_knowledge
+#: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__published_date
+msgid "Published date"
+msgstr "Yayınlanma tarihi"
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid "Resize navigation panel"
+msgstr "Gezinme panelini yeniden boyutlandır"
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid "Search articles in this guide..."
+msgstr "Bu kılavuzda makale ara..."
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid "Search published articles"
+msgstr "Yayınlanmış makalelerde ara"
+
+#. module: website_knowledge
+#. odoo-javascript
+#: code:addons/website_knowledge/static/src/js/share_popover_patch.js:0
+#: code:addons/website_knowledge/static/src/xml/share_popover_patch.xml:0
+msgid "Share to web"
+msgstr "Web ile paylaş"
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid "Sign in"
+msgstr "Giriş yap"
+
+#. module: website_knowledge
+#: model:ir.model.fields,help:website_knowledge.field_knowledge_article__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr "Belgeye web sitesi üzerinden erişmek için tam mutlak URL."
+
+#. module: website_knowledge
+#: model:ir.model.fields,help:website_knowledge.field_knowledge_article__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr "Belgeye web sitesi üzerinden erişmek için tam göreli URL."
+
+#. module: website_knowledge
+#: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
+msgid "Toggle children"
+msgstr "Alt öğeleri aç/kapat"
+
+#. module: website_knowledge
+#: model:ir.actions.server,name:website_knowledge.knowledge_action_unpublish_articles
+msgid "Unpublish Articles"
+msgstr "Makalelerin Yayınını Kaldır"
+
+#. module: website_knowledge
+#. odoo-python
+#: code:addons/website_knowledge/controllers/main.py:0
+msgid "Untitled"
+msgstr "Başlıksız"
+
+#. module: website_knowledge
+#: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__website_published
+msgid "Visible on current website"
+msgstr "Mevcut web sitesinde görülebilir"
+
+#. module: website_knowledge
+#: model:ir.model,name:website_knowledge.model_website
+msgid "Website"
+msgstr "Websitesi"
+
+#. module: website_knowledge
+#: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__website_absolute_url
+msgid "Website Absolute URL"
+msgstr "Web sitesi Mutlak URL'si"
+
+#. module: website_knowledge
+#: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__website_url
+msgid "Website URL"
+msgstr "Web Sitesi URL Adresi"
