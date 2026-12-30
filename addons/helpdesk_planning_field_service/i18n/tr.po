@@ -1,0 +1,189 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* helpdesk_planning_field_service
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:53+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.module.module,description:base.module_helpdesk_planning_field_service
+msgid ""
+"# Helpdesk Field Service\n"
+"\n"
+"Auto-installed bridge pairing `helpdesk` with `planning_field_service`. Adds\n"
+"**Plan Intervention** and **Shifts / Done** actions on tickets, a **Ticket**\n"
+"smart button on interventions, completion chatter feedback, ticket scheduled\n"
+"date computation from linked interventions, and portal cross-links between\n"
+"tickets and intervention reports. The planning slot search view inherits the\n"
+"field-service slot search view and appends a hidden **Ticket** field\n"
+"(`helpdesk_ticket_id`) after the slot name so ticket-context slot searches keep\n"
+"working without a second visible search entry.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+msgstr ""
+"# Yardım Masası Saha Servisi\n"
+"\n"
+"`helpdesk` ile `planning_field_service` modüllerini eşleştiren otomatik kurulan köprü.\n"
+"Taleplere **Müdahale Planla** ve **Vardiyalar / Tamamlanan** işlemleri, müdahalelere\n"
+"bir **Talep** akıllı düğmesi, tamamlama sohbeti geri bildirimi, bağlı müdahalelerden\n"
+"talep planlanan tarih hesaplaması ve talepler ile müdahale raporları arasında portal\n"
+"çapraz bağlantıları ekler. Planlama dilimi arama görünümü, saha servisi dilim arama\n"
+"görünümünü devralır ve dilim adından sonra gizli bir **Talep** alanı\n"
+"(`helpdesk_ticket_id`) ekler; böylece talep bağlamındaki dilim aramaları ikinci bir\n"
+"görünür arama girdisi olmadan çalışmaya devam eder.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: helpdesk_planning_field_service
+#: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.portal_field_service_detail_helpdesk
+msgid "<i class=\"oi me-1\" data-icon=\"support\"/>Ticket"
+msgstr "<i class=\"oi me-1\" data-icon=\"support\"/>Talep"
+
+#. module: helpdesk_planning_field_service
+#: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.helpdesk_ticket_view_form_helpdesk_planning_field_service
+msgid "<span class=\"o_stat_text\">Shifts / Done</span>"
+msgstr "<span class=\"o_stat_text\">Vardiyalar / Tamamlanan</span>"
+
+#. module: helpdesk_planning_field_service
+#: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.field_service_slot_form_view_helpdesk
+msgid "<span class=\"o_stat_text\">Ticket</span>"
+msgstr "<span class=\"o_stat_text\">Talep</span>"
+
+#. module: helpdesk_planning_field_service
+#. odoo-python
+#: code:addons/helpdesk_planning_field_service/controllers/portal.py:0
+msgid "All"
+msgstr "Tümü"
+
+#. module: helpdesk_planning_field_service
+#. odoo-python
+#: code:addons/helpdesk_planning_field_service/controllers/portal.py:0
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model,website_form_label:helpdesk_planning_field_service.model_helpdesk_ticket
+msgid "Create a Ticket"
+msgstr "Talep Oluştur"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_team__display_name
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_planning_slot__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_ticket__planning_slot_done_count
+msgid "Done Interventions"
+msgstr "Tamamlanan Müdahaleler"
+
+#. module: helpdesk_planning_field_service
+#. odoo-python
+#: code:addons/helpdesk_planning_field_service/controllers/portal.py:0
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_ticket__use_fsm
+#: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.helpdesk_team_view_form_helpdesk_planning_field_service
+msgid "Field Service"
+msgstr "Saha Servisi"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.module.module,shortdesc:base.module_helpdesk_planning_field_service
+msgid "Helpdesk Field Service"
+msgstr "Yardım Masası Saha Servisi"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model,name:helpdesk_planning_field_service.model_helpdesk_team
+msgid "Helpdesk Team"
+msgstr "Yardım Masası Ekibi"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model,name:helpdesk_planning_field_service.model_helpdesk_ticket
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_planning_slot__helpdesk_ticket_id
+msgid "Helpdesk Ticket"
+msgstr "Yardım Masası Talebi"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_team__id
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_planning_slot__id
+msgid "ID"
+msgstr "ID"
+
+#. module: helpdesk_planning_field_service
+#: model:mail.message.subtype,name:helpdesk_planning_field_service.mt_team_ticket_intervention_completed
+#: model:mail.message.subtype,name:helpdesk_planning_field_service.mt_ticket_intervention_completed
+msgid "Intervention Completed"
+msgstr "Müdahale Tamamlandı"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_ticket__planning_slot_ids
+msgid "Interventions"
+msgstr "Müdahaleler"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_planning_slot__name
+msgid "Note"
+msgstr "Not"
+
+#. module: helpdesk_planning_field_service
+#: model:mail.message.subtype,description:helpdesk_planning_field_service.mt_ticket_intervention_completed
+msgid "Onsite intervention completed"
+msgstr "Yerinde müdahale tamamlandı"
+
+#. module: helpdesk_planning_field_service
+#. odoo-python
+#: code:addons/helpdesk_planning_field_service/models/planning_slot.py:0
+msgid "Onsite intervention completed:"
+msgstr "Yerinde müdahale tamamlandı:"
+
+#. module: helpdesk_planning_field_service
+#: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.helpdesk_ticket_view_form_helpdesk_planning_field_service
+msgid "Plan Intervention"
+msgstr "Müdahale Planla"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model,name:helpdesk_planning_field_service.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planlama Vardiyası"
+
+#. module: helpdesk_planning_field_service
+#: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.helpdesk_team_view_form_helpdesk_planning_field_service
+msgid "Schedule onsite interventions and track their completion from team tickets"
+msgstr "Ekip taleplerinden yerinde müdahaleler planlayın ve tamamlanmalarını takip edin"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.module.module,summary:base.module_helpdesk_planning_field_service
+msgid "Schedule onsite interventions from Helpdesk tickets and link reports back"
+msgstr "Yardım Masası taleplerinden yerinde müdahaleler planlayın ve raporları geri bağlayın"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_ticket__scheduled_datetime
+msgid "Scheduled Intervention"
+msgstr "Planlanan Müdahale"
+
+#. module: helpdesk_planning_field_service
+#: model:ir.model.fields,field_description:helpdesk_planning_field_service.field_helpdesk_ticket__planning_slot_count
+msgid "Shifts"
+msgstr "Vardiyalar"
+
+#. module: helpdesk_planning_field_service
+#: model_terms:ir.ui.view,arch_db:helpdesk_planning_field_service.complete_planning_slot_search_helpdesk
+msgid "Ticket"
+msgstr "Talep"

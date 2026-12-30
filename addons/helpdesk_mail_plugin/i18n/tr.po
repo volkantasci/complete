@@ -1,0 +1,62 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* helpdesk_mail_plugin
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:53+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: helpdesk_mail_plugin
+#: model:ir.module.module,description:base.module_helpdesk_mail_plugin
+msgid ""
+"# Helpdesk Mail Plugin\n"
+"\n"
+"Auto-installed bridge pairing `helpdesk` with `mail_plugin`. Extends the mail\n"
+"add-in JSON-RPC controller with ticket search, partner recent-ticket payloads,\n"
+"model/translation whitelists, and an endpoint that creates a Helpdesk ticket\n"
+"with attachments from an email. Attachments without a usable filename are\n"
+"created with the fallback name `attachment`; named attachments keep their name.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+msgstr ""
+"# Yardım Masası Posta Eklentisi\n"
+"\n"
+"`helpdesk` ile `mail_plugin` modüllerini eşleştiren otomatik kurulan köprü. Posta\n"
+"eklentisi JSON-RPC denetleyicisini talep arama, iş ortağı son talep yükleri,\n"
+"model/çeviri beyaz listeleri ve bir e-postadan ekleriyle birlikte Yardım Masası\n"
+"talebi oluşturan bir uç nokta ile genişletir. Kullanılabilir dosya adı olmayan\n"
+"ekler yedek ad olarak `attachment` ile oluşturulur; adlı ekler adlarını korur.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: helpdesk_mail_plugin
+#: model:ir.module.module,summary:base.module_helpdesk_mail_plugin
+msgid "Create and search helpdesk tickets from the mail add-in"
+msgstr "Posta eklentisinden yardım masası talepleri oluşturun ve arayın"
+
+#. module: helpdesk_mail_plugin
+#: model:ir.module.module,shortdesc:base.module_helpdesk_mail_plugin
+msgid "Helpdesk Mail Plugin"
+msgstr "Yardım Masası Posta Eklentisi"
+
+#. module: helpdesk_mail_plugin
+#. odoo-python
+#: code:addons/helpdesk_mail_plugin/controllers/mail_plugin.py:0
+msgid "No subject"
+msgstr "Konu yok"

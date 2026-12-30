@@ -1,0 +1,112 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* helpdesk_stock_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:53+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: helpdesk_stock_account
+#: model:ir.module.module,description:base.module_helpdesk_stock_account
+msgid ""
+"# Helpdesk Stock Account\n"
+"\n"
+"Bridge refining the Helpdesk credit-note workflow with stock accounting.\n"
+"Adds product and lot/serial selection to the ticket refund wizard, limits\n"
+"credit-note lines to eligible delivered quantities, and keeps invoice\n"
+"selection stable when products or sales orders change.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`helpdesk_account`, `helpdesk_stock`, `stock_account`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [helpdesk account refund wizard](../../docs/assets/helpdesk_bridges/07-helpdesk-account-refund-wizard.png)\n"
+"- [helpdesk account refund wizard.dark](../../docs/assets/helpdesk_bridges/19-helpdesk-account-refund-wizard.dark.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 039-wave-e5a-helpdesk-bridges from the locked slice specification.\n"
+""
+msgstr ""
+"# Yardım Masası Stok Muhasebe\n"
+"\n"
+"Yardım Masası alacak notu iş akışını stok muhasebesiyle iyileştiren köprü. Talep\n"
+"geri ödeme sihirbazına ürün ve lot/seri seçimi ekler, alacak notu satırlarını uygun\n"
+"teslim edilmiş miktarlarla sınırlar ve ürünler veya satış siparişleri değiştiğinde\n"
+"fatura seçimini kararlı tutar.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`helpdesk_account`, `helpdesk_stock`, `stock_account`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [yardım masası muhasebe geri ödeme sihirbazı](../../docs/assets/helpdesk_bridges/07-helpdesk-account-refund-wizard.png)\n"
+"- [yardım masası muhasebe geri ödeme sihirbazı.dark](../../docs/assets/helpdesk_bridges/19-helpdesk-account-refund-wizard.dark.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"Kilitlenmiş dilim belirtiminden 039-wave-e5a-helpdesk-bridges dilimi için temiz oda uygulaması.\n"
+""
+
+#. module: helpdesk_stock_account
+#: model:ir.model.fields,field_description:helpdesk_stock_account.field_account_move_reversal__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: helpdesk_stock_account
+#: model:ir.module.module,shortdesc:base.module_helpdesk_stock_account
+msgid "Helpdesk Stock Account"
+msgstr "Yardım Masası Stok Muhasebe"
+
+#. module: helpdesk_stock_account
+#: model:ir.model.fields,field_description:helpdesk_stock_account.field_account_move_reversal__id
+msgid "ID"
+msgstr "ID"
+
+#. module: helpdesk_stock_account
+#: model:ir.model,name:helpdesk_stock_account.model_account_move_reversal
+msgid "Journal Entry Reversal"
+msgstr "Ters Yevmiye Kaydı"
+
+#. module: helpdesk_stock_account
+#: model:ir.model.fields,field_description:helpdesk_stock_account.field_account_move_reversal__lot_id
+msgid "Lot/Serial Number"
+msgstr "Lot/Seri Numarası"
+
+#. module: helpdesk_stock_account
+#: model:ir.model.fields,field_description:helpdesk_stock_account.field_account_move_reversal__product_id
+msgid "Product"
+msgstr "Ürün"
+
+#. module: helpdesk_stock_account
+#: model:ir.model.fields,field_description:helpdesk_stock_account.field_account_move_reversal__tracking
+msgid "Product Tracking"
+msgstr "Ürün Takibi"
+
+#. module: helpdesk_stock_account
+#: model:ir.module.module,summary:base.module_helpdesk_stock_account
+msgid "Product and lot filtering plus delivered-quantity adjustment on helpdesk refunds"
+msgstr "Yardım masası geri ödemelerinde ürün ve lot filtreleme ile teslim edilmiş miktar düzeltmesi"
+
+#. module: helpdesk_stock_account
+#: model:ir.model.fields,field_description:helpdesk_stock_account.field_account_move_reversal__suitable_product_ids
+msgid "Suitable Products"
+msgstr "Uygun Ürünler"
+
+#. module: helpdesk_stock_account
+#: model:ir.model.fields,help:helpdesk_stock_account.field_account_move_reversal__tracking
+msgid "Technical field holding the tracking method. False on a storable product means it's tracked by quantity only."
+msgstr "İzleme yöntemini tutan teknik alan. Depolanabilir bir üründe False ise yalnızca miktarla izlenir."

@@ -1,0 +1,147 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* helpdesk_repair
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:53+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: helpdesk_repair
+#: model:ir.module.module,description:base.module_helpdesk_repair
+msgid ""
+"# Helpdesk Repair\n"
+"\n"
+"Bridge pairing `helpdesk` with `repair`. Adds **Create Repair** and\n"
+"repair-order smart buttons on tickets, ticket origin links and status\n"
+"notifications on repair orders, and a quotation safeguard for the default\n"
+"repair user.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`helpdesk`, `repair`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [helpdesk repair order form](../../docs/assets/helpdesk_bridges/11-helpdesk-repair-order-form.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 039-wave-e5a-helpdesk-bridges from the locked slice specification.\n"
+""
+msgstr ""
+"# Yardım Masası Onarım\n"
+"\n"
+"`helpdesk` ile `repair` modüllerini eşleştiren köprü. Taleplere **Onarım Oluştur**\n"
+"ve onarım siparişi akıllı düğmeleri, onarım siparişlerine talep kaynak bağlantıları\n"
+"ve durum bildirimleri, varsayılan onarım kullanıcısı için bir teklif koruması ekler.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`helpdesk`, `repair`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [yardım masası onarım siparişi formu](../../docs/assets/helpdesk_bridges/11-helpdesk-repair-order-form.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"Kilitlenmiş dilim belirtiminden 039-wave-e5a-helpdesk-bridges dilimi için temiz oda uygulaması.\n"
+""
+
+#. module: helpdesk_repair
+#: model:ir.model,website_form_label:helpdesk_repair.model_helpdesk_ticket
+msgid "Create a Ticket"
+msgstr "Talep Oluştur"
+
+#. module: helpdesk_repair
+#: model:ir.module.module,summary:base.module_helpdesk_repair
+msgid "Create and track repair orders directly from helpdesk tickets"
+msgstr "Onarım siparişlerini doğrudan yardım masası taleplerinden oluşturun ve takip edin"
+
+#. module: helpdesk_repair
+#: model_terms:ir.ui.view,arch_db:helpdesk_repair.helpdesk_team_view_form_repair
+msgid "Create and track repair orders from tickets handled by this team"
+msgstr "Bu ekibin yönettiği taleplerden onarım siparişleri oluşturun ve takip edin"
+
+#. module: helpdesk_repair
+#: model:ir.model.fields,field_description:helpdesk_repair.field_repair_order__description
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: helpdesk_repair
+#: model:ir.model.fields,field_description:helpdesk_repair.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:helpdesk_repair.field_repair_order__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: helpdesk_repair
+#: model:ir.module.module,shortdesc:base.module_helpdesk_repair
+msgid "Helpdesk Repair"
+msgstr "Yardım Masası Onarım"
+
+#. module: helpdesk_repair
+#: model:ir.model,name:helpdesk_repair.model_helpdesk_ticket
+#: model:ir.model.fields,field_description:helpdesk_repair.field_repair_order__ticket_id
+msgid "Helpdesk Ticket"
+msgstr "Yardım Masası Talebi"
+
+#. module: helpdesk_repair
+#: model:ir.model.fields,field_description:helpdesk_repair.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:helpdesk_repair.field_repair_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: helpdesk_repair
+#. odoo-python
+#: code:addons/helpdesk_repair/models/repair_order.py:0
+msgid "Related helpdesk ticket:"
+msgstr "İlgili yardım masası talebi:"
+
+#. module: helpdesk_repair
+#. odoo-python
+#: code:addons/helpdesk_repair/models/repair_order.py:0
+msgid "Related repair order:"
+msgstr "İlgili onarım siparişi:"
+
+#. module: helpdesk_repair
+#: model:ir.actions.act_window,name:helpdesk_repair.action_repair_order_form
+#: model_terms:ir.ui.view,arch_db:helpdesk_repair.helpdesk_ticket_view_form_repair
+msgid "Repair"
+msgstr "Onarım"
+
+#. module: helpdesk_repair
+#: model:ir.model,name:helpdesk_repair.model_repair_order
+msgid "Repair Order"
+msgstr "Onarım Siparişi"
+
+#. module: helpdesk_repair
+#: model:ir.model.fields,field_description:helpdesk_repair.field_helpdesk_ticket__repair_ids
+msgid "Repair Orders"
+msgstr "Onarım Siparişleri"
+
+#. module: helpdesk_repair
+#. odoo-python
+#: code:addons/helpdesk_repair/models/repair_order.py:0
+msgid "Repair order status updated"
+msgstr "Onarım siparişi durumu güncellendi"
+
+#. module: helpdesk_repair
+#: model_terms:ir.ui.view,arch_db:helpdesk_repair.helpdesk_team_view_form_repair
+#: model_terms:ir.ui.view,arch_db:helpdesk_repair.helpdesk_ticket_view_form_repair
+msgid "Repairs"
+msgstr "Onarımlar"
+
+#. module: helpdesk_repair
+#: model:ir.model.fields,field_description:helpdesk_repair.field_helpdesk_ticket__repairs_count
+msgid "Repairs Count"
+msgstr "Onarım Sayısı"

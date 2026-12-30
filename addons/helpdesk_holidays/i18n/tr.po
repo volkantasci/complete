@@ -1,0 +1,78 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* helpdesk_holidays
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:53+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: helpdesk_holidays
+#: model:ir.module.module,description:base.module_helpdesk_holidays
+msgid ""
+"# Helpdesk Time Off\n"
+"\n"
+"Auto-installed bridge pairing `helpdesk` with `hr_holidays_gantt`. Subtracts\n"
+"employee time-off intervals (including pending unvalidated requests) from the\n"
+"working intervals used by automatic ticket assignment, and adds a short notice\n"
+"below the Automatic Assignment team members picker.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+msgstr ""
+"# Yardım Masası İzin\n"
+"\n"
+"`helpdesk` ile `hr_holidays_gantt` modüllerini eşleştiren otomatik kurulan köprü.\n"
+"Çalışan izin aralıklarını (bekleyen onaylanmamış istekler dahil) otomatik talep\n"
+"atamasında kullanılan çalışma aralıklarından çıkarır ve Otomatik Atama ekip üyesi\n"
+"seçicisinin altına kısa bir not ekler.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: helpdesk_holidays
+#: model_terms:ir.ui.view,arch_db:helpdesk_holidays.helpdesk_team_view_form_holidays
+msgid ""
+"<i class=\"oi\" data-icon=\"lightbulb\" title=\"Tip\"/>\n"
+"                    <span>Team members on approved or pending time off are left out when tickets are assigned automatically.</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"lightbulb\" title=\"İpucu\"/>\n"
+"                    <span>Onaylanmış veya bekleyen izinde olan ekip üyeleri, talepler otomatik olarak atanırken dışarıda bırakılır.</span>"
+
+#. module: helpdesk_holidays
+#: model:ir.model.fields,field_description:helpdesk_holidays.field_res_users__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: helpdesk_holidays
+#: model:ir.module.module,shortdesc:base.module_helpdesk_holidays
+msgid "Helpdesk Time Off"
+msgstr "Yardım Masası İzin"
+
+#. module: helpdesk_holidays
+#: model:ir.model.fields,field_description:helpdesk_holidays.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: helpdesk_holidays
+#: model:ir.module.module,summary:base.module_helpdesk_holidays
+msgid "Skip agents on time off when tickets are assigned automatically"
+msgstr "Talepler otomatik atanırken izindeki temsilcileri atla"
+
+#. module: helpdesk_holidays
+#: model:ir.model,name:helpdesk_holidays.model_res_users
+msgid "User"
+msgstr "Kullanıcı"

@@ -1,0 +1,99 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* helpdesk_sms
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:53+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: helpdesk_sms
+#: model:ir.module.module,description:base.module_helpdesk_sms
+msgid ""
+"# Helpdesk - SMS\n"
+"\n"
+"Auto-installed bridge pairing `helpdesk` with `sms`. Adds an **SMS Template**\n"
+"selector on Helpdesk stages, sends the configured stage template automatically\n"
+"to the customer when a ticket is created or changes stage, binds a bulk\n"
+"**Send SMS** action onto ticket list and kanban views, and grants Helpdesk\n"
+"Administrators scoped management rights over Helpdesk ticket SMS templates.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+msgstr ""
+"# Yardım Masası - SMS\n"
+"\n"
+"`helpdesk` ile `sms` modüllerini eşleştiren otomatik kurulan köprü. Yardım Masası\n"
+"aşamalarına bir **SMS Şablonu** seçici ekler, bir talep oluşturulduğunda veya\n"
+"aşama değiştirdiğinde yapılandırılmış aşama şablonunu müşteriye otomatik olarak\n"
+"gönderir, talep liste ve kanban görünümlerine toplu **SMS Gönder** işlemini bağlar\n"
+"ve Yardım Masası Yöneticilerine Yardım Masası talep SMS şablonları üzerinde\n"
+"kapsamlı yönetim hakları verir.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: helpdesk_sms
+#: model:ir.model,website_form_label:helpdesk_sms.model_helpdesk_ticket
+msgid "Create a Ticket"
+msgstr "Talep Oluştur"
+
+#. module: helpdesk_sms
+#: model:ir.model.fields,field_description:helpdesk_sms.field_helpdesk_stage__display_name
+#: model:ir.model.fields,field_description:helpdesk_sms.field_helpdesk_ticket__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: helpdesk_sms
+#: model:ir.module.module,shortdesc:base.module_helpdesk_sms
+msgid "Helpdesk - SMS"
+msgstr "Yardım Masası - SMS"
+
+#. module: helpdesk_sms
+#: model:ir.model,name:helpdesk_sms.model_helpdesk_stage
+msgid "Helpdesk Stage"
+msgstr "Yardım Masası Aşaması"
+
+#. module: helpdesk_sms
+#: model:ir.model,name:helpdesk_sms.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "Yardım Masası Talebi"
+
+#. module: helpdesk_sms
+#: model:ir.model.fields,field_description:helpdesk_sms.field_helpdesk_stage__id
+#: model:ir.model.fields,field_description:helpdesk_sms.field_helpdesk_ticket__id
+msgid "ID"
+msgstr "ID"
+
+#. module: helpdesk_sms
+#: model:ir.model.fields,field_description:helpdesk_sms.field_helpdesk_stage__sms_template_id
+msgid "SMS Template"
+msgstr "SMS Şablonu"
+
+#. module: helpdesk_sms
+#: model:ir.model.fields,help:helpdesk_sms.field_helpdesk_stage__sms_template_id
+msgid "SMS automatically sent to the customer when a ticket enters this stage."
+msgstr "Bir talep bu aşamaya girdiğinde müşteriye otomatik olarak gönderilen SMS."
+
+#. module: helpdesk_sms
+#: model:ir.actions.act_window,name:helpdesk_sms.action_helpdesk_ticket_mass_mail_sms
+msgid "Send SMS"
+msgstr "SMS Gönder"
+
+#. module: helpdesk_sms
+#: model:ir.module.module,summary:base.module_helpdesk_sms
+msgid "Send stage-triggered and bulk SMS from Helpdesk tickets"
+msgstr "Yardım Masası taleplerinden aşama tetiklemeli ve toplu SMS gönderin"
