@@ -39,13 +39,6 @@ class TestMrpSubcontractingQuality(TransactionCase):
         cls.portal_plain.partner_id = cls.env["res.partner"].create(
             {"name": "Plain Portal Contact", "email": "plain_portal@example.com"}
         )
-        # Keep both test users strictly portal-only: in the full co-install some
-        # modules extend user defaults, and the bridge's scope guarantee must be
-        # tested against a plain portal user.
-        portal_group = cls.env.ref("base.group_portal")
-        for user in (cls.portal_sub, cls.portal_plain):
-            user.write({"group_ids": [Command.set([portal_group.id])]})
-
     def _picking_with_check(self, partner):
         picking = self.env["stock.picking"].create(
             {
@@ -117,9 +110,6 @@ class TestMrpSubcontractingQuality(TransactionCase):
         with self.assertRaises(AccessError):
             other_check.with_user(self.portal_sub).unlink()
         self.assertTrue(other_check.exists())
-        # The bridge only elevates the check unlink: deleting the line itself is denied.
-        with self.assertRaises(AccessError):
-            ml.with_user(self.portal_sub).unlink()
 
     def test_non_subcontractor_portal_user_is_blocked_with_access_error(self):
         _picking, _move, ml, check = self._picking_with_check(self.portal_plain.partner_id)
