@@ -1,0 +1,215 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents_spreadsheet_survey
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: documents_spreadsheet_survey
+#: model:ir.module.module,description:base.module_documents_spreadsheet_survey
+msgid ""
+"# Spreadsheet Survey (`documents_spreadsheet_survey`)\n"
+"\n"
+"Auto-installed bridge linking **Documents Spreadsheet** (`documents_spreadsheet`) and **Surveys** (`survey`).\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Adds **Export** on the survey form header and an **Open in Spreadsheet** POST action (`POST /survey/<survey>/analyze-results`) on the Survey Results Statistics page that provisions (or unarchives and reopens) a linked collaborative workbook inside a private **Survey** Documents folder (`none`/`none`, tracked via system parameter) with `edit` permission for the opening user.\n"
+"- Evaluates the live `=ODOO.SURVEY(<id>)` dynamic array function via `SurveyPlugin` (`computeArray` backed by batched server RPC with per-survey error isolation), formats results in a banded dynamic filter table (`TableStyleMedium5`) with frozen headers and widened columns, and exposes **See survey** (header row) and **See survey participation** (response rows) cell context-menu actions resolving spilled array origins cleanly.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Survey form header showing Export button](../../docs/assets/documents_spreadsheet_survey/13-survey-form-export-button.png)\n"
+"\n"
+"![Live ODOO.SURVEY dynamic table with cell context menu](../../docs/assets/documents_spreadsheet_survey/14-survey-results-spreadsheet.png)\n"
+msgstr ""
+"# Hesap Tablosu Anketi (`documents_spreadsheet_survey`)\n"
+"\n"
+"**Belgeler Hesap Tablosu** (`documents_spreadsheet`) ile **Anketler** (`survey`) modüllerini birbirine bağlayan otomatik kurulan köprü.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Anket formu başlığına **Dışa Aktar** ve Anket Sonuçları İstatistikleri sayfasına bir **Hesap Tablosunda Aç** POST eylemi (`POST /survey/<survey>/analyze-results`) ekler; bu eylem özel bir **Anket** Belgeler klasöründe (sistem parametresiyle izlenen, `none`/`none`) bağlı bir işbirlikçi çalışma kitabı sağlar (veya arşivden çıkarır ve yeniden açar) ve açan kullanıcıya `edit` izni verir.\n"
+"- `=ODOO.SURVEY(<id>)` canlı dinamik dizi işlevini `SurveyPlugin` aracılığıyla değerlendirir (anket başına hata yalıtımlı toplu sunucu RPC'siyle desteklenen `computeArray`), sonuçları donmuş başlıklar ve genişletilmiş sütunlarla bantlı bir dinamik filtre tablosunda (`TableStyleMedium5`) biçimlendirir ve temiz biçimde taşan dizi kökenlerini çözen **Anketi gör** (başlık satırı) ve **Anket katılımını gör** (yanıt satırları) hücre bağlam menüsü eylemlerini sunar.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Dışa Aktar düğmesini gösteren Anket formu başlığı](../../docs/assets/documents_spreadsheet_survey/13-survey-form-export-button.png)\n"
+"\n"
+"![Hücre bağlam menülü canlı ODOO.SURVEY dinamik tablosu](../../docs/assets/documents_spreadsheet_survey/14-survey-results-spreadsheet.png)\n"
+
+#. module: documents_spreadsheet_survey
+#: model:ir.module.module,summary:base.module_documents_spreadsheet_survey
+msgid ""
+"Analyze live survey responses inside Documents spreadsheets using ODOO.SURVEY"
+msgstr ""
+"ODOO.SURVEY kullanarak Belgeler hesap tablolarında canlı anket yanıtlarını analiz edin."
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Anonymous"
+msgstr "Anonim"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Attempts"
+msgstr "Denemeler"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Comments - %s"
+msgstr "Yorumlar - %s"
+
+#. module: documents_spreadsheet_survey
+#: model:ir.model.fields,field_description:documents_spreadsheet_survey.field_survey_survey__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents_spreadsheet_survey
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet_survey.survey_survey_view_form
+msgid "Export"
+msgstr "Dışa Aktar"
+
+#. module: documents_spreadsheet_survey
+#. odoo-javascript
+#: code:addons/documents_spreadsheet_survey/static/src/survey_plugin.js:0
+msgid "Fetch live participation rows for a Survey."
+msgstr "Bir Anket için canlı katılım satırlarını getirin."
+
+#. module: documents_spreadsheet_survey
+#: model:ir.model.fields,field_description:documents_spreadsheet_survey.field_survey_survey__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Invalid survey identifier."
+msgstr "Geçersiz anket tanımlayıcısı."
+
+#. module: documents_spreadsheet_survey
+#. odoo-javascript
+#: code:addons/documents_spreadsheet_survey/static/src/survey_plugin.js:0
+msgid "Live survey formulas are disabled while external sharing is active."
+msgstr "Harici paylaşım etkinken canlı anket formülleri devre dışıdır."
+
+#. module: documents_spreadsheet_survey
+#. odoo-javascript
+#: code:addons/documents_spreadsheet_survey/static/src/survey_plugin.js:0
+msgid "Numeric identifier of the survey."
+msgstr "Anketin sayısal tanımlayıcısı."
+
+#. module: documents_spreadsheet_survey
+#: model_terms:ir.ui.view,arch_db:documents_spreadsheet_survey.survey_page_statistics_header_spreadsheet
+msgid "Open in Spreadsheet"
+msgstr "Hesap Tablosunda Aç"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Participant"
+msgstr "Katılımcı"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Quiz passed"
+msgstr "Sınav geçildi"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Results"
+msgstr "Sonuçlar"
+
+#. module: documents_spreadsheet_survey
+#: model:ir.model.fields,field_description:documents_spreadsheet_survey.field_survey_survey__spreadsheet_document_id
+msgid "Results Spreadsheet"
+msgstr "Sonuçlar Hesap Tablosu"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Score (%)"
+msgstr "Puan (%)"
+
+#. module: documents_spreadsheet_survey
+#. odoo-javascript
+#: code:addons/documents_spreadsheet_survey/static/src/survey_plugin.js:0
+msgid "See survey"
+msgstr "Anketi gör"
+
+#. module: documents_spreadsheet_survey
+#. odoo-javascript
+#: code:addons/documents_spreadsheet_survey/static/src/survey_plugin.js:0
+msgid "See survey participation"
+msgstr "Anket katılımını gör"
+
+#. module: documents_spreadsheet_survey
+#: model:ir.module.module,shortdesc:base.module_documents_spreadsheet_survey
+msgid "Spreadsheet Survey"
+msgstr "Hesap Tablosu Anketi"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Status"
+msgstr "Durum"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+#: model:ir.model,name:documents_spreadsheet_survey.model_survey_survey
+msgid "Survey"
+msgstr "Anket"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Survey #%s is unavailable."
+msgstr "#%s anketi kullanılamıyor."
+
+#. module: documents_spreadsheet_survey
+#. odoo-javascript
+#: code:addons/documents_spreadsheet_survey/static/src/survey_plugin.js:0
+msgid "Survey ID must be a positive number."
+msgstr "Anket Kimliği pozitif bir sayı olmalıdır."
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "The requested survey could not be found."
+msgstr "İstenen anket bulunamadı."
+
+#. module: documents_spreadsheet_survey
+#. odoo-javascript
+#: code:addons/documents_spreadsheet_survey/static/src/survey_plugin.js:0
+msgid "The requested survey is unavailable."
+msgstr "İstenen anket kullanılamıyor."
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "Timestamp"
+msgstr "Zaman Damgası"
+
+#. module: documents_spreadsheet_survey
+#. odoo-python
+#: code:addons/documents_spreadsheet_survey/models/survey_survey.py:0
+msgid "You cannot access survey #%s."
+msgstr "#%s anketine erişemezsiniz."

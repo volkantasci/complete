@@ -1,0 +1,198 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* documents_product
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: documents_product
+#: model:ir.module.module,description:base.module_documents_product
+msgid ""
+"# Documents - Product (`documents_product`)\n"
+"\n"
+"Auto-installed bridge linking **Documents** (`documents`) and **Products** (`product`).\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Deduplicates and aliases `documents_product.document_product_folder` onto the single shared **Products** root folder, seeds structured product category tags, and exposes a company-scoped centralization toggle (disabled by default) in **Settings -> Documents**.\n"
+"- Centralizes `product.template` and `product.product` attachments, adds **Product** and **Product Variant** searchable fields to the Documents search autocomplete dropdown, propagates replaced attachment revisions onto `product.document` records, and builds product templates (using the first image as `image_1920`) via `create_product_template()`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Products folder displaying centralized datasheet and Product search autocomplete rows](../../docs/assets/documents_product/20-documents-product-folder-search.png)\n"
+msgstr ""
+"# Belgeler - Ürün (`documents_product`)\n"
+"\n"
+"**Belgeler** (`documents`) ile **Ürünler** (`product`) modüllerini birbirine bağlayan otomatik kurulan köprü.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- `documents_product.document_product_folder` kaydını tek paylaşılan **Ürünler** kök klasörüne tekilleştirir ve takma ad verir, yapılandırılmış ürün kategori etiketlerini tohumlar ve **Ayarlar -> Belgeler** içinde firmaya özgü bir merkezileştirme anahtarı (varsayılan olarak devre dışı) sunar.\n"
+"- `product.template` ve `product.product` eklerini merkezileştirir, Belgeler arama otomatik tamamlama açılır listesine aranabilir **Ürün** ve **Ürün Varyantı** alanları ekler, değiştirilen ek revizyonlarını `product.document` kayıtlarına yayar ve `create_product_template()` ile ürün şablonları oluşturur (ilk görseli `image_1920` olarak kullanır).\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Merkezileştirilmiş veri sayfası ve Ürün arama otomatik tamamlama satırlarını gösteren Ürünler klasörü](../../docs/assets/documents_product/20-documents-product-folder-search.png)\n"
+
+#. module: documents_product
+#: model:ir.model.fields,field_description:documents_product.field_res_company__documents_product_settings
+msgid "Centralize Product Files"
+msgstr "Ürün Dosyalarını Merkezileştir"
+
+#. module: documents_product
+#: model:ir.module.module,summary:base.module_documents_product
+msgid ""
+"Centralize product template and variant files with product search filters."
+msgstr ""
+"Ürün şablonu ve varyant dosyalarını ürün arama filtreleriyle merkezileştir."
+
+#. module: documents_product
+#: model_terms:ir.ui.view,arch_db:documents_product.res_config_settings_view_form_documents_product
+msgid ""
+"Collect datasheets and media uploaded on product templates and variants in Documents."
+msgstr ""
+"Ürün şablonları ve varyantlarında yüklenen veri sayfalarını ve medyayı Belgeler'de toplayın."
+
+#. module: documents_product
+#: model:ir.model,name:documents_product.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: documents_product
+#: model:ir.model,name:documents_product.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: documents_product
+#: model:ir.model.fields,field_description:documents_product.field_documents_document__display_name
+#: model:ir.model.fields,field_description:documents_product.field_product_product__display_name
+#: model:ir.model.fields,field_description:documents_product.field_product_template__display_name
+#: model:ir.model.fields,field_description:documents_product.field_res_company__display_name
+#: model:ir.model.fields,field_description:documents_product.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: documents_product
+#: model:ir.model,name:documents_product.model_documents_document
+msgid "Document"
+msgstr "Belge"
+
+#. module: documents_product
+#: model:ir.module.module,shortdesc:base.module_documents_product
+msgid "Documents - Product"
+msgstr "Belgeler - Ürün"
+
+#. module: documents_product
+#: model:ir.model.fields,field_description:documents_product.field_product_product__document_count
+#: model:ir.model.fields,field_description:documents_product.field_product_template__document_count
+msgid "Documents Count"
+msgstr "Belge Sayısı"
+
+#. module: documents_product
+#: model_terms:ir.ui.view,arch_db:documents_product.res_config_settings_view_form_documents_product
+msgid "Folder"
+msgstr "Klasör"
+
+#. module: documents_product
+#: model:ir.model.fields,field_description:documents_product.field_documents_document__id
+#: model:ir.model.fields,field_description:documents_product.field_product_product__id
+#: model:ir.model.fields,field_description:documents_product.field_product_template__id
+#: model:ir.model.fields,field_description:documents_product.field_res_company__id
+#: model:ir.model.fields,field_description:documents_product.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: documents_product
+#. odoo-python
+#: code:addons/documents_product/models/documents_document.py:0
+msgid "New Product"
+msgstr "Yeni Ürün"
+
+#. module: documents_product
+#: model:ir.model,name:documents_product.model_product_template
+#: model:ir.model.fields,field_description:documents_product.field_documents_document__product_template_id
+#: model:ir.model.fields,field_description:documents_product.field_res_config_settings__documents_product_settings
+#: model_terms:ir.ui.view,arch_db:documents_product.documents_document_view_search_product
+#: model_terms:ir.ui.view,arch_db:documents_product.res_config_settings_view_form_documents_product
+msgid "Product"
+msgstr "Ürün"
+
+#. module: documents_product
+#: model:documents.tag,name:documents_product.documents_product_sheet_tag
+msgid "Product > DataSheets"
+msgstr "Ürün > Veri Sayfaları"
+
+#. module: documents_product
+#: model:documents.tag,name:documents_product.documents_product_msds_tag
+msgid "Product > MSDS"
+msgstr "Ürün > GBFT"
+
+#. module: documents_product
+#: model:documents.tag,name:documents_product.documents_product_new_tag
+msgid "Product > New"
+msgstr "Ürün > Yeni"
+
+#. module: documents_product
+#: model:documents.tag,name:documents_product.documents_product_plans_tag
+msgid "Product > Plans"
+msgstr "Ürün > Planlar"
+
+#. module: documents_product
+#: model:documents.tag,name:documents_product.documents_product_specs_tag
+msgid "Product > Specs"
+msgstr "Ürün > Özellikler"
+
+#. module: documents_product
+#: model:ir.model.fields,field_description:documents_product.field_res_config_settings__product_folder_id
+msgid "Product Documents Folder"
+msgstr "Ürün Belgeleri Klasörü"
+
+#. module: documents_product
+#: model:ir.model.fields,field_description:documents_product.field_res_config_settings__product_tag_ids
+msgid "Product Documents Tags"
+msgstr "Ürün Belgeleri Etiketleri"
+
+#. module: documents_product
+#: model:ir.model.fields,field_description:documents_product.field_res_company__product_tag_ids
+msgid "Product Tags"
+msgstr "Ürün Etiketleri"
+
+#. module: documents_product
+#: model:ir.model,name:documents_product.model_product_product
+#: model:ir.model.fields,field_description:documents_product.field_documents_document__product_id
+#: model_terms:ir.ui.view,arch_db:documents_product.documents_document_view_search_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: documents_product
+#: model:documents.document,name:documents_product.document_product_folder
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: documents_product
+#: model:ir.model.fields,field_description:documents_product.field_res_company__product_folder_id
+msgid "Products Workspace"
+msgstr "Ürünler Çalışma Alanı"
+
+#. module: documents_product
+#. odoo-python
+#: code:addons/documents_product/models/documents_document.py:0
+msgid "Products can only be created from standard binary file documents."
+msgstr "Ürünler yalnızca standart ikili dosya belgelerinden oluşturulabilir."
+
+#. module: documents_product
+#: model_terms:ir.ui.view,arch_db:documents_product.res_config_settings_view_form_documents_product
+msgid "Tags"
+msgstr "Etiketler"
