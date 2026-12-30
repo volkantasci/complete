@@ -124,7 +124,7 @@ msgstr "Bilgi Birikimi Makalesi"
 #. module: website_knowledge
 #: model:ir.module.module,shortdesc:base.module_website_knowledge
 msgid "Knowledge Website"
-msgstr "Knowledge Website"
+msgstr "Bilgi Birikimi Web Sitesi"
 
 #. module: website_knowledge
 #. odoo-python
