@@ -58,11 +58,11 @@ msgstr ""
 "\n"
 "## Özellikler\n"
 "\n"
-"- **Yardım Masası Genel Bakış Panosu:** Satır içi tıkla-düzenle günlük hedefler ve boş veritabanı örnek modu içeren iki panelli Kişisel KPI Şeridi (`Biletlerim` ve `Performansım`), ekip başına özet kartları ve renk seçiciyle eşleştirilmiştir. Günlük hedefler, saklanan değerden sondaki sıfırlar olmadan doğrudan görüntülenir (`4.5 / 5`, `85%`) ve demo modu dışında `data-hotkey` kısayollarını (`v` kapatılan biletler, `x` SLA başarı oranı ve `w` ortalama değerlendirme) gösterir; demo hücreleri hiçbir kısayol göstermez.\n"
-"- **Çoklu Görünüm Bilet Yönetimi:** Kanban (aşama ilerleme çubukları, atıl kalma göstergeleri, satır içi hızlı oluşturma ve güvenli aşama silme ile), Liste (karışık ekip çoklu düzenleme aşama koruması ile), Aktivite, Pivot, Grafik, Kohort ve Form görünümleri; Sohbet, `::` Hazır Yanıtlar, dinamik ekibe özel Özellikler ve çalışma saatlerine dayalı aşama süresi durum çubuğu ile birlikte.\n"
-"- **Çalışma Saatleri SLA Motoru:** Esnek bilet alanı ölçüt oluşturucu, hedef aşama ilerlemesi, hariç tutulan aşama duraklatma/dondurma hesaplaması, canlı ilke eşitleme ve kapanış SLA özet notları. Bir ekibi bir aşamadan kaldırmak, o aşamayı kaldırılan ekibin SLA ilkesi hariç tutmalarından temizler (arşivlenmiş ilkeler dahil); SLA'ya ulaşma, biletin geçerli ekibine uyar, hedef aşamaya ulaşıldığında veya atlandığında ilkeleri ulaşıldı olarak işaretler ve ekip aktarımı boyunca önceki ekibin ulaşıldı durumlarını korur. SLA durum etiketi bileşeni, yapılandırılmış etiket rengini rozete aktarır ve durum simgelerini, ipucunu ve silme davranışını korur.\n"
-"- **Otomatik Atama:** Eşit sayılı rotasyon, dengeli açık bilet iş yükü ve 7 günlük üye çalışma takvimleri ile izinleri dikkate alan etiket tabanlı dağıtım.\n"
-"- **Müşteri Değerlendirmeleri, E-posta Ağ Geçidi ve Portal:** Gelen e-posta rumuzu oluşturma; temizlenmiş gelen gövdeyi (yönlendirilmiş başlıklar, alıntılı içerik ve imzalar dahil) bilet açıklaması olarak tutar, müşteri-temsilci alışverişi yanıt ölçütleri, aşama başına değerlendirme istekleri, günlük hareketsizlik otomatik kapatma + hatırlatma zamanlanmış görevi, Özet KPI'ları ve ipuçları, ayrıntıya inebilen Bilet/SLA SQL analiz raporları (grafik/pivot ayrıntısı yeni pencere bayrağını iletir, böylece ctrl/cmd-tık bilet listesini yeni pencerede açar) ve self servis bilet kapatma içeren Müşteri Portalı (`/my/tickets`, `/my/ticket/<id>`).\n"
+"- **Yardım Masası Genel Bakış Panosu:** Satır içi tıkla-düzenle günlük hedefler ve boş veritabanı örnek modu içeren iki panelli Kişisel KPI Şeridi (`Taleplerim` ve `Performansım`), ekip başına özet kartları ve renk seçiciyle eşleştirilmiştir. Günlük hedefler, saklanan değerden sondaki sıfırlar olmadan doğrudan görüntülenir (`4.5 / 5`, `85%`) ve demo modu dışında `data-hotkey` kısayollarını (`v` kapatılan talepler, `x` SLA başarı oranı ve `w` ortalama değerlendirme) gösterir; demo hücreleri hiçbir kısayol göstermez.\n"
+"- **Çoklu Görünüm Talep Yönetimi:** Kanban (aşama ilerleme çubukları, atıl kalma göstergeleri, satır içi hızlı oluşturma ve güvenli aşama silme ile), Liste (karışık ekip çoklu düzenleme aşama koruması ile), Aktivite, Pivot, Grafik, Kohort ve Form görünümleri; Sohbet, `::` Hazır Yanıtlar, dinamik ekibe özel Özellikler ve çalışma saatlerine dayalı aşama süresi durum çubuğu ile birlikte.\n"
+"- **Çalışma Saatleri SLA Motoru:** Esnek talep alanı ölçüt oluşturucu, hedef aşama ilerlemesi, hariç tutulan aşama duraklatma/dondurma hesaplaması, canlı ilke eşitleme ve kapanış SLA özet notları. Bir ekibi bir aşamadan kaldırmak, o aşamayı kaldırılan ekibin SLA ilkesi hariç tutmalarından temizler (arşivlenmiş ilkeler dahil); SLA'ya ulaşma, talebin geçerli ekibine uyar, hedef aşamaya ulaşıldığında veya atlandığında ilkeleri ulaşıldı olarak işaretler ve ekip aktarımı boyunca önceki ekibin ulaşıldı durumlarını korur. SLA durum etiketi bileşeni, yapılandırılmış etiket rengini rozete aktarır ve durum simgelerini, ipucunu ve silme davranışını korur.\n"
+"- **Otomatik Atama:** Eşit sayılı rotasyon, dengeli açık talep iş yükü ve 7 günlük üye çalışma takvimleri ile izinleri dikkate alan etiket tabanlı dağıtım.\n"
+"- **Müşteri Değerlendirmeleri, E-posta Ağ Geçidi ve Portal:** Gelen e-posta rumuzu oluşturma; temizlenmiş gelen gövdeyi (yönlendirilmiş başlıklar, alıntılı içerik ve imzalar dahil) talep açıklaması olarak tutar, müşteri-temsilci alışverişi yanıt ölçütleri, aşama başına değerlendirme istekleri, günlük hareketsizlik otomatik kapatma + hatırlatma zamanlanmış görevi, Özet KPI'ları ve ipuçları, ayrıntıya inebilen Talep/SLA SQL analiz raporları (grafik/pivot ayrıntısı yeni pencere bayrağını iletir, böylece ctrl/cmd-tık talep listesini yeni pencerede açar) ve self servis talep kapatma içeren Müşteri Portalı (`/my/tickets`, `/my/ticket/<id>`).\n"
 "\n"
 "## Ekran Görüntüleri\n"
 "\n"
@@ -74,15 +74,15 @@ msgstr ""
 "\n"
 "![Ekip Genel Bakışı](../../docs/assets/helpdesk/01-team-overview.png)\n"
 "\n"
-"![Biletler Kanban](../../docs/assets/helpdesk/02-tickets-kanban.png)\n"
+"![Talepler Kanban](../../docs/assets/helpdesk/02-tickets-kanban.png)\n"
 "\n"
-"![Bilet Formu (Koyu)](../../docs/assets/helpdesk/03-ticket-form-dark.png)\n"
+"![Talep Formu (Koyu)](../../docs/assets/helpdesk/03-ticket-form-dark.png)\n"
 "\n"
-"![Bilet Formu](../../docs/assets/helpdesk/03-ticket-form.png)\n"
+"![Talep Formu](../../docs/assets/helpdesk/03-ticket-form.png)\n"
 "\n"
 "![Hazır Yanıtlar](../../docs/assets/helpdesk/04-canned-responses.png)\n"
 "\n"
-"![Portal Bileti](../../docs/assets/helpdesk/05-portal-ticket.png)\n"
+"![Portal Talebi](../../docs/assets/helpdesk/05-portal-ticket.png)\n"
 ""
 
 #. module: helpdesk
@@ -99,7 +99,7 @@ msgid ""
 "        "
 msgstr ""
 "<div>\n"
-"                <p>Yeni bir destek bileti <strong><t t-out=\"object.display_name\"></t></strong> oluşturuldu.</p>\n"
+"                <p>Yeni bir destek talebi <strong><t t-out=\"object.display_name\"></t></strong> oluşturuldu.</p>\n"
 "            </div>\n"
 "        "
 
@@ -135,7 +135,7 @@ msgstr ""
 "                <p>Ek ayrıntı paylaşmak veya güncellemeleri çevrimiçi izlemek için doğrudan bu e-postayı yanıtlayın:</p>\n"
 "                <p t-if=\"object.team_id.privacy_visibility == 'portal'\">\n"
 "                    <a t-att-href=\"object.get_portal_url()\" style=\"display:inline-block;padding:8px 16px;background-color:#714B67;color:#FFFFFF;text-decoration:none;border-radius:4px;\">\n"
-"                        Bileti Görüntüle\n"
+"                        Talebi Görüntüle\n"
 "                    </a>\n"
 "                </p>\n"
 "                <p>Saygılarımızla,<br><t t-out=\"object.team_id.name\"></t></p>\n"
@@ -159,10 +159,10 @@ msgstr ""
 "<div>\n"
 "                <p>Merhaba <t t-out=\"object.partner_id.name or object.partner_name or 'there'\"></t>,</p>\n"
 "                <p>\n"
-"                    Destek biletiniz <strong><t t-out=\"object.name\"></t> (#<t t-out=\"object.ticket_ref\"></t>)</strong>\n"
+"                    Destek talebiniz <strong><t t-out=\"object.name\"></t> (#<t t-out=\"object.ticket_ref\"></t>)</strong>\n"
 "                    şu duruma işaretlendi: <strong><t t-out=\"object.stage_id.name\"></t></strong>.\n"
 "                </p>\n"
-"                <p>Hâlâ yardıma ihtiyacınız varsa lütfen bu iletiyi yanıtlayın, ekibimiz bileti yeniden açacaktır.</p>\n"
+"                <p>Hâlâ yardıma ihtiyacınız varsa lütfen bu iletiyi yanıtlayın, ekibimiz talebi yeniden açacaktır.</p>\n"
 "                <p>Saygılarımızla,<br><t t-out=\"object.team_id.name\"></t></p>\n"
 "            </div>\n"
 "        "
@@ -185,7 +185,7 @@ msgstr ""
 "<div>\n"
 "                <p>Merhaba <t t-out=\"object.partner_id.name or object.partner_name or 'there'\"></t>,</p>\n"
 "                <p>\n"
-"                    Biletiniz <strong><t t-out=\"object.name\"></t> (#<t t-out=\"object.ticket_ref\"></t>)</strong>\n"
+"                    Talebiniz <strong><t t-out=\"object.name\"></t> (#<t t-out=\"object.ticket_ref\"></t>)</strong>\n"
 "                    son zamanlarda hiç etkinlik görmedi ve otomatik olarak kapanacak:\n"
 "                    <strong><t t-out=\"object.team_id.auto_close_reminder_delay\"></t></strong> gün.\n"
 "                </p>\n"
@@ -203,7 +203,7 @@ msgid ""
 "        "
 msgstr ""
 "<div>\n"
-"                <p>Bu kayıt şu bilete dönüştürüldü: <strong><t t-out=\"object.display_name\"></t></strong>.</p>\n"
+"                <p>Bu kayıt şu talebe dönüştürüldü: <strong><t t-out=\"object.display_name\"></t></strong>.</p>\n"
 "            </div>\n"
 "        "
 
@@ -216,7 +216,7 @@ msgid ""
 "        "
 msgstr ""
 "<div>\n"
-"                <p>Şu bilete takipçi olarak eklendiniz: <strong><t t-out=\"object.display_name\"></t></strong>.</p>\n"
+"                <p>Şu talebe takipçi olarak eklendiniz: <strong><t t-out=\"object.display_name\"></t></strong>.</p>\n"
 "            </div>\n"
 "        "
 
@@ -379,7 +379,7 @@ msgstr "<span>SLA Başarı Oranı</span>"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_kanban
 msgid "<span>Tickets Closed</span>"
-msgstr "<span>Kapatılan Biletler</span>"
+msgstr "<span>Kapatılan Talepler</span>"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_kanban
@@ -409,12 +409,12 @@ msgstr "<span>gün</span>"
 #. module: helpdesk
 #: model_terms:digest.tip,tip_description:helpdesk.digest_tip_helpdesk_1
 msgid "<strong>Auto-assign incoming requests:</strong> Enable Automatic Assignment on a Helpdesk Team to route new tickets by rotation, open load, or tag mappings."
-msgstr "<strong>Gelen istekleri otomatik atayın:</strong> Yeni biletleri rotasyon, açık iş yükü veya etiket eşlemelerine göre yönlendirmek için bir Yardım Masası Ekibinde Otomatik Atamayı etkinleştirin."
+msgstr "<strong>Gelen istekleri otomatik atayın:</strong> Yeni talepleri rotasyon, açık iş yükü veya etiket eşlemelerine göre yönlendirmek için bir Yardım Masası Ekibinde Otomatik Atamayı etkinleştirin."
 
 #. module: helpdesk
 #: model_terms:digest.tip,tip_description:helpdesk.digest_tip_helpdesk_4
 msgid "<strong>Customize your KPI targets:</strong> Click any Daily Target cell on Helpdesk Overview to adjust your personal goals for closed tickets, SLA success, and ratings."
-msgstr "<strong>KPI hedeflerinizi özelleştirin:</strong> Kapatılan biletler, SLA başarısı ve değerlendirmeler için kişisel hedeflerinizi ayarlamak üzere Yardım Masası Genel Bakışı'ndaki herhangi bir Günlük Hedef hücresine tıklayın."
+msgstr "<strong>KPI hedeflerinizi özelleştirin:</strong> Kapatılan talepler, SLA başarısı ve değerlendirmeler için kişisel hedeflerinizi ayarlamak üzere Yardım Masası Genel Bakışı'ndaki herhangi bir Günlük Hedef hücresine tıklayın."
 
 #. module: helpdesk
 #: model_terms:digest.tip,tip_description:helpdesk.digest_tip_helpdesk_2
@@ -424,12 +424,12 @@ msgstr "<strong>SLA hedeflerini adil tutun:</strong> Son tarihlerin otomatik ola
 #. module: helpdesk
 #: model_terms:digest.tip,tip_description:helpdesk.digest_tip_helpdesk_3
 msgid "<strong>Measure satisfaction effortlessly:</strong> Turn on Ask for Ratings on your Solved stage to send one-click rating links when tickets close."
-msgstr "<strong>Memnuniyeti kolayca ölçün:</strong> Biletler kapandığında tek tıkla değerlendirme bağlantıları göndermek için Çözüldü aşamanızda Değerlendirme İste seçeneğini açın."
+msgstr "<strong>Memnuniyeti kolayca ölçün:</strong> Talepler kapandığında tek tıkla değerlendirme bağlantıları göndermek için Çözüldü aşamanızda Değerlendirme İste seçeneğini açın."
 
 #. module: helpdesk
 #: model_terms:digest.tip,tip_description:helpdesk.digest_tip_helpdesk_0
 msgid "<strong>Reply faster with shortcuts:</strong> Type <code>::</code> inside any ticket chatter composer to insert pre-written canned responses."
-msgstr "<strong>Kısayollarla daha hızlı yanıtlayın:</strong> Önceden yazılmış hazır yanıtları eklemek için herhangi bir bilet sohbeti yazma alanında <code>::</code> yazın."
+msgstr "<strong>Kısayollarla daha hızlı yanıtlayın:</strong> Önceden yazılmış hazır yanıtları eklemek için herhangi bir talep sohbeti yazma alanında <code>::</code> yazın."
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.tickets_followup
@@ -608,13 +608,13 @@ msgstr "Tümü"
 #: model:ir.actions.act_window,name:helpdesk.helpdesk_ticket_action_main_tree
 #: model:ir.ui.menu,name:helpdesk.helpdesk_ticket_menu_all
 msgid "All Tickets"
-msgstr "Tüm Biletler"
+msgstr "Tüm Talepler"
 
 #. module: helpdesk
 #. odoo-python
 #: code:addons/helpdesk/models/helpdesk_team.py:0
 msgid "All internal company staff can view this team and collaborate on tickets."
-msgstr "Tüm dahili şirket personeli bu ekibi görüntüleyebilir ve biletler üzerinde işbirliği yapabilir."
+msgstr "Tüm dahili şirket personeli bu ekibi görüntüleyebilir ve talepler üzerinde işbirliği yapabilir."
 
 #. module: helpdesk
 #: model:ir.model.fields.selection,name:helpdesk.selection__helpdesk_team__privacy_visibility__internal
@@ -624,7 +624,7 @@ msgstr "Tüm dahili kullanıcılar (firma)"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Allow customers to close their own tickets from the portal"
-msgstr "Müşterilerin kendi biletlerini portaldan kapatmasına izin ver"
+msgstr "Müşterilerin kendi taleplerini portaldan kapatmasına izin ver"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__answered_customer_message_count
@@ -654,7 +654,7 @@ msgstr "Arşivlendi"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.view_helpdesk_stage_delete_confirmation_wizard
 msgid "Archiving will archive the stage(s) and their tickets across all linked teams."
-msgstr "Arşivleme, aşamayı/aşamaları ve biletlerini bağlı tüm ekipler genelinde arşivler."
+msgstr "Arşivleme, aşamayı/aşamaları ve taleplerini bağlı tüm ekipler genelinde arşivler."
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.view_helpdesk_stage_delete_wizard
@@ -669,7 +669,7 @@ msgstr "İsteğinizin çözüldüğünden ve kapatılmaya hazır olduğundan emi
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Ask customers to rate the support they received when tickets reach a stage"
-msgstr "Biletler bir aşamaya ulaştığında müşterilerden aldıkları desteği değerlendirmelerini iste"
+msgstr "Talepler bir aşamaya ulaştığında müşterilerden aldıkları desteği değerlendirmelerini iste"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_stage__rating_active
@@ -679,7 +679,7 @@ msgstr "Değerlendirme İste"
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_tag_assignment_action
 msgid "Assign team members to ticket tags"
-msgstr "Ekip üyelerini bilet etiketlerine atayın"
+msgstr "Ekip üyelerini talep etiketlerine atayın"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__domain_user_ids
@@ -764,17 +764,17 @@ msgstr "Otomatik kapatma kaynak aşamaları bu ekibin aşamalarına ait olmalıd
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Automatically assign new tickets to available team members"
-msgstr "Yeni biletleri uygun ekip üyelerine otomatik olarak atayın"
+msgstr "Yeni talepleri uygun ekip üyelerine otomatik olarak atayın"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Automatically close inactive tickets after a set number of days"
-msgstr "Etkin olmayan biletleri belirlenen gün sayısından sonra otomatik olarak kapat"
+msgstr "Etkin olmayan talepleri belirlenen gün sayısından sonra otomatik olarak kapat"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Automatically follow every new ticket opened for this team"
-msgstr "Bu ekip için açılan her yeni bileti otomatik olarak takip et"
+msgstr "Bu ekip için açılan her yeni talebi otomatik olarak takip et"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__avg_response_hours
@@ -853,12 +853,12 @@ msgstr "Hazır Yanıtlar"
 #. odoo-python
 #: code:addons/helpdesk/models/res_partner.py:0
 msgid "Cannot change the company of %(partner)s because helpdesk tickets exist under another company."
-msgstr "%(partner)s kişisinin firması değiştirilemez çünkü başka bir firmaya ait yardım masası biletleri var."
+msgstr "%(partner)s kişisinin firması değiştirilemez çünkü başka bir firmaya ait yardım masası talepleri var."
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_tag_action
 msgid "Categorize tickets and drive tag-based automatic assignment."
-msgstr "Biletleri kategorilere ayırın ve etiket tabanlı otomatik atamayı yönlendirin."
+msgstr "Talepleri kategorilere ayırın ve etiket tabanlı otomatik atamayı yönlendirin."
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
@@ -868,7 +868,7 @@ msgstr "Kanallar"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Chat with site visitors directly and turn conversations into tickets"
-msgstr "Site ziyaretçileriyle doğrudan sohbet edin ve konuşmaları bilete dönüştürün"
+msgstr "Site ziyaretçileriyle doğrudan sohbet edin ve konuşmaları talebe dönüştürün"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.tickets_followup
@@ -883,7 +883,7 @@ msgstr "Kapanış Tarihi"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.tickets_followup
 msgid "Close Ticket"
-msgstr "Bileti Kapat"
+msgstr "Talebi Kapat"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla_report_analysis__close_date
@@ -913,7 +913,7 @@ msgstr "Kapatıldığı Tarih"
 #: code:addons/helpdesk/static/src/components/helpdesk_dashboard/helpdesk_dashboard.xml:0
 #: model:ir.model.fields,field_description:helpdesk.field_digest_digest__kpi_helpdesk_tickets_closed_value
 msgid "Closed Tickets"
-msgstr "Kapatılan Biletler"
+msgstr "Kapatılan Talepler"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__closed_by_partner
@@ -924,7 +924,7 @@ msgstr "Müşteri Tarafından Kapatıldı"
 #. odoo-javascript
 #: code:addons/helpdesk/static/src/components/helpdesk_team_target/helpdesk_team_target.js:0
 msgid "Closed tickets target must be a whole number."
-msgstr "Kapatılan bilet hedefi tam sayı olmalıdır."
+msgstr "Kapatılan talep hedefi tam sayı olmalıdır."
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__allow_portal_ticket_closing
@@ -990,7 +990,7 @@ msgstr "Kontak"
 #. module: helpdesk
 #: model:mail.template,subject:helpdesk.ticket_conversion_link
 msgid "Converted to ticket {{ object.display_name }}"
-msgstr "{{ object.display_name }} biletine dönüştürüldü"
+msgstr "{{ object.display_name }} talebine dönüştürüldü"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__use_coupons
@@ -1012,37 +1012,37 @@ msgstr "Müşteri Oluştur"
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_team_dashboard_action_main
 msgid "Create a Helpdesk Team under Configuration to organize tickets, stages, and SLA targets."
-msgstr "Biletleri, aşamaları ve SLA hedeflerini düzenlemek için Yapılandırma altında bir Yardım Masası Ekibi oluşturun."
+msgstr "Talepleri, aşamaları ve SLA hedeflerini düzenlemek için Yapılandırma altında bir Yardım Masası Ekibi oluşturun."
 
 #. module: helpdesk
 #: model:ir.model,website_form_label:helpdesk.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Bilet Oluştur"
+msgstr "Talep Oluştur"
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_main_my
 msgid "Create a new support ticket or clear filters to browse open requests."
-msgstr "Yeni bir destek bileti oluşturun veya açık isteklere göz atmak için filtreleri temizleyin."
+msgstr "Yeni bir destek talebi oluşturun veya açık isteklere göz atmak için filtreleri temizleyin."
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_main_tree
 msgid "Create a ticket to track customer issues from intake to resolution."
-msgstr "Müşteri sorunlarını girişten çözüme kadar izlemek için bir bilet oluşturun."
+msgstr "Müşteri sorunlarını girişten çözüme kadar izlemek için bir talep oluşturun."
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_team
 msgid "Create a ticket using the New button or column quick-create."
-msgstr "Yeni düğmesini veya sütun hızlı oluşturmayı kullanarak bir bilet oluşturun."
+msgstr "Yeni düğmesini veya sütun hızlı oluşturmayı kullanarak bir talep oluşturun."
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_tag_action
 msgid "Create ticket tags"
-msgstr "Bilet etiketleri oluşturun"
+msgstr "Talep etiketleri oluşturun"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Create tickets automatically from incoming customer emails"
-msgstr "Gelen müşteri e-postalarından otomatik olarak bilet oluştur"
+msgstr "Gelen müşteri e-postalarından otomatik olarak talep oluştur"
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_team_action
@@ -1109,7 +1109,7 @@ msgstr "Müşteri"
 #. odoo-python
 #: code:addons/helpdesk/models/helpdesk_ticket.py:0
 msgid "Customer %(partner)s belongs to %(p_company)s and cannot be assigned to a ticket under %(t_company)s."
-msgstr "Müşteri %(partner)s, %(p_company)s firmasına ait ve %(t_company)s altındaki bir bilete atanamaz."
+msgstr "Müşteri %(partner)s, %(p_company)s firmasına ait ve %(t_company)s altındaki bir talebe atanamaz."
 
 #. module: helpdesk
 #. odoo-python
@@ -1133,7 +1133,7 @@ msgstr "Müşteri Adı"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__partner_open_ticket_count
 msgid "Customer Open Tickets"
-msgstr "Müşterinin Açık Biletleri"
+msgstr "Müşterinin Açık Talepleri"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket_report_analysis__partner_phone
@@ -1161,13 +1161,13 @@ msgstr "Müşteri Değerlendirmeleri"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__partner_ticket_count
 msgid "Customer Tickets"
-msgstr "Müşteri Biletleri"
+msgstr "Müşteri Talepleri"
 
 #. module: helpdesk
 #. odoo-python
 #: code:addons/helpdesk/models/helpdesk_ticket.py:0
 msgid "Customer preview requires a customer assigned to the ticket and a team with Public (Portal) visibility."
-msgstr "Müşteri önizlemesi, bilete atanmış bir müşteri ve Herkese Açık (Portal) görünürlüğüne sahip bir ekip gerektirir."
+msgstr "Müşteri önizlemesi, talebe atanmış bir müşteri ve Herkese Açık (Portal) görünürlüğüne sahip bir ekip gerektirir."
 
 #. module: helpdesk
 #: model:mail.message.subtype,description:helpdesk.mt_ticket_rated
@@ -1183,7 +1183,7 @@ msgstr "Müşteri değerlendirme hedefi 0,1 ile 5 arasında olmalıdır."
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.rating_rating_action_helpdesk
 msgid "Customer satisfaction ratings submitted on tickets will appear here."
-msgstr "Biletlerde gönderilen müşteri memnuniyeti değerlendirmeleri burada görünecek."
+msgstr "Taleplerde gönderilen müşteri memnuniyeti değerlendirmeleri burada görünecek."
 
 #. module: helpdesk
 #. odoo-javascript
@@ -1199,7 +1199,7 @@ msgstr "Günlük SLA başarı oranı hedefi kesinlikle pozitif olmalıdır."
 #. module: helpdesk
 #: model:ir.model.constraint,message:helpdesk.constraint_res_users_target_closed_not_zero
 msgid "Daily target closed tickets must be strictly positive."
-msgstr "Günlük kapatılan bilet hedefi kesinlikle pozitif olmalıdır."
+msgstr "Günlük kapatılan talep hedefi kesinlikle pozitif olmalıdır."
 
 #. module: helpdesk
 #: model:ir.model.constraint,message:helpdesk.constraint_res_users_target_rating_not_zero
@@ -1239,7 +1239,7 @@ msgstr "Çalışma saatlerine dayalı hizmet düzeyi son tarihleri tanımlayın"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Define who can access tickets handled by this team"
-msgstr "Bu ekibin yönettiği biletlere kimlerin erişebileceğini tanımlayın"
+msgstr "Bu ekibin yönettiği taleplere kimlerin erişebileceğini tanımlayın"
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_sla_action
@@ -1297,7 +1297,7 @@ msgstr "Özet"
 #. module: helpdesk
 #: model:ir.model.fields.selection,name:helpdesk.selection__helpdesk_team__assign_method__tags
 msgid "Dispatch tickets based on tags"
-msgstr "Biletleri etiketlere göre dağıtın"
+msgstr "Talepleri etiketlere göre dağıtın"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__display_extra_info
@@ -1345,12 +1345,12 @@ msgstr "Her etiketin ekip başına yalnızca bir atama kuralı olabilir."
 #. module: helpdesk
 #: model:ir.model.fields.selection,name:helpdesk.selection__helpdesk_team__assign_method__balanced
 msgid "Each user has an equal number of open tickets"
-msgstr "Her kullanıcının eşit sayıda açık bileti olur"
+msgstr "Her kullanıcının eşit sayıda açık talebi olur"
 
 #. module: helpdesk
 #: model:ir.model.fields.selection,name:helpdesk.selection__helpdesk_team__assign_method__randomly
 msgid "Each user is assigned an equal number of tickets"
-msgstr "Her kullanıcıya eşit sayıda bilet atanır"
+msgstr "Her kullanıcıya eşit sayıda talep atanır"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_kanban
@@ -1389,13 +1389,13 @@ msgstr "E-posta etki alanı, örn. 'odoo@example.com' içindeki 'example.com'"
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_stage__rating_template_id
 msgid "Email template used to invite customers to rate the ticket when entering this stage."
-msgstr "Müşterileri bileti bu aşamaya girdiğinde değerlendirmeye davet etmek için kullanılan e-posta şablonu."
+msgstr "Müşterileri talebi bu aşamaya girdiğinde değerlendirmeye davet etmek için kullanılan e-posta şablonu."
 
 #. module: helpdesk
 #. odoo-python
 #: code:addons/helpdesk/models/helpdesk_team.py:0
 msgid "Enabling public visibility subscribes each ticket's customer as a follower so they can access it in the portal."
-msgstr "Herkese açık görünürlüğü etkinleştirmek, her biletin müşterisini takipçi olarak ekler, böylece portaldan erişebilirler."
+msgstr "Herkese açık görünürlüğü etkinleştirmek, her talebin müşterisini takipçi olarak ekler, böylece portaldan erişebilirler."
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla_status__exceeded_hours
@@ -1426,18 +1426,18 @@ msgstr "Başarısız SLA İlkesi"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket_report_analysis__sla_fail
 msgid "Failed SLA Ticket"
-msgstr "Başarısız SLA Bileti"
+msgstr "Başarısız SLA Talebi"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__sla_failed
 msgid "Failed SLA Tickets"
-msgstr "Başarısız SLA Biletleri"
+msgstr "Başarısız SLA Talepleri"
 
 #. module: helpdesk
 #. odoo-javascript
 #: code:addons/helpdesk/static/src/components/helpdesk_dashboard/helpdesk_dashboard.xml:0
 msgid "Failed Tickets"
-msgstr "Başarısız Biletler"
+msgstr "Başarısız Talepler"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__use_fsm
@@ -1469,7 +1469,7 @@ msgstr "Kanban'da Katlanmış"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Follow All Team's Tickets"
-msgstr "Ekibin Tüm Biletlerini Takip Et"
+msgstr "Ekibin Tüm Taleplerini Takip Et"
 
 #. module: helpdesk
 #: model:portal.entry,description:helpdesk.portal_helpdesk_ticket_entry
@@ -1507,7 +1507,7 @@ msgstr "Hediye Kartları"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Give customers a discussion forum and share ticket answers directly as posts"
-msgstr "Müşterilere bir tartışma forumu sunun ve bilet yanıtlarını doğrudan gönderi olarak paylaşın"
+msgstr "Müşterilere bir tartışma forumu sunun ve talep yanıtlarını doğrudan gönderi olarak paylaşın"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_stage__legend_done
@@ -1629,7 +1629,7 @@ msgstr "Yardım Masası Ekipleri"
 #: model:ir.model,name:helpdesk.model_helpdesk_ticket
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_form
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Bileti"
+msgstr "Yardım Masası Talebi"
 
 #. module: helpdesk
 #: model:mail.template,name:helpdesk.auto_close_reminder_email_template
@@ -1639,7 +1639,7 @@ msgstr "Yardım Masası: Otomatik Kapatma Hatırlatıcısı"
 #. module: helpdesk
 #: model:ir.actions.server,name:helpdesk.ir_cron_auto_close_ticket_ir_actions_server
 msgid "Helpdesk: Auto-close inactive tickets"
-msgstr "Yardım Masası: Etkin olmayan biletleri otomatik kapat"
+msgstr "Yardım Masası: Etkin olmayan talepleri otomatik kapat"
 
 #. module: helpdesk
 #: model:mail.template,name:helpdesk.rating_ticket_request_email_template
@@ -1654,22 +1654,22 @@ msgstr "Yardım Masası: Takipçi Daveti"
 #. module: helpdesk
 #: model:mail.template,name:helpdesk.ticket_conversion_link
 msgid "Helpdesk: Ticket Conversion Link"
-msgstr "Yardım Masası: Bilet Dönüştürme Bağlantısı"
+msgstr "Yardım Masası: Talep Dönüştürme Bağlantısı"
 
 #. module: helpdesk
 #: model:mail.template,name:helpdesk.ticket_creation
 msgid "Helpdesk: Ticket Created Notification"
-msgstr "Yardım Masası: Bilet Oluşturuldu Bildirimi"
+msgstr "Yardım Masası: Talep Oluşturuldu Bildirimi"
 
 #. module: helpdesk
 #: model:mail.template,name:helpdesk.new_ticket_request_email_template
 msgid "Helpdesk: Ticket Received"
-msgstr "Yardım Masası: Bilet Alındı"
+msgstr "Yardım Masası: Talep Alındı"
 
 #. module: helpdesk
 #: model:mail.template,name:helpdesk.solved_ticket_request_email_template
 msgid "Helpdesk: Ticket Solved"
-msgstr "Yardım Masası: Bilet Çözüldü"
+msgstr "Yardım Masası: Talep Çözüldü"
 
 #. module: helpdesk
 #. odoo-javascript
@@ -1784,7 +1784,7 @@ msgstr "Şu Aşamalarda"
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_tag_assignment_action
 msgid "Incoming tickets tagged with these labels will route automatically to mapped agents."
-msgstr "Bu etiketlerle etiketlenen gelen biletler eşlenmiş temsilcilere otomatik olarak yönlendirilir."
+msgstr "Bu etiketlerle etiketlenen gelen talepler eşlenmiş temsilcilere otomatik olarak yönlendirilir."
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_stage_view_form
@@ -1795,7 +1795,7 @@ msgstr "Bu aşamayı açıklayan dahili notlar..."
 #. odoo-python
 #: code:addons/helpdesk/models/helpdesk_team.py:0
 msgid "Internal staff can view all tickets, and invited customers can track their own tickets through the customer portal."
-msgstr "Dahili personel tüm biletleri görüntüleyebilir ve davet edilen müşteriler kendi biletlerini müşteri portalı üzerinden takip edebilir."
+msgstr "Dahili personel tüm talepleri görüntüleyebilir ve davet edilen müşteriler kendi taleplerini müşteri portalı üzerinden takip edebilir."
 
 #. module: helpdesk
 #: model:ir.model.fields.selection,name:helpdesk.selection__helpdesk_team__privacy_visibility__invited_internal
@@ -1914,7 +1914,7 @@ msgstr "Geciken Aktiviteler"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Let customers open support tickets through an online web form"
-msgstr "Müşterilerin çevrimiçi web formu üzerinden destek bileti açmasına izin verin"
+msgstr "Müşterilerin çevrimiçi web formu üzerinden destek talebi açmasına izin verin"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__use_website_helpdesk_livechat
@@ -1942,7 +1942,7 @@ msgstr "Düşük öncelik"
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_stage__rotting_threshold_days
 msgid "Mark open tickets as stale after staying in this stage for this many days (0 disables)."
-msgstr "Açık biletleri, bu aşamada bu kadar gün kaldıktan sonra eskimiş olarak işaretle (0 devre dışı bırakır)."
+msgstr "Açık talepleri, bu aşamada bu kadar gün kaldıktan sonra eskimiş olarak işaretle (0 devre dışı bırakır)."
 
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_ticket__activity_type_icon
@@ -2034,7 +2034,7 @@ msgstr "Performansım"
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_report_analysis_view_search
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_search
 msgid "My Tickets"
-msgstr "Biletlerim"
+msgstr "Taleplerim"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla__name
@@ -2065,7 +2065,7 @@ msgstr "Yeni"
 #. module: helpdesk
 #: model:mail.template,subject:helpdesk.ticket_creation
 msgid "New ticket {{ object.display_name }}"
-msgstr "Yeni bilet {{ object.display_name }}"
+msgstr "Yeni talep {{ object.display_name }}"
 
 #. module: helpdesk
 #. odoo-python
@@ -2127,22 +2127,22 @@ msgstr "Henüz müşteri değerlendirmesi yok"
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_analysis_action
 msgid "No ticket data yet"
-msgstr "Henüz bilet verisi yok"
+msgstr "Henüz talep verisi yok"
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_main_my
 msgid "No tickets assigned to you"
-msgstr "Size atanmış bilet yok"
+msgstr "Size atanmış talep yok"
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_main_tree
 msgid "No tickets found"
-msgstr "Bilet bulunamadı"
+msgstr "Talep bulunamadı"
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_team
 msgid "No tickets in this team yet"
-msgstr "Bu ekipte henüz bilet yok"
+msgstr "Bu ekipte henüz talep yok"
 
 #. module: helpdesk
 #. odoo-python
@@ -2153,7 +2153,7 @@ msgstr "Hiçbiri"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
 msgid "Notify customers before inactive tickets close automatically"
-msgstr "Etkin olmayan biletler otomatik kapanmadan önce müşterileri bilgilendir"
+msgstr "Etkin olmayan talepler otomatik kapanmadan önce müşterileri bilgilendir"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__message_needaction_counter
@@ -2169,7 +2169,7 @@ msgstr "Başarısız SLA Sayısı"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_stage_delete_wizard__ticket_count
 msgid "Number of Tickets"
-msgstr "Bilet Sayısı"
+msgstr "Talep Sayısı"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__message_has_error_counter
@@ -2208,7 +2208,7 @@ msgstr "Devam Ediyor"
 #. odoo-python
 #: code:addons/helpdesk/models/helpdesk_team.py:0
 msgid "Only invited internal followers can view this team and its tickets."
-msgstr "Yalnızca davetli dahili takipçiler bu ekibi ve biletlerini görüntüleyebilir."
+msgstr "Yalnızca davetli dahili takipçiler bu ekibi ve taleplerini görüntüleyebilir."
 
 #. module: helpdesk
 #. odoo-python
@@ -2227,7 +2227,7 @@ msgstr "Açık"
 #: code:addons/helpdesk/static/src/components/helpdesk_dashboard/helpdesk_dashboard.xml:0
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__open_ticket_count
 msgid "Open Tickets"
-msgstr "Açık Biletler"
+msgstr "Açık Talepler"
 
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_team__alias_force_thread_id
@@ -2237,7 +2237,7 @@ msgstr "Yanıtlamasalar bile tüm gelen iletilerin ekleneceği bir dizinin (kayd
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_sla__criteria_domain
 msgid "Optional filter restricting which tickets in this team qualify for this policy."
-msgstr "Bu ilke için bu ekipteki hangi biletlerin uygun olduğunu kısıtlayan isteğe bağlı filtre."
+msgstr "Bu ilke için bu ekipteki hangi taleplerin uygun olduğunu kısıtlayan isteğe bağlı filtre."
 
 #. module: helpdesk
 #: model:ir.ui.menu,name:helpdesk.helpdesk_menu_overview
@@ -2272,7 +2272,7 @@ msgstr "İş Ortağı Telefonu Güncellenecek"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__partner_ticket_ids
 msgid "Partner Tickets"
-msgstr "İş Ortağı Biletleri"
+msgstr "İş Ortağı Talepleri"
 
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_team__rating_percentage_satisfaction
@@ -2763,7 +2763,7 @@ msgstr "E-posta Gönder"
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_stage__rating_active
 msgid "Send a satisfaction rating request email when a ticket reaches this stage."
-msgstr "Bir bilet bu aşamaya ulaştığında memnuniyet değerlendirme isteği e-postası gönder."
+msgstr "Bir talep bu aşamaya ulaştığında memnuniyet değerlendirme isteği e-postası gönder."
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_stage__sequence
@@ -2779,7 +2779,7 @@ msgstr "Aşamalarda Değerlendirmeleri Ayarlayın"
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_sla_action
 msgid "Set target working hours for tickets to reach key workflow stages."
-msgstr "Biletlerin temel iş akışı aşamalarına ulaşması için hedef çalışma saatlerini belirleyin."
+msgstr "Taleplerin temel iş akışı aşamalarına ulaşması için hedef çalışma saatlerini belirleyin."
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_kanban
@@ -2789,7 +2789,7 @@ msgstr "Ayarlar"
 #. module: helpdesk
 #: model:ir.actions.act_window,name:helpdesk.action_helpdesk_ticket_share
 msgid "Share Ticket"
-msgstr "Bileti Paylaş"
+msgstr "Talebi Paylaş"
 
 #. module: helpdesk
 #: model:res.groups,name:helpdesk.group_use_sla
@@ -2907,7 +2907,7 @@ msgstr "Başarılı SLA İlkesi"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket_report_analysis__sla_success
 msgid "Success SLA Ticket"
-msgstr "Başarılı SLA Bileti"
+msgstr "Başarılı SLA Talebi"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
@@ -2918,7 +2918,7 @@ msgstr "Yardım Merkezinizde eğitim kurslarını ve öğretici dersleri öne ç
 #. odoo-python
 #: code:addons/helpdesk/models/helpdesk_team.py:0
 msgid "Switching away from public visibility removes portal customers as followers from this team and all of its tickets."
-msgstr "Herkese açık görünürlükten uzaklaşmak, portal müşterilerini bu ekibin ve tüm biletlerinin takipçiliğinden çıkarır."
+msgstr "Herkese açık görünürlükten uzaklaşmak, portal müşterilerini bu ekibin ve tüm taleplerinin takipçiliğinden çıkarır."
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_tag_assignment__tag_id
@@ -2965,7 +2965,7 @@ msgstr "Hedef SLA Başarı Oranı"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_res_users__helpdesk_target_closed
 msgid "Target Tickets to Close"
-msgstr "Hedef Kapatılacak Bilet"
+msgstr "Hedef Kapatılacak Talep"
 
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_sla__time
@@ -2992,7 +2992,7 @@ msgstr "Ekip Görünürlüğü"
 #. odoo-python
 #: code:addons/helpdesk/models/helpdesk_team.py:0
 msgid "Teams accepting tickets from a website form must use portal visibility."
-msgstr "Web formundan bilet kabul eden ekipler portal görünürlüğünü kullanmalıdır."
+msgstr "Web formundan talep kabul eden ekipler portal görünürlüğünü kullanmalıdır."
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_team_action
@@ -3029,7 +3029,7 @@ msgstr "Seçili aşama(lar) birden fazla Yardım Masası Ekibi genelinde paylaş
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.portal_helpdesk_ticket
 msgid "There are no support tickets matching your criteria."
-msgstr "Kriterlerinizle eşleşen destek bileti yok."
+msgstr "Kriterlerinizle eşleşen destek talebi yok."
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.view_helpdesk_stage_delete_wizard
@@ -3062,81 +3062,81 @@ msgstr "Bu, bağlantının kaynağıdır; örn. Arama Motoru, başka bir alan ad
 #: model_terms:ir.ui.view,arch_db:helpdesk.rating_rating_view_search_helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.tickets_followup
 msgid "Ticket"
-msgstr "Bilet"
+msgstr "Talep"
 
 #. module: helpdesk
 #: model:ir.model,name:helpdesk.model_helpdesk_ticket_report_analysis
 msgid "Ticket Analysis"
-msgstr "Bilet Analizi"
+msgstr "Talep Analizi"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla_report_analysis__ticket_closed
 msgid "Ticket Closed"
-msgstr "Kapatılan Bilet"
+msgstr "Kapatılan Talep"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla__ticket_count
 msgid "Ticket Count"
-msgstr "Bilet Sayısı"
+msgstr "Talep Sayısı"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla_report_analysis__create_date
 msgid "Ticket Create Date"
-msgstr "Bilet Oluşturma Tarihi"
+msgstr "Talep Oluşturma Tarihi"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket_report_analysis__sla_deadline
 msgid "Ticket Deadline"
-msgstr "Bilet Son Tarihi"
+msgstr "Talep Son Tarihi"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__ticket_ref
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket_report_analysis__ticket_ref
 msgid "Ticket IDs Sequence"
-msgstr "Bilet ID Dizisi"
+msgstr "Talep ID Dizisi"
 
 #. module: helpdesk
 #: model:mail.message.subtype,name:helpdesk.mt_team_ticket_new
 #: model:mail.message.subtype,name:helpdesk.mt_ticket_new
 msgid "Ticket Opened"
-msgstr "Bilet Açıldı"
+msgstr "Talep Açıldı"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__ticket_properties
 msgid "Ticket Properties"
-msgstr "Bilet Özellikleri"
+msgstr "Talep Özellikleri"
 
 #. module: helpdesk
 #: model:mail.message.subtype,name:helpdesk.mt_team_ticket_rated
 #: model:mail.message.subtype,name:helpdesk.mt_ticket_rated
 msgid "Ticket Rated"
-msgstr "Bilet Değerlendirildi"
+msgstr "Talep Değerlendirildi"
 
 #. module: helpdesk
 #: model:ir.model,name:helpdesk.model_helpdesk_sla_status
 msgid "Ticket SLA Status"
-msgstr "Bilet SLA Durumu"
+msgstr "Talep SLA Durumu"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_form_quick_create
 msgid "Ticket Title"
-msgstr "Bilet Başlığı"
+msgstr "Talep Başlığı"
 
 #. module: helpdesk
 #. odoo-python
 #: code:addons/helpdesk/controllers/portal.py:0
 msgid "Ticket closed by the customer."
-msgstr "Bilet müşteri tarafından kapatıldı."
+msgstr "Talep müşteri tarafından kapatıldı."
 
 #. module: helpdesk
 #: model:mail.message.subtype,description:helpdesk.mt_ticket_new
 msgid "Ticket opened"
-msgstr "Bilet açıldı"
+msgstr "Talep açıldı"
 
 #. module: helpdesk
 #: model:mail.message.subtype,description:helpdesk.mt_ticket_stage
 msgid "Ticket stage changed"
-msgstr "Bilet aşaması değişti"
+msgstr "Talep aşaması değişti"
 
 #. module: helpdesk
 #. odoo-javascript
@@ -3164,7 +3164,7 @@ msgstr "Bilet aşaması değişti"
 #: model_terms:ir.ui.view,arch_db:helpdesk.portal_my_home_menu_helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.res_partner_view_form_helpdesk
 msgid "Tickets"
-msgstr "Biletler"
+msgstr "Talepler"
 
 #. module: helpdesk
 #: model:ir.actions.act_window,name:helpdesk.helpdesk_ticket_analysis_action
@@ -3175,39 +3175,39 @@ msgstr "Biletler"
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_report_analysis_view_pivot
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_report_analysis_view_search
 msgid "Tickets Analysis"
-msgstr "Bilet Analizi"
+msgstr "Talep Analizi"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_digest_digest__kpi_helpdesk_tickets_closed
 msgid "Tickets Closed"
-msgstr "Kapatılan Biletler"
+msgstr "Kapatılan Talepler"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__ticket_closed
 msgid "Tickets Closed (Last 7 Days)"
-msgstr "Kapatılan Biletler (Son 7 Gün)"
+msgstr "Kapatılan Talepler (Son 7 Gün)"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla__criteria_domain
 msgid "Tickets Criteria"
-msgstr "Bilet Ölçütleri"
+msgstr "Talep Ölçütleri"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_kanban
 msgid "Tickets closed in the last 7 days"
-msgstr "Son 7 günde kapatılan biletler"
+msgstr "Son 7 günde kapatılan talepler"
 
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_sla__stage_id
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_sla_status__sla_stage_id
 msgid "Tickets must reach this stage (or a later stage) within the target working hours."
-msgstr "Biletler hedef çalışma saatleri içinde bu aşamaya (veya daha sonraki bir aşamaya) ulaşmalıdır."
+msgstr "Talepler hedef çalışma saatleri içinde bu aşamaya (veya daha sonraki bir aşamaya) ulaşmalıdır."
 
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_stage__fold
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_ticket__fold
 msgid "Tickets placed in a folded stage are considered closed and collapsed in Kanban."
-msgstr "Katlanmış bir aşamaya yerleştirilen biletler kapatılmış sayılır ve Kanban'da daraltılır."
+msgstr "Katlanmış bir aşamaya yerleştirilen talepler kapatılmış sayılır ve Kanban'da daraltılır."
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__use_helpdesk_sale_timesheet
@@ -3227,17 +3227,17 @@ msgstr "Çalışma Çizelgeleri"
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_sla_status__reached_datetime
 msgid "Timestamp when the ticket first reached the SLA target stage."
-msgstr "Biletin SLA hedef aşamasına ilk ulaştığı zaman damgası."
+msgstr "Talebin SLA hedef aşamasına ilk ulaştığı zaman damgası."
 
 #. module: helpdesk
 #: model:digest.tip,name:helpdesk.digest_tip_helpdesk_1
 msgid "Tip: Balance ticket workload automatically"
-msgstr "İpucu: Bilet iş yükünü otomatik olarak dengeleyin"
+msgstr "İpucu: Talep iş yükünü otomatik olarak dengeleyin"
 
 #. module: helpdesk
 #: model:digest.tip,name:helpdesk.digest_tip_helpdesk_3
 msgid "Tip: Collect feedback automatically when tickets close"
-msgstr "İpucu: Biletler kapandığında geri bildirimi otomatik toplayın"
+msgstr "İpucu: Talepler kapandığında geri bildirimi otomatik toplayın"
 
 #. module: helpdesk
 #: model:digest.tip,name:helpdesk.digest_tip_helpdesk_2
@@ -3279,12 +3279,12 @@ msgstr "Toplam Yanıt Süresi"
 #. module: helpdesk
 #: model:ir.module.module,summary:base.module_helpdesk
 msgid "Track customer support tickets, SLAs, teams, ratings, and portal self-service"
-msgstr "Müşteri destek biletlerini, SLA'ları, ekipleri, değerlendirmeleri ve portal self servisini takip edin"
+msgstr "Müşteri destek taleplerini, SLA'ları, ekipleri, değerlendirmeleri ve portal self servisini takip edin"
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_analysis_action
 msgid "Track ticket volumes, response times, closing hours, and customer ratings here."
-msgstr "Bilet hacimlerini, yanıt sürelerini, kapatma saatlerini ve müşteri değerlendirmelerini burada takip edin."
+msgstr "Talep hacimlerini, yanıt sürelerini, kapatma saatlerini ve müşteri değerlendirmelerini burada takip edin."
 
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_ticket__activity_exception_decoration
@@ -3307,7 +3307,7 @@ msgstr "Yanıtlanmamış"
 #: code:addons/helpdesk/models/helpdesk_stage.py:0
 #: model_terms:ir.ui.view,arch_db:helpdesk.view_helpdesk_stage_unarchive_wizard
 msgid "Unarchive Tickets"
-msgstr "Biletlerin Arşivini Kaldır"
+msgstr "Taleplerin Arşivini Kaldır"
 
 #. module: helpdesk
 #. odoo-python
@@ -3322,7 +3322,7 @@ msgstr "Atanmamış"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__unassigned_tickets
 msgid "Unassigned Tickets"
-msgstr "Atanmamış Biletler"
+msgstr "Atanmamış Talepler"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_sla_report_analysis_view_search
@@ -3346,7 +3346,7 @@ msgstr "Acil"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__urgent_ticket
 msgid "Urgent Tickets"
-msgstr "Acil Biletler"
+msgstr "Acil Talepler"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__use_alias
@@ -3394,7 +3394,7 @@ msgstr "Web Formu"
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_stage__template_id
 msgid "When set, automatically emails the customer upon a ticket entering this stage."
-msgstr "Ayarlanırsa, bir bilet bu aşamaya girdiğinde müşteriye otomatik olarak e-posta gönderir."
+msgstr "Ayarlanırsa, bir talep bu aşamaya girdiğinde müşteriye otomatik olarak e-posta gönderir."
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla__time
@@ -3446,7 +3446,7 @@ msgstr "Bu aşamalarda harcanan çalışma saatleri SLA geri sayımını durakla
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.view_helpdesk_stage_unarchive_wizard
 msgid "Would you like to restore the archived tickets belonging to the unarchived stage(s)?"
-msgstr "Arşivi kaldırılan aşama(lar)a ait arşivlenmiş biletleri geri yüklemek ister misiniz?"
+msgstr "Arşivi kaldırılan aşama(lar)a ait arşivlenmiş talepleri geri yüklemek ister misiniz?"
 
 #. module: helpdesk
 #: model:mail.template,subject:helpdesk.ticket_invitation_follower
@@ -3456,12 +3456,12 @@ msgstr "{{ object.display_name }} takip etmeye davet edildiniz"
 #. module: helpdesk
 #: model:portal.entry,name:helpdesk.portal_helpdesk_ticket_entry
 msgid "Your Tickets"
-msgstr "Biletleriniz"
+msgstr "Talepleriniz"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.tickets_followup
 msgid "Your ticket has been closed. Thank you for confirming!"
-msgstr "Biletiniz kapatıldı. Onayladığınız için teşekkürler!"
+msgstr "Talebiniz kapatıldı. Onayladığınız için teşekkürler!"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
@@ -3487,7 +3487,7 @@ msgstr "örn. Müşteri sorununu özetleyin"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_sla_view_form
 msgid "e.g. Urgent tickets solved within 8 hours"
-msgstr "örn. 8 saat içinde çözülen acil biletler"
+msgstr "örn. 8 saat içinde çözülen acil talepler"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
@@ -3511,7 +3511,7 @@ msgid ""
 "ticket(s) in the selected stage(s). You can archive the stage(s) and their tickets\n"
 "                    instead of permanently deleting them."
 msgstr ""
-"seçili aşama(lar)da bilet var. Bunları kalıcı olarak silmek yerine aşama(lar)ı ve biletlerini\n"
+"seçili aşama(lar)da talep var. Bunları kalıcı olarak silmek yerine aşama(lar)ı ve taleplerini\n"
 "                    arşivleyebilirsiniz."
 
 #. module: helpdesk

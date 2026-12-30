@@ -32,7 +32,7 @@ msgid ""
 msgstr ""
 "# Yardım Masası - CRM\n"
 "\n"
-"`crm` ile `helpdesk` modüllerini eşleştiren otomatik kurulan köprü. Etkin CRM adaylarına bir **Bilete Dönüştür** eylemi, biletlere bir **Fırsat/Adaya Dönüştür** sunucu eylemi, her iki yönde posta dizisi ve ek aktarımı ile dönüştürme sonrası erişim yedeklerini ekler.\n"
+"`crm` ile `helpdesk` modüllerini eşleştiren otomatik kurulan köprü. Etkin CRM adaylarına bir **Talebe Dönüştür** eylemi, taleplere bir **Fırsat/Adaya Dönüştür** sunucu eylemi, her iki yönde posta dizisi ve ek aktarımı ile dönüştürme sonrası erişim yedeklerini ekler.\n"
 "\n"
 "## Lisans\n"
 "\n"
@@ -42,13 +42,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/crm_helpdesk/wizard/crm_lead_convert2ticket.py:0
 msgid "A helpdesk ticket was created from this lead:"
-msgstr "Bu adaydan bir yardım masası bileti oluşturuldu:"
+msgstr "Bu adaydan bir yardım masası talebi oluşturuldu:"
 
 #. module: crm_helpdesk
 #. odoo-python
 #: code:addons/crm_helpdesk/wizard/helpdesk_ticket_to_lead.py:0
 msgid "An archived ticket cannot be converted into a lead or opportunity."
-msgstr "Arşivlenmiş bir bilet adaya veya fırsata dönüştürülemez."
+msgstr "Arşivlenmiş bir talep adaya veya fırsata dönüştürülemez."
 
 #. module: crm_helpdesk
 #: model:ir.model.fields,field_description:crm_helpdesk.field_crm_lead_convert2ticket__team_id
@@ -59,7 +59,7 @@ msgstr "Ata"
 #. module: crm_helpdesk
 #: model:ir.model,name:crm_helpdesk.model_crm_lead_convert2ticket
 msgid "Convert CRM Lead to Helpdesk Ticket"
-msgstr "CRM Adayını Yardım Masası Biletine Dönüştür"
+msgstr "CRM Adayını Yardım Masası Talebine Dönüştür"
 
 #. module: crm_helpdesk
 #: model:ir.module.module,summary:base.module_crm_helpdesk
@@ -67,12 +67,12 @@ msgid ""
 "Convert CRM leads into helpdesk tickets and tickets into leads or "
 "opportunities"
 msgstr ""
-"CRM adaylarını yardım masası biletlerine, biletleri de adaya veya fırsata dönüştürün"
+"CRM adaylarını yardım masası taleplerine, talepleri de adaya veya fırsata dönüştürün"
 
 #. module: crm_helpdesk
 #: model:ir.model,name:crm_helpdesk.model_helpdesk_ticket_to_lead
 msgid "Convert Helpdesk Ticket to Lead or Opportunity"
-msgstr "Yardım Masası Biletini Adaya veya Fırsata Dönüştür"
+msgstr "Yardım Masası Talebini Adaya veya Fırsata Dönüştür"
 
 #. module: crm_helpdesk
 #: model:ir.model.fields,field_description:crm_helpdesk.field_helpdesk_ticket_to_lead__convert_to
@@ -103,17 +103,17 @@ msgstr "Fırsata/Adaya Dönüştür"
 #: model_terms:ir.ui.view,arch_db:crm_helpdesk.crm_lead_convert2ticket_view_form
 #: model_terms:ir.ui.view,arch_db:crm_helpdesk.crm_lead_view_form_helpdesk
 msgid "Convert to Ticket"
-msgstr "Bilete Dönüştür"
+msgstr "Talebe Dönüştür"
 
 #. module: crm_helpdesk
 #: model_terms:ir.ui.view,arch_db:crm_helpdesk.crm_lead_convert2ticket_view_form
 msgid "Create Ticket"
-msgstr "Bilet Oluştur"
+msgstr "Talep Oluştur"
 
 #. module: crm_helpdesk
 #: model:ir.model,website_form_label:crm_helpdesk.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Bilet Oluştur"
+msgstr "Talep Oluştur"
 
 #. module: crm_helpdesk
 #: model:ir.model.fields.selection,name:crm_helpdesk.selection__helpdesk_ticket_to_lead__action__create
@@ -176,7 +176,7 @@ msgstr "Yardım Masası - CRM"
 #. module: crm_helpdesk
 #: model:ir.model,name:crm_helpdesk.model_helpdesk_ticket
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Bileti"
+msgstr "Yardım Masası Talebi"
 
 #. module: crm_helpdesk
 #: model:ir.model.fields,field_description:crm_helpdesk.field_crm_lead_convert2ticket__id
@@ -227,4 +227,4 @@ msgstr "Satış Temsilcisi"
 #. module: crm_helpdesk
 #: model:ir.model.fields,field_description:crm_helpdesk.field_helpdesk_ticket_to_lead__ticket_id
 msgid "Ticket"
-msgstr "Bilet"
+msgstr "Talep"

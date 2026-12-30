@@ -19,7 +19,7 @@ msgstr ""
 #. module: event_social
 #: model:ir.module.module,description:base.module_event_social
 msgid "Connects Events communication schedulers and event templates with Social Marketing post templates, enforcing event-based triggers, skipping accountless templates, cascading cleanup on template deletion, and tagging rows with a thumbs-up symbol."
-msgstr "Etkinlik iletişim planlayıcılarını ve etkinlik şablonlarını Sosyal Pazarlama gönderi şablonlarıyla bağlar; etkinliğe dayalı tetikleyicileri zorunlu kılar, hesapsız şablonları atlar, şablon silindiğinde zincirleme temizlik yapar ve satırları bir beğeni simgesiyle etiketler."
+msgstr "Etkinlik iletişim planlayıcılarını ve etkinlik şablonlarını Sosyal Medya gönderi şablonlarıyla bağlar; etkinliğe dayalı tetikleyicileri zorunlu kılar, hesapsız şablonları atlar, şablon silindiğinde zincirleme temizlik yapar ve satırları bir beğeni simgesiyle etiketler."
 
 #. module: event_social
 #: model:ir.model.fields,field_description:event_social.field_event_mail__display_name
@@ -36,7 +36,7 @@ msgstr "Otomatik Etkinlik Postalama"
 #. module: event_social
 #: model:ir.module.module,shortdesc:base.module_event_social
 msgid "Event Social"
-msgstr "Etkinlik Sosyal"
+msgstr "Etkinlik Sosyal Medya"
 
 #. module: event_social
 #: model:ir.model.fields,field_description:event_social.field_event_mail__id

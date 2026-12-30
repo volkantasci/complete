@@ -66,9 +66,9 @@ msgid ""
 msgstr ""
 "# Web Sitesi Yardım Masası\n"
 "\n"
-"`helpdesk` ve `website` modüllerini eşleştiren otomatik kurulan köprü. Genel çoklu ekip dizinini (`/helpdesk`), ekip başına klonlanmış gönderim formlarını ve önbelleğe alınmamış onay sayfasını (`/your-ticket-has-been-submitted`), ayrılmış URL korumalı paylaşılan **Yardım** gezinme menüsü yaşam döngüsünü, Yardım Merkezi açılış sayfasını ve birleşik arama çerçevesini (`/helpdesk/<team>/knowledgebase`), canlı otomatik tamamlamayı ve genel bilet iş ortağı/ek çözümlemesini sağlar.\n"
+"`helpdesk` ve `website` modüllerini eşleştiren otomatik kurulan köprü. Genel çoklu ekip dizinini (`/helpdesk`), ekip başına klonlanmış gönderim formlarını ve önbelleğe alınmamış onay sayfasını (`/your-ticket-has-been-submitted`), ayrılmış URL korumalı paylaşılan **Yardım** gezinme menüsü yaşam döngüsünü, Yardım Merkezi açılış sayfasını ve birleşik arama çerçevesini (`/helpdesk/<team>/knowledgebase`), canlı otomatik tamamlamayı ve genel talep iş ortağı/ek çözümlemesini sağlar.\n"
 "\n"
-"Kurulum sonrası ekip kancası, varsayılan bir ekip sağlamadan önce geçerli firmadan portal görünürlüğüne sahip bir ekip seçer (sıra, ad, kimliğe göre sıralanır) ve genel bilet formu gönderilen e-postaları kesin biçimde normalleştirir (geçersiz adresleri herhangi bir iş ortağı/bilet oluşturulmadan önce reddeder) ve dahili olmayan bilet gönderimlerinden ziyaretçi telefonu ve firma adı değerlerini ayıklar.\n"
+"Kurulum sonrası ekip kancası, varsayılan bir ekip sağlamadan önce geçerli firmadan portal görünürlüğüne sahip bir ekip seçer (sıra, ad, kimliğe göre sıralanır) ve genel talep formu gönderilen e-postaları kesin biçimde normalleştirir (geçersiz adresleri herhangi bir iş ortağı/talep oluşturulmadan önce reddeder) ve dahili olmayan talep gönderimlerinden ziyaretçi telefonu ve firma adı değerlerini ayıklar.\n"
 "\n"
 "## Lisans\n"
 "\n"
@@ -86,9 +86,9 @@ msgstr ""
 "\n"
 "![Geri dön bağlantısı ve yedek eylem çağrılarıyla temiz boş arama durumu](../../docs/assets/website_helpdesk/05-help-center-empty-search.png)\n"
 "\n"
-"![Genel bilet gönderim formu](../../docs/assets/website_helpdesk/06-ticket-submit-form.png)\n"
+"![Genel talep gönderim formu](../../docs/assets/website_helpdesk/06-ticket-submit-form.png)\n"
 "\n"
-"![Önbelleğe alınmamış bilet gönderim onay sayfası](../../docs/assets/website_helpdesk/07-ticket-submitted-thankyou.png)\n"
+"![Önbelleğe alınmamış talep gönderim onay sayfası](../../docs/assets/website_helpdesk/07-ticket-submitted-thankyou.png)\n"
 "\n"
 "![Yardım Masası Ekibi Kanalları ve Yardım Merkezi ayarları (Açık)](../../docs/assets/website_helpdesk/08-helpdesk-team-website-settings.png)\n"
 "\n"
@@ -98,7 +98,7 @@ msgstr ""
 "\n"
 "![Yardım Merkezi arama sonuçları (Mobil 390x844)](../../docs/assets/website_helpdesk/21-help-center-search-results.mobile.png)\n"
 "\n"
-"![Genel bilet gönderim formu (Mobil 390x844)](../../docs/assets/website_helpdesk/22-ticket-submit-form.mobile.png)\n"
+"![Genel talep gönderim formu (Mobil 390x844)](../../docs/assets/website_helpdesk/22-ticket-submit-form.mobile.png)\n"
 ""
 
 #. module: website_helpdesk
@@ -231,7 +231,7 @@ msgstr "Sorunuzu Sorun"
 #. odoo-javascript
 #: code:addons/website_helpdesk/static/src/js/form_editor_registry.js:0
 msgid "Assign tickets submitted here to the selected team."
-msgstr "Buraya gönderilen biletleri seçilen ekibe atayın."
+msgstr "Buraya gönderilen talepleri seçilen ekibe atayın."
 
 #. module: website_helpdesk
 #. odoo-python
@@ -284,7 +284,7 @@ msgstr "Bize Ulaşın"
 #. module: website_helpdesk
 #: model:ir.model,website_form_label:website_helpdesk.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Bilet Oluştur"
+msgstr "Talep Oluştur"
 
 #. module: website_helpdesk
 #. odoo-python
@@ -351,7 +351,7 @@ msgstr "Yardım Masası Ekibi"
 #. module: website_helpdesk
 #: model:ir.model,name:website_helpdesk.model_helpdesk_ticket
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Bileti"
+msgstr "Yardım Masası Talebi"
 
 #. module: website_helpdesk
 #: model_terms:ir.ui.view,arch_db:website_helpdesk.knowledge_base
@@ -439,7 +439,7 @@ msgstr "Lütfen geçerli bir e-posta adresi girin."
 msgid ""
 "Public help center, unified self-service search, and online ticket "
 "submission"
-msgstr "Genel yardım merkezi, birleşik self servis arama ve çevrimiçi bilet gönderimi"
+msgstr "Genel yardım merkezi, birleşik self servis arama ve çevrimiçi talep gönderimi"
 
 #. module: website_helpdesk
 #: model:ir.model.fields,field_description:website_helpdesk.field_helpdesk_team__published_date
@@ -500,17 +500,17 @@ msgstr "Gönderim Formu Bağlantısı"
 #: model_terms:ir.ui.view,arch_db:website_helpdesk.team_form_1
 #: model_terms:ir.ui.view,arch_db:website_helpdesk.ticket_submit_form
 msgid "Submit Ticket"
-msgstr "Bilet Gönder"
+msgstr "Talep Gönder"
 
 #. module: website_helpdesk
 #: model_terms:ir.ui.view,arch_db:website_helpdesk.team
 msgid "Submit a Ticket"
-msgstr "Bilet Gönder"
+msgstr "Talep Gönder"
 
 #. module: website_helpdesk
 #: model_terms:ir.ui.view,arch_db:website_helpdesk.team
 msgid "Submit a Ticket -"
-msgstr "Bilet Gönder -"
+msgstr "Talep Gönder -"
 
 #. module: website_helpdesk
 #: model_terms:ir.ui.view,arch_db:website_helpdesk.ticket_submited
@@ -544,17 +544,17 @@ msgstr "Seçilen web sitesi (%s), %s ekibiyle aynı firmaya ait olmalıdır."
 #. module: website_helpdesk
 #: model_terms:ir.ui.view,arch_db:website_helpdesk.ticket_submited
 msgid "Ticket #"
-msgstr "Bilet #"
+msgstr "Talep #"
 
 #. module: website_helpdesk
 #: model:website.page,name:website_helpdesk.aboutus_page
 msgid "Ticket Confirmation"
-msgstr "Bilet Onayı"
+msgstr "Talep Onayı"
 
 #. module: website_helpdesk
 #: model_terms:ir.ui.view,arch_db:website_helpdesk.ticket_submited
 msgid "Ticket Submitted"
-msgstr "Bilet Gönderildi"
+msgstr "Talep Gönderildi"
 
 #. module: website_helpdesk
 #: model_terms:ir.ui.view,arch_db:website_helpdesk.search_results

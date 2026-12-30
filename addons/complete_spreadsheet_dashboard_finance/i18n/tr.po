@@ -24,7 +24,7 @@ msgstr "Complete Finans Panoları"
 #. module: complete_spreadsheet_dashboard_finance
 #: model:ir.module.module,summary:base.module_complete_spreadsheet_dashboard_finance
 msgid "Seeded clean-room finance dashboards on the Spreadsheet Dashboard framework"
-msgstr "Spreadsheet Dashboard altyapısında temiz oda finans panoları"
+msgstr "Hesap Tablosu Panosu altyapısında temiz oda finans panoları"
 
 #. module: complete_spreadsheet_dashboard_finance
 #: model:spreadsheet.dashboard,name:complete_spreadsheet_dashboard_finance.dashboard_finance_overview

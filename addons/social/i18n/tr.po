@@ -693,7 +693,7 @@ msgstr "Bağlı Sosyal Hesaplar"
 #. module: social
 #: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_search_social
 msgid "Connected to Social"
-msgstr "Sosyal'e Bağlı"
+msgstr "Sosyal Medya'ya Bağlı"
 
 #. module: social
 #: model_terms:ir.ui.view,arch_db:social.social_http_authentication_redirect
@@ -1590,7 +1590,7 @@ msgstr "Hayır"
 #. module: social
 #: model_terms:ir.actions.act_window,help:social.action_social_livechat_channel
 msgid "No Live Chat channels connected to Social Marketing yet"
-msgstr "Henüz Sosyal Pazarlama'ya bağlı Canlı Sohbet kanalı yok"
+msgstr "Henüz Sosyal Medya'ya bağlı Canlı Sohbet kanalı yok"
 
 #. module: social
 #. odoo-javascript
@@ -1620,7 +1620,7 @@ msgid ""
 "No social accounts are connected yet. Please ask a Social Marketing Manager "
 "to connect an account."
 msgstr ""
-"Henüz bağlı sosyal hesap yok. Lütfen bir hesap bağlamak için Sosyal Pazarlama Yöneticisinden isteyin."
+"Henüz bağlı sosyal hesap yok. Lütfen bir hesap bağlamak için Sosyal Medya Yöneticisinden isteyin."
 
 #. module: social
 #: model_terms:ir.actions.act_window,help:social.action_social_account
@@ -1665,14 +1665,14 @@ msgstr "Teslim hatası olan mesaj sayısı"
 #. odoo-python
 #: code:addons/social/controllers/social.py:0
 msgid "Only Social Marketing Managers can connect accounts."
-msgstr "Hesapları yalnızca Sosyal Pazarlama Yöneticileri bağlayabilir."
+msgstr "Hesapları yalnızca Sosyal Medya Yöneticileri bağlayabilir."
 
 #. module: social
 #. odoo-python
 #: code:addons/social/models/social_account.py:0
 msgid "Only Social Marketing Managers can manage Live Chat webhooks."
 msgstr ""
-"Canlı Sohbet webhook'larını yalnızca Sosyal Pazarlama Yöneticileri yönetebilir."
+"Canlı Sohbet webhook'larını yalnızca Sosyal Medya Yöneticileri yönetebilir."
 
 #. module: social
 #: model_terms:ir.ui.view,arch_db:social.complete_social_stream_form
@@ -2065,7 +2065,7 @@ msgstr "Yinele"
 #. module: social
 #: model_terms:ir.ui.view,arch_db:social.social_http_authentication_done
 msgid "Return to Social Marketing"
-msgstr "Sosyal Pazarlama'ya Dön"
+msgstr "Sosyal Medya'ya Dön"
 
 #. module: social
 #: model:ir.model.fields,field_description:social.field_social_media__message_has_sms_error
@@ -2189,7 +2189,7 @@ msgstr ""
 #. module: social
 #: model_terms:ir.ui.view,arch_db:social.complete_livechat_channel_form_social
 msgid "Social"
-msgstr "Sosyal"
+msgstr "Sosyal Medya"
 
 #. module: social
 #. odoo-python
@@ -2236,7 +2236,7 @@ msgstr "Sosyal Canlı Gönderi"
 #: model_terms:ir.ui.view,arch_db:social.digest_digest_view_form_social
 #: model_terms:ir.ui.view,arch_db:social.res_config_settings_view_form_social
 msgid "Social Marketing"
-msgstr "Sosyal Pazarlama"
+msgstr "Sosyal Medya"
 
 #. module: social
 #: model:ir.actions.act_window,name:social.action_social_media
@@ -2628,7 +2628,7 @@ msgstr "Ziyaretçi"
 #. odoo-javascript
 #: code:addons/social/static/src/js/views/stream_post_kanban.xml:0
 msgid "Welcome to Social Marketing"
-msgstr "Sosyal Pazarlama'ya Hoş Geldiniz"
+msgstr "Sosyal Medya'ya Hoş Geldiniz"
 
 #. module: social
 #: model_terms:ir.ui.view,arch_db:social.complete_social_post_form

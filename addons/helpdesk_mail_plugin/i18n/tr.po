@@ -35,9 +35,9 @@ msgstr ""
 "# Yardım Masası Posta Eklentisi\n"
 "\n"
 "`helpdesk` ile `mail_plugin` modüllerini eşleştiren otomatik kurulan köprü. Posta\n"
-"eklentisi JSON-RPC denetleyicisini bilet arama, iş ortağı son bilet yükleri,\n"
+"eklentisi JSON-RPC denetleyicisini talep arama, iş ortağı son talep yükleri,\n"
 "model/çeviri beyaz listeleri ve bir e-postadan ekleriyle birlikte Yardım Masası\n"
-"bileti oluşturan bir uç nokta ile genişletir. Kullanılabilir dosya adı olmayan\n"
+"talebi oluşturan bir uç nokta ile genişletir. Kullanılabilir dosya adı olmayan\n"
 "ekler yedek ad olarak `attachment` ile oluşturulur; adlı ekler adlarını korur.\n"
 "\n"
 "## Lisans\n"
@@ -48,7 +48,7 @@ msgstr ""
 #. module: helpdesk_mail_plugin
 #: model:ir.module.module,summary:base.module_helpdesk_mail_plugin
 msgid "Create and search helpdesk tickets from the mail add-in"
-msgstr "Posta eklentisinden yardım masası biletleri oluşturun ve arayın"
+msgstr "Posta eklentisinden yardım masası talepleri oluşturun ve arayın"
 
 #. module: helpdesk_mail_plugin
 #: model:ir.module.module,shortdesc:base.module_helpdesk_mail_plugin

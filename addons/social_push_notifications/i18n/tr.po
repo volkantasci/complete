@@ -427,7 +427,7 @@ msgstr "Sosyal Gönderi Şablonu"
 #. module: social_push_notifications
 #: model:ir.module.module,shortdesc:base.module_social_push_notifications
 msgid "Social Push Notifications"
-msgstr "Sosyal Anlık Bildirimler"
+msgstr "Sosyal Medya Anlık Bildirimleri"
 
 #. module: social_push_notifications
 #: model:ir.module.module,summary:base.module_social_push_notifications

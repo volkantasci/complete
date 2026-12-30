@@ -35,7 +35,7 @@ msgid ""
 msgstr ""
 "# Web Sitesi Yardım Masası Satış Sadakati\n"
 "\n"
-"Yardım Masası tarafından oluşturulan satış-sadakat kuponlarını paylaşan web sitesi köprüsü. Yardım Masası kupon sihirbazına bir **Paylaşım Bağlantısı Al** eylemi ekler ve kupon paylaşım bağlantısını web sitesi bilet deneyiminde yayınlar.\n"
+"Yardım Masası tarafından oluşturulan satış-sadakat kuponlarını paylaşan web sitesi köprüsü. Yardım Masası kupon sihirbazına bir **Paylaşım Bağlantısı Al** eylemi ekler ve kupon paylaşım bağlantısını web sitesi talep deneyiminde yayınlar.\n"
 "\n"
 "## Bağımlılıklar\n"
 "\n"
@@ -50,13 +50,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/website_helpdesk_sale_loyalty/wizard/helpdesk_sale_coupon_generate.py:0
 msgid "A helpdesk ticket is required to generate a coupon."
-msgstr "Kupon oluşturmak için bir yardım masası bileti gerekir."
+msgstr "Kupon oluşturmak için bir yardım masası talebi gerekir."
 
 #. module: website_helpdesk_sale_loyalty
 #. odoo-python
 #: code:addons/website_helpdesk_sale_loyalty/wizard/helpdesk_sale_coupon_generate.py:0
 msgid "Coupon for ticket %s"
-msgstr "Bilet %s için kupon"
+msgstr "Talep %s için kupon"
 
 #. module: website_helpdesk_sale_loyalty
 #: model:ir.model.fields,field_description:website_helpdesk_sale_loyalty.field_helpdesk_sale_coupon_generate__display_name

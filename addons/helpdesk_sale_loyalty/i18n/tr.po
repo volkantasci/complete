@@ -43,7 +43,7 @@ msgid ""
 msgstr ""
 "# Yardım Masası Sadakat\n"
 "\n"
-"Yardım Masası satış sonrasını sadakat programlarıyla eşleştiren köprü. Biletlerde\n"
+"Yardım Masası satış sonrasını sadakat programlarıyla eşleştiren köprü. Taleplerde\n"
 "kupon ve hediye kartı oluşturma sihirbazları, kupon ve hediye kartı bağlantıları,\n"
 "müşteri e-postası yansıtması ve kapsamlı erişim hakları ekler. Yardım Masası\n"
 "pencereleri birincil mod görünümlerini kullanır, böylece standart Sadakat pencereleri\n"
@@ -77,25 +77,25 @@ msgstr ""
 #. odoo-python
 #: code:addons/helpdesk_sale_loyalty/wizard/helpdesk_sale_coupon_generate.py:0
 msgid "A coupon was generated for this ticket:"
-msgstr "Bu bilet için bir kupon oluşturuldu:"
+msgstr "Bu talep için bir kupon oluşturuldu:"
 
 #. module: helpdesk_sale_loyalty
 #. odoo-python
 #: code:addons/helpdesk_sale_loyalty/wizard/loyalty_generate_wizard.py:0
 msgid "A gift card was generated for this ticket:"
-msgstr "Bu bilet için bir hediye kartı oluşturuldu:"
+msgstr "Bu talep için bir hediye kartı oluşturuldu:"
 
 #. module: helpdesk_sale_loyalty
 #. odoo-python
 #: code:addons/helpdesk_sale_loyalty/wizard/helpdesk_sale_coupon_generate.py:0
 msgid "A helpdesk ticket is required to generate a coupon."
-msgstr "Kupon oluşturmak için bir yardım masası bileti gerekir."
+msgstr "Kupon oluşturmak için bir yardım masası talebi gerekir."
 
 #. module: helpdesk_sale_loyalty
 #. odoo-python
 #: code:addons/helpdesk_sale_loyalty/wizard/loyalty_generate_wizard.py:0
 msgid "A helpdesk ticket is required to generate a gift card."
-msgstr "Hediye kartı oluşturmak için bir yardım masası bileti gerekir."
+msgstr "Hediye kartı oluşturmak için bir yardım masası talebi gerekir."
 
 #. module: helpdesk_sale_loyalty
 #: model_terms:ir.ui.view,arch_db:helpdesk_sale_loyalty.loyalty_card_view_form_helpdesk_sale_loyalty
@@ -130,7 +130,7 @@ msgstr "Kupon Programı"
 #. odoo-python
 #: code:addons/helpdesk_sale_loyalty/wizard/helpdesk_sale_coupon_generate.py:0
 msgid "Coupon for ticket %s"
-msgstr "%s bileti için kupon"
+msgstr "%s talebi için kupon"
 
 #. module: helpdesk_sale_loyalty
 #: model_terms:ir.ui.view,arch_db:helpdesk_sale_loyalty.helpdesk_team_view_form_sale_loyalty
@@ -151,7 +151,7 @@ msgstr "Kuponlar ve Hediye Kartları"
 #. module: helpdesk_sale_loyalty
 #: model:ir.model,website_form_label:helpdesk_sale_loyalty.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Bilet Oluştur"
+msgstr "Talep Oluştur"
 
 #. module: helpdesk_sale_loyalty
 #: model:ir.model.fields,field_description:helpdesk_sale_loyalty.field_helpdesk_sale_coupon_generate__create_uid
@@ -209,7 +209,7 @@ msgstr "Kupon Oluştur"
 #. module: helpdesk_sale_loyalty
 #: model_terms:ir.ui.view,arch_db:helpdesk_sale_loyalty.helpdesk_team_view_form_sale_loyalty
 msgid "Generate and share promotional coupons from tickets handled by this team"
-msgstr "Bu ekibin yönettiği biletlerden promosyon kuponları oluşturun ve paylaşın"
+msgstr "Bu ekibin yönettiği taleplerden promosyon kuponları oluşturun ve paylaşın"
 
 #. module: helpdesk_sale_loyalty
 #. odoo-python
@@ -239,7 +239,7 @@ msgstr "Yardım Masası Satış Sadakati"
 #: model:ir.model.fields,field_description:helpdesk_sale_loyalty.field_helpdesk_sale_coupon_generate__ticket_id
 #: model:ir.model.fields,field_description:helpdesk_sale_loyalty.field_loyalty_generate_wizard__ticket_id
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Bileti"
+msgstr "Yardım Masası Talebi"
 
 #. module: helpdesk_sale_loyalty
 #: model:ir.model.fields,field_description:helpdesk_sale_loyalty.field_helpdesk_sale_coupon_generate__id
@@ -253,12 +253,12 @@ msgstr "ID"
 #. module: helpdesk_sale_loyalty
 #: model:ir.module.module,summary:base.module_helpdesk_sale_loyalty
 msgid "Issue promotional coupons and gift cards from helpdesk tickets"
-msgstr "Yardım masası biletlerinden promosyon kuponları ve hediye kartları oluşturun"
+msgstr "Yardım masası taleplerinden promosyon kuponları ve hediye kartları oluşturun"
 
 #. module: helpdesk_sale_loyalty
 #: model_terms:ir.ui.view,arch_db:helpdesk_sale_loyalty.helpdesk_team_view_form_sale_loyalty
 msgid "Issue reimbursement gift cards to customers from tickets handled by this team"
-msgstr "Bu ekibin yönettiği biletlerden müşterilere geri ödeme hediye kartları verin"
+msgstr "Bu ekibin yönettiği taleplerden müşterilere geri ödeme hediye kartları verin"
 
 #. module: helpdesk_sale_loyalty
 #: model:ir.model.fields,field_description:helpdesk_sale_loyalty.field_helpdesk_sale_coupon_generate__write_uid
@@ -274,7 +274,7 @@ msgstr "Son Güncelleme"
 #. odoo-python
 #: code:addons/helpdesk_sale_loyalty/wizard/helpdesk_sale_coupon_generate.py:0
 msgid "Linked helpdesk ticket:"
-msgstr "Bağlı yardım masası bileti:"
+msgstr "Bağlı yardım masası talebi:"
 
 #. module: helpdesk_sale_loyalty
 #: model:ir.model,name:helpdesk_sale_loyalty.model_loyalty_card
@@ -285,7 +285,7 @@ msgstr "Sadakat Kuponu"
 #. odoo-python
 #: code:addons/helpdesk_sale_loyalty/models/helpdesk_ticket.py:0
 msgid "No coupons or gift cards have been generated for this ticket yet."
-msgstr "Bu bilet için henüz kupon veya hediye kartı oluşturulmadı."
+msgstr "Bu talep için henüz kupon veya hediye kartı oluşturulmadı."
 
 #. module: helpdesk_sale_loyalty
 #. odoo-python

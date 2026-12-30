@@ -35,10 +35,10 @@ msgstr ""
 "# Yardım Masası - SMS\n"
 "\n"
 "`helpdesk` ile `sms` modüllerini eşleştiren otomatik kurulan köprü. Yardım Masası\n"
-"aşamalarına bir **SMS Şablonu** seçici ekler, bir bilet oluşturulduğunda veya\n"
+"aşamalarına bir **SMS Şablonu** seçici ekler, bir talep oluşturulduğunda veya\n"
 "aşama değiştirdiğinde yapılandırılmış aşama şablonunu müşteriye otomatik olarak\n"
-"gönderir, bilet liste ve kanban görünümlerine toplu **SMS Gönder** işlemini bağlar\n"
-"ve Yardım Masası Yöneticilerine Yardım Masası bilet SMS şablonları üzerinde\n"
+"gönderir, talep liste ve kanban görünümlerine toplu **SMS Gönder** işlemini bağlar\n"
+"ve Yardım Masası Yöneticilerine Yardım Masası talep SMS şablonları üzerinde\n"
 "kapsamlı yönetim hakları verir.\n"
 "\n"
 "## Lisans\n"
@@ -49,7 +49,7 @@ msgstr ""
 #. module: helpdesk_sms
 #: model:ir.model,website_form_label:helpdesk_sms.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Bilet Oluştur"
+msgstr "Talep Oluştur"
 
 #. module: helpdesk_sms
 #: model:ir.model.fields,field_description:helpdesk_sms.field_helpdesk_stage__display_name
@@ -70,7 +70,7 @@ msgstr "Yardım Masası Aşaması"
 #. module: helpdesk_sms
 #: model:ir.model,name:helpdesk_sms.model_helpdesk_ticket
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Bileti"
+msgstr "Yardım Masası Talebi"
 
 #. module: helpdesk_sms
 #: model:ir.model.fields,field_description:helpdesk_sms.field_helpdesk_stage__id
@@ -86,7 +86,7 @@ msgstr "SMS Şablonu"
 #. module: helpdesk_sms
 #: model:ir.model.fields,help:helpdesk_sms.field_helpdesk_stage__sms_template_id
 msgid "SMS automatically sent to the customer when a ticket enters this stage."
-msgstr "Bir bilet bu aşamaya girdiğinde müşteriye otomatik olarak gönderilen SMS."
+msgstr "Bir talep bu aşamaya girdiğinde müşteriye otomatik olarak gönderilen SMS."
 
 #. module: helpdesk_sms
 #: model:ir.actions.act_window,name:helpdesk_sms.action_helpdesk_ticket_mass_mail_sms
@@ -96,4 +96,4 @@ msgstr "SMS Gönder"
 #. module: helpdesk_sms
 #: model:ir.module.module,summary:base.module_helpdesk_sms
 msgid "Send stage-triggered and bulk SMS from Helpdesk tickets"
-msgstr "Yardım Masası biletlerinden aşama tetiklemeli ve toplu SMS gönderin"
+msgstr "Yardım Masası taleplerinden aşama tetiklemeli ve toplu SMS gönderin"

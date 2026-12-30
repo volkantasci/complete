@@ -39,7 +39,7 @@ msgid ""
 msgstr ""
 "# Yardım Masası: Yardım Merkezi\n"
 "\n"
-"`website_forum` ve `website_helpdesk` modüllerini eşleştiren otomatik kurulan köprü. Yardım Merkezi içinde Topluluk kartını ve birleşik forum aramasını, biletler üzerinde bir **Forumda Paylaş** kalıcı sihirbazını (isteğe bağlı kabul edilmiş yanıt oluşturma ile), Yardım Masası kullanıcıları için genel forum soru menülerinde bir **Bilet Oluştur** diyaloğunu ve çapraz gezinme akıllı düğmelerini ekler.\n"
+"`website_forum` ve `website_helpdesk` modüllerini eşleştiren otomatik kurulan köprü. Yardım Merkezi içinde Topluluk kartını ve birleşik forum aramasını, talepler üzerinde bir **Forumda Paylaş** kalıcı sihirbazını (isteğe bağlı kabul edilmiş yanıt oluşturma ile), Yardım Masası kullanıcıları için genel forum soru menülerinde bir **Talep Oluştur** diyaloğunu ve çapraz gezinme akıllı düğmelerini ekler.\n"
 "\n"
 "## Lisans\n"
 "\n"
@@ -47,9 +47,9 @@ msgstr ""
 "\n"
 "## Ekran Görüntüleri\n"
 "\n"
-"![Yardım Masası biletiyle önceden doldurulmuş Forumda Paylaş sihirbazı](../../docs/assets/website_helpdesk_forum/09-share-on-forum-wizard.png)\n"
+"![Yardım Masası talebiyle önceden doldurulmuş Forumda Paylaş sihirbazı](../../docs/assets/website_helpdesk_forum/09-share-on-forum-wizard.png)\n"
 "\n"
-"![Yardım Masası aracıları için genel forum sorusu Bilet Oluştur diyaloğu](../../docs/assets/website_helpdesk_forum/10-forum-create-ticket-dialog.png)\n"
+"![Yardım Masası aracıları için genel forum sorusu Talep Oluştur diyaloğu](../../docs/assets/website_helpdesk_forum/10-forum-create-ticket-dialog.png)\n"
 ""
 
 #. module: website_helpdesk_forum
@@ -68,7 +68,7 @@ msgid ""
 "                    <span>Create Ticket</span>"
 msgstr ""
 "<i class=\"oi oi-fw\" data-icon=\"support\" aria-hidden=\"true\"/>\n"
-"                    <span>Bilet Oluştur</span>"
+"                    <span>Talep Oluştur</span>"
 
 #. module: website_helpdesk_forum
 #: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.question_dropdown
@@ -77,7 +77,7 @@ msgid ""
 "                    <span>View Ticket</span>"
 msgstr ""
 "<i class=\"oi oi-fw\" data-icon=\"support\" aria-hidden=\"true\"/>\n"
-"                    <span>Bileti Görüntüle</span>"
+"                    <span>Talebi Görüntüle</span>"
 
 #. module: website_helpdesk_forum
 #: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.search_result
@@ -118,7 +118,7 @@ msgstr "Foruma Yayınlanabilir"
 #. odoo-python
 #: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
 msgid "Choose a Helpdesk Team before creating a ticket."
-msgstr "Bilet oluşturmadan önce bir Yardım Masası Ekibi seçin."
+msgstr "Talep oluşturmadan önce bir Yardım Masası Ekibi seçin."
 
 #. module: website_helpdesk_forum
 #. odoo-python
@@ -135,7 +135,7 @@ msgstr "Topluluk Forumu"
 #. module: website_helpdesk_forum
 #: model:ir.module.module,summary:base.module_website_helpdesk_forum
 msgid "Connects Helpdesk teams and tickets with Website Community Forums"
-msgstr "Yardım Masası ekiplerini ve biletlerini Web Sitesi Topluluk Forumlarıyla bağlar"
+msgstr "Yardım Masası ekiplerini ve taleplerini Web Sitesi Topluluk Forumlarıyla bağlar"
 
 #. module: website_helpdesk_forum
 #: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.helpdesk_ticket_select_forum_wizard_view_form
@@ -145,7 +145,7 @@ msgstr "Gönderi Oluştur"
 #. module: website_helpdesk_forum
 #: model:ir.model,website_form_label:website_helpdesk_forum.model_helpdesk_ticket
 msgid "Create a Ticket"
-msgstr "Bilet Oluştur"
+msgstr "Talep Oluştur"
 
 #. module: website_helpdesk_forum
 #: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.helpdesk_ticket_select_forum_wizard_view_form
@@ -180,7 +180,7 @@ msgstr "Topluluk Forumu Kartını Göster"
 #. module: website_helpdesk_forum
 #: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_post__show_ticket
 msgid "Display Linked Ticket Action"
-msgstr "Bağlı Bilet Eylemini Göster"
+msgstr "Bağlı Talep Eylemini Göster"
 
 #. module: website_helpdesk_forum
 #: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_forum__display_name
@@ -250,7 +250,7 @@ msgstr "Yardım Masası Ekipleri"
 #. module: website_helpdesk_forum
 #: model:ir.model,name:website_helpdesk_forum.model_helpdesk_ticket
 msgid "Helpdesk Ticket"
-msgstr "Yardım Masası Bileti"
+msgstr "Yardım Masası Talebi"
 
 #. module: website_helpdesk_forum
 #: model:ir.module.module,shortdesc:base.module_website_helpdesk_forum
@@ -290,23 +290,23 @@ msgstr "Bağlı Forum Soruları"
 #. module: website_helpdesk_forum
 #: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_post__ticket_id
 msgid "Linked Ticket"
-msgstr "Bağlı Bilet"
+msgstr "Bağlı Talep"
 
 #. module: website_helpdesk_forum
 #. odoo-python
 #: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
 msgid "No readable forum posts are attached to this ticket."
-msgstr "Bu bilete bağlı okunabilir forum gönderisi yok."
+msgstr "Bu talebe bağlı okunabilir forum gönderisi yok."
 
 #. module: website_helpdesk_forum
 #: model:ir.model,name:website_helpdesk_forum.model_helpdesk_ticket_select_forum_wizard
 msgid "Publish Helpdesk Ticket to Forum"
-msgstr "Yardım Masası Biletini Foruma Yayınla"
+msgstr "Yardım Masası Talebini Foruma Yayınla"
 
 #. module: website_helpdesk_forum
 #: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_forum__filter_for_helpdesk_wizard
 msgid "Restrict to Ticket Team Forums"
-msgstr "Bilet Ekibi Forumlarıyla Sınırla"
+msgstr "Talep Ekibi Forumlarıyla Sınırla"
 
 #. module: website_helpdesk_forum
 #. odoo-python
@@ -327,7 +327,7 @@ msgstr "Forumda Paylaş"
 #. odoo-python
 #: code:addons/website_helpdesk_forum/wizards/share_forum_wizard.py:0
 msgid "Shared this ticket on the community forum:"
-msgstr "Bu bilet topluluk forumunda paylaşıldı:"
+msgstr "Bu talep topluluk forumunda paylaşıldı:"
 
 #. module: website_helpdesk_forum
 #: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__tag_ids
@@ -343,7 +343,7 @@ msgstr "Seçilen forum sorusu bulunamadı."
 #. module: website_helpdesk_forum
 #: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__ticket_id
 msgid "Ticket"
-msgstr "Bilet"
+msgstr "Talep"
 
 #. module: website_helpdesk_forum
 #: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__title
