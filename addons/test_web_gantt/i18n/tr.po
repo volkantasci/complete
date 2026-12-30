@@ -1,0 +1,1156 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* test_web_gantt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:55+0000\n"
+"PO-Revision-Date: 2026-12-30 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: test_web_gantt
+#: model:ir.module.module,description:base.module_test_web_gantt
+msgid ""
+"# test_web_gantt\n"
+"\n"
+"Test models and a scratch host for the [Gantt view](../web_gantt/README.md).\n"
+"Hidden module, never installed in production. User documentation:\n"
+"[docs/modules/gantt_view.md](../../docs/modules/gantt_view.md).\n"
+"\n"
+"## What it holds\n"
+"\n"
+"- **Two test models**: `test.web.gantt.pill` (date-and-time start and stop,\n"
+"  parent, dependency relations, properties) and `test.web.gantt.pill2` (date\n"
+"  start and stop, no properties). On the first model internal users may only\n"
+"  read and Settings administrators have full rights; on the second every\n"
+"  internal user may read, create, change and delete. So an ordinary internal\n"
+"  user is the read-only (restricted) user of the editing tests on the first\n"
+"  model, and can still create on the second.\n"
+"- **The scratch host**: custom fields on `test.web.gantt.pill` created as data\n"
+"  (`x_progress`, `x_color`, `x_flagged`, `x_done`, `x_contact`, `x_tags`);\n"
+"  fourteen Gantt views H1 to H12, H14 and H15 (main, grouped by parent, by\n"
+"  parent and contact, by tags, minimal, labels in sparse mode, custom popover,\n"
+"  empty with and without sample data, dated, colour by contact, unavailability,\n"
+"  and the two mixed-type views), the editing hosts H16 to H29, the drag hosts H30 to H32 and the multi-create hosts H33 to H41 (below), their\n"
+"  window actions (view modes\n"
+"  `gantt,list,form`) and a top menu **Gantt Host**.\n"
+"- **H16 to H29, the editing hosts** (slice 002b). H16: the default form view\n"
+"  (priority 1: name, parent, contact, tags, dates, colour, progress) and list\n"
+"  view of the first model, and an action with only list and form. H17: a view\n"
+"  with the short form (`form_view_id`) and no planning. H18: no planning\n"
+"  (a click creates). H19: `edit=\"0\"` with a popover switch. H20: `create=\"0\"`.\n"
+"  H21: `delete=\"0\"`, no planning. H22: a create action (`on_create`, a short\n"
+"  form in a dialog, \"Host quick create\"). H23: `cell_create=\"0\"`, no planning.\n"
+"  H24: a popover with an editable switch and an Archive button. H25: the\n"
+"  date-only model without planning. H26 and H27: H18's view grouped by parent\n"
+"  (with a default parent) and by tags. H28: no planning, `edit` and `delete`\n"
+"  explicitly yes. H29: the same with its own form view, which also says yes to\n"
+"  edit, create and delete. Each has an action and a menu entry under\n"
+"  **Gantt Host**; the new actions open in `gantt,list,form`.\n"
+"- **H30 to H32, the drag hosts** (slice 002b2), each with an action and a menu\n"
+"  entry under **Gantt Host**. H30: the view of the editing hosts without\n"
+"  planning, grouped by Parent and then by Created by (a read-only field, so its\n"
+"  rows refuse drops). H31: the same view with `disable_drag_drop` on and no\n"
+"  grouping. H32: H30's view grouped by Parent, Created by and Contact.\n"
+"- **H33 to H41, the multi-create and schedule hosts** (slice 002b3), each with an\n"
+"  action and a menu entry under **Gantt Host**. H33: the first model with a\n"
+"  template form (`multi_create_view`), ungrouped. H34: the same view grouped by\n"
+"  Parent and Contact. H35: the date-only model with a template form and no\n"
+"  planning. H36 and H37: scheduling on, no planning, ungrouped and grouped by\n"
+"  Parent. H38: an empty view with sample data and scheduling. H39: scheduling\n"
+"  with `edit=\"0\"`. H40: template form and scheduling together. H41: H36's view\n"
+"  grouped by Parent and Created by (a read-only field, so no row accepts a\n"
+"  panel drop).\n"
+"- **H42 to H54, the dependency hosts** (slice 002c). Two float host fields,\n"
+"  **Buffer before** and **Buffer after** (`x_buffer_before`, `x_buffer_after`),\n"
+"  and links between existing records written by the builder (Design blocks\n"
+"  Build, Build blocks Test, Review blocks Overlap A, and on the date-only model\n"
+"  Three days blocks Day one; buffers 24/12 on Design and 12/24 on Review). H42:\n"
+"  dependency arrows, grouped by Parent. H43: the same view grouped by Tags.\n"
+"  H44: adds the two buffer fields. H45: the date-only model with dependencies.\n"
+"  H46 and H47: H42's and H45's views opened on 12 June 2030 for the prepared\n"
+"  records below. H48: dependencies with a template form (multi-create). H49:\n"
+"  `edit=\"0\"`. H50: an empty sample view with dependencies. H51 to H53: H36's\n"
+"  scheduling view with a date filter in the action's domain (plain, under \"or\",\n"
+"  negated). H54: `edit=\"1\"` explicitly, for the restricted user.\n"
+"- **The prepared rescheduling records**:\n"
+"  `test.web.gantt.pill._tl_build_reschedule_records()` deletes any leftover and\n"
+"  creates Chain A, B, C and the cyclic Loop 1 and 2 on the first model and Chain\n"
+"  A and B on the date-only model (June 2030, created by the administrator); it\n"
+"  returns them by name (`dated Chain A` and `dated Chain B` for the second\n"
+"  model). `_tl_drop_reschedule_records()` deletes them by name on both models.\n"
+"- **The template forms**: two small forms with priority 99, one per model\n"
+"  (`host_form_template_one`: name required, contact, tags, colour;\n"
+"  `host_form_template_two`: name required). The date-only model also gets an\n"
+"  explicit default form (priority 1) so that its create dialogs have a fixed\n"
+"  layout.\n"
+"- **The right-to-left user**: `test.web.gantt.pill._tl_rtl_user(env=None)`\n"
+"  activates Arabic (`ar_001`) with its translations and returns the user\n"
+"  \"RTL Admin\" (login and password `rtl`, the administrator's groups and time\n"
+"  zone), creating it when missing and returning the same one afterwards. The\n"
+"  module's data and demo files **do not call it** and activate no language: a\n"
+"  database installed with the demo data keeps the languages it had. Tests and\n"
+"  verifiers that need the user call the helper themselves (an Odoo shell, or a\n"
+"  `-i`-time test: `env['test.web.gantt.pill']._tl_rtl_user()`).\n"
+"- **H13, the search view**: a search view with an **Archived** filter and\n"
+"  group-bys for parent, contact and tags; it is the search view of every action\n"
+"  on the first model (not of H10, which has its own model). Archived records\n"
+"  are reached through its filter.\n"
+"- **H14 and H15, mixed field types**: a host field **Day** (`x_day`, date only)\n"
+"  and two views over the records whose name starts with \"MIX\": H14 starts at\n"
+"  Day and stops at the stop datetime, H15 starts at the start datetime and\n"
+"  stops at Day.\n"
+"- **Host records**: `test.web.gantt.pill._tl_build_host_records(today=None,\n"
+"  tz_offset_hours=3)` creates the records the scenarios need, around today in a\n"
+"  +3 hour browser time, among them the four **MIX** records (first, last,\n"
+"  before, after) at 10:00 and 12:00 UTC on their day that exercise the mixed\n"
+"  views, including the same-day case. The administrator (`base.user_admin`) creates\n"
+"  every record, so the \"Created by\" rows of H30 and H32 carry that name. Demo data calls it; tests that need the records call it\n"
+"  too (without demo data, as in CI). A second call **moves the records in\n"
+"  place**: they are found by name (archived ones too) and rewritten with the\n"
+"  full values of the table, so every id stays the same and a rebuild equals a\n"
+"  fresh build.\n"
+"- **Hook override for tests**: `test.web.gantt.pill` overrides\n"
+"  `_gantt_unavailability` and `_gantt_progress_bar`. When the system parameter\n"
+"  `test_web_gantt.hook_answers` holds JSON of the shape\n"
+"  `{\"unavailability\": {field: {id: [{\"start\": ..., \"stop\": ...}]}}, \"progress\":\n"
+"  {field: {id: {\"value\": ..., \"max_value\": ..., \"warning\": ...}}}}` the override\n"
+"  answers from it; with no parameter it returns the (empty) base answer.\n"
+"\n"
+"## Slice 002c: running its tests\n"
+"\n"
+"- **Tours:** `--test-tags /test_web_gantt:TestTimelineDependencyTours` and\n"
+"  `/test_web_gantt:TestTimelineRescheduleTours`, on a database where the module\n"
+"  is installed or updated (`-u test_web_gantt,web_gantt` on an existing one, as\n"
+"  `-i` of an installed module runs no tests). The tours build the records they\n"
+"  need and put the links they change back afterwards.\n"
+"- **The clock D0:** the H42 tours and the probes run with the browser clock set\n"
+"  to 12 November 2026, 12:00 (`D0` in the two tour classes), so \"today\" and the\n"
+"  positions of the host records are the same on every day; the browser zone is\n"
+"  three hours ahead of UTC for the probes and for the A77 tour, and the\n"
+"  server's own clock decides only the plain-write scenarios on H42 (its records\n"
+"  lie in the past). Tours on H46 and H47 (June 2030) use the browser's own\n"
+"  clock, since their action sets the date.\n"
+"- **Probes:** `--test-tags timeline_probes/test_web_gantt:TimelineDependencyProbes`\n"
+"  on a database with `-i test_web_gantt,web_enterprise`; without\n"
+"  `web_enterprise` the dark readings are skipped. Expected values are copied\n"
+"  from the spec into `tests/timeline_dependency_probe_values.py`. Three\n"
+"  readings are **not compared**, by ruling, and the probe class logs them\n"
+"  (`PROBE-SKIPPED`) instead of failing: M4 and M11 (the original's empty\n"
+"  outline element; decision D5 says no outline is drawn), and in M49 the\n"
+"  `overflow` of the week header (the sticky label would stop following the\n"
+"  scroll if it were hidden, T19-2) and its `geometry.x`, which differs by one\n"
+"  pixel because of the centring of the focus day by earlier slices (T19-3).\n"
+"- **Screenshots:** `--test-tags gantt_dependency_screens --screenshots <dir>`\n"
+"  with the mounted directory as described below; the files 75 to 88 land in\n"
+"  `<dir>/gantt_view/`.\n"
+"- **Prepared records:** the helpers `_tl_build_reschedule_records()` and\n"
+"  `_tl_drop_reschedule_records()` of `test.web.gantt.pill` (above) give the\n"
+"  chains, loops and date-only records the rescheduling tests use; they are\n"
+"  created by the test, never by the demo data, so tests pass with and without\n"
+"  demo data.\n"
+"\n"
+"## Tests\n"
+"\n"
+"| Where | What |\n"
+"|---|---|\n"
+"| `tests/test_install.py`, `test_view_type.py`, `test_validation.py`, `test_default_view.py`, `test_gantt_data.py`, `test_access_rights.py`, `test_host.py` | Backend tests: view type and action mode, validator messages, generated view, `get_gantt_data` (grouping, paging, date-only fields, archived records, hooks), access, host data. |\n"
+"| `static/tests/tours/timeline_tours.js`, `tests/test_tours.py` | Tours for behaviour that needs the live client: scrolling to today, remembered range, restoring the view after the list, row header scrolling, group row hover. |\n"
+"| `tests/test_probes.py` (tag `timeline_probes`) | Opens the host views in a real Chrome, light and dark, desktop and phone, and compares measured styles and geometry with the spec's values. The dark probes are skipped without `web_enterprise`. Newer probes cover the scroll area reaching the view bottom (M65, with scrollbars turned on and a check that a scrollbar is drawn there), the custom line's date width, padding and Apply position (M73, M75), the date colour while a picker is open (M76, including a click inside the picker) and the phone bar spacing (M77 to M79, with a touch variant). |\n"
+"| `static/tests/tours/timeline_edit_tours.js`, `tests/test_edit_tours.py` | Editing tours (scenarios A8 to A49c of slice 002b): selection and create dialog, edge scrolling on desktop and phone (mouse and touch), plan dialog from a row, Create New in the plan dialog, opening and renaming, the dialog waiting for a write, delete and keep, the restricted user, explicit-yes views (A1b read-only dialog, A1c server refusals), phone taps, long press, mouse drag and popover, New on the week in a Monday-first language, create and search, the popover switch, planning on a date-only model. |\n"
+"| `tests/test_edit_host.py` | Backend tests of the editing hosts: H16 to H29 load with their options, the loader switches create, edit and delete off for the restricted user unless the view says yes (and the same for the forms), internal users read-only on the first model. |\n"
+"| `tests/test_edit_probes.py` + `tests/timeline_edit_probe_values.py` (tag `timeline_probes`, class `TimelineEditProbes`) | Probes M1 to M37 of slice 002b in a real Chrome, light and dark, desktop and phone (with the middle-zone phone gesture and a touch variant): selection highlight and badges, New button, popover buttons, dialog sizes, Remove, the deletion box. Expected values are in the values file. |\n"
+"| `static/tests/tours/timeline_drag_tours.js`, `tests/test_drag_tours.py` (class `TestTimelineDragTours`) | Drag tours of slice 002b2 (the scenarios of A1 to A76 that need the live client): moves, copies, Ctrl during a move, Undo and its notification, refused drops, read-only grouping rows, resizes and invalid ones, locks, edge scrolling, date-only fields, right-to-left, the phone with touch emulation, plus the notes on 002a and 002b (focus date, click lock, offline deletion, read-only button, empty-value rows). |\n"
+"| `tests/test_drag_host.py` | Backend tests: H30 to H32 views, actions and menus, the `rtl` user helper (and the Arabic unit words reaching the browser), and the undo method `gantt_undo_drag_drop` (reschedule, copy, missing record, empty mapping, unknown kind, access error). |\n"
+"| `tests/test_drag_probes.py` + `tests/timeline_drag_probe_values.py` (tag `timeline_probes`, class `TimelineDragProbes`) | Probes M1 to M61 of slice 002b2 in a real Chrome, light and dark, desktop and phone: move, copy, handles, resize, locks, notifications, right-to-left badges, the plan dialog's search bar. Run only these with `--test-tags timeline_probes/test_web_gantt:TimelineDragProbes`. |\n"
+"| `static/tests/tours/timeline_multi_tours.js`, `tests/test_multi_tours.py` (class `TestTimelineMultiTours`) | Tours of slice 002b3 for the scenarios that need the live client: selecting by click, drawing and headers, the buttons, the template form popover, the stored records after Add and Delete (checked by the Python test after the tour), the side panel, Load more, dragging onto the grid and onto the drop zone, resizing, closing and reopening, the phone. Real pointer events come from `tests/timeline_real_pointer.py`. |\n"
+"| `tests/test_dependency_host.py` (class `TestDependencyHost`) | Backend tests: H42 to H54 load with their attributes, actions and contexts, the buffer fields, the dependency links and buffers kept by a rebuild, the prepared rescheduling records, the restricted user's edit flag. |\n"
+"| `tests/test_reschedule.py` (classes `TestReschedule`, `TestRescheduleDates`) | Backend tests of the server rescheduling on the prepared records: both methods, forward, backward and only-stop cases, plain writes (past start, no stop, no dates), the past error and the rollback, cycles, a blocker without dates, property sub-fields, a user who may read but not write, the unknown method, the rollback method, and the same cases on the date-only model in whole days (with the clock frozen where the result depends on it). |\n"
+"| `static/tests/tours/timeline_dependency_tours.js`, `tests/test_dependency_tours.py` (class `TestTimelineDependencyTours`) | Tours of slice 002c for the arrows, drawing, removal, the method menu and switch, buffers, the phone and sample cases: which arrows (also after a range step or a search), colours, highlight and layering, handles, drawing with the exact gesture, touch, locked pills, hidden arrows, stored choices, no arrow lit after a gesture. Shared helpers (`realMouse` and the others) are exported from this file. |\n"
+"| `static/tests/tours/timeline_reschedule_tours.js`, `tests/test_reschedule_tours.py` (class `TestTimelineRescheduleTours`) | Tours of the rescheduling by a real move or resize: both methods, the notification and Undo, warnings, no-op drops, the phone, the date-only model, a move across rows with Undo, two writes in a row, and the week header label of another year. The H46 and H47 tours use the browser's own clock; the H42 ones use the fixed clock below. |\n"
+"| `tests/test_dependency_probes.py` + `tests/timeline_dependency_probe_values.py` (tag `timeline_probes`, class `TimelineDependencyProbes`) | Probes M1 to M50 of slice 002c in a real Chrome, light and dark, desktop and phone: arrows, handles, drawing, the method menu, notifications, buffer bands, the side panel line and the week header. Only these: `--test-tags timeline_probes/test_web_gantt:TimelineDependencyProbes`. |\n"
+"| `tests/test_multi_host.py` | Backend tests: H33 to H41 load with their options, the template forms, the explicit default form, and the builder that moves records in place and keeps their ids. |\n"
+"| `tests/test_multi_probes.py` + `tests/timeline_multi_probe_values.py` (tag `timeline_probes`, class `TimelineMultiProbes`) | Probes M1 to M74 of slice 002b3 in a real Chrome, light and dark, desktop and phone: selection tint, buttons, popover, panel, strip, drop zone, row header widths, text selection. Only these: `--test-tags timeline_probes/test_web_gantt:TimelineMultiProbes`. |\n"
+"| `tests/test_dependency_screens.py` (tag `gantt_dependency_screens`, class `TimelineDependencyScreens`) | The documentation screenshots 75 to 88 of `gantt_view` (arrows, handles, drawing, method menu, buffers, rescheduling, a loop, the date-only model), on demand, not part of the normal run. |\n"
+"| `tests/test_multi_screens.py` (tag `gantt_multi_screens`) | The documentation screenshots 53 to 74 of `gantt_view`, on demand, not part of the normal run. |\n"
+"| `tests/test_drag_screens.py` (tag `gantt_drag_screens`) | The documentation screenshots 33 to 52 of `gantt_view`, on demand, not part of the normal run. |\n"
+"| `tests/test_screens.py` (tag `gantt_view_screens`) | Takes the documentation screenshots on demand, the phone ones on an emulated touch phone; not part of the normal run. |\n"
+"| `tests/test_edit_screens.py` (tag `gantt_edit_screens`) | The same for the editing screens, images 20 to 32 of `gantt_view`, on demand. |\n"
+"\n"
+"The Hoot tests of the browser view, among them the editing ones, are in\n"
+"[`web_gantt`](../web_gantt/README.md#tests).\n"
+"\n"
+"```\n"
+"make test MODULES=web_gantt,test_web_gantt\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers), with `-i\n"
+"test_web_gantt,web_enterprise --with-demo --test-tags /web_gantt,/test_web_gantt`\n"
+"for a demo run. Probes: `--test-tags timeline_probes/test_web_gantt`. A probe page opens\n"
+"with the viewport's own touch setting (touch for the phone, none for the\n"
+"desktop); the `touch` option of the probe's `page` overrides it, for example to\n"
+"read the phone without touch.\n"
+"Screenshots: `--test-tags gantt_view_screens --screenshots <dir>` (and\n"
+"`gantt_edit_screens`, `gantt_drag_screens`) on a database with\n"
+"`web_enterprise`; the files land in `<dir>/gantt_view/`. Write them under the\n"
+"git-ignored `.cache/` of the checkout through a bind mount, as the\n"
+"[web_enterprise](../web_enterprise/README.md) screenshots do. Create\n"
+"the directory yourself and make it writable for the container's user (the run\n"
+"is not root), then:\n"
+"\n"
+"```\n"
+"mkdir -p /path/to/complete/.cache/gantt_multi_screens\n"
+"chmod 777 /path/to/complete/.cache/gantt_multi_screens\n"
+"podman compose --env-file docker/versions.env --env-file docker/.env -f docker/compose.yaml run --rm -v /path/to/complete/.cache/gantt_multi_screens:/mnt/cwg_shots odoo odoo -d <db> -i test_web_gantt,web_enterprise --with-demo --screenshots /mnt/cwg_shots --test-tags gantt_multi_screens --stop-after-init\n"
+"```\n"
+"\n"
+"The files (images 53 to 74) land in `.cache/gantt_multi_screens/gantt_view/`;\n"
+"copy the ones you keep into `docs/assets/gantt_view/`. Drag tours:\n"
+"`--test-tags /test_web_gantt:TestTimelineDragTours`; host and undo tests:\n"
+"`/test_web_gantt:TestTimelineDragHost` and\n"
+"`/test_web_gantt:TestTimelineUndoMethod`.\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Spec packages: slices 002a-gantt-display, 002b-gantt-editing,\n"
+"002b2-gantt-drag-resize, 002b3-gantt-multi-create and 002c-gantt-dependencies. The provenance record is\n"
+"`provenance/test_web_gantt.yaml`. See\n"
+"[docs/module-authoring.md](../../docs/module-authoring.md).\n"
+msgstr ""
+"# test_web_gantt\n"
+"\n"
+"[Gantt görünümü](../web_gantt/README.md) için test modelleri ve bir "
+"deneme ana makinesi. Gizli modül, asla üretimde kurulmaz. Kullanıcı "
+"belgeleri: "
+"[docs/modules/gantt_view.md](../../docs/modules/gantt_view.md).\n"
+"\n"
+"## İçerdikleri\n"
+"\n"
+"- **İki test modeli**: `test.web.gantt.pill` (tarih ve saat başlangıç "
+"ve bitiş, üst öğe, bağımlılık ilişkileri, özellikler) ve "
+"`test.web.gantt.pill2` (tarih başlangıç ve bitiş, özellik yok). İlk "
+"modelde dahili kullanıcılar yalnızca okuyabilir ve Ayarlar yöneticileri "
+"tam haklara sahiptir; ikinci modelde her dahili kullanıcı okuyabilir, "
+"oluşturabilir, değiştirebilir ve silebilir. Böylece sıradan bir dahili "
+"kullanıcı, ilk modeldeki düzenleme testlerinin salt okunur (kısıtlı) "
+"kullanıcısıdır ve ikinci modelde yine oluşturma yapabilir.\n"
+"- **Deneme ana makinesi**: veri olarak oluşturulan "
+"`test.web.gantt.pill` üzerindeki özel alanlar (`x_progress`, `x_color`, "
+"`x_flagged`, `x_done`, `x_contact`, `x_tags`); on dört Gantt görünümü "
+"H1'den H12'ye, H14 ve H15 (ana, üst öğeye göre gruplanmış, üst öğe ve "
+"kontağa göre, etiketlere göre, asgari, seyrek modda etiketler, özel "
+"açılır pencere, örnek verili ve örnek verisiz boş, tarihli, kontağa "
+"göre renk, kullanılamazlık ve iki karma tür görünümü), düzenleme ana "
+"makineleri H16'dan H29'a, sürükleme ana makineleri H30'dan H32'ye ve "
+"çoklu oluşturma ana makineleri H33'ten H41'e (aşağıda), bunların "
+"pencere eylemleri (görünüm modları `gantt,list,form`) ve bir üst menü "
+"**Gantt Ana Makinesi**.\n"
+"- **H16'dan H29'a, düzenleme ana makineleri** (dilim 002b). H16: ilk "
+"modelin varsayılan form görünümü (öncelik 1: ad, üst, kontak, "
+"etiketler, tarihler, renk, ilerleme) ve liste görünümü ile yalnızca "
+"liste ve formdan oluşan bir eylem. H17: kısa formlu (`form_view_id`) ve "
+"planlamasız bir görünüm. H18: planlama yok (tıklama oluşturur). H19: "
+"açılır pencere anahtarlı `edit=\"0\"`. H20: `create=\"0\"`. H21: "
+"`delete=\"0\"`, planlama yok. H22: bir oluşturma eylemi (`on_create`, "
+"iletişim kutusunda kısa form, \"Ana makine hızlı oluştur\"). H23: "
+"`cell_create=\"0\"`, planlama yok. H24: düzenlenebilir anahtarlı ve "
+"Arşivle düğmeli bir açılır pencere. H25: planlamasız yalnızca tarih "
+"modeli. H26 ve H27: H18'in görünümü üst öğeye göre (varsayılan üst "
+"öğeyle) ve etiketlere göre gruplanmış. H28: planlama yok, `edit` ve "
+"`delete` açıkça evet. H29: düzenleme, oluşturma ve silmeye de evet "
+"diyen kendi form görünümüyle aynısı. Her birinin **Gantt Ana Makinesi** "
+"altında bir eylemi ve bir menü girişi vardır; yeni eylemler "
+"`gantt,list,form` içinde açılır.\n"
+"- **H30'dan H32'ye, sürükleme ana makineleri** (dilim 002b2), her "
+"birinin **Gantt Ana Makinesi** altında bir eylemi ve bir menü girişi "
+"vardır. H30: düzenleme ana makinelerinin planlamasız görünümü, Üst "
+"öğeye ve ardından Oluşturana göre gruplanmış (salt okunur bir alan "
+"olduğundan satırları bırakmayı reddeder). H31: `disable_drag_drop` açık "
+"ve gruplamasız aynı görünüm. H32: H30'un görünümü Üst öğe, Oluşturan ve "
+"Kontağa göre gruplanmış.\n"
+"- **H33'ten H41'e, çoklu oluşturma ve çizelgeleme ana makineleri** "
+"(dilim 002b3), her birinin **Gantt Ana Makinesi** altında bir eylemi ve "
+"bir menü girişi vardır. H33: şablon formlu (`multi_create_view`) ilk "
+"model, gruplanmamış. H34: aynı görünüm Üst öğe ve Kontağa göre "
+"gruplanmış. H35: şablon formlu ve planlamasız yalnızca tarih modeli. "
+"H36 ve H37: çizelgeleme açık, planlama yok, gruplanmamış ve Üst öğeye "
+"göre gruplanmış. H38: örnek verili ve çizelgelemeli boş bir görünüm. "
+"H39: `edit=\"0\"` ile çizelgeleme. H40: şablon formu ve çizelgeleme "
+"birlikte. H41: H36'nın görünümü Üst öğe ve Oluşturana göre gruplanmış "
+"(salt okunur bir alan olduğundan hiçbir satır panel bırakmayı kabul "
+"etmez).\n"
+"- **H42'den H54'e, bağımlılık ana makineleri** (dilim 002c). İki "
+"ondalık ana makine alanı, **Önceki tampon** ve **Sonraki tampon** "
+"(`x_buffer_before`, `x_buffer_after`) ve oluşturucu tarafından yazılan "
+"mevcut kayıtlar arasında bağlantılar (Design, Build'i engeller; Build, "
+"Test'i engeller; Review, Overlap A'yı engeller; yalnızca tarih "
+"modelinde Three days, Day one'ı engeller; Design'da tamponlar 24/12, "
+"Review'da 12/24). H42: bağımlılık okları, Üst öğeye göre gruplanmış. "
+"H43: aynı görünüm Etiketlere göre gruplanmış. H44: iki tampon alanını "
+"ekler. H45: bağımlılıklı yalnızca tarih modeli. H46 ve H47: H42'nin ve "
+"H45'in görünümleri aşağıdaki hazırlanmış kayıtlar için 12 Haziran "
+"2030'da açılır. H48: şablon formlu bağımlılıklar (çoklu oluşturma). "
+"H49: `edit=\"0\"`. H50: bağımlılıklı örnekli boş görünüm. H51'den H53'e: "
+"eylemin alan adında tarih filtresi bulunan H36'nın çizelgeleme görünümü "
+"(düz, \"or\" altında, olumsuzlanmış). H54: kısıtlı kullanıcı için açıkça "
+"`edit=\"1\"`.\n"
+"- **Hazırlanmış yeniden çizelgeleme kayıtları**: "
+"`test.web.gantt.pill._tl_build_reschedule_records()` kalanları siler ve "
+"ilk modelde Chain A, B, C ile döngüsel Loop 1 ve 2'yi, yalnızca tarih "
+"modelinde Chain A ve B'yi oluşturur (Haziran 2030, yönetici tarafından "
+"oluşturulur); bunları adla döndürür (ikinci model için `dated Chain A` "
+"ve `dated Chain B`). `_tl_drop_reschedule_records()` her iki modelde "
+"bunları adla siler.\n"
+"- **Şablon formları**: öncelik 99 ile iki küçük form, model başına bir "
+"tane (`host_form_template_one`: ad zorunlu, kontak, etiketler, renk; "
+"`host_form_template_two`: ad zorunlu). Yalnızca tarih modeli ayrıca "
+"açık bir varsayılan form (öncelik 1) alır, böylece oluşturma iletişim "
+"kutuları sabit bir düzene sahip olur.\n"
+"- **Sağdan sola kullanıcı**: "
+"`test.web.gantt.pill._tl_rtl_user(env=None)` Arapçayı (`ar_001`) "
+"çevirileriyle etkinleştirir ve \"RTL Admin\" kullanıcısını döndürür "
+"(oturum adı ve parola `rtl`, yöneticinin grupları ve saat dilimi), "
+"yoksa oluşturur ve sonrasında aynı kullanıcıyı döndürür. Modülün veri "
+"ve demo dosyaları **bunu çağırmaz** ve hiçbir dili etkinleştirmez: demo "
+"verisiyle kurulan bir veritabanı sahip olduğu dilleri korur. Bu "
+"kullanıcıya ihtiyaç duyan testler ve doğrulayıcılar yardımcıyı "
+"kendileri çağırır (bir Odoo kabuğu veya `-i` anındaki bir test: "
+"`env['test.web.gantt.pill']._tl_rtl_user()`).\n"
+"- **H13, arama görünümü**: **Arşivlendi** filtresi ve üst öğe, kontak "
+"ve etiketler için gruplamalara sahip bir arama görünümü; ilk modeldeki "
+"her eylemin arama görünümüdür (kendi modeli olan H10'un değil). "
+"Arşivlenmiş kayıtlara filtresi aracılığıyla erişilir.\n"
+"- **H14 ve H15, karma alan türleri**: bir ana makine alanı **Gün** "
+"(`x_day`, yalnızca tarih) ve adı \"MIX\" ile başlayan kayıtlar üzerinde "
+"iki görünüm: H14 Gün'de başlar ve bitiş tarih-saatinde durur, H15 "
+"başlangıç tarih-saatinde başlar ve Gün'de durur.\n"
+"- **Ana makine kayıtları**: "
+"`test.web.gantt.pill._tl_build_host_records(today=None, "
+"tz_offset_hours=3)` senaryoların ihtiyaç duyduğu kayıtları, bugün "
+"etrafında +3 saatlik tarayıcı zamanında oluşturur; bunların arasında "
+"karma görünümleri sınayan, aynı gün durumu dahil, kendi günlerinde "
+"10:00 ve 12:00 UTC'deki dört **MIX** kaydı (ilk, son, önce, sonra) "
+"vardır. Her kaydı yönetici (`base.user_admin`) oluşturur, bu nedenle "
+"H30 ve H32'nin \"Oluşturan\" satırları bu adı taşır. Demo verisi bunu "
+"çağırır; kayıtlara ihtiyaç duyan testler de çağırır (demo verisi "
+"olmadan, CI'da olduğu gibi). İkinci bir çağrı **kayıtları yerinde "
+"taşır**: adla (arşivlenmiş olanlar dahil) bulunur ve tablonun tam "
+"değerleriyle yeniden yazılır, böylece her kimlik aynı kalır ve yeniden "
+"oluşturma taze bir oluşturmaya eşit olur.\n"
+"- **Testler için kanca geçersiz kılma**: `test.web.gantt.pill` "
+"`_gantt_unavailability` ve `_gantt_progress_bar` metotlarını geçersiz "
+"kılar. `test_web_gantt.hook_answers` sistem parametresi "
+"`{\"unavailability\": {field: {id: [{\"start\": ..., \"stop\": ...}]}}, "
+"\"progress\": {field: {id: {\"value\": ..., \"max_value\": ..., \"warning\": "
+"...}}}}` biçiminde JSON tuttuğunda geçersiz kılma ondan yanıt verir; "
+"parametre yokken (boş) temel yanıtı döndürür.\n"
+"\n"
+"## Dilim 002c: testlerini çalıştırma\n"
+"\n"
+"- **Turlar:** `--test-tags /test_web_gantt:TestTimelineDependencyTours` "
+"ve `/test_web_gantt:TestTimelineRescheduleTours`, modülün kurulu veya "
+"güncel olduğu bir veritabanında (mevcut bir veritabanında `-u "
+"test_web_gantt,web_gantt`, çünkü kurulu bir modülün `-i`'si test "
+"çalıştırmaz). Turlar ihtiyaç duydukları kayıtları oluşturur ve "
+"değiştirdikleri bağlantıları sonrasında geri koyar.\n"
+"- **Saat D0:** H42 turları ve sondalar tarayıcı saati 12 Kasım 2026, "
+"12:00'ye ayarlanmış olarak çalışır (iki tur sınıfında `D0`), böylece "
+"\"bugün\" ve ana makine kayıtlarının konumları her gün aynıdır; tarayıcı "
+"dilimi sondalarda ve A77 turunda UTC'den üç saat ileridedir ve "
+"sunucunun kendi saati yalnızca H42'deki düz yazma senaryolarına karar "
+"verir (kayıtları geçmiştedir). H46 ve H47 turları (Haziran 2030) "
+"tarayıcının kendi saatini kullanır, çünkü eylemleri tarihi ayarlar.\n"
+"- **Sondalar:** `-i test_web_gantt,web_enterprise` içeren bir "
+"veritabanında `--test-tags "
+"timeline_probes/test_web_gantt:TimelineDependencyProbes`; "
+"`web_enterprise` olmadan koyu okumalar atlanır. Beklenen değerler "
+"belirtimden `tests/timeline_dependency_probe_values.py` dosyasına "
+"kopyalanır. Üç okuma karar gereği **karşılaştırılmaz** ve sonda sınıfı "
+"başarısız olmak yerine bunları günlüğe yazar (`PROBE-SKIPPED`): M4 ve "
+"M11 (orijinalin boş anahat öğesi; D5 kararı hiç anahat çizilmediğini "
+"söyler) ve M49'da hafta başlığının `overflow` değeri (yapışkan etiket "
+"gizlenseydi kaydırmayı izlemeyi bırakırdı, T19-2) ve önceki dilimlerin "
+"odak gününü ortalaması nedeniyle bir piksel farklı olan `geometry.x` "
+"değeri (T19-3).\n"
+"- **Ekran görüntüleri:** aşağıda açıklandığı gibi bağlanmış dizinle "
+"`--test-tags gantt_dependency_screens --screenshots <dir>`; 75'ten 88'e "
+"kadar olan dosyalar `<dir>/gantt_view/` içine düşer.\n"
+"- **Hazırlanmış kayıtlar:** `test.web.gantt.pill`'in (yukarıda) "
+"`_tl_build_reschedule_records()` ve `_tl_drop_reschedule_records()` "
+"yardımcıları yeniden çizelgeleme testlerinin kullandığı zincirleri, "
+"döngüleri ve yalnızca tarih kayıtlarını sağlar; bunlar test tarafından "
+"oluşturulur, asla demo verisi tarafından değil, böylece testler demo "
+"verisiyle ve demo verisi olmadan geçer.\n"
+"\n"
+"## Testler\n"
+"\n"
+"| Nerede | Ne |\n"
+"|---|---|\n"
+"| `tests/test_install.py`, `test_view_type.py`, `test_validation.py`, "
+"`test_default_view.py`, `test_gantt_data.py`, `test_access_rights.py`, "
+"`test_host.py` | Arka uç testleri: görünüm türü ve eylem modu, "
+"doğrulayıcı mesajları, oluşturulan görünüm, `get_gantt_data` (gruplama, "
+"sayfalama, yalnızca tarih alanları, arşivlenmiş kayıtlar, kancalar), "
+"erişim, ana makine verisi. |\n"
+"| `static/tests/tours/timeline_tours.js`, `tests/test_tours.py` | Canlı "
+"istemci gerektiren davranış turları: bugüne kaydırma, hatırlanan "
+"aralık, listeden sonra görünümü geri yükleme, satır başlığı kaydırma, "
+"grup satırı üzerine gelme. |\n"
+"| `tests/test_probes.py` (etiket `timeline_probes`) | Ana makine "
+"görünümlerini gerçek bir Chrome'da, açık ve koyu, masaüstü ve telefonda "
+"açar ve ölçülen stilleri ve geometriyi belirtimin değerleriyle "
+"karşılaştırır. Koyu sondalar `web_enterprise` olmadan atlanır. Daha "
+"yeni sondalar görünüm altına ulaşan kaydırma alanını (M65, kaydırma "
+"çubukları açıkken ve orada bir kaydırma çubuğu çizildiğinin "
+"kontrolüyle), özel satırın tarih genişliğini, iç boşluğunu ve Uygula "
+"konumunu (M73, M75), seçici açıkken tarih rengini (M76, seçicinin içine "
+"bir tıklama dahil) ve telefon çubuğu aralığını (M77'den M79'a, dokunma "
+"varyantıyla) kapsar. |\n"
+"| `static/tests/tours/timeline_edit_tours.js`, "
+"`tests/test_edit_tours.py` | Düzenleme turları (dilim 002b'nin A8'den "
+"A49c'ye senaryoları): seçim ve oluşturma iletişim kutusu, masaüstü ve "
+"telefonda kenar kaydırma (fare ve dokunma), bir satırdan plan iletişim "
+"kutusu, plan iletişim kutusunda Yeni Oluştur, açma ve yeniden "
+"adlandırma, yazmayı bekleyen iletişim kutusu, silme ve tutma, kısıtlı "
+"kullanıcı, açık evet görünümleri (A1b salt okunur iletişim kutusu, A1c "
+"sunucu reddi), telefon dokunuşları, uzun basma, fare sürükleme ve "
+"açılır pencere, pazartesi başlangıçlı bir dilde haftada Yeni, oluşturma "
+"ve arama, açılır pencere anahtarı, yalnızca tarih modelinde planlama. |\n"
+"| `tests/test_edit_host.py` | Düzenleme ana makinelerinin arka uç "
+"testleri: H16'dan H29'a seçenekleriyle yüklenir, yükleyici kısıtlı "
+"kullanıcı için görünüm evet demedikçe oluşturma, düzenleme ve silmeyi "
+"kapatır (formlar için de aynısı), dahili kullanıcılar ilk modelde salt "
+"okunurdur. |\n"
+"| `tests/test_edit_probes.py` + `tests/timeline_edit_probe_values.py` "
+"(etiket `timeline_probes`, sınıf `TimelineEditProbes`) | Dilim 002b'nin "
+"M1'den M37'ye sondaları gerçek bir Chrome'da, açık ve koyu, masaüstü ve "
+"telefonda (orta bölge telefon hareketi ve dokunma varyantıyla): seçim "
+"vurgusu ve rozetleri, Yeni düğmesi, açılır pencere düğmeleri, iletişim "
+"kutusu boyutları, Kaldır, silme kutusu. Beklenen değerler değerler "
+"dosyasındadır. |\n"
+"| `static/tests/tours/timeline_drag_tours.js`, "
+"`tests/test_drag_tours.py` (sınıf `TestTimelineDragTours`) | Dilim "
+"002b2'nin sürükleme turları (A1'den A76'ya senaryolarından canlı "
+"istemci gerektirenler): taşıma, kopyalama, taşıma sırasında Ctrl, Geri "
+"Al ve bildirimi, reddedilen bırakmalar, salt okunur gruplama satırları, "
+"yeniden boyutlandırmalar ve geçersiz olanlar, kilitler, kenar kaydırma, "
+"yalnızca tarih alanları, sağdan sola, dokunma öykünmeli telefon, ayrıca "
+"002a ve 002b hakkındaki notlar (odak tarihi, tıklama kilidi, çevrimdışı "
+"silme, salt okunur düğme, boş değerli satırlar). |\n"
+"| `tests/test_drag_host.py` | Arka uç testleri: H30'dan H32'ye "
+"görünümler, eylemler ve menüler, `rtl` kullanıcı yardımcısı (ve "
+"tarayıcıya ulaşan Arapça birim sözcükleri) ve geri alma yöntemi "
+"`gantt_undo_drag_drop` (yeniden çizelgeleme, kopyalama, eksik kayıt, "
+"boş eşleme, bilinmeyen tür, erişim hatası). |\n"
+"| `tests/test_drag_probes.py` + `tests/timeline_drag_probe_values.py` "
+"(etiket `timeline_probes`, sınıf `TimelineDragProbes`) | Dilim "
+"002b2'nin M1'den M61'e sondaları gerçek bir Chrome'da, açık ve koyu, "
+"masaüstü ve telefonda: taşıma, kopyalama, tutamaçlar, yeniden "
+"boyutlandırma, kilitler, bildirimler, sağdan sola rozetleri, plan "
+"iletişim kutusunun arama çubuğu. Yalnızca bunları şununla çalıştırın: "
+"`--test-tags timeline_probes/test_web_gantt:TimelineDragProbes`. |\n"
+"| `static/tests/tours/timeline_multi_tours.js`, "
+"`tests/test_multi_tours.py` (sınıf `TestTimelineMultiTours`) | Dilim "
+"002b3'ün canlı istemci gerektiren senaryoları için turlar: tıklamayla "
+"seçim, çizim ve başlıklar, düğmeler, şablon formu açılır penceresi, "
+"Ekle ve Sil sonrası saklanan kayıtlar (tur sonrasında Python testi "
+"tarafından kontrol edilir), yan panel, Daha fazla yükle, ızgaraya ve "
+"bırakma alanına sürükleme, yeniden boyutlandırma, kapatma ve yeniden "
+"açma, telefon. Gerçek işaretçi olayları "
+"`tests/timeline_real_pointer.py` dosyasından gelir. |\n"
+"| `tests/test_dependency_host.py` (sınıf `TestDependencyHost`) | Arka "
+"uç testleri: H42'den H54'e öznitelikleri, eylemleri ve bağlamlarıyla "
+"yüklenir, tampon alanları, yeniden oluşturmada korunan bağımlılık "
+"bağlantıları ve tamponlar, hazırlanmış yeniden çizelgeleme kayıtları, "
+"kısıtlı kullanıcının düzenleme bayrağı. |\n"
+"| `tests/test_reschedule.py` (sınıflar `TestReschedule`, "
+"`TestRescheduleDates`) | Hazırlanmış kayıtlar üzerinde sunucu yeniden "
+"çizelgelemesinin arka uç testleri: her iki yöntem, ileri, geri ve "
+"yalnızca bitiş durumları, düz yazmalar (geçmiş başlangıç, bitiş yok, "
+"tarih yok), geçmiş hatası ve geri alma, döngüler, tarihsiz bir "
+"engelleyici, özellik alt alanları, okuyabilen ama yazamayan bir "
+"kullanıcı, bilinmeyen yöntem, geri alma yöntemi ve yalnızca tarih "
+"modelinde tam günlerde aynı durumlar (sonucun ona bağlı olduğu yerde "
+"saat dondurulmuş olarak). |\n"
+"| `static/tests/tours/timeline_dependency_tours.js`, "
+"`tests/test_dependency_tours.py` (sınıf `TestTimelineDependencyTours`) "
+"| Dilim 002c'nin oklar, çizim, kaldırma, yöntem menüsü ve anahtarı, "
+"tamponlar, telefon ve örnek durumlar için turları: hangi oklar (bir "
+"aralık adımından veya aramadan sonra da), renkler, vurgulama ve "
+"katmanlama, tutamaçlar, tam hareketle çizim, dokunma, kilitli "
+"kapsüller, gizli oklar, saklanan seçimler, bir hareketten sonra yanan "
+"ok yok. Paylaşılan yardımcılar (`realMouse` ve diğerleri) bu dosyadan "
+"dışa aktarılır. |\n"
+"| `static/tests/tours/timeline_reschedule_tours.js`, "
+"`tests/test_reschedule_tours.py` (sınıf `TestTimelineRescheduleTours`) "
+"| Gerçek bir taşıma veya yeniden boyutlandırmayla yeniden çizelgeleme "
+"turları: her iki yöntem, bildirim ve Geri Al, uyarılar, etkisiz "
+"bırakmalar, telefon, yalnızca tarih modeli, Geri Al ile satırlar arası "
+"taşıma, art arda iki yazma ve başka bir yılın hafta başlığı etiketi. "
+"H46 ve H47 turları tarayıcının kendi saatini kullanır; H42 olanlar "
+"aşağıdaki sabit saati kullanır. |\n"
+"| `tests/test_dependency_probes.py` + "
+"`tests/timeline_dependency_probe_values.py` (etiket `timeline_probes`, "
+"sınıf `TimelineDependencyProbes`) | Dilim 002c'nin M1'den M50'ye "
+"sondaları gerçek bir Chrome'da, açık ve koyu, masaüstü ve telefonda: "
+"oklar, tutamaçlar, çizim, yöntem menüsü, bildirimler, tampon bantları, "
+"yan panel çizgisi ve hafta başlığı. Yalnızca bunlar: `--test-tags "
+"timeline_probes/test_web_gantt:TimelineDependencyProbes`. |\n"
+"| `tests/test_multi_host.py` | Arka uç testleri: H33'ten H41'e "
+"seçenekleriyle yüklenir, şablon formları, açık varsayılan form ve "
+"kayıtları yerinde taşıyıp kimliklerini koruyan oluşturucu. |\n"
+"| `tests/test_multi_probes.py` + `tests/timeline_multi_probe_values.py` "
+"(etiket `timeline_probes`, sınıf `TimelineMultiProbes`) | Dilim "
+"002b3'ün M1'den M74'e sondaları gerçek bir Chrome'da, açık ve koyu, "
+"masaüstü ve telefonda: seçim tonu, düğmeler, açılır pencere, panel, "
+"şerit, bırakma alanı, satır başlığı genişlikleri, metin seçimi. "
+"Yalnızca bunlar: `--test-tags "
+"timeline_probes/test_web_gantt:TimelineMultiProbes`. |\n"
+"| `tests/test_dependency_screens.py` (etiket "
+"`gantt_dependency_screens`, sınıf `TimelineDependencyScreens`) | "
+"`gantt_view` belgeleme ekran görüntüleri 75'ten 88'e (oklar, "
+"tutamaçlar, çizim, yöntem menüsü, tamponlar, yeniden çizelgeleme, bir "
+"döngü, yalnızca tarih modeli), isteğe bağlı, normal çalıştırmanın "
+"parçası değil. |\n"
+"| `tests/test_multi_screens.py` (etiket `gantt_multi_screens`) | "
+"`gantt_view` belgeleme ekran görüntüleri 53'ten 74'e, isteğe bağlı, "
+"normal çalıştırmanın parçası değil. |\n"
+"| `tests/test_drag_screens.py` (etiket `gantt_drag_screens`) | "
+"`gantt_view` belgeleme ekran görüntüleri 33'ten 52'ye, isteğe bağlı, "
+"normal çalıştırmanın parçası değil. |\n"
+"| `tests/test_screens.py` (etiket `gantt_view_screens`) | Belgeleme "
+"ekran görüntülerini isteğe bağlı alır, telefon olanları öykünülmüş "
+"dokunmatik telefonda; normal çalıştırmanın parçası değil. |\n"
+"| `tests/test_edit_screens.py` (etiket `gantt_edit_screens`) | "
+"Düzenleme ekranları için aynısı, `gantt_view` görselleri 20'den 32'ye, "
+"isteğe bağlı. |\n"
+"\n"
+"Tarayıcı görünümünün Hoot testleri, düzenleme olanlar dahil, "
+"[`web_gantt`](../web_gantt/README.md#tests) içindedir.\n"
+"\n"
+"```\n"
+"make test MODULES=web_gantt,test_web_gantt\n"
+"```\n"
+"\n"
+"Korumalı bir oturumda "
+"[docs/isolation.md](../../docs/isolation.md#containers) içindeki podman "
+"komutunu kullanın; demo çalıştırması için `-i "
+"test_web_gantt,web_enterprise --with-demo --test-tags "
+"/web_gantt,/test_web_gantt` ekleyin. Sondalar: `--test-tags "
+"timeline_probes/test_web_gantt`. Bir sonda sayfası görünüm alanının "
+"kendi dokunma ayarıyla açılır (telefon için dokunma, masaüstü için "
+"yok); sondanın `page` seçeneğindeki `touch` bunu geçersiz kılar, "
+"örneğin telefonu dokunmasız okumak için. Ekran görüntüleri: "
+"`web_enterprise` içeren bir veritabanında `--test-tags "
+"gantt_view_screens --screenshots <dir>` (ve `gantt_edit_screens`, "
+"`gantt_drag_screens`); dosyalar `<dir>/gantt_view/` içine düşer. "
+"Bunları [web_enterprise](../web_enterprise/README.md) ekran görüntüleri "
+"gibi bir bağlama bağlaması aracılığıyla üzerinde çalışılan kopyanın git "
+"yok sayılan `.cache/` dizini altına yazın. Dizini kendiniz oluşturun ve "
+"konteyner kullanıcısı için yazılabilir yapın (çalıştırma root "
+"değildir), ardından:\n"
+"\n"
+"```\n"
+"mkdir -p /path/to/complete/.cache/gantt_multi_screens\n"
+"chmod 777 /path/to/complete/.cache/gantt_multi_screens\n"
+"podman compose --env-file docker/versions.env --env-file docker/.env -f "
+"docker/compose.yaml run --rm -v "
+"/path/to/complete/.cache/gantt_multi_screens:/mnt/cwg_shots odoo odoo "
+"-d <db> -i test_web_gantt,web_enterprise --with-demo --screenshots "
+"/mnt/cwg_shots --test-tags gantt_multi_screens --stop-after-init\n"
+"```\n"
+"\n"
+"Dosyalar (53'ten 74'e kadar görseller) "
+"`.cache/gantt_multi_screens/gantt_view/` içine düşer; tutmak "
+"istediklerinizi `docs/assets/gantt_view/` içine kopyalayın. Sürükleme "
+"turları: `--test-tags /test_web_gantt:TestTimelineDragTours`; ana "
+"makine ve geri alma testleri: `/test_web_gantt:TestTimelineDragHost` ve "
+"`/test_web_gantt:TestTimelineUndoMethod`.\n"
+"\n"
+"## Köken\n"
+"\n"
+"Belge paketleri: dilimler 002a-gantt-display, 002b-gantt-editing, "
+"002b2-gantt-drag-resize, 002b3-gantt-multi-create ve "
+"002c-gantt-dependencies. Köken kaydı `provenance/test_web_gantt.yaml` "
+"konumundadır. Bkz. "
+"[docs/module-authoring.md](../../docs/module-authoring.md).\n"
+""
+
+#. module: test_web_gantt
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h19
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h24
+msgid "<span class=\"o_form_label\">Done</span>"
+msgstr "<span class=\"o_form_label\">Yapıldı</span>"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__active
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: test_web_gantt
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h24
+msgid "Archive"
+msgstr "Arşivle"
+
+#. module: test_web_gantt
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h13
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.host_field_x_buffer_after
+msgid "Buffer after"
+msgstr "Sonraki tampon"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.host_field_x_buffer_before
+msgid "Buffer before"
+msgstr "Önceki tampon"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.host_field_x_color
+msgid "Color"
+msgstr "Renk"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.host_field_x_contact
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h13
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__create_uid
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__create_date
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: test_web_gantt
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h10
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h25
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h35
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h45
+msgid "Dated pills"
+msgstr "Tarihli kapsüller"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.host_field_x_day
+msgid "Day"
+msgstr "Gün"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__dependency_field
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__dependency_field
+msgid "De"
+msgstr "Bağımlılık"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__dependency_inverted_field
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__dependency_inverted_field
+msgid "Dependency Inverted Field"
+msgstr "Bağımlılık Ters Alanı"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__display_name
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.host_field_x_done
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.host_field_x_flagged
+msgid "Flagged"
+msgstr "İşaretlendi"
+
+#. module: test_web_gantt
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_root
+msgid "Gantt Host"
+msgstr "Gantt Ana Makinesi"
+
+#. module: test_web_gantt
+#: model:ir.module.module,shortdesc:base.module_test_web_gantt
+msgid "Gantt View Tests"
+msgstr "Gantt Görünümü Testleri"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h1
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h1
+msgid "H1 Main"
+msgstr "H1 Ana"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h10
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h10
+msgid "H10 Dated"
+msgstr "H10 Tarihli"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h11
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h11
+msgid "H11 Colour by contact"
+msgstr "H11 Kontağa göre renk"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h12
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h12
+msgid "H12 Unavailability"
+msgstr "H12 Kullanılamazlık"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h14
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h14
+msgid "H14 Mix A"
+msgstr "H14 Karışım A"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h15
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h15
+msgid "H15 Mix B"
+msgstr "H15 Karışım B"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h16
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h16
+msgid "H16 Default views"
+msgstr "H16 Varsayılan görünümler"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h17
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h17
+msgid "H17 Short form"
+msgstr "H17 Kısa form"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h18
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h18
+msgid "H18 No plan"
+msgstr "H18 Plan yok"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h19
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h19
+msgid "H19 Read only"
+msgstr "H19 Salt okunur"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h2
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h2
+msgid "H2 Main by parent"
+msgstr "H2 Ana üst öğeye göre"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h20
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h20
+msgid "H20 No create"
+msgstr "H20 Oluşturma yok"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h21
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h21
+msgid "H21 No delete"
+msgstr "H21 Silme yok"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h22
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h22
+msgid "H22 Create action"
+msgstr "H22 Oluşturma eylemi"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h23
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h23
+msgid "H23 No cell create"
+msgstr "H23 Hücre oluşturma yok"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h24
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h24
+msgid "H24 Editable popover"
+msgstr "H24 Düzenlenebilir açılır pencere"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h25
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h25
+msgid "H25 Dated no plan"
+msgstr "H25 Tarihli plan yok"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h26
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h26
+msgid "H26 No plan by parent"
+msgstr "H26 Üst öğeye göre plan yok"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h27
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h27
+msgid "H27 No plan by tags"
+msgstr "H27 Etiketlere göre plan yok"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h28
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h28
+msgid "H28 Explicit yes"
+msgstr "H28 Açık evet"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h29
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h29
+msgid "H29 Explicit yes with form"
+msgstr "H29 Formlu açık evet"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h3
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h3
+msgid "H3 Main by parent and contact"
+msgstr "H3 Ana üst öğe ve kontağa göre"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h30
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h30
+msgid "H30 By parent and creator"
+msgstr "H30 Üst öğe ve oluşturana göre"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h31
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h31
+msgid "H31 No drag"
+msgstr "H31 Sürükleme yok"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h32
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h32
+msgid "H32 By parent, creator and contact"
+msgstr "H32 Üst öğe, oluşturan ve kontağa göre"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h33
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h33
+msgid "H33 Multi create"
+msgstr "H33 Çoklu oluşturma"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h34
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h34
+msgid "H34 Multi create by parent and contact"
+msgstr "H34 Üst öğe ve kontağa göre çoklu oluşturma"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h35
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h35
+msgid "H35 Multi create dated"
+msgstr "H35 Tarihli çoklu oluşturma"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h36
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h36
+msgid "H36 Schedule"
+msgstr "H36 Çizelgeleme"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h37
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h37
+msgid "H37 Schedule by parent"
+msgstr "H37 Üst öğeye göre çizelgeleme"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h38
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h38
+msgid "H38 Empty with sample and schedule"
+msgstr "H38 Örnek ve çizelgelemeli boş"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h39
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h39
+msgid "H39 Schedule without edit"
+msgstr "H39 Düzenlemesiz çizelgeleme"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h4
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h4
+msgid "H4 Main by tags"
+msgstr "H4 Etiketlere göre ana"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h40
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h40
+msgid "H40 Multi create and schedule"
+msgstr "H40 Çoklu oluşturma ve çizelgeleme"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h41
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h41
+msgid "H41 Schedule by parent and creator"
+msgstr "H41 Üst öğe ve oluşturana göre çizelgeleme"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h42
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h42
+msgid "H42 Dependencies by parent"
+msgstr "H42 Üst öğeye göre bağımlılıklar"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h43
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h43
+msgid "H43 Dependencies by tags"
+msgstr "H43 Etiketlere göre bağımlılıklar"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h44
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h44
+msgid "H44 Buffers by parent"
+msgstr "H44 Üst öğeye göre tamponlar"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h45
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h45
+msgid "H45 Dated dependencies"
+msgstr "H45 Tarihli bağımlılıklar"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h46
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h46
+msgid "H46 Rescheduling"
+msgstr "H46 Yeniden çizelgeleme"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h47
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h47
+msgid "H47 Dated rescheduling"
+msgstr "H47 Tarihli yeniden çizelgeleme"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h48
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h48
+msgid "H48 Dependencies and multi"
+msgstr "H48 Bağımlılıklar ve çoklu"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h49
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h49
+msgid "H49 Dependencies read only"
+msgstr "H49 Bağımlılıklar salt okunur"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h5
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h5
+msgid "H5 Minimal"
+msgstr "H5 Asgari"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h50
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h50
+msgid "H50 Dependencies sample"
+msgstr "H50 Bağımlılıklar örnek"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h51
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h51
+msgid "H51 Schedule, date filter"
+msgstr "H51 Çizelgeleme, tarih filtresi"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h52
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h52
+msgid "H52 Schedule, date filter or name"
+msgstr "H52 Çizelgeleme, tarih filtresi veya ad"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h53
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h53
+msgid "H53 Schedule, negated date filter"
+msgstr "H53 Çizelgeleme, olumsuzlanmış tarih filtresi"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h54
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h54
+msgid "H54 Dependencies explicit edit"
+msgstr "H54 Bağımlılıklar açık düzenleme"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h6
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h6
+msgid "H6 Labels sparse"
+msgstr "H6 Etiketler seyrek"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h7
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h7
+msgid "H7 Custom popover"
+msgstr "H7 Özel açılır pencere"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h8
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h8
+msgid "H8 Empty with sample"
+msgstr "H8 Örnekli boş"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_action_h9
+#: model:ir.ui.menu,name:test_web_gantt.host_menu_h9
+msgid "H9 Empty plain"
+msgstr "H9 Düz boş"
+
+#. module: test_web_gantt
+#: model:ir.actions.act_window,name:test_web_gantt.host_quick_create
+msgid "Host quick create"
+msgstr "Ana makine hızlı oluştur"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__id
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__id
+msgid "ID"
+msgstr "ID"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__write_uid
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__write_date
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__name
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: test_web_gantt
+#: model_terms:ir.actions.act_window,help:test_web_gantt.host_action_h38
+#: model_terms:ir.actions.act_window,help:test_web_gantt.host_action_h50
+#: model_terms:ir.actions.act_window,help:test_web_gantt.host_action_h8
+msgid "Nothing is scheduled yet"
+msgstr "Henüz çizelgelenmiş bir şey yok"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__parent_id
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__parent_id
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h13
+msgid "Parent"
+msgstr "Üst"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__pill_properties
+msgid "Pill Properties"
+msgstr "Kapsül Özellikleri"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__pill_properties_definition
+msgid "Pill Properties Definition"
+msgstr "Kapsül Özellikleri Tanımı"
+
+#. module: test_web_gantt
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h1
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h11
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h12
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h17
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h18
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h19
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h2
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h20
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h21
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h22
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h23
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h24
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h28
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h29
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h3
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h30
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h31
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h33
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h36
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h38
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h39
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h4
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h40
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h42
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h44
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h48
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h49
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h50
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h54
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h6
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h7
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h8
+msgid "Pills"
+msgstr "Kapsüller"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.host_field_x_progress
+msgid "Progress"
+msgstr "İlerleme"
+
+#. module: test_web_gantt
+#: model_terms:ir.actions.act_window,help:test_web_gantt.host_action_h38
+#: model_terms:ir.actions.act_window,help:test_web_gantt.host_action_h50
+#: model_terms:ir.actions.act_window,help:test_web_gantt.host_action_h8
+msgid ""
+"Records with a start and a stop will show up here as bars on the timeline."
+msgstr ""
+"Başlangıç ve bitişi olan kayıtlar burada zaman çizelgesinde çubuk "
+"olarak görünür."
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__date_start
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__date_start
+msgid "Start Datetime"
+msgstr "Başlangıç Tarih-Saati"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill2__date_stop
+msgid "Stop Date"
+msgstr "Bitiş Tarihi"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.field_test_web_gantt_pill__date_stop
+msgid "Stop Datetime"
+msgstr "Bitiş Tarih-Saati"
+
+#. module: test_web_gantt
+#: model:ir.model.fields,field_description:test_web_gantt.host_field_x_tags
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_h13
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: test_web_gantt
+#: model:ir.model,name:test_web_gantt.model_test_web_gantt_pill
+msgid "Test Web Gantt Pill"
+msgstr "Test Web Gantt Kapsülü"
+
+#. module: test_web_gantt
+#: model:ir.model,name:test_web_gantt.model_test_web_gantt_pill2
+#: model_terms:ir.ui.view,arch_db:test_web_gantt.host_view_pill2_default_form
+msgid "Test Web Gantt Pill 2"
+msgstr "Test Web Gantt Kapsülü 2"
+
+#. module: test_web_gantt
+#: model:ir.module.module,summary:base.module_test_web_gantt
+msgid "Test models for the Gantt view"
+msgstr "Gantt görünümü için test modelleri"
