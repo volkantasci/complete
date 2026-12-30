@@ -1,0 +1,767 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:54+0000\n"
+"PO-Revision-Date: 2026-12-30 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pos_enterprise
+#: model:ir.module.module,description:base.module_pos_enterprise
+msgid ""
+"# Point of Sale Enterprise (`pos_enterprise`)\n"
+"\n"
+"Core Point of Sale Enterprise foundation and Preparation Display engine.\n"
+"Depends on [`web_enterprise`](../web_enterprise/README.md) and `point_of_sale`,\n"
+"and installs itself automatically (`auto_install`) when both are present.\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Preparation Displays (`pos.prep.display`) with Kanban, List, Form, and Search\n"
+"  views, automatic order routing by linked POS configurations and product\n"
+"  categories, and a Reset Preparation Display wizard.\n"
+"- Sequence-ordered Preparation Stages (`pos.prep.stage`) with color and alert\n"
+"  timer configuration.\n"
+"- Stored prep stages, tick state, barcode associations, and completion time on\n"
+"  `pos.prep.line` / `pos.prep.order`, plus Preparation Time and Service Time on\n"
+"  POS order lines and average times on POS orders. Two-stage displays record\n"
+"  only the preparation time (no service time); completion time is recomputed\n"
+"  from the linked POS order lines' clamped preparation and service times after\n"
+"  each batch of stage moves. Display average time and completed-order metrics\n"
+"  only consider POS orders from the display's linked configurations (all\n"
+"  configurations when none are linked), and a display with no linked\n"
+"  configuration still serves its screen URL without a configuration identifier.\n"
+"- A standalone preparation display web app at `/pos_preparation_display/web/`\n"
+"  with a light/dark theme switch, stage tabs, sidebar filters, recall history,\n"
+"  and zoom controls.\n"
+"- The hourly Preparation Time report (`preparation.time.report`), the\n"
+"  POS Order Status Screen integration hooks, and the daily cleanup job for\n"
+"  preparation orders older than 24 hours.\n"
+"- Preparation sync context: a POS order sent to preparation keeps the\n"
+"  `preparation` and `silent` sync flags on its local state and merges them into\n"
+"  subsequent sync contexts until the order sync completes; order-line product\n"
+"  attributes are grouped by attribute definition on the preparation display.\n"
+"- `duration_time` field widget/formatter, POS Order form and list columns, a\n"
+"  read-only printer usage guard, and POS + Customer Display dark stylesheets\n"
+"  with a Burger Menu light/dark toggle.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`web_enterprise`, `point_of_sale`. Optional restaurant, tracking, self-order,\n"
+"online-payment and notification modules build on this module.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Preparation Display Kanban](../../docs/assets/pos_enterprise/preparation_display_kanban.png)\n"
+"- [Live Preparation Display (Light)](../../docs/assets/pos_enterprise/preparation_display_live.png)\n"
+"- [Live Preparation Display (Dark)](../../docs/assets/pos_enterprise/preparation_display_dark.png)\n"
+"- [Mobile Preparation Display](../../docs/assets/pos_enterprise/preparation_display.mobile.png)\n"
+msgstr ""
+"# Satış Noktası Kurumsal (`pos_enterprise`)\n"
+"\n"
+"Temel Satış Noktası Kurumsal altyapısı ve Hazırlık Ekranı motoru. "
+"[`web_enterprise`](../web_enterprise/README.md) ve `point_of_sale` "
+"modüllerine bağlıdır ve her ikisi de mevcut olduğunda kendisini "
+"otomatik olarak kurar (`auto_install`).\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Kanban, Liste, Form ve Arama görünümlerine sahip Hazırlık Ekranları "
+"(`pos.prep.display`), bağlı POS yapılandırmaları ve ürün kategorilerine "
+"göre otomatik sipariş yönlendirmesi ve bir Hazırlık Ekranını Sıfırlama "
+"sihirbazı.\n"
+"- Renk ve uyarı zamanlayıcısı yapılandırmasıyla sıra düzenli Hazırlık "
+"Aşamaları (`pos.prep.stage`).\n"
+"- `pos.prep.line` / `pos.prep.order` üzerinde saklanan hazırlık "
+"aşamaları, işaret durumu, barkod ilişkileri ve tamamlanma süresi; "
+"ayrıca POS sipariş satırlarında Hazırlık Süresi ve Servis Süresi ile "
+"POS siparişlerinde ortalama süreler. İki aşamalı ekranlar yalnızca "
+"hazırlık süresini kaydeder (servis süresi yok); tamamlanma süresi her "
+"aşama hareketi topluluğundan sonra bağlı POS sipariş satırlarının "
+"sınırlanmış hazırlık ve servis sürelerinden yeniden hesaplanır. Ekran "
+"ortalama süresi ve tamamlanmış sipariş metrikleri yalnızca ekranın "
+"bağlı yapılandırmalarından gelen POS siparişlerini dikkate alır "
+"(hiçbiri bağlı değilse tüm yapılandırmalar); bağlı yapılandırması "
+"olmayan bir ekran, ekran URL'sini yapılandırma tanımlayıcısı olmadan "
+"sunmaya devam eder.\n"
+"- `/pos_preparation_display/web/` adresinde açık/koyu tema anahtarı, "
+"aşama sekmeleri, kenar çubuğu filtreleri, geri çağırma geçmişi ve "
+"yakınlaştırma denetimleri içeren bağımsız bir hazırlık ekranı web "
+"uygulaması.\n"
+"- Saatlik Hazırlık Süresi raporu (`preparation.time.report`), POS "
+"Sipariş Durum Ekranı entegrasyon kancaları ve 24 saatten eski hazırlık "
+"siparişleri için günlük temizleme işi.\n"
+"- Hazırlık eşitleme bağlamı: hazırlığa gönderilen bir POS siparişi "
+"`preparation` ve `silent` eşitleme bayraklarını yerel durumunda tutar "
+"ve sipariş eşitlemesi tamamlanana kadar bunları sonraki eşitleme "
+"bağlamlarına birleştirir; sipariş satırı ürün öznitelikleri hazırlık "
+"ekranında öznitelik tanımına göre gruplanır.\n"
+"- `duration_time` alanı bileşeni/biçimlendiricisi, POS Siparişi formu "
+"ve liste sütunları, salt okunur yazıcı kullanım koruması ve Burger Menü "
+"açık/koyu anahtarlı POS + Müşteri Ekranı koyu stil sayfaları.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`web_enterprise`, `point_of_sale`. İsteğe bağlı restoran, takip, self "
+"servis sipariş, çevrimiçi ödeme ve bildirim modülleri bu modül üzerine "
+"kurulur.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Hazırlık Ekranı "
+"Kanban](../../docs/assets/pos_enterprise/preparation_display_kanban.png)\n"
+"- [Canlı Hazırlık Ekranı "
+"(Açık)](../../docs/assets/pos_enterprise/preparation_display_live.png)\n"
+"- [Canlı Hazırlık Ekranı "
+"(Koyu)](../../docs/assets/pos_enterprise/preparation_display_dark.png)\n"
+"- [Mobil Hazırlık "
+"Ekranı](../../docs/assets/pos_enterprise/preparation_display.mobile.png)\n"
+""
+
+#. module: pos_enterprise
+#. odoo-python
+#: code:addons/pos_enterprise/models/pos_prep_display.py:0
+msgid "A preparation display must have at least one stage."
+msgstr "Bir hazırlık ekranının en az bir aşaması olmalıdır."
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_reset_wizard
+msgid ""
+"Active orders on this preparation display will be archived. Your Point of "
+"Sale order history remains unchanged."
+msgstr ""
+"Bu hazırlık ekranındaki etkin siparişler arşivlenecek. Satış Noktası "
+"sipariş geçmişiniz değişmeden kalır."
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__alert_timer
+msgid "Alert Timer (minutes)"
+msgstr "Uyarı Zamanlayıcısı (dakika)"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "All"
+msgstr "Tümü"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.js:0
+msgid "All visible orders will advance to the next stage."
+msgstr "Görünen tüm siparişler sonraki aşamaya ilerleyecek."
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.js:0
+msgid "All visible orders will be marked as completed and cleared."
+msgstr ""
+"Görünen tüm siparişler tamamlandı olarak işaretlenecek ve temizlenecek."
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__associated_barcodes
+msgid "Associated Barcodes"
+msgstr "İlişkili Barkodlar"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__auto_clear
+msgid "Auto Clear"
+msgstr "Otomatik Temizle"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__auto_print_stage_id
+msgid "Auto Print Stage"
+msgstr "Otomatik Yazdırma Aşaması"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_order__avg_preparation_time
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__avg_preparation_time
+msgid "Average Preparation Time"
+msgstr "Ortalama Hazırlık Süresi"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_order__avg_service_time
+msgid "Average Service Time"
+msgstr "Ortalama Servis Süresi"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__average_time
+msgid "Average Time"
+msgstr "Ortalama Süre"
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_kanban
+msgid "Average time:"
+msgstr "Ortalama süre:"
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_search
+msgid "Bar / Restaurant"
+msgstr "Bar / Restoran"
+
+#. module: pos_enterprise
+#. odoo-python
+#: code:addons/pos_enterprise/models/pos_prep_display.py:0
+msgid "Cannot modify stages while preparation lines are active."
+msgstr "Hazırlık satırları etkinken aşamalar değiştirilemez."
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "Clear All Filters"
+msgstr "Tüm Filtreleri Temizle"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.js:0
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "Clear All Orders"
+msgstr "Tüm Siparişleri Temizle"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__clear_time_interval
+msgid "Clear Interval (minutes)"
+msgstr "Temizleme Aralığı (dakika)"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__color
+msgid "Color"
+msgstr "Renk"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__company_id
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_order__completion_time
+msgid "Completion Time (minutes)"
+msgstr "Tamamlanma Süresi (dakika)"
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_kanban
+msgid "Configure"
+msgstr "Yapılandır"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__contains_bar_restaurant
+msgid "Contains Bar Restaurant"
+msgstr "Bar Restoran İçerir"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.js:0
+msgid "Continue"
+msgstr "Devam Et"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__create_date
+msgid "Create Date"
+msgstr "Oluşturma Tarihi"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__create_uid
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__create_uid
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_preparation_display_reset_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__create_date
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__create_date
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_preparation_display_reset_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_decimal_precision
+msgid "Decimal Precision"
+msgstr "Ondalık Hassasiyeti"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.js:0
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_reset_wizard
+msgid "Discard"
+msgstr "Sil"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_decimal_precision__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_category__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_config__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_load_mixin__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_order__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_order_line__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_order__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_preparation_display_reset_wizard__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_preset__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_printer__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_session__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_product_attribute__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_product_attribute_custom_value__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_product_product__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_product_template_attribute_value__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_res_users__display_name
+#: model:ir.model.fields,field_description:pos_enterprise.field_resource_calendar_attendance__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_form
+msgid "Display name"
+msgstr "Görünen ad"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_preset
+msgid "Easily load a set of configuration options"
+msgstr "Bir dizi yapılandırma seçeneğini kolayca yükleyin"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_decimal_precision__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_category__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_config__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_load_mixin__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_order__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_order_line__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_order__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_preparation_display_reset_wizard__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_preset__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_printer__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_session__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_product_attribute__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_product_attribute_custom_value__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_product_product__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_product_template_attribute_value__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_res_users__id
+#: model:ir.model.fields,field_description:pos_enterprise.field_resource_calendar_attendance__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__order_count
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_kanban
+msgid "In progress:"
+msgstr "Sürüyor:"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__is_first_stage
+msgid "Is First Stage"
+msgstr "İlk Aşama mı"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__is_last_stage
+msgid "Is Last Stage"
+msgstr "Son Aşama mı"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__is_second_to_last_stage
+msgid "Is Second To Last Stage"
+msgstr "Sondan İkinci Aşama mı"
+
+#. module: pos_enterprise
+#: model:ir.actions.act_url,name:pos_enterprise.action_preparation_display_bar_restaurant_url
+#: model:ir.ui.menu,name:pos_enterprise.menu_point_kitchen_display_root
+msgid "Kitchen Display"
+msgstr "Mutfak Ekranı"
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_time_report_search
+msgid "Last 30 Days"
+msgstr "Son 30 Gün"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__last_stage_id
+msgid "Last Stage"
+msgstr "Son Aşama"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__last_stage_change
+msgid "Last Stage Change"
+msgstr "Son Aşama Değişimi"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__write_uid
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__write_uid
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_preparation_display_reset_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__write_date
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__write_date
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_preparation_display_reset_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "No active items on this board."
+msgstr "Bu panoda etkin öğe yok."
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "No valid Point of Sale products are available yet."
+msgstr "Henüz geçerli Satış Noktası ürünü yok."
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__order_id
+msgid "Order"
+msgstr "Sipariş"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__order_hour
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_time_report_search
+msgid "Order Hour"
+msgstr "Sipariş Saati"
+
+#. module: pos_enterprise
+#: model:ir.actions.server,name:pos_enterprise.preparation_display_delete_cron_ir_actions_server
+msgid "POS Preparation Display: Clean old orders"
+msgstr "POS Hazırlık Ekranı: Eski siparişleri temizle"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_load_mixin
+msgid "PoS data loading mixin"
+msgstr "PoS veri yükleme mixin'i"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__pos_config_ids
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__pos_config_id
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_time_report_search
+msgid "Point of Sale"
+msgstr "Satış Noktası"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_category
+msgid "Point of Sale Category"
+msgstr "Satış Noktası Kategorisi"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Satış Noktası Yapılandırması"
+
+#. module: pos_enterprise
+#: model:ir.module.module,shortdesc:base.module_pos_enterprise
+msgid "Point of Sale Enterprise"
+msgstr "Satış Noktası Kurumsal"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_order
+msgid "Point of Sale Order"
+msgstr "Satış Noktası Siparişi"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_order_line
+msgid "Point of Sale Order Line"
+msgstr "Satış Noktası Sipariş Satırı"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_printer
+msgid "Point of Sale Printer"
+msgstr "Satış Noktası Yazıcısı"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Satış Noktası Oturumu"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_prep_line
+msgid "Pos Preparation Line"
+msgstr "PoS Hazırlık Satırı"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_prep_order
+msgid "Pos Preparation Order"
+msgstr "PoS Hazırlık Siparişi"
+
+#. module: pos_enterprise
+#: model:ir.actions.act_window,name:pos_enterprise.action_preparation_display
+#: model:ir.actions.act_window,name:pos_enterprise.action_preparation_display_bar_restaurant_filter
+#: model:ir.model,name:pos_enterprise.model_pos_prep_display
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_preparation_display_reset_wizard__prep_display_id
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_form
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_search
+msgid "Preparation Display"
+msgstr "Hazırlık Ekranı"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__prep_display_ids
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__prep_display_ids
+#: model:ir.ui.menu,name:pos_enterprise.menu_pos_preparation_display
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_tree
+msgid "Preparation Displays"
+msgstr "Hazırlık Ekranları"
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_kanban
+msgid "Preparation Screen"
+msgstr "Hazırlık Ekranı"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_prep_stage
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.pos_prep_stage_view_form
+msgid "Preparation Stage"
+msgstr "Hazırlık Aşaması"
+
+#. module: pos_enterprise
+#: model:ir.actions.act_window,name:pos_enterprise.action_pos_prep_stage_view_tree
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__stage_ids
+#: model:ir.ui.menu,name:pos_enterprise.menu_pos_prep_stage
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.pos_prep_stage_view_tree
+msgid "Preparation Stages"
+msgstr "Hazırlık Aşamaları"
+
+#. module: pos_enterprise
+#: model:ir.actions.act_window,name:pos_enterprise.pos_preparation_time_report_action
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_order_line__preparation_time
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__preparation_time
+#: model:ir.ui.menu,name:pos_enterprise.menu_report_preparation_time
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_time_report_graph
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_time_report_search
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_time_report_view_form
+msgid "Preparation Time"
+msgstr "Hazırlık Süresi"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_preparation_time_report
+msgid "Preparation Time Report"
+msgstr "Hazırlık Süresi Raporu"
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_time_report_view_list
+msgid "Preparation Times"
+msgstr "Hazırlık Süreleri"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/pos/pos_store_patch.js:0
+msgid "Preparation display"
+msgstr "Hazırlık ekranı"
+
+#. module: pos_enterprise
+#: model:ir.module.module,summary:base.module_pos_enterprise
+msgid ""
+"Preparation displays, prep stages, preparation time report and POS dark mode"
+msgstr ""
+"Hazırlık ekranları, hazırlık aşamaları, hazırlık süresi raporu ve POS "
+"koyu modu"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "Preset"
+msgstr "Ön ayar"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__printer_ids
+msgid "Printers"
+msgstr "Yazıcılar"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__product_id
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_time_report_search
+msgid "Product"
+msgstr "Ürün"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_product_attribute
+msgid "Product Attribute"
+msgstr "Ürün Niteliği"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_product_attribute_custom_value
+msgid "Product Attribute Custom Value"
+msgstr "Ürün Nitelik Özel Değeri"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__category_ids
+msgid "Product Categories"
+msgstr "Ürün Kategorileri"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_product_template_attribute_value
+msgid "Product Template Attribute Value"
+msgstr "Ürün Şablon Nitelik Değeri"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_product_product
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_preparation_time_report__qty
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "Recall"
+msgstr "Geri Çağır"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_reset_wizard
+msgid "Reset"
+msgstr "Sıfırla"
+
+#. module: pos_enterprise
+#. odoo-python
+#: code:addons/pos_enterprise/models/pos_prep_display.py:0
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_reset_wizard
+msgid "Reset Preparation Display"
+msgstr "Hazırlık Ekranını Sıfırla"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_pos_preparation_display_reset_wizard
+msgid "Reset Preparation Display Wizard"
+msgstr "Hazırlık Ekranını Sıfırlama Sihirbazı"
+
+#. module: pos_enterprise
+#: model_terms:ir.ui.view,arch_db:pos_enterprise.preparation_display_view_kanban
+msgid "Reset all orders"
+msgstr "Tüm siparişleri sıfırla"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__access_token
+msgid "Security Token"
+msgstr "Güvenlik Token"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/pos/pos_store_patch.js:0
+msgid "Sending the order updates to the preparation display failed."
+msgstr "Sipariş güncellemeleri hazırlık ekranına gönderilemedi."
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_stage__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_order_line__service_time
+msgid "Service Time"
+msgstr "Servis Süresi"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__stage_id
+msgid "Stage"
+msgstr "Aşama"
+
+#. module: pos_enterprise
+#. odoo-python
+#: code:addons/pos_enterprise/models/pos_prep_display.py:0
+msgid "The clear time interval must be greater than zero."
+msgstr "Temizleme zaman aralığı sıfırdan büyük olmalıdır."
+
+#. module: pos_enterprise
+#. odoo-python
+#: code:addons/pos_enterprise/models/pos_printer.py:0
+msgid ""
+"This printer is used by a preparation display and must remain a preparation "
+"printer."
+msgstr ""
+"Bu yazıcı bir hazırlık ekranı tarafından kullanılıyor ve hazırlık "
+"yazıcısı olarak kalmalıdır."
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "Time"
+msgstr "Zaman"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_line__todo
+msgid "Todo"
+msgstr "Yapılacak"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "Toggle filters"
+msgstr "Filtreleri aç/kapat"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "Toggle theme"
+msgstr "Temayı aç/kapat"
+
+#. module: pos_enterprise
+#: model:ir.model.fields,field_description:pos_enterprise.field_pos_prep_display__use_barcode
+msgid "Use Barcode"
+msgstr "Barkod Kullan"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_ir_ui_view
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: pos_enterprise
+#: model:ir.model,name:pos_enterprise.model_resource_calendar_attendance
+msgid "Work Detail"
+msgstr "Çalışma Ayrıntısı"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "cancelled"
+msgstr "iptal edildi"
+
+#. module: pos_enterprise
+#. odoo-javascript
+#: code:addons/pos_enterprise/static/src/prep_display/prep_display.xml:0
+msgid "x"
+msgstr "x"
