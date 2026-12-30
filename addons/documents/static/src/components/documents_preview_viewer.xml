@@ -10,9 +10,9 @@
                 <div class="o_docs_preview_fname" t-out="this.props.doc.name"/>
                 <div class="o_docs_preview_actions">
                     <Dropdown>
-                        <button type="button" class="btn d-inline-flex align-items-center gap-1">
+                        <button type="button" class="btn o_docs_preview_action_btn d-inline-flex align-items-center gap-1">
                             <i class="oi" data-icon="settings"/>
-                            <span>Actions</span>
+                            <span class="o_docs_action_label">Actions</span>
                         </button>
                         <t t-set-slot="content">
                             <DropdownItem onSelected="() => this.props.onQuickAction('rename')">Rename</DropdownItem>
@@ -29,29 +29,31 @@
                     </Dropdown>
                     <button
                         type="button"
-                        class="btn"
+                        class="btn o_docs_preview_action_btn"
                         t-on-click="() => this.props.onDownload()"
                     >
-                        Download
+                        <i class="oi d-md-none" data-icon="download"/>
+                        <span class="o_docs_action_label">Download</span>
                     </button>
                     <button
                         type="button"
-                        class="btn"
+                        class="btn o_docs_preview_action_btn"
                         t-on-click="() => this.props.onShare()"
                     >
-                        Share
+                        <i class="oi d-md-none" data-icon="share"/>
+                        <span class="o_docs_action_label">Share</span>
                     </button>
                     <t t-foreach="this.primaryPinnedActions" t-as="act" t-key="act.id">
                         <button
                             type="button"
-                            class="btn"
+                            class="btn o_docs_pinned_btn o_docs_preview_pinned_btn"
                             t-on-click="() => this.props.onPinnedAction(act.id)"
                             t-out="act.name"
                         />
                     </t>
                     <Dropdown t-if="this.overflowPinnedActions.length">
-                        <button type="button" class="btn d-inline-flex align-items-center gap-1">
-                            <span>More</span>
+                        <button type="button" class="btn o_docs_preview_action_btn d-inline-flex align-items-center gap-1">
+                            <span class="o_docs_action_label">More</span>
                             <i class="oi" data-icon="arrow_drop_down"/>
                         </button>
                         <t t-set-slot="content">
@@ -76,17 +78,34 @@
                 </button>
             </div>
 
-            <div class="o_docs_preview_stage">
+            <div
+                t-if="this.props.hasPrev or this.props.hasNext"
+                class="o_docs_preview_navbar"
+            >
                 <button
                     t-if="this.props.hasPrev"
                     type="button"
                     class="o_docs_preview_nav o_prev"
                     title="Previous document"
+                    aria-label="Previous document"
                     t-on-click="() => this.props.onPrev()"
                 >
-                    <i class="oi" data-icon="chevron_left"/>
+                    <i class="oi o_docs_nav_icon" data-icon="chevron_left"/>
                 </button>
+                <span class="o_docs_preview_counter" t-out="this.counterLabel"/>
+                <button
+                    t-if="this.props.hasNext"
+                    type="button"
+                    class="o_docs_preview_nav o_next"
+                    title="Next document"
+                    aria-label="Next document"
+                    t-on-click="() => this.props.onNext()"
+                >
+                    <i class="oi o_docs_nav_icon" data-icon="chevron_right"/>
+                </button>
+            </div>
 
+            <div class="o_docs_preview_stage">
                 <iframe
                     t-if="this.isPdf"
                     class="o_docs_preview_frame"
@@ -96,11 +115,11 @@
                 <img
                     t-elif="this.isImage"
                     t-att-src="this.contentUrl"
-                    class="img-fluid shadow-lg"
+                    class="img-fluid shadow-lg o_docs_preview_img"
                     style="max-height: 92%; max-width: 92%; object-fit: contain; background: #fff;"
                     alt="Document Preview"
                 />
-                <div t-else="" class="bg-body p-4 rounded shadow text-center" style="min-width: 340px;">
+                <div t-else="" class="bg-body p-4 rounded shadow text-center o_docs_preview_fallback">
                     <i class="oi fs-1 text-muted mb-2 d-block" data-icon="description"/>
                     <h5 t-out="this.props.doc.name"/>
                     <button
@@ -111,16 +130,6 @@
                         Download File
                     </button>
                 </div>
-
-                <button
-                    t-if="this.props.hasNext"
-                    type="button"
-                    class="o_docs_preview_nav o_next"
-                    title="Next document"
-                    t-on-click="() => this.props.onNext()"
-                >
-                    <i class="oi" data-icon="chevron_right"/>
-                </button>
             </div>
         </div>
     </t>

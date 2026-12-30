@@ -54,6 +54,16 @@
                             class="o_docs_size_badge"
                             t-out="`(${this.props.doc.size_label})`"
                         />
+                        <button
+                            t-if="this.props.onClose"
+                            type="button"
+                            class="o_docs_details_close d-lg-none"
+                            title="Close details"
+                            aria-label="Close details"
+                            t-on-click="() => this.props.onClose()"
+                        >
+                            <i class="oi" data-icon="close"/>
+                        </button>
                     </div>
 
                     <div class="o_docs_meta_grid">

@@ -8,7 +8,12 @@
     </t>
 
     <t t-name="documents.DocumentsWorkspaceView">
-        <div class="o_docs_workspace">
+        <div
+            class="o_docs_workspace"
+            t-att-class="{
+                o_mobile_panel_open: this.ws.isMobile and this.ws.mobilePanelOpen,
+            }"
+        >
             <!-- Top Control Panel -->
             <header class="o_docs_topbar">
                 <div class="o_docs_topbar_left">
@@ -57,7 +62,7 @@
                     <!-- Mobile Folder Picker Button -->
                     <button
                         type="button"
-                        class="btn btn-outline-secondary btn-sm d-md-none d-inline-flex align-items-center gap-1"
+                        class="btn btn-outline-secondary btn-sm d-md-none d-inline-flex align-items-center gap-1 o_docs_folder_picker"
                         t-on-click="() => (this.ws.mobileSidebarOpen = !this.ws.mobileSidebarOpen)"
                     >
                         <i class="oi" data-icon="folder"/>
@@ -286,7 +291,7 @@
                     <!-- Mobile Overflow Menu -->
                     <div class="d-md-none">
                         <Dropdown>
-                            <button type="button" class="btn btn-outline-secondary btn-sm">
+                            <button type="button" class="btn btn-outline-secondary btn-sm o_docs_mobile_overflow_btn">
                                 <i class="oi" data-icon="more_vert"/>
                             </button>
                             <t t-set-slot="content">
@@ -308,7 +313,7 @@
                         <t t-out="this.ws.totalCount ? `1-${this.ws.totalCount} / ${this.ws.totalCount}` : '0 / 0'"/>
                     </span>
 
-                    <div class="btn-group btn-group-sm">
+                    <div class="btn-group btn-group-sm o_docs_pager_btns">
                         <button type="button" class="btn btn-outline-secondary" disabled="disabled" title="Previous">
                             <i class="oi" data-icon="chevron_left"/>
                         </button>
@@ -317,7 +322,7 @@
                         </button>
                     </div>
 
-                    <div class="btn-group btn-group-sm" role="group" aria-label="View switcher">
+                    <div class="btn-group btn-group-sm o_docs_view_switcher" role="group" aria-label="View switcher">
                         <button
                             type="button"
                             class="btn btn-outline-secondary o_switch_view o_kanban"
@@ -329,7 +334,7 @@
                         </button>
                         <button
                             type="button"
-                            class="btn btn-outline-secondary o_switch_view o_list d-none d-md-inline-flex"
+                            class="btn btn-outline-secondary o_switch_view o_list d-md-inline-flex"
                             t-att-class="{ active: this.ws.viewMode === 'list' }"
                             title="List"
                             t-on-click="() => this.switchViewMode('list')"
@@ -338,7 +343,7 @@
                         </button>
                         <button
                             type="button"
-                            class="btn btn-outline-secondary o_switch_view o_activity d-none d-md-inline-flex"
+                            class="btn btn-outline-secondary o_switch_view o_activity d-md-inline-flex"
                             t-att-class="{ active: this.ws.viewMode === 'activity' }"
                             title="Activity"
                             t-on-click="() => this.switchViewMode('activity')"
@@ -350,11 +355,11 @@
                     <button
                         type="button"
                         class="o_docs_info_toggle"
-                        t-att-class="{ o_active: this.ws.rightPanelOpen }"
+                        t-att-class="{ o_active: this.ws.isMobile ? this.ws.mobilePanelOpen : this.ws.rightPanelOpen }"
                         title="Info &amp; tags"
                         t-on-click="() => this.toggleRightPanel()"
                     >
-                        <i class="oi" t-att-data-icon="this.ws.rightPanelOpen ? 'close' : 'info'"/>
+                        <i class="oi" t-att-data-icon="(this.ws.isMobile ? this.ws.mobilePanelOpen : this.ws.rightPanelOpen) ? 'close' : 'info'"/>
                     </button>
                 </div>
             </header>
@@ -597,7 +602,19 @@
                                             </a>
                                         </t>
                                         <t t-else="">
-                                            <i class="oi fs-1 text-secondary opacity-50" data-icon="description"/>
+                                            <div
+                                                class="o_docs_filetype_tile"
+                                                t-att-data-extension="(doc.file_extension || '').toLowerCase()"
+                                            >
+                                                <i
+                                                    class="oi o_docs_filetype_icon"
+                                                    t-att-data-icon="this.fileTypeIcon(doc)"
+                                                />
+                                                <span
+                                                    class="o_docs_filetype_ext"
+                                                    t-out="this.fileTypeLabel(doc)"
+                                                />
+                                            </div>
                                         </t>
 
                                         <button
@@ -854,7 +871,7 @@
 
                 <!-- Pane 3: Right-Hand Details + Chatter Panel -->
                 <DocumentsDetailsPanel
-                    t-if="this.ws.rightPanelOpen"
+                    t-if="this.ws.isMobile ? this.ws.mobilePanelOpen : this.ws.rightPanelOpen"
                     doc="this.focusedDoc"
                     folders="this.ws.folderTree"
                     tags="this.ws.tags"
@@ -864,6 +881,7 @@
                     onUpdated="() => this.loadWorkspace()"
                     onOpenRecord="(d) => this.openLinkedRecord(d)"
                     onOpenLinkWizard="(d) => this.openLinkWizard(d)"
+                    onClose="() => this.closeRightPanel()"
                 />
             </div>
 
@@ -876,6 +894,8 @@
                 isInternalUser="this.ws.isInternalUser"
                 hasPrev="this.previewIndex > 0"
                 hasNext="this.previewIndex >= 0 and this.previewIndex &lt; this.ws.files.length - 1"
+                position="this.previewIndex + 1"
+                total="this.ws.files.length"
                 onClose="() => this.closePreview()"
                 onPrev="() => this.prevPreview()"
                 onNext="() => this.nextPreview()"
