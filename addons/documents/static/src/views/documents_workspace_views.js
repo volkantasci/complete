@@ -109,6 +109,10 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
                 previewId: null,
                 searchQuery: "",
                 rightPanelOpen: panelOpen,
+                isMobile:
+                    typeof window !== "undefined" &&
+                    Boolean(window.matchMedia && window.matchMedia("(max-width: 767.98px)").matches),
+                mobilePanelOpen: false,
                 mobileSidebarOpen: false,
                 dropState: "", // "", "active", "forbidden"
                 showExtraCols: false,
@@ -375,8 +379,58 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
         }
 
         toggleRightPanel() {
+            if (this.ws.isMobile) {
+                this.ws.mobilePanelOpen = !this.ws.mobilePanelOpen;
+                return;
+            }
             this.ws.rightPanelOpen = !this.ws.rightPanelOpen;
             browser.localStorage.setItem(PREF_PANEL_KEY, this.ws.rightPanelOpen ? "1" : "0");
+        }
+
+        closeRightPanel() {
+            if (this.ws.isMobile) {
+                this.ws.mobilePanelOpen = false;
+                return;
+            }
+            this.ws.rightPanelOpen = false;
+            browser.localStorage.setItem(PREF_PANEL_KEY, "0");
+        }
+
+        fileTypeIcon(doc) {
+            const ext = (doc.file_extension || "").toLowerCase();
+            if (["xls", "xlsx", "ods", "csv"].includes(ext)) {
+                return "table_chart";
+            }
+            if (["zip", "rar", "7z", "tar", "gz"].includes(ext)) {
+                return "archive";
+            }
+            if (["ppt", "pptx", "odp"].includes(ext)) {
+                return "movie";
+            }
+            if (["jpg", "jpeg", "png", "gif", "webp", "svg", "bmp", "tiff"].includes(ext)) {
+                return "image";
+            }
+            if (["txt", "md", "log", "rtf"].includes(ext)) {
+                return "article";
+            }
+            if (["doc", "docx", "odt"].includes(ext)) {
+                return "description";
+            }
+            if (["mp3", "wav", "ogg", "m4a", "mp4", "mov", "avi", "mkv", "webm"].includes(ext)) {
+                return "play_circle";
+            }
+            return "description";
+        }
+
+        fileTypeLabel(doc) {
+            const ext = (doc.file_extension || "").toUpperCase();
+            if (ext) {
+                return ext.length > 5 ? ext.slice(0, 4) : ext;
+            }
+            if (doc.type === "url") {
+                return "URL";
+            }
+            return "FILE";
         }
 
         isSelected(docId) {

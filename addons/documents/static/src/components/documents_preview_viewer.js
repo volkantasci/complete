@@ -17,6 +17,8 @@ export class DocumentsPreviewViewer extends Component {
         isInternalUser: t.boolean().optional(),
         hasPrev: t.boolean(),
         hasNext: t.boolean(),
+        position: t.number().optional(),
+        total: t.number().optional(),
         onClose: t.function(),
         onPrev: t.function(),
         onNext: t.function(),
@@ -74,5 +76,14 @@ export class DocumentsPreviewViewer extends Component {
 
     get contentUrl() {
         return `/documents/content/${this.props.doc.access_token}`;
+    }
+
+    get counterLabel() {
+        const pos = this.props.position;
+        const total = this.props.total;
+        if (!pos || !total) {
+            return "";
+        }
+        return `${pos} / ${total}`;
     }
 }

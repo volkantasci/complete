@@ -23,6 +23,7 @@ export class DocumentsDetailsPanel extends Component {
         onUpdated: t.function(),
         onOpenRecord: t.function(),
         onOpenLinkWizard: t.function(),
+        onClose: t.function().optional(),
     });
 
     setup() {
