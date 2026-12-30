@@ -59,7 +59,7 @@ The R1 refresh targets the 85 `addons/` modules with Odoo Enterprise changes bet
 **GitHub issue fixes:**
 
 - **#4 / #5 (CLOSED):** fixed in `0ecdde42` (merged `d3f6c747`) — Documents debug-mode OWL `useProps` validator, unbound Knowledge dropdown callbacks, embedded `<View>` `views`/`selectRecord`/`createRecord`/clean `env.config`, Knowledge 750px width cap removed per issue request; CI `52329888968` 6/6 green.
-- **#3 (OPEN — reporter confirmed PDFs now open; remaining mobile UI/layout feedback triaged):** Documents preview switched to the native browser PDF viewer, Sign PDF.js resource config (first fix in `d3f6c747`); follow-ups `ad66cef4` (RFC 6266 UTF-8 `Content-Disposition` for Arabic/non-Latin filenames; client-side PDF.js card thumbnails for uploaded PDFs) and `4a38bd46` (Sign PDF canvas and 2D context pinned LTR for RTL UIs). CI `52500202329` 6/6 green (attempt 2 after the known `web_enterprise` `test_A116` dark-theme pixel flake). On 2026-12-30 the reporter confirmed both Sign and Documents open PDFs correctly; remaining feedback is mobile UI/layout (Documents thumbnails/universal preview, button sizes, viewer width/close, next-prev/arrows, cut-off view buttons, RTL card alignment; Sign template cards collapsing, breadcrumb/back, PDF centering) — triaged for a follow-up, no changes made in R3.
+- **#3 (OPEN — reporter confirmed PDFs now open; remaining mobile UI/layout feedback triaged):** Documents preview switched to the native browser PDF viewer, Sign PDF.js resource config (first fix in `d3f6c747`); follow-ups `ad66cef4` (RFC 6266 UTF-8 `Content-Disposition` for Arabic/non-Latin filenames; client-side PDF.js card thumbnails for uploaded PDFs) and `4a38bd46` (Sign PDF canvas and 2D context pinned LTR for RTL UIs). CI `52500202329` 6/6 green (attempt 2 after the known `web_enterprise` `test_A116` dark-theme pixel flake). On 2026-12-30 the reporter confirmed both Sign and Documents open PDFs correctly; remaining feedback is mobile UI/layout (Documents thumbnails/universal preview, button sizes, viewer width/close, next-prev/arrows, cut-off view buttons, RTL card alignment; Sign template cards collapsing, breadcrumb/back, PDF centering) — the remaining mobile layout fixes are implemented locally in `39e130cc` (Documents) and `f917129e` (Sign), merged as `ae8b5694` on 2026-12-30; push/CI pending owner approval and reporter confirmation. Paid `om_file_preview` remains deferred.
 - **#6 (OPEN — awaiting reporter environment details):** Knowledge mobile layout issue not reproduced on the candidate at 463×811/390×844 in LTR and Arabic RTL; **test-only** change `8afe70c7` added mobile LTR/RTL regression tests; **no product CSS fix** was made. 2026-12-30 check: still awaiting reporter device/browser/URL/zoom/language/sidebar details.
 - **#7 (OPEN — owner decision needed):** mirror/backup collaboration offer; no reply/comment made on 2026-12-30.
 
@@ -90,6 +90,19 @@ Owner order: translate **every** remaining module (T2 plus the excluded set) and
 | **Docs** | README, delivery history, i18n rollout and roadmap updated to `eecd4bbf` counts and R3 evidence | Updated and pushed |
 | **GitHub issues check** | `#3` remaining mobile UI/layout feedback (PDF rendering confirmed fixed); `#6` awaiting reporter environment details; `#7` mirror/backup offer awaiting owner decision; no open PRs; no comments/labels/closes made | Triaged; owner decision + follow-up needed |
 | **Push / CI** | R3 translations + docs pushed to `origin/main` (`2da4aa8b..984f5e12`); CI run `52764377572` 6/6 green (all six jobs; ~63 min) | **Pushed; CI green** |
+
+
+### Issue #3 mobile follow-up (2026-12-30)
+
+Owner asked to fix the remaining Documents/Sign mobile layout items from #3 and deferred the paid `om_file_preview` universal preview. State at code tip `ae8b5694` (R3 pushed; issue #3 mobile merged locally, push/CI pending owner approval):
+
+| Track | Content | Status |
+|---|---|---|
+| **Documents mobile** | Two-row mobile topbar with all 3 view buttons + full-screen Info details overlay/close; compact preview bar with always-visible Close, icon actions and single-line pinned action; edge-to-edge viewer; prev/next moved to the top with RTL-mirrored chevrons; RTL card icon/title alignment and hit-testable star; local file-type tiles for non-PDF/non-image cards. WOA `20261230-181344-803e31` (9 files, +741/-37, tests 6578->6581), review 100/100; commit `39e130cc`, merge `ae8b5694` | **Merged**; `/documents` 24 tests 0 failed/errors |
+| **Sign mobile** | Templates cards stack on mobile; Template Editor mobile breadcrumb/back with RTL-mirrored arrow; PDF centered/fit with full last page reachable above the bottom sheet; desktop preserved. WOA `20261230-181346-4cfb32` (6 files, +631/-4, tests 6578->6580), review 100/100; commit `f917129e`, merge `72ab18bd` | **Merged**; `/sign` 20 tests 0 failed/errors |
+| **Verification** | On `ae8b5694`: `/documents` 24 tests, `/sign` 20 tests, both 0 failed/errors/skipped; `make gate` 781 passed + static gates; 390x844 LTR + real Arabic RTL Chrome tests | **Passed** |
+| **Translation consultation** | Requested Gemini 4 Neon High route failed with provider TRANSPORT (4 attempts); OpenCode Go route only exposes DeepSeek/Hy4. No translation files changed; open terms (`Credit Note`, Helpdesk Ticket, Social Marketing, Spreadsheet/Dashboard, finance-dashboard summary phrase) await owner/native review | Pending owner/native review |
+| **Push / CI** | Local `main` at `ae8b5694`; origin at `78f74c68` (R3 state) | **Pending owner approval** |
 
 
 Back to the [README](../README.md) or the [process](process.md).
