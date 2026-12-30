@@ -70,16 +70,23 @@ class TestCompleteAppsStore(TransactionCase):
         website = IrModule.search([("name", "=", "website")], limit=1)
         if website:
             self.assertEqual(website.summary, "Website builder")
+            if "tr_TR" in {code for code, _n in self.env["res.lang"].get_installed()}:
+                self.assertEqual(
+                    website.with_context(lang="tr_TR").summary,
+                    "Web sitesi oluşturucu",
+                )
         apps = IrModule.search([("application", "=", True), ("to_buy", "=", False)])
         for mod in apps:
-            marketing = f"{mod.shortdesc or ''} {mod.summary or ''}".lower()
-            for word in ("enterprise", "upgrade", "pricing"):
-                self.assertNotIn(
-                    word,
-                    marketing,
-                    f"EE marketing word {word!r} in app card {mod.name}: "
-                    f"{mod.shortdesc} / {mod.summary}",
-                )
+            for lang in [code for code, _name in self.env["res.lang"].get_installed()]:
+                translated = mod.with_context(lang=lang)
+                marketing = f"{translated.shortdesc or ''} {translated.summary or ''}".lower()
+                for word in ("enterprise", "upgrade", "pricing", "kurumsal"):
+                    self.assertNotIn(
+                        word,
+                        marketing,
+                        f"EE marketing word {word!r} in app card {mod.name} [{lang}]: "
+                        f"{translated.shortdesc} / {translated.summary}",
+                    )
 
     def test_budget_toggle_maps_to_complete_account_budget(self):
         self.assertEqual(

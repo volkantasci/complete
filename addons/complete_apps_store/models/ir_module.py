@@ -47,3 +47,18 @@ class IrModuleModule(models.Model):
         # re-apply the catalog clean-up afterwards.
         self._complete_sanitize_app_catalog()
         return res
+
+    @api.model
+    def _update_translations(self, filter_lang=None, overwrite=False):
+        res = super()._update_translations(filter_lang=filter_lang, overwrite=overwrite)
+        # Activating/importing a language re-loads manifest summaries (e.g. the
+        # Turkish "Kurumsal web sitesi oluşturucu" for website); re-apply the
+        # neutral catalog copy after the translation import.
+        self._complete_sanitize_app_catalog()
+        return res
+
+    @api.model
+    def _load_non_installed_modules_manifest_terms(self, langs):
+        res = super()._load_non_installed_modules_manifest_terms(langs)
+        self._complete_sanitize_app_catalog()
+        return res
