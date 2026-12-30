@@ -864,11 +864,21 @@ class FieldServicePlanningSlot(models.Model):
                         travel_in = info["time"]
                 new_start = cursor_dt + timedelta(hours=travel_in)
                 new_end = new_start + timedelta(hours=span_hours)
-                slot.with_context(
-                    planning_keep_allocated_hours=True,
-                    planning_keep_break_time=True,
-                    planning_keep_travel_times=True,
-                ).write({"start_datetime": new_start, "end_datetime": new_end})
+                keep_ctx = {
+                    "planning_keep_allocated_hours": True,
+                    "planning_keep_break_time": True,
+                    "planning_keep_travel_times": True,
+                }
+                slot.with_context(**keep_ctx).write(
+                    {"start_datetime": new_start, "end_datetime": new_end}
+                )
+                # Flush the stored allocation fields while the keep context is active:
+                # otherwise they are recomputed lazily on the next read without the
+                # context and the allocated hours can change when the new interval
+                # crosses a working-hours boundary (issue #3 CI flake).
+                slot.with_context(**keep_ctx).flush_recordset(
+                    ["allocated_hours", "allocated_percentage", "break_time"]
+                )
                 cursor_dt = new_end
                 previous_partner = slot.partner_id
         return True
