@@ -1,0 +1,4110 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:55+0000\n"
+"PO-Revision-Date: 2026-12-30 17:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_completed
+msgid "(signed locally)"
+msgstr "(yerel olarak imzalandı)"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_completed
+msgid ""
+".\n"
+"                The finalized PDF document(s) and Certificate of "
+"Completion are attached for your records."
+msgstr ""
+".\n"
+"                Sonlandırılmış PDF belge(ler)i ve Tamamlama Sertifikası "
+"kayıtlarınız için ekte sunulmuştur."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "6-Digit Code"
+msgstr "6 Haneli Kod"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "<span class=\"small text-muted\">In Progress</span>"
+msgstr "<span class=\"small text-muted\">İşlemde</span>"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "<span class=\"small text-muted\">Signed</span>"
+msgstr "<span class=\"small text-muted\">İmzalandı</span>"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid ""
+"<span class=\"text-nowrap\" invisible=\"not reminder_enabled\">Send a "
+"reminder every</span>"
+msgstr "<span class=\"text-nowrap\" invisible=\"not reminder_enabled\">Her</span>"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "<span class=\"text-nowrap\" invisible=\"not reminder_enabled\">days.</span>"
+msgstr ""
+"<span class=\"text-nowrap\" invisible=\"not reminder_enabled\">günde bir "
+"hatırlatma gönder.</span>"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "<span invisible=\"not reminder_enabled\">days</span>"
+msgstr "<span invisible=\"not reminder_enabled\">gün</span>"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "<span invisible=\"not reminder_enabled\">every</span>"
+msgstr "<span invisible=\"not reminder_enabled\">her</span>"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "<span>days</span>"
+msgstr "<span>gün</span>"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.green_savings_report
+msgid ""
+"<strong>Calculation Methodology:</strong>\n"
+"                    Each active request multiplies document pages by "
+"assigned signers; completed requests include copied recipients.\n"
+"                    Paper mass is estimated at 5 g per sheet with a 10% "
+"recycled fiber factor (4.5 g net virgin fiber),\n"
+"                    converted using industry lifecycle factors for water "
+"(88.578 L/kg), wood (3.62 kg/kg), CO₂ (8.482 kg/kg),\n"
+"                    solid waste (0.585 kg/kg), and energy (7.913 "
+"kWh/kg)."
+msgstr ""
+"<strong>Hesaplama Yöntemi:</strong>\n"
+"                    Her etkin talep, belge sayfalarını atanmış "
+"imzalayanlarla çarpar; tamamlanan talepler kopya alıcılarını da içerir.\n"
+"                    Her yaprak için kâğıt kütlesi %10 geri dönüştürülmüş "
+"lif faktörüyle 5 g olarak tahmin edilir (4,5 g net bakir lif),\n"
+"                    su (88,578 L/kg), odun (3,62 kg/kg), CO₂ (8,482 "
+"kg/kg),\n"
+"                    katı atık (0,585 kg/kg) ve enerji (7,913 kWh/kg) "
+"için sektör yaşam döngüsü faktörleri kullanılarak dönüştürülür."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid ""
+"<strong>Integrity Warning:</strong>\n"
+"                    The SHA-256 audit log chain no longer matches the "
+"recorded field values for this document."
+msgstr ""
+"<strong>Bütünlük Uyarısı:</strong>\n"
+"                    SHA-256 denetim günlüğü zinciri artık bu belge için "
+"kaydedilen alan değerleriyle eşleşmiyor."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_refusal
+msgid "<strong>Reason:</strong>"
+msgstr "<strong>Neden:</strong>"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_expired_link
+msgid ""
+"A fresh signing link has been emailed to your address. Please check your "
+"inbox."
+msgstr ""
+"Adresinize yeni bir imzalama bağlantısı e-posta ile gönderildi. Gelen "
+"kutunuzu kontrol edin."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "A signature request requires at least one signer."
+msgstr "Bir imza talebi en az bir imzalayan gerektirir."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "A signer"
+msgstr "Bir imzalayan"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Access Logs"
+msgstr "Erişim Günlükleri"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Access Rights"
+msgstr "Erişim Yetkileri"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__access_token
+msgid "Access Token"
+msgstr "Erişim Anahtarı"
+
+#. module: sign
+#: model:ir.module.category,description:sign.module_category_sign
+msgid "Access rights for electronic signature templates and requests"
+msgstr "Elektronik imza şablonları ve talepleri için erişim yetkileri"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__access_warning
+msgid "Access warning"
+msgstr "Erişim uyarısı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__access_via_link
+msgid "Accessed via Link"
+msgstr "Bağlantıyla Erişildi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_mail_activity_type__category
+#: model:ir.model.fields,field_description:sign.field_sign_log__action
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Action"
+msgstr "Aksiyon"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_mail_activity_type__category
+msgid ""
+"Actions may trigger specific behavior like opening calendar view or "
+"automatically mark as done when a document is uploaded"
+msgstr ""
+"Eylemler, takvim görünümünü açma gibi belirli davranışları "
+"tetikleyebilir veya bir belge yüklendiği zaman otomatik olarak yapılmış "
+"olarak işaretleyebilir"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__active
+#: model:ir.model.fields,field_description:sign.field_sign_request__active
+#: model:ir.model.fields,field_description:sign.field_sign_template__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: sign
+#: model:ir.model,name:sign.model_mail_activity
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__activity_id
+msgid "Activity"
+msgstr "Aktivite"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Etkinlik İstisna Dekorasyonu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__sign_log_ids
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Activity Logs"
+msgstr "Aktivite Günlükleri"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: sign
+#: model:ir.model,name:sign.model_mail_activity_type
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__activity_type_id
+msgid "Activity Type"
+msgstr "Aktivite Türü"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü İmgesi"
+
+#. module: sign
+#: model:ir.model,name:sign.model_mail_activity_plan_template
+msgid "Activity plan template"
+msgstr "Aktivite planı şablonu"
+
+#. module: sign
+#: model:ir.model,name:sign.model_mail_activity_schedule
+msgid "Activity schedule plan Wizard"
+msgstr "Aktivite zamanlama planı Sihirbazı"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Add"
+msgstr "Ekle"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Add Field"
+msgstr "Alan Ekle"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Add a PDF document before previewing this template."
+msgstr "Bu şablonu önizlemeden önce bir PDF belgesi ekleyin."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Add tag"
+msgstr "Etiket ekle"
+
+#. module: sign
+#: model:res.groups,name:sign.group_sign_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_send_request__validity
+msgid "After this date the signature request expires automatically."
+msgstr "Bu tarihten sonra imza talebinin süresi otomatik olarak dolar."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.model.fields,field_description:sign.field_sign_item__alignment
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__alignment
+msgid "Alignment"
+msgstr "Hizalanma"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/portal.py:0
+msgid "All"
+msgstr "Tümü"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: model:ir.actions.act_window,name:sign.sign_request_action_all_documents
+#: model:ir.ui.menu,name:sign.menu_sign_all_documents
+msgid "All Documents"
+msgstr "Tüm Belgeler"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "All apps"
+msgstr "Tüm uygulamalar"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_completed
+msgid "All required signatures have been collected for"
+msgstr "Gerekli tüm imzalar şunun için toplandı:"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Anyone"
+msgstr "Herkes"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__applied_item_ids
+msgid "Applied Signers"
+msgstr "Uygulanan İmzalayanlar"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_kanban
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "Archive"
+msgstr "Arşivle"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_search
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Archived templates cannot be shared via public link."
+msgstr "Arşivlenmiş şablonlar herkese açık bağlantıyla paylaşılamaz."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Attach files"
+msgstr "Dosya ekle"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_document__attachment_id
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__attachment_ids
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__attachment_ids
+msgid "Attachments"
+msgstr "Ekler"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__auth_method
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__auth_method
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Authentication"
+msgstr "Kimlik Doğrulama"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__group_ids
+msgid "Authorized Groups"
+msgstr "Yetkili Gruplar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__authorized_users
+#: model:ir.model.fields,field_description:sign.field_sign_template__authorized_ids
+msgid "Authorized Users"
+msgstr "Yetkili Kullanıcılar"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Automatic Zoom"
+msgstr "Otomatik Yakınlaştırma"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__available_template_ids
+msgid "Available Template"
+msgstr "Kullanılabilir Şablon"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__model_id
+msgid "Available in"
+msgstr "Şurada kullanılabilir"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: model:ir.model.fields.selection,name:sign.selection__sign_request_document__state__awaiting_signature
+msgid "Awaiting Signature"
+msgstr "İmza Bekleniyor"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Awaiting Signatures"
+msgstr "İmza Bekleyenler"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+msgid "Batch download requires Sign user access."
+msgstr "Toplu indirme için İmza kullanıcısı erişimi gerekir."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid ""
+"By signing, I agree that the chosen signature/initials will be a valid "
+"electronic representation of my handwritten signature/initials for all "
+"purposes when used on documents, including legally binding contracts."
+msgstr ""
+"İmzalayarak, seçilen imza/baş harflerin belgelerde kullanıldığında tüm "
+"amaçlar bakımından, yasal olarak bağlayıcı sözleşmeler de dahil, el "
+"yazısı imzamın/baş harflerimin geçerli elektronik karşılığı olacağını "
+"kabul ediyorum."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__cc_partner_ids
+#: model:ir.model.fields,field_description:sign.field_sign_template__cc_partner_ids
+msgid "CC"
+msgstr "Bilgi (CC)"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_cc
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__message_cc
+msgid "CC Message"
+msgstr "Bilgi (CC) Mesajı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__change_authorized
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__change_authorized
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Can Delegate"
+msgstr "Yetki Devredebilir"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_kanban
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+msgid "Cancel request"
+msgstr "Talebi iptal et"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Cancel this signature request and invalidate all pending links?"
+msgstr ""
+"Bu imza talebi iptal edilsin ve bekleyen tüm bağlantılar geçersiz "
+"kılınsın mı?"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__action__cancel
+msgid "Cancellation"
+msgstr "İptal"
+
+#. module: sign
+#. odoo-javascript
+#. odoo-python
+#: code:addons/sign/controllers/portal.py:0
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__request_state__canceled
+#: model:ir.model.fields.selection,name:sign.selection__sign_request__state__canceled
+#: model:ir.model.fields.selection,name:sign.selection__sign_request_item__state__canceled
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Cannot add documents to a template with existing requests."
+msgstr "Mevcut talepleri olan bir şablona belge eklenemez."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Cannot add roles to a locked template."
+msgstr "Kilitli bir şablona rol eklenemez."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Cannot delete fields from a template that already has signature requests."
+msgstr "Zaten imza talebi olan bir şablondan alanlar silinemez."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Cannot modify read-only field '%s'."
+msgstr "'%s' salt okunur alanı değiştirilemez."
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__alignment__center
+msgid "Center"
+msgstr "Merkez"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Certificate"
+msgstr "Sertifika"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__certificate_data
+msgid "Certificate File (.p12 / .pfx)"
+msgstr "Sertifika Dosyası (.p12 / .pfx)"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__certificate_name
+msgid "Certificate Name"
+msgstr "Sertifika Adı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__pkcs12_password
+msgid "Certificate Password"
+msgstr "Sertifika Parolası"
+
+#. module: sign
+#: model:ir.actions.report,name:sign.action_sign_request_certificate
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Certificate of Completion"
+msgstr "Tamamlama Sertifikası"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__send_channel
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Channel"
+msgstr "Kanal"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__checkbox
+#: model:sign.item.type,name:sign.sign_item_type_checkbox
+#: model:sign.item.type,placeholder:sign.sign_item_type_checkbox
+msgid "Checkbox"
+msgstr "Onay Kutusu"
+
+#. module: sign
+#. odoo-javascript
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_share_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_preview_form
+msgid "Close"
+msgstr "Kapat"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__color
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__color
+#: model:ir.model.fields,field_description:sign.field_sign_template__color
+msgid "Color"
+msgstr "Renk"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template_tag__color
+msgid "Color Index"
+msgstr "Renk Endeksi"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Communication"
+msgstr "İletişim"
+
+#. module: sign
+#: model:ir.model,name:sign.model_res_company
+#: model:ir.model.fields,field_description:sign.field_sign_request__communication_company_id
+#: model:sign.item.role,name:sign.sign_item_role_company
+#: model:sign.item.type,name:sign.sign_item_type_company
+#: model:sign.item.type,placeholder:sign.sign_item_type_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_certificate_wizard_form
+msgid "Company Signing Certificate"
+msgstr "Firma İmza Sertifikası"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+msgid "Complete Sign"
+msgstr "Complete Sign"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_request_document__state__completed
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+msgid "Completed Document"
+msgstr "Tamamlanan Belge"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__completed_document_attachment_ids
+msgid "Completed Documents"
+msgstr "Tamamlanan Belgeler"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__nb_closed
+msgid "Completed Signers"
+msgstr "Tamamlanan İmzalayanlar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__completion_date
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Completed on"
+msgstr "Tamamlanma Tarihi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Completed or cancelled signers cannot be delegated."
+msgstr "Tamamlanan veya iptal edilen imzalayanlara yetki devredilemez."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid ""
+"Completed signature request '%s' cannot be deleted for audit retention. "
+"Archive it instead."
+msgstr ""
+"Tamamlanmış '%s' imza talebi denetim saklama gereğiyle silinemez. Bunun "
+"yerine arşivleyin."
+
+#. module: sign
+#: model:ir.model,name:sign.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.ui.menu,name:sign.menu_sign_configuration
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/res_extensions.py:0
+msgid "Configure a Signature Template on this Server Action first."
+msgstr "Önce bu Sunucu Eylemi üzerinde bir İmza Şablonu yapılandırın."
+
+#. module: sign
+#: model:ir.model,name:sign.model_res_partner
+#: model:ir.model.fields,field_description:sign.field_sign_log__partner_id
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__signer_id
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__partner_id
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Contacts"
+msgstr "Kontaklar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__cc_partner_ids
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Contacts in copy"
+msgstr "Kopyadaki kontaklar"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_share_form
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Could not sync field '%(field)s' back to %(rec)s: %(err)s"
+msgstr "'%(field)s' alanı %(rec)s kaydına geri eşitlenemedi: %(err)s"
+
+#. module: sign
+#: model:ir.model,website_form_label:sign.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Created By"
+msgstr "Oluşturan"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__create_month_year
+msgid "Created Month"
+msgstr "Oluşturma Ayı"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Created On"
+msgstr "Oluşturulma"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_document__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item_option__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item_radio_set__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_log__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_template__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_template_preview__create_uid
+#: model:ir.model.fields,field_description:sign.field_sign_template_tag__create_uid
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_list
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_search
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_document__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_item__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_item_option__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_item_radio_set__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_log__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_request__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_template__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_template_preview__create_date
+#: model:ir.model.fields,field_description:sign.field_sign_template_tag__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__action__create
+msgid "Creation"
+msgstr "Oluşturma"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+msgid "Cryptographic signature"
+msgstr "Kriptografik imza"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__custom
+msgid "Custom Item Type"
+msgstr "Özel Öğe Türü"
+
+#. module: sign
+#: model:sign.item.role,name:sign.sign_item_role_default
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_request_item__access_url
+msgid "Customer Portal URL"
+msgstr "Müşteri Portal URL"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "DOCUMENTS"
+msgstr "BELGELER"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_log__log_date
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__date
+#: model:sign.item.type,name:sign.sign_item_type_date
+#: model:sign.item.type,placeholder:sign.sign_item_type_date
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Date"
+msgstr "Tarih"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Decline"
+msgstr "Reddet"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Decline Signature"
+msgstr "İmzayı Reddet"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+msgid "Decline to sign"
+msgstr "İmzalamayı reddet"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__default_height
+msgid "Default Height"
+msgstr "Varsayılan Yükseklik"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__default
+msgid "Default Role"
+msgstr "Varsayılan Rol"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_company__sign_terms
+msgid "Default Sign Terms & Conditions"
+msgstr "Varsayılan İmza Şartları ve Koşulları"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_mail_activity_plan_template__default_sign_template_id
+#: model:ir.model.fields,field_description:sign.field_mail_activity_type__default_sign_template_id
+msgid "Default Signature Template"
+msgstr "Varsayılan İmza Şablonu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__default_width
+msgid "Default Width"
+msgstr "Varsayılan Genişlik"
+
+#. module: sign
+#: model:ir.model.constraint,message:sign.constraint_sign_template_signature_request_validity_check
+msgid "Default validity period must be greater than zero days."
+msgstr "Varsayılan geçerlilik süresi sıfır günden büyük olmalıdır."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_form
+msgid "Default values"
+msgstr "Varsayılan değerler"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+msgid "Delegate"
+msgstr "Yetki Devret"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Delegate Email"
+msgstr "Yetki Devredilen E-posta"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Delegate Name"
+msgstr "Yetki Devredilen Ad"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Delegate Signature"
+msgstr "İmza Yetkisini Devret"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Delegation is not permitted for this signer role."
+msgstr "Bu imzalayan rolü için yetki devrine izin verilmez."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_kanban
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_users__sign_initials
+msgid "Digital Initials"
+msgstr "Dijital Baş Harfler"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_users__sign_signature
+msgid "Digital Signature"
+msgstr "Dijital İmza"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_certificate_wizard_form
+#: model_terms:ir.ui.view,arch_db:sign.view_company_sign_terms_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__display_download_button
+msgid "Display Download Button"
+msgstr "İndirme Düğmesini Göster"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__display_name
+#: model:ir.model.fields,field_description:sign.field_ir_actions_server__display_name
+#: model:ir.model.fields,field_description:sign.field_ir_http__display_name
+#: model:ir.model.fields,field_description:sign.field_mail_activity__display_name
+#: model:ir.model.fields,field_description:sign.field_mail_activity_plan_template__display_name
+#: model:ir.model.fields,field_description:sign.field_mail_activity_schedule__display_name
+#: model:ir.model.fields,field_description:sign.field_mail_activity_type__display_name
+#: model:ir.model.fields,field_description:sign.field_report_sign_green_savings_report__display_name
+#: model:ir.model.fields,field_description:sign.field_res_company__display_name
+#: model:ir.model.fields,field_description:sign.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sign.field_res_partner__display_name
+#: model:ir.model.fields,field_description:sign.field_res_users__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_document__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_item__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_item_option__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_item_radio_set__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_log__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_request__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_template__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_template_preview__display_name
+#: model:ir.model.fields,field_description:sign.field_sign_template_tag__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__document_id
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__reference
+#: model:ir.model.fields,field_description:sign.field_sign_template_preview__document_id
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+msgid "Document"
+msgstr "Belge"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Document Details"
+msgstr "Belge Ayrıntıları"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__reference
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Document Name"
+msgstr "Belge Adı"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Document Signed - %s"
+msgstr "Belge İmzalandı - %s"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_not_found
+msgid "Document Unavailable"
+msgstr "Belge Kullanılamıyor"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Document does not belong to this template."
+msgstr "Belge bu şablona ait değil."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Document filename cannot be empty."
+msgstr "Belge dosya adı boş olamaz."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_not_found
+msgid "Document not found"
+msgstr "Belge bulunamadı"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+msgid "Document options"
+msgstr "Belge seçenekleri"
+
+#. module: sign
+#: model:portal.entry,name:sign.portal_entry_sign_alert
+msgid "Document(s) to sign"
+msgstr "İmzalanacak belge(ler)"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.model.fields,field_description:sign.field_sign_request__template_document_ids
+#: model:ir.model.fields,field_description:sign.field_sign_template__document_ids
+#: model:ir.ui.menu,name:sign.menu_sign_documents
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Download"
+msgstr "İndir"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+msgid "Download Certificate"
+msgstr "Sertifikayı İndir"
+
+#. module: sign
+#: model_terms:ir.actions.act_window,help:sign.sign_request_action_my_documents
+msgid ""
+"Drop a PDF anywhere on this screen or start from one of your saved "
+"templates."
+msgstr ""
+"Bu ekranın herhangi bir yerine bir PDF bırakın veya kayıtlı "
+"şablonlarınızdan biriyle başlayın."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "Duplicate"
+msgstr "Kopyala"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Duplicate & Edit"
+msgstr "Kopyala ve Düzenle"
+
+#. module: sign
+#: model:ir.model.constraint,message:sign.constraint_sign_request_document_unique_request_document
+msgid "Each template document may appear only once per signature request."
+msgstr "Her şablon belgesi bir imza talebinde yalnızca bir kez yer alabilir."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_list
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__signer_email
+#: model:ir.model.fields.selection,name:sign.selection__sign_request__send_channel__email
+#: model:sign.item.type,name:sign.sign_item_type_email
+#: model:sign.item.type,placeholder:sign.sign_item_type_email
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Email"
+msgstr "E-posta"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_send_request.py:0
+msgid "Email '%s' matches an internal mail alias and cannot be used as a signer."
+msgstr ""
+"'%s' e-postası dahili bir posta takma adıyla eşleşiyor ve imzalayan "
+"olarak kullanılamaz."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Email Verified"
+msgstr "E-posta Doğrulandı"
+
+#. module: sign
+#: model:sign.item.role,name:sign.sign_item_role_employee
+msgid "Employee"
+msgstr "Çalışan"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+msgid "Enter default terms and conditions..."
+msgstr "Varsayılan şartlar ve koşulları girin..."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Enter message for copied contacts"
+msgstr "Kopyalanan kontaklar için mesaj yazın"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Enter your message"
+msgstr "Mesajınızı girin"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.green_savings_report
+msgid "Estimated environmental savings across"
+msgstr "Tahmini çevresel tasarruf"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Event"
+msgstr "Olay"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Event Hash"
+msgstr "Olay Karması"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__reminder
+msgid "Every (days)"
+msgstr "Her (gün)"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__request_state__expired
+#: model:ir.model.fields.selection,name:sign.selection__sign_request__state__expired
+msgid "Expired"
+msgstr "Süresi Doldu"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Explain why you are declining this document..."
+msgstr "Bu belgeyi neden reddettiğinizi açıklayın..."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__is_favorite
+#: model:ir.model.fields,field_description:sign.field_sign_template__is_favorite
+msgid "Favorite"
+msgstr "Favori"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__favorited_ids
+#: model:ir.model.fields,field_description:sign.field_sign_template__favorited_ids
+msgid "Favorited Users"
+msgstr "Favorileyen Kullanıcılar"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Field '%s' does not exist on model '%s'."
+msgstr "'%s' alanı '%s' modelinde mevcut değil."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Field '%s' is read-only and cannot be modified."
+msgstr "'%s' alanı salt okunurdur ve değiştirilemez."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__name
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_form
+msgid "Field Name"
+msgstr "Alan Adı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__field_size
+msgid "Field Size"
+msgstr "Alan Boyutu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__sign_item_value_ids
+msgid "Field Values"
+msgstr "Alan Değerleri"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Field dimensions must be strictly positive."
+msgstr "Alan boyutları kesinlikle pozitif olmalıdır."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.ui.menu,name:sign.menu_sign_fields
+msgid "Fields"
+msgstr "Alanlar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_document__raw
+msgid "File Content (raw)"
+msgstr "Dosya İçeriği (ham)"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__certificate_filename
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__filename
+msgid "Filename"
+msgstr "Dosya Adı"
+
+#. module: sign
+#: model:sign.item.type,tip:sign.sign_item_type_company
+#: model:sign.item.type,tip:sign.sign_item_type_date
+#: model:sign.item.type,tip:sign.sign_item_type_email
+#: model:sign.item.type,tip:sign.sign_item_type_name
+#: model:sign.item.type,tip:sign.sign_item_type_phone
+#: model:sign.item.type,tip:sign.sign_item_type_text
+#: model:sign.item.type,tip:sign.sign_item_type_textarea
+msgid "Fill in"
+msgstr "Doldur"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Final SHA-256 Hash"
+msgstr "Nihai SHA-256 Karması"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Find in document"
+msgstr "Belgede bul"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Find in document..."
+msgstr "Belgede bul..."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__sign_action_partner_id
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_role__signer_type__fixed
+msgid "Fixed Signer"
+msgstr "Sabit İmzalayan"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_expired_link
+msgid ""
+"For your security, emailed signature links expire automatically after a "
+"limited period.\n"
+"                                Click below to receive a new link for"
+msgstr ""
+"Güvenliğiniz için e-posta ile gönderilen imza bağlantıları belirli bir "
+"süre sonra otomatik olarak sona erer.\n"
+"                                Yeni bir bağlantı almak için aşağıya "
+"tıklayın:"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Frame"
+msgstr "Çerçeve"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__frame_value
+msgid "Framed Image Value"
+msgstr "Çerçeveli Görsel Değeri"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__frozen_file
+msgid "Frozen PDF"
+msgstr "Dondurulmuş PDF"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Full Name"
+msgstr "Tam Adı"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Full name"
+msgstr "Tam ad"
+
+#. module: sign
+#: model:ir.actions.report,name:sign.action_sign_green_savings_report
+#: model:ir.ui.menu,name:sign.menu_sign_green_savings
+#: model_terms:ir.ui.view,arch_db:sign.green_savings_report
+msgid "Green Savings"
+msgstr "Yeşil Tasarruf"
+
+#. module: sign
+#: model:sign.template.tag,name:sign.sign_template_tag_hr
+msgid "HR"
+msgstr "İK"
+
+#. module: sign
+#: model:ir.model,name:sign.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__has_default_template
+msgid "Has Default Template"
+msgstr "Varsayılan Şablon Var"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__has_sign_requests
+msgid "Has Sign Requests"
+msgstr "İmza Talepleri Var"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_log__log_hash
+msgid "Hash"
+msgstr "Karma"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__height
+msgid "Height"
+msgstr "Yükseklik"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__certificate_reference
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__certificate_reference
+msgid "Hide certificate key on pages"
+msgstr "Sertifika anahtarını sayfalarda gizle"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+msgid "Home"
+msgstr "Ana Sayfa"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__id
+#: model:ir.model.fields,field_description:sign.field_ir_actions_server__id
+#: model:ir.model.fields,field_description:sign.field_ir_http__id
+#: model:ir.model.fields,field_description:sign.field_mail_activity__id
+#: model:ir.model.fields,field_description:sign.field_mail_activity_plan_template__id
+#: model:ir.model.fields,field_description:sign.field_mail_activity_schedule__id
+#: model:ir.model.fields,field_description:sign.field_mail_activity_type__id
+#: model:ir.model.fields,field_description:sign.field_report_sign_green_savings_report__id
+#: model:ir.model.fields,field_description:sign.field_res_company__id
+#: model:ir.model.fields,field_description:sign.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sign.field_res_partner__id
+#: model:ir.model.fields,field_description:sign.field_res_users__id
+#: model:ir.model.fields,field_description:sign.field_sign_document__id
+#: model:ir.model.fields,field_description:sign.field_sign_item__id
+#: model:ir.model.fields,field_description:sign.field_sign_item_option__id
+#: model:ir.model.fields,field_description:sign.field_sign_item_radio_set__id
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__id
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__id
+#: model:ir.model.fields,field_description:sign.field_sign_log__id
+#: model:ir.model.fields,field_description:sign.field_sign_request__id
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__id
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__id
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__id
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__id
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__id
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__id
+#: model:ir.model.fields,field_description:sign.field_sign_template__id
+#: model:ir.model.fields,field_description:sign.field_sign_template_preview__id
+#: model:ir.model.fields,field_description:sign.field_sign_template_tag__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_log__ip
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "IP Address"
+msgstr "IP Adresi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__icon
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_exception_icon
+msgid "Icon"
+msgstr "Simge"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisnai bir etkinliği belirtmek için kullanılan simge."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Identify Yourself"
+msgstr "Kendinizi Tanıtın"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretliyse, yeni mesajlar dikkatinizi gerektirir."
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_request__message_has_error
+#: model:ir.model.fields,help:sign.field_sign_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretliyse, bazı mesajlarda teslimat hatası vardır."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_request
+msgid "If you received this document in error, you may"
+msgstr "Bu belgeyi yanlışlıkla aldıysanız, "
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__in_progress_count
+#: model:ir.model.fields.selection,name:sign.selection__sign_request_document__state__in_progress
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "In Progress Requests"
+msgstr "İşlemdeki Talepler"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__frame_has_hash
+msgid "Include Frame Hash"
+msgstr "Çerçeve Karmasını Dahil Et"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+msgid "Include terms and conditions in outgoing signature request emails"
+msgstr "Giden imza talebi e-postalarına şartlar ve koşulları dahil et"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__initial
+msgid "Initial"
+msgstr "Baş Harf"
+
+#. module: sign
+#: model:sign.item.type,tip:sign.sign_item_type_initial
+msgid "Initial it"
+msgstr "Baş harfini at"
+
+#. module: sign
+#: model:sign.item.type,name:sign.sign_item_type_initial
+#: model:sign.item.type,placeholder:sign.sign_item_type_initial
+msgid "Initials"
+msgstr "Baş Harfler"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__integrity
+msgid "Integrity"
+msgstr "Bütünlük"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Integrity Check Failed"
+msgstr "Bütünlük Denetimi Başarısız"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Integrity Verified"
+msgstr "Bütünlük Doğrulandı"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+msgid "Invalid signature link."
+msgstr "Geçersiz imza bağlantısı."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+msgid "Invalid signature request."
+msgstr "Geçersiz imza talebi."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+msgid "Invalid verification code."
+msgstr "Geçersiz doğrulama kodu."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__is_mail_sent
+msgid "Invitation Sent"
+msgstr "Davet Gönderildi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__is_user_signer
+msgid "Is User Signer"
+msgstr "Kullanıcı İmzalayan mı"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "It's signed!"
+msgstr "İmzalandı!"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_request
+msgid ""
+"Keep this personal signing link private; forwarding it grants access to "
+"sign on your behalf."
+msgstr ""
+"Bu kişisel imzalama bağlantısını gizli tutun; iletmek sizin adınıza "
+"imzalama erişimi verir."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__last_action_date
+msgid "Last Action Date"
+msgstr "Son Aksiyon Tarihi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__last_reminder
+msgid "Last Reminder"
+msgstr "Son Hatırlatma"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_document__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item_option__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item_radio_set__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_log__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_template__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_template_preview__write_uid
+#: model:ir.model.fields,field_description:sign.field_sign_template_tag__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_certificate_wizard__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_document__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_item__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_item_option__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_item_radio_set__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_log__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_request__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_template__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_template_preview__write_date
+#: model:ir.model.fields,field_description:sign.field_sign_template_tag__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_log__latitude
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__latitude
+msgid "Latitude"
+msgstr "Enlem"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__alignment__left
+msgid "Left"
+msgstr "Sol"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_expired_link
+msgid "Link Expired"
+msgstr "Bağlantı Süresi Doldu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__redirect_url_text
+msgid "Link Label"
+msgstr "Bağlantı Etiketi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__sign_activity_ids
+msgid "Linked Activities"
+msgstr "Bağlı Aktiviteler"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_role__signer_type__linked_field
+msgid "Linked Partner Field"
+msgstr "Bağlı İş Ortağı Alanı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__reference_doc
+msgid "Linked Record"
+msgstr "Bağlı Kayıt"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__reference_doc
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_search
+msgid "Linked To"
+msgstr "Bağlı Olduğu Kayıt"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__auto_field
+msgid "Linked field"
+msgstr "Bağlı alan"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Linked model %s is unavailable."
+msgstr "Bağlı %s modeli kullanılamıyor."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__assign_to
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__model_id
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_role_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_search
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Linked to"
+msgstr "Bağlantılı"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Loading PDF document..."
+msgstr "PDF belgesi yükleniyor..."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Loading template..."
+msgstr "Şablon yükleniyor..."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__log_request_activity
+msgid "Log Request Activity"
+msgstr "Talep Aktivitesini Günlüğe Kaydet"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__field_size__long_text
+msgid "Long Text"
+msgstr "Uzun Metin"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_log__longitude
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__longitude
+msgid "Longitude"
+msgstr "Boylam"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__action__update_mail
+msgid "Mail Update"
+msgstr "Posta Güncellemesi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_config_settings__group_manage_template_access
+#: model:res.groups,name:sign.manage_template_access
+msgid "Manage template access"
+msgstr "Şablon erişimini yönet"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__required
+msgid "Mandatory"
+msgstr "Zorunlu"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.model.fields,field_description:sign.field_sign_item__required
+msgid "Mandatory field"
+msgstr "Zorunlu alan"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Mandatory field '%s' must be completed before signing."
+msgstr "İmzalamadan önce '%s' zorunlu alanı doldurulmalıdır."
+
+#. module: sign
+#: model:sign.item.type,tip:sign.sign_item_type_checkbox
+msgid "Mark it"
+msgstr "İşaretle"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_request__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols simgesi, ör. kontrol listesi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__body
+#: model:ir.model.fields,field_description:sign.field_sign_template__message
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_search
+msgid "Model"
+msgstr "Model"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__model_name
+#: model:ir.model.fields,field_description:sign.field_sign_template__model_name
+msgid "Model Name"
+msgstr "Model Adı"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Model auto-fill is supported only on text, multiline, date, or stamp types."
+msgstr ""
+"Model otomatik doldurma yalnızca metin, çok satırlı metin, tarih veya "
+"damga türlerinde desteklenir."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "More send options"
+msgstr "Daha fazla gönderim seçeneği"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Move Down"
+msgstr "Aşağı Taşı"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Move Up"
+msgstr "Yukarı Taşı"
+
+#. module: sign
+#: model:sign.item.type,name:sign.sign_item_type_textarea
+msgid "Multiline"
+msgstr "Çok Satırlı"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__textarea
+#: model:sign.item.type,placeholder:sign.sign_item_type_textarea
+msgid "Multiline Text"
+msgstr "Çok Satırlı Metin"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: sign
+#: model:ir.actions.act_window,name:sign.sign_request_action_my_documents
+#: model:ir.ui.menu,name:sign.menu_sign_my_documents
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "My Documents"
+msgstr "Belgelerim"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_search
+msgid "My Favorites"
+msgstr "Favorilerim"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "My Requests"
+msgstr "Taleplerim"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_search
+msgid "My Templates"
+msgstr "Şablonlarım"
+
+#. module: sign
+#: model:sign.template.tag,name:sign.sign_template_tag_nda
+msgid "NDA"
+msgstr "NDA"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_document__name
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__name
+#: model:ir.model.fields,field_description:sign.field_sign_template__name
+#: model:sign.item.type,name:sign.sign_item_type_name
+#: model:sign.item.type,placeholder:sign.sign_item_type_name
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Name"
+msgstr "Adı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__need_my_signature
+msgid "Need My Signature"
+msgstr "İmzam Gerekli"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/res_extensions.py:0
+#: code:addons/sign/models/sign_template.py:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "New Signature Request"
+msgstr "Yeni İmza Talebi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/portal.py:0
+msgid "Newest"
+msgstr "En Yeni"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sonraki Aktivite Takvim Etkinliği"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Next page"
+msgstr "Sonraki sayfa"
+
+#. module: sign
+#: model:res.groups.privilege,placeholder:sign.privilege_sign
+msgid "No"
+msgstr "Hayır"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_share_form
+msgid "No expiration"
+msgstr "Süre sınırı yok"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "No reason given"
+msgstr "Neden belirtilmedi"
+
+#. module: sign
+#: model_terms:ir.actions.act_window,help:sign.sign_request_action_all_documents
+msgid "No signature requests yet"
+msgstr "Henüz imza talebi yok"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__num_options
+#: model:ir.model.fields,field_description:sign.field_sign_item_radio_set__num_options
+msgid "Number of Options"
+msgstr "Seçenek Sayısı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_document__num_pages
+msgid "Number of Pages"
+msgstr "Sayfa Sayısı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata Sayısı"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon Gerektiren Mesaj Sayısı"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat Hatası Olan Mesaj Sayısı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__is_one_time_request
+msgid "One-Time Request"
+msgstr "Tek Seferlik Talep"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__only_autofill_readonly
+msgid "Only Autofill Readonly"
+msgstr "Yalnızca Otomatik Doldurma Salt Okunur"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid ""
+"Only the request creator or a Sign Administrator may update a signer's "
+"email."
+msgstr ""
+"İmzalayanın e-postasını yalnızca talep oluşturucusu veya İmza Yöneticisi "
+"güncelleyebilir."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Only the template owner or a Sign Administrator may update access."
+msgstr "Erişimi yalnızca şablon sahibi veya İmza Yöneticisi güncelleyebilir."
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__action__open
+msgid "Open"
+msgstr "Aç"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_option__value
+msgid "Option"
+msgstr "Seçenek"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid ""
+"Option 1\n"
+"Option 2"
+msgstr ""
+"Seçenek 1\n"
+"Seçenek 2"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_certificate_wizard_form
+msgid "Optional passphrase"
+msgstr "İsteğe bağlı parola"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Options"
+msgstr "Seçenekler"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Options (one per line)"
+msgstr "Seçenekler (her satıra bir tane)"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__mail_sent_order
+msgid "Order"
+msgstr "Sıralama"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+msgid "Original Document"
+msgstr "Orijinal Belge"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Other documents waiting for your signature:"
+msgstr "İmzanızı bekleyen diğer belgeler:"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__user_id
+msgid "Owner"
+msgstr "Sahip"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__file
+msgid "PDF File"
+msgstr "PDF dosyası"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+#: model:ir.model.fields,field_description:sign.field_sign_item__page
+msgid "Page"
+msgstr "Sayfa"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Page Fit"
+msgstr "Sayfaya Sığdır"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+msgid "Partial downloads are restricted to internal Sign users."
+msgstr "Kısmi indirmeler dahili İmza kullanıcılarıyla sınırlıdır."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Participant"
+msgstr "Katılımcı"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Participants"
+msgstr "Katılımcılar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__linked_field_id
+msgid "Partner Field"
+msgstr "İş Ortağı Alanı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__nb_wait
+msgid "Pending Signers"
+msgstr "Bekleyen İmzalayanlar"
+
+#. module: sign
+#: model:sign.item.type,name:sign.sign_item_type_phone
+#: model:sign.item.type,placeholder:sign.sign_item_type_phone
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Phone Number"
+msgstr "Telefon Numarası"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__name
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__placeholder
+msgid "Placeholder"
+msgstr "Yer Tutucu"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Please select an option for all mandatory radio groups."
+msgstr "Lütfen tüm zorunlu radyo grupları için bir seçenek seçin."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_send_request.py:0
+msgid "Please select or upload a PDF template first."
+msgstr "Lütfen önce bir PDF şablonu seçin veya yükleyin."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__access_url
+msgid "Portal Access URL"
+msgstr "Portal Erişim URL"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__posX
+msgid "Position X"
+msgstr "Pozisyon X"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__posY
+msgid "Position Y"
+msgstr "Pozisyon Y"
+
+#. module: sign
+#: model:ir.module.module,summary:base.module_sign
+msgid ""
+"Prepare PDF templates, collect electronic signatures, and verify audit "
+"trails"
+msgstr ""
+"PDF şablonları hazırlayın, elektronik imzalar toplayın ve denetim "
+"izlerini doğrulayın"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Preview"
+msgstr "Önizle"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template_preview__pdf_data
+msgid "Preview PDF"
+msgstr "PDF Önizleme"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Previous page"
+msgstr "Önceki sayfa"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__progress
+msgid "Progress"
+msgstr "İlerleme"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Provide a valid email address for the delegate."
+msgstr "Yetki devredilen kişi için geçerli bir e-posta adresi sağlayın."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+msgid "Provide a valid email address to sign this document."
+msgstr "Bu belgeyi imzalamak için geçerli bir e-posta adresi sağlayın."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid ""
+"Provide your name and email address to finalize your signed copy and "
+"receive the completed document."
+msgstr ""
+"İmzalı kopyanızı sonlandırmak ve tamamlanan belgeyi almak için adınızı "
+"ve e-posta adresinizi girin."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Public Signer"
+msgstr "Herkese Açık İmzalayan"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+#: code:addons/sign/models/sign_request.py:0
+msgid "Public User"
+msgstr "Genel Kullanıcılar"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__radio
+#: model:sign.item.type,name:sign.sign_item_type_radio
+#: model:sign.item.type,placeholder:sign.sign_item_type_radio
+msgid "Radio"
+msgstr "Radyo Düğmesi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_radio_set__radio_items
+msgid "Radio Buttons"
+msgstr "Radyo Düğmeleri"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__radio_set_id
+msgid "Radio Set"
+msgstr "Radyo Grubu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.model.fields,field_description:sign.field_sign_item__constant
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__constant
+msgid "Read-only"
+msgstr "Salt okunur"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Read-only cannot be enabled on %s fields."
+msgstr "%s alanlarında salt okunur etkinleştirilemez."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Read-only mode cannot be enabled on %s fields."
+msgstr "%s alanlarında salt okunur modu etkinleştirilemez."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Reason for declining"
+msgstr "Reddetme nedeni"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid ""
+"Reassign your signing role to another person. Your current signing link "
+"will be revoked immediately."
+msgstr ""
+"İmzalama rolünüzü başka bir kişiye atayın. Mevcut imzalama bağlantınız "
+"hemen iptal edilecek."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__redirect_url
+msgid "Redirect Link"
+msgstr "Yönlendirme Bağlantısı"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Redirect signers to a page after signing"
+msgstr "İmzalayanları imzalamadan sonra bir sayfaya yönlendir"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Reference:"
+msgstr "Referans:"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__action__refuse
+msgid "Refusal"
+msgstr "Ret"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__request_state__refused
+msgid "Refused"
+msgstr "Reddedildi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Refused by %s. Reason: %s"
+msgstr "%s tarafından reddedildi. Neden: %s"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__field_size__regular_text
+msgid "Regular Text"
+msgstr "Normal Metin"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__reminder_enabled
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Reminder"
+msgstr "Hatırlatma"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__reminder
+msgid "Reminder Interval (days)"
+msgstr "Hatırlatma Aralığı (gün)"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Reminder Sent"
+msgstr "Hatırlatma Gönderildi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+#: code:addons/sign/wizard/sign_send_request.py:0
+msgid "Reminder interval must be between 1 and 365 days."
+msgstr "Hatırlatma aralığı 1 ile 365 gün arasında olmalıdır."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__reminder_enabled
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Reminders"
+msgstr "Hatırlatmalar"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+#. module: sign
+#: model:sign.template.tag,name:sign.sign_template_tag_rental
+msgid "Rental"
+msgstr "Kiralama"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Replace document"
+msgstr "Belgeyi değiştir"
+
+#. module: sign
+#: model:ir.ui.menu,name:sign.menu_sign_reports
+msgid "Reports"
+msgstr "Raporlar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__request_document_ids
+msgid "Request Documents"
+msgstr "Talep Belgeleri"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__ir_actions_server__state__sign
+msgid "Request Signature"
+msgstr "İmza Talep Et"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_log__request_state
+msgid "Request State"
+msgstr "Talep Durumu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__requires_external_signature
+msgid "Requires External Signature"
+msgstr "Harici İmza Gerektirir"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/backend_views/chatter_sign_patch.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Resend"
+msgstr "Yeniden Gönder"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+msgid "Resend invitation"
+msgstr "Daveti yeniden gönder"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__responsible_id
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__responsible_count
+msgid "Responsible Count"
+msgstr "Sorumlu Sayısı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_kanban
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+msgid ""
+"Restrict which users and security groups may open or edit individual "
+"templates"
+msgstr ""
+"Hangi kullanıcı ve güvenlik gruplarının tek tek şablonları açabileceğini "
+"veya düzenleyebileceğini kısıtla"
+
+#. module: sign
+#: model:portal.entry,description:sign.portal_entry_sign_alert
+msgid "Review and sign pending documents"
+msgstr "Bekleyen belgeleri inceleyin ve imzalayın"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__alignment__right
+msgid "Right"
+msgstr "Sağ"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__role_id
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__role_id
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Role"
+msgstr "Rol"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Role '%s' is linked to a Server Action and cannot be deleted."
+msgstr "'%s' rolü bir Sunucu Eylemine bağlı olduğundan silinemez."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__sign_item_role_ids
+msgid "Roles"
+msgstr "Roller"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "SIGNERS"
+msgstr "İMZALAYANLAR"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__sms_token
+msgid "SMS Code"
+msgstr "SMS Kodu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__sms_number
+msgid "SMS Number"
+msgstr "SMS Numarası"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "SMS Verification"
+msgstr "SMS Doğrulaması"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "SMS: ******"
+msgstr "SMS: ******"
+
+#. module: sign
+#: model:sign.template.tag,name:sign.sign_template_tag_sales
+msgid "Sales"
+msgstr "Satışlar"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__action__save
+#: model_terms:ir.ui.view,arch_db:sign.view_company_sign_terms_form
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_certificate_wizard_form
+msgid "Save Certificate"
+msgstr "Sertifikayı Kaydet"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Save as Template"
+msgstr "Şablon Olarak Kaydet"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: model:ir.actions.server,name:sign.action_sign_request_save_as_template
+msgid "Save as template"
+msgstr "Şablon olarak kaydet"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Saving..."
+msgstr "Kaydediliyor..."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Schedule"
+msgstr "Planla"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Schedule sending"
+msgstr "Gönderimi planla"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Schedule..."
+msgstr "Planla..."
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__request_state__scheduled
+#: model:ir.model.fields.selection,name:sign.selection__sign_request__state__scheduled
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Scheduled"
+msgstr "Planlandı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__scheduled_date
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__scheduled_date
+msgid "Scheduled Date"
+msgstr "Planlanan Tarih"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+msgid "Seal finalized PDF documents using a company .pfx or .p12 certificate"
+msgstr ""
+"Sonlandırılmış PDF belgelerini bir firma .pfx veya .p12 sertifikasıyla "
+"mühürle"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__access_token
+msgid "Security Token"
+msgstr "Güvenlik Tokenı"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Select a PDF template..."
+msgstr "Bir PDF şablonu seçin..."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_send_request.py:0
+msgid "Select a contact for signer role '%s'."
+msgstr "'%s' imzalayan rolü için bir kontak seçin."
+
+#. module: sign
+#: model:sign.item.type,tip:sign.sign_item_type_radio
+#: model:sign.item.type,tip:sign.sign_item_type_selection
+msgid "Select an option"
+msgstr "Bir seçenek seçin"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_send_request.py:0
+msgid "Select at least one contact with a valid email address."
+msgstr "Geçerli e-posta adresine sahip en az bir kontak seçin."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Select both a linked model and linked field before enabling Update Field."
+msgstr ""
+"Alanı Güncelle'yi etkinleştirmeden önce hem bağlı modeli hem de bağlı "
+"alanı seçin."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Select contact..."
+msgstr "Kontak seçin..."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Selected attachment is missing or empty."
+msgstr "Seçilen ek eksik veya boş."
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__selection
+#: model:sign.item.type,name:sign.sign_item_type_selection
+#: model:sign.item.type,placeholder:sign.sign_item_type_selection
+msgid "Selection"
+msgstr "Seçim"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__option_ids
+msgid "Selection Options"
+msgstr "Seçim Seçenekleri"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid ""
+"Selection field '%s' has no choices configured. Add at least one option "
+"before sending."
+msgstr ""
+"'%s' seçim alanında yapılandırılmış seçenek yok. Göndermeden önce en az "
+"bir seçenek ekleyin."
+
+#. module: sign
+#: model:ir.model.constraint,message:sign.constraint_sign_item_option_unique_value
+msgid "Selection option values must be unique."
+msgstr "Seçim seçeneği değerleri benzersiz olmalıdır."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/backend_views/chatter_sign_patch.xml:0
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_list
+msgid "Send"
+msgstr "Gönder"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Send Code"
+msgstr "Kod Gönder"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_send_request
+msgid "Send Signature Request Wizard"
+msgstr "İmza Talebi Gönderme Sihirbazı"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_expired_link
+msgid "Send a new link"
+msgstr "Yeni bir bağlantı gönder"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_send_request__set_sign_order
+msgid "Send invitations sequentially according to each signer's step number."
+msgstr "Davetleri her imzalayanın adım numarasına göre sırayla gönder."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Send reminder"
+msgstr "Hatırlatma gönder"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+msgid "Sender"
+msgstr "Gönderen"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Sent"
+msgstr "Gönderildi"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Sent By"
+msgstr "Gönderen"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Sent by"
+msgstr "Gönderen"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_document__sequence
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: sign
+#: model:ir.model,name:sign.model_ir_actions_server
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__ir_actions_server_id
+msgid "Server Action"
+msgstr "Sunucu Eylemi"
+
+#. module: sign
+#: model:ir.actions.act_window,name:sign.sign_config_settings_action
+#: model:ir.ui.menu,name:sign.menu_sign_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "Share"
+msgstr "Paylaş"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_share_form
+msgid "Share Document"
+msgstr "Belgeyi Paylaş"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__share_link
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__share_link
+msgid "Share Link"
+msgstr "Paylaşım Bağlantısı"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_request_share
+msgid "Share Signature Document Dialog"
+msgstr "İmza Belgesi Paylaşma Penceresi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_request_share.py:0
+msgid "Share link expiration date cannot be in the past."
+msgstr "Paylaşım bağlantısı sona erme tarihi geçmişte olamaz."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__shared
+#: model:ir.model.fields,field_description:sign.field_sign_request__is_shared
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__is_shared
+#: model:ir.model.fields,field_description:sign.field_sign_template__is_sharing
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__request_state__shared
+#: model:ir.model.fields.selection,name:sign.selection__sign_request__state__shared
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_kanban
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "Shared"
+msgstr "Paylaşılan"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_request__send_channel__shared
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Shared Link"
+msgstr "Paylaşılan Bağlantı"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+msgid "Shared signature link is invalid or inactive."
+msgstr "Paylaşılan imza bağlantısı geçersiz veya etkin değil."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_form
+msgid "Sharing"
+msgstr "Paylaşım"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__field_size__short_text
+msgid "Short Text"
+msgstr "Kısa Metin"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/backend_views/chatter_sign_patch.xml:0
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: model:ir.module.category,name:sign.module_category_sign
+#: model:ir.module.module,shortdesc:base.module_sign
+#: model:ir.ui.menu,name:sign.menu_document
+#: model:res.groups.privilege,name:sign.privilege_sign
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Sign"
+msgstr "İmza"
+
+#. module: sign
+#: model:ir.module.module,description:base.module_sign
+msgid ""
+"Sign\n"
+"====\n"
+"\n"
+"Open-source AGPL-3 Sign application for reusable signature templates, "
+"multi-role signing workflows, cryptographic SHA-256 document sealing, "
+"and immutable audit logs.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` "
+"mobile) under `docs/assets/sign/`:\n"
+"\n"
+"![Sign Requests "
+"(Dark)](../../docs/assets/sign/01-sign-requests-dark.png)\n"
+"\n"
+"![Sign Requests "
+"(Mobile)](../../docs/assets/sign/01-sign-requests.mobile.png)\n"
+"\n"
+"![Sign Requests](../../docs/assets/sign/01-sign-requests.png)\n"
+"\n"
+"![Sign Templates](../../docs/assets/sign/02-sign-templates.png)\n"
+"\n"
+"![Sign Template Editor "
+"(Dark)](../../docs/assets/sign/03-sign-template-editor-dark.png)\n"
+"\n"
+"![Sign Template "
+"Editor](../../docs/assets/sign/03-sign-template-editor.png)\n"
+"\n"
+"## Behaviour notes (R1 batch 043 deltas)\n"
+"\n"
+"- **Queued signer emails:** next-batch signature invitations and "
+"completed-document notifications are queued as outgoing mail and the "
+"mail queue manager cron (`mail.ir_cron_mail_scheduler_action`) is "
+"triggered when it exists; without the cron the mails stay queued and the "
+"flow still completes.\n"
+"- **Pooled long signer values:** values longer than 1024 characters "
+"(signature/initials data URIs) are stored once in the signer page value "
+"pool and referenced from each item, keeping short values inline; the "
+"client restores them before grouping per document.\n"
+"- **AcroForm preservation:** preparing the signable PDF keeps the source "
+"AcroForm form dictionary (including form-level flags such as "
+"display-without-appearance) while locking non-signature widgets "
+"read-only.\n"
+"- **Linked record, redirect and fallback:** the linked-record action "
+"ignores candidate window actions whose domain or context references the "
+"active record id; the Sign User redirect carries `document_count`; the "
+"template editor returns to the templates kanban when the template no "
+"longer exists.\n"
+"- **Dialogs and options:** thank-you/refusal dialogs share the exported "
+"`thankYouDialogProps` schema, and the refusal dialog is the public "
+"signer's post-decline confirmation.\n"
+msgstr ""
+"İmza\n"
+"====\n"
+"\n"
+"Şablonları yeniden kullanılabilir imza şablonları, çok rollü imzalama iş "
+"akışları, kriptografik SHA-256 belge mühürleme ve değiştirilemez denetim "
+"günlükleri için açık kaynak AGPL-3 İmza uygulaması.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community (`1600x900` masaüstü açık/koyu, `390x844` mobil) "
+"üzerinde `docs/assets/sign/` altında yakalandı:\n"
+"\n"
+"![İmza Talepleri "
+"(Koyu)](../../docs/assets/sign/01-sign-requests-dark.png)\n"
+"\n"
+"![İmza Talepleri "
+"(Mobil)](../../docs/assets/sign/01-sign-requests.mobile.png)\n"
+"\n"
+"![İmza Talepleri](../../docs/assets/sign/01-sign-requests.png)\n"
+"\n"
+"![İmza Şablonları](../../docs/assets/sign/02-sign-templates.png)\n"
+"\n"
+"![İmza Şablonu Düzenleyicisi "
+"(Koyu)](../../docs/assets/sign/03-sign-template-editor-dark.png)\n"
+"\n"
+"![İmza Şablonu "
+"Düzenleyicisi](../../docs/assets/sign/03-sign-template-editor.png)\n"
+"\n"
+"## Davranış notları (R1 toplu 043 farkları)\n"
+"\n"
+"- **Kuyruğa alınan imzalayan e-postaları:** sonraki toplu imza davetleri "
+"ve tamamlanan belge bildirimleri giden posta olarak kuyruğa alınır ve "
+"posta kuyruğu yöneticisi cron'u (`mail.ir_cron_mail_scheduler_action`) "
+"mevcutsa tetiklenir; cron olmadan postalar kuyrukta kalır ve akış yine "
+"de tamamlanır.\n"
+"- **Havuzlanan uzun imzalayan değerleri:** 1024 karakterden uzun "
+"değerler (imza/baş harf veri URI'leri) bir kez imzalayan sayfası değer "
+"havuzunda saklanır ve her öğeden referanslanır, kısa değerler satır "
+"içinde tutulur; istemci bunları belge başına gruplamadan önce geri "
+"yükler.\n"
+"- **AcroForm koruması:** imzalanabilir PDF hazırlanırken kaynak AcroForm "
+"form sözlüğü korunur (görünümsüz görüntüleme gibi form düzeyi bayraklar "
+"dahil) ve imza olmayan bileşenler salt okunur olarak kilitlenir.\n"
+"- **Bağlı kayıt, yönlendirme ve geri dönüş:** bağlı kayıt eylemi, alan "
+"adı veya bağlamı etkin kayıt kimliğine başvuran aday pencere eylemlerini "
+"yok sayar; İmza Kullanıcısı yönlendirmesi `document_count` taşır; şablon "
+"artık mevcut olmadığında şablon düzenleyicisi şablon kanbanına döner.\n"
+"- **Pencereler ve seçenekler:** teşekkür/ret pencereleri dışa aktarılan "
+"`thankYouDialogProps` şemasını paylaşır ve ret penceresi herkese açık "
+"imzalayanın ret sonrası onayıdır.\n"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_config_settings__use_sign_terms
+msgid "Sign Default Terms & Conditions"
+msgstr "Varsayılan İmza Şartları ve Koşulları"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__sign_directly_without_mail
+msgid "Sign Directly Without Mail"
+msgstr "Posta Olmadan Doğrudan İmzala"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/backend_views/chatter_sign_patch.xml:0
+msgid "Sign Document"
+msgstr "Belge İmzala"
+
+#. module: sign
+#: model:ir.model,name:sign.model_report_sign_green_savings_report
+msgid "Sign Green Savings Environmental Impact Report"
+msgstr "İmza Yeşil Tasarruf Çevresel Etki Raporu"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/backend_views/chatter_sign_patch.xml:0
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "Sign Now"
+msgstr "Şimdi İmzala"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__sign_request_id
+msgid "Sign Request"
+msgstr "İmza Talebi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request_signer__sign_send_request_id
+msgid "Sign Send Request"
+msgstr "İmza Gönderme Talebi"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+msgid "Sign Settings"
+msgstr "İmza Ayarları"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_company__sign_terms_html
+msgid "Sign Terms Web Page"
+msgstr "İmza Şartları Web Sayfası"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Sign all"
+msgstr "Tümünü İmzala"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_request
+msgid "Sign document"
+msgstr "Belgeyi imzala"
+
+#. module: sign
+#: model:sign.item.type,tip:sign.sign_item_type_signature
+msgid "Sign it"
+msgstr "İmzala"
+
+#. module: sign
+#: model:ir.actions.server,name:sign.ir_cron_sign_reminder_ir_actions_server
+msgid "Sign: Send mail reminder"
+msgstr "İmza: Posta hatırlatması gönder"
+
+#. module: sign
+#: model:ir.actions.server,name:sign.ir_cron_sign_update_state_ir_actions_server
+msgid "Sign: Update requests state"
+msgstr "İmza: Talep durumunu güncelle"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__signature
+#: model:ir.model.fields.selection,name:sign.selection__mail_activity_type__category__sign_request
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__signature
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__action__sign
+#: model:mail.activity.type,name:sign.mail_activity_data_signature_request
+#: model:sign.item.type,name:sign.sign_item_type_signature
+#: model:sign.item.type,placeholder:sign.sign_item_type_signature
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Signature"
+msgstr "İmza"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_log
+msgid "Signature Audit Log"
+msgstr "İmza Denetim Günlüğü"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_item
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_form
+msgid "Signature Field"
+msgstr "İmza Alanı"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_item_type
+msgid "Signature Field Type"
+msgstr "İmza Alanı Türü"
+
+#. module: sign
+#: model:ir.actions.act_window,name:sign.sign_item_type_action
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_list
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_type_search
+msgid "Signature Fields"
+msgstr "İmza Alanları"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_document__sign_item_ids
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__item_ids
+#: model:ir.model.fields,field_description:sign.field_sign_template__sign_item_ids
+msgid "Signature Items"
+msgstr "İmza Öğeleri"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_item_radio_set
+msgid "Signature Radio Button Group"
+msgstr "İmza Radyo Düğmesi Grubu"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Signature Refused - %s"
+msgstr "İmza Reddedildi - %s"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_request
+#: model:ir.model.fields,field_description:sign.field_mail_activity__sign_request_id
+#: model:ir.model.fields,field_description:sign.field_sign_log__sign_request_id
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__sign_request_id
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__sign_request_id
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__sign_request_id
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "Signature Request"
+msgstr "İmza Talebi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+#: code:addons/sign/wizard/sign_send_request.py:0
+msgid "Signature Request - %s"
+msgstr "İmza Talebi - %s"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_request_item_value
+msgid "Signature Request Field Value"
+msgstr "İmza Talebi Alan Değeri"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_request_item
+msgid "Signature Request Signer"
+msgstr "İmza Talebi İmzalayanı"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_send_request_signer
+msgid "Signature Request Wizard Signer Line"
+msgstr "İmza Talebi Sihirbazı İmzalayan Satırı"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_request_document
+msgid "Signature Request Working Document"
+msgstr "İmza Talebi Çalışma Belgesi"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Signature Request subject..."
+msgstr "İmza Talebi konusu..."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/res_extensions.py:0
+#: code:addons/sign/models/sign_template.py:0
+#: model:ir.model.fields,field_description:sign.field_fsm_location__signature_count
+#: model:ir.model.fields,field_description:sign.field_fsm_person__signature_count
+#: model:ir.model.fields,field_description:sign.field_res_partner__signature_count
+#: model:ir.model.fields,field_description:sign.field_res_users__signature_count
+#: model:ir.model.fields,field_description:sign.field_sign_template__sign_request_ids
+#: model_terms:ir.ui.view,arch_db:sign.res_partner_view_form_sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_activity
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Signature Requests"
+msgstr "İmza Talepleri"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_graph
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_pivot
+msgid "Signature Requests Analysis"
+msgstr "İmza Talepleri Analizi"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_item_role
+msgid "Signature Role"
+msgstr "İmza Rolü"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_item_option
+msgid "Signature Selection Option"
+msgstr "İmza Seçim Seçeneği"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_template
+#: model:ir.model.fields,field_description:sign.field_ir_actions_server__sign_template_id
+#: model:ir.model.fields,field_description:sign.field_ir_cron__sign_template_id
+#: model:ir.model.fields,field_description:sign.field_mail_activity__sign_template_id
+#: model:ir.model.fields,field_description:sign.field_mail_activity_schedule__sign_template_id
+msgid "Signature Template"
+msgstr "İmza Şablonu"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_document
+msgid "Signature Template Document"
+msgstr "İmza Şablonu Belgesi"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_template_preview
+msgid "Signature Template Sample Preview"
+msgstr "İmza Şablonu Örnek Önizlemesi"
+
+#. module: sign
+#: model:ir.model,name:sign.model_sign_template_tag
+msgid "Signature Template Tag"
+msgstr "İmza Şablonu Etiketi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/res_extensions.py:0
+#: model_terms:ir.ui.view,arch_db:sign.view_company_sign_terms_form
+msgid "Signature Terms & Conditions"
+msgstr "İmza Şartları ve Koşulları"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_log.py:0
+msgid "Signature audit log records are append-only and cannot be deleted."
+msgstr "İmza denetim günlüğü kayıtları yalnızca eklenebilir ve silinemez."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_log.py:0
+msgid "Signature audit log records are immutable and cannot be edited."
+msgstr "İmza denetim günlüğü kayıtları değiştirilemez ve düzenlenemez."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Signature completed"
+msgstr "İmza tamamlandı"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Signature declined"
+msgstr "İmza reddedildi"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Signature invitations have been dispatched to pending signers."
+msgstr "İmza davetleri bekleyen imzalayanlara gönderildi."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+msgid "Signature link is invalid."
+msgstr "İmza bağlantısı geçersiz."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/main.py:0
+msgid "Signature request not found."
+msgstr "İmza talebi bulunamadı."
+
+#. module: sign
+#: model:portal.entry,name:sign.portal_entry_sign_requests
+#: model_terms:ir.ui.view,arch_db:sign.portal_breadcrumbs_sign
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+msgid "Signature requests"
+msgstr "İmza talepleri"
+
+#. module: sign
+#. odoo-javascript
+#. odoo-python
+#: code:addons/sign/controllers/portal.py:0
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+#: model:ir.model.fields,field_description:sign.field_sign_template__signed_count
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__request_state__signed
+#: model:ir.model.fields.selection,name:sign.selection__sign_request__state__signed
+#: model:ir.model.fields.selection,name:sign.selection__sign_request_item__state__completed
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Signed"
+msgstr "İmzalandı"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Signed Document"
+msgstr "İmzalı Belge"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Signed On"
+msgstr "İmzalanma"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Signed Requests"
+msgstr "İmzalı Talepler"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__signed_without_extra_auth
+msgid "Signed Without Extra Auth"
+msgstr "Ek Doğrulama Olmadan İmzalandı"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Signed document '%s' has been completed and attached."
+msgstr "'%s' imzalı belgesi tamamlandı ve eklendi."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Signed requests cannot be cancelled."
+msgstr "İmzalı talepler iptal edilemez."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Signed with Complete Sign"
+msgstr "Complete Sign ile İmzalandı"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__partner_id
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Signer"
+msgstr "İmzalayan"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Signer %s"
+msgstr "İmzalayan %s"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_send_request.py:0
+msgid "Signer '%s' must have a valid email address."
+msgstr "'%s' imzalayanının geçerli bir e-posta adresi olmalıdır."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__frame_hash
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Signer Hash"
+msgstr "İmzalayan Karması"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__request_item_infos
+msgid "Signer Infos"
+msgstr "İmzalayan Bilgileri"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_log__sign_request_item_id
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__sign_request_item_id
+msgid "Signer Item"
+msgstr "İmzalayan Öğesi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_ir_actions_server__sign_role_ids
+#: model:ir.model.fields,field_description:sign.field_ir_cron__sign_role_ids
+msgid "Signer Mappings"
+msgstr "İmzalayan Eşlemeleri"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_item_role_form
+msgid "Signer Role"
+msgstr "İmzalayan Rolü"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_role__signer_type
+msgid "Signer Type"
+msgstr "İmzalayan Türü"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.model.fields,field_description:sign.field_sign_request__request_item_ids
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__signer_ids
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Signers"
+msgstr "İmzalayanlar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__signers_count
+msgid "Signers Count"
+msgstr "İmzalayan Sayısı"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+msgid "Signing"
+msgstr "İmzalama"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/portal.py:0
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__signing_date
+msgid "Signing Date"
+msgstr "İmzalama Tarihi"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Signing Events"
+msgstr "İmzalama Olayları"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__mail_sent_order
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__set_sign_order
+msgid "Signing Order"
+msgstr "İmzalama Sırası"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__signing_order_mandatory
+msgid "Signing Order Mandatory"
+msgstr "İmzalama Sırası Zorunlu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__start_sign
+msgid "Signing Started"
+msgstr "İmzalama Başladı"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_company__signing_certificate_id
+#: model:ir.model.fields,field_description:sign.field_res_config_settings__signing_certificate_id
+msgid "Signing certificate"
+msgstr "İmza sertifikası"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Signing responsibility delegated from %s to %s (%s)."
+msgstr "İmzalama sorumluluğu %s kişisinden %s kişisine devredildi (%s)."
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__stamp
+#: model:sign.item.type,name:sign.sign_item_type_stamp
+#: model:sign.item.type,placeholder:sign.sign_item_type_stamp
+msgid "Stamp"
+msgstr "Damga"
+
+#. module: sign
+#: model:sign.item.type,tip:sign.sign_item_type_stamp
+msgid "Stamp it"
+msgstr "Damgala"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__state
+#: model:ir.model.fields,field_description:sign.field_sign_request_item__state
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+msgid "State"
+msgstr "Durum"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/portal.py:0
+#: model:ir.model.fields,field_description:sign.field_sign_request__state
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktiviteleri temel alan durum\n"
+"Gecikmiş: Son tarih geçmiş\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlanmış: Gelecek aktiviteler."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_kanban
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_kanban
+msgid "Stop Sharing"
+msgstr "Paylaşımı Durdur"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_share_form
+msgid "Stop sharing"
+msgstr "Paylaşımı durdur"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_users__sign_initials_data
+msgid "Stored Initials"
+msgstr "Saklanan Baş Harfler"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_users__sign_initials_frame
+msgid "Stored Initials Frame"
+msgstr "Saklanan Baş Harf Çerçevesi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_users__sign_signature_data
+msgid "Stored Signature"
+msgstr "Saklanan İmza"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_users__sign_signature_frame
+msgid "Stored Signature Frame"
+msgstr "Saklanan İmza Çerçevesi"
+
+#. module: sign
+#: model:sign.item.type,tip:sign.sign_item_type_strikethrough
+msgid "Strike it"
+msgstr "Üstünü Çiz"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__strikethrough
+#: model:sign.item.type,name:sign.sign_item_type_strikethrough
+#: model:sign.item.type,placeholder:sign.sign_item_type_strikethrough
+msgid "Strikethrough"
+msgstr "Üstü Çizgili"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__subject
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__subject
+msgid "Subject"
+msgstr "Konu"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template_tag__name
+msgid "Tag Name"
+msgstr "Etiket Adı"
+
+#. module: sign
+#: model:ir.model.constraint,message:sign.constraint_sign_template_tag_unique_name
+msgid "Tag names must be unique."
+msgstr "Etiket adları benzersiz olmalıdır."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.actions.act_window,name:sign.sign_template_tag_action
+#: model:ir.model.fields,field_description:sign.field_sign_request__template_tags
+#: model:ir.model.fields,field_description:sign.field_sign_template__tag_ids
+#: model:ir.ui.menu,name:sign.menu_sign_tags
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_search
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_tag_list
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Tap to add field for"
+msgstr "Alan eklemek için dokunun: "
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_document__template_id
+#: model:ir.model.fields,field_description:sign.field_sign_item__template_id
+#: model:ir.model.fields,field_description:sign.field_sign_request__template_id
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__template_id
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__template_id
+#: model:ir.model.fields,field_description:sign.field_sign_template_preview__template_id
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_kanban
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_search
+msgid "Template"
+msgstr "Şablon"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid ""
+"Template '%s' cannot be deleted because signature requests reference it. "
+"Archive it instead."
+msgstr ""
+"İmza talepleri başvurduğu için '%s' şablonu silinemez. Bunun yerine "
+"arşivleyin."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Template Configuration"
+msgstr "Şablon Yapılandırması"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_document__document_id
+msgid "Template Document"
+msgstr "Şablon Belgesi"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__sign_item_id
+msgid "Template Field"
+msgstr "Şablon Alanı"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Template Name"
+msgstr "Şablon Adı"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_preview_form
+msgid "Template Preview"
+msgstr "Şablon Önizleme"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "Template actions"
+msgstr "Şablon eylemleri"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Template target model '%s' conflicts with field '%s' linked to '%s'."
+msgstr ""
+"Şablon hedef modeli '%s', '%s' alanıyla çakışıyor; bu alan '%s' modeline "
+"bağlı."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+#: model:ir.actions.act_window,name:sign.sign_template_action
+#: model:ir.ui.menu,name:sign.menu_sign_templates
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_list
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_search
+msgid "Templates"
+msgstr "Şablonlar"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid ""
+"Templates with multiple signer roles cannot be shared via a single "
+"public link. Use Send instead."
+msgstr ""
+"Birden fazla imzalayan rollü şablonlar tek bir herkese açık bağlantıyla "
+"paylaşılamaz. Bunun yerine Gönder'i kullanın."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_config_settings__sign_terms
+msgid "Terms & Conditions"
+msgstr "Şartlar ve Koşullar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_config_settings__sign_terms_html
+msgid "Terms & Conditions Page"
+msgstr "Şartlar ve Koşullar Sayfası"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_terms_template
+msgid "Terms &amp; Conditions"
+msgstr "Şartlar &amp; Koşullar"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_res_company__sign_terms_type
+#: model:ir.model.fields,field_description:sign.field_res_config_settings__sign_terms_type
+msgid "Terms Format"
+msgstr "Şartlar Biçimi"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__res_company__sign_terms_type__html
+msgid "Terms as Web Page"
+msgstr "Web Sayfası Olarak Şartlar"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__res_company__sign_terms_type__plain
+msgid "Terms in Email"
+msgstr "E-postada Şartlar"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_type__item_type__text
+#: model:sign.item.type,name:sign.sign_item_type_text
+#: model:sign.item.type,placeholder:sign.sign_item_type_text
+msgid "Text"
+msgstr "Metin"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_send_request.py:0
+msgid "The Valid Until date cannot be set in the past."
+msgstr "Geçerlilik Bitişi tarihi geçmişte ayarlanamaz."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "The default signer role '%s' cannot be deleted."
+msgstr "Varsayılan imzalayan rolü '%s' silinemez."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_not_found
+msgid ""
+"The validity window for this document has passed. Contact the sender to "
+"request a new copy."
+msgstr ""
+"Bu belgenin geçerlilik süresi doldu. Yeni bir kopya istemek için "
+"gönderenle iletişime geçin."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_not_found
+msgid "This signature link is invalid, revoked, or no longer available."
+msgstr "Bu imza bağlantısı geçersiz, iptal edilmiş veya artık kullanılamıyor."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "This signature link is no longer active."
+msgstr "Bu imza bağlantısı artık etkin değil."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "This signature request cannot be signed in its current state."
+msgstr "Bu imza talebi mevcut durumunda imzalanamaz."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_not_found
+msgid "This signature request has expired"
+msgstr "Bu imza talebinin süresi doldu"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "This signature request is no longer awaiting your signature."
+msgstr "Bu imza talebi artık imzanızı beklemiyor."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_request
+msgid "This signature request remains valid until"
+msgstr "Bu imza talebi şu tarihe kadar geçerlidir:"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_page_expired_link
+msgid "This signing link has expired"
+msgstr "Bu imzalama bağlantısının süresi doldu"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid ""
+"This template already has linked signature requests and is locked. "
+"Duplicate it to modify fields."
+msgstr ""
+"Bu şablonda zaten bağlı imza talepleri var ve kilitli. Alanları "
+"değiştirmek için kopyalayın."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "This template already has linked signature requests."
+msgstr "Bu şablonda zaten bağlı imza talepleri var."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "This template has linked signature requests and its fields are read-only."
+msgstr "Bu şablonun bağlı imza talepleri var ve alanları salt okunur."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Timestamp (UTC)"
+msgstr "Zaman Damgası (UTC)"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__tip
+msgid "Tip"
+msgstr "İpucu"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Title"
+msgstr "Başlık"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__request_state__sent
+#: model:ir.model.fields.selection,name:sign.selection__sign_request__state__sent
+#: model:ir.model.fields.selection,name:sign.selection__sign_request_item__state__sent
+msgid "To Sign"
+msgstr "İmzalanacak"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/controllers/portal.py:0
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+msgid "To sign"
+msgstr "İmzalanacak"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Toggle page thumbnails"
+msgstr "Sayfa küçük resimlerini aç/kapat"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_log__token
+msgid "Token"
+msgstr "Token"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__nb_total
+msgid "Total Signers"
+msgstr "Toplam İmzalayan"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__transaction_id
+msgid "Transaction ID"
+msgstr "İşlem Kimliği"
+
+#. module: sign
+#: model_terms:ir.actions.act_window,help:sign.sign_template_action
+msgid "Try our sample document"
+msgstr "Örnek belgemizi deneyin"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_ir_actions_server__state
+#: model:ir.model.fields,field_description:sign.field_ir_cron__state
+#: model:ir.model.fields,field_description:sign.field_sign_item__type_id
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__item_type
+msgid "Type"
+msgstr "Tür"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_ir_actions_server__state
+#: model:ir.model.fields,help:sign.field_ir_cron__state
+msgid ""
+"Type of server action. The following values are available:\n"
+"- 'Update a Record': update the values of a record\n"
+"- 'Create Activity': create an activity (Discuss)\n"
+"- 'Send Email': post a message, a note or send an email (Discuss)\n"
+"- 'Send SMS': send SMS, log them on documents (SMS)- 'Add/Remove "
+"Followers': add or remove followers to a record (Discuss)\n"
+"- 'Create Record': create a new record with new values\n"
+"- 'Execute Code': a block of Python code that will be executed\n"
+"- 'Send Webhook Notification': send a POST request to an external "
+"system, also known as a Webhook\n"
+"- 'Multi Actions': define an action that triggers several other server "
+"actions\n"
+msgstr ""
+"Sunucu eyleminin türü. Aşağıdaki değerler kullanılabilir:\n"
+"- 'Kaydı Güncelle': bir kaydın değerlerini güncelleyin\n"
+"- 'Aktivite Oluştur': bir aktivite oluşturun (Tartışın)\n"
+"- 'E-posta Gönder': bir mesaj, bir not gönderin veya bir e-posta "
+"gönderin (Tartışın)\n"
+"- 'SMS Gönder': SMS gönderin, belgelere kaydedin (SMS)- 'Takipçi "
+"Ekle/Kaldır': bir kayda takipçi ekleyin veya kaldırın (Tartışın)\n"
+"- 'Kayıt Oluştur': yeni değerlerle yeni bir kayıt oluşturun\n"
+"- 'Kodu Yürüt': yürütülecek bir Python kodu bloğu\n"
+"- 'Webhook Bildirimi Gönder': Webhook olarak da bilinen harici bir "
+"sisteme POST isteği gönderme\n"
+"- 'Çoklu Eylemler': diğer birkaç sunucu eylemini tetikleyen bir eylem "
+"tanımlayın\n"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_request_share.py:0
+msgid "Unable to load the certificate file: %s"
+msgstr "Sertifika dosyası yüklenemedi: %s"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_item_role__auth_method__sms
+msgid "Unique Code via SMS"
+msgstr "SMS ile Tek Kullanımlık Kod"
+
+#. module: sign
+#: model:ir.model.fields.selection,name:sign.selection__sign_log__action__update
+msgid "Update"
+msgstr "Güncelle"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__auto_write
+msgid "Update Field"
+msgstr "Alanı Güncelle"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Update Field cannot traverse multi-record relation '%s'."
+msgstr "Alanı Güncelle, '%s' çok kayıtlı ilişkisinde gezinemez."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_item.py:0
+msgid "Update Field must be enabled one field type at a time."
+msgstr "Alanı Güncelle bir seferde yalnızca bir alan türü için etkinleştirilmelidir."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+msgid "Update Terms"
+msgstr "Şartları Güncelle"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Updated %(field)s from signed document '%(doc)s': %(old)s → %(new)s"
+msgstr "İmzalı '%(doc)s' belgesinden %(field)s güncellendi: %(old)s → %(new)s"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Updated %(field)s on %(model)s: %(old)s → %(new)s"
+msgstr "%(model)s üzerinde %(field)s güncellendi: %(old)s → %(new)s"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/backend_views/sign_views.xml:0
+msgid "Upload PDF"
+msgstr "PDF Yükle"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.res_config_settings_view_form_sign
+msgid "Upload PKCS#12 Certificate"
+msgstr "PKCS#12 Sertifikası Yükle"
+
+#. module: sign
+#: model:ir.model,name:sign.model_certificate_wizard
+msgid "Upload PKCS#12 Signing Certificate Wizard"
+msgstr "PKCS#12 İmza Sertifikası Yükleme Sihirbazı"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/res_extensions.py:0
+#: model_terms:ir.ui.view,arch_db:sign.view_certificate_wizard_form
+msgid "Upload Signing Certificate"
+msgstr "İmza Sertifikası Yükle"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_request_share.py:0
+msgid "Upload a .p12 or .pfx certificate file first."
+msgstr "Önce bir .p12 veya .pfx sertifika dosyası yükleyin."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Upload a PDF document before adding roles."
+msgstr "Rol eklemeden önce bir PDF belgesi yükleyin."
+
+#. module: sign
+#: model_terms:ir.actions.act_window,help:sign.sign_request_action_all_documents
+msgid ""
+"Upload a PDF document or open Templates to prepare and send your first "
+"signature request."
+msgstr ""
+"İlk imza talebinizi hazırlamak ve göndermek için bir PDF belgesi "
+"yükleyin veya Şablonlar'ı açın."
+
+#. module: sign
+#: model_terms:ir.actions.act_window,help:sign.sign_template_action
+msgid ""
+"Upload a PDF document or try our sample template to place interactive "
+"signature fields."
+msgstr ""
+"Etkileşimli imza alanları yerleştirmek için bir PDF belgesi yükleyin "
+"veya örnek şablonumuzu deneyin."
+
+#. module: sign
+#: model_terms:ir.actions.act_window,help:sign.sign_request_action_my_documents
+msgid "Upload a PDF to request signatures"
+msgstr "İmza talebinde bulunmak için bir PDF yükleyin"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_template.py:0
+msgid "Upload at least one PDF document."
+msgstr "En az bir PDF belgesi yükleyin."
+
+#. module: sign
+#: model_terms:ir.actions.act_window,help:sign.sign_template_action
+msgid "Upload your first PDF template"
+msgstr "İlk PDF şablonunuzu yükleyin"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item_type__authorized_group_ids
+msgid "Used by"
+msgstr "Kullanan"
+
+#. module: sign
+#: model:ir.model,name:sign.model_res_users
+#: model:ir.model.fields,field_description:sign.field_sign_log__user_id
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: sign
+#: model:res.groups,name:sign.group_sign_user
+msgid "User: Own Templates"
+msgstr "Kullanıcı: Kendi Şablonları"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request__validity
+#: model:ir.model.fields,field_description:sign.field_sign_request_share__validity
+#: model:ir.model.fields,field_description:sign.field_sign_send_request__validity
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_request_list
+msgid "Valid Until"
+msgstr "Geçerlilik Bitişi"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+msgid "Valid Until:"
+msgstr "Geçerlilik Bitişi:"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_template__signature_request_validity
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Valid for"
+msgstr "Geçerlilik"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/document_viewer/document_viewer.xml:0
+#: code:addons/sign/static/src/public_sign/public_sign.xml:0
+msgid "Validate & Send Completed Document"
+msgstr "Tamamlanan Belgeyi Doğrula ve Gönder"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Validate & Sign"
+msgstr "Doğrula ve İmzala"
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_request_item_value__value
+msgid "Value"
+msgstr "Değer"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.report_certificate_completion
+msgid "Verification"
+msgstr "Doğrulama"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "Verify & Sign"
+msgstr "Doğrula ve İmzala"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/backend_views/chatter_sign_patch.xml:0
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signature_detail
+msgid "View Document"
+msgstr "Belgeyi Görüntüle"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_request
+msgid "View Signature Terms &amp; Conditions"
+msgstr "İmza Şartları ve Koşullarını Görüntüle"
+
+#. module: sign
+#: model:portal.entry,description:sign.portal_entry_sign_requests
+msgid "View and sign documents assigned to you"
+msgstr "Size atanan belgeleri görüntüleyin ve imzalayın"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_completed
+msgid "View completed document"
+msgstr "Tamamlanan belgeyi görüntüle"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_refusal
+msgid "View document"
+msgstr "Belgeyi görüntüle"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/template_editor/template_editor.xml:0
+msgid "View only mode"
+msgstr "Salt görüntüleme modu"
+
+#. module: sign
+#: model:ir.model.fields,help:sign.field_sign_send_request__certificate_reference
+msgid ""
+"When checked, the integrity hash key is omitted from the top margin of "
+"signed pages."
+msgstr ""
+"İşaretlendiğinde, bütünlük karma anahtarı imzalı sayfaların üst kenar "
+"boşluğundan çıkarılır."
+
+#. module: sign
+#: model:ir.model.fields,field_description:sign.field_sign_item__width
+msgid "Width"
+msgstr "Genişlik"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_template_form
+msgid "Write a default message included in signature request emails..."
+msgstr "İmza talebi e-postalarına dahil edilecek varsayılan bir mesaj yazın..."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.view_sign_send_request_form
+msgid "Write email or search contact..."
+msgstr "E-posta yazın veya kontak arayın..."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.portal_my_signatures
+msgid "You currently have no signature requests assigned."
+msgstr "Şu anda size atanmış imza talebi yok."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid ""
+"You have declined to sign this document. The request has been cancelled "
+"and the sender will be notified."
+msgstr ""
+"Bu belgeyi imzalamayı reddettiniz. Talep iptal edildi ve gönderen "
+"bilgilendirilecek."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/res_extensions.py:0
+msgid "You may only update your own stored initials."
+msgstr "Yalnızca kendi saklanan baş harflerinizi güncelleyebilirsiniz."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/res_extensions.py:0
+msgid "You may only update your own stored signature."
+msgstr "Yalnızca kendi saklanan imzanızı güncelleyebilirsiniz."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid ""
+"Your signature has been recorded. You will receive the completed copy "
+"once all participants finish signing."
+msgstr ""
+"İmzanız kaydedildi. Tüm katılımcılar imzalamayı bitirdiğinde tamamlanan "
+"kopyayı alacaksınız."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
+msgid "Your signature verification code is: %s"
+msgstr "İmza doğrulama kodunuz: %s"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid ""
+"Your signed document is ready. A copy has also been sent to your email "
+"address."
+msgstr "İmzalı belgeniz hazır. Bir kopyası da e-posta adresinize gönderildi."
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/wizard/sign_send_request.py:0
+msgid ""
+"Your user account requires an email address before sending signature "
+"requests."
+msgstr ""
+"Kullanıcı hesabınızın imza talebi göndermeden önce bir e-posta adresine "
+"ihtiyacı var."
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Zoom in"
+msgstr "Yakınlaştır"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "Zoom out"
+msgstr "Uzaklaştır"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_request
+msgid "decline to sign"
+msgstr "imzalamayı reddedebilirsiniz"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.green_savings_report
+msgid "electronic signature requests ("
+msgstr "elektronik imza talebi için ("
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_refusal
+msgid "has declined to sign"
+msgstr "imzalamayı reddetti"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_request
+msgid "has invited you to review and sign"
+msgstr "sizi incelemeye ve imzalamaya davet etti"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/dialogs/sign_dialogs.xml:0
+msgid "name@example.com"
+msgstr "name@example.com"
+
+#. module: sign
+#. odoo-javascript
+#: code:addons/sign/static/src/pdf_canvas/pdf_canvas.xml:0
+msgid "of"
+msgstr "/"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.green_savings_report
+msgid "paper sheets saved)."
+msgstr "yaprak kâğıt tasarrufu)."
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_terms_template
+msgid "— Signature Terms &amp; Conditions"
+msgstr "— İmza Şartları &amp; Koşullar"
+
+#. module: sign
+#: model_terms:ir.ui.view,arch_db:sign.sign_mail_completed
+msgid "— signed"
+msgstr "— imzalandı"
