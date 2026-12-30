@@ -55,8 +55,11 @@ Settings.
   `update_list()` (the **Update Apps List** button), so re-reading vendor
   manifests cannot re-introduce an Upgrade card.
 - **Marketing copy:** the CE `website` summary *Enterprise website builder* is
-  replaced with **Website builder** (and the Turkish UI label with **Web sitesi
-  oluşturucu**) in every installed language.
+  replaced with **Website builder** and its Turkish translation *Kurumsal web
+  sitesi oluşturucu* with **Web sitesi oluşturucu** in every installed language.
+  The clean-up re-runs in `_update_translations` and after non-installed manifest
+  terms are loaded, because activating a language reloads manifest summaries
+  (otherwise `l10n_tr` would restore the marketing translation after install).
 - **Apps action filter:** the Apps action domain is merged with
   `('to_buy', '=', False)` as a second line of defence, and its `write()` override
   re-applies the merge if the action is edited later.

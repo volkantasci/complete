@@ -21,9 +21,12 @@ sales surfaces:
   `currency_rate_live` -> `currency_rate_update`, `sale_commission` ->
   `sale_commission_oca`; `account_batch_payment` is provided natively.
 
-The clean-up runs on install/upgrade and again after **Update Apps List**
-(`ir.module.module.update_list()`), so vendor manifests cannot re-introduce
-marketing text later.
+The clean-up runs on install/upgrade, again after **Update Apps List**
+(`ir.module.module.update_list()`), and after any language translation reload
+(`_update_translations` / non-installed manifest terms), so vendor manifests or
+translations cannot re-introduce marketing text later (e.g. the Turkish
+"Kurumsal web sitesi oluşturucu" translation of the website summary is also
+neutralised).
 
 Note: the standard **Upgrade** action on an installed module card is Odoo's
 ordinary module-upgrade button; it is not an Enterprise sales link.
