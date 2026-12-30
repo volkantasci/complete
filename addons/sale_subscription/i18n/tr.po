@@ -1,0 +1,2318 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_subscription
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: sale_subscription
+#: model:ir.module.module,description:base.module_sale_subscription
+msgid ""
+"# Subscriptions (`sale_subscription`)\n"
+"\n"
+"Standalone AGPL-3.0-only recurring subscriptions application for Odoo 20 Community:\n"
+"7-state contract lifecycle on `sale.order`, recurring plans, prorated upsells and\n"
+"renewals, pause/resume and close reason workflows, automated billing and expiration\n"
+"crons, MRR/ARR logs, MRR Breakdown / Timeline / Retention Cohort reporting, and\n"
+"`/my/subscriptions` customer portal self-service.\n"
+"\n"
+"## Refunds, payments, upsell pricing and renewal close reasons (048 R29–R34)\n"
+"\n"
+"- **R29 — Upsell refunds and the refund/unpost next-invoice reset.** Posting a\n"
+"  subscription invoice advances `Next Invoice` to the day after its deferred\n"
+"  period end; posting a full out-refund that matches the reversed move (same\n"
+"  subscription, currency and total) resets `Next Invoice` back to the earliest\n"
+"  deferred period start and logs the reset in the chatter. Partial or mismatched\n"
+"  refunds leave the date alone and post a message asking to check it. Refunds of\n"
+"  upsell orders follow the normal invoice path and do not touch the parent\n"
+"  contract's next invoice date. Resetting a posted subscription invoice (or a\n"
+"  resettable refund) back to draft reverses the posting effect under the same\n"
+"  condition; non-resettable refunds are skipped. Deferred period dates are only\n"
+"  written to invoice lines of recurring subscription lines; non-recurring lines\n"
+"  carry none.\n"
+"- **R30 — Draft invoices cancelled for every paid subscription transaction.** A\n"
+"  `payment.transaction` whose linked orders are subscription orders cancels their\n"
+"  draft invoices in the transaction's invoicing path (`_invoice_sale_orders`)\n"
+"  before creating and posting the new invoice, including partial payments and\n"
+"  multi-order transactions.\n"
+"- **R31 — Rounded prorated upsell discount and recompute on plan/start changes.**\n"
+"  The upsell line discount combines the period ratio and the parent line's\n"
+"  discount and is rounded to the currency-neutral **Discount** Decimal Precision.\n"
+"  Changing the plan or start date of a draft/sent upsell order recomputes the\n"
+"  discount of its recurring lines; confirmed orders are not recomputed.\n"
+"- **R32 — Stable parent-line linkage.** Each upsell line keeps its own parent line\n"
+"  when that parent is still a matching candidate (same product, unit, rounded\n"
+"  price, plan, currency and name), so editing one of several equivalent lines no\n"
+"  longer re-links it to another line.\n"
+"- **R33 — End-date tracking notification only while running.** End-date changes\n"
+"  on running subscriptions (In Progress/Paused) use the comment subtype and email\n"
+"  followers; writes on draft/quotation and churned/renewed subscriptions post an\n"
+"  internal note only.\n"
+"- **R34 — Renewal close reason.** Confirming a renewal order (or closing the\n"
+"  parent on renewal) sets the parent's close reason to the protected **Renewed**\n"
+"  reason whatever its previous state, replacing the baseline churned/end-of-contract\n"
+"  distinction.\n"
+"\n"
+"## Billing dates, plan rules, reporting, portal and demo (048 R35–R44)\n"
+"\n"
+"- **R35 — Future next-invoice date.** `_get_future_next_invoice_date` adds one billing\n"
+"  period, minus one day, and for plans aligned to the period start snaps month plans\n"
+"  to the first of the month and year plans to 1 January (so the result is the last day\n"
+"  of the current month or 31 December). The result never passes the subscription end\n"
+"  date, and the stored next invoice date is untouched.\n"
+"- **R36 — Recurring invoice cron.** Invoiceable recurring lines are fetched once and\n"
+"  grouped by order with `grouped()`; a subscription without invoiceable lines follows\n"
+"  the free-contract date update path rather than a dictionary default. After automatic\n"
+"  payment handling, the contract-in-exception flag is cleared when a batch\n"
+"  subscription has a pending transaction or when the automatic payment produced at\n"
+"  least one invoice and none is still draft. Subscriptions with a saved payment token\n"
+"  create an online token transaction for their recurring invoice; no partner-country\n"
+"  guard or unlink is applied.\n"
+"- **R37 — Refused-then-raised payment flow.** While the recurring invoice cron runs,\n"
+"  the invoice-cron context flag makes `payment.transaction` skip its own post-processing\n"
+"  (`_try_post_process` and `_post_process`), so a refused transaction leaves the\n"
+"  pending-transaction flag set. The payment handler catches the error, rolls back the\n"
+"  cron progress cursor, keeps the draft invoice (unlinking only when no transaction was\n"
+"  created), and sends a payment-failure mail to the responsible user with the\n"
+"  reference-based subject. The R36.2 pending-transaction condition then clears the\n"
+"  exception flag; on the next run a stale draft invoice is cancelled before a fresh\n"
+"  one is created.\n"
+"- **R38 — Plan pricing-rule domain.** The `subscription_rule_ids` list keeps plan rules\n"
+"  whose product template is active or unset; server-side it uses a custom SQL `EXISTS`\n"
+"  subquery on `product_template` (no ORM join onto the related active field), and the\n"
+"  client fields description returns the plain equivalent domain.\n"
+"- **R39 — Subscription report conversion rate.** Recurring amounts are multiplied by\n"
+"  `consolidation_rate / order currency rate` outside the aggregates, and the report\n"
+"  groups by `consolidation_rate` whenever that expression is not the constant 1.\n"
+"- **R40 — Portal payment form document token.** Rendering the subscription payment\n"
+"  form checks the subscription order/invoice with `_document_check_access` and its own\n"
+"  document access token; the payment-token fallback (partner/amount/currency token plus\n"
+"  sudo load) is removed for subscription orders and invoices. Extra subscription form\n"
+"  values (renewed state, `is_subscription`, invoice access token) remain unchanged.\n"
+"- **R41 — Kanban state read-only.** The kanban `subscription_state` grouping field is\n"
+"  declared `readonly=\"1\"`; no editable state badge is rendered on the cards.\n"
+"- **R42 — Recurring flag guard.** Toggling `recurring_invoice` on an unsaved product\n"
+"  template does not query confirmed order lines; the onchange on a saved template with\n"
+"  confirmed lines reverts the flag and returns a warning.\n"
+"- **R43 — Unpost reset.** Covered by the merged `account.move.button_draft` /\n"
+"  `_undo_subscription_post_effect` implementation (R29.2): unposting a posted\n"
+"  subscription invoice resets the next invoice date to the period start, idempotently\n"
+"  across post/unpost cycles.\n"
+"- **R44 — Demo data.** Demo subscriptions are confirmed through the shared\n"
+"  `sale.order._action_confirm_demo` helper (resetting and re-confirming on reinstall)\n"
+"  and the recurring demo pricing items are plan-bound pricelist items with an empty\n"
+"  pricelist.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/sale_subscription/`:\n"
+"\n"
+"![Subscriptions List](../../docs/assets/sale_subscription/01-subscriptions-list.png)\n"
+"\n"
+"![Subscriptions Kanban](../../docs/assets/sale_subscription/02-subscriptions-kanban.png)\n"
+"\n"
+"![Subscription Form (Dark)](../../docs/assets/sale_subscription/03-subscription-form-dark.png)\n"
+"\n"
+"![Subscription Form (Mobile)](../../docs/assets/sale_subscription/03-subscription-form.mobile.png)\n"
+"\n"
+"![Subscription Form](../../docs/assets/sale_subscription/03-subscription-form.png)\n"
+"\n"
+"![MRR Reporting](../../docs/assets/sale_subscription/04-mrr-reporting.png)\n"
+msgstr ""
+"# Abonelikler (`sale_subscription`)\n"
+"\n"
+"Odoo 20 Community için bağımsız AGPL-3.0-only yinelenen abonelikler uygulaması:\n"
+"`sale.order` üzerinde 7 durumlu sözleşme yaşam döngüsü, yinelenen planlar, orantılı upsell ve\n"
+"yenilemeler, duraklatma/devam ettirme ve kapatma nedeni iş akışları, otomatik faturalama ve süre sonu\n"
+"zamanlanmış görevleri, MRR/ARR günlükleri, MRR Dağılımı / Zaman Çizelgesi / Elde Tutma Kohortu raporlaması ve\n"
+"`/my/subscriptions` müşteri portalı self-servisi.\n"
+"\n"
+"## İadeler, ödemeler, upsell fiyatlandırması ve yenileme kapatma nedenleri (048 R29–R34)\n"
+"\n"
+"- **R29 — Upsell iadeleri ve iade/fiş iptali sonraki fatura sıfırlaması.** Bir\n"
+"  abonelik faturası kaydedildiğinde `Sonraki Fatura` erteleyici dönemin bitişinden sonraki güne\n"
+"  ilerler; ters kayıtla eşleşen (aynı abonelik, para birimi ve toplam) tam bir giden iade\n"
+"  kaydedildiğinde `Sonraki Fatura` en erken ertelenmiş dönem başlangıcına geri sıfırlanır ve sıfırlama sohbete kaydedilir. Kısmi veya eşleşmeyen\n"
+"  iadeler tarihi değiştirmez ve kontrol edilmesini isteyen bir mesaj yayınlar. Upsell siparişlerinin iadeleri normal fatura yolunu izler ve\n"
+"  üst sözleşmenin sonraki fatura tarihine dokunmaz. Kaydedilmiş bir abonelik faturasını (veya sıfırlanabilir bir iadeyi) taslağa\n"
+"  döndürmek aynı koşulda kayıt etkisini tersine çevirir; sıfırlanamayan iadeler atlanır. Ertelenmiş dönem tarihleri\n"
+"  yalnızca yinelenen abonelik satırlarının fatura satırlarına yazılır; yinelenmeyen satırlar\n"
+"  hiçbir tarih taşımaz.\n"
+"- **R30 — Ödenen her abonelik işlemi için taslak faturalar iptal edilir.** Bağlı siparişleri abonelik siparişleri olan bir\n"
+"  `payment.transaction`, yeni faturayı oluşturup kaydetmeden önce işlemin faturalama yolu (`_invoice_sale_orders`) içinde\n"
+"  bunların taslak faturalarını iptal eder; kısmi ödemeler ve\n"
+"  çok siparişli işlemler dahil.\n"
+"- **R31 — Yuvarlanmış orantılı upsell indirimi ve plan/başlangıç değişikliklerinde yeniden hesaplama.**\n"
+"  Upsell satırı indirimi dönem oranını ve üst satırın\n"
+"  indirimini birleştirir ve para biriminden bağımsız **İndirim** Ondalık Hassasiyetine yuvarlanır.\n"
+"  Taslak/gönderilmiş bir upsell siparişinin planını veya başlangıç tarihini değiştirmek\n"
+"  yinelenen satırlarının indirimini yeniden hesaplar; onaylanmış siparişler yeniden hesaplanmaz.\n"
+"- **R32 — Kararlı üst satır bağlantısı.** Her upsell satırı, üst satırı hâlâ eşleşen bir adayken (aynı ürün, birim, yuvarlanmış\n"
+"  fiyat, plan, para birimi ve ad) kendi üst satırını korur; böylece eşdeğer satırlardan birini düzenlemek\n"
+"  artık onu başka bir satıra yeniden bağlamaz.\n"
+"- **R33 — Bitiş tarihi takibi bildirimi yalnızca çalışırken.**\n"
+"  Çalışan aboneliklerde (İşlemde/Duraklatıldı) bitiş tarihi değişiklikleri\n"
+"  yorum alt türünü kullanır ve takipçilere e-posta gönderir; taslak/teklif ve kaybedilen/yenilenen aboneliklerdeki yazmalar yalnızca\n"
+"  dahili bir not yayınlar.\n"
+"- **R34 — Yenileme kapatma nedeni.** Bir yenileme siparişini onaylamak (veya yenilemede\n"
+"  üst sözleşmeyi kapatmak), önceki durumu ne olursa olsun üst sözleşmenin kapatma nedenini korumalı **Yenilendi**\n"
+"  nedenine ayarlar ve temel kaybedilen/sözleşme sonu\n"
+"  ayrımının yerini alır.\n"
+"\n"
+"## Faturalama tarihleri, plan kuralları, raporlama, portal ve demo (048 R35–R44)\n"
+"\n"
+"- **R35 — Gelecekteki sonraki fatura tarihi.** `_get_future_next_invoice_date` bir faturalama\n"
+"  dönemi ekler, bir gün çıkarır ve dönem başına hizalı planlarda ay planlarını\n"
+"  ayın ilk gününe, yıl planlarını 1 Ocak'a oturtur (böylece sonuç içinde bulunulan ayın son günü veya 31 Aralık olur). Sonuç\n"
+"  abonelik bitiş tarihini asla geçmez ve kayıtlı sonraki fatura tarihi\n"
+"  değişmez.\n"
+"- **R36 — Yinelenen fatura zamanlanmış görevi.** Faturalanabilir yinelenen satırlar bir kez getirilir ve\n"
+"  `grouped()` ile siparişe göre gruplanır; faturalanabilir satırı olmayan bir abonelik\n"
+"  sözlük varsayılanı yerine ücretsiz sözleşme tarihi güncelleme yolunu izler. Otomatik\n"
+"  ödeme işlemesinden sonra, bir toplu aboneliğin bekleyen bir işlemi olduğunda veya otomatik ödeme en\n"
+"  az bir fatura ürettiğinde ve hiçbiri hâlâ taslak değilse istisnadaki sözleşme bayrağı temizlenir. Kayıtlı bir ödeme belirteci olan abonelikler\n"
+"  yinelenen faturaları için çevrimiçi bir belirteç işlemi oluşturur; iş ortağı ülkesi\n"
+"  koruması veya bağlantı kaldırma uygulanmaz.\n"
+"- **R37 — Reddedilip yükseltilen ödeme akışı.** Yinelenen fatura zamanlanmış görevi çalışırken,\n"
+"  fatura-görev bağlamı bayrağı `payment.transaction` öğesinin kendi sonrası işlemesini\n"
+"  (`_try_post_process` ve `_post_process`) atlamasını sağlar; böylece reddedilen bir işlem\n"
+"  bekleyen-işlem bayrağını ayarlı bırakır. Ödeme işleyicisi hatayı yakalar, zamanlanmış görev ilerleme imlecini geri alır, taslak faturayı korur (yalnızca hiçbir işlem\n"
+"  oluşturulmadığında bağlantıyı kaldırır) ve referans tabanlı konuyla sorumlu kullanıcıya bir ödeme hatası e-postası gönderir. Ardından R36.2 bekleyen-işlem koşulu\n"
+"  istisna bayrağını temizler; bir sonraki çalıştırmada bayat bir taslak fatura tazeden önce iptal edilir\n"
+"  biri oluşturulur.\n"
+"- **R38 — Plan fiyatlandırma kuralı alanı.** `subscription_rule_ids` listesi ürün şablonu etkin veya boş olan plan kurallarını korur; sunucu tarafında `product_template` üzerinde özel bir SQL `EXISTS`\n"
+"  alt sorgusu kullanır (ilişkili active alanına ORM birleştirmesi yok) ve istemci alan açıklaması\n"
+"  düz eşdeğer alanı döndürür.\n"
+"- **R39 — Abonelik raporu dönüşüm oranı.** Yinelenen tutarlar toplamların dışında\n"
+"  `consolidation_rate / order currency rate` ile çarpılır ve rapor\n"
+"  bu ifade 1 sabiti olmadığında `consolidation_rate` ölçütüne göre gruplanır.\n"
+"- **R40 — Portal ödeme formu belge belirteci.** Abonelik ödeme formunu oluşturmak\n"
+"  abonelik siparişini/faturasını `_document_check_access` ve kendi\n"
+"  belge erişim belirteciyle denetler; ödeme belirteci yedeği (iş ortağı/tutar/para birimi belirteci artı\n"
+"  sudo yükleme) abonelik siparişleri ve faturaları için kaldırılmıştır. Ek abonelik formu\n"
+"  değerleri (yenilenen durum, `is_subscription`, fatura erişim belirteci) değişmeden kalır.\n"
+"- **R41 — Kanban durumu salt okunur.** Kanban `subscription_state` gruplama alanı\n"
+"  `readonly=\"1\"` olarak bildirilir; kartlarda düzenlenebilir bir durum rozeti gösterilmez.\n"
+"- **R42 — Yinelenen bayrağı koruması.** Kaydedilmemiş bir ürün şablonunda `recurring_invoice`\n"
+"  açılıp kapatıldığında onaylanmış sipariş satırları sorgulanmaz; onaylanmış satırları olan kayıtlı bir şablondaki onchange\n"
+"  bayrağı geri alır ve bir uyarı döndürür.\n"
+"- **R43 — Fiş iptali sıfırlaması.** Birleştirilmiş `account.move.button_draft` /\n"
+"  `_undo_subscription_post_effect` uygulaması (R29.2) kapsamındadır: kaydedilmiş bir\n"
+"  abonelik faturasının fişini iptal etmek sonraki fatura tarihini dönem başına sıfırlar; kaydet/fiş iptali döngüleri boyunca\n"
+"  değişmezlik sağlanır.\n"
+"- **R44 — Demo verisi.** Demo abonelikler paylaşılan\n"
+"  `sale.order._action_confirm_demo` yardımcısı aracılığıyla onaylanır (yeniden kurulumda sıfırlanıp yeniden onaylanır)\n"
+"  ve yinelenen demo fiyatlandırma öğeleri boş fiyat listesine sahip plana bağlı fiyat listesi öğeleridir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde (`1600x900` masaüstü açık/koyu, `390x844` mobil) `docs/assets/sale_subscription/` altında yakalandı:\n"
+"\n"
+"![Abonelikler Listesi](../../docs/assets/sale_subscription/01-subscriptions-list.png)\n"
+"\n"
+"![Abonelikler Kanban](../../docs/assets/sale_subscription/02-subscriptions-kanban.png)\n"
+"\n"
+"![Abonelik Formu (Koyu)](../../docs/assets/sale_subscription/03-subscription-form-dark.png)\n"
+"\n"
+"![Abonelik Formu (Mobil)](../../docs/assets/sale_subscription/03-subscription-form.mobile.png)\n"
+"\n"
+"![Abonelik Formu](../../docs/assets/sale_subscription/03-subscription-form.png)\n"
+"\n"
+"![MRR Raporlaması](../../docs/assets/sale_subscription/04-mrr-reporting.png)\n"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__nbr
+msgid "# of Lines"
+msgstr "Satır Sayısı"
+
+#. module: sale_subscription
+#: model:mail.template,body_html:sale_subscription.mail_template_payment_reminder
+msgid ""
+"<div>\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or 'Customer'\"></t>,</p>\n"
+"                <p>\n"
+"                    We could not process the scheduled payment for subscription\n"
+"                    <strong><t t-out=\"object.name\"></t></strong>.\n"
+"                    Please review your billing details in the customer portal to keep service uninterrupted.\n"
+"                </p>\n"
+"                <p>Thank you,<br><t t-out=\"object.company_id.name\"></t></p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Merhaba <t t-out=\"object.partner_id.name or 'Müşteri'\"></t>,</p>\n"
+"                <p>\n"
+"                    <strong><t t-out=\"object.name\"></t></strong> aboneliğinin zamanlanmış ödemesini işleyemedik.\n"
+"                    Hizmetin kesintisiz sürmesi için lütfen müşteri portalındaki faturalama bilgilerinizi gözden geçirin.\n"
+"                </p>\n"
+"                <p>Teşekkürler,<br><t t-out=\"object.company_id.name\"></t></p>\n"
+"            </div>\n"
+"        "
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "<span class=\"o_stat_text\">MRR</span>"
+msgstr "<span class=\"o_stat_text\">MRR</span>"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "<span invisible=\"not is_subscription\" class=\"text-muted small\">From</span>"
+msgstr "<span invisible=\"not is_subscription\" class=\"text-muted small\">Başlangıç</span>"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid ""
+"<span invisible=\"not is_subscription\" class=\"text-muted "
+"small\">Until</span>"
+msgstr "<span invisible=\"not is_subscription\" class=\"text-muted small\">Bitiş</span>"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid ""
+"<span invisible=\"not payment_exception\" class=\"badge rounded-pill text-bg-danger fs-6 border-0\">\n"
+"                        Payment Failure\n"
+"                    </span>\n"
+"                    <span invisible=\"not is_closing\" class=\"badge rounded-pill text-bg-warning fs-6 border-0\">\n"
+"                        Closing\n"
+"                    </span>"
+msgstr ""
+"<span invisible=\"not payment_exception\" class=\"badge rounded-pill text-bg-danger fs-6 border-0\">\n"
+"                        Ödeme Hatası\n"
+"                    </span>\n"
+"                    <span invisible=\"not is_closing\" class=\"badge rounded-pill text-bg-warning fs-6 border-0\">\n"
+"                        Kapanış\n"
+"                    </span>"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.res_config_settings_view_form_subscription
+msgid "<span>days</span>"
+msgstr "<span>gün</span>"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__recurring_yearly
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__recurring_yearly
+msgid "ARR"
+msgstr "ARR"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__arr_change_normalized
+msgid "ARR Change"
+msgstr "ARR Değişimi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: sale_subscription
+#: model:mail.template,subject:sale_subscription.mail_template_payment_reminder
+msgid "Action needed: payment reminder for subscription {{ object.name }}"
+msgstr "Aksiyon gerekli: {{ object.name }} aboneliği için ödeme hatırlatması"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__subscription_line_count
+msgid "Active Subscription Lines"
+msgstr "Etkin Abonelik Satırları"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "Active Subscription Lines — %s"
+msgstr "Etkin Abonelik Satırları — %s"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__active_subs_count
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_search
+msgid "Active Subscriptions"
+msgstr "Etkin Abonelikler"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid ""
+"Active or renewed contracts cannot be cancelled directly. Use the Close "
+"button to terminate the subscription."
+msgstr "Etkin veya yenilenmiş sözleşmeler doğrudan iptal edilemez. Aboneliği sonlandırmak için Kapat düğmesini kullanın."
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__billing_first_day
+msgid "Align to First Day of Period"
+msgstr "Dönemin İlk Gününe Hizala"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_product_product__allow_one_time_sale
+#: model:ir.model.fields,field_description:sale_subscription.field_product_template__allow_one_time_sale
+msgid "Allow One-Time Sale"
+msgstr "Tek Seferlik Satışa İzin Ver"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Alternative Quotation"
+msgstr "Alternatif Teklif"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_plan__user_closable_options__end_of_period
+msgid "At End of Billing Period"
+msgstr "Faturalama Dönemi Sonunda"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__auto_close_limit
+msgid "Automatic Closing (Days)"
+msgstr "Otomatik Kapanış (Gün)"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Automatic Payments"
+msgstr "Otomatik Ödemeler"
+
+#. module: sale_subscription
+#: model:sale.order.close.reason,name:sale_subscription.close_reason_auto_close
+msgid "Automatic closing (overdue or expired)"
+msgstr "Otomatik kapanış (vadesi geçmiş veya süresi dolmuş)"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "Automatic closing delay cannot be negative."
+msgstr "Otomatik kapanış gecikmesi negatif olamaz."
+
+#. module: sale_subscription
+#: model:ir.model.fields,help:sale_subscription.field_sale_subscription_plan__auto_close_limit
+msgid "Automatically close unpaid overdue subscriptions after this many days."
+msgstr "Ödenmemiş vadesi geçmiş abonelikleri bu kadar gün sonra otomatik kapat."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__rating_avg
+msgid "Average Rating"
+msgstr "Ortalama puanı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__billing_period_display
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_list
+msgid "Billing Period"
+msgstr "Faturalama Dönemi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__billing_period_display_sentence
+msgid "Billing Period Sentence"
+msgstr "Faturalama Dönemi Cümlesi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__billing_period_unit
+msgid "Billing Period Unit"
+msgstr "Faturalama Dönemi Birimi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__billing_period_value
+msgid "Billing Period Value"
+msgstr "Faturalama Dönemi Değeri"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "Billing Schedule"
+msgstr "Faturalama Takvimi"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "Billing period value must be strictly positive."
+msgstr "Faturalama dönemi değeri kesinlikle pozitif olmalıdır."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__campaign_id
+msgid "Campaign"
+msgstr "Kampanya"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_close_reason_wizard_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_change_customer_wizard_form
+msgid "Change Customer"
+msgstr "Müşteriyi Değiştir"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_subscription_change_customer_wizard
+msgid "Change Subscription Customer Wizard"
+msgstr "Abonelik Müşterisi Değiştirme Sihirbazı"
+
+#. module: sale_subscription
+#: model:ir.actions.server,name:sale_subscription.action_sale_subscription_change_customer
+msgid "Change customer"
+msgstr "Müşteriyi değiştir"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__event_type__2_churn
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__event_type__2_churn
+msgid "Churn"
+msgstr "Kayıp"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order__subscription_state__6_churn
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__subscription_state__6_churn
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__subscription_state__6_churn
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_report__subscription_state__6_churn
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Churned"
+msgstr "Kaybedildi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__user_closable
+msgid "Closable by Customer"
+msgstr "Müşteri Tarafından Kapatılabilir"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Close"
+msgstr "Kapat"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_close_reason_wizard__close_date
+msgid "Close Date"
+msgstr "Kapatma Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__close_reason_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_close_reason_wizard__close_reason_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__close_reason_id
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_close_reason_view_form
+msgid "Close Reason"
+msgstr "Kapatma Nedeni"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_order_close_reason_action
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_close_reasons
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_close_reason_view_list
+msgid "Close Reasons"
+msgstr "Kapatma Nedenleri"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_close_reason_wizard_form
+msgid "Close Subscription"
+msgstr "Aboneliği Kapat"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_subscription_close_reason_wizard
+msgid "Close Subscription Wizard"
+msgstr "Abonelik Kapatma Sihirbazı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__is_closing
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Closing"
+msgstr "Kapanıyor"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.res_config_settings_view_form_subscription
+msgid "Combine due recurring contracts for the same customer onto one invoice"
+msgstr "Aynı müşterinin vadesi gelen yinelenen sözleşmelerini tek faturada birleştir"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__company_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__company_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__company_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: sale_subscription
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_config
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_res_config_settings__subscription_consolidate_invoices
+#: model_terms:ir.ui.view,arch_db:sale_subscription.res_config_settings_view_form_subscription
+msgid "Consolidate Recurring Invoices"
+msgstr "Yinelenen Faturaları Birleştir"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_template__duration_value
+msgid "Contract Duration"
+msgstr "Sözleşme Süresi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__internal_note
+msgid "Contract Notes"
+msgstr "Sözleşme Notları"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__event_type__15_contraction
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__event_type__15_contraction
+msgid "Contraction"
+msgstr "Daralma"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__contract_number
+msgid "Contracts"
+msgstr "Sözleşmeler"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Create Alternative"
+msgstr "Alternatif Oluştur"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Create Invoice"
+msgstr "Fatura Oluştur"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid ""
+"Create and post at least one customer invoice before triggering Upsell, "
+"Renew, or Close on this contract. Edit or cancel it directly while "
+"uninvoiced."
+msgstr "Bu sözleşmede Upsell, Yenile veya Kapat işlemlerini tetiklemeden önce en az bir müşteri faturası oluşturup kaydedin. Faturalanmamışken doğrudan düzenleyin veya iptal edin."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__create_uid
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__create_uid
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__create_uid
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_close_reason_wizard__create_uid
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__create_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__create_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__create_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_close_reason_wizard__create_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Created renewal quotation:"
+msgstr "Yenileme teklifi oluşturuldu:"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Created upsell quotation:"
+msgstr "Upsell teklifi oluşturuldu:"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__currency_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__currency_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__currency_id
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__partner_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__partner_id
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Customer"
+msgstr "Müşteri"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__user_closable_options
+msgid "Customer Closure Mode"
+msgstr "Müşteri Kapatma Modu"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__country_id
+msgid "Customer Country"
+msgstr "Müşteri Ülkesi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__commercial_partner_id
+msgid "Customer Entity"
+msgstr "Müşteri Kuruluşu"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__industry_id
+msgid "Customer Industry"
+msgstr "Müşteri Sektörü"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__user_pause_start
+msgid "Customer Pause Date"
+msgstr "Müşteri Duraklatma Tarihi"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "Customer Self-Service"
+msgstr "Müşteri Self-Servisi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__state_id
+msgid "Customer State"
+msgstr "Müşteri Şehri"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__partner_tag_ids
+msgid "Customer Tags"
+msgstr "Müşteri Etiketleri"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__partner_zip
+msgid "Customer ZIP"
+msgstr "Müşteri Posta Kodu"
+
+#. module: sale_subscription
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_customers
+msgid "Customers"
+msgstr "Müşteriler"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "Deliver every %s months"
+msgstr "Her %s ayda bir teslim et"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "Deliver every %s weeks"
+msgstr "Her %s haftada bir teslim et"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "Deliver every %s years"
+msgstr "Her %s yılda bir teslim et"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "Deliver every month"
+msgstr "Her ay teslim et"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "Deliver every week"
+msgstr "Her hafta teslim et"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "Deliver every year"
+msgstr "Her yıl teslim et"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__partner_shipping_id
+msgid "Delivery Address"
+msgstr "Teslimat Adresi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__delivery_period_display
+msgid "Delivery Period"
+msgstr "Teslimat Dönemi"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_change_customer_wizard_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__discount
+msgid "Discount %"
+msgstr "İndirim %"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__discount_amount
+msgid "Discount Amount"
+msgstr "İndirim Tutarı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_account_move__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_payment_transaction__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_product_pricelist__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_product_pricelist_item__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_product_template__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_template__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_close_reason_wizard__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__display_name
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_line__display_type
+msgid "Display Type"
+msgstr "Görünüm Türü"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_kanban
+msgid "Dissatisfied"
+msgstr "Memnun Değil"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/account_move.py:0
+msgid ""
+"Document %(move)s was unposted; the next invoice date was left unchanged. "
+"Please check the next billing date."
+msgstr "Belge %(move)s fişi iptal edildi; sonraki fatura tarihi değişmedi. Lütfen sonraki faturalama tarihini kontrol edin."
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/account_move.py:0
+msgid ""
+"Document %(move)s was unposted; the next invoice date was reset to %(date)s."
+msgstr "Belge %(move)s fişi iptal edildi; sonraki fatura tarihi %(date)s olarak sıfırlandı."
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_template_form_subscription
+msgid "Duration"
+msgstr "Süre"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_template__duration_unit
+msgid "Duration Unit"
+msgstr "Süre Birimi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__effective_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__effective_date
+msgid "Effective Date"
+msgstr "Yürürlük Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_account_move_line__deferred_end_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__end_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__end_date
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__event_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__event_date
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_search
+msgid "Event Date"
+msgstr "Olay Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__event_type
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__event_type
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_search
+msgid "Event Type"
+msgstr "Olay Türü"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__event_type__1_expansion
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__event_type__1_expansion
+msgid "Expansion"
+msgstr "Genişleme"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__purchase_price
+msgid "Expected Cost"
+msgstr "Beklenen Maliyet"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__starred
+msgid "Favorite"
+msgstr "Favori"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__origin_order_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__origin_order_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__origin_order_id
+msgid "First Contract"
+msgstr "İlk Sözleşme"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__first_contract_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__first_contract_date
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "First Contract Date"
+msgstr "İlk Sözleşme Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_template__is_unlimited
+msgid "Forever"
+msgstr "Sonsuza dek"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/account_move.py:0
+msgid ""
+"Full refund %(move)s posted; the next invoice date was left unchanged. "
+"Please check the next billing date."
+msgstr "Tam iade %(move)s kaydedildi; sonraki fatura tarihi değişmedi. Lütfen sonraki faturalama tarihini kontrol edin."
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/account_move.py:0
+msgid ""
+"Full refund %(move)s posted; the next invoice date was reset to %(date)s."
+msgstr "Tam iade %(move)s kaydedildi; sonraki fatura tarihi %(date)s olarak sıfırlandı."
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_kanban
+msgid "Future"
+msgstr "Gelecek"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__is_future_start
+msgid "Future Start"
+msgstr "Gelecek Başlangıç"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__weight
+msgid "Gross Weight"
+msgstr "Brüt Ağırlık"
+
+#. module: sale_subscription
+#: model:ir.model.fields,help:sale_subscription.field_res_config_settings__subscription_consolidate_invoices
+msgid ""
+"Group due subscriptions for the same customer onto a single invoice when "
+"possible."
+msgstr "Mümkün olduğunda aynı müşterinin vadesi gelen aboneliklerini tek faturada gruplayın."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__is_upselling
+msgid "Has Upsell Quote"
+msgstr "Upsell Teklifi Var"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_account_move__id
+#: model:ir.model.fields,field_description:sale_subscription.field_account_move_line__id
+#: model:ir.model.fields,field_description:sale_subscription.field_payment_transaction__id
+#: model:ir.model.fields,field_description:sale_subscription.field_product_pricelist__id
+#: model:ir.model.fields,field_description:sale_subscription.field_product_pricelist_item__id
+#: model:ir.model.fields,field_description:sale_subscription.field_product_template__id
+#: model:ir.model.fields,field_description:sale_subscription.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_line__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_template__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_close_reason_wizard__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_subscription
+#: model:ir.model.fields,help:sale_subscription.field_sale_order__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: sale_subscription
+#: model:ir.model.fields,help:sale_subscription.field_sale_order__message_has_error
+#: model:ir.model.fields,help:sale_subscription.field_sale_order__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_plan__user_closable_options__at_date
+msgid "Immediately"
+msgstr "Hemen"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "In Error"
+msgstr "Hatalı"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order__subscription_state__3_progress
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__subscription_state__3_progress
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__subscription_state__3_progress
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_report__subscription_state__3_progress
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "In Progress"
+msgstr "İşlemde"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__partner_invoice_id
+msgid "Invoice Address"
+msgstr "Fatura Adresi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__invoice_mail_template_id
+msgid "Invoice Email Template"
+msgstr "Fatura E-posta Şablonu"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__display_late
+msgid "Invoice Overdue"
+msgstr "Fatura Vadesi Geçti"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__line_invoice_status
+msgid "Invoice Status"
+msgstr "Fatura Durumu"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Invoices can only be generated from confirmed subscriptions."
+msgstr "Faturalar yalnızca onaylanmış aboneliklerden oluşturulabilir."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__last_invoice_date
+msgid "Last Invoice Date"
+msgstr "Son Fatura Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_line__last_invoiced_date
+msgid "Last Invoiced Date"
+msgstr "Son Faturalanma Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__write_uid
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__write_uid
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__write_uid
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_close_reason_wizard__write_uid
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__write_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__write_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__write_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_close_reason_wizard__write_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "Lines"
+msgstr "Satırlar"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__recurring_monthly
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__recurring_monthly
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__recurring_monthly
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__recurring_monthly
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+msgid "MRR"
+msgstr "MRR"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_pivot
+msgid "MRR Analysis"
+msgstr "MRR Analizi"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_order_log_growth_action
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_report_mrr_breakdown
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_graph_breakdown
+msgid "MRR Breakdown"
+msgstr "MRR Dağılımı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__amount_signed
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__mrr_change_normalized
+msgid "MRR Change"
+msgstr "MRR Değişimi"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_list
+msgid "MRR Events"
+msgstr "MRR Olayları"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_view_list
+msgid "MRR History"
+msgstr "MRR Geçmişi"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "MRR History — %s"
+msgstr "MRR Geçmişi — %s"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_search
+msgid "MRR Log Analysis"
+msgstr "MRR Günlük Analizi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__order_log_ids
+msgid "MRR Logs"
+msgstr "MRR Günlükleri"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_order_log_analysis_action
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_report_mrr_timeline
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_graph_timeline
+msgid "MRR Timeline"
+msgstr "MRR Zaman Çizelgesi"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Manual Payment"
+msgstr "Manuel Ödeme"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__margin
+msgid "Margin"
+msgstr "Marj"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__margin_percent
+msgid "Margin (%)"
+msgstr "Marj (%)"
+
+#. module: sale_subscription
+#: model:ir.model.fields,help:sale_subscription.field_product_product__recurring_invoice
+#: model:ir.model.fields,help:sale_subscription.field_product_template__recurring_invoice
+msgid ""
+"Mark this product as a recurring subscription item billed on a periodic "
+"plan."
+msgstr "Bu ürünü periyodik bir planla faturalanan yinelenen bir abonelik öğesi olarak işaretle."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__medium_id
+msgid "Medium"
+msgstr "Aracı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: sale_subscription
+#: model:sale.subscription.plan,name:sale_subscription.plan_monthly
+msgid "Monthly"
+msgstr "Aylık"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_line__recurring_monthly
+msgid "Monthly Recurring"
+msgstr "Aylık Yinelenen"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Monthly Recurring (MRR)"
+msgstr "Aylık Yinelenen (MRR)"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_template__duration_unit__month
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_plan__billing_period_unit__month
+msgid "Months"
+msgstr "Aylar"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "My Subscriptions"
+msgstr "Aboneliklerim"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_list
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_view_list
+msgid "Net MRR Change"
+msgstr "Net MRR Değişimi"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_kanban
+msgid "Neutral"
+msgstr "Nötr"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__event_type__0_creation
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__event_type__0_creation
+msgid "New"
+msgstr "Yeni"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__partner_id
+msgid "New Customer"
+msgstr "Yeni Müşteri"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__next_invoice_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__next_invoice_date
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Next Invoice"
+msgstr "Sonraki Fatura"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Next Invoice Date"
+msgstr "Sonraki Fatura Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__non_recurring_total
+msgid "Non Recurring"
+msgstr "Yinelenmeyen"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Non-Recurring Total"
+msgstr "Yinelenmeyen Toplam"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Notes"
+msgstr "Notlar"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+msgid "Number"
+msgstr "Numara"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.res_config_settings_view_form_subscription
+msgid "Number of days before resending failed payment notices"
+msgstr "Başarısız ödeme bildirimlerini yeniden göndermeden önceki gün sayısı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,help:sale_subscription.field_sale_order__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,help:sale_subscription.field_sale_order__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat hatası olan mesaj sayısı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,help:sale_subscription.field_sale_order_close_reason__retention_message
+msgid ""
+"Optional message displayed to customers before confirming portal "
+"cancellation."
+msgstr "Müşterilere portal iptalini onaylamadan önce gösterilen isteğe bağlı mesaj."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__order_reference
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Order"
+msgstr "Sipariş"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__date
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_search
+msgid "Order Date"
+msgstr "Sipariş Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__invoice_status
+msgid "Order Invoice Status"
+msgstr "Sipariş Fatura Durumu"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__line_name
+msgid "Order Line Name"
+msgstr "Sipariş Satırı Adı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__name
+msgid "Order Reference"
+msgstr "Sipariş Referansı"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+msgid "Order Status"
+msgstr "Sipariş Durumu"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_order_template
+msgid "Order Templates"
+msgstr "Sipariş Şablonları"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__warn_system_closing
+msgid "Overdue Auto-Close Warning"
+msgstr "Vadesi Geçmiş Otomatik Kapatma Uyarısı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__subscription_id
+msgid "Parent Subscription"
+msgstr "Üst Abonelik"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_line__parent_line_id
+msgid "Parent Subscription Line"
+msgstr "Üst Abonelik Satırı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__pausable_by_user
+msgid "Pausable by Customer"
+msgstr "Müşteri Tarafından Duraklatılabilir"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "Pausable by customer"
+msgstr "Müşteri tarafından duraklatılabilir"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+msgid "Pause"
+msgstr "Duraklat"
+
+#. module: sale_subscription
+#: model:ir.actions.server,name:sale_subscription.action_sale_subscription_pause
+msgid "Pause Subscription"
+msgstr "Aboneliği Duraklat"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order__subscription_state__4_paused
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__subscription_state__4_paused
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__subscription_state__4_paused
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_report__subscription_state__4_paused
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__payment_exception
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_kanban
+msgid "Payment Failure"
+msgstr "Ödeme Hatası"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.res_config_settings_view_form_subscription
+msgid "Payment Failure Reminder Delay"
+msgstr "Ödeme Hatası Hatırlatma Gecikmesi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_res_config_settings__subscription_payment_reminder_delay
+msgid "Payment Reminder Delay (Days)"
+msgstr "Ödeme Hatırlatma Gecikmesi (Gün)"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__payment_token_id
+msgid "Payment Token"
+msgstr "Ödeme Belirteci"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Ödeme İşlemi"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Payment failed for subscription %(ref)s"
+msgstr "%(ref)s aboneliği için ödeme başarısız oldu"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__pending_transaction
+msgid "Pending Payment"
+msgstr "Bekleyen Ödeme"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+msgid "Plan"
+msgstr "Plan"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__name
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "Plan Name"
+msgstr "Plan Adı"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_close_reason_view_form
+msgid "Portal Retention Message"
+msgstr "Portal Elde Tutma Mesajı"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.product_template_form_view_subscription
+msgid "Price"
+msgstr "Fiyat"
+
+#. module: sale_subscription
+#: model:sale.order.close.reason,name:sale_subscription.close_reason_too_expensive
+msgid "Price too high for budget"
+msgstr "Bütçe için fiyat çok yüksek"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_product_pricelist
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__pricelist_id
+msgid "Pricelist"
+msgstr "Fiyat Listesi"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr "Fiyat Listesi Kuralı"
+
+#. module: sale_subscription
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_pricelists
+msgid "Pricelists"
+msgstr "Fiyat Listeleri"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "Pricing"
+msgstr "Fiyatlandırma"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_product_template
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Product"
+msgstr "Ürün"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__categ_id
+msgid "Product Category"
+msgstr "Ürün Kategorisi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__product_id
+msgid "Product Variant"
+msgstr "Ürün Varyantı"
+
+#. module: sale_subscription
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_product_templates
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_products
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_product_product__allow_prorated_price
+#: model:ir.model.fields,field_description:sale_subscription.field_product_template__allow_prorated_price
+msgid "Prorated Mid-Cycle Pricing"
+msgstr "Orantılı Dönem Ortası Fiyatlandırma"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Prorated adjustment: %.2f%% discount until next billing on %s."
+msgstr "Orantılı düzeltme: %.2f%% indirim, sonraki faturalama tarihi %s olana kadar geçerlidir."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__qty_delivered
+msgid "Qty Delivered"
+msgstr "Teslim Edilmiş Miktar"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__qty_invoiced
+msgid "Qty Invoiced"
+msgstr "Faturalandırılmış Miktar"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__product_uom_qty
+msgid "Qty Ordered"
+msgstr "Sipariş Miktarı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__qty_to_deliver
+msgid "Qty To Deliver"
+msgstr "Teslim Edilecek Miktar"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__qty_to_invoice
+msgid "Qty To Invoice"
+msgstr "Faturalandırılacak Miktar"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__user_quantity
+msgid "Quantity Editable by Customer"
+msgstr "Müşteri Tarafından Düzenlenebilir Miktar"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order__subscription_state__1_draft
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__subscription_state__1_draft
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__subscription_state__1_draft
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_report__subscription_state__1_draft
+msgid "Quotation"
+msgstr "Teklif"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__template_id
+msgid "Quotation Template"
+msgstr "Teklif Şablonu"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_order_template_subscription_action
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_templates
+msgid "Quotation Templates"
+msgstr "Teklif Şablonları"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_subscription_action_quotes
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_quotations
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Quotations"
+msgstr "Teklifler"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__rating_avg_text
+msgid "Rating Avg Text"
+msgstr "Değerlendirme Ort Metni"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__rating_last_feedback
+msgid "Rating Last Feedback"
+msgstr "Son Geribildirim Değerlendirmesi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__rating_last_image
+msgid "Rating Last Image"
+msgstr "Son Resmin Değerlendirmesi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__rating_last_value
+msgid "Rating Last Value"
+msgstr "Değerlendirme Son Değer"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__rating_percentage_satisfaction
+msgid "Rating Satisfaction"
+msgstr "Değerlendirme Memnuniyeti"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__rating_last_text
+msgid "Rating Text"
+msgstr "Değerlendirme Metni"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__rating_count
+msgid "Rating count"
+msgstr "Değerlendirme sayısı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__name
+msgid "Reason"
+msgstr "Neden"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_product_product__recurring_invoice
+#: model:ir.model.fields,field_description:sale_subscription.field_product_template__recurring_invoice
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__recurring_total
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+msgid "Recurring"
+msgstr "Yinelenen"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_line__recurring_invoice
+msgid "Recurring Line"
+msgstr "Yinelenen Satır"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_product_pricelist_item__plan_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__plan_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__plan_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__plan_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_template__plan_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__plan_id
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Recurring Plan"
+msgstr "Yinelenen Plan"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_subscription_plan_action
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_plans
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_list
+msgid "Recurring Plans"
+msgstr "Yinelenen Planlar"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "Recurring Price"
+msgstr "Yinelenen Fiyat"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__subscription_rule_ids
+msgid "Recurring Pricing Rules"
+msgstr "Yinelenen Fiyatlandırma Kuralları"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__recurring_total
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+msgid "Recurring Total"
+msgstr "Yinelenen Toplam"
+
+#. module: sale_subscription
+#: model:ir.module.module,summary:base.module_sale_subscription
+msgid "Recurring contracts, automatic invoicing, MRR analytics, and renewals"
+msgstr "Yinelenen sözleşmeler, otomatik faturalama, MRR analitiği ve yenilemeler"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/product.py:0
+msgid "Recurring flag changed"
+msgstr "Yinelenen bayrağı değiştirildi"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/account_move.py:0
+msgid ""
+"Refund %(move)s posted; the next invoice date was not reset. Please check "
+"the next billing date."
+msgstr "İade %(move)s kaydedildi; sonraki fatura tarihi sıfırlanmadı. Lütfen sonraki faturalama tarihini kontrol edin."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__related_plan_id
+msgid "Related Plans"
+msgstr "İlgili Planlar"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__subscription_child_ids
+msgid "Related Quotations"
+msgstr "İlgili Teklifler"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Renew"
+msgstr "Yenile"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__user_extend
+msgid "Renewable by Customer"
+msgstr "Müşteri Tarafından Yenilenebilir"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order__subscription_state__2_renewal
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__subscription_state__2_renewal
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__subscription_state__2_renewal
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_report__subscription_state__2_renewal
+msgid "Renewal Quotation"
+msgstr "Yenileme Teklifi"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__renewal_count
+msgid "Renewal Quotations"
+msgstr "Yenileme Teklifleri"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Renewal Quote"
+msgstr "Yenileme Teklifi"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order__subscription_state__5_renewed
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__subscription_state__5_renewed
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__subscription_state__5_renewed
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_report__subscription_state__5_renewed
+#: model:sale.order.close.reason,name:sale_subscription.close_reason_renewed
+msgid "Renewed"
+msgstr "Yenilendi"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Reopen"
+msgstr "Yeniden Aç"
+
+#. module: sale_subscription
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_reporting
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Resume"
+msgstr "Devam Et"
+
+#. module: sale_subscription
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_report_retention
+msgid "Retention"
+msgstr "Elde Tutma"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__retention_button_link
+msgid "Retention Action URL"
+msgstr "Elde Tutma Eylem URL'si"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_subscription_report_cohort_action
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_cohort
+msgid "Retention Analysis"
+msgstr "Elde Tutma Analizi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__retention_button_text
+msgid "Retention Button Label"
+msgstr "Elde Tutma Düğme Etiketi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__retention_message
+msgid "Retention Message"
+msgstr "Elde Tutma Mesajı"
+
+#. module: sale_subscription
+#: model:portal.entry,description:sale_subscription.portal_subscription_entry
+msgid "Review and manage your recurring contracts"
+msgstr "Yinelenen sözleşmelerinizi inceleyin ve yönetin"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Sales History"
+msgstr "Satış Geçmişi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__history_count
+msgid "Sales History Count"
+msgstr "Satış Geçmişi Sayısı"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_order
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Sipariş Satırı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__team_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__team_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__team_id
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Sales Team"
+msgstr "Satış Ekibi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__user_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__user_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__user_id
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_order_log_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_search
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Salesperson"
+msgstr "Satış Temsilcisi"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_kanban
+msgid "Satisfied"
+msgstr "Memnun"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_change_customer_wizard_form
+msgid "Save"
+msgstr "Kaydet"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Search Subscriptions"
+msgstr "Abonelik Ara"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Select a plan..."
+msgstr "Bir plan seçin..."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__sequence
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_plan__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: sale_subscription
+#: model:sale.order.close.reason,name:sale_subscription.close_reason_no_longer_needed
+msgid "Service no longer needed"
+msgstr "Hizmete artık gerek yok"
+
+#. module: sale_subscription
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__internal_note_display
+msgid "Shared Contract Notes"
+msgstr "Paylaşılan Sözleşme Notları"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Shared internal contract notes..."
+msgstr "Paylaşılan dahili sözleşme notları..."
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__source_id
+msgid "Source"
+msgstr "Kaynak"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__starred_user_ids
+msgid "Starred By"
+msgstr "Yıldızlayan"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_account_move_line__deferred_start_date
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__start_date
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__state
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_account_move_line__subscription_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__is_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__order_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__order_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_change_customer_wizard__order_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_close_reason_wizard__order_id
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__is_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Subscription"
+msgstr "Abonelik"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_order_close_reason
+msgid "Subscription Close Reason"
+msgstr "Abonelik Kapatma Nedeni"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_line__display_type__subscription_discount
+msgid "Subscription Discount"
+msgstr "Abonelik İndirimi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_account_move_line__subscription_mrr
+msgid "Subscription MRR"
+msgstr "Abonelik MRR"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_order_log
+msgid "Subscription MRR Event Log"
+msgstr "Abonelik MRR Olay Günlüğü"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_order_log_report
+msgid "Subscription MRR Log Analysis"
+msgstr "Abonelik MRR Günlük Analizi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_line__subscription_plan_id
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "Subscription Plan"
+msgstr "Abonelik Planı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_product_product__subscription_rule_ids
+#: model:ir.model.fields,field_description:sale_subscription.field_product_template__subscription_rule_ids
+msgid "Subscription Pricing Rules"
+msgstr "Abonelik Fiyatlandırma Kuralları"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.product_template_subscription_action
+msgid "Subscription Products"
+msgstr "Abonelik Ürünleri"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_subscription_plan
+msgid "Subscription Recurring Plan"
+msgstr "Abonelik Yinelenen Planı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__subscription_state
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log__subscription_state
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_log_report__subscription_state
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__subscription_state
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Subscription Status"
+msgstr "Abonelik Durumu"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_template__is_subscription
+msgid "Subscription Template"
+msgstr "Abonelik Şablonu"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Subscription closed effective %s."
+msgstr "Abonelik %s tarihinden itibaren kapatıldı."
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Subscription paused."
+msgstr "Abonelik duraklatıldı."
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Subscription reopened."
+msgstr "Abonelik yeniden açıldı."
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Subscription resumed."
+msgstr "Abonelik devam ettirildi."
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Subscription scheduled to close on %s."
+msgstr "Abonelik %s tarihinde kapatılmak üzere zamanlandı."
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_subscription_action
+#: model:ir.module.module,shortdesc:base.module_sale_subscription
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_action
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_contracts
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_report_analysis
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_root
+#: model:portal.entry,name:sale_subscription.portal_subscription_entry
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_home_menu_subscriptions
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+#: model_terms:ir.ui.view,arch_db:sale_subscription.res_config_settings_view_form_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+msgid "Subscriptions"
+msgstr "Abonelikler"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_subscription_report_analysis_action
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_graph
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_list
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_pivot
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_search
+msgid "Subscriptions Analysis"
+msgstr "Abonelik Analizi"
+
+#. module: sale_subscription
+#: model:ir.model,name:sale_subscription.model_sale_subscription_report
+msgid "Subscriptions Analysis Report"
+msgstr "Abonelik Analizi Raporu"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_cohort
+msgid "Subscriptions Retention"
+msgstr "Abonelik Elde Tutma"
+
+#. module: sale_subscription
+#: model:ir.actions.server,name:sale_subscription.ir_cron_subscription_expiration_ir_actions_server
+msgid "Subscriptions: Close Expired and Overdue Contracts"
+msgstr "Abonelikler: Süresi Dolmuş ve Vadesi Geçmiş Sözleşmeleri Kapat"
+
+#. module: sale_subscription
+#: model:ir.actions.server,name:sale_subscription.ir_cron_recurring_invoice_ir_actions_server
+msgid "Subscriptions: Generate Recurring Invoices"
+msgstr "Abonelikler: Yinelenen Faturalar Oluştur"
+
+#. module: sale_subscription
+#: model:mail.template,name:sale_subscription.mail_template_payment_reminder
+msgid "Subscriptions: Payment Reminder"
+msgstr "Abonelikler: Ödeme Hatırlatması"
+
+#. module: sale_subscription
+#: model:ir.actions.server,name:sale_subscription.ir_cron_update_kpi_ir_actions_server
+msgid "Subscriptions: Refresh Status and KPI Flags"
+msgstr "Abonelikler: Durum ve KPI Bayraklarını Yenile"
+
+#. module: sale_subscription
+#: model:ir.actions.server,name:sale_subscription.ir_cron_payment_reminder_ir_actions_server
+msgid "Subscriptions: Send Payment Failure Reminders"
+msgstr "Abonelikler: Ödeme Hatası Hatırlatmaları Gönder"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+msgid "Subtotal"
+msgstr "Ara Toplam"
+
+#. module: sale_subscription
+#: model:sale.order.close.reason,name:sale_subscription.close_reason_switched
+msgid "Switched to another provider"
+msgstr "Başka bir sağlayıcıya geçildi"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__is_protected
+msgid "System Protected"
+msgstr "Sistem Korumalı"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order_close_reason.py:0
+msgid ""
+"System close reasons cannot be deleted while automated contract rules rely "
+"on them."
+msgstr "Otomatik sözleşme kuralları bunlara dayandığı sürece sistem kapatma nedenleri silinemez."
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Template"
+msgstr "Şablon"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid ""
+"The automatic payment for subscription %(sub)s failed (reference %(ref)s)."
+msgstr "%(sub)s aboneliği için otomatik ödeme başarısız oldu (referans %(ref)s)."
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "There are no invoiceable recurring lines on this subscription."
+msgstr "Bu abonelikte faturalanabilir yinelenen satır yok."
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/product.py:0
+msgid ""
+"This product is used on confirmed sales orders; its recurring subscription "
+"flag cannot be changed."
+msgstr "Bu ürün onaylanmış satış siparişlerinde kullanılıyor; yinelenen abonelik bayrağı değiştirilemez."
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid ""
+"This subscription has exceeded its recurring plan's overdue limit and is "
+"eligible for automatic closure."
+msgstr "Bu abonelik, yinelenen planının vadesi geçmiş sınırını aştı ve otomatik kapanışa uygun."
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "This subscription was paused by the customer on"
+msgstr "Bu abonelik müşteri tarafından şu tarihte duraklatıldı:"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.product_template_form_view_subscription
+msgid "Time-based pricing"
+msgstr "Zamana dayalı fiyatlandırma"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "To Invoice"
+msgstr "Faturalanacak"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_subscription_action_pending
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__is_renewing
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_to_renew
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "To Renew"
+msgstr "Yenilenecek"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__price_total
+msgid "Total"
+msgstr "Toplam"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_list
+msgid "Total ARR"
+msgstr "Toplam ARR"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_report_view_list
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_list
+msgid "Total MRR"
+msgstr "Toplam MRR"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__event_type__3_transfer
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__event_type__3_transfer
+msgid "Transfer"
+msgstr "Devir"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__type_id
+msgid "Type"
+msgstr "Tür"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__utm_reference
+msgid "UTM Reference"
+msgstr "UTM Referansı"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_view_search
+msgid "Unassigned"
+msgstr "Atanmamış"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__product_uom_id
+msgid "Unit"
+msgstr "Birim"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__price_unit
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_subscription_detail
+msgid "Unit Price"
+msgstr "Birim Fiyat"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__untaxed_delivered_amount
+msgid "Untaxed Amount Delivered"
+msgstr "Vergisiz Teslim Edilen Tutar"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__untaxed_amount_invoiced
+msgid "Untaxed Amount Invoiced"
+msgstr "Vergi Hariç Tutar Faturalandı"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__untaxed_amount_to_invoice
+msgid "Untaxed Amount To Invoice"
+msgstr "Vergi Hariç Tutar Faturalanacak"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__price_subtotal
+msgid "Untaxed Total"
+msgstr "Vergi Hariç Toplam"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order__subscription_state__7_upsell
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log__subscription_state__7_upsell
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_log_report__subscription_state__7_upsell
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_report__subscription_state__7_upsell
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Upsell"
+msgstr "Upsell"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+msgid "Upsell Quotation"
+msgstr "Upsell Teklifi"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_order.py:0
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order__upsell_count
+msgid "Upsell Quotations"
+msgstr "Upsell Teklifleri"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_order_view_form
+msgid "Upsell Quote"
+msgstr "Upsell Teklifi"
+
+#. module: sale_subscription
+#: model:ir.actions.act_window,name:sale_subscription.sale_subscription_action_upsell
+#: model:ir.ui.menu,name:sale_subscription.menu_sale_subscription_upsells
+msgid "Upsells"
+msgstr "Upsell Satışları"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_order_close_reason__visible_in_portal
+msgid "Visible in Portal"
+msgstr "Portalda Görünür"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__volume
+msgid "Volume"
+msgstr "Hacim"
+
+#. module: sale_subscription
+#: model:ir.model.fields,field_description:sale_subscription.field_sale_subscription_report__warehouse_id
+msgid "Warehouse"
+msgstr "Depo"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_template__duration_unit__week
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_plan__billing_period_unit__week
+msgid "Weeks"
+msgstr "Haftalar"
+
+#. module: sale_subscription
+#: model_terms:sale.order.close.reason,retention_message:sale_subscription.close_reason_too_expensive
+msgid ""
+"Would a lighter plan or temporary pause work better for your team right now?"
+msgstr "Ekibiniz için şu anda daha hafif bir plan veya geçici bir duraklatma daha mı uygun olur?"
+
+#. module: sale_subscription
+#: model:sale.subscription.plan,name:sale_subscription.plan_yearly
+msgid "Yearly"
+msgstr "Yıllık"
+
+#. module: sale_subscription
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_order_template__duration_unit__year
+#: model:ir.model.fields.selection,name:sale_subscription.selection__sale_subscription_plan__billing_period_unit__year
+msgid "Years"
+msgstr "Yıllar"
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.portal_my_subscriptions
+msgid "You do not have any recurring subscriptions yet."
+msgstr "Henüz yinelenen aboneliğiniz yok."
+
+#. module: sale_subscription
+#: model_terms:ir.ui.view,arch_db:sale_subscription.sale_subscription_plan_view_form
+msgid "e.g. Monthly"
+msgstr "ör. Aylık"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "per %s months"
+msgstr "%s ayda bir"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "per %s weeks"
+msgstr "%s haftada bir"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "per %s years"
+msgstr "%s yılda bir"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "per month"
+msgstr "ayda bir"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "per week"
+msgstr "haftada bir"
+
+#. module: sale_subscription
+#. odoo-python
+#: code:addons/sale_subscription/models/sale_subscription_plan.py:0
+msgid "per year"
+msgstr "yılda bir"
+

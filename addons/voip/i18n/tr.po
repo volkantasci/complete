@@ -1,0 +1,1967 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* voip
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "1 hour"
+msgstr "1 saat"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_preferences_voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_voip
+msgid "1234 or +14155550123"
+msgstr "1234 veya +14155550123"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "15 minutes"
+msgstr "15 dakika"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "3 hours"
+msgstr "3 saat"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "8 hours"
+msgstr "8 saat"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_form
+msgid "<i class=\"oi oi-filled text-muted\" data-icon=\"phone\" title=\"Phone\"/>"
+msgstr "<i class=\"oi oi-filled text-muted\" data-icon=\"phone\" title=\"Telefon\"/>"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_kanban
+msgid "<i class=\"oi text-muted\" data-icon=\"person\" title=\"Unknown contact\"/>"
+msgstr "<i class=\"oi text-muted\" data-icon=\"person\" title=\"Bilinmeyen kontak\"/>"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_form
+msgid ""
+"<i class=\"oi\" data-icon=\"warning\" title=\"Warning\"/>\n"
+"                                    <span>Cloud storage is not configured. Production call recording requires cloud storage.</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"warning\" title=\"Uyarı\"/>\n"
+"                                    <span>Bulut depolama yapılandırılmadı. Üretim çağrı kaydı bulut depolama gerektirir.</span>"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__state__aborted
+msgid "Aborted"
+msgstr "İptal Edildi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Accept"
+msgstr "Kabul Et"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Accept call"
+msgstr "Çağrıyı Kabul Et"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+#: model:ir.model,name:voip.model_mail_activity
+msgid "Activity"
+msgstr "Aktivite"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__activity_done_label
+msgid "Activity Done Label"
+msgstr "Aktivite Tamamlandı Etiketi"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__activity_mail_message_id
+msgid "Activity Message"
+msgstr "Aktivite Mesajı"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_mail_activity_schedule__activity_type_id_domain
+msgid "Activity Type Domain"
+msgstr "Aktivite Türü Alanı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Activity details"
+msgstr "Aktivite ayrıntıları"
+
+#. module: voip
+#: model:ir.model,name:voip.model_mail_activity_schedule
+msgid "Activity schedule plan Wizard"
+msgstr "Aktivite zamanlama planı Sihirbazı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Add Call"
+msgstr "Çağrı Ekle"
+
+#. module: voip
+#: model:ir.actions.server,name:voip.action_add_to_activity_queue
+msgid "Add to activity queue"
+msgstr "Aktivite kuyruğuna ekle"
+
+#. module: voip
+#: model:res.groups,name:voip.group_voip_admin
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Allow"
+msgstr "İzin Ver"
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_provider__recording_enabled
+msgid ""
+"Allow audio capture during VoIP calls. Production recording needs cloud "
+"storage."
+msgstr "VoIP çağrıları sırasında ses yakalamaya izin ver. Üretim kaydı bulut depolama gerektirir."
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_res_users_settings__voip_ring_concurrent_calls
+msgid "Allow incoming calls to ring while you are already on an active call."
+msgstr "Zaten etkin bir çağrıdayken gelen çağrıların çalmasına izin ver."
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__voip_provider__recording_policy_option__user
+msgid "Allow users to start and stop recording"
+msgstr "Kullanıcıların kaydı başlatıp durdurmasına izin ver"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__res_users__how_to_call_on_mobile__ask
+#: model:ir.model.fields.selection,name:voip.selection__res_users_settings__how_to_call_on_mobile__ask
+msgid "Always ask before calling"
+msgstr "Aramadan önce her zaman sor"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+msgid "Are you sure you want to cancel this scheduled call activity?"
+msgstr "Bu zamanlanmış çağrı aktivitesini iptal etmek istediğinizden emin misiniz?"
+
+#. module: voip
+#: model:ir.model.constraint,message:voip.constraint_mail_call_artifact_artifact_has_possessor
+msgid "Artifact must be linked to strictly one call source."
+msgstr "Yapıt tam olarak bir çağrı kaynağına bağlanmalıdır."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Ask First"
+msgstr "Önce Sor"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Audio settings"
+msgstr "Ses ayarları"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__avatar_128
+msgid "Avatar 128"
+msgstr "Avatar 128"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Back"
+msgstr "Geri"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Back to Keypad"
+msgstr "Tuş Takımına Dön"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Back to Recent"
+msgstr "Son Çağrılara Dön"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Backspace"
+msgstr "Geri Sil"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Browser calling unavailable"
+msgstr "Tarayıcıdan arama kullanılamıyor"
+
+#. module: voip
+#: model:ir.module.module,summary:base.module_voip
+msgid ""
+"Browser softphone, click-to-call, call queue, recording debrief, and SIP "
+"providers"
+msgstr "Tarayıcı telefonu, tıkla-ara, çağrı kuyruğu, kayıt özeti ve SIP sağlayıcıları"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_preferences_voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_voip
+msgid "CREDENTIALS"
+msgstr "KİMLİK BİLGİLERİ"
+
+#. module: voip
+#. odoo-javascript
+#. odoo-python
+#: code:addons/voip/models/mail_extensions.py:0
+#: code:addons/voip/models/voip_activity_mixin.py:0
+#: code:addons/voip/models/voip_call.py:0
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Call"
+msgstr "Ara"
+
+#. module: voip
+#: model:ir.model,name:voip.model_mail_call_artifact
+msgid "Call Artifact"
+msgstr "Çağrı Yapıtı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Call Details"
+msgstr "Çağrı Ayrıntıları"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/views/voip_fields.js:0
+msgid "Call Duration"
+msgstr "Çağrı Süresi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Call Missed (%s)"
+msgstr "Cevapsız Çağrı (%s)"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__recording_policy
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_form
+msgid "Call Recording"
+msgstr "Çağrı Kaydı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+#: code:addons/voip/static/src/views/voip_fields.xml:0
+msgid "Call Recording Available"
+msgstr "Çağrı Kaydı Mevcut"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/views/voip_fields.js:0
+msgid "Call Recording Indicator"
+msgstr "Çağrı Kaydı Göstergesi"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__artifact_ids
+msgid "Call Recordings"
+msgstr "Çağrı Kayıtları"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/views/voip_fields.js:0
+msgid "Call Status Badge"
+msgstr "Çağrı Durumu Rozeti"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_mail_activity_schedule__is_in_call
+msgid "Call Still Active"
+msgstr "Çağrı Hâlâ Etkin"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Call again"
+msgstr "Tekrar ara"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Call cancelled (%s)"
+msgstr "Çağrı iptal edildi (%s)"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Call contact"
+msgstr "Kontağı ara"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Call declined (%s)"
+msgstr "Çağrı reddedildi (%s)"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Call details"
+msgstr "Çağrı ayrıntıları"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_call.py:0
+msgid "Call done (%(dur)s)"
+msgstr "Çağrı tamamlandı (%(dur)s)"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_call.py:0
+msgid "Call from %(party)s"
+msgstr "%(party)s kişisinden çağrı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+msgid "Call recording is disabled by your provider"
+msgstr "Çağrı kaydı sağlayıcınız tarafından devre dışı bırakıldı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Call speakers"
+msgstr "Çağrı hoparlörleri"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_call.py:0
+msgid "Call to %(party)s"
+msgstr "%(party)s kişisine çağrı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Call transferred (%s)"
+msgstr "Çağrı aktarıldı (%s)"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__should_call_from_another_device
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_preferences_voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_voip
+msgid "Call via desk/mobile"
+msgstr "Masaüstü/mobil üzerinden ara"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/mobile_call_method_dialog.xml:0
+msgid "Call with Device Phone"
+msgstr "Cihaz Telefonuyla Ara"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__res_users__how_to_call_on_mobile__voip
+#: model:ir.model.fields.selection,name:voip.selection__res_users_settings__how_to_call_on_mobile__voip
+msgid "Call with Odoo Phone"
+msgstr "Odoo Telefonuyla Ara"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/mobile_call_method_dialog.xml:0
+msgid "Call with VoIP Softphone"
+msgstr "VoIP Telefonuyla Ara"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__res_users__how_to_call_on_mobile__phone
+#: model:ir.model.fields.selection,name:voip.selection__res_users_settings__how_to_call_on_mobile__phone
+msgid "Call with phone's default app"
+msgstr "Telefonun varsayılan uygulamasıyla ara"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Caller"
+msgstr "Arayan"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/voip_systray_item.js:0
+msgid "Calling…"
+msgstr "Aranıyor…"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_call.py:0
+#: model:ir.actions.act_window,name:voip.voip_call_action
+#: model:ir.model.fields,field_description:voip.field_voip_call__call_count
+#: model:ir.ui.menu,name:voip.voip_menu_calls
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_calendar
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_form
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+msgid "Calls"
+msgstr "Çağrılar"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_graph
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_pivot
+msgid "Calls Analysis"
+msgstr "Çağrı Analizi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Calls with"
+msgstr "Şununla yapılan çağrılar:"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+#: model_terms:ir.ui.view,arch_db:voip.voip_activity_schedule_form_view
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+msgid "Cancel Activity"
+msgstr "Aktiviteyi İptal Et"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_activity_mixin.py:0
+msgid ""
+"Cannot add contacts without a phone number to your call queue: %(contacts)s."
+msgstr "Telefon numarası olmayan kontaklar çağrı kuyruğunuza eklenemez: %(contacts)s."
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_call.py:0
+msgid "Cannot transition %(direction)s call from '%(src)s' to '%(dst)s'."
+msgstr "%(direction)s çağrı '%(src)s' durumundan '%(dst)s' durumuna geçirilemez."
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_form
+msgid ""
+"Capture voice recordings during active calls. A recording dot is displayed "
+"while active."
+msgstr "Etkin çağrılar sırasında ses kayıtlarını yakala. Kayıt etkinken bir kayıt noktası gösterilir."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Change country"
+msgstr "Ülkeyi değiştir"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/mobile_call_method_dialog.xml:0
+msgid "Choose how you want to call"
+msgstr "Nasıl aramak istediğinizi seçin"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Clear"
+msgstr "Temizle"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Clear search"
+msgstr "Aramayı temizle"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__cloud_storage_provider
+msgid "Cloud Storage Provider"
+msgstr "Bulut Depolama Sağlayıcısı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+#: model:ir.model.fields,field_description:voip.field_voip_provider__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__state__terminated
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__state__completed_elsewhere
+msgid "Completed Elsewhere"
+msgstr "Başka Yerde Tamamlandı"
+
+#. module: voip
+#: model:ir.model,name:voip.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: voip
+#: model:ir.ui.menu,name:voip.voip_menu_configuration
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Configuration Required"
+msgstr "Yapılandırma Gerekli"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Configuration warning"
+msgstr "Yapılandırma uyarısı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid ""
+"Configure the provider WebSocket URL and PBX Server IP before placing "
+"production calls."
+msgstr "Üretim çağrılarını başlatmadan önce sağlayıcının WebSocket URL'sini ve PBX Sunucu IP'sini yapılandırın."
+
+#. module: voip
+#. odoo-javascript
+#. odoo-python
+#: code:addons/voip/models/mail_extensions.py:0
+#: code:addons/voip/static/src/core/voip_service.js:0
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+#: model:ir.model,name:voip.model_res_partner
+#: model:ir.model.fields,field_description:voip.field_mail_activity_schedule__contact_id
+#: model:ir.model.fields,field_description:voip.field_voip_call__partner_id
+#: model_terms:ir.ui.view,arch_db:voip.voip_activity_schedule_form_view
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_mail_activity_schedule__contact_id_domain
+msgid "Contact Domain"
+msgstr "Kontak Alanı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Contacts"
+msgstr "Kontaklar"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__control_handle
+msgid "Control Handle"
+msgstr "Kontrol Tutamacı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+#: model:ir.model,name:voip.model_res_country
+#: model:ir.model.fields,field_description:voip.field_voip_call__country_id
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+msgid "Country"
+msgstr "Ülke"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/views/voip_fields.js:0
+#: model:ir.model.fields,field_description:voip.field_voip_call__country_flag_url
+msgid "Country Flag"
+msgstr "Ülke Bayrağı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Create"
+msgstr "Oluştur"
+
+#. module: voip
+#: model:ir.model,website_form_label:voip.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Create a new contact"
+msgstr "Yeni bir kontak oluştur"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__create_uid
+#: model:ir.model.fields,field_description:voip.field_voip_provider__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__create_date
+#: model:ir.model.fields,field_description:voip.field_voip_provider__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Current party"
+msgstr "Geçerli taraf"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__effective_start_date
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_form
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Date"
+msgstr "Tarih"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Default Microphone"
+msgstr "Varsayılan Mikrofon"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Default Speaker"
+msgstr "Varsayılan Hoparlör"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Delete"
+msgstr "Sil"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Delete (hold to clear)"
+msgstr "Sil (temizlemek için basılı tut)"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__voip_provider__mode__demo
+msgid "Demo"
+msgstr "Demo"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+#: code:addons/voip/static/src/softphone/voip_systray_item.js:0
+msgid "Demo call"
+msgstr "Demo çağrısı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/mobile_call_method_dialog.xml:0
+msgid "Device Phone"
+msgstr "Cihaz Telefonu"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__direction
+msgid "Direction"
+msgstr "Yön"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__voip_provider__recording_policy__disabled
+msgid "Disabled"
+msgstr "Devre Dışı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Dismiss"
+msgstr "Yoksay"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_mail_activity__display_name
+#: model:ir.model.fields,field_description:voip.field_mail_activity_schedule__display_name
+#: model:ir.model.fields,field_description:voip.field_mail_call_artifact__display_name
+#: model:ir.model.fields,field_description:voip.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:voip.field_res_country__display_name
+#: model:ir.model.fields,field_description:voip.field_res_partner__display_name
+#: model:ir.model.fields,field_description:voip.field_res_users__display_name
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__display_name
+#: model:ir.model.fields,field_description:voip.field_voip_activity_mixin__display_name
+#: model:ir.model.fields,field_description:voip.field_voip_call__display_name
+#: model:ir.model.fields,field_description:voip.field_voip_phone_country_mixin__display_name
+#: model:ir.model.fields,field_description:voip.field_voip_provider__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Do Not Disturb"
+msgstr "Rahatsız Etmeyin"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users__do_not_disturb_until_dt
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__do_not_disturb_until_dt
+msgid "Do Not Disturb Until"
+msgstr "Rahatsız Etmeyin Bitişi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+msgid "Due:"
+msgstr "Vade:"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+msgid "Due: Today"
+msgstr "Vade: Bugün"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+msgid "Due: Yesterday"
+msgstr "Vade: Dün"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__duration
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_calendar
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+msgid "Duration"
+msgstr "Süre"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__duration_human_readable
+msgid "Duration Label"
+msgstr "Süre Etiketi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Edit Activity"
+msgstr "Aktiviteyi Düzenle"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__recording_enabled
+msgid "Enable Call Recording"
+msgstr "Çağrı Kaydını Etkinleştir"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__end_date
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "End background call"
+msgstr "Arka plan çağrısını bitir"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__state__ended_unexpectedly
+msgid "Ended Unexpectedly"
+msgstr "Beklenmedik Şekilde Sona Erdi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Enter name or number"
+msgstr "Ad veya numara girin"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Enter number…"
+msgstr "Numara girin…"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid ""
+"Enter your Phone Username and Secret in Preferences or ask an administrator."
+msgstr "Telefon Kullanıcı Adınızı ve Gizli Anahtarınızı Tercihler bölümüne girin veya bir yöneticiye sorun."
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "External"
+msgstr "Dış"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users__external_device_number
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__external_device_number
+msgid "External Device Number"
+msgstr "Harici Cihaz Numarası"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/views/voip_fields.js:0
+msgid "Flag & Phone Number"
+msgstr "Bayrak ve Telefon Numarası"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__voip_provider__recording_policy__always
+msgid "Force for all users"
+msgstr "Tüm kullanıcılar için zorunlu kıl"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__phone_number_formatted
+msgid "Formatted Number"
+msgstr "Biçimlendirilmiş Numara"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Go to"
+msgstr "Git"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Go to contact or call"
+msgstr "Kontağa veya çağrıya git"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Handled"
+msgstr "İşlendi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Hang up"
+msgstr "Kapat"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/views/voip_fields.xml:0
+#: model:ir.model.fields,field_description:voip.field_voip_call__has_recording
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_kanban
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Has Recording"
+msgstr "Kaydı Var"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Hide"
+msgstr "Gizle"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Hide softphone"
+msgstr "Telefonu gizle"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "History"
+msgstr "Geçmiş"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Hold"
+msgstr "Beklet"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_mail_activity__id
+#: model:ir.model.fields,field_description:voip.field_mail_activity_schedule__id
+#: model:ir.model.fields,field_description:voip.field_mail_call_artifact__id
+#: model:ir.model.fields,field_description:voip.field_res_config_settings__id
+#: model:ir.model.fields,field_description:voip.field_res_country__id
+#: model:ir.model.fields,field_description:voip.field_res_partner__id
+#: model:ir.model.fields,field_description:voip.field_res_users__id
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__id
+#: model:ir.model.fields,field_description:voip.field_voip_activity_mixin__id
+#: model:ir.model.fields,field_description:voip.field_voip_call__id
+#: model:ir.model.fields,field_description:voip.field_voip_phone_country_mixin__id
+#: model:ir.model.fields,field_description:voip.field_voip_provider__id
+msgid "ID"
+msgstr "ID"
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_call__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_call__message_has_error
+#: model:ir.model.fields,help:voip.field_voip_call__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__image_1920
+msgid "Image"
+msgstr "Görsel"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+#: code:addons/voip/static/src/softphone/voip_systray_item.js:0
+msgid "In call"
+msgstr "Aramada"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__direction__incoming
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Incoming"
+msgstr "Gelen"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+#: code:addons/voip/static/src/softphone/voip_systray_item.js:0
+msgid "Incoming call…"
+msgstr "Gelen çağrı…"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_provider.py:0
+msgid "Install Cloud Storage"
+msgstr "Bulut Depolamayı Kur"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__is_within_same_company
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Internal"
+msgstr "İç"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Keypad"
+msgstr "Tuş Takımı"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Last 7 Days"
+msgstr "Son 7 Gün"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users__last_seen_phone_call
+msgid "Last Seen Call"
+msgstr "Son Görülen Çağrı"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__write_uid
+#: model:ir.model.fields,field_description:voip.field_voip_provider__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__write_date
+#: model:ir.model.fields,field_description:voip.field_voip_provider__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Lasted: %s"
+msgstr "Süre: %s"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__voip_provider__recording_policy__user
+msgid "Let users decide"
+msgstr "Kullanıcılar karar versin"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_activity_schedule_form_view
+msgid "Link to"
+msgstr "Bağlantı hedefi"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__activity_id
+msgid "Linked Activity"
+msgstr "Bağlı Aktivite"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Load more"
+msgstr "Daha fazla yükle"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Log"
+msgstr "Kaydet"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_activity_schedule_form_view
+msgid "Log Activity"
+msgstr "Aktivite Kaydet"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_call.py:0
+#: model_terms:ir.ui.view,arch_db:voip.voip_activity_schedule_form_view
+msgid "Log Activity in Chatter"
+msgstr "Sohbete Aktivite Kaydet"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_form
+msgid "Log Call"
+msgstr "Çağrı Kaydet"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Log activity in Chatter"
+msgstr "Sohbete aktivite kaydet"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Log call"
+msgstr "Çağrıyı kaydet"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__activity_res_model
+msgid "Logged Model"
+msgstr "Kaydedilen Model"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__activity_res_model_id
+msgid "Logged Model Ref"
+msgstr "Kaydedilen Model Referansı"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__activity_res_id
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_form
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+msgid "Logged On"
+msgstr "Kaydedildiği Kayıt"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/views/voip_fields.js:0
+msgid "Logged Record Reference"
+msgstr "Kaydedilen Kayıt Referansı"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__voicemail_code
+msgid "Mailbox Code"
+msgstr "Sesli Posta Kutusu Kodu"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Ana Ek"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.res_config_settings_view_form_voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_preferences_voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_voip
+msgid "Manage Providers"
+msgstr "Sağlayıcıları Yönet"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Matching contacts"
+msgstr "Eşleşen kontaklar"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Microphone permission needed"
+msgstr "Mikrofon izni gerekli"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__state__missed
+msgid "Missed"
+msgstr "Cevapsız"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Missing SIP credentials"
+msgstr "SIP kimlik bilgileri eksik"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Mute"
+msgstr "Sessize Al"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+msgid "My Activities"
+msgstr "Aktivitelerim"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "My Calls"
+msgstr "Çağrılarım"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "New Contact"
+msgstr "Yeni Kontak"
+
+#. module: voip
+#: model:res.groups.privilege,placeholder:voip.res_groups_privilege_voip
+msgid "No"
+msgstr "Hayır"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "No contacts match your search."
+msgstr "Aramanızla eşleşen kontak yok."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "No matching contacts found."
+msgstr "Eşleşen kontak bulunamadı."
+
+#. module: voip
+#: model_terms:ir.actions.act_window,help:voip.voip_call_action
+msgid "No phone calls recorded yet"
+msgstr "Henüz kayıtlı telefon görüşmesi yok"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "No recent calls yet."
+msgstr "Henüz son çağrı yok."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "No scheduled calls due today."
+msgstr "Bugün için vadesi gelen zamanlanmış çağrı yok."
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_call__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_call__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat hatası olan mesaj sayısı"
+
+#. module: voip
+#: model:res.groups,name:voip.group_voip_officer
+msgid "Officer"
+msgstr "Yetkili"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+msgid "Older"
+msgstr "Daha Eski"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users__how_to_call_on_mobile
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__how_to_call_on_mobile
+msgid "On Mobile"
+msgstr "Mobilde"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users__has_active_call
+msgid "On a Call"
+msgstr "Aramada"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+#: code:addons/voip/static/src/softphone/voip_systray_item.js:0
+msgid "On hold"
+msgstr "Beklemede"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__state__ongoing
+msgid "Ongoing"
+msgstr "Devam Ediyor"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/res_users.py:0
+msgid "Only Phone Administrators can select a Demo-mode VoIP provider."
+msgstr "Yalnızca Telefon Yöneticileri Demo modunda bir VoIP sağlayıcısı seçebilir."
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_call.py:0
+msgid "Only the call owner or a Phone Officer can modify this call."
+msgstr "Bu çağrıyı yalnızca çağrı sahibi veya bir Telefon Yetkilisi değiştirebilir."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Open"
+msgstr "Aç"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_provider.py:0
+msgid "Open General Settings"
+msgstr "Genel Ayarları Aç"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Open full history"
+msgstr "Tüm geçmişi aç"
+
+#. module: voip
+#: model_terms:ir.actions.act_window,help:voip.voip_call_action
+msgid ""
+"Open the softphone from the top bar or click any phone number to place your "
+"first call."
+msgstr "İlk çağrınızı yapmak için telefonu üst çubuktan açın veya herhangi bir telefon numarasına tıklayın."
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_res_users_settings__external_device_number
+msgid ""
+"Optional desk phone or mobile number bridged first when placing outgoing "
+"calls."
+msgstr "Giden çağrıları başlatırken ilk olarak köprülenen isteğe bağlı masaüstü veya mobil numara."
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__direction__outgoing
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Outgoing"
+msgstr "Giden"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+msgid "Outgoing call…"
+msgstr "Giden çağrı…"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Owner"
+msgstr "Sahibi"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__pbx_ip
+msgid "PBX Server IP"
+msgstr "PBX Sunucu IP"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_preferences_voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_voip
+msgid "PREFERENCES"
+msgstr "TERCİHLER"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_config_settings__module_voip
+#: model:ir.module.module,shortdesc:base.module_voip
+#: model:ir.ui.menu,name:voip.voip_menu_root
+#: model:res.groups.privilege,name:voip.res_groups_privilege_voip
+#: model_terms:ir.ui.view,arch_db:voip.res_config_settings_view_form_voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_preferences_voip
+#: model_terms:ir.ui.view,arch_db:voip.res_users_view_form_voip
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: voip
+#: model:ir.model,name:voip.model_voip_call
+#: model:ir.model.fields,field_description:voip.field_mail_activity_schedule__call_id
+#: model:ir.model.fields,field_description:voip.field_mail_call_artifact__voip_call_id
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_form
+msgid "Phone Call"
+msgstr "Telefon Görüşmesi"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_mail_activity__call_ids
+msgid "Phone Calls"
+msgstr "Telefon Görüşmeleri"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_fsm_location__phone_country_id
+#: model:ir.model.fields,field_description:voip.field_fsm_person__phone_country_id
+#: model:ir.model.fields,field_description:voip.field_mail_activity__phone_country_id
+#: model:ir.model.fields,field_description:voip.field_res_partner__phone_country_id
+#: model:ir.model.fields,field_description:voip.field_res_users__phone_country_id
+#: model:ir.model.fields,field_description:voip.field_voip_call__phone_country_id
+#: model:ir.model.fields,field_description:voip.field_voip_phone_country_mixin__phone_country_id
+msgid "Phone Country"
+msgstr "Telefon Ülkesi"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__phone_number
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Phone Number"
+msgstr "Telefon Numarası"
+
+#. module: voip
+#: model:ir.model,name:voip.model_voip_phone_country_mixin
+msgid "Phone Number Country Resolution Mixin"
+msgstr "Telefon Numarası Ülke Çözümleme Karışımı"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.res_config_settings_view_form_voip
+msgid "Place and log voice calls directly from your workspace"
+msgstr "Çalışma alanınızdan doğrudan sesli arama yapın ve günlüğe kaydedin"
+
+#. module: voip
+#: model:ir.module.module,description:base.module_voip
+msgid ""
+"Place, receive, hold, mute, record, transfer, and log voice calls directly "
+"inside the web client through a floating bottom-left softphone with Recent "
+"Calls, T9 Keypad dialer, scheduled Call Activities queue, Demo Mode "
+"simulator, SIP/WebSocket providers, Call Debrief recording playback, and "
+"call analytics."
+msgstr "Yüzen sol alt köşedeki telefon, Son Çağrılar, T9 Tuş Takımı arayıcısı, zamanlanmış Çağrı Etkinlikleri kuyruğu, Demo Modu simülatörü, SIP/WebSocket sağlayıcıları, Çağrı Özeti kayıt oynatma ve çağrı analitiği ile web istemcisi içinden doğrudan sesli çağrı başlatın, alın, bekletin, sessize alın, kaydedin, aktarın ve günlüğe kaydedin."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/voip_systray_item.js:0
+msgid "Processing…"
+msgstr "İşleniyor…"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__voip_provider__mode__prod
+msgid "Production"
+msgstr "Üretim"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__is_production
+msgid "Production Call"
+msgstr "Üretim Çağrısı"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Production Calls"
+msgstr "Üretim Çağrıları"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_provider.py:0
+msgid ""
+"Production VoIP providers require both a WebSocket URL and a PBX Server IP."
+msgstr "Üretim VoIP sağlayıcıları hem bir WebSocket URL'si hem de bir PBX Sunucu IP'si gerektirir."
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_provider.py:0
+msgid ""
+"Production call recording requires a configured Cloud Storage provider in "
+"General Settings before recording can be enabled."
+msgstr "Üretim çağrı kaydı, kayıt etkinleştirilmeden önce Genel Ayarlar'da yapılandırılmış bir Bulut Depolama sağlayıcısı gerektirir."
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_provider.py:0
+msgid ""
+"Production call recording requires the Cloud Storage module to be installed "
+"before recording can be enabled."
+msgstr "Üretim çağrı kaydı, kayıt etkinleştirilmeden önce Bulut Depolama modülünün kurulu olmasını gerektirir."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+#: model:ir.model.fields,field_description:voip.field_res_users__voip_provider_id
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__voip_provider_id
+msgid "Provider"
+msgstr "Sağlayıcı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid "Provider server not configured"
+msgstr "Sağlayıcı sunucusu yapılandırılmadı"
+
+#. module: voip
+#: model:ir.ui.menu,name:voip.voip_menu_providers
+msgid "Providers"
+msgstr "Sağlayıcılar"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call___race_end_date
+msgid "Race End Timestamp"
+msgstr "Yarış Bitiş Zaman Damgası"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Recent"
+msgstr "Son"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Record"
+msgstr "Kaydet"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_mail_activity_schedule__res_model_selection
+msgid "Record Type"
+msgstr "Kayıt Türü"
+
+#. module: voip
+#: model:ir.model.fields.selection,name:voip.selection__voip_provider__recording_policy_option__always
+msgid "Record every call automatically (users cannot disable it)"
+msgstr "Her çağrıyı otomatik kaydet (kullanıcılar devre dışı bırakamaz)"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__recording_policy_option
+msgid "Recording Rule"
+msgstr "Kayıt Kuralı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Recording in progress"
+msgstr "Kayıt sürüyor"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+msgid "Recording is managed automatically by your provider"
+msgstr "Kayıt, sağlayıcınız tarafından otomatik olarak yönetiliyor"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Reject"
+msgstr "Reddet"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Reject call"
+msgstr "Çağrıyı Reddet"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__state__rejected
+msgid "Rejected"
+msgstr "Reddedildi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/views/voip_fields.js:0
+msgid "Relative Call Datetime"
+msgstr "Göreli Çağrı Tarih/Saati"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/mobile_call_method_dialog.xml:0
+msgid "Remember my choice"
+msgstr "Seçimimi hatırla"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users__voip_ring_concurrent_calls
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__voip_ring_concurrent_calls
+msgid "Ring Concurrent Calls"
+msgstr "Eşzamanlı Çağrıları Çaldır"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model:ir.model.fields.selection,name:voip.selection__voip_call__state__calling
+msgid "Ringing"
+msgstr "Çalıyor"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Ringtone speakers"
+msgstr "Zil sesi hoparlörleri"
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_provider__mode
+msgid ""
+"Run simulated calls in Demo mode or connect to a SIP/WebRTC server in "
+"Production."
+msgstr "Demo modunda simüle çağrılar çalıştırın veya Üretimde bir SIP/WebRTC sunucusuna bağlanın."
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_provider__pbx_ip
+msgid "SIP domain or hostname used to build caller and callee SIP URIs."
+msgstr "Arayan ve aranan SIP URI'lerini oluşturmak için kullanılan SIP alan adı veya ana makine adı."
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_activity_schedule_form_view
+msgid "Save & Link to Call"
+msgstr "Kaydet ve Çağrıya Bağla"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Search"
+msgstr "Ara"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Search Calls"
+msgstr "Çağrı Ara"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Search contacts…"
+msgstr "Kontak ara…"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Search country…"
+msgstr "Ülke ara…"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Search…"
+msgstr "Ara…"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users__voip_secret
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__voip_secret
+msgid "Secret"
+msgstr "Gizli Anahtar"
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_provider__ws_server
+msgid ""
+"Secure WebSocket signaling URL (for example wss://pbx.example.com:8089/ws)."
+msgstr "Güvenli WebSocket sinyalleşme URL'si (örneğin wss://pbx.example.com:8089/ws)."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "See all other activities"
+msgstr "Diğer tüm aktiviteleri gör"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Select"
+msgstr "Seç"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Select country"
+msgstr "Ülke seç"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Send Email"
+msgstr "E-posta Gönder"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_activity_schedule_form_view
+msgid "Short call summary..."
+msgstr "Kısa çağrı özeti..."
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_provider__voicemail_code
+msgid ""
+"Short code dialed when a user long-presses key 1 on the softphone keypad."
+msgstr "Kullanıcı telefon tuş takımında 1 tuşuna uzun bastığında çevrilen kısa kod."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Softphone status and audio settings"
+msgstr "Telefon durumu ve ses ayarları"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__start_date
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+msgid "Start recording"
+msgstr "Kaydı başlat"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_call__state
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Status menu"
+msgstr "Durum menüsü"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.js:0
+msgid "Stop recording"
+msgstr "Kaydı durdur"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Summary"
+msgstr "Özet"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "System Default"
+msgstr "Sistem Varsayılanı"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_fsm_location__t9_name
+#: model:ir.model.fields,field_description:voip.field_fsm_person__t9_name
+#: model:ir.model.fields,field_description:voip.field_res_partner__t9_name
+#: model:ir.model.fields,field_description:voip.field_res_users__t9_name
+msgid "T9 Encoded Name"
+msgstr "T9 Kodlu Ad"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Target party"
+msgstr "Hedef taraf"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Today"
+msgstr "Bugün"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/voip_systray_item.js:0
+#: code:addons/voip/static/src/softphone/voip_systray_item.xml:0
+msgid "Toggle Softphone"
+msgstr "Telefonu Aç/Kapat"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+msgid "Total Duration"
+msgstr "Toplam Süre"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Transfer"
+msgstr "Aktar"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Transfer Now"
+msgstr "Şimdi Aktar"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Transfer call"
+msgstr "Çağrıyı aktar"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Transfer to"
+msgstr "Şuraya aktar"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Turn off Do Not Disturb"
+msgstr "Rahatsız Etmeyin'i kapat"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_call.py:0
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_form
+msgid "Unknown Contact"
+msgstr "Bilinmeyen Kontak"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Unknown contact"
+msgstr "Bilinmeyen kontak"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_kanban
+msgid "Unknown number"
+msgstr "Bilinmeyen numara"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Until I turn it off"
+msgstr "Kapatana kadar"
+
+#. module: voip
+#: model:ir.model.fields,help:voip.field_voip_call__country_flag_url
+msgid "Url of static flag image"
+msgstr "Statik bayrak görselinin URL'si"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users__should_call_from_another_device
+msgid "Use Another Device"
+msgstr "Başka Bir Cihaz Kullan"
+
+#. module: voip
+#: model:ir.model,name:voip.model_res_users
+#: model:ir.model.fields,field_description:voip.field_voip_call__user_id
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_list
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: voip
+#: model:ir.model,name:voip.model_res_users_settings
+msgid "User Settings"
+msgstr "Kullanıcı ayarları"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_res_users__voip_username
+#: model:ir.model.fields,field_description:voip.field_res_users_settings__voip_username
+msgid "Username"
+msgstr "Kullanıcı Adı"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "View activity details"
+msgstr "Aktivite ayrıntılarını görüntüle"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_form
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_list
+msgid "Visible to all"
+msgstr "Herkese görünür"
+
+#. module: voip
+#: model:ir.model,name:voip.model_voip_activity_mixin
+msgid "VoIP Call Activity Queue Mixin"
+msgstr "VoIP Çağrı Aktivitesi Kuyruğu Karışımı"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__mode
+msgid "VoIP Environment"
+msgstr "VoIP Ortamı"
+
+#. module: voip
+#: model:ir.model,name:voip.model_voip_provider
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_form
+msgid "VoIP Provider"
+msgstr "VoIP Sağlayıcısı"
+
+#. module: voip
+#: model:ir.actions.act_window,name:voip.action_voip_provider_view
+#: model:ir.ui.menu,name:voip.voip_menu_technical_providers
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_list
+msgid "VoIP Providers"
+msgstr "VoIP Sağlayıcıları"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/mobile_call_method_dialog.xml:0
+msgid "VoIP Softphone"
+msgstr "VoIP Telefonu"
+
+#. module: voip
+#: model:ir.actions.server,name:voip.ir_cron_voip_cleanup_stuck_calls_ir_actions_server
+msgid "VoIP: Cleanup stuck calls"
+msgstr "VoIP: Takılı kalan çağrıları temizle"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "Voicemail"
+msgstr "Sesli Posta"
+
+#. module: voip
+#: model:ir.model.fields,field_description:voip.field_voip_provider__ws_server
+msgid "WebSocket"
+msgstr "WebSocket"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_activity_schedule_form_view
+msgid "Write call notes..."
+msgstr "Çağrı notları yaz..."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_utils.js:0
+#: model_terms:ir.ui.view,arch_db:voip.voip_call_view_search
+msgid "Yesterday"
+msgstr "Dün"
+
+#. module: voip
+#. odoo-python
+#: code:addons/voip/models/voip_call.py:0
+msgid "You do not have access to this call record."
+msgstr "Bu çağrı kaydına erişiminiz yok."
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/core/voip_service.js:0
+msgid ""
+"Your browser does not provide WebRTC real-time audio support required for "
+"browser calls."
+msgstr "Tarayıcınız, tarayıcı çağrıları için gereken WebRTC gerçek zamanlı ses desteğini sağlamıyor."
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_form
+msgid "e.g., *98"
+msgstr "ör., *98"
+
+#. module: voip
+#. odoo-javascript
+#: code:addons/voip/static/src/softphone/softphone.xml:0
+msgid "others…"
+msgstr "diğerleri…"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_form
+msgid "pbx.example.com"
+msgstr "pbx.example.com"
+
+#. module: voip
+#: model_terms:ir.ui.view,arch_db:voip.voip_provider_view_form
+msgid "wss://pbx.example.com:8089/ws"
+msgstr "wss://pbx.example.com:8089/ws"
+

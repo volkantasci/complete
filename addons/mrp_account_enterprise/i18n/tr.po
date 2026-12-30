@@ -1,0 +1,233 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_account_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#. module: mrp_account_enterprise
+#: model:ir.module.module,description:base.module_mrp_account_enterprise
+msgid ""
+"# Accounting - MRP (`mrp_account_enterprise`)\n"
+"\n"
+"Clean-room AGPL-3.0-only Manufacturing Cost Analysis & Work Center Analytic Distribution addon for Complete on Odoo 20.0 Community.\n"
+"\n"
+"## Features\n"
+"- Virtual **Production Analysis** (`mrp.report`) SQL reporting across Graph, Pivot, List, and Detail Form views with quantity-weighted unit cost averages, by-product cost share adjustments, and yield percentage.\n"
+"- Operation duration and work-center cost use the work order's stored duration (its expected duration in estimated cost mode when non-zero), not the sum of productivity intervals; the hourly rate prefers the work order's own rate and falls back to the work center rate through the work order's work center.\n"
+"- **Analytic Distribution** on Work Center form and list views.\n"
+"- Clean-room Manufacturing Cost Structure report styles.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Production Analysis Pivot](../../docs/assets/mrp_account_enterprise/production_analysis_pivot.png)\n"
+msgstr ""
+"# Muhasebe - MRP (`mrp_account_enterprise`)\n"
+"\n"
+"Complete için Odoo 20.0 Community üzerinde temiz oda AGPL-3.0-only Üretim Maliyeti Analizi ve İş Merkezi Analitik Dağılım eklentisi.\n"
+"\n"
+"## Özellikler\n"
+"- Grafik, Pivot, Liste ve Detay Form görünümlerinde miktar ağırlıklı birim maliyet ortalamaları, yan ürün maliyet payı düzeltmeleri ve verim yüzdesiyle sanal **Üretim Analizi** (`mrp.report`) SQL raporlaması.\n"
+"- Operasyon süresi ve iş merkezi maliyeti, üretkenlik aralıklarının toplamı yerine iş emrinin kayıtlı süresini kullanır (tahmini maliyet modunda sıfır değilse öngörülen süresini); saatlik ücret, iş emrinin kendi ücretini tercih eder ve iş emrinin iş merkezi üzerinden iş merkezi ücretine geri döner.\n"
+"- İş Merkezi form ve liste görünümlerinde **Analitik Dağılım**.\n"
+"- Temiz oda Üretim Maliyeti Yapısı rapor stilleri.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Üretim Analizi Pivot](../../docs/assets/mrp_account_enterprise/production_analysis_pivot.png)\n"
+
+#. module: mrp_account_enterprise
+#: model:ir.module.module,shortdesc:base.module_mrp_account_enterprise
+msgid "Accounting - MRP Enterprise"
+msgstr "Muhasebe - MRP Kurumsal"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__byproduct_cost
+msgid "By-Products Total Cost"
+msgstr "Yan Ürünler Toplam Maliyeti"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,help:mrp_account_enterprise.field_mrp_report__unit_component_cost
+msgid "Component cost per produced unit."
+msgstr "Üretilen birim başına bileşen maliyeti."
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,help:mrp_account_enterprise.field_mrp_report__workcenter_cost
+msgid "Cost of work center operations."
+msgstr "İş merkezi operasyonlarının maliyeti."
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__currency_id
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__duration
+msgid "Duration"
+msgstr "Süre"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__unit_duration
+msgid "Duration / Unit"
+msgstr "Süre / Birim"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__date_finished
+#: model_terms:ir.ui.view,arch_db:mrp_account_enterprise.mrp_report_search_view
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__expected_component_cost_unit
+msgid "Expected Component Cost / Unit"
+msgstr "Öngörülen Bileşen Maliyeti / Birim"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__expected_employee_cost_unit
+msgid "Expected Employee Cost / Unit"
+msgstr "Öngörülen Çalışan Maliyeti / Birim"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__expected_total_cost_unit
+msgid "Expected Total Cost / Unit"
+msgstr "Öngörülen Toplam Maliyet / Birim"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__expected_workcenter_cost_unit
+msgid "Expected Work Center Cost / Unit"
+msgstr "Öngörülen İş Merkezi Maliyeti / Birim"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__extra_cost
+msgid "Extra Cost"
+msgstr "Ek Maliyet"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,help:mrp_account_enterprise.field_mrp_report__qty_produced
+msgid "Finished units booked as produced on the MO."
+msgstr "Üretim Emrinde üretildi olarak kaydedilen bitmiş birimler."
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__production_id
+msgid "Manufacturing Order"
+msgstr "Üretim Emri"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__product_id
+#: model_terms:ir.ui.view,arch_db:mrp_account_enterprise.mrp_report_search_view
+msgid "Product"
+msgstr "Ürün"
+
+#. module: mrp_account_enterprise
+#: model:ir.actions.act_window,name:mrp_account_enterprise.mrp_report_dashboard_action
+#: model:ir.ui.menu,name:mrp_account_enterprise.mrp_dashboard_menuitem
+#: model_terms:ir.ui.view,arch_db:mrp_account_enterprise.mrp_report_form_view
+#: model_terms:ir.ui.view,arch_db:mrp_account_enterprise.mrp_report_graph_view
+#: model_terms:ir.ui.view,arch_db:mrp_account_enterprise.mrp_report_pivot_view
+#: model_terms:ir.ui.view,arch_db:mrp_account_enterprise.mrp_report_search_view
+#: model_terms:ir.ui.view,arch_db:mrp_account_enterprise.mrp_report_tree_view
+msgid "Production Analysis"
+msgstr "Üretim Analizi"
+
+#. module: mrp_account_enterprise
+#: model:ir.model,name:mrp_account_enterprise.model_mrp_report
+msgid "Production Analysis Report"
+msgstr "Üretim Analizi Raporu"
+
+#. module: mrp_account_enterprise
+#: model:ir.module.module,summary:base.module_mrp_account_enterprise
+msgid "Production Analysis cost reporting for completed manufacturing orders"
+msgstr "Tamamlanan üretim emirleri için Üretim Analizi maliyet raporlaması"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__qty_demanded
+msgid "Quantity Demanded"
+msgstr "Talep Edilen Miktar"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__qty_produced
+msgid "Quantity Produced"
+msgstr "Üretilen Miktar"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,help:mrp_account_enterprise.field_mrp_report__component_cost
+msgid "Raw material cost consumed by the MO."
+msgstr "Üretim Emri tarafından tüketilen hammadde maliyeti."
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__component_cost
+msgid "Total Component Cost"
+msgstr "Toplam Bileşen Maliyeti"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__unit_component_cost
+msgid "Total Component Cost / Unit"
+msgstr "Toplam Bileşen Maliyeti / Birim"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__total_cost
+msgid "Total Cost"
+msgstr "Toplam Maliyet"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__unit_cost
+msgid "Total Cost / Unit"
+msgstr "Toplam Maliyet / Birim"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__workcenter_cost
+msgid "Total Work Center Cost"
+msgstr "Toplam İş Merkezi Maliyeti"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__unit_workcenter_cost
+msgid "Total Work Center Cost / Unit"
+msgstr "Toplam İş Merkezi Maliyeti / Birim"
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,help:mrp_account_enterprise.field_mrp_report__unit_cost
+msgid "Total manufacturing cost per produced unit."
+msgstr "Üretilen birim başına toplam üretim maliyeti."
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,help:mrp_account_enterprise.field_mrp_report__total_cost
+msgid "Whole manufacturing cost of the MO."
+msgstr "Üretim Emrinin tüm üretim maliyeti."
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,help:mrp_account_enterprise.field_mrp_report__unit_workcenter_cost
+msgid "Work center cost per produced unit."
+msgstr "Üretilen birim başına iş merkezi maliyeti."
+
+#. module: mrp_account_enterprise
+#: model:ir.model.fields,field_description:mrp_account_enterprise.field_mrp_report__yield_rate
+msgid "Yield Rate (%)"
+msgstr "Verim Oranı (%)"
+
