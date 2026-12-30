@@ -1,0 +1,2856 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 15:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "(Archived)"
+msgstr "(Arşivlendi)"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "(Draft)"
+msgstr "(Taslak)"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#. odoo-python
+msgid "(Empty message)"
+msgstr "(Boş mesaj)"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "- Relative URL \"%(url)s\" will automatically be prefixed with the base URL."
+msgstr "- Göreli URL \"%(url)s\" otomatik olarak temel URL ile başlatılacak."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "- The phone number set in \"Buttons\" does not look correct."
+msgstr "- \"Butonlar\" bölümünde ayarlanan telefon numarası doğru görünmüyor."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.template_message_preview
+msgid ""
+"<i class=\"oi fs-2 d-block mb-1 text-success\" data-icon=\"location_on\"/>\n"
+"                        Location Pin"
+msgstr ""
+"<i class=\"oi fs-2 d-block mb-1 text-success\" data-icon=\"location_on\"/>\n"
+"                        Konum İğnesi"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.template_message_preview
+msgid ""
+"<i class=\"oi fs-2 d-block mb-1\" data-icon=\"image\"/>\n"
+"                            Image Header"
+msgstr ""
+"<i class=\"oi fs-2 d-block mb-1\" data-icon=\"image\"/>\n"
+"                            Görsel Başlık"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.template_message_preview
+msgid ""
+"<i class=\"oi fs-2 d-block mb-1\" data-icon=\"movie\"/>\n"
+"                        Video Header"
+msgstr ""
+"<i class=\"oi fs-2 d-block mb-1\" data-icon=\"movie\"/>\n"
+"                        Video Başlık"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.template_message_preview
+msgid ""
+"<i class=\"oi\" data-icon=\"format_list_bulleted\"/>\n"
+"                        <span>See all options</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"format_list_bulleted\"/>\n"
+"                        <span>Tüm seçenekleri gör</span>"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.template_message_preview
+msgid "<span class=\"o_whatsapp_time_text flex-shrink-0\">06:00</span>"
+msgstr "<span class=\"o_whatsapp_time_text flex-shrink-0\">06:00</span>"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_composer_form
+msgid ""
+"<strong>Note:</strong> If you leave a free text field blank, the sample value from the template will be used."
+msgstr ""
+"<strong>Not:</strong> Serbest metin alanını boş bırakırsanız şablondaki örnek değer kullanılır."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/mail_extensions.py:0
+#. odoo-python
+msgid "A WhatsApp conversation was opened in Discuss: %(ch)s."
+msgstr "Discuss içinde bir WhatsApp sohbeti açıldı: %(ch)s."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "A WhatsApp template can have at most 1 Call Number button."
+msgstr "Bir WhatsApp şablonu en fazla 1 Arama Numarası butonu içerebilir."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "A WhatsApp template can have at most 10 buttons."
+msgstr "Bir WhatsApp şablonu en fazla 10 buton içerebilir."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "A WhatsApp template can have at most 2 website URL buttons."
+msgstr "Bir WhatsApp şablonu en fazla 2 web sitesi URL butonu içerebilir."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "A list interactive message allows at most 10 sections."
+msgstr "Bir liste etkileşimli mesajı en fazla 10 bölüm içerebilir."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "A list interactive message cannot end with a section."
+msgstr "Bir liste etkileşimli mesajı bir bölümle bitemez."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "A list interactive message requires between 1 and 10 options."
+msgstr "Bir liste etkileşimli mesajı 1 ile 10 arasında seçenek gerektirir."
+
+#. module: whatsapp
+#: model:ir.model.constraint,message:whatsapp.constraint_whatsapp_template_unique_name_lang_account
+msgid ""
+"A template with this name and language already exists for the selected account."
+msgstr "Bu ad ve dile sahip bir şablon seçilen hesap için zaten var."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#. odoo-python
+msgid ""
+"API request logging is active. Automatic media downloads are paused while debug logging is turned on."
+msgstr ""
+"API istek günlüğü etkin. Hata ayıklama günlüğü açıkken otomatik medya indirmeleri duraklatılır."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__token
+msgid "Access Token"
+msgstr "Erişim Anahtarı"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Accessible to all Users"
+msgstr "Tüm Kullanıcılara Erişilebilir"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__wa_account_id
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_blocklist_search
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_discuss_channel_list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "Account"
+msgstr "Hesap"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__failure_type__account
+msgid "Account Error"
+msgstr "Hesap Hatası"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_needaction
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_needaction
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_needaction
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_needaction
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_needaction
+msgid "Action Needed"
+msgstr "Aksiyon Gerekiyor"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__active
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__active
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__active
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__active
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+msgid "Add a section"
+msgstr "Bölüm ekle"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+msgid "Add an option"
+msgstr "Seçenek ekle"
+
+#. module: whatsapp
+#: model:res.groups,name:whatsapp.group_whatsapp_admin
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__af
+msgid "Afrikaans"
+msgstr "Afrikaans"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Allow Multi"
+msgstr "Çoklu Kayda İzin Ver"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__allowed_company_ids
+msgid "Allowed companies"
+msgstr "İzin Verilen Firmalar"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "An interactive template requires at least one button or option."
+msgstr "Etkileşimli bir şablon en az bir buton veya seçenek gerektirir."
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "Answer as %(account)s"
+msgstr "%(account)s olarak yanıtla"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__app_uid
+msgid "App ID"
+msgstr "Uygulama Kimliği"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__app_secret
+msgid "App Secret"
+msgstr "Uygulama Gizli Anahtarı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__model_id
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "Applies to"
+msgstr "Uygulanır"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__approved
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "Approved"
+msgstr "Onaylandı"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__ar
+msgid "Arabic"
+msgstr "Arapça"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_search
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_blocklist_search
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_search
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#. odoo-python
+msgid "At least one default user must be configured to receive inbound chats."
+msgstr ""
+"Gelen sohbetleri almak için en az bir varsayılan kullanıcı yapılandırılmalıdır."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "At most 10 free-text body variables are supported."
+msgstr "En fazla 10 serbest metin gövde değişkeni desteklenir."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__attachment_id
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_attachment_count
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_attachment_count
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_attachment_count
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_attachment_count
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_base_template.py:0
+#. odoo-python
+msgid "Attachment type '%(mime)s' is not supported for header type '%(htype)s'."
+msgstr "'%(htype)s' başlık türü için '%(mime)s' ek türü desteklenmiyor."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__template_type__authentication
+msgid "Authentication"
+msgstr "Kimlik Doğrulama"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_message.py:0
+#. odoo-python
+msgid "Automatic opt-in via WhatsApp reply."
+msgstr "WhatsApp yanıtıyla otomatik katılım."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_message.py:0
+#. odoo-python
+msgid "Automatic opt-out via WhatsApp keyword."
+msgstr "WhatsApp anahtar kelimesiyle otomatik ayrılma."
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_base
+msgid "Base"
+msgstr "Temel"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__failure_type__blacklisted
+msgid "Blacklisted / Blocked"
+msgstr "Kara Listede / Engelli"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_blocklist_form
+msgid "Block Number"
+msgstr "Numarayı Engelle"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__is_number_blocked
+msgid "Blocked Number"
+msgstr "Engellenen Numara"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__blocklist_count
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "Blocked Recipients"
+msgstr "Engellenen Alıcılar"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__blocklisted_phone_number_count
+msgid "Blocklisted Phone Number Count"
+msgstr "Kara Listelenen Telefon Numarası Sayısı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__body
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__line_type__body
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Body"
+msgstr "Gövde"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#. odoo-python
+msgid "Both App Secret and Access Token are required for a WhatsApp Account."
+msgstr ""
+"Bir WhatsApp Hesabı için hem Uygulama Gizli Anahtarı hem de Erişim Anahtarı gereklidir."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__state__bounced
+msgid "Bounced"
+msgstr "İletilmeyen"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__bg
+msgid "Bulgarian"
+msgstr "Bulgarca"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__button_id
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__line_type__button
+msgid "Button"
+msgstr "Buton"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__button_dynamic_url_1_placeholder
+msgid "Button Dynamic Url 1 Placeholder"
+msgstr "Buton Dinamik URL 1 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__button_dynamic_url_2_placeholder
+msgid "Button Dynamic Url 2 Placeholder"
+msgstr "Buton Dinamik URL 2 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__list_button_label
+msgid "Button Label"
+msgstr "Buton Etiketi"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template_button__name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__name
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+msgid "Button Text"
+msgstr "Buton Metni"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__button_dynamic_url_1
+msgid "Button Url 1"
+msgstr "Buton URL 1"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__button_dynamic_url_2
+msgid "Button Url 2"
+msgstr "Buton URL 2"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__variable_ids
+msgid "Button Variables"
+msgstr "Buton Değişkenleri"
+
+#. module: whatsapp
+#: model:ir.model.constraint,message:whatsapp.constraint_whatsapp_template_button_unique_name_per_template
+msgid "Button labels must be unique within a template."
+msgstr "Buton etiketleri bir şablon içinde benzersiz olmalıdır."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__button_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__button_ids
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Buttons"
+msgstr "Butonlar"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "CTA button label cannot exceed 20 characters."
+msgstr "CTA butonu etiketi 20 karakteri aşamaz."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__call_number
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_button__button_type__phone_number
+msgid "Call Number"
+msgstr "Arama Numarası"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive__interactive_type__cta_url
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_search
+msgid "Call-to-action button"
+msgstr "Eyleme çağrı butonu"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Call-to-action templates require exactly 1 Website URL button."
+msgstr "Eyleme çağrı şablonları tam olarak 1 Web Sitesi URL butonu gerektirir."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__callback_url
+msgid "Callback URL"
+msgstr "Geri Çağırma URL'si"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__state__cancel
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid ""
+"Cannot change the target model of template '%(name)s' while it is used by server action '%(action)s'."
+msgstr ""
+"'%(action)s' sunucu eylemi tarafından kullanılırken '%(name)s' şablonunun hedef modeli değiştirilemez."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_message.py:0
+#. odoo-python
+msgid "Cannot resend message because the 24-hour customer window expired."
+msgstr "24 saatlik müşteri penceresi sona erdiği için mesaj yeniden gönderilemez."
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "Cannot send an interactive message to a blocked contact."
+msgstr "Engellenen bir kontağa etkileşimli mesaj gönderilemez."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/mail_extensions.py:0
+#. odoo-python
+msgid ""
+"Cannot send free-form replies because the 24-hour customer care window has expired. Use an approved template to revive the conversation."
+msgstr ""
+"24 saatlik müşteri hizmetleri penceresi sona erdiği için serbest biçimli yanıt gönderilemez. Sohbeti yeniden başlatmak için onaylı bir şablon kullanın."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/mail_extensions.py:0
+#. odoo-python
+msgid "Cannot send messages to a blocked WhatsApp contact."
+msgstr "Engellenen bir WhatsApp kontağına mesaj gönderilemez."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__ca
+msgid "Catalan"
+msgstr "Katalanca"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__template_type
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Category"
+msgstr "Kategori"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_composer__discuss_channel_id
+msgid "Channel"
+msgstr "Kanal"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_discuss_channel_member
+msgid "Channel Member"
+msgstr "Kanal Üyesi"
+
+#. module: whatsapp
+#: model:ir.model.fields,help:whatsapp.field_discuss_channel__channel_type
+msgid ""
+"Chat is private and unique between 2 persons. Group is private among invited persons. Channel can be freely joined (depending on its configuration)."
+msgstr ""
+"Sohbet 2 kişi arasında özel ve benzersizdir. Grup, davet edilen kişiler arasında özeldir. Kanala serbestçe katılım sağlanabilir (yapılandırmasına bağlı olarak)."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__zh_cn
+msgid "Chinese (CHN)"
+msgstr "Çince (CHN)"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__zh_tw
+msgid "Chinese (TAI)"
+msgstr "Çince (TAI)"
+
+#. module: whatsapp
+#: model:ir.module.module,description:base.module_whatsapp
+msgid ""
+"Clean-room WhatsApp Business messaging application supporting direct Meta Cloud API and built-in offline Sandbox mode, dynamic message templates with live previews, interactive messages, batch composer, HMAC webhook processing, blocklists, and Discuss & Chatter integration."
+msgstr ""
+"Doğrudan Meta Cloud API ve yerleşik çevrimdışı Sandbox modunu, canlı önizlemeli dinamik mesaj şablonlarını, etkileşimli mesajları, toplu besteciyi, HMAC webhook işlemesini, kara listeleri ve Discuss & Chatter entegrasyonunu destekleyen temiz oda WhatsApp Business mesajlaşma uygulaması."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_composer_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_composer_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_preview_form
+msgid "Close"
+msgstr "Kapat"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: whatsapp
+#: model:ir.ui.menu,name:whatsapp.whatsapp_menu_configuration
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "Configure Interactive Templates"
+msgstr "Etkileşimli Şablonları Yapılandır"
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "Configure Templates"
+msgstr "Şablonları Yapılandır"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_res_config_settings_whatsapp
+msgid "Configure WhatsApp Business Accounts"
+msgstr "WhatsApp Business Hesaplarını Yapılandır"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_res_config_settings_whatsapp
+msgid ""
+"Connect Meta Cloud API accounts or configure local Sandbox accounts for templates and Discuss chats."
+msgstr ""
+"Şablonlar ve Discuss sohbetleri için Meta Cloud API hesaplarını bağlayın veya yerel Sandbox hesaplarını yapılandırın."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#. odoo-python
+msgid "Connection Successful"
+msgstr "Bağlantı Başarılı"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/mail_extensions.py:0
+#. odoo-python
+msgid "Contact automatically created from inbound WhatsApp chat."
+msgstr "Gelen WhatsApp sohbetinden otomatik oluşturulan kontak."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__wa_action_id
+msgid "Contextual Action"
+msgstr "Bağlamsal Eylem"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_discuss_channel_list
+msgid "Conversation"
+msgstr "Sohbet"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__channel_type
+msgid "Conversation Type"
+msgstr "Sohbet Türü"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "Conversation closed."
+msgstr "Sohbet kapatıldı."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Create Date"
+msgstr "Oluşturma Tarihi"
+
+#. module: whatsapp
+#: model:ir.model,website_form_label:whatsapp.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_composer__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_preview__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__create_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__create_uid
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_list
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_composer__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_preview__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__create_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__create_date
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_list
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#. odoo-python
+msgid "Credentials verified for %(name)s (%(phone)s)."
+msgstr "%(name)s (%(phone)s) için kimlik bilgileri doğrulandı."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__hr
+msgid "Croatian"
+msgstr "Hırvatça"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/mail_extensions.py:0
+#. odoo-python
+msgid "Customer replied to message from %(doc)s."
+msgstr "Müşteri, %(doc)s kaydından gelen mesaja yanıt verdi."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__cs
+msgid "Czech"
+msgstr "Çekçe"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__da
+msgid "Danish"
+msgstr "Danca"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__debug_logging
+msgid "Debug Logging"
+msgstr "Hata Ayıklama Günlüğü"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#. odoo-python
+msgid "Debug Logging Enabled"
+msgstr "Hata Ayıklama Günlüğü Etkin"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "Debug requests"
+msgstr "İsteklerde hata ayıkla"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__use_default_recipient
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Default Recipient"
+msgstr "Varsayılan Alıcı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__notify_user_ids
+msgid "Default Users"
+msgstr "Varsayılan Kullanıcılar"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__deleted
+msgid "Deleted"
+msgstr "Silindi"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__state__delivered
+msgid "Delivered"
+msgstr "Teslim Edilen"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Delivered Messages"
+msgstr "Teslim Edilen Mesajlar"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_message.py:0
+#. odoo-python
+msgid "Delivery failed."
+msgstr "Teslimat başarısız."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__description
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__disabled
+msgid "Disabled"
+msgstr "Devre Dışı"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Disallow Multi"
+msgstr "Çoklu Kayda İzin Verme"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Mesajlaşma Kanalı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel_member__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_ir_actions_server__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_mail_message__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_mail_thread__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_res_partner__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template_button__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_composer__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_preview__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__display_name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_base_template__header_type__document
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive__header_type__document
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__header_type__document
+msgid "Document"
+msgstr "Belge"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__res_ids
+msgid "Document IDs"
+msgstr "Belge Kimlikleri"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__res_model
+msgid "Document Model"
+msgstr "Belge Modeli"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Document headers require either a sample attachment or a PDF Report."
+msgstr "Belge başlıkları bir örnek ek ya da bir PDF Raporu gerektirir."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__draft
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "Duplicate message skipped during batch send."
+msgstr "Toplu gönderim sırasında yinelenen mesaj atlandı."
+
+#. module: whatsapp
+#: model:ir.model.constraint,message:whatsapp.constraint_whatsapp_template_variable_unique_var_per_template
+msgid "Duplicate variable definition on the same template."
+msgstr "Aynı şablonda yinelenen değişken tanımı."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__nl
+msgid "Dutch"
+msgstr "Hollandaca"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_button__url_type__dynamic
+msgid "Dynamic"
+msgstr "Dinamik"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_mail_thread
+msgid "Email Thread"
+msgstr "E-posta Dizisi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/phone_field_patch.js:0
+#. odoo-javascript
+msgid "Enable WhatsApp"
+msgstr "WhatsApp'ı Etkinleştir"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__en
+msgid "English"
+msgstr "İngilizce"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__en_gb
+msgid "English (UK)"
+msgstr "İngilizce (Birleşik Krallık)"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__en_us
+msgid "English (US)"
+msgstr "İngilizce (ABD)"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_composer_form
+msgid "Enter a valid phone number including country code before sending."
+msgstr "Göndermeden önce ülke kodunu içeren geçerli bir telefon numarası girin."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__error_msg
+msgid "Error Message"
+msgstr "Hata Mesajı"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__failure_type__outdated_channel
+msgid "Expired 24h Window"
+msgstr "24 Saatlik Pencere Sona Erdi"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__state__error
+msgid "Failed"
+msgstr "Başarısız"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Failed Messages"
+msgstr "Başarısız Mesajlar"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__failure_reason
+msgid "Failure Reason"
+msgstr "Başarısızlık Nedeni"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__failure_type
+msgid "Failure Type"
+msgstr "Başarısızlık Türü"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__field_name
+msgid "Field"
+msgstr "Alan"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Field '%(field)s' is not in the allowed phone fields for %(model)s."
+msgstr "'%(field)s' alanı %(model)s için izin verilen telefon alanlarında değil."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Field '%(field)s' is not permitted for non-system administrators on %(model)s."
+msgstr ""
+"'%(field)s' alanı %(model)s için sistem yöneticisi olmayanlara izin verilmiyor."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Field '%(part)s' does not exist on model '%(model)s'."
+msgstr "'%(part)s' alanı '%(model)s' modelinde mevcut değil."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__field_type__field
+msgid "Field of Model"
+msgstr "Modelin Alanı"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__fi
+msgid "Finnish"
+msgstr "Fince"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_follower_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_follower_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_follower_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_follower_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_partner_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_partner_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_partner_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_partner_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__footer_text
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__footer_text
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__footer_text
+msgid "Footer Message"
+msgstr "Alt Bilgi Mesajı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__mobile_number_formatted
+msgid "Formatted Phone"
+msgstr "Biçimlendirilmiş Telefon"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__field_type__free_text
+msgid "Free Text"
+msgstr "Serbest Metin"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_1
+msgid "Free Text 1"
+msgstr "Serbest Metin 1"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_1_placeholder
+msgid "Free Text 1 Placeholder"
+msgstr "Serbest Metin 1 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_10
+msgid "Free Text 10"
+msgstr "Serbest Metin 10"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_10_placeholder
+msgid "Free Text 10 Placeholder"
+msgstr "Serbest Metin 10 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_2
+msgid "Free Text 2"
+msgstr "Serbest Metin 2"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_2_placeholder
+msgid "Free Text 2 Placeholder"
+msgstr "Serbest Metin 2 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_3
+msgid "Free Text 3"
+msgstr "Serbest Metin 3"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_3_placeholder
+msgid "Free Text 3 Placeholder"
+msgstr "Serbest Metin 3 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_4
+msgid "Free Text 4"
+msgstr "Serbest Metin 4"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_4_placeholder
+msgid "Free Text 4 Placeholder"
+msgstr "Serbest Metin 4 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_5
+msgid "Free Text 5"
+msgstr "Serbest Metin 5"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_5_placeholder
+msgid "Free Text 5 Placeholder"
+msgstr "Serbest Metin 5 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_6
+msgid "Free Text 6"
+msgstr "Serbest Metin 6"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_6_placeholder
+msgid "Free Text 6 Placeholder"
+msgstr "Serbest Metin 6 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_7
+msgid "Free Text 7"
+msgstr "Serbest Metin 7"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_7_placeholder
+msgid "Free Text 7 Placeholder"
+msgstr "Serbest Metin 7 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_8
+msgid "Free Text 8"
+msgstr "Serbest Metin 8"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_8_placeholder
+msgid "Free Text 8 Placeholder"
+msgstr "Serbest Metin 8 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_9
+msgid "Free Text 9"
+msgstr "Serbest Metin 9"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__free_text_9_placeholder
+msgid "Free Text 9 Placeholder"
+msgstr "Serbest Metin 9 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__free_text_json
+msgid "Free Text Values"
+msgstr "Serbest Metin Değerleri"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__fr
+msgid "French"
+msgstr "Fransızca"
+
+#. module: whatsapp
+#: model:res.groups,comment:whatsapp.group_whatsapp_admin
+msgid ""
+"Full management of WhatsApp Business accounts, templates, messages, and blocklists."
+msgstr ""
+"WhatsApp Business hesaplarının, şablonlarının, mesajlarının ve kara listelerinin tam yönetimi."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__de
+msgid "German"
+msgstr "Almanca"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__el
+msgid "Greek"
+msgstr "Yunanca"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__quality__green
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__quality_score__3
+msgid "Green"
+msgstr "Yeşil"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__has_invalid_number
+msgid "Has Invalid Phone Number"
+msgstr "Geçersiz Telefon Numarası Var"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__has_message
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__has_message
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__has_message
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__has_message
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__has_action
+msgid "Has Multi Action"
+msgstr "Çoklu Eylemi Var"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__line_type__header
+#. odoo-python
+msgid "Header"
+msgstr "Başlık"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__header_attachment_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__header_attachment_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__header_attachment_id
+msgid "Header Attachment"
+msgstr "Başlık Eki"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__header_text_1
+msgid "Header Free Text"
+msgstr "Başlık Serbest Metni"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.template_message_preview
+msgid "Header Image"
+msgstr "Başlık Görseli"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__header_text_1_placeholder
+msgid "Header Text 1 Placeholder"
+msgstr "Başlık Metni 1 Yer Tutucusu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__header_type
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__header_type
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__header_type
+msgid "Header Type"
+msgstr "Başlık Türü"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_base_template.py:0
+#. odoo-python
+msgid "Header text cannot exceed 60 characters."
+msgstr "Başlık metni 60 karakteri aşamaz."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__he
+msgid "Hebrew"
+msgstr "İbranice"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__hi
+msgid "Hindi"
+msgstr "Hintçe"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__hu
+msgid "Hungarian"
+msgstr "Macarca"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__id
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel_member__id
+#: model:ir.model.fields,field_description:whatsapp.field_ir_actions_server__id
+#: model:ir.model.fields,field_description:whatsapp.field_mail_message__id
+#: model:ir.model.fields,field_description:whatsapp.field_mail_thread__id
+#: model:ir.model.fields,field_description:whatsapp.field_res_config_settings__id
+#: model:ir.model.fields,field_description:whatsapp.field_res_partner__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template_button__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_composer__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_preview__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__id
+msgid "ID"
+msgstr "ID"
+
+#. module: whatsapp
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_account__message_needaction
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_base_template__message_needaction
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_blocklist__message_needaction
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_interactive__message_needaction
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_template__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: whatsapp
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_account__message_has_error
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_account__message_has_sms_error
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_base_template__message_has_error
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_base_template__message_has_sms_error
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_blocklist__message_has_error
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_blocklist__message_has_sms_error
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_interactive__message_has_error
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_interactive__message_has_sms_error
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_template__message_has_error
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_template__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_base_template__header_type__image
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive__header_type__image
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__header_type__image
+msgid "Image"
+msgstr "Görsel"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__in_appeal
+msgid "In Appeal"
+msgstr "İtiraz Aşamasında"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__state__outgoing
+msgid "In Queue"
+msgstr "Sırada"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__message_type__inbound
+msgid "Inbound"
+msgstr "Gelen"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "Inbound customer replies and active WhatsApp conversations appear here."
+msgstr "Gelen müşteri yanıtları ve etkin WhatsApp sohbetleri burada görünür."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__id
+msgid "Indonesian"
+msgstr "Endonezce"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__wa_interactive_id
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Interactive"
+msgstr "Etkileşimli"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__interactive_type
+msgid "Interactive Kind"
+msgstr "Etkileşimli Türü"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Interactive Preview"
+msgstr "Etkileşimli Önizleme"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__wa_interactive_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_composer__wa_interactive_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_preview__wa_interactive_id
+msgid "Interactive Template"
+msgstr "Etkileşimli Şablon"
+
+#. module: whatsapp
+#: model:ir.ui.menu,name:whatsapp.whatsapp_menu_interactive_templates
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_search
+msgid "Interactive Templates"
+msgstr "Etkileşimli Şablonlar"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Interactive footer cannot exceed 60 characters."
+msgstr "Etkileşimli alt bilgi 60 karakteri aşamaz."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Interactive header text cannot contain WhatsApp formatting characters."
+msgstr "Etkileşimli başlık metni WhatsApp biçimlendirme karakterleri içeremez."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Interactive message body cannot exceed 4,096 characters."
+msgstr "Etkileşimli mesaj gövdesi 4.096 karakteri aşamaz."
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid ""
+"Interactive messages can only be sent within the 24-hour customer service window."
+msgstr ""
+"Etkileşimli mesajlar yalnızca 24 saatlik müşteri hizmetleri penceresi içinde gönderilebilir."
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "Interactive templates can only be sent in WhatsApp channels."
+msgstr "Etkileşimli şablonlar yalnızca WhatsApp kanallarında gönderilebilir."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Interactive templates of type '%(itype)s' only allow None or Text headers."
+msgstr ""
+"'%(itype)s' türündeki etkileşimli şablonlar yalnızca Hiçbiri veya Metin başlıklarına izin verir."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__failure_type__phone_invalid
+msgid "Invalid Phone Number"
+msgstr "Geçersiz Telefon Numarası"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__invalid_phone_number_count
+msgid "Invalid Phone Number Count"
+msgstr "Geçersiz Telefon Numarası Sayısı"
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "Invalid or missing recipient phone number."
+msgstr "Alıcı telefon numarası geçersiz veya eksik."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_message.py:0
+#. odoo-python
+msgid "Invalid recipient phone number."
+msgstr "Alıcı telefon numarası geçersiz."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__batch_mode
+msgid "Is Batch Mode"
+msgstr "Toplu Mod"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__is_button_dynamic
+msgid "Is Button Dynamic"
+msgstr "Buton Dinamik Mi"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_is_follower
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_is_follower
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_is_follower
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_is_follower
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__is_header_free_text
+msgid "Is Header Free Text"
+msgstr "Başlık Serbest Metin Mi"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__it
+msgid "Italian"
+msgstr "İtalyanca"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__ja
+msgid "Japanese"
+msgstr "Japonca"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__ko
+msgid "Korean"
+msgstr "Korece"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__lang_code
+msgid "Language"
+msgstr "Dil"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__last_wa_mail_message_id
+msgid "Last Inbound WhatsApp Message"
+msgstr "Son Gelen WhatsApp Mesajı"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Last Month"
+msgstr "Geçen Ay"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_composer__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_preview__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__write_uid
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_composer__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_preview__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__write_date
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Last Week"
+msgstr "Geçen Hafta"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Last Year"
+msgstr "Geçen Yıl"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Latitude must be a decimal number between -90 and 90."
+msgstr "Enlem, -90 ile 90 arasında bir ondalık sayı olmalıdır."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__limit_exceeded
+msgid "Limit Exceeded"
+msgstr "Sınır Aşıldı"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "List Button Label cannot exceed 20 characters."
+msgstr "Liste Butonu Etiketi 20 karakteri aşamaz."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive__interactive_type__list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_search
+msgid "List of detailed options"
+msgstr "Ayrıntılı seçenekler listesi"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive__interactive_type__button
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_search
+msgid "List of replies"
+msgstr "Yanıtlar listesi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "List of replies supports at most 3 quick-reply buttons."
+msgstr "Yanıtlar listesi en fazla 3 hızlı yanıt butonu destekler."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "List option description cannot exceed 72 characters."
+msgstr "Liste seçeneği açıklaması 72 karakteri aşamaz."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "List option or section title cannot exceed 24 characters."
+msgstr "Liste seçeneği veya bölüm başlığı 24 karakteri aşamaz."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__line_type
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__header_type__location
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__line_type__location
+#. odoo-python
+msgid "Location"
+msgstr "Konum"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Longitude must be a decimal number between -180 and 180."
+msgstr "Boylam, -180 ile 180 arasında bir ondalık sayı olmalıdır."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__template_type__marketing
+msgid "Marketing"
+msgstr "Pazarlama"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_mail_message
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Message Body"
+msgstr "Mesaj Gövdesi"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_form
+msgid "Message Content"
+msgstr "Mesaj İçeriği"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_has_error
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_has_error
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_has_error
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_has_error
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim hatası"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__preview_whatsapp
+msgid "Message Preview"
+msgstr "Mesaj Önizlemesi"
+
+#. module: whatsapp
+#: model:ir.ui.menu,name:whatsapp.whatsapp_menu_message_templates
+msgid "Message Templates"
+msgstr "Mesaj Şablonları"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__message_type
+msgid "Message Type"
+msgstr "Mesaj Türü"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_ids
+#: model:ir.ui.menu,name:whatsapp.whatsapp_menu_messages
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "Model"
+msgstr "Model"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_search
+msgid "My Interactive Templates"
+msgstr "Etkileşimli Şablonlarım"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "My Templates"
+msgstr "Şablonlarım"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__name
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__display_label
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__variable_type__named
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Name"
+msgstr "Adı"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid ""
+"Named placeholder '{{%(tok)s}}' must use lowercase letters, digits, and underscores only."
+msgstr ""
+"Adlandırılmış yer tutucu '{{%(tok)s}}' yalnızca küçük harf, rakam ve alt çizgi kullanmalıdır."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__failure_type__network
+msgid "Network Error"
+msgstr "Ağ Hatası"
+
+#. module: whatsapp
+#: model:res.groups.privilege,placeholder:whatsapp.res_groups_privilege_whatsapp
+msgid "No"
+msgstr "Hayır"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_message.py:0
+#. odoo-python
+msgid "No WhatsApp Business Account configured."
+msgstr "Yapılandırılmış WhatsApp Business Hesabı yok."
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "No WhatsApp Conversations"
+msgstr "WhatsApp Sohbeti Yok"
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "No WhatsApp Interactive Templates are available."
+msgstr "Kullanılabilir WhatsApp Etkileşimli Şablonu yok."
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "No WhatsApp Interactive Templates are configured yet."
+msgstr "Henüz yapılandırılmış WhatsApp Etkileşimli Şablonu yok."
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid ""
+"No approved WhatsApp Template exists for this model yet. Create and approve a template first."
+msgstr ""
+"Bu model için henüz onaylı bir WhatsApp Şablonu yok. Önce bir şablon oluşturup onaylayın."
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "No approved WhatsApp Template is available for this model."
+msgstr "Bu model için kullanılabilir onaylı WhatsApp Şablonu yok."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "No debug"
+msgstr "Hata ayıklama yok"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_base_template__header_type__none
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive__header_type__none
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__header_type__none
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__quality__none
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__quality_score__0
+msgid "None"
+msgstr "Hiçbiri"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__nb
+msgid "Norwegian"
+msgstr "Norveççe"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__variable_type__positional
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_blocklist_search
+msgid "Number"
+msgstr "Numara"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__number_of_free_text
+msgid "Number Of Free Text"
+msgstr "Serbest Metin Sayısı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__number_of_free_text_button
+msgid "Number Of Free Text Button"
+msgstr "Serbest Metin Butonu Sayısı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_needaction_counter
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_needaction_counter
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_needaction_counter
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_needaction_counter
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Aksiyon Sayısı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_has_error_counter
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_has_error_counter
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_has_error_counter
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_has_error_counter
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: whatsapp
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_account__message_needaction_counter
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_base_template__message_needaction_counter
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_blocklist__message_needaction_counter
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_interactive__message_needaction_counter
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_template__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Aksiyon gerektiren mesaj sayısı"
+
+#. module: whatsapp
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_account__message_has_error_counter
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_base_template__message_has_error_counter
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_blocklist__message_has_error_counter
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_interactive__message_has_error_counter
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_template__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Only approved templates can enable Multi-record sending."
+msgstr "Çoklu kayıt gönderimini yalnızca onaylı şablonlar etkinleştirebilir."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive_button__button_type__question
+msgid "Option"
+msgstr "Seçenek"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__message_type__outbound
+msgid "Outbound"
+msgstr "Giden"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__parent_id
+msgid "Parent Message"
+msgstr "Üst Mesaj"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__paused
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__pending
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "Pending"
+msgstr "Beklemede"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__pending_deletion
+msgid "Pending Deletion"
+msgstr "Silinme Bekliyor"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__fa
+msgid "Persian"
+msgstr "Farsça"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__phone
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__phone_field
+msgid "Phone Field"
+msgstr "Telefon Alanı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__whatsapp_number
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__phone_number
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_discuss_channel_list
+msgid "Phone Number"
+msgstr "Telefon Numarası"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__phone_uid
+msgid "Phone Number ID"
+msgstr "Telefon Numarası Kimliği"
+
+#. module: whatsapp
+#: model:ir.model.constraint,message:whatsapp.constraint_whatsapp_account_phone_uid_unique
+msgid "Phone Number ID must be unique across accounts."
+msgstr "Telefon Numarası Kimliği hesaplar arasında benzersiz olmalıdır."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__name
+msgid "Placeholder"
+msgstr "Yer Tutucu"
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "Please choose a WhatsApp template."
+msgstr "Lütfen bir WhatsApp şablonu seçin."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__pl
+msgid "Polish"
+msgstr "Lehçe"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__field_type__portal_url
+msgid "Portal Link"
+msgstr "Portal Bağlantısı"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__pt_br
+msgid "Portuguese (BR)"
+msgstr "Portekizce (BR)"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__pt_pt
+msgid "Portuguese (POR)"
+msgstr "Portekizce (POR)"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid ""
+"Positional placeholders must start at {{1}} and increase sequentially without gaps."
+msgstr ""
+"Konumsal yer tutucular {{1}} ile başlamalı ve boşluk olmadan sırayla artmalıdır."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Positional templates only allow numeric placeholders like {{1}}."
+msgstr "Konumsal şablonlar yalnızca {{1}} gibi sayısal yer tutuculara izin verir."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Positional text headers may contain at most one placeholder: {{1}}."
+msgstr "Konumsal metin başlıkları en fazla bir yer tutucu içerebilir: {{1}}."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_composer__preview_whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_preview__preview_whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Preview"
+msgstr "Önizleme"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__quality
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Quality"
+msgstr "Kalite"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__quality_score
+msgid "Quality Stars"
+msgstr "Kalite Yıldızları"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_base_template_button__button_type__quick_reply
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive_button__button_type__quick_reply
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_button__button_type__quick_reply
+msgid "Quick Reply"
+msgstr "Hızlı Yanıt"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Quick reply button label cannot exceed 20 characters."
+msgstr "Hızlı yanıt butonu etiketi 20 karakteri aşamaz."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Quick reply button labels must be unique."
+msgstr "Hızlı yanıt butonu etiketleri benzersiz olmalıdır."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__rating_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__rating_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__rating_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__rating_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__rating_ids
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__state__read
+msgid "Read"
+msgstr "Oku"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Read Messages"
+msgstr "Okunan Mesajlar"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__state__received
+msgid "Received"
+msgstr "Alınan"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "Receiving Messages"
+msgstr "Mesaj Alma"
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "Recipient number is blacklisted or blocked."
+msgstr "Alıcı numarası kara listede veya engelli."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_message.py:0
+#. odoo-python
+msgid "Recipient phone number is blacklisted or blocked."
+msgstr "Alıcı telefon numarası kara listede veya engelli."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__failure_type__whatsapp_recoverable
+msgid "Recoverable API Error"
+msgstr "Kurtarılabilir API Hatası"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__quality__red
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__quality_score__1
+msgid "Red"
+msgstr "Kırmızı"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__rejected
+msgid "Rejected"
+msgstr "Reddedildi"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__model
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__model
+msgid "Related Document Model"
+msgstr "İlgili Belge Modeli"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__mail_message_id
+msgid "Related Mail Message"
+msgstr "İlgili Posta Mesajı"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Remove the contextual multi-send action for this template?"
+msgstr "Bu şablon için bağlamsal çoklu gönderim eylemi kaldırılsın mı?"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__state__replied
+msgid "Replied"
+msgstr "Yanıtlandı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__report_id
+msgid "Report"
+msgstr "Rapor"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Reset to draft"
+msgstr "Taslağa döndür"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_list
+msgid "Retry"
+msgstr "Yeniden Dene"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "Revive WhatsApp Conversation"
+msgstr "WhatsApp Sohbetini Canlandır"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__ro
+msgid "Romanian"
+msgstr "Romence"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__ru
+msgid "Russian"
+msgstr "Rusça"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__message_has_sms_error
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__message_has_sms_error
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__message_has_sms_error
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__message_has_sms_error
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim hatası"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__demo_value
+msgid "Sample Value"
+msgstr "Örnek Değer"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__is_sandbox
+msgid "Sandbox Mode"
+msgstr "Sandbox Modu"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive_button__button_type__section
+msgid "Section"
+msgstr "Bölüm"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Select a WhatsApp Business Account before submitting."
+msgstr "Göndermeden önce bir WhatsApp Business Hesabı seçin."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_composer_form
+msgid "Send Interactive"
+msgstr "Etkileşimli Gönder"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_composer_form
+#. odoo-javascript
+msgid "Send Interactive Message"
+msgstr "Etkileşimli Mesaj Gönder"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_whatsapp_interactive_composer
+msgid "Send Interactive WhatsApp Message"
+msgstr "Etkileşimli WhatsApp Mesajı Gönder"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_composer_form
+msgid "Send Message"
+msgstr "Mesaj Gönder"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__ir_actions_server__state__whatsapp
+msgid "Send WhatsApp"
+msgstr "WhatsApp Gönder"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/chatter_whatsapp_patch.js:0
+#: code:addons/whatsapp/static/src/js/phone_field_patch.js:0
+#: model:ir.model,name:whatsapp.model_whatsapp_composer
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_composer_form
+#. odoo-javascript
+msgid "Send WhatsApp Message"
+msgstr "WhatsApp Mesajı Gönder"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "Sending Messages"
+msgstr "Mesaj Gönderme"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__state__sent
+msgid "Sent"
+msgstr "Gönderildi"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Sent Messages"
+msgstr "Gönderilen Mesajlar"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Sent To"
+msgstr "Alıcı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__mobile_number
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_list
+msgid "Sent to"
+msgstr "Alıcı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template_button__sequence
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__sequence
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__sequence
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__sequence
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_ir_actions_server
+msgid "Server Action"
+msgstr "Sunucu Eylemi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Show options"
+msgstr "Seçenekleri göster"
+
+#. module: whatsapp
+#: model:ir.model.fields,help:whatsapp.field_whatsapp_account__is_sandbox
+msgid "Simulate credential checks, template approval, and outbound delivery locally."
+msgstr ""
+"Kimlik bilgisi kontrollerini, şablon onayını ve giden teslimatı yerel olarak simüle edin."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__sk
+msgid "Slovak"
+msgstr "Slovakça"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__es
+msgid "Spanish"
+msgstr "İspanyolca"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__es_mx
+msgid "Spanish (MEX)"
+msgstr "İspanyolca (MEX)"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__es_es
+msgid "Spanish (SPA)"
+msgstr "İspanyolca (SPA)"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Specify a model field when Type is 'Field of Model'."
+msgstr "Tür 'Modelin Alanı' olduğunda bir model alanı belirtin."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__state
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "State"
+msgstr "Durum"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_button__url_type__static
+msgid "Static"
+msgstr "Statik"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__status
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Submit for Approval"
+msgstr "Onaya Gönder"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__sv
+msgid "Swedish"
+msgstr "İsveççe"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Sync Template"
+msgstr "Şablonu Eşitle"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "Synchronize Templates"
+msgstr "Şablonları Eşitle"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__wa_template_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__wa_template_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_preview__wa_template_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__wa_template_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__wa_template_id
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "Template"
+msgstr "Şablon"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__body
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__body
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__body
+msgid "Template Body"
+msgstr "Şablon Gövdesi"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__failure_type__template
+msgid "Template Error"
+msgstr "Şablon Hatası"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__header_text
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__header_text
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__header_text
+msgid "Template Header Text"
+msgstr "Şablon Başlık Metni"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__template_name
+msgid "Template Name"
+msgstr "Şablon Adı"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_preview_form
+#. odoo-python
+msgid "Template Preview"
+msgstr "Şablon Önizlemesi"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__variable_ids
+msgid "Template Variables"
+msgstr "Şablon Değişkenleri"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_message.py:0
+#. odoo-python
+msgid "Template is not approved for sending."
+msgstr "Şablon gönderim için onaylı değil."
+
+#. module: whatsapp
+#: code:addons/whatsapp/controllers/webhook.py:0
+#. odoo-python
+msgid "Template rejected by WhatsApp: %(reason)s"
+msgstr "Şablon WhatsApp tarafından reddedildi: %(reason)s"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__templates_count
+#: model:ir.ui.menu,name:whatsapp.whatsapp_menu_templates
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_list
+msgid "Templates"
+msgstr "Şablonlar"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#. odoo-python
+msgid "Templates Synchronized"
+msgstr "Şablonlar Eşitlendi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_account.py:0
+#. odoo-python
+msgid "Templates for %(name)s are up to date."
+msgstr "%(name)s için şablonlar güncel."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Templates support at most 10 body variables."
+msgstr "Şablonlar en fazla 10 gövde değişkeni destekler."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "Test Credentials"
+msgstr "Kimlik Bilgilerini Test Et"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_base_template__header_type__text
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive__header_type__text
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__header_type__text
+msgid "Text"
+msgstr "Metin"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Text headers may contain at most one valid named placeholder."
+msgstr "Metin başlıkları en fazla bir geçerli adlandırılmış yer tutucu içerebilir."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__th
+msgid "Thai"
+msgstr "Tayca"
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "The selected template is not linked to a WhatsApp Business Account."
+msgstr "Seçilen şablon bir WhatsApp Business Hesabına bağlı değil."
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.xml:0
+#. odoo-javascript
+msgid ""
+"This contact is blocked on WhatsApp. Unblock the number before sending new messages."
+msgstr ""
+"Bu kontak WhatsApp'ta engellenmiş. Yeni mesaj göndermeden önce numaranın engelini kaldırın."
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.xml:0
+#. odoo-javascript
+msgid ""
+"This conversation has been closed as more than 24 hours have passed since the last message received."
+msgstr "Alınan son mesajdan bu yana 24 saatten fazla geçtiği için bu sohbet kapatıldı."
+
+#. module: whatsapp
+#: model:ir.model.constraint,message:whatsapp.constraint_whatsapp_blocklist_unique_number_account
+msgid "This phone number is already in the blocklist for this WhatsApp Account."
+msgstr "Bu telefon numarası zaten bu WhatsApp Hesabının kara listesinde."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_composer_form
+msgid ""
+"This phone number is blacklisted or blocked and cannot receive WhatsApp messages."
+msgstr "Bu telefon numarası kara listede veya engelli ve WhatsApp mesajı alamaz."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "This template has not been submitted to a WhatsApp Account yet."
+msgstr "Bu şablon henüz bir WhatsApp Hesabına gönderilmedi."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__tr
+msgid "Turkish"
+msgstr "Türkçe"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Two sections cannot appear consecutively without options."
+msgstr "İki bölüm seçenek olmadan art arda gelemez."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_ir_actions_server__state
+#: model:ir.model.fields,field_description:whatsapp.field_ir_cron__state
+#: model:ir.model.fields,field_description:whatsapp.field_mail_mail__message_type
+#: model:ir.model.fields,field_description:whatsapp.field_mail_message__message_type
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template_button__button_type
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__interactive_type
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__button_type
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__button_type
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__field_type
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_search
+msgid "Type"
+msgstr "Tür"
+
+#. module: whatsapp
+#: model:ir.model.fields,help:whatsapp.field_ir_actions_server__state
+#: model:ir.model.fields,help:whatsapp.field_ir_cron__state
+msgid ""
+"Type of server action. The following values are available:\n"
+"- 'Update a Record': update the values of a record\n"
+"- 'Create Activity': create an activity (Discuss)\n"
+"- 'Send Email': post a message, a note or send an email (Discuss)\n"
+"- 'Send SMS': send SMS, log them on documents (SMS)- 'Add/Remove Followers': add or remove followers to a record (Discuss)\n"
+"- 'Create Record': create a new record with new values\n"
+"- 'Execute Code': a block of Python code that will be executed\n"
+"- 'Send Webhook Notification': send a POST request to an external system, also known as a Webhook\n"
+"- 'Multi Actions': define an action that triggers several other server actions\n"
+msgstr ""
+"Sunucu eyleminin türü. Aşağıdaki değerler kullanılabilir:\n"
+"- 'Kaydı Güncelle': bir kaydın değerlerini güncelleyin\n"
+"- 'Etkinlik Oluştur': bir etkinlik oluşturun (Discuss)\n"
+"- 'E-posta Gönder': bir mesaj veya not gönderin ya da e-posta gönderin (Discuss)\n"
+"- 'SMS Gönder': SMS gönderin, belgelere kaydedin (SMS)- 'Takipçi Ekle/Kaldır': bir kayda takipçi ekleyin veya kaldırın (Discuss)\n"
+"- 'Kayıt Oluştur': yeni değerlerle yeni bir kayıt oluşturun\n"
+"- 'Kodu Çalıştır': yürütülecek bir Python kodu bloğu\n"
+"- 'Webhook Bildirimi Gönder': Webhook olarak da bilinen harici bir sisteme POST isteği gönderin\n"
+"- 'Çoklu Eylemler': diğer birkaç sunucu eylemini tetikleyen bir eylem tanımlayın\n"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__url_type
+msgid "URL Type"
+msgstr "URL Türü"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__uk
+msgid "Ukrainian"
+msgstr "Ukraynaca"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_blocklist_form
+msgid "Unblock Number"
+msgstr "Numaranın Engelini Kaldır"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_blocklist_form
+msgid "Unblocked"
+msgstr "Engel Kaldırıldı"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__failure_type__unknown
+msgid "Unknown Error"
+msgstr "Bilinmeyen Hata"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Unnamed (copy)"
+msgstr "Adsız (kopya)"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "Unread"
+msgstr "Okunmamış"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_message__failure_type__whatsapp_unrecoverable
+msgid "Unrecoverable API Error"
+msgstr "Kurtarılamaz API Hatası"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__ur
+msgid "Urdu"
+msgstr "Urduca"
+
+#. module: whatsapp
+#: model:ir.model.fields,help:whatsapp.field_mail_mail__message_type
+#: model:ir.model.fields,help:whatsapp.field_mail_message__message_type
+msgid ""
+"Used to categorize message generator\n"
+"'email': generated by an incoming email e.g. mailgateway\n"
+"'comment': generated by user input e.g. through discuss or composer\n"
+"'email_outgoing': generated by a mailing\n"
+"'notification': generated by system e.g. tracking messages\n"
+"'auto_comment': generated by automated notification mechanism e.g. acknowledgment\n"
+"'user_notification': generated for a specific recipient"
+msgstr ""
+"Mesaj üreticisini sınıflandırmak için kullanılır\n"
+"'email': gelen bir e-posta tarafından üretilir, örn. posta geçidi\n"
+"'comment': kullanıcı girişiyle üretilir, örn. discuss veya besteci üzerinden\n"
+"'email_outgoing': bir toplu e-posta tarafından üretilir\n"
+"'notification': sistem tarafından üretilir, örn. izleme mesajları\n"
+"'auto_comment': otomatik bildirim mekanizması tarafından üretilir, örn. onaylama\n"
+"'user_notification': belirli bir alıcı için üretilir"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__field_type__user_name
+msgid "User Name"
+msgstr "Kullanıcı Adı"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__field_type__user_phone
+msgid "User Phone"
+msgstr "Kullanıcı Telefonu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template__allowed_user_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive__allowed_user_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__allowed_user_ids
+msgid "Users"
+msgstr "Kullanıcılar"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__template_type__utility
+msgid "Utility"
+msgstr "Yardımcı"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_discuss_channel_list
+msgid "Valid Until"
+msgstr "Geçerlilik Bitişi"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__variable_type
+msgid "Variable Type"
+msgstr "Değişken Türü"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "Variables"
+msgstr "Değişkenler"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_base_template__header_type__video
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive__header_type__video
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__header_type__video
+msgid "Video"
+msgstr "Video"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__lang_code__vi
+msgid "Vietnamese"
+msgstr "Vietnamca"
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_base_template_button__button_type__url
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_interactive_button__button_type__url
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_button__button_type__url
+msgid "Visit Website"
+msgstr "Web Sitesini Ziyaret Et"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__warning_message
+msgid "Warning Message"
+msgstr "Uyarı Mesajı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__webhook_verify_token
+msgid "Webhook Verify Token"
+msgstr "Webhook Doğrulama Anahtarı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_base_template_button__website_url
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_interactive_button__website_url
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__website_url
+msgid "Website URL"
+msgstr "Web Sitesi URL'si"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "Website URL cannot exceed 2,000 characters."
+msgstr "Web Sitesi URL'si 2.000 karakteri aşamaz."
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/chatter_whatsapp_patch.xml:0
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.xml:0
+#: code:addons/whatsapp/static/src/js/phone_field_patch.js:0
+#: model:ir.model.fields,field_description:whatsapp.field_fsm_location__wa_channel_count
+#: model:ir.model.fields,field_description:whatsapp.field_fsm_person__wa_channel_count
+#: model:ir.model.fields,field_description:whatsapp.field_res_partner__wa_channel_count
+#: model:ir.model.fields,field_description:whatsapp.field_res_users__wa_channel_count
+#: model:ir.model.fields.selection,name:whatsapp.selection__discuss_channel__channel_type__whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__mail_message__message_type__whatsapp_message
+#: model:ir.module.module,shortdesc:base.module_whatsapp
+#: model:ir.ui.menu,name:whatsapp.whatsapp_menu_root
+#: model:res.groups.privilege,name:whatsapp.res_groups_privilege_whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_res_config_settings_whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_res_partner_form_whatsapp
+#. odoo-javascript
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: whatsapp
+#: code:addons/whatsapp/tools/whatsapp_api.py:0
+#. odoo-python
+msgid "WhatsApp API request failed."
+msgstr "WhatsApp API isteği başarısız."
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__wa_account_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__wa_account_id
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__wa_account_id
+msgid "WhatsApp Account"
+msgstr "WhatsApp Hesabı"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_whatsapp_base_template
+msgid "WhatsApp Base Template"
+msgstr "WhatsApp Temel Şablonu"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_whatsapp_base_template_button
+msgid "WhatsApp Base Template Button"
+msgstr "WhatsApp Temel Şablonu Butonu"
+
+#. module: whatsapp
+#: model:ir.actions.act_window,name:whatsapp.action_whatsapp_blocklist
+#: model:ir.model,name:whatsapp.model_whatsapp_blocklist
+#: model:ir.ui.menu,name:whatsapp.whatsapp_menu_blocklist
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_blocklist_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_blocklist_list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_blocklist_search
+msgid "WhatsApp Blocklist"
+msgstr "WhatsApp Kara Listesi"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_res_config_settings_whatsapp
+msgid "WhatsApp Business"
+msgstr "WhatsApp Business"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_whatsapp_account
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "WhatsApp Business Account"
+msgstr "WhatsApp Business Hesabı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__account_uid
+msgid "WhatsApp Business Account ID"
+msgstr "WhatsApp Business Hesabı Kimliği"
+
+#. module: whatsapp
+#: model:ir.actions.act_window,name:whatsapp.action_whatsapp_account
+#: model:ir.ui.menu,name:whatsapp.whatsapp_menu_accounts
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_search
+msgid "WhatsApp Business Accounts"
+msgstr "WhatsApp Business Hesapları"
+
+#. module: whatsapp
+#: model:ir.module.module,summary:base.module_whatsapp
+msgid ""
+"WhatsApp Business templates, interactive chats, composer, and Discuss integration"
+msgstr ""
+"WhatsApp Business şablonları, etkileşimli sohbetler, besteci ve Discuss entegrasyonu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__whatsapp_channel_active
+msgid "WhatsApp Channel Active"
+msgstr "WhatsApp Kanalı Etkin"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__whatsapp_channel_blocked
+msgid "WhatsApp Channel Blocked"
+msgstr "WhatsApp Kanalı Engelendi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/mail_extensions.py:0
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_discuss_channel_list
+#. odoo-python
+msgid "WhatsApp Chats"
+msgstr "WhatsApp Sohbetleri"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__whatsapp_partner_id
+msgid "WhatsApp Contact"
+msgstr "WhatsApp Kontağı"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_whatsapp_interactive_button
+msgid "WhatsApp Interactive Button"
+msgstr "WhatsApp Etkileşimli Butonu"
+
+#. module: whatsapp
+#: model:ir.actions.act_window,name:whatsapp.action_whatsapp_interactive
+#: model:ir.model,name:whatsapp.model_whatsapp_interactive
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_list
+msgid "WhatsApp Interactive Template"
+msgstr "WhatsApp Etkileşimli Şablonu"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#: model:ir.model,name:whatsapp.model_whatsapp_message
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_form
+#. odoo-javascript
+#. odoo-python
+msgid "WhatsApp Message"
+msgstr "WhatsApp Mesajı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__msg_uid
+msgid "WhatsApp Message ID"
+msgstr "WhatsApp Mesajı Kimliği"
+
+#. module: whatsapp
+#: model:ir.actions.act_window,name:whatsapp.action_whatsapp_message
+#: model:ir.model.fields,field_description:whatsapp.field_mail_mail__wa_message_ids
+#: model:ir.model.fields,field_description:whatsapp.field_mail_message__wa_message_ids
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__messages_count
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_graph
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_list
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_message_search
+msgid "WhatsApp Messages"
+msgstr "WhatsApp Mesajları"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_blocklist__number
+msgid "WhatsApp Number"
+msgstr "WhatsApp Numarası"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_whatsapp_preview
+msgid "WhatsApp Preview"
+msgstr "WhatsApp Önizlemesi"
+
+#. module: whatsapp
+#: model:ir.actions.act_window,name:whatsapp.action_whatsapp_template
+#: model:ir.model,name:whatsapp.model_whatsapp_template
+#: model:ir.model.fields,field_description:whatsapp.field_ir_actions_server__wa_template_id
+#: model:ir.model.fields,field_description:whatsapp.field_ir_cron__wa_template_id
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_list
+msgid "WhatsApp Template"
+msgstr "WhatsApp Şablonu"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_whatsapp_template_button
+msgid "WhatsApp Template Button"
+msgstr "WhatsApp Şablonu Butonu"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__wa_template_uid
+msgid "WhatsApp Template UID"
+msgstr "WhatsApp Şablonu UID'si"
+
+#. module: whatsapp
+#: model:ir.model,name:whatsapp.model_whatsapp_template_variable
+msgid "WhatsApp Template Variable"
+msgstr "WhatsApp Şablonu Değişkeni"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_search
+msgid "WhatsApp Templates"
+msgstr "WhatsApp Şablonları"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp User"
+msgstr "WhatsApp Kullanıcısı"
+
+#. module: whatsapp
+#: model:ir.model.fields,field_description:whatsapp.field_discuss_channel__whatsapp_channel_valid_until
+msgid "WhatsApp Valid Until"
+msgstr "WhatsApp Geçerlilik Bitişi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/mail_extensions.py:0
+#. odoo-python
+msgid "WhatsApp channels require a recipient phone number."
+msgstr "WhatsApp kanalları bir alıcı telefon numarası gerektirir."
+
+#. module: whatsapp
+#: model:ir.model.constraint,message:whatsapp.constraint_whatsapp_message_unique_msg_uid
+msgid "WhatsApp message UID must be unique."
+msgstr "WhatsApp mesaj UID'si benzersiz olmalıdır."
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp: Bounced"
+msgstr "WhatsApp: İletilmeyen"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp: Cancelled"
+msgstr "WhatsApp: İptal Edildi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp: Delivered"
+msgstr "WhatsApp: Teslim Edilen"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp: Failed"
+msgstr "WhatsApp: Başarısız"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp: In Queue"
+msgstr "WhatsApp: Sırada"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp: Read"
+msgstr "WhatsApp: Oku"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp: Received"
+msgstr "WhatsApp: Alınan"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp: Replied"
+msgstr "WhatsApp: Yanıtlandı"
+
+#. module: whatsapp
+#: model:ir.actions.server,name:whatsapp.ir_cron_send_whatsapp_queue_ir_actions_server
+msgid "WhatsApp: Scheduled Outbound Queue Dispatch"
+msgstr "WhatsApp: Zamanlanmış Giden Kuyruk Gönderimi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/static/src/js/discuss_whatsapp_patch.js:0
+#. odoo-javascript
+msgid "WhatsApp: Sent"
+msgstr "WhatsApp: Gönderildi"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_interactive.py:0
+#. odoo-python
+msgid "When sections are used, the first row must be a section."
+msgstr "Bölümler kullanıldığında ilk satır bir bölüm olmalıdır."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_discuss_channel_list
+msgid "Window Open"
+msgstr "Pencere Açık"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+msgid "Write the interactive prompt message..."
+msgstr "Etkileşimli istem mesajını yazın..."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid ""
+"Write your message using {{1}}, {{2}} or {{name}} placeholders and *bold*, _italic_, ~strike~ formatting..."
+msgstr ""
+"Mesajınızı {{1}}, {{2}} veya {{name}} yer tutucuları ve *kalın*, _italik_, ~üstü çizili~ biçimlendirmesiyle yazın..."
+
+#. module: whatsapp
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__quality__yellow
+#: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__quality_score__2
+msgid "Yellow"
+msgstr "Sarı"
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/mail_extensions.py:0
+#. odoo-python
+msgid ""
+"You are the last internal member of this WhatsApp conversation. Add another teammate or delete the channel instead of leaving."
+msgstr ""
+"Bu WhatsApp sohbetinin son dahili üyesisiniz. Ayrılmak yerine başka bir ekip arkadaşı ekleyin veya kanalı silin."
+
+#. module: whatsapp
+#: code:addons/whatsapp/models/whatsapp_template.py:0
+#. odoo-python
+msgid "Your user profile does not have a phone number configured for this template."
+msgstr ""
+"Kullanıcı profilinizde bu şablon için yapılandırılmış bir telefon numarası yok."
+
+#. module: whatsapp
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+#. odoo-python
+msgid "Your user profile requires a phone number to send this template."
+msgstr ""
+"Bu şablonu göndermek için kullanıcı profilinizde bir telefon numarası gereklidir."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_composer_form
+msgid "blocked recipient(s) will be skipped."
+msgstr "engellenen alıcı(lar) atlanacak."
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_template_form
+msgid "e.g. Order Delivery Update"
+msgstr "örn. Sipariş Teslimat Güncellemesi"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_account_form
+msgid "e.g. Studio Business WhatsApp"
+msgstr "örn. Stüdyo Kurumsal WhatsApp"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_interactive_form
+msgid "e.g. Support Menu Options"
+msgstr "örn. Destek Menüsü Seçenekleri"
+
+#. module: whatsapp
+#: model_terms:ir.ui.view,arch_db:whatsapp.complete_whatsapp_composer_form
+msgid "invalid phone number(s) will be skipped."
+msgstr "geçersiz telefon numarası/numaraları atlanacak."
+
