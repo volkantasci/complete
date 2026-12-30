@@ -1,0 +1,164 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* databases_auth
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: databases_auth
+#: model:ir.module.module,description:base.module_databases_auth
+msgid ""
+"# Databases SaaS Autoconnect\n"
+"\n"
+"Optional OAuth2 single sign-on support for the Databases application.\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Stores each local user's remote SSO identifier.\n"
+"- Exposes `/databases/auth` with fragment-to-query handling, signed state,\n"
+"  per-user token validation, configured provider tokeninfo verification,\n"
+"  database UUID audience check and email verification.\n"
+"- Propagates the local SSO identifier to remote database users through the\n"
+"  Databases API client.\n"
+"- Reads an optional administrator-configured provider URL from\n"
+"  `databases_auth.oauth_provider_url`; when unset Connect falls back to the\n"
+"  direct database URL.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Databases User Tab](../../docs/assets/databases/databases_user_tab.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Spec package: 038-wave-d10-compliance-imports-saas. The provenance record is\n"
+"maintained by the slice orchestrator at `provenance/databases_auth.yaml`.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=databases_auth\n"
+"```\n"
+msgstr ""
+"# Databases SaaS Otomatik Bağlantı\n"
+"\n"
+"Databases uygulaması için isteğe bağlı OAuth2 tek oturum açma desteği.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Her yerel kullanıcının uzak SSO tanımlayıcısını saklar.\n"
+"- Parça-dize dönüşümü, imzalı durum, kullanıcı başına token doğrulaması,\n"
+"  yapılandırılmış sağlayıcı tokeninfo doğrulaması, veritabanı UUID kitle\n"
+"  denetimi ve e-posta doğrulaması ile `/databases/auth` yolunu sunar.\n"
+"- Yerel SSO tanımlayıcısını Databases API istemcisi üzerinden uzak veritabanı\n"
+"  kullanıcılarına yayar.\n"
+"- Yönetici tarafından yapılandırılan isteğe bağlı sağlayıcı URL'sini\n"
+"  `databases_auth.oauth_provider_url` üzerinden okur; ayarlanmamışsa Connect\n"
+"  doğrudan veritabanı URL'sine geri döner.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Databases Kullanıcı Sekmesi](../../docs/assets/databases/databases_user_tab.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"Spec paketi: 038-wave-d10-compliance-imports-saas. Köken kaydı dilim\n"
+"orkestratörü tarafından `provenance/databases_auth.yaml` konumunda tutulur.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=databases_auth\n"
+"```\n"
+
+#. module: databases_auth
+#: model_terms:ir.ui.view,arch_db:databases_auth.res_config_settings_view_form
+msgid "Client ID (defaults to the database UUID)"
+msgstr "İstemci Kimliği (varsayılan olarak veritabanı UUID'si)"
+
+#. module: databases_auth
+#: model:ir.model,name:databases_auth.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: databases_auth
+#: model:ir.module.module,summary:base.module_databases_auth
+msgid ""
+"Configurable OAuth2 single sign-on callback and remote OAuth user "
+"propagation for the Databases application"
+msgstr ""
+"Databases uygulaması için yapılandırılabilir OAuth2 tek oturum açma geri çağrısı ve uzak OAuth kullanıcı yayılımı"
+
+#. module: databases_auth
+#: model:ir.model.fields,field_description:databases_auth.field_res_users__databases_sso_uid
+msgid "Databases SSO User ID"
+msgstr "Databases SSO Kullanıcı Kimliği"
+
+#. module: databases_auth
+#: model:ir.module.module,shortdesc:base.module_databases_auth
+msgid "Databases SaaS Autoconnect"
+msgstr "Databases SaaS Otomatik Bağlantı"
+
+#. module: databases_auth
+#: model:ir.model.fields,field_description:databases_auth.field_databases_manage_users_wizard__display_name
+#: model:ir.model.fields,field_description:databases_auth.field_project_project__display_name
+#: model:ir.model.fields,field_description:databases_auth.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:databases_auth.field_res_users__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: databases_auth
+#: model:ir.model.fields,field_description:databases_auth.field_databases_manage_users_wizard__id
+#: model:ir.model.fields,field_description:databases_auth.field_project_project__id
+#: model:ir.model.fields,field_description:databases_auth.field_res_config_settings__id
+#: model:ir.model.fields,field_description:databases_auth.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: databases_auth
+#: model:ir.model,name:databases_auth.model_databases_manage_users_wizard
+msgid "Manage Users on Client Databases"
+msgstr "İstemci Veritabanlarındaki Kullanıcıları Yönet"
+
+#. module: databases_auth
+#: model:ir.model.fields,field_description:databases_auth.field_res_config_settings__databases_auth_oauth_client_id
+msgid "OAuth2 Client ID"
+msgstr "OAuth2 İstemci Kimliği"
+
+#. module: databases_auth
+#: model:ir.model.fields,field_description:databases_auth.field_res_config_settings__databases_auth_oauth_provider_url
+msgid "OAuth2 Provider URL"
+msgstr "OAuth2 Sağlayıcı URL'si"
+
+#. module: databases_auth
+#: model_terms:ir.ui.view,arch_db:databases_auth.res_config_settings_view_form
+msgid ""
+"OAuth2 identity provider used for hosted SaaS auto-login. Leave empty to "
+"connect directly to the database URL."
+msgstr ""
+"Barındırılan SaaS otomatik oturum açma için kullanılan OAuth2 kimlik sağlayıcısı. Doğrudan veritabanı URL'sine bağlanmak için boş bırakın."
+
+#. module: databases_auth
+#: model:ir.model,name:databases_auth.model_project_project
+msgid "Project"
+msgstr "Proje"
+
+#. module: databases_auth
+#: model:ir.model,name:databases_auth.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: databases_auth
+#: model_terms:ir.ui.view,arch_db:databases_auth.res_config_settings_view_form
+msgid "https://idp.example.com"
+msgstr "https://idp.example.com"

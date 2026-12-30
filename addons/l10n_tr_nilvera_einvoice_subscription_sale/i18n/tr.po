@@ -1,0 +1,122 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_tr_nilvera_einvoice_subscription_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:54+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.module.module,description:base.module_l10n_tr_nilvera_einvoice_subscription_sale
+msgid ""
+"# Türkiye - Nilvera E-Invoice Subscriptions (`l10n_tr_nilvera_einvoice_subscription_sale`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 auto-install bridge connecting `sale_subscription` with `l10n_tr_nilvera_einvoice`.\n"
+"\n"
+"## Features\n"
+"\n"
+"- Adds indexed `deferred_start_date` and `deferred_end_date` fields to `account.move.line` and populates them from subscription billing cycles in `sale.order.line._prepare_invoice_line()`.\n"
+"- Exports `cac:InvoicePeriod` (`cbc:StartDate` / `cbc:EndDate`) inside UBL-TR 1.2 invoice headers from the lowest-sequence recurring product line having both dates populated.\n"
+"- Surfaces a danger-level `tr_invalid_subscription_dates` alert with a **View Invoice(s)** action in the Send & Print dialog whenever dated product lines on a Turkish invoice disagree on start or end date.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Send & Print subscription date mismatch alert](../../docs/assets/l10n_tr_nilvera_einvoice_subscription_sale/06-send-print-subscription-date-alert.png)\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Türkiye - Nilvera E-Fatura Abonelikleri (`l10n_tr_nilvera_einvoice_subscription_sale`)\n"
+"\n"
+"`sale_subscription` ile `l10n_tr_nilvera_einvoice` modüllerini birbirine bağlayan temiz oda Odoo 20.0 AGPL-3 otomatik kurulum köprüsü.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- `account.move.line` modeline dizinli `deferred_start_date` ve `deferred_end_date` alanlarını ekler ve bunları `sale.order.line._prepare_invoice_line()` içinde abonelik faturalama döngülerinden doldurur.\n"
+"- Her iki tarihi de dolu olan en düşük sıralı yinelenen ürün satırından UBL-TR 1.2 fatura başlıkları içinde `cac:InvoicePeriod` (`cbc:StartDate` / `cbc:EndDate`) öğesini dışa aktarır.\n"
+"- Bir Türk faturasındaki tarihli ürün satırları başlangıç veya bitiş tarihinde uyuşmadığında Gönder ve Yazdır iletişim kutusunda **Fatura(lar)ı Görüntüle** eylemiyle birlikte tehlike düzeyinde bir `tr_invalid_subscription_dates` uyarısı gösterir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Gönder ve Yazdır abonelik tarihi uyuşmazlığı uyarısı](../../docs/assets/l10n_tr_nilvera_einvoice_subscription_sale/06-send-print-subscription-date-alert.png)\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_edi_xml_ubl_tr__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_move_send__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_move_line__deferred_end_date
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_edi_xml_ubl_tr__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_move_send__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.module.module,summary:base.module_l10n_tr_nilvera_einvoice_subscription_sale
+msgid ""
+"Include subscription billing periods in UBL-TR invoices and guard date "
+"consistency"
+msgstr ""
+"UBL-TR faturalarına abonelik faturalama dönemlerini dahil edin ve tarih tutarlılığını koruyun"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.model,name:l10n_tr_nilvera_einvoice_subscription_sale.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.model,name:l10n_tr_nilvera_einvoice_subscription_sale.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.model,name:l10n_tr_nilvera_einvoice_subscription_sale.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Satış Siparişi Satırı"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.model,name:l10n_tr_nilvera_einvoice_subscription_sale.model_account_move_send
+msgid "Shared Send Invoice Wizard Functions"
+msgstr "Paylaşılan Fatura Gönderme Sihirbazı İşlevleri"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_einvoice_subscription_sale.field_account_move_line__deferred_start_date
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.module.module,shortdesc:base.module_l10n_tr_nilvera_einvoice_subscription_sale
+msgid "Türkiye - Nilvera E-Invoice Subscriptions"
+msgstr "Türkiye - Nilvera E-Fatura Abonelikleri"
+
+#. module: l10n_tr_nilvera_einvoice_subscription_sale
+#: model:ir.model,name:l10n_tr_nilvera_einvoice_subscription_sale.model_account_edi_xml_ubl_tr
+msgid "UBL-TR 1.2"
+msgstr "UBL-TR 1.2"
