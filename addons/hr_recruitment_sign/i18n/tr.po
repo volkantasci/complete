@@ -1,0 +1,329 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_recruitment_sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:54+0000\n"
+"PO-Revision-Date: 2026-12-30 17:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hr_recruitment_sign
+#: model:ir.module.module,description:base.module_hr_recruitment_sign
+msgid ""
+"# Recruitment - Signature (`hr_recruitment_sign`)\n"
+"\n"
+"Auto-installed bridge (`auto_install: True`) linking **Recruitment** "
+"(`hr_recruitment`) with **Contract - Signature** (`hr_sign`).\n"
+"\n"
+"- **Dependencies:** `hr_recruitment`, `hr_sign`\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- Implies `sign.group_sign_user` for recruitment users, displays the "
+"**Signature Requests** smart button on applicant forms, and posts "
+"structured signatory summary notes in the applicant chatter.\n"
+"- Adds the **Signature Request** contextual list action and wizard "
+"(`hr.recruitment.sign.document.wizard`) supporting single- and two-role "
+"templates and automatic applicant partner contact resolution.\n"
+"- Pre-fills the applicant contact inside the generic **Send Signature "
+"Request** wizard via `_get_default_signer()` and transfers applicant "
+"signature requests onto the newly created Employee upon hiring.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Applicant form with Signature Requests smart "
+"button](../../docs/assets/hr_recruitment_sign/08-hr-recruitment-sign-appl"
+"icant.png)\n"
+"\n"
+"![Recruitment Signature Request modal opened from the Applicants "
+"list](../../docs/assets/hr_recruitment_sign/09-hr-recruitment-sign-wizard"
+".png)\n"
+"\n"
+"- The applicant **Signature Requests** smart button requires Sign User "
+"**or** Recruitment User rights (comma-separated view groups), keeps its "
+"count field and hides itself when the count is zero.\n"
+msgstr ""
+"# İşe Alım - İmza (`hr_recruitment_sign`)\n"
+"\n"
+"**İşe Alım** (`hr_recruitment`) ile **Sözleşme - İmza** (`hr_sign`) "
+"modüllerini birbirine bağlayan otomatik kurulan köprü (`auto_install: "
+"True`).\n"
+"\n"
+"- **Bağımlılıklar:** `hr_recruitment`, `hr_sign`\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- İşe alım kullanıcıları için `sign.group_sign_user` iznini örtük olarak "
+"verir, aday formlarında **İmza Talepleri** akıllı düğmesini gösterir ve "
+"aday sohbetine yapılandırılmış imzalayan özet notları gönderir.\n"
+"- Tek ve iki rollü şablonları ve otomatik aday iş ortağı kontak "
+"çözümlemesini destekleyen **İmza Talebi** bağlamsal liste eylemini ve "
+"sihirbazını (`hr.recruitment.sign.document.wizard`) ekler.\n"
+"- Genel **İmza Talebi Gönder** sihirbazında `_get_default_signer()` "
+"aracılığıyla aday kontağını önceden doldurur ve işe alım sırasında "
+"adayın imza taleplerini yeni oluşturulan Çalışana aktarır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![İmza Talepleri akıllı düğmeli aday "
+"formu](../../docs/assets/hr_recruitment_sign/08-hr-recruitment-sign-appli"
+"cant.png)\n"
+"\n"
+"![Adaylar listesinden açılan İşe Alım İmza Talebi "
+"penceresi](../../docs/assets/hr_recruitment_sign/09-hr-recruitment-sign-w"
+"izard.png)\n"
+"\n"
+"- Adayın **İmza Talepleri** akıllı düğmesi İmza Kullanıcısı **veya** İşe "
+"Alım Kullanıcısı haklarını gerektirir (virgülle ayrılmış görünüm "
+"grupları), sayım alanını korur ve sayım sıfır olduğunda kendini gizler.\n"
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_recruitment_sign_view
+msgid "Add contacts to copy..."
+msgstr "Kopyalanacak kişileri ekleyin..."
+
+#. module: hr_recruitment_sign
+#: model:ir.model,name:hr_recruitment_sign.model_hr_applicant
+msgid "Applicant"
+msgstr "Aday"
+
+#. module: hr_recruitment_sign
+#. odoo-python
+#: code:addons/hr_recruitment_sign/wizard/applicant_sign_wizard.py:0
+msgid ""
+"Applicant '%s' needs both a name and email address to create a contact "
+"for signature."
+msgstr ""
+"'%s' adayının imza için bir kontak oluşturulabilmesi hem ada hem de "
+"e-posta adresine ihtiyacı vardır."
+
+#. module: hr_recruitment_sign
+#. odoo-python
+#: code:addons/hr_recruitment_sign/wizard/applicant_sign_wizard.py:0
+msgid "Applicant '%s' requires an email address before signing."
+msgstr "'%s' adayı imzalamadan önce bir e-posta adresi gerektirir."
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__applicant_role_id
+msgid "Applicant Role"
+msgstr "Aday Rolü"
+
+#. module: hr_recruitment_sign
+#: model:ir.model,name:hr_recruitment_sign.model_hr_recruitment_sign_document_wizard
+msgid "Applicant Signature Request Wizard"
+msgstr "Aday İmza Talebi Sihirbazı"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__applicant_ids
+msgid "Applicants"
+msgstr "Adaylar"
+
+#. module: hr_recruitment_sign
+#: model:ir.model,website_form_label:hr_recruitment_sign.model_hr_applicant
+msgid "Apply for a Job"
+msgstr "İş Başvurusu Yap"
+
+#. module: hr_recruitment_sign
+#. odoo-python
+#: code:addons/hr_recruitment_sign/wizard/applicant_sign_wizard.py:0
+msgid "Assign a Responsible co-signer before sending a two-role template."
+msgstr "İki rollü bir şablon göndermeden önce bir Sorumlu ortak imzalayan atayın."
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__attachment_ids
+msgid "Attachment"
+msgstr "Ek"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__cc_partner_ids
+msgid "Copy to"
+msgstr "Kopya"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_recruitment_sign_view
+msgid "Discard"
+msgstr "Sil"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_applicant__display_name
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__display_name
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_sign_send_request__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__sign_template_ids
+msgid "Documents to sign"
+msgstr "İmzalanacak belgeler"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__possible_template_ids
+msgid "Eligible Templates"
+msgstr "Uygun Şablonlar"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__has_both_template
+msgid "Has Two-Role Template"
+msgstr "İki Rollü Şablon Var"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_applicant__id
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__id
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_sign_send_request__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_recruitment_sign_view
+msgid "Mail Options"
+msgstr "Posta Seçenekleri"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__message
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: hr_recruitment_sign
+#. odoo-python
+#: code:addons/hr_recruitment_sign/wizard/applicant_sign_wizard.py:0
+msgid "No active signature templates with one or two signer roles are available."
+msgstr "Bir veya iki imzalayan rollü etkin imza şablonu mevcut değil."
+
+#. module: hr_recruitment_sign
+#: model:ir.module.module,shortdesc:base.module_hr_recruitment_sign
+msgid "Recruitment - Signature"
+msgstr "İşe Alım - İmza"
+
+#. module: hr_recruitment_sign
+#: model:ir.module.module,summary:base.module_hr_recruitment_sign
+msgid "Request applicant signatures and carry history onto hired employees"
+msgstr "Aday imzalarını talep edin ve geçmişi işe alınan çalışanlara taşıyın"
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.message_signature_request
+msgid "Requested signature by"
+msgstr "İmza talep eden"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__responsible_id
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: hr_recruitment_sign
+#. odoo-python
+#: code:addons/hr_recruitment_sign/wizard/applicant_sign_wizard.py:0
+msgid "Select at least one signature template first."
+msgstr "Önce en az bir imza şablonu seçin."
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_recruitment_sign_view
+msgid "Select templates..."
+msgstr "Şablonlar seçin..."
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_recruitment_sign_view
+msgid "Send"
+msgstr "Gönder"
+
+#. module: hr_recruitment_sign
+#: model:ir.model,name:hr_recruitment_sign.model_sign_send_request
+msgid "Send Signature Request Wizard"
+msgstr "İmza Talebi Gönderme Sihirbazı"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__sign_template_responsible_ids
+msgid "Shared Roles"
+msgstr "Paylaşılan Roller"
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_recruitment_sign_view
+msgid "Sign Request Options"
+msgstr "İmza Talebi Seçenekleri"
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.message_signature_request
+msgid "Signatories:"
+msgstr "İmzalayanlar:"
+
+#. module: hr_recruitment_sign
+#. odoo-python
+#: code:addons/hr_recruitment_sign/wizard/applicant_sign_wizard.py:0
+#: model:ir.actions.act_window,name:hr_recruitment_sign.sign_recruitment_wizard_action
+#: model:ir.actions.server,name:hr_recruitment_sign.action_signature_request_multi
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_recruitment_sign_view
+msgid "Signature Request"
+msgstr "İmza Talebi"
+
+#. module: hr_recruitment_sign
+#. odoo-python
+#: code:addons/hr_recruitment_sign/wizard/applicant_sign_wizard.py:0
+msgid "Signature Request - %s"
+msgstr "İmza Talebi - %s"
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_recruitment_sign_view
+msgid "Signature Request subject..."
+msgstr "İmza Talebi konusu..."
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_applicant__sign_request_count
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_applicant_sign_view_form
+msgid "Signature Requests"
+msgstr "İmza Talepleri"
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__subject
+msgid "Subject"
+msgstr "Konu"
+
+#. module: hr_recruitment_sign
+#. odoo-python
+#: code:addons/hr_recruitment_sign/wizard/applicant_sign_wizard.py:0
+msgid "Template '%s' must define either one or two signer roles."
+msgstr "'%s' şablonu bir veya iki imzalayan rolü tanımlamalıdır."
+
+#. module: hr_recruitment_sign
+#: model:ir.model.fields,field_description:hr_recruitment_sign.field_hr_recruitment_sign_document_wizard__template_warning
+msgid "Template Alert"
+msgstr "Şablon Uyarısı"
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.hr_recruitment_sign_view
+msgid "Write an optional note for the applicant..."
+msgstr "Aday için isteğe bağlı bir not yazın..."
+
+#. module: hr_recruitment_sign
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_sign.message_signature_request
+msgid "for the following document(s):"
+msgstr "aşağıdaki belge(ler) için:"
