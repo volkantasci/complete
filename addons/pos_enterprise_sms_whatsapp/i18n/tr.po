@@ -1,0 +1,213 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_enterprise_sms_whatsapp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:54+0000\n"
+"PO-Revision-Date: 2026-12-30 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.module.module,description:base.module_pos_enterprise_sms_whatsapp
+msgid ""
+"# POS Enterprise SMS Whatsapp\n"
+"\n"
+"Order-received and order-ready customer notifications over SMS and WhatsApp from the Preparation Display.\n"
+"\n"
+"- **Dependencies:** `pos_restaurant`, `pos_self_order`, `pos_sms`, `whatsapp`, `pos_enterprise`\n"
+"- **Auto-Install:** Yes\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Adds a **Communication** notebook tab on the Preparation Display form with **SMS Enabled** and **WhatsApp Enabled** toggles and **Order received** / **Order is ready** template selectors.\n"
+"- Ships original clean-room default SMS and WhatsApp templates bound to `pos.order`.\n"
+"- Dispatches once per order on preparation creation and once per order when a line enters the second-to-last (Ready) stage, skipping orders without a customer or phone number.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=pos_enterprise_sms_whatsapp\n"
+"```\n"
+msgstr ""
+"# POS Kurumsal SMS WhatsApp\n"
+"\n"
+"Hazırlık Ekranından SMS ve WhatsApp üzerinden sipariş alındı ve sipariş "
+"hazır müşteri bildirimleri.\n"
+"\n"
+"- **Bağımlılıklar:** `pos_restaurant`, `pos_self_order`, `pos_sms`, "
+"`whatsapp`, `pos_enterprise`\n"
+"- **Otomatik Kurulum:** Evet\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Hazırlık Ekranı formuna **SMS Etkin** ve **WhatsApp Etkin** "
+"anahtarları ile **Sipariş alındı** / **Sipariş hazır** şablon "
+"seçicilerini içeren bir **İletişim** not defteri sekmesi ekler.\n"
+"- `pos.order` modeline bağlı özgün temiz oda varsayılan SMS ve WhatsApp "
+"şablonlarını içerir.\n"
+"- Hazırlık oluşturmada sipariş başına bir kez ve bir satır sondan bir "
+"önceki (Hazır) aşamaya girdiğinde sipariş başına bir kez gönderir; "
+"müşterisi veya telefon numarası olmayan siparişleri atlar.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=pos_enterprise_sms_whatsapp\n"
+"```\n"
+""
+
+#. module: pos_enterprise_sms_whatsapp
+#: model_terms:ir.ui.view,arch_db:pos_enterprise_sms_whatsapp.view_pos_prep_display_form_inherit_comm
+msgid "Communication"
+msgstr "İletişim"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_order__display_name
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__display_name
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_line__display_name
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_order__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:sms.template,body:pos_enterprise_sms_whatsapp.sms_template_order_ready_pos
+msgid ""
+"Good news from {{ object.company_id.name }}: order {{ object.pos_reference "
+"or object.name }} is ready and waiting for you."
+msgstr ""
+"{{ object.company_id.name }} firmasından güzel haber: {{ "
+"object.pos_reference or object.name }} numaralı siparişiniz hazır ve "
+"sizi bekliyor."
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_order__id
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__id
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_line__id
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__notified_order_ids
+msgid "Notified Orders"
+msgstr "Bildirilen Siparişler"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model_terms:ir.ui.view,arch_db:pos_enterprise_sms_whatsapp.view_pos_prep_display_form_inherit_comm
+msgid "Order is ready"
+msgstr "Sipariş hazır"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__sms_order_ready_id
+msgid "Order is ready SMS template"
+msgstr "Sipariş hazır SMS şablonu"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__whatsapp_order_ready_id
+msgid "Order is ready WhatsApp template"
+msgstr "Sipariş hazır WhatsApp şablonu"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model_terms:ir.ui.view,arch_db:pos_enterprise_sms_whatsapp.view_pos_prep_display_form_inherit_comm
+msgid "Order received"
+msgstr "Sipariş alındı"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__sms_order_received_id
+msgid "Order received SMS template"
+msgstr "Sipariş alındı SMS şablonu"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__whatsapp_order_received_id
+msgid "Order received WhatsApp template"
+msgstr "Sipariş alındı WhatsApp şablonu"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.module.module,summary:base.module_pos_enterprise_sms_whatsapp
+msgid ""
+"Order received and order ready SMS and WhatsApp notifications from Prep "
+"Display"
+msgstr ""
+"Hazırlık Ekranından sipariş alındı ve sipariş hazır SMS ve WhatsApp "
+"bildirimleri"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.module.module,shortdesc:base.module_pos_enterprise_sms_whatsapp
+msgid "POS Enterprise SMS Whatsapp"
+msgstr "POS Kurumsal SMS WhatsApp"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:sms.template,name:pos_enterprise_sms_whatsapp.sms_template_order_ready_pos
+msgid "POS: Order ready for pickup"
+msgstr "POS: Sipariş teslim alınmaya hazır"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:sms.template,name:pos_enterprise_sms_whatsapp.sms_template_order_received_confirmation_pos
+msgid "POS: Order started"
+msgstr "POS: Sipariş başladı"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model,name:pos_enterprise_sms_whatsapp.model_pos_order
+msgid "Point of Sale Order"
+msgstr "Satış Noktası Siparişi"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model,name:pos_enterprise_sms_whatsapp.model_pos_prep_line
+msgid "Pos Preparation Line"
+msgstr "PoS Hazırlık Satırı"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model,name:pos_enterprise_sms_whatsapp.model_pos_prep_order
+msgid "Pos Preparation Order"
+msgstr "PoS Hazırlık Siparişi"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model,name:pos_enterprise_sms_whatsapp.model_pos_prep_display
+msgid "Preparation Display"
+msgstr "Hazırlık Ekranı"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__received_order_ids
+msgid "Received Notifications"
+msgstr "Alınan Bildirimler"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model_terms:ir.ui.view,arch_db:pos_enterprise_sms_whatsapp.view_pos_prep_display_form_inherit_comm
+msgid "SMS"
+msgstr "SMS"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__sms_enabled
+msgid "SMS Enabled"
+msgstr "SMS Etkin"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:sms.template,body:pos_enterprise_sms_whatsapp.sms_template_order_received_confirmation_pos
+msgid ""
+"Thanks for choosing {{ object.company_id.name }}. We have your order {{ "
+"object.pos_reference or object.name }} and are starting on it now."
+msgstr ""
+"{{ object.company_id.name }} firmasını tercih ettiğiniz için teşekkür "
+"ederiz. {{ object.pos_reference or object.name }} numaralı siparişiniz "
+"bize ulaştı ve şimdi hazırlamaya başlıyoruz."
+
+#. module: pos_enterprise_sms_whatsapp
+#: model_terms:ir.ui.view,arch_db:pos_enterprise_sms_whatsapp.view_pos_prep_display_form_inherit_comm
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: pos_enterprise_sms_whatsapp
+#: model:ir.model.fields,field_description:pos_enterprise_sms_whatsapp.field_pos_prep_display__whatsapp_enabled
+msgid "WhatsApp Enabled"
+msgstr "WhatsApp Etkin"

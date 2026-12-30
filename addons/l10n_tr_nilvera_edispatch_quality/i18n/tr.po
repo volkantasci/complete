@@ -1,0 +1,628 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_tr_nilvera_edispatch_quality
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:54+0000\n"
+"PO-Revision-Date: 2026-12-30 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.module.module,description:base.module_l10n_tr_nilvera_edispatch_quality
+msgid ""
+"# Türkiye - e-Irsaliye Receipt Response (`l10n_tr_nilvera_edispatch_quality`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 auto-install bridge connecting `l10n_tr_nilvera_edispatch` with `quality_control`.\n"
+"\n"
+"## Features\n"
+"\n"
+"- Seeds the **e-Response - Unit Count** (`unit_count`) quality test type restricted to Turkish incoming Receipt control points evaluated per Operation.\n"
+"- Adds shared counted-quantity models (`l10n_tr.edispatch.count.mixin`, `l10n_tr.edispatch.response.line`, and transient `l10n_tr.edispatch.count.line`) with live accepted/missing/excess calculation, over-rejection and mandatory rejection-reason guards, demand snapshotting frozen once inspected, and move quantity synchronization on pass/fail.\n"
+"- Extends the Quality Control Point form, Quality Check form (**e-Response - Unit Count** tab), Quality Check Wizard modal (inline count table plus **Pass** / **Fail** footer controls), and Turkish Stock Picking form (**Send Dispatch Response**, **Nilvera Response Status** with inline sync button, and **e-Response Number** under **e-Dispatch**).\n"
+"- Generates 16-character GİB response serial numbers in `Europe/Istanbul` time, builds full-acceptance (`AcceptAll`) or detailed `DespatchAnswerLines` JSON payloads, registers missing 3-letter series automatically on Nilvera code `3009` with one retry, handles HTTP `409` idempotently, and archives JSON/XML/PDF response documents on the transfer and chatter.\n"
+"- **Per-line settlement of document-answered responses:** when a status poll reports the document-answered code, the module downloads the answer XML on the same purchase or sale channel and compares it with the e-Dispatch XML. Shipped despatch lines contribute their line id, delivered quantity and unit code; answer receipt lines contribute rejected plus short quantities per referenced line (received quantities are ignored). An answer is accepted when there are no shipped lines, when the referenced line-id set differs from the shipped set, when a refused quantity uses a different unit code, or when any shipped line's refused total is below its delivered quantity at **Product Unit** precision; only a fully refused answer with matching line ids and units is rejected. If the e-Dispatch XML is absent or the answer cannot be fetched, the status is left unchanged and the next poll retries; settled responses fetch and attach the signed documents once.\n"
+"- **Waiting responses can be sent again:** besides not-supplied, unknown and error, a Turkish incoming transfer whose Unit Count checks are all completed and that otherwise satisfies the readiness rules is eligible to resend while its response is waiting. Payload, serial and duplicate-submission handling are unchanged.\n"
+"- **Response status presentation:** on Turkish transfers, the **Nilvera Response Status** row sits in the left form column directly below **Operation Type** with the refresh icon inline. Incoming transfers hide the row only while the status is not supplied *and* the transfer is not ready; outgoing transfers show it once their Nilvera send status succeeded. The form badge maps not supplied to muted, sent to informational, waiting/unknown to warning, accepted/accepted-automatically to success, and error/rejected to danger. The Transfers list gains an optional, hidden-by-default **Nilvera Response Status** badge column after the Nilvera send-status column, shown only for Turkish records: success for accepted/accepted-automatically, danger for rejected/error, warning for sent/waiting/unknown, and muted for not supplied. The status field stays read-only.\n"
+"- Includes two 12-hour scheduled jobs polling Nilvera status for incoming receipts and succeeded outgoing deliveries.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"| View | Capture |\n"
+"| --- | --- |\n"
+"| Quality Control Point (**e-Response - Unit Count**) | ![Quality Control Point](../../docs/assets/l10n_tr_nilvera_edispatch_quality/01-quality-point-unit-count.png) |\n"
+"| Quality Check (**e-Response - Unit Count** tab) | ![Quality Check Unit Count Tab](../../docs/assets/l10n_tr_nilvera_edispatch_quality/02-quality-check-unit-count-tab.png) |\n"
+"| Quality Check Wizard modal | ![Quality Check Wizard](../../docs/assets/l10n_tr_nilvera_edispatch_quality/03-quality-check-wizard-unit-count.png) |\n"
+"| Ready receipt with **Send Dispatch Response**; the ready not-supplied row is now shown | ![Receipt Ready to Send Response](../../docs/assets/l10n_tr_nilvera_edispatch_quality/04-picking-ready-send-response.png) |\n"
+"| Waiting receipt with left-column response row, sync icon and **e-Response Number** | ![Receipt Response Status and Serial](../../docs/assets/l10n_tr_nilvera_edispatch_quality/05-picking-response-status-and-serial.png) |\n"
+"| Wait-ready receipt: **Response Waiting** badge plus **Send Dispatch Response** | ![Receipt Waiting Ready](../../docs/assets/l10n_tr_nilvera_edispatch_quality/06-picking-waiting-ready.png) |\n"
+"| Same wait-ready receipt on mobile | ![Receipt Waiting Ready Mobile](../../docs/assets/l10n_tr_nilvera_edispatch_quality/06-picking-waiting-ready.mobile.png) |\n"
+"| Same wait-ready receipt in dark mode | ![Receipt Waiting Ready Dark](../../docs/assets/l10n_tr_nilvera_edispatch_quality/06-picking-waiting-ready.dark.png) |\n"
+"| Turkish Transfers list with the response-status column hidden by default | ![Transfers List](../../docs/assets/l10n_tr_nilvera_edispatch_quality/07-transfers-list.png) |\n"
+"| Transfers list on mobile | ![Transfers List Mobile](../../docs/assets/l10n_tr_nilvera_edispatch_quality/07-transfers-list.mobile.png) |\n"
+"| Transfers list in dark mode | ![Transfers List Dark](../../docs/assets/l10n_tr_nilvera_edispatch_quality/07-transfers-list.dark.png) |\n"
+"| Transfers list with the optional **Nilvera Response Status** column enabled | ![Transfers List Response Column](../../docs/assets/l10n_tr_nilvera_edispatch_quality/07-transfers-list-response-column.png) |\n"
+"\n"
+"The Nilvera captures are produced on demand by the guarded `tests/test_screens.py` suite; the normal test run skips it. Run it against a database with `web_enterprise` for the dark scheme and mount a writable shots folder (the Odoo container user must be able to write it):\n"
+"\n"
+"```bash\n"
+"podman compose -f docker/compose.yaml run --rm -e R1042_SCREENS=1 \\\n"
+"    -v /tmp/nilvera-shots:/mnt/shots odoo \\\n"
+"    odoo -d test_042_shots -i l10n_tr_nilvera_edispatch_quality,web_enterprise \\\n"
+"    --test-tags l10n_tr_nilvera_edispatch_quality_screens \\\n"
+"    --screenshots /mnt/shots --stop-after-init\n"
+"```\n"
+"\n"
+"Copy the generated `*.png` files from the shots folder into `docs/assets/l10n_tr_nilvera_edispatch_quality/`.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Türkiye - e-İrsaliye Teslim Alma Yanıtı "
+"(`l10n_tr_nilvera_edispatch_quality`)\n"
+"\n"
+"`l10n_tr_nilvera_edispatch` ile `quality_control` arasında bağlantı "
+"kuran, Odoo 20.0 AGPL-3 temiz oda otomatik kurulum köprüsü.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- Her Operasyonda değerlendirilen Türk gelen Teslim Alma kontrol "
+"noktalarıyla sınırlı **e-Yanıt - Birim Sayısı** (`unit_count`) kalite "
+"test türünü tohumlar.\n"
+"- Canlı kabul edilen/eksik/fazla hesaplaması, aşırı ret ve zorunlu ret "
+"nedeni korumaları, bir kez denetlendikten sonra dondurulan talep anlık "
+"görüntüsü ve geçme/başarısız durumunda hareket miktarı eşitlemesi "
+"içeren paylaşılan sayılan miktar modellerini ekler "
+"(`l10n_tr.edispatch.count.mixin`, `l10n_tr.edispatch.response.line` ve "
+"geçici `l10n_tr.edispatch.count.line`).\n"
+"- Kalite Kontrol Noktası formunu, Kalite Kontrolü formunu (**e-Yanıt - "
+"Birim Sayısı** sekmesi), Kalite Kontrolü Sihirbazı penceresini (satır "
+"içi sayım tablosu ve **Geçti** / **Başarısız** alt bilgi denetimleri) "
+"ve Türk Stok Toplama formunu (**İrsaliye Yanıtı Gönder**, satır içi "
+"eşitleme düğmeli **Nilvera Yanıt Durumu** ve **e-İrsaliye** altında "
+"**e-Yanıt Numarası**) genişletir.\n"
+"- `Europe/Istanbul` saatine göre 16 karakterlik GİB yanıt seri "
+"numaraları üretir, tam kabul (`AcceptAll`) veya ayrıntılı "
+"`DespatchAnswerLines` JSON yükleri oluşturur, eksik 3 harfli serileri "
+"Nilvera `3009` kodunda bir yeniden denemeyle otomatik kaydeder, HTTP "
+"`409`'u tutarlı biçimde ele alır ve JSON/XML/PDF yanıt belgelerini "
+"transfer ile sohbette arşivler.\n"
+"- **Belgeyle yanıtlanan yanıtların satır bazında uzlaştırılması:** bir "
+"durum yoklaması belgeyle yanıtlandı kodunu bildirdiğinde modül, yanıt "
+"XML'ini aynı satın alma veya satış kanalında indirir ve e-İrsaliye "
+"XML'i ile karşılaştırır. Gönderilen irsaliye satırları satır kimliğini, "
+"teslim edilen miktarı ve birim kodunu sağlar; yanıt teslim alma "
+"satırları referans verilen satır başına reddedilen ve eksik miktarları "
+"sağlar (alınan miktarlar yok sayılır). Bir yanıt; gönderilen satır "
+"yoksa, referans verilen satır kimliği kümesi gönderilen kümeden "
+"farklıysa, reddedilen bir miktar farklı bir birim kodu kullanıyorsa "
+"veya gönderilen herhangi bir satırın reddedilen toplamı **Ürün Birimi** "
+"hassasiyetinde teslim edilen miktarının altındaysa kabul edilir; "
+"yalnızca satır kimlikleri ve birimleri eşleşen tamamen reddedilmiş bir "
+"yanıt reddedilir. e-İrsaliye XML'i yoksa veya yanıt getirilemiyorsa "
+"durum değişmeden kalır ve sonraki yoklama yeniden dener; uzlaştırılan "
+"yanıtlar imzalı belgeleri bir kez getirir ve ekler.\n"
+"- **Bekleyen yanıtlar yeniden gönderilebilir:** sağlanmadı, bilinmiyor "
+"ve hata durumlarına ek olarak, Birim Sayısı kontrolleri tamamlanmış ve "
+"hazırlık kurallarını diğer yönlerden karşılayan bir Türk gelen "
+"transferi, yanıtı beklerken yeniden göndermeye uygundur. Yük, seri ve "
+"yinelenen gönderim işleme değişmemiştir.\n"
+"- **Yanıt durumu sunumu:** Türk transferlerinde **Nilvera Yanıt "
+"Durumu** satırı, sol form sütununda **Operasyon Türü**nün hemen "
+"altında, yenileme simgesi satır içinde olacak şekilde yer alır. Gelen "
+"transferler bu satırı yalnızca durum sağlanmadı *ve* transfer hazır "
+"değilken gizler; giden transferler ise Nilvera gönderim durumu başarılı "
+"olduğunda gösterir. Form rozeti sağlanmadıyı soluk, gönderildiyi "
+"bilgilendirici, bekliyor/bilinmiyoru uyarı, kabul edildi/otomatik kabul "
+"edildiyi başarı ve hata/reddedildiyi tehlike olarak eşler. Transferler "
+"listesi, Nilvera gönderim durumu sütunundan sonra isteğe bağlı, "
+"varsayılan olarak gizli bir **Nilvera Yanıt Durumu** rozet sütunu "
+"kazanır ve yalnızca Türk kayıtları için gösterilir: kabul "
+"edildi/otomatik kabul edildi için başarı, reddedildi/hata için tehlike, "
+"gönderildi/bekliyor/bilinmiyor için uyarı ve sağlanmadı için soluk. "
+"Durum alanı salt okunur kalır.\n"
+"- Gelen teslim almalar ve başarılı giden teslimatlar için Nilvera "
+"durumunu yoklayan iki 12 saatlik zamanlanmış iş içerir.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"| Görünüm | Görüntü |\n"
+"| --- | --- |\n"
+"| Kalite Kontrol Noktası (**e-Yanıt - Birim Sayısı**) | ![Kalite "
+"Kontrol "
+"Noktası](../../docs/assets/l10n_tr_nilvera_edispatch_quality/01-quality-point-unit-count.png) "
+"|\n"
+"| Kalite Kontrolü (**e-Yanıt - Birim Sayısı** sekmesi) | ![Kalite "
+"Kontrolü Birim Sayısı "
+"Sekmesi](../../docs/assets/l10n_tr_nilvera_edispatch_quality/02-quality-check-unit-count-tab.png) "
+"|\n"
+"| Kalite Kontrolü Sihirbazı penceresi | ![Kalite Kontrolü "
+"Sihirbazı](../../docs/assets/l10n_tr_nilvera_edispatch_quality/03-quality-check-wizard-unit-count.png) "
+"|\n"
+"| **İrsaliye Yanıtı Gönder** içeren hazır teslim alma; hazır sağlanmadı "
+"satırı artık gösteriliyor | ![Yanıt Göndermeye Hazır Teslim "
+"Alma](../../docs/assets/l10n_tr_nilvera_edispatch_quality/04-picking-ready-send-response.png) "
+"|\n"
+"| Sol sütun yanıt satırı, eşitleme simgesi ve **e-Yanıt Numarası** "
+"içeren bekleyen teslim alma | ![Teslim Alma Yanıt Durumu ve Seri "
+"Numarası](../../docs/assets/l10n_tr_nilvera_edispatch_quality/05-picking-response-status-and-serial.png) "
+"|\n"
+"| Beklemeye hazır teslim alma: **Yanıt Bekliyor** rozeti ve **İrsaliye "
+"Yanıtı Gönder** | ![Beklemeye Hazır Teslim "
+"Alma](../../docs/assets/l10n_tr_nilvera_edispatch_quality/06-picking-waiting-ready.png) "
+"|\n"
+"| Aynı beklemeye hazır teslim alma mobilde | ![Beklemeye Hazır Teslim "
+"Alma "
+"Mobil](../../docs/assets/l10n_tr_nilvera_edispatch_quality/06-picking-waiting-ready.mobile.png) "
+"|\n"
+"| Aynı beklemeye hazır teslim alma koyu modda | ![Beklemeye Hazır "
+"Teslim Alma "
+"Koyu](../../docs/assets/l10n_tr_nilvera_edispatch_quality/06-picking-waiting-ready.dark.png) "
+"|\n"
+"| Yanıt durumu sütunu varsayılan olarak gizli Türk Transferler listesi "
+"| ![Transferler "
+"Listesi](../../docs/assets/l10n_tr_nilvera_edispatch_quality/07-transfers-list.png) "
+"|\n"
+"| Transferler listesi mobilde | ![Transferler Listesi "
+"Mobil](../../docs/assets/l10n_tr_nilvera_edispatch_quality/07-transfers-list.mobile.png) "
+"|\n"
+"| Transferler listesi koyu modda | ![Transferler Listesi "
+"Koyu](../../docs/assets/l10n_tr_nilvera_edispatch_quality/07-transfers-list.dark.png) "
+"|\n"
+"| İsteğe bağlı **Nilvera Yanıt Durumu** sütunu etkinleştirilmiş "
+"Transferler listesi | ![Transferler Listesi Yanıt "
+"Sütunu](../../docs/assets/l10n_tr_nilvera_edispatch_quality/07-transfers-list-response-column.png) "
+"|\n"
+"\n"
+"Nilvera görüntüleri korumalı `tests/test_screens.py` paketi tarafından "
+"isteğe bağlı üretilir; normal test çalıştırması bunu atlar. Koyu şema "
+"için `web_enterprise` içeren bir veritabanına karşı çalıştırın ve "
+"yazılabilir bir ekran görüntüsü klasörünü bağlayın (Odoo konteyner "
+"kullanıcısı yazabilmelidir):\n"
+"\n"
+"```bash\n"
+"podman compose -f docker/compose.yaml run --rm -e R1042_SCREENS=1 \\\n"
+"    -v /tmp/nilvera-shots:/mnt/shots odoo \\\n"
+"    odoo -d test_042_shots -i "
+"l10n_tr_nilvera_edispatch_quality,web_enterprise \\\n"
+"    --test-tags l10n_tr_nilvera_edispatch_quality_screens \\\n"
+"    --screenshots /mnt/shots --stop-after-init\n"
+"```\n"
+"\n"
+"Oluşturulan `*.png` dosyalarını ekran görüntüsü klasöründen "
+"`docs/assets/l10n_tr_nilvera_edispatch_quality/` konumuna kopyalayın.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__accepted_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__accepted_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__accepted_qty
+msgid "Accepted Amount"
+msgstr "Kabul Edilen Miktar"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_point__l10n_tr_show_unit_count
+msgid "Allow Turkish Unit Count"
+msgstr "Türk Birim Sayısına İzin Ver"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid "Archived signed e-Dispatch response document(s) from Nilvera."
+msgstr "Nilvera'dan arşivlenmiş imzalı e-İrsaliye yanıt belgesi/belgeleri."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_check_wizard__quality_state
+msgid "Check Status"
+msgstr "Kontrol Durumu"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid ""
+"Complete every 'e-Response - Unit Count' quality check on transfer '%s' "
+"(mark each Passed or Failed) and verify Nilvera XML linkage before sending "
+"the receipt response."
+msgstr ""
+"Teslim alma yanıtını göndermeden önce '%s' transferindeki tüm 'e-Yanıt "
+"- Birim Sayısı' kalite kontrollerini tamamlayın (her birini Geçti veya "
+"Başarısız olarak işaretleyin) ve Nilvera XML bağlantısını doğrulayın."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid "Could not refresh e-Dispatch response status from Nilvera: %s"
+msgstr "Nilvera'dan e-İrsaliye yanıt durumu yenilenemedi: %s"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__create_uid
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__create_date
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__product_uom_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__product_uom_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__product_uom_qty
+msgid "Demand"
+msgstr "Talep"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__l10n_tr_nilvera_response_ready
+msgid "Dispatch Response Ready"
+msgstr "İrsaliye Yanıtı Hazır"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_check__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_check_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_point__display_name
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/response_lines.py:0
+msgid ""
+"Enter a rejection reason for '%s' whenever a rejected amount is recorded."
+msgstr ""
+"'%s' için reddedilen bir miktar kaydedildiğinde her zaman bir ret "
+"nedeni girin."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__excess_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__excess_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__excess_qty
+msgid "Excess Amount"
+msgstr "Fazla Miktar"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model_terms:ir.ui.view,arch_db:l10n_tr_nilvera_edispatch_quality.view_quality_check_wizard_form_tr_unit_count
+msgid "Fail"
+msgstr "Başarısız"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/response_lines.py:0
+msgid ""
+"For '%s', the sum of rejected and excess amounts cannot surpass the received"
+" quantity."
+msgstr ""
+"'%s' için reddedilen ve fazla miktarların toplamı alınan miktarı aşamaz."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_check__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_check_wizard__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_point__id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__write_uid
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__write_date
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__missing_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__missing_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__missing_qty
+msgid "Missing Amount"
+msgstr "Eksik Miktar"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__l10n_tr_nilvera_response_status
+msgid "Nilvera Response Status"
+msgstr "Nilvera Yanıt Durumu"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid ""
+"Nilvera authorization failed (HTTP %s). Verify that the company's API key is"
+" active and permitted to submit e-Dispatch responses."
+msgstr ""
+"Nilvera yetkilendirmesi başarısız oldu (HTTP %s). Firmanın API "
+"anahtarının etkin olduğunu ve e-İrsaliye yanıtları göndermeye yetkili "
+"olduğunu doğrulayın."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid ""
+"Nilvera reported this e-Dispatch receipt response was already submitted; "
+"status has been marked as Response Sent."
+msgstr ""
+"Nilvera bu e-İrsaliye teslim alma yanıtının zaten gönderildiğini "
+"bildirdi; durum Yanıt Gönderildi olarak işaretlendi."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid ""
+"Nilvera returned an internal server error (HTTP 500). Wait briefly and retry"
+" sending the receipt response."
+msgstr ""
+"Nilvera iç sunucu hatası döndürdü (HTTP 500). Kısa bir süre bekleyip "
+"teslim alma yanıtını yeniden göndermeyi deneyin."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.actions.server,name:l10n_tr_nilvera_edispatch_quality.cron_tr_edispatch_sale_response_status_ir_actions_server
+msgid "Nilvera: Sync Outgoing e-Dispatch Response Status"
+msgstr "Nilvera: Giden e-İrsaliye Yanıt Durumunu Eşitle"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.actions.server,name:l10n_tr_nilvera_edispatch_quality.cron_tr_edispatch_purchase_response_status_ir_actions_server
+msgid "Nilvera: Update e-Dispatch Response Status"
+msgstr "Nilvera: e-İrsaliye Yanıt Durumunu Güncelle"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields.selection,name:l10n_tr_nilvera_edispatch_quality.selection__stock_picking__l10n_tr_nilvera_response_status__not_sent
+msgid "Not sent"
+msgstr "Gönderilmedi"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model_terms:ir.ui.view,arch_db:l10n_tr_nilvera_edispatch_quality.view_quality_check_wizard_form_tr_unit_count
+msgid "Pass"
+msgstr "Geçti"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__product_id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__product_id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__product_id
+msgid "Product"
+msgstr "Ürün"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__check_id
+msgid "Quality Check"
+msgstr "Kalite Kontrolü"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model,name:l10n_tr_nilvera_edispatch_quality.model_quality_check_wizard
+msgid "Quality Check Inspection Wizard"
+msgstr "Kalite Kontrolü Denetim Sihirbazı"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model,name:l10n_tr_nilvera_edispatch_quality.model_quality_point
+msgid "Quality Inspection Control Point"
+msgstr "Kalite Denetim Kontrol Noktası"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model,name:l10n_tr_nilvera_edispatch_quality.model_quality_check
+msgid "Quality Inspection Record"
+msgstr "Kalite Denetim Kaydı"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__wizard_id
+msgid "Quality Wizard"
+msgstr "Kalite Sihirbazı"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__received_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__received_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__received_qty
+msgid "Received"
+msgstr "Alınan"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__rejected_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__rejected_qty
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__rejected_qty
+msgid "Rejected Amount"
+msgstr "Reddedilen Miktar"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__rejection_reason
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__rejection_reason
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__rejection_reason
+msgid "Rejection Reason"
+msgstr "Ret Nedeni"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields.selection,name:l10n_tr_nilvera_edispatch_quality.selection__stock_picking__l10n_tr_nilvera_response_status__accepted
+msgid "Response Accepted"
+msgstr "Yanıt Kabul Edildi"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields.selection,name:l10n_tr_nilvera_edispatch_quality.selection__stock_picking__l10n_tr_nilvera_response_status__accepted_automatically
+msgid "Response Accepted Automatically"
+msgstr "Yanıt Otomatik Kabul Edildi"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields.selection,name:l10n_tr_nilvera_edispatch_quality.selection__stock_picking__l10n_tr_nilvera_response_status__error
+msgid "Response Error"
+msgstr "Yanıt Hatası"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__response_line_id
+msgid "Response Line"
+msgstr "Yanıt Satırı"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields.selection,name:l10n_tr_nilvera_edispatch_quality.selection__stock_picking__l10n_tr_nilvera_response_status__rejected
+msgid "Response Rejected"
+msgstr "Yanıt Reddedildi"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields.selection,name:l10n_tr_nilvera_edispatch_quality.selection__stock_picking__l10n_tr_nilvera_response_status__sent
+msgid "Response Sent"
+msgstr "Yanıt Gönderildi"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields.selection,name:l10n_tr_nilvera_edispatch_quality.selection__stock_picking__l10n_tr_nilvera_response_status__unknown
+msgid "Response Unknown"
+msgstr "Yanıt Bilinmiyor"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields.selection,name:l10n_tr_nilvera_edispatch_quality.selection__stock_picking__l10n_tr_nilvera_response_status__waiting
+msgid "Response Waiting"
+msgstr "Yanıt Bekliyor"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model_terms:ir.ui.view,arch_db:l10n_tr_nilvera_edispatch_quality.view_picking_form_tr_edispatch_response
+msgid "Send Dispatch Response"
+msgstr "İrsaliye Yanıtı Gönder"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid ""
+"Set a strictly 3-letter alphabetic prefix on the Quality Control Point "
+"sequence before generating a GİB e-Dispatch response serial."
+msgstr ""
+"GİB e-İrsaliye yanıt seri numarası oluşturmadan önce Kalite Kontrol "
+"Noktası sıralamasına kesinlikle 3 harfli alfabetik bir önek ayarlayın."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__move_id
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid "Submitted GİB e-Dispatch receipt response %s to Nilvera."
+msgstr "GİB e-İrsaliye teslim alma yanıtı %s Nilvera'ya gönderildi."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model_terms:ir.ui.view,arch_db:l10n_tr_nilvera_edispatch_quality.view_picking_form_tr_edispatch_response
+msgid "Synchronize with Nilvera"
+msgstr "Nilvera ile Eşitle"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model,name:l10n_tr_nilvera_edispatch_quality.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model,name:l10n_tr_nilvera_edispatch_quality.model_l10n_tr_edispatch_count_mixin
+msgid "Turkish e-Dispatch Counted Quantity Mixin"
+msgstr "Türk e-İrsaliye Sayılan Miktar Mixin'i"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model,name:l10n_tr_nilvera_edispatch_quality.model_l10n_tr_edispatch_response_line
+msgid "Turkish e-Dispatch Receipt Response Line"
+msgstr "Türk e-İrsaliye Teslim Alma Yanıt Satırı"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model,name:l10n_tr_nilvera_edispatch_quality.model_l10n_tr_edispatch_count_line
+msgid "Turkish e-Dispatch Wizard Count Line"
+msgstr "Türk e-İrsaliye Sihirbaz Sayım Satırı"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.module.module,shortdesc:base.module_l10n_tr_nilvera_edispatch_quality
+msgid "Türkiye - e-Irsaliye Receipt Response"
+msgstr "Türkiye - e-İrsaliye Teslim Alma Yanıtı"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid "Unable to submit e-Dispatch response to Nilvera (HTTP %s)."
+msgstr "e-İrsaliye yanıtı Nilvera'ya gönderilemedi (HTTP %s)."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_line__uom_id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_count_mixin__uom_id
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_l10n_tr_edispatch_response_line__uom_id
+msgid "Unit of Measure"
+msgstr "Ölçü Birimi"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.module.module,summary:base.module_l10n_tr_nilvera_edispatch_quality
+msgid "Unit-count quality checks and Nilvera GİB e-Dispatch receipt responses"
+msgstr ""
+"Birim sayısı kalite kontrolleri ve Nilvera GİB e-İrsaliye teslim alma "
+"yanıtları"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/stock_picking.py:0
+msgid "Unrecognized Nilvera response status code '%s'."
+msgstr "Tanınmayan Nilvera yanıt durum kodu '%s'."
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__l10n_tr_nilvera_response_json_id
+msgid "e-Dispatch Response JSON"
+msgstr "e-İrsaliye Yanıtı JSON"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__l10n_tr_nilvera_response_json_file
+msgid "e-Dispatch Response JSON File"
+msgstr "e-İrsaliye Yanıtı JSON Dosyası"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__l10n_tr_nilvera_response_pdf_id
+msgid "e-Dispatch Response PDF"
+msgstr "e-İrsaliye Yanıtı PDF"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__l10n_tr_nilvera_response_pdf_file
+msgid "e-Dispatch Response PDF File"
+msgstr "e-İrsaliye Yanıtı PDF Dosyası"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__l10n_tr_nilvera_response_xml_id
+msgid "e-Dispatch Response XML"
+msgstr "e-İrsaliye Yanıtı XML"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__l10n_tr_nilvera_response_xml_file
+msgid "e-Dispatch Response XML File"
+msgstr "e-İrsaliye Yanıtı XML Dosyası"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_check__l10n_tr_response_line_ids
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_quality_check_wizard__l10n_tr_count_line_ids
+#: model:quality.point.test_type,name:l10n_tr_nilvera_edispatch_quality.test_type_unit_count
+#: model_terms:ir.ui.view,arch_db:l10n_tr_nilvera_edispatch_quality.view_quality_check_form_tr_edispatch_unit_count
+msgid "e-Response - Unit Count"
+msgstr "e-Yanıt - Birim Sayısı"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#: model:ir.model.fields,field_description:l10n_tr_nilvera_edispatch_quality.field_stock_picking__l10n_tr_nilvera_response_serial
+msgid "e-Response Number"
+msgstr "e-Yanıt Numarası"
+
+#. module: l10n_tr_nilvera_edispatch_quality
+#. odoo-python
+#: code:addons/l10n_tr_nilvera_edispatch_quality/models/response_lines.py:0
+msgid "selected item"
+msgstr "seçili öğe"
