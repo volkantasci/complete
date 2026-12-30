@@ -1,0 +1,96 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_helpdesk_sale_loyalty
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:56+0000\n"
+"PO-Revision-Date: 2026-12-30 13:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_helpdesk_sale_loyalty
+#: model:ir.module.module,description:base.module_website_helpdesk_sale_loyalty
+msgid ""
+"# Website Helpdesk Sale Loyalty\n"
+"\n"
+"Website bridge sharing Helpdesk-generated sale-loyalty coupons. Adds a\n"
+"**Get Share Link** action on the Helpdesk coupon wizard and publishes the\n"
+"coupon share link on the website ticket experience.\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`website_helpdesk`, `helpdesk_sale_loyalty`, `website_sale_loyalty`.\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 039-wave-e5a-helpdesk-bridges from the locked slice specification.\n"
+msgstr ""
+"# Web Sitesi Yardım Masası Satış Sadakati\n"
+"\n"
+"Yardım Masası tarafından oluşturulan satış-sadakat kuponlarını paylaşan web sitesi köprüsü. Yardım Masası kupon sihirbazına bir **Paylaşım Bağlantısı Al** eylemi ekler ve kupon paylaşım bağlantısını web sitesi bilet deneyiminde yayınlar.\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`website_helpdesk`, `helpdesk_sale_loyalty`, `website_sale_loyalty`.\n"
+"\n"
+"## Köken\n"
+"\n"
+"Kilitlenmiş dilim belirtiminden 039-wave-e5a-helpdesk-bridges dilimi için temiz oda uygulaması.\n"
+""
+
+#. module: website_helpdesk_sale_loyalty
+#. odoo-python
+#: code:addons/website_helpdesk_sale_loyalty/wizard/helpdesk_sale_coupon_generate.py:0
+msgid "A helpdesk ticket is required to generate a coupon."
+msgstr "Kupon oluşturmak için bir yardım masası bileti gerekir."
+
+#. module: website_helpdesk_sale_loyalty
+#. odoo-python
+#: code:addons/website_helpdesk_sale_loyalty/wizard/helpdesk_sale_coupon_generate.py:0
+msgid "Coupon for ticket %s"
+msgstr "Bilet %s için kupon"
+
+#. module: website_helpdesk_sale_loyalty
+#: model:ir.model.fields,field_description:website_helpdesk_sale_loyalty.field_helpdesk_sale_coupon_generate__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_helpdesk_sale_loyalty
+#: model:ir.model,name:website_helpdesk_sale_loyalty.model_helpdesk_sale_coupon_generate
+msgid "Generate a Coupon"
+msgstr "Kupon Oluştur"
+
+#. module: website_helpdesk_sale_loyalty
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_sale_loyalty.helpdesk_sale_coupon_generate_view_form_website
+msgid "Get Share Link"
+msgstr "Paylaşım Bağlantısı Al"
+
+#. module: website_helpdesk_sale_loyalty
+#: model:ir.model.fields,field_description:website_helpdesk_sale_loyalty.field_helpdesk_sale_coupon_generate__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_helpdesk_sale_loyalty
+#. odoo-python
+#: code:addons/website_helpdesk_sale_loyalty/wizard/helpdesk_sale_coupon_generate.py:0
+msgid "Please select a coupon program."
+msgstr "Lütfen bir kupon kampanyası seçin."
+
+#. module: website_helpdesk_sale_loyalty
+#: model:ir.module.module,summary:base.module_website_helpdesk_sale_loyalty
+msgid ""
+"Share generated helpdesk coupons through the eCommerce coupon share dialog"
+msgstr "Oluşturulan yardım masası kuponlarını e-Ticaret kupon paylaşım diyaloğu üzerinden paylaşın"
+
+#. module: website_helpdesk_sale_loyalty
+#: model:ir.module.module,shortdesc:base.module_website_helpdesk_sale_loyalty
+msgid "website helpdesk sale"
+msgstr "Web Sitesi Yardım Masası Satışı"

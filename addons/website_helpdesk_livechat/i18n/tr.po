@@ -1,0 +1,409 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_helpdesk_livechat
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:56+0000\n"
+"PO-Revision-Date: 2026-12-30 13:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_helpdesk_livechat
+#: model:ir.module.module,description:base.module_website_helpdesk_livechat
+msgid ""
+"# Website IM Livechat Helpdesk\n"
+"\n"
+"Auto-installed bridge pairing `website_helpdesk` with `website_livechat`.\n"
+"Auto-creates Live Chat channels for enabled Helpdesk teams, syncs the **Use Live\n"
+"Chat** group and **Chatbots** configuration submenu, registers Discuss `/ticket`\n"
+"and `/search_tickets` commands with paginated **Load More** support, adds a\n"
+"**Create Ticket** conversation header action and visitor **Open tickets**\n"
+"sidebar section, supplies the `create_ticket` chatbot step and seeded **Helpdesk\n"
+"Bot**, and extends `im_livechat.report.channel` with `tickets_created`.\n"
+"Chatbot script saves validate every conversation path reaching **Create Ticket**\n"
+"passes a **Question Email** step first (path-based, branch-aware, sequence\n"
+"independent), and the ticket origin-channel read guard runs from create-values\n"
+"preparation so context-provided default channels are checked too.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Discuss Live Chat floating Create Ticket popover with visitor Open tickets sidebar](../../docs/assets/website_helpdesk_livechat/11-livechat-create-ticket-popover.png)\n"
+"\n"
+"![Seeded Helpdesk Bot script Create Ticket step modal](../../docs/assets/website_helpdesk_livechat/12-chatbot-create-ticket-step.png)\n"
+msgstr ""
+"# Web Sitesi IM Canlı Sohbet Yardım Masası\n"
+"\n"
+"`website_helpdesk` ve `website_livechat` modüllerini eşleştiren otomatik kurulan köprü. Etkin Yardım Masası ekipleri için Canlı Sohbet kanallarını otomatik oluşturur, **Canlı Sohbet Kullan** grubunu ve **Chatbot'lar** yapılandırma alt menüsünü eşitler, sayfalı **Daha Fazla Yükle** desteğiyle Discuss `/ticket` ve `/search_tickets` komutlarını kaydeder, bir **Bilet Oluştur** konuşma başlığı eylemi ve ziyaretçi **Açık biletler** kenar çubuğu bölümü ekler, `create_ticket` chatbot adımını ve tohumlanmış **Yardım Masası Botu**'nu sağlar ve `im_livechat.report.channel` modelini `tickets_created` ile genişletir.\n"
+"Chatbot komut dosyası kayıtları, **Bilet Oluştur**'a ulaşan her konuşma yolunun önce bir **Soru E-postası** adımından geçtiğini doğrular (yol tabanlı, dal farkındalıklı, sıradan bağımsız) ve bilet kaynak kanal okuma koruması, bağlamla sağlanan varsayılan kanalların da denetlenmesi için oluşturma değerleri hazırlığından çalışır.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Ziyaretçi Açık biletler kenar çubuğuyla Discuss Canlı Sohbet yüzen Bilet Oluştur açılır penceresi](../../docs/assets/website_helpdesk_livechat/11-livechat-create-ticket-popover.png)\n"
+"\n"
+"![Tohumlanmış Yardım Masası Botu komut dosyası Bilet Oluştur adımı penceresi](../../docs/assets/website_helpdesk_livechat/12-chatbot-create-ticket-step.png)\n"
+""
+
+#. module: website_helpdesk_livechat
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_livechat.helpdesk_team_view_form_livechat_bridge
+msgid ""
+"<i class=\"oi mt-1\" data-icon=\"lightbulb\" title=\"Available chat slash "
+"commands\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi mt-1\" data-icon=\"lightbulb\" title=\"Kullanılabilir sohbet eğik çizgi komutları\" aria-hidden=\"true\"/>"
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid ""
+"Add an Email question step earlier in script '%s' before a Create Ticket "
+"step."
+msgstr "'%s' komut dosyasında bir Bilet Oluştur adımından önce bir E-posta sorusu adımı ekleyin."
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_13_create_ticket
+msgid "All done — a ticket has been logged and confirmation is on its way."
+msgstr "Tamam — bir bilet kaydedildi ve onay yolda."
+
+#. module: website_helpdesk_livechat
+#: model:chatbot.script.answer,name:website_helpdesk_livechat.hb_ans_billing
+msgid "Billing or account inquiry"
+msgstr "Faturalama veya hesap sorgusu"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model,name:website_helpdesk_livechat.model_chatbot_script
+msgid "Chatbot Script"
+msgstr "Chatbot Komut Dosyası"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model,name:website_helpdesk_livechat.model_chatbot_script_step
+msgid "Chatbot Script Step"
+msgstr "Chatbot Komut Dosyası Adımı"
+
+#. module: website_helpdesk_livechat
+#: model:ir.ui.menu,name:website_helpdesk_livechat.chatbot_config
+msgid "Chatbots"
+msgstr "Chatbot'lar"
+
+#. module: website_helpdesk_livechat
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_livechat.helpdesk_team_view_form_livechat_bridge
+msgid "Configure Chatbots"
+msgstr "Chatbot'ları Yapılandır"
+
+#. module: website_helpdesk_livechat
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_livechat.helpdesk_team_view_form_livechat_bridge
+msgid "Configure Live Chat Channel"
+msgstr "Canlı Sohbet Kanalını Yapılandır"
+
+#. module: website_helpdesk_livechat
+#. odoo-javascript
+#: code:addons/website_helpdesk_livechat/static/src/core/web/thread_actions.js:0
+#: model:ir.model.fields.selection,name:website_helpdesk_livechat.selection__chatbot_script_step__step_type__create_ticket
+msgid "Create Ticket"
+msgstr "Bilet Oluştur"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model,website_form_label:website_helpdesk_livechat.model_helpdesk_ticket
+msgid "Create a Ticket"
+msgstr "Bilet Oluştur"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model,name:website_helpdesk_livechat.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Mesajlaşma Kanalı"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_chatbot_script__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_chatbot_script_step__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_helpdesk_team__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_im_livechat_report_channel__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_res_users__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_07_has_ref
+msgid "Do you have an existing customer reference code?"
+msgstr "Mevcut bir müşteri referans kodunuz var mı?"
+
+#. module: website_helpdesk_livechat
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_livechat.helpdesk_team_view_form_livechat_bridge
+msgid "Enter <strong>/search_tickets</strong> to look up existing tickets"
+msgstr "Mevcut biletlere bakmak için <strong>/search_tickets</strong> yazın"
+
+#. module: website_helpdesk_livechat
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_livechat.helpdesk_team_view_form_livechat_bridge
+msgid "Enter <strong>/ticket</strong> to log a new support ticket"
+msgstr "Yeni bir destek bileti kaydetmek için <strong>/ticket</strong> yazın"
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_09_ref_input
+msgid "Enter your customer reference code below."
+msgstr "Müşteri referans kodunuzu aşağıya girin."
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "Find matching helpdesk tickets with:"
+msgstr "Eşleşen yardım masası biletlerini şununla bulun:"
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_03_tech_ack
+msgid "Got it — let us collect a couple of quick product details."
+msgstr "Anladım — birkaç hızlı ürün bilgisi toplayalım."
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_11_summary
+msgid "Great, I have noted your details for the support queue."
+msgstr "Harika, destek kuyruğu için bilgilerinizi not aldım."
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_06_billing_ack
+msgid "Happy to assist with billing and account questions."
+msgstr "Faturalama ve hesap sorularında yardımcı olmaktan memnuniyet duyarım."
+
+#. module: website_helpdesk_livechat
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_discuss_channel__has_helpdesk_ticket
+msgid "Has Helpdesk Ticket"
+msgstr "Yardım Masası Bileti Var"
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_01_welcome
+msgid "Hello! I can route your question to the right support desk."
+msgstr "Merhaba! Sorunuzu doğru destek masasına yönlendirebilirim."
+
+#. module: website_helpdesk_livechat
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_livechat.discuss_channel_view_form_helpdesk_bridge
+msgid "Helpdesk"
+msgstr "Yardım Masası"
+
+#. module: website_helpdesk_livechat
+#: model:chatbot.script,title:website_helpdesk_livechat.chatbot_script_helpdesk_bot
+msgid "Helpdesk Bot"
+msgstr "Yardım Masası Botu"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model,name:website_helpdesk_livechat.model_helpdesk_team
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_chatbot_script_step__helpdesk_team_id
+msgid "Helpdesk Team"
+msgstr "Yardım Masası Ekibi"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model,name:website_helpdesk_livechat.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "Yardım Masası Bileti"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_chatbot_script__id
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_chatbot_script_step__id
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_discuss_channel__id
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_helpdesk_team__id
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_im_livechat_report_channel__id
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_helpdesk_team__use_website_helpdesk_livechat
+msgid "Live Chat"
+msgstr "Canlı Sohbet"
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "Live Chat Channels"
+msgstr "Canlı Sohbet Kanalları"
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "Live Chat Ticket"
+msgstr "Canlı Sohbet Bileti"
+
+#. module: website_helpdesk_livechat
+#: model:ir.module.module,summary:base.module_website_helpdesk_livechat
+msgid "Live Chat channels, Discuss ticket commands, and Helpdesk chatbot step"
+msgstr "Canlı Sohbet kanalları, Discuss bilet komutları ve Yardım Masası chatbot adımı"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model,name:website_helpdesk_livechat.model_im_livechat_report_channel
+msgid "Livechat Support Channel Report"
+msgstr "Canlı Sohbet Destek Kanalı Raporu"
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "Load More"
+msgstr "Daha Fazla Yükle"
+
+#. module: website_helpdesk_livechat
+#. odoo-javascript
+#: code:addons/website_helpdesk_livechat/static/src/core/web/channel_commands.js:0
+msgid "Log a new support request (/ticket subject)"
+msgstr "Yeni bir destek talebi kaydet (/ticket konu)"
+
+#. module: website_helpdesk_livechat
+#. odoo-javascript
+#: code:addons/website_helpdesk_livechat/static/src/core/web/channel_commands.js:0
+msgid "Look up existing support tickets (/search_tickets query)"
+msgstr "Mevcut destek biletlerine bak (/search_tickets sorgu)"
+
+#. module: website_helpdesk_livechat
+#: model:chatbot.script.answer,name:website_helpdesk_livechat.hb_ans_ref_no
+msgid "No"
+msgstr "Hayır"
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "No Helpdesk team currently has Live Chat enabled."
+msgstr "Şu anda hiçbir Yardım Masası ekibinde Canlı Sohbet etkin değil."
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "No matching tickets found for"
+msgstr "Eşleşen bilet bulunamadı:"
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_08_ref_no_msg
+msgid "No problem — we can look up your account using your email."
+msgstr "Sorun değil — hesabınıza e-postanızı kullanarak bakabiliriz."
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "Open a support ticket directly from this chat with:"
+msgstr "Doğrudan bu sohbetten şununla destek bileti açın:"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_helpdesk_ticket__origin_channel_id
+msgid "Origin Live Chat"
+msgstr "Kaynak Canlı Sohbet"
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_10_issue
+msgid "Please briefly describe the issue you are experiencing."
+msgstr "Lütfen yaşadığınız sorunu kısaca açıklayın."
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_04_serial
+msgid "Please share the product or serial number involved."
+msgstr "Lütfen ilgili ürün veya seri numarasını paylaşın."
+
+#. module: website_helpdesk_livechat
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_chatbot_script_step__step_type
+msgid "Step Type"
+msgstr "Adım Türü"
+
+#. module: website_helpdesk_livechat
+#: model:chatbot.script.answer,name:website_helpdesk_livechat.hb_ans_technical
+msgid "Technical question"
+msgstr "Teknik soru"
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_05_serial_thanks
+msgid "Thanks — that helps our engineers diagnose faster."
+msgstr "Teşekkürler — bu, mühendislerimizin daha hızlı teşhis koymasına yardımcı olur."
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_chatbot_script__ticket_count
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_discuss_channel__ticket_ids
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_livechat.chatbot_script_view_form_helpdesk_bridge
+msgid "Tickets"
+msgstr "Biletler"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model.fields,field_description:website_helpdesk_livechat.field_im_livechat_report_channel__tickets_created
+msgid "Tickets created"
+msgstr "Oluşturulan biletler"
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "Try searching by tag, reference, subject, or customer using"
+msgstr "Etiket, referans, konu veya müşteriye göre şununla aramayı deneyin:"
+
+#. module: website_helpdesk_livechat
+#: model:res.groups,name:website_helpdesk_livechat.group_use_website_helpdesk_livechat
+msgid "Use Live Chat"
+msgstr "Canlı Sohbet Kullan"
+
+#. module: website_helpdesk_livechat
+#: model:ir.model,name:website_helpdesk_livechat.model_res_users
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: website_helpdesk_livechat
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_livechat.helpdesk_ticket_view_form_livechat_bridge
+msgid "View Live Chat"
+msgstr "Canlı Sohbeti Görüntüle"
+
+#. module: website_helpdesk_livechat
+#: model:ir.module.module,shortdesc:base.module_website_helpdesk_livechat
+msgid "Website IM Livechat Helpdesk"
+msgstr "Web Sitesi IM Canlı Sohbet Yardım Masası"
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_12_email
+msgid "What email address should we send updates to?"
+msgstr "Güncellemeleri hangi e-posta adresine göndermeliyiz?"
+
+#. module: website_helpdesk_livechat
+#: model_terms:chatbot.script.step,message:website_helpdesk_livechat.hb_step_02_topic
+msgid "What type of help do you need today?"
+msgstr "Bugün ne tür bir yardıma ihtiyacınız var?"
+
+#. module: website_helpdesk_livechat
+#: model:chatbot.script.answer,name:website_helpdesk_livechat.hb_ans_ref_yes
+msgid "Yes"
+msgstr "Evet"
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "Your support ticket (#%s) is logged and queued for our team."
+msgstr "Destek biletiniz (#%s) kaydedildi ve ekibimiz için kuyruğa alındı."
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "created a new ticket:"
+msgstr "yeni bir bilet oluşturdu:"
+
+#. module: website_helpdesk_livechat
+#. odoo-javascript
+#: code:addons/website_helpdesk_livechat/static/src/core/web/thread_actions.js:0
+msgid "e.g. Damaged shipment reported"
+msgstr "örn. Hasarlı gönderi bildirildi"
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "keywords or tag"
+msgstr "anahtar kelime veya etiket"
+
+#. module: website_helpdesk_livechat
+#. odoo-python
+#: code:addons/website_helpdesk_livechat/models/livechat_bridge.py:0
+msgid "ticket summary"
+msgstr "bilet özeti"

@@ -1,0 +1,136 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_helpdesk_knowledge
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:56+0000\n"
+"PO-Revision-Date: 2026-12-30 13:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_helpdesk_knowledge
+#: model:ir.module.module,description:base.module_website_helpdesk_knowledge
+msgid ""
+"# Helpdesk Knowledge\n"
+"\n"
+"Auto-installed bridge pairing `website_helpdesk` with `knowledge`. Surfaces\n"
+"published documentation articles and scoped search results inside the Help\n"
+"Center, adds the team root article selector, and blocks unpublishing, archiving,\n"
+"deleting, or re-parenting an assigned root article.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Yardım Masası Bilgi Birikimi\n"
+"\n"
+"`website_helpdesk` ve `knowledge` modüllerini eşleştiren otomatik kurulan köprü. Yardım Merkezi içinde yayınlanmış belgelendirme makalelerini ve kapsamlı arama sonuçlarını gösterir, ekip kök makale seçicisini ekler ve atanmış bir kök makalenin yayından kaldırılmasını, arşivlenmesini, silinmesini veya başka bir makalenin altına taşınmasını engeller.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: website_helpdesk_knowledge
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_knowledge.search_result
+msgid "<span>|</span>"
+msgstr "<span>|</span>"
+
+#. module: website_helpdesk_knowledge
+#: model:ir.model.fields,field_description:website_helpdesk_knowledge.field_helpdesk_team__website_article_id
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_knowledge.helpdesk_team_view_form_knowledge_bridge
+msgid "Article"
+msgstr "Makale"
+
+#. module: website_helpdesk_knowledge
+#. odoo-python
+#: code:addons/website_helpdesk_knowledge/models/knowledge_bridge.py:0
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_knowledge.knowledge_base_articles_card
+msgid "Articles"
+msgstr "Makaleler"
+
+#. module: website_helpdesk_knowledge
+#. odoo-python
+#: code:addons/website_helpdesk_knowledge/models/knowledge_bridge.py:0
+msgid ""
+"Articles assigned as the Help Center root for team '%s' cannot be "
+"unpublished, archived, or nested beneath another article."
+msgstr "'%s' ekibinin Yardım Merkezi kökü olarak atanan makaleler yayından kaldırılamaz, arşivlenemez veya başka bir makalenin altına yerleştirilemez."
+
+#. module: website_helpdesk_knowledge
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_knowledge.knowledge_base_articles_card
+msgid "Browse articles"
+msgstr "Makalelere göz atın"
+
+#. module: website_helpdesk_knowledge
+#: model:ir.module.module,summary:base.module_website_helpdesk_knowledge
+msgid ""
+"Connects Helpdesk teams and Help Center search with published Knowledge "
+"articles"
+msgstr "Yardım Masası ekiplerini ve Yardım Merkezi aramasını yayınlanmış Bilgi Birikimi makaleleriyle bağlar"
+
+#. module: website_helpdesk_knowledge
+#. odoo-python
+#: code:addons/website_helpdesk_knowledge/models/knowledge_bridge.py:0
+msgid "Detach this article from Helpdesk team '%s' before deleting it."
+msgstr "Bu makaleyi silmeden önce '%s' Yardım Masası ekibinden ayırın."
+
+#. module: website_helpdesk_knowledge
+#: model:ir.model.fields,field_description:website_helpdesk_knowledge.field_helpdesk_team__show_knowledge_base_article
+msgid "Display Knowledge Articles Card"
+msgstr "Bilgi Birikimi Makaleleri Kartını Göster"
+
+#. module: website_helpdesk_knowledge
+#: model:ir.model.fields,field_description:website_helpdesk_knowledge.field_helpdesk_team__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_knowledge.field_knowledge_article__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_helpdesk_knowledge
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_knowledge.knowledge_base_articles_card
+msgid "Explore step-by-step documentation for quick answers."
+msgstr "Hızlı yanıtlar için adım adım belgelendirmeye göz atın."
+
+#. module: website_helpdesk_knowledge
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_knowledge.search_result
+msgid "Favorite"
+msgstr "Favori"
+
+#. module: website_helpdesk_knowledge
+#: model:ir.model.fields,field_description:website_helpdesk_knowledge.field_helpdesk_team__website_latest_articles
+msgid "Featured Help Articles"
+msgstr "Öne Çıkan Yardım Makaleleri"
+
+#. module: website_helpdesk_knowledge
+#: model:ir.module.module,shortdesc:base.module_website_helpdesk_knowledge
+msgid "Helpdesk Knowledge"
+msgstr "Yardım Masası Bilgi Birikimi"
+
+#. module: website_helpdesk_knowledge
+#: model:ir.model,name:website_helpdesk_knowledge.model_helpdesk_team
+msgid "Helpdesk Team"
+msgstr "Yardım Masası Ekibi"
+
+#. module: website_helpdesk_knowledge
+#: model:ir.model.fields,field_description:website_helpdesk_knowledge.field_helpdesk_team__id
+#: model:ir.model.fields,field_description:website_helpdesk_knowledge.field_knowledge_article__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_helpdesk_knowledge
+#: model:ir.model,name:website_helpdesk_knowledge.model_knowledge_article
+msgid "Knowledge Article"
+msgstr "Bilgi Birikimi Makalesi"
+
+#. module: website_helpdesk_knowledge
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_knowledge.search_result
+msgid "by"
+msgstr "tarafından"

@@ -1,0 +1,49 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_helpdesk_slides_forum
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:56+0000\n"
+"PO-Revision-Date: 2026-12-30 13:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_helpdesk_slides_forum
+#: model:ir.module.module,description:base.module_website_helpdesk_slides_forum
+msgid ""
+"# Website Slides Forum Helpdesk\n"
+"\n"
+"Auto-installed bridge suppressing the redundant eLearning courses directory link\n"
+"when rendering a Helpdesk team's multi-forum listing at `/helpdesk/<team>/forums`.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Web Sitesi Slaytlar Forum Yardım Masası\n"
+"\n"
+"Otomatik kurulan köprü; bir Yardım Masası ekibinin `/helpdesk/<team>/forums` adresindeki çoklu forum listesini oluştururken gereksiz eLearning kurs dizini bağlantısını gizler.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: website_helpdesk_slides_forum
+#: model:ir.module.module,summary:base.module_website_helpdesk_slides_forum
+msgid ""
+"Hides duplicate eLearning course links on team multi-forum directory screens"
+msgstr "Ekip çoklu forum dizini ekranlarında yinelenen eLearning kurs bağlantılarını gizler"
+
+#. module: website_helpdesk_slides_forum
+#: model:ir.module.module,shortdesc:base.module_website_helpdesk_slides_forum
+msgid "Website Slides Forum Helpdesk"
+msgstr "Web Sitesi Slaytlar Forum Yardım Masası"

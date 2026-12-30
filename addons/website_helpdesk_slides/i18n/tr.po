@@ -1,0 +1,177 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_helpdesk_slides
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:56+0000\n"
+"PO-Revision-Date: 2026-12-30 13:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_helpdesk_slides
+#: model:ir.module.module,description:base.module_website_helpdesk_slides
+msgid ""
+"# Website Slides Helpdesk\n"
+"\n"
+"Auto-installed bridge connecting `website_helpdesk` with `website_slides`.\n"
+"Renders the Courses card in the Help Center, routes `/helpdesk/<team>/slides` to\n"
+"either a single linked course or a filtered catalog, adds courses and lessons to\n"
+"unified search, and displays a **Helpdesk Teams** smart button on course forms.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+msgstr ""
+"# Web Sitesi Slaytlar Yardım Masası\n"
+"\n"
+"`website_helpdesk` ve `website_slides` modüllerini birbirine bağlayan otomatik kurulan köprü. Yardım Merkezi'nde Kurslar kartını oluşturur, `/helpdesk/<team>/slides` adresini tek bir bağlı kursa veya filtrelenmiş bir kataloğa yönlendirir, birleşik aramaya kurs ve ders ekler ve kurs formlarında bir **Yardım Masası Ekipleri** akıllı düğmesi gösterir.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+""
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.helpdesk_courses
+msgid "- Courses"
+msgstr "- Kurslar"
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.helpdesk_courses
+msgid ""
+"<i class=\"oi\" data-icon=\"chevron_backward\" aria-hidden=\"true\"/>\n"
+"                        <span>Back to help</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"chevron_backward\" aria-hidden=\"true\"/>\n"
+"                        <span>Yardıma dön</span>"
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.channel_search_result
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.helpdesk_courses
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.search_result
+msgid "<span>|</span>"
+msgstr "<span>|</span>"
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.knowledge_base_slides_card
+msgid "Build product fluency with structured lessons and tutorials."
+msgstr "Yapılandırılmış dersler ve eğiticilerle ürün hakimiyeti geliştirin."
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.search_result
+msgid "Comments"
+msgstr "Yorumlar"
+
+#. module: website_helpdesk_slides
+#: model:ir.model,name:website_helpdesk_slides.model_slide_channel
+msgid "Course"
+msgstr "Kurs"
+
+#. module: website_helpdesk_slides
+#. odoo-python
+#: code:addons/website_helpdesk_slides/models/slides_bridge.py:0
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_helpdesk_team__website_slide_channel_ids
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.helpdesk_courses
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.helpdesk_team_view_form_slides_bridge
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.knowledge_base_slides_card
+msgid "Courses"
+msgstr "Kurslar"
+
+#. module: website_helpdesk_slides
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_helpdesk_team__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_slide_channel__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_slide_slide__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_helpdesk_slides
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_helpdesk_team__show_knowledge_base_slide_channel
+msgid "Display eLearning Card"
+msgstr "eLearning Kartını Göster"
+
+#. module: website_helpdesk_slides
+#: model:ir.model,name:website_helpdesk_slides.model_helpdesk_team
+msgid "Helpdesk Team"
+msgstr "Yardım Masası Ekibi"
+
+#. module: website_helpdesk_slides
+#. odoo-python
+#: code:addons/website_helpdesk_slides/models/slides_bridge.py:0
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_slide_channel__helpdesk_team_ids
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.slide_channel_view_form_helpdesk_bridge
+msgid "Helpdesk Teams"
+msgstr "Yardım Masası Ekipleri"
+
+#. module: website_helpdesk_slides
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_slide_channel__helpdesk_team_count
+msgid "Helpdesk Teams Count"
+msgstr "Yardım Masası Ekibi Sayısı"
+
+#. module: website_helpdesk_slides
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_helpdesk_team__website_top_channels
+msgid "Highlighted Courses"
+msgstr "Öne Çıkan Kurslar"
+
+#. module: website_helpdesk_slides
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_helpdesk_team__id
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_slide_channel__id
+#: model:ir.model.fields,field_description:website_helpdesk_slides.field_slide_slide__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.channel_search_result
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.helpdesk_courses
+msgid "Lessons"
+msgstr "Dersler"
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.search_result
+msgid "Likes"
+msgstr "Beğeniler"
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.channel_search_result
+msgid "Members"
+msgstr "Üyeler"
+
+#. module: website_helpdesk_slides
+#: model:ir.model,name:website_helpdesk_slides.model_slide_slide
+msgid "Slide"
+msgstr "Slayt"
+
+#. module: website_helpdesk_slides
+#: model:ir.module.module,summary:base.module_website_helpdesk_slides
+msgid ""
+"Surfaces published eLearning courses and lessons inside the Help Center"
+msgstr "Yardım Merkezi'nde yayınlanan eLearning kurslarını ve dersleri gösterir"
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.knowledge_base_slides_card
+msgid "Take courses"
+msgstr "Derslere katıl"
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.channel_search_result
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.helpdesk_courses
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.search_result
+msgid "Views"
+msgstr "Görüntülemeler"
+
+#. module: website_helpdesk_slides
+#: model:ir.module.module,shortdesc:base.module_website_helpdesk_slides
+msgid "Website Slides Helpdesk"
+msgstr "Web Sitesi Slaytlar Yardım Masası"
+
+#. module: website_helpdesk_slides
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_slides.search_result
+msgid "by"
+msgstr "yazan"

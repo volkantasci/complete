@@ -1,0 +1,371 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_helpdesk_forum
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:56+0000\n"
+"PO-Revision-Date: 2026-12-30 13:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_helpdesk_forum
+#: model:ir.module.module,description:base.module_website_helpdesk_forum
+msgid ""
+"# Helpdesk: Help Center\n"
+"\n"
+"Auto-installed bridge pairing `website_forum` with `website_helpdesk`. Adds the\n"
+"Community card and unified forum search inside the Help Center, a **Share on\n"
+"Forum** modal wizard on tickets (with optional accepted answer creation), a\n"
+"**Create Ticket** dialog inside public forum question menus for Helpdesk users,\n"
+"and cross-navigation smart buttons.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"![Share on Forum wizard pre-filled from a Helpdesk ticket](../../docs/assets/website_helpdesk_forum/09-share-on-forum-wizard.png)\n"
+"\n"
+"![Public forum question Create Ticket dialog for Helpdesk agents](../../docs/assets/website_helpdesk_forum/10-forum-create-ticket-dialog.png)\n"
+msgstr ""
+"# Yardım Masası: Yardım Merkezi\n"
+"\n"
+"`website_forum` ve `website_helpdesk` modüllerini eşleştiren otomatik kurulan köprü. Yardım Merkezi içinde Topluluk kartını ve birleşik forum aramasını, biletler üzerinde bir **Forumda Paylaş** kalıcı sihirbazını (isteğe bağlı kabul edilmiş yanıt oluşturma ile), Yardım Masası kullanıcıları için genel forum soru menülerinde bir **Bilet Oluştur** diyaloğunu ve çapraz gezinme akıllı düğmelerini ekler.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"![Yardım Masası biletiyle önceden doldurulmuş Forumda Paylaş sihirbazı](../../docs/assets/website_helpdesk_forum/09-share-on-forum-wizard.png)\n"
+"\n"
+"![Yardım Masası aracıları için genel forum sorusu Bilet Oluştur diyaloğu](../../docs/assets/website_helpdesk_forum/10-forum-create-ticket-dialog.png)\n"
+""
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.search_result
+msgid ""
+"<i class=\"oi oi-filled\" data-icon=\"check_circle\" aria-hidden=\"true\"/>\n"
+"                        <span>Solved</span>"
+msgstr ""
+"<i class=\"oi oi-filled\" data-icon=\"check_circle\" aria-hidden=\"true\"/>\n"
+"                        <span>Çözüldü</span>"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.question_dropdown
+msgid ""
+"<i class=\"oi oi-fw\" data-icon=\"support\" aria-hidden=\"true\"/>\n"
+"                    <span>Create Ticket</span>"
+msgstr ""
+"<i class=\"oi oi-fw\" data-icon=\"support\" aria-hidden=\"true\"/>\n"
+"                    <span>Bilet Oluştur</span>"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.question_dropdown
+msgid ""
+"<i class=\"oi oi-fw\" data-icon=\"support\" aria-hidden=\"true\"/>\n"
+"                    <span>View Ticket</span>"
+msgstr ""
+"<i class=\"oi oi-fw\" data-icon=\"support\" aria-hidden=\"true\"/>\n"
+"                    <span>Bileti Görüntüle</span>"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.search_result
+msgid "<span>|</span>"
+msgstr "<span>|</span>"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__answer_content
+msgid "Answer"
+msgstr "Yanıt"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.search_result
+msgid "Answers"
+msgstr "Yanıtlar"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.footer
+msgid "Ask the Community"
+msgstr "Topluluğa Sorun"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.knowledge_base_forum_card
+msgid "Ask the community"
+msgstr "Topluluğa sorun"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.knowledge_base_forum_card
+msgid "Browse member questions and swap practical tips with peers."
+msgstr "Üye sorularına göz atın ve pratik ipuçlarını akranlarınızla paylaşın."
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket__can_share_forum
+msgid "Can Publish to Forum"
+msgstr "Foruma Yayınlanabilir"
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
+msgid "Choose a Helpdesk Team before creating a ticket."
+msgstr "Bilet oluşturmadan önce bir Yardım Masası Ekibi seçin."
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.knowledge_base_forum_card
+msgid "Community"
+msgstr "Topluluk"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket__use_website_helpdesk_forum
+msgid "Community Forum"
+msgstr "Topluluk Forumu"
+
+#. module: website_helpdesk_forum
+#: model:ir.module.module,summary:base.module_website_helpdesk_forum
+msgid "Connects Helpdesk teams and tickets with Website Community Forums"
+msgstr "Yardım Masası ekiplerini ve biletlerini Web Sitesi Topluluk Forumlarıyla bağlar"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.helpdesk_ticket_select_forum_wizard_view_form
+msgid "Create Post"
+msgstr "Gönderi Oluştur"
+
+#. module: website_helpdesk_forum
+#: model:ir.model,website_form_label:website_helpdesk_forum.model_helpdesk_ticket
+msgid "Create a Ticket"
+msgstr "Bilet Oluştur"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.helpdesk_ticket_select_forum_wizard_view_form
+msgid "Create and View Post"
+msgstr "Oluştur ve Gönderiyi Görüntüle"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__description
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.helpdesk_ticket_select_forum_wizard_view_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_team__show_knowledge_base_forum
+msgid "Display Community Forum Card"
+msgstr "Topluluk Forumu Kartını Göster"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_post__show_ticket
+msgid "Display Linked Ticket Action"
+msgstr "Bağlı Bilet Eylemini Göster"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_forum__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_post__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_team__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__display_name
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_website__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
+msgid "Enable Community Forum on team '%s' before linking posts."
+msgstr "Gönderileri bağlamadan önce '%s' ekibinde Topluluk Forumunu etkinleştirin."
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
+msgid "Escalated from forum discussion:"
+msgstr "Forum tartışmasından yükseltildi:"
+
+#. module: website_helpdesk_forum
+#: model:ir.model,name:website_helpdesk_forum.model_forum_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__forum_id
+msgid "Forum"
+msgstr "Forum"
+
+#. module: website_helpdesk_forum
+#: model:ir.model,name:website_helpdesk_forum.model_forum_post
+msgid "Forum Post"
+msgstr "Forum Gönderisi"
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket__forum_post_count
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.helpdesk_ticket_view_form_forum_bridge
+msgid "Forum Posts"
+msgstr "Forum Gönderileri"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_team__website_forum_ids
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.helpdesk_team_view_form_forum_bridge
+msgid "Forums"
+msgstr "Forumlar"
+
+#. module: website_helpdesk_forum
+#: model:ir.model,name:website_helpdesk_forum.model_helpdesk_team
+msgid "Helpdesk Team"
+msgstr "Yardım Masası Ekibi"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_forum__helpdesk_team_count
+msgid "Helpdesk Team Count"
+msgstr "Yardım Masası Ekibi Sayısı"
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_forum__helpdesk_team_ids
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.forum_forum_view_form_helpdesk_bridge
+msgid "Helpdesk Teams"
+msgstr "Yardım Masası Ekipleri"
+
+#. module: website_helpdesk_forum
+#: model:ir.model,name:website_helpdesk_forum.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "Yardım Masası Bileti"
+
+#. module: website_helpdesk_forum
+#: model:ir.module.module,shortdesc:base.module_website_helpdesk_forum
+msgid "Helpdesk: Help Center"
+msgstr "Yardım Masası: Yardım Merkezi"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_team__top_forum_posts
+msgid "Highlighted Forum Questions"
+msgstr "Öne Çıkan Forum Soruları"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_forum__id
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_post__id
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_team__id
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__id
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket__forum_post_ids
+msgid "Linked Forum Questions"
+msgstr "Bağlı Forum Soruları"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_post__ticket_id
+msgid "Linked Ticket"
+msgstr "Bağlı Bilet"
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
+msgid "No readable forum posts are attached to this ticket."
+msgstr "Bu bilete bağlı okunabilir forum gönderisi yok."
+
+#. module: website_helpdesk_forum
+#: model:ir.model,name:website_helpdesk_forum.model_helpdesk_ticket_select_forum_wizard
+msgid "Publish Helpdesk Ticket to Forum"
+msgstr "Yardım Masası Biletini Foruma Yayınla"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_forum_forum__filter_for_helpdesk_wizard
+msgid "Restrict to Ticket Team Forums"
+msgstr "Bilet Ekibi Forumlarıyla Sınırla"
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/wizards/share_forum_wizard.py:0
+msgid "Select a destination forum before publishing."
+msgstr "Yayınlamadan önce bir hedef forum seçin."
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
+#: model:ir.actions.act_window,name:website_helpdesk_forum.helpdesk_ticket_select_forum_wizard_action
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.helpdesk_ticket_select_forum_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.helpdesk_ticket_view_form_forum_bridge
+msgid "Share on Forum"
+msgstr "Forumda Paylaş"
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/wizards/share_forum_wizard.py:0
+msgid "Shared this ticket on the community forum:"
+msgstr "Bu bilet topluluk forumunda paylaşıldı:"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__tag_ids
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: website_helpdesk_forum
+#. odoo-python
+#: code:addons/website_helpdesk_forum/models/forum_bridge.py:0
+msgid "The selected forum question could not be found."
+msgstr "Seçilen forum sorusu bulunamadı."
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__ticket_id
+msgid "Ticket"
+msgstr "Bilet"
+
+#. module: website_helpdesk_forum
+#: model:ir.model.fields,field_description:website_helpdesk_forum.field_helpdesk_ticket_select_forum_wizard__title
+msgid "Title"
+msgstr "Başlık"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.search_result
+msgid "Views"
+msgstr "Görüntülemeler"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.search_result
+msgid "Votes"
+msgstr "Oylamalar"
+
+#. module: website_helpdesk_forum
+#: model:ir.model,name:website_helpdesk_forum.model_website
+msgid "Website"
+msgstr "Websitesi"
+
+#. module: website_helpdesk_forum
+#: model_terms:ir.ui.view,arch_db:website_helpdesk_forum.search_result
+msgid "by"
+msgstr "yazan"
