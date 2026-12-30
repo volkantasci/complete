@@ -1,0 +1,169 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_restaurant_preparation_display
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:54+0000\n"
+"PO-Revision-Date: 2026-12-30 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.module.module,description:base.module_pos_restaurant_preparation_display
+msgid ""
+"# PoS Preparation Display Restaurant\n"
+"\n"
+"Kitchen Display bridge linking restaurant tables and courses with Complete's Preparation Display.\n"
+"\n"
+"- **Dependencies:** `pos_restaurant`, `pos_enterprise`\n"
+"- **Auto-Install:** Yes\n"
+"- **License:** AGPL-3\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Activates the **Kitchen Display** top-level menu entry after install.\n"
+"- Groups preparation cards by table and course, showing guest counts and an amber **Pending** badge for unfired courses.\n"
+"- Pairs multi-card tables with shared colour tints and tracks course firing, table transfer, split-bill stage inheritance and internal-note history. When a split empties a source preparation line, the source line is kept with its stage and last-stage links cleared (it leaves the open preparation list) while the new line inherits the source stage, last stage, done flag, last-stage-change time and displays.\n"
+"- Seeds a default restaurant Kitchen Display (`To cook`, `Ready`, `Completed`) when the restaurant onboarding config already exists.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=pos_restaurant_preparation_display\n"
+"```\n"
+msgstr ""
+"# PoS Hazırlık Ekranı Restoran\n"
+"\n"
+"Restoran masalarını ve kurslarını Complete'in Hazırlık Ekranı ile "
+"bağlayan Mutfak Ekranı köprüsü.\n"
+"\n"
+"- **Bağımlılıklar:** `pos_restaurant`, `pos_enterprise`\n"
+"- **Otomatik Kurulum:** Evet\n"
+"- **Lisans:** AGPL-3\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Kurulumdan sonra üst düzey **Mutfak Ekranı** menü girişini "
+"etkinleştirir.\n"
+"- Hazırlık kartlarını masa ve kursa göre gruplar; misafir sayılarını ve "
+"ateşlenmemiş kurslar için amber bir **Beklemede** rozetini gösterir.\n"
+"- Çok kartlı masaları ortak renk tonlarıyla eşler; kurs ateşlemesi, "
+"masa transferi, bölünmüş hesap aşama devralması ve iç not geçmişini "
+"izler. Bir bölme kaynak hazırlık satırını boşalttığında kaynak satır, "
+"aşaması ve son aşama bağlantıları temizlenmiş olarak korunur (açık "
+"hazırlık listesinden çıkar), yeni satır ise kaynak aşamayı, son "
+"aşamayı, yapıldı bayrağını, son aşama değişim zamanını ve ekranları "
+"devralır.\n"
+"- Restoran katılım yapılandırması zaten varsa varsayılan bir restoran "
+"Mutfak Ekranı (`Pişirilecek`, `Hazır`, `Tamamlandı`) oluşturur.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=pos_restaurant_preparation_display\n"
+"```\n"
+""
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_config__display_name
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_order__display_name
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_order_line__display_name
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_prep_display__display_name
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_prep_line__display_name
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_prep_order__display_name
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_restaurant_floor__display_name
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_restaurant_order_course__display_name
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_restaurant_table__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_config__id
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_order__id
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_order_line__id
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_prep_display__id
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_prep_line__id
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_prep_order__id
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_restaurant_floor__id
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_restaurant_order_course__id
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_restaurant_table__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.module.module,summary:base.module_pos_restaurant_preparation_display
+msgid ""
+"Kitchen Display bridge for restaurant tables, courses, split bills and "
+"firing"
+msgstr ""
+"Restoran masaları, kurslar, bölünmüş hesaplar ve ateşleme için Mutfak "
+"Ekranı köprüsü"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model,name:pos_restaurant_preparation_display.model_restaurant_order_course
+msgid "POS Restaurant Order Course"
+msgstr "PoS Restoran Sipariş Kursu"
+
+#. module: pos_restaurant_preparation_display
+#. odoo-javascript
+#: code:addons/pos_restaurant_preparation_display/static/src/prep_display/restaurant_patch.xml:0
+msgid "Pending"
+msgstr "Beklemede"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.module.module,shortdesc:base.module_pos_restaurant_preparation_display
+msgid "PoS Preparation Display Restaurant"
+msgstr "PoS Hazırlık Ekranı Restoran"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model,name:pos_restaurant_preparation_display.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Satış Noktası Yapılandırması"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model,name:pos_restaurant_preparation_display.model_pos_order
+msgid "Point of Sale Order"
+msgstr "Satış Noktası Siparişi"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model,name:pos_restaurant_preparation_display.model_pos_order_line
+msgid "Point of Sale Order Line"
+msgstr "Satış Noktası Sipariş Satırı"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model,name:pos_restaurant_preparation_display.model_pos_prep_line
+msgid "Pos Preparation Line"
+msgstr "PoS Hazırlık Satırı"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model,name:pos_restaurant_preparation_display.model_pos_prep_order
+msgid "Pos Preparation Order"
+msgstr "PoS Hazırlık Siparişi"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model.fields,field_description:pos_restaurant_preparation_display.field_pos_prep_order__pos_course_id
+msgid "Preparation Course"
+msgstr "Hazırlık Kursu"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model,name:pos_restaurant_preparation_display.model_pos_prep_display
+msgid "Preparation Display"
+msgstr "Hazırlık Ekranı"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model,name:pos_restaurant_preparation_display.model_restaurant_floor
+msgid "Restaurant Floor"
+msgstr "Restoran Katı"
+
+#. module: pos_restaurant_preparation_display
+#: model:ir.model,name:pos_restaurant_preparation_display.model_restaurant_table
+msgid "Restaurant Table"
+msgstr "Restoran Masası"

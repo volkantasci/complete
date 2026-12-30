@@ -1,0 +1,710 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_settle_due
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:54+0000\n"
+"PO-Revision-Date: 2026-12-30 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pos_settle_due
+#: model:ir.module.module,description:base.module_pos_settle_due
+msgid ""
+"# Point of Sale Settle Due (`pos_settle_due`)\n"
+"\n"
+"Cashiers with Accounting Read-Only or Billing rights can see customer\n"
+"receivable balances and credit-limit warnings in the Point of Sale customer\n"
+"list, settle open customer invoices, credit notes and receipts from the\n"
+"register, and record customer deposits against the customer receivable account.\n"
+"\n"
+"Depends only on `point_of_sale`; installs itself automatically (`auto_install`)\n"
+"when Point of Sale is installed. No menu and no settings screen are added.\n"
+"\n"
+"## Scope\n"
+"\n"
+"- `res.partner` gains non-stored receivable fields (`total_due`,\n"
+"  `total_overdue`, `total_all_due`, `total_all_due_abs`, `total_all_overdue`,\n"
+"  `invoices_amount_due`) visible to Accounting Read-Only and Billing groups. They\n"
+"  are exposed to the POS data loader only for those users, converted to the POS\n"
+"  register currency when it differs from the company currency.\n"
+"- `res.partner.get_total_due` refreshes balances for the customer list and after\n"
+"  settlements or deposits. `res.partner.deposit_money_from_pos` posts POS payment\n"
+"  lines on the commercial partner's receivable account.\n"
+"- `account.move.settle_invoices_from_pos` creates POS payment lines for the open\n"
+"  session and reconciles them sequentially against the selected invoices' open\n"
+"  receivable lines with `skip_invoice_sync=True`. It also resolves open transfer\n"
+"  receivable lines left by a closed POS session (for example a Pay Later order\n"
+"  closed into a session invoice and its transfer entry). Credit notes are netted\n"
+"  against the selected invoices first.\n"
+"- The `account.move.due.list` list view (`due_account_move_list_view`) supplies\n"
+"  the **Invoices** multi-select modal with relative due dates, total and due sums\n"
+"  and payment-state pills.\n"
+"- POS frontend (`point_of_sale._assets_pos`): customer list balances and credit\n"
+"  limit, amber **Credit limit reached!** banner, **Settle invoices** and\n"
+"  **Deposit money** row actions, temporary settlement/deposit order on the\n"
+"  Payment Screen (no Pay Later methods, forced invoice mode and locked customer\n"
+"  during settlement, hidden change status and dynamic deposit amount during\n"
+"  deposit), confirmation before discarding or posting a deposit, and balanced\n"
+"  booking through the POS session.\n"
+"\n"
+"## Rulings that affect behaviour\n"
+"\n"
+"- Only users holding `account.group_account_readonly` or\n"
+"  `account.group_account_invoice` receive the due fields, `account.move` POS\n"
+"  metadata and config view ID; other cashiers get the standard payload with no\n"
+"  receivable fields or invoice model.\n"
+"- Pay Later is rejected for both settlement and deposit. Only cash and bank\n"
+"  payment methods are accepted; amounts must be positive.\n"
+"- Deposit posts to the commercial partner's receivable account, even when the\n"
+"  selected contact is a child contact. A deposit larger than the open due leaves\n"
+"  a negative receivable (shown as **Deposited** in the customer list).\n"
+"- Settlement requires the exact total due without change; validating with Pay\n"
+"  Later or non-zero change is blocked on the Payment Screen. A zero-amount deposit\n"
+"  cannot be validated.\n"
+"- The Invoices modal lists posted open/partial customer invoices, receipts and\n"
+"  credit notes for the partner's commercial partner. Credit notes reduce the\n"
+"  settlement total (synthetic line with a negative amount).\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 035-wave-d7-pos-displays from the slice\n"
+"specification (`complete-specs/slices/035-wave-d7-pos-displays`).\n"
+"\n"
+"## Tests\n"
+"\n"
+"| Layer | Where |\n"
+"|---|---|\n"
+"| Manifest, view and install checks | `tests/test_install.py` |\n"
+"| Receivable computation, POS data gating, currency conversion, settlement, POS\n"
+"  transfer lines, deposits and access checks | `tests/test_pos_settle_due.py` |\n"
+"\n"
+"Run on a fresh database clone with:\n"
+"\n"
+"```\n"
+"odoo -d <db> -i pos_settle_due --without-demo=all --stop-after-init\n"
+"odoo -d <db> -u pos_settle_due --test-tags /pos_settle_due --without-demo=all --stop-after-init\n"
+"```"
+msgstr ""
+"# Satış Noktası Vadesi Gelen (`pos_settle_due`)\n"
+"\n"
+"Muhasebe Salt Okunur veya Faturalama haklarına sahip kasiyerler, Satış "
+"Noktası müşteri listesinde müşteri alacak bakiyelerini ve kredi limiti "
+"uyarılarını görebilir, açık müşteri faturalarını, iade faturalarını ve "
+"makbuzlarını kasadan kapatabilir ve müşteri alacak hesabına müşteri "
+"mevduatı kaydedebilir.\n"
+"\n"
+"Yalnızca `point_of_sale` modülüne bağlıdır; Satış Noktası kurulduğunda "
+"kendisini otomatik olarak kurar (`auto_install`). Menü veya ayar ekranı "
+"eklenmez.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- `res.partner`, Muhasebe Salt Okunur ve Faturalama gruplarına görünür, "
+"saklanmayan alacak alanları kazanır (`total_due`, `total_overdue`, "
+"`total_all_due`, `total_all_due_abs`, `total_all_overdue`, "
+"`invoices_amount_due`). Bu alanlar POS veri yükleyicisine yalnızca bu "
+"kullanıcılar için açılır; şirket para biriminden farklıysa POS kasa "
+"para birimine çevrilir.\n"
+"- `res.partner.get_total_due`, müşteri listesi için bakiyeleri ve "
+"mutabakat veya mevduat sonrasında bakiyeleri yeniler. "
+"`res.partner.deposit_money_from_pos`, ticari iş ortağının alacak "
+"hesabına POS ödeme satırları kaydeder.\n"
+"- `account.move.settle_invoices_from_pos`, açık oturum için POS ödeme "
+"satırları oluşturur ve bunları `skip_invoice_sync=True` ile seçili "
+"faturaların açık alacak satırlarına sırayla uzlaştırır. Ayrıca kapanmış "
+"bir POS oturumundan kalan açık transfer alacak satırlarını çözer "
+"(örneğin bir Sonra Öde siparişinin oturum faturasına ve transfer "
+"kaydına kapatılması). İade faturaları ilk önce seçili faturalarla "
+"mahsuplaştırılır.\n"
+"- `account.move.due.list` liste görünümü "
+"(`due_account_move_list_view`), **Faturalar** çoklu seçim penceresini "
+"göreli vade tarihleri, toplam ve vadesi gelen toplamlar ve ödeme durumu "
+"rozetleriyle sağlar.\n"
+"- POS ön yüzü (`point_of_sale._assets_pos`): müşteri listesi bakiyeleri "
+"ve kredi limiti, amber **Kredi limitine ulaşıldı!** başlığı, "
+"**Faturaları kapat** ve **Para yatır** satır eylemleri, Ödeme Ekranında "
+"geçici mutabakat/mevduat siparişi (Sonra Öde yöntemleri yok, mutabakat "
+"sırasında zorunlu fatura modu ve kilitli müşteri, mevduat sırasında "
+"gizli para üstü durumu ve dinamik mevduat tutarı), mevduatı silmeden "
+"veya kaydetmeden önce onay ve POS oturumu üzerinden dengeli kayıt.\n"
+"\n"
+"## Davranışı etkileyen kararlar\n"
+"\n"
+"- Yalnızca `account.group_account_readonly` veya "
+"`account.group_account_invoice` gruplarına sahip kullanıcılar vadesi "
+"gelen alanları, `account.move` POS meta verilerini ve yapılandırma "
+"görünümü kimliğini alır; diğer kasiyerler alacak alanı veya fatura "
+"modeli olmadan standart yükü alır.\n"
+"- Sonra Öde hem mutabakat hem de mevduat için reddedilir. Yalnızca "
+"nakit ve banka ödeme yöntemleri kabul edilir; tutarlar pozitif "
+"olmalıdır.\n"
+"- Mevduat, seçili kişi alt kişi olsa bile ticari iş ortağının alacak "
+"hesabına kaydedilir. Açık vadesi gelen tutardan büyük bir mevduat "
+"negatif bir alacak bırakır (müşteri listesinde **Yatırıldı** olarak "
+"gösterilir).\n"
+"- Mutabakat, para üstü olmadan tam toplam vadesi gelen tutarı "
+"gerektirir; Sonra Öde veya sıfır dışı para üstüyle doğrulama Ödeme "
+"Ekranında engellenir. Sıfır tutarlı mevduat doğrulanamaz.\n"
+"- Faturalar penceresi, iş ortağının ticari iş ortağı için kaydedilmiş "
+"açık/kısmi müşteri faturalarını, makbuzları ve iade faturalarını "
+"listeler. İade faturaları mutabakat toplamını düşürür (negatif tutarlı "
+"sentetik satır).\n"
+"\n"
+"## Köken\n"
+"\n"
+"`complete-specs/slices/035-wave-d7-pos-displays` dilim belirtiminden "
+"035-wave-d7-pos-displays dilimi için temiz oda uygulaması.\n"
+"\n"
+"## Testler\n"
+"\n"
+"| Katman | Konum |\n"
+"|---|---|\n"
+"| Manifest, görünüm ve kurulum kontrolleri | `tests/test_install.py` |\n"
+"| Alacak hesaplaması, POS veri geçişi, para birimi dönüşümü, mutabakat, "
+"POS transfer satırları, mevduatlar ve erişim kontrolleri | "
+"`tests/test_pos_settle_due.py` |\n"
+"\n"
+"Yeni bir veritabanı kopyasında şununla çalıştırın:\n"
+"\n"
+"```\n"
+"odoo -d <db> -i pos_settle_due --without-demo=all --stop-after-init\n"
+"odoo -d <db> -u pos_settle_due --test-tags /pos_settle_due "
+"--without-demo=all --stop-after-init\n"
+"```"
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/res_partner.py:0
+msgid "A customer is required for a deposit."
+msgstr "Bir mevduat için müşteri gereklidir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "A customer is required for this operation."
+msgstr "Bu işlem için müşteri gereklidir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "A payment method is required for each payment line."
+msgstr "Her ödeme satırı için bir ödeme yöntemi gereklidir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/res_partner.py:0
+msgid "A positive deposit amount is required."
+msgstr "Pozitif bir mevduat tutarı gereklidir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid ""
+"Accounting Read-Only or Billing rights are required for this operation."
+msgstr ""
+"Bu işlem için Muhasebe Salt Okunur veya Faturalama hakları gereklidir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/account_move.py:0
+msgid "All selected documents must belong to the same customer."
+msgstr "Seçilen tüm belgeler aynı müşteriye ait olmalıdır."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Amount mismatch"
+msgstr "Tutar uyuşmazlığı"
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "An open point of sale session is required."
+msgstr "Açık bir satış noktası oturumu gereklidir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/res_partner.py:0
+msgid "At least one customer is required."
+msgstr "En az bir müşteri gereklidir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/account_move.py:0
+msgid "At least one payment line is required."
+msgstr "En az bir ödeme satırı gereklidir."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Change not allowed"
+msgstr "Para üstüne izin verilmiyor"
+
+#. module: pos_settle_due
+#: model:ir.model,name:pos_settle_due.model_res_company
+msgid "Company"
+msgstr "Firma"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Confirm deposit"
+msgstr "Mevduatı onayla"
+
+#. module: pos_settle_due
+#: model:ir.model,name:pos_settle_due.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: pos_settle_due
+#: model:ir.model,website_form_label:pos_settle_due.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/screens/payment_screen/payment_screen.xml:0
+#: code:addons/pos_settle_due/static/src/app/screens/product_screen/control_buttons/select_partner_button/select_partner_button.xml:0
+msgid "Credit limit reached"
+msgstr "Kredi limitine ulaşıldı"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/screens/partner_list/partner_list.xml:0
+msgid "Credit limit reached!"
+msgstr "Kredi limitine ulaşıldı!"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/screens/partner_list/partner_line/partner_line.xml:0
+msgid "Credit limit:"
+msgstr "Kredi limiti:"
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/res_partner.py:0
+msgid "Customer deposit from POS session %s"
+msgstr "POS oturumundan %s müşteri mevduatı"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Deposit"
+msgstr "Mevduat"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Deposit %s for %s?"
+msgstr "%s için %s mevduatı?"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/screens/partner_list/partner_line/partner_line.xml:0
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid "Deposit money"
+msgstr "Para yatır"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Deposit of %s recorded successfully."
+msgstr "%s mevduatı başarıyla kaydedildi."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/screens/partner_list/partner_line/partner_line.xml:0
+msgid "Deposited:"
+msgstr "Yatırıldı:"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid "Discard"
+msgstr "Sil"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid "Discard operation?"
+msgstr "İşlem silinsin mi?"
+
+#. module: pos_settle_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_account_move__display_name
+#: model:ir.model.fields,field_description:pos_settle_due.field_pos_config__display_name
+#: model:ir.model.fields,field_description:pos_settle_due.field_pos_session__display_name
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_company__display_name
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_partner__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: pos_settle_due
+#: model_terms:ir.ui.view,arch_db:pos_settle_due.due_account_move_list_view
+msgid "Due"
+msgstr "Vadesi Gelen"
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "Each payment line needs a payment method and an amount."
+msgstr "Her ödeme satırı bir ödeme yöntemi ve bir tutar gerektirir."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Enter a positive amount to deposit."
+msgstr "Yatırmak için pozitif bir tutar girin."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Enter a positive payment amount to settle the invoices."
+msgstr "Faturaları kapatmak için pozitif bir ödeme tutarı girin."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Error"
+msgstr "Hata"
+
+#. module: pos_settle_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_account_move__id
+#: model:ir.model.fields,field_description:pos_settle_due.field_pos_config__id
+#: model:ir.model.fields,field_description:pos_settle_due.field_pos_session__id
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_company__id
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Invoice settlement requires the exact amount without change."
+msgstr "Fatura mutabakatı para üstü olmadan tam tutarı gerektirir."
+
+#. module: pos_settle_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_location__invoices_amount_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_person__invoices_amount_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_partner__invoices_amount_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_users__invoices_amount_due
+msgid "Invoiced Amount Due"
+msgstr "Faturalanan Vadesi Gelen Tutar"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+#: model_terms:ir.ui.view,arch_db:pos_settle_due.due_account_move_list_view
+msgid "Invoices"
+msgstr "Faturalar"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Invoices settled successfully."
+msgstr "Faturalar başarıyla kapatıldı."
+
+#. module: pos_settle_due
+#: model:ir.model,name:pos_settle_due.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid "Keep"
+msgstr "Tut"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid "No cash or bank payment method is configured for deposits."
+msgstr "Mevduatlar için yapılandırılmış nakit veya banka ödeme yöntemi yok."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/account_move.py:0
+msgid "No open receivable line was found for the selected documents."
+msgstr "Seçilen belgeler için açık alacak satırı bulunamadı."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid ""
+"Only cash and bank payment methods can be used for customer settlement."
+msgstr ""
+"Müşteri mutabakatı için yalnızca nakit ve banka ödeme yöntemleri "
+"kullanılabilir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/account_move.py:0
+msgid ""
+"Only customer invoices, receipts and receivable entries can be settled."
+msgstr ""
+"Yalnızca müşteri faturaları, makbuzlar ve alacak kayıtları "
+"kapatılabilir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/account_move.py:0
+msgid "Only posted invoices, credit notes and receipts can be settled."
+msgstr ""
+"Yalnızca kaydedilmiş faturalar, iade faturaları ve makbuzlar "
+"kapatılabilir."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "Pay Later cannot be used for customer settlement or deposit."
+msgstr "Sonra Öde, müşteri mutabakatı veya mevduatı için kullanılamaz."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Pay Later cannot be used to settle invoices."
+msgstr "Sonra Öde, faturaları kapatmak için kullanılamaz."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Pay Later not allowed"
+msgstr "Sonra Öde'ye izin verilmiyor"
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "Payment amounts must be greater than zero."
+msgstr "Ödeme tutarları sıfırdan büyük olmalıdır."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "Payment lines are required."
+msgstr "Ödeme satırları gereklidir."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Payment required"
+msgstr "Ödeme gerekli"
+
+#. module: pos_settle_due
+#: model:ir.model,name:pos_settle_due.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Satış Noktası Yapılandırması"
+
+#. module: pos_settle_due
+#: model:ir.model,name:pos_settle_due.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Satış Noktası Oturumu"
+
+#. module: pos_settle_due
+#: model:ir.module.module,shortdesc:base.module_pos_settle_due
+msgid "Point of Sale Settle Due"
+msgstr "Satış Noktası Vadesi Gelen"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Positive deposit required"
+msgstr "Pozitif mevduat gerekli"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "Select a payment method to settle the invoices."
+msgstr "Faturaları kapatmak için bir ödeme yöntemi seçin."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/account_move.py:0
+msgid "Select at least one invoice to settle."
+msgstr "Kapatmak için en az bir fatura seçin."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/account_move.py:0
+msgid "Selected documents belong to several companies."
+msgstr "Seçili belgeler birden fazla firmaya aittir."
+
+#. module: pos_settle_due
+#: model:ir.module.module,summary:base.module_pos_settle_due
+msgid "Settle customer invoices and deposit money from the Point of Sale"
+msgstr "Müşteri faturalarını kapatın ve Satış Noktasından para yatırın"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/screens/partner_list/partner_line/partner_line.xml:0
+msgid "Settle invoices"
+msgstr "Faturaları kapat"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid "Settlement"
+msgstr "Mutabakat"
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/account_move.py:0
+msgid "Settlement from POS session %s"
+msgstr "POS oturumundan %s mutabakatı"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid "Settlement in progress"
+msgstr "Mutabakat sürüyor"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid ""
+"The customer cannot be changed while an invoice settlement or deposit is in "
+"progress."
+msgstr "Fatura mutabakatı veya mevduat sürerken müşteri değiştirilemez."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "The customer no longer exists."
+msgstr "Müşteri artık mevcut değil."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid "The deposit in progress will be discarded. Do you want to continue?"
+msgstr "Sürmekte olan mevduat silinecek. Devam etmek istiyor musunuz?"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/services/pos_store.js:0
+msgid ""
+"The invoice settlement in progress will be discarded. Do you want to "
+"continue?"
+msgstr ""
+"Sürmekte olan fatura mutabakatı silinecek. Devam etmek istiyor musunuz?"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "The operation could not be completed."
+msgstr "İşlem tamamlanamadı."
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/utils/order_payment_validation.js:0
+msgid "The paid amount must equal the total due of the selected invoices."
+msgstr ""
+"Ödenen tutar, seçili faturaların toplam vadesi gelen tutarına eşit "
+"olmalıdır."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "The payment amount is invalid."
+msgstr "Ödeme tutarı geçersiz."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "The payment method %s is not configured on this point of sale."
+msgstr "%s ödeme yöntemi bu satış noktasında yapılandırılmamış."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "The payment method belongs to another company."
+msgstr "Ödeme yöntemi başka bir firmaya ait."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/account_move.py:0
+msgid "The point of sale session belongs to another company."
+msgstr "Satış noktası oturumu başka bir firmaya ait."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "The point of sale session must be open."
+msgstr "Satış noktası oturumu açık olmalıdır."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "The point of sale session no longer exists."
+msgstr "Satış noktası oturumu artık mevcut değil."
+
+#. module: pos_settle_due
+#. odoo-python
+#: code:addons/pos_settle_due/models/common.py:0
+msgid "The selected payment method does not exist."
+msgstr "Seçili ödeme yöntemi mevcut değil."
+
+#. module: pos_settle_due
+#: model_terms:ir.ui.view,arch_db:pos_settle_due.due_account_move_list_view
+msgid "Total"
+msgstr "Toplam"
+
+#. module: pos_settle_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_location__total_all_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_person__total_all_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_partner__total_all_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_users__total_all_due
+msgid "Total All Due"
+msgstr "Toplam Tüm Vadesi Gelen"
+
+#. module: pos_settle_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_location__total_all_due_abs
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_person__total_all_due_abs
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_partner__total_all_due_abs
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_users__total_all_due_abs
+msgid "Total All Due (Absolute)"
+msgstr "Toplam Tüm Vadesi Gelen (Mutlak)"
+
+#. module: pos_settle_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_location__total_all_overdue
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_person__total_all_overdue
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_partner__total_all_overdue
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_users__total_all_overdue
+msgid "Total All Overdue"
+msgstr "Toplam Tüm Vadesi Geçmiş"
+
+#. module: pos_settle_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_location__total_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_person__total_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_partner__total_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_users__total_due
+#: model_terms:ir.ui.view,arch_db:pos_settle_due.due_account_move_list_view
+msgid "Total Due"
+msgstr "Toplam Vadesi Gelen"
+
+#. module: pos_settle_due
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_location__total_overdue
+#: model:ir.model.fields,field_description:pos_settle_due.field_fsm_person__total_overdue
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_partner__total_overdue
+#: model:ir.model.fields,field_description:pos_settle_due.field_res_users__total_overdue
+msgid "Total Overdue"
+msgstr "Toplam Vadesi Geçmiş"
+
+#. module: pos_settle_due
+#. odoo-javascript
+#: code:addons/pos_settle_due/static/src/app/screens/partner_list/partner_line/partner_line.xml:0
+msgid "Total due:"
+msgstr "Toplam vadesi gelen:"

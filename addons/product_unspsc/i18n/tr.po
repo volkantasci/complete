@@ -1,0 +1,3180 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* product_unspsc
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:55+0000\n"
+"PO-Revision-Date: 2026-12-30 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: product_unspsc
+#: model:ir.module.module,description:base.module_product_unspsc
+msgid ""
+"# UNSPSC Product Codes (`product_unspsc`)\n"
+"\n"
+"United Nations Standard Products and Services Code classification catalog\n"
+"for products and units of measure.\n"
+"\n"
+"## Provides\n"
+"\n"
+"- Searchable `product.unspsc.code` catalog with code/name display and\n"
+"  active filtering for product and UoM categories.\n"
+"- UNSPSC links on product templates and units of measure.\n"
+"- Idempotent `post_init_hook` seed of clean-room public-standard codes and\n"
+"  a clean `uninstall_hook` that removes only owned records (Q5).\n"
+"\n"
+"## Dependencies\n"
+"\n"
+"`account`.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [UNSPSC Codes](../../docs/assets/product_unspsc/unspsc_codes.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Clean-room implementation for slice 038-wave-d10-compliance-imports-saas\n"
+"from the locked slice specification.\n"
+msgstr ""
+"# UNSPSC Ürün Kodları (`product_unspsc`)\n"
+"\n"
+"Ürünler ve ölçü birimleri için Birleşmiş Milletler Standart Ürün ve "
+"Hizmet Kodu sınıflandırma kataloğu.\n"
+"\n"
+"## Sağladıkları\n"
+"\n"
+"- Ürün ve Ölçü Birimi kategorileri için kod/ad görünümü ve etkin "
+"filtrelemeli aranabilir `product.unspsc.code` kataloğu.\n"
+"- Ürün şablonları ve ölçü birimlerinde UNSPSC bağlantıları.\n"
+"- Temiz oda kamu standardı kodlarının tekrarlanabilir `post_init_hook` "
+"tohumlaması ve yalnızca sahip olunan kayıtları kaldıran temiz bir "
+"`uninstall_hook` (Q5).\n"
+"\n"
+"## Bağımlılıklar\n"
+"\n"
+"`account`.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [UNSPSC Kodları](../../docs/assets/product_unspsc/unspsc_codes.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"038-wave-d10-compliance-imports-saas dilimi için kilitli dilim "
+"belirtiminden temiz oda uygulaması.\n"
+""
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47131900
+msgid "Absorbents"
+msgstr "Emiciler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_56100000
+msgid "Accommodation furniture"
+msgstr "Konaklama mobilyası"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42181900
+msgid "Acute care monitoring units and related products"
+msgstr "Akut bakım izleme üniteleri ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_12160000
+msgid "Additives"
+msgstr "Katkı maddeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31200000
+msgid "Adhesives and sealants"
+msgstr "Yapıştırıcılar ve sızdırmazlık malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51151800
+msgid "Adrenergic blocking agents"
+msgstr "Adrenerjik bloke edici ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_82100000
+msgid "Advertising"
+msgstr "Reklam"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_82101800
+msgid "Advertising agency services"
+msgstr "Reklam ajansı hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51190000
+msgid "Agents affecting water and electrolytes"
+msgstr "Su ve elektrolitleri etkileyen ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42301500
+msgid "Aids for medical training"
+msgstr "Tıbbi eğitim yardımcıları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40101600
+msgid "Air circulation and parts and accessories"
+msgstr "Hava sirkülasyonu ve parçaları ile aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42271900
+msgid "Airway management products"
+msgstr "Havayolu yönetimi ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51191700
+msgid "Alkalinizing agents"
+msgstr "Alkalinleştirici ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51111500
+msgid "Alkylating agents"
+msgstr "Alkilleştirici ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42211500
+msgid ""
+"Ambulation and transfer and positioning aids for the physically challenged"
+msgstr "Fiziksel engelliler için yürüme, transfer ve pozisyon yardımcıları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51101600
+msgid "Amebicides and Trichomonacides and Antiprotozoals"
+msgstr "Amebisidler ve Trikomonasidler ve Antiprotozoaller"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51142900
+msgid "Anaesthetic drugs and related adjuncts and analeptics"
+msgstr "Anestezik ilaçlar ve ilgili yardımcılar ve analetikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51182000
+msgid "Androgens and androgen inhibitors"
+msgstr "Androjenler ve androjen inhibitörleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42272500
+msgid "Anesthesia apparatus and accessories and supplies"
+msgstr "Anestezi aparatı ve aksesuarları ile sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30101500
+msgid "Angles"
+msgstr "Açılar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10120000
+msgid "Animal feed"
+msgstr "Hayvan yemi"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51171500
+msgid "Antacids and antiflatulents"
+msgstr "Antasitler ve gaz gidericiler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51101700
+msgid "Anthelmintics and other antiparasitics"
+msgstr "Antelmintikler ve diğer antiparazitler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51212200
+msgid "Anti abuse drugs"
+msgstr "Bağımlılık yapıcı ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52101510
+msgid "Anti fatigue mats"
+msgstr "Yorulma önleyici paspaslar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51100000
+msgid "Anti infective drugs"
+msgstr "Enfeksiyon önleyici ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46182100
+msgid "Anti static equipment and supplies"
+msgstr "Antistatik ekipman ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51131500
+msgid "Antianemic drugs"
+msgstr "Antianemik ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51121600
+msgid "Antianginal drugs"
+msgstr "Antianjinal ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51121500
+msgid "Antiarrythmic agents"
+msgstr "Antiaritmik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51161500
+msgid "Antiasthmatic drugs"
+msgstr "Antiasmatik ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51101500
+msgid "Antibiotics"
+msgstr "Antibiyotikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51131600
+msgid "Anticoagulants"
+msgstr "Antikoagülanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51141500
+msgid "Anticonvulsants"
+msgstr "Antikonvülsanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51141600
+msgid "Antidepressants"
+msgstr "Antidepresanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51181500
+msgid "Antidiabetic agents and hyperglycemic agents"
+msgstr "Antidiyabetik ajanlar ve hiperglisemik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51171700
+msgid "Antidiarrheals"
+msgstr "Antidiyareikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51211600
+msgid "Antidotes and emetics"
+msgstr "Antidotlar ve kusturucular"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51171800
+msgid "Antiemetics and antinauseants and antivertigo agents"
+msgstr "Antiemetikler ve bulanık önleyiciler ve vertigo önleyici ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51101800
+msgid "Antifungal drugs"
+msgstr "Antifungal ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51161600
+msgid "Antihistamines or H1 blockers"
+msgstr "Antihistaminler veya H1 blokerleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51121800
+msgid "Antihyperlipidemic and hypocholesterolemic agents"
+msgstr "Antihiperlipidemik ve hipokolesterolemik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51121700
+msgid "Antihypertensive drugs"
+msgstr "Antihipertansif ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51101900
+msgid "Antimalarial drugs"
+msgstr "Antimalaryal ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51111600
+msgid "Antimetabolites"
+msgstr "Antimetabolitler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51110000
+msgid "Antineoplastic agents"
+msgstr "Antineoplastik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51111700
+msgid "Antineoplastic antibiotics"
+msgstr "Antineoplastik antibiyotikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51142500
+msgid "Antiparkinson drugs"
+msgstr "Antiparkinson ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51141700
+msgid "Antipsychotic agents"
+msgstr "Antipsikotik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51102700
+msgid "Antiseptics"
+msgstr "Antiseptikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51172100
+msgid "Antispasmodics"
+msgstr "Antispazmodikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51102000
+msgid "Antitubercular drugs"
+msgstr "Antitüberküloz ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51171900
+msgid "Antiulcer and related gastrointestinal GI drugs"
+msgstr "Antiülser ve ilgili gastrointestinal (GI) ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51102300
+msgid "Antiviral drugs"
+msgstr "Antiviral ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53000000
+msgid "Apparel and Luggage and Personal Care Products"
+msgstr "Giyim ve Bagaj ve Kişisel Bakım Ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42141500
+msgid "Applicator swabs and cotton balls"
+msgstr "Aplikatör çubukları ve pamuk topları"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__applies_to
+msgid "Applies To"
+msgstr "Uygulanır"
+
+#. module: product_unspsc
+#: model_terms:ir.ui.view,arch_db:product_unspsc.view_product_uom_categ_search_unspsc
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_60120000
+msgid "Arts and crafts equipment and accessories and supplies"
+msgstr "Sanat ve el sanatları ekipmanı ve aksesuarları ile sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101509
+msgid "Asses"
+msgstr "Eşekler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52161500
+msgid "Audio and visual equipment"
+msgstr "Ses ve görüntü ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52161600
+msgid "Audio visual equipment accessories"
+msgstr "Görsel-işitsel ekipman aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42281500
+msgid "Autoclave and sterilizer equipment and accessories"
+msgstr "Otoklav ve sterilizatör ekipmanı ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51150000
+msgid "Autonomic nervous system drugs"
+msgstr "Otonom sinir sistemi ilaçları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_49101700
+msgid "Awards"
+msgstr "Ödüller"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53121603
+msgid "Backpacks"
+msgstr "Sırt çantaları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_24111500
+msgid "Bags"
+msgstr "Çantalar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42311500
+msgid "Bandages and dressings and related products"
+msgstr "Sargı bezleri ve pansumanlar ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_90101600
+msgid "Banquet and catering services"
+msgstr "Ziyafet ve ikram hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42141600
+msgid "Basins and bedpans and urinals and admission kits"
+msgstr "Lavabolar ve sürgü kapları ve idrar kapları ve yatış setleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53131600
+msgid "Bath and body"
+msgstr "Banyo ve vücut"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42211600
+msgid "Bathroom and bathing aids for the physically challenged"
+msgstr "Fiziksel engelliler için banyo ve yıkanma yardımcıları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_26111700
+msgid "Batteries and cells and accessories"
+msgstr "Piller ve hücreler ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_26110000
+msgid "Batteries and generators and kinetic power transmission"
+msgstr "Piller ve jeneratörler ve kinetik güç iletimi"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44103500
+msgid "Binding machine supplies"
+msgstr "Ciltleme makinesi sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42222300
+msgid "Blood administration and transfusion products"
+msgstr "Kan yönetimi ve transfüzyon ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51131900
+msgid "Blood plasma substitutes and extenders and expanders"
+msgstr "Kan plazması ikameleri ve genişleticiler ve genişleteler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42181600
+msgid "Blood pressure units and related products"
+msgstr "Kan basıncı üniteleri ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44111900
+msgid "Boards"
+msgstr "Panolar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_24122000
+msgid "Bottles"
+msgstr "Şişeler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_BX
+msgid "Box"
+msgstr "Kutu"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47131600
+msgid "Brooms and mops and brushes and accessories"
+msgstr "Süpürgeler ve paspaslar ve fırçalar ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_22000000
+msgid "Building and Construction Machinery and Accessories"
+msgstr "İnşaat ve Yapım Makineleri ve Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72000000
+msgid "Building and Facility Construction and Maintenance Services"
+msgstr "Bina ve Tesis İnşaatı ve Bakım Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72100000
+msgid "Building and facility maintenance and repair services"
+msgstr "Bina ve tesis bakım ve onarım hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_76111600
+msgid "Building component cleaning services"
+msgstr "Bina bileşeni temizleme hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72101500
+msgid "Building maintenance and repair services"
+msgstr "Bina bakım ve onarım hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_80101500
+msgid "Business and corporate management consultation services"
+msgstr "İş ve kurumsal yönetim danışmanlığı hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_14111800
+msgid "Business use papers"
+msgstr "İş amaçlı kağıtlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30161800
+msgid "Cabinetry"
+msgstr "Dolap ve mobilya imalatı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51182400
+msgid "Calcium salts and calcium regulators"
+msgstr "Kalsiyum tuzları ve kalsiyum düzenleyiciler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44101800
+msgid "Calculating machines and accessories"
+msgstr "Hesaplama makineleri ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_49121500
+msgid "Camping and outdoor equipment"
+msgstr "Kamp ve dış mekan ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_49120000
+msgid "Camping and outdoor equipment and accessories"
+msgstr "Kamp ve dış mekan ekipmanı ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_32121500
+msgid "Capacitors"
+msgstr "Kondansatörler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51120000
+msgid "Cardiovascular drugs"
+msgstr "Kardiyovasküler ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42296000
+msgid "Cardiovascular implants"
+msgstr "Kardiyovasküler implantlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72152300
+msgid "Carpentry services"
+msgstr "Marangozluk hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44111600
+msgid "Cash handling supplies"
+msgstr "Nakit işleme sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42241500
+msgid "Casting and splinting supplies"
+msgstr "Alçı ve atel sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_12161600
+msgid "Catalysts"
+msgstr "Katalizörler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101501
+msgid "Cats"
+msgstr "Kediler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30161600
+msgid "Ceiling materials"
+msgstr "Tavan malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30111600
+msgid "Cement and lime"
+msgstr "Çimento ve kireç"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_CMT
+msgid "Centimetre"
+msgstr "Santimetre"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51140000
+msgid "Central nervous system drugs"
+msgstr "Merkezi sinir sistemi ilaçları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51151900
+msgid "Centrally acting skeletal muscle relaxants"
+msgstr "Merkezi etkili iskelet kası gevşeticileri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41113000
+msgid "Chemical evaluation instruments and supplies"
+msgstr "Kimyasal değerlendirme aletleri ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_12000000
+msgid "Chemicals including Bio Chemicals and Gas Materials"
+msgstr "Biyokimyasallar ve Gaz Malzemeleri dahil kimyasallar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51151600
+msgid "Cholinergic blocking agents"
+msgstr "Kolinerjik bloke edici ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51151500
+msgid "Cholinergic drugs and cholinesterase inhibitors"
+msgstr "Kolinerjik ilaçlar ve kolinesteraz inhibitörleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_56120000
+msgid "Classroom and instructional and institutional furniture and fixtures"
+msgstr "Sınıf ve öğretim ve kurumsal mobilya ve demirbaşlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47000000
+msgid "Cleaning Equipment and Supplies"
+msgstr "Temizlik Ekipmanı ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47131800
+msgid "Cleaning and disinfecting solutions"
+msgstr "Temizlik ve dezenfeksiyon solüsyonları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_76110000
+msgid "Cleaning and janitorial services"
+msgstr "Temizlik ve kapıcılık hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47130000
+msgid "Cleaning and janitorial supplies"
+msgstr "Temizlik ve kapıcılık sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47121800
+msgid "Cleaning equipment"
+msgstr "Temizlik ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47131500
+msgid "Cleaning rags and cloths and wipes"
+msgstr "Temizlik bezleri ve kumaşları ve ıslak mendiller"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41116000
+msgid "Clinical and diagnostic analyzer reagents"
+msgstr "Klinik ve tanı analizörü reaktifleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41115800
+msgid "Clinical and diagnostic analyzers and accessories and supplies"
+msgstr "Klinik ve tanı analizörleri ve aksesuarları ile sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42230000
+msgid "Clinical nutrition"
+msgstr "Klinik beslenme"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_54111600
+msgid "Clocks"
+msgstr "Saatler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53100000
+msgid "Clothing"
+msgstr "Giyim"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51131800
+msgid "Coagulants and systemic hemostatic agents"
+msgstr "Koagülanlar ve sistemik hemostatik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_14121800
+msgid "Coated papers"
+msgstr "Kaplanmış kağıtlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_73181100
+msgid "Coating services"
+msgstr "Kaplama hizmetleri"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__code
+msgid "Code"
+msgstr "Kod"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_49100000
+msgid "Collectibles and awards"
+msgstr "Koleksiyonluklar ve ödüller"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_25000000
+msgid ""
+"Commercial and Military and Private Vehicles and their Accessories and "
+"Components"
+msgstr "Ticari ve Askeri ve Özel Araçlar ve Aksesuarları ile Bileşenleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72121100
+msgid "Commercial and office building construction services"
+msgstr "Ticari ve ofis binası inşaat hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40171500
+msgid "Commercial pipe and piping"
+msgstr "Ticari boru ve boru tesisatı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43190000
+msgid "Communications Devices and Accessories"
+msgstr "İletişim Cihazları ve Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43200000
+msgid ""
+"Components for information technology or broadcasting or telecommunications"
+msgstr "Bilgi teknolojisi veya yayıncılık veya telekomünikasyon bileşenleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40151600
+msgid "Compressors"
+msgstr "Kompresörler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43210000
+msgid "Computer Equipment and Accessories"
+msgstr "Bilgisayar Ekipmanı ve Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43211600
+msgid "Computer accessories"
+msgstr "Bilgisayar aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53121706
+msgid "Computer bags"
+msgstr "Bilgisayar çantaları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43211700
+msgid "Computer data input devices"
+msgstr "Bilgisayar veri giriş cihazları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43212100
+msgid "Computer printers"
+msgstr "Bilgisayar yazıcıları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_81110000
+msgid "Computer services"
+msgstr "Bilgisayar hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43211500
+msgid "Computers"
+msgstr "Bilgisayarlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30110000
+msgid "Concrete and cement and plaster"
+msgstr "Beton ve çimento ve alçı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72152700
+msgid "Concrete installation and repair services"
+msgstr "Beton montaj ve onarım hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52160000
+msgid "Consumer electronics"
+msgstr "Tüketici elektroniği"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_24110000
+msgid "Containers and storage"
+msgstr "Konteynerler ve depolama"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_48101500
+msgid "Cooking and warming equipment"
+msgstr "Pişirme ve ısıtma ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40101700
+msgid "Cooling equipment and parts and accessories"
+msgstr "Soğutma ekipmanı ve parçaları ile aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44121800
+msgid "Correction media"
+msgstr "Düzeltme malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51181700
+msgid "Corticosteroids"
+msgstr "Kortikosteroidler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42151500
+msgid "Cosmetic dentistry equipment and supplies"
+msgstr "Kozmetik diş hekimliği ekipmanı ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51161800
+msgid "Cough and cold and antiallergy products"
+msgstr "Öksürük ve soğuk algınlığı ve alerji önleyici ürünler"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_FTQ
+msgid "Cubic foot"
+msgstr "Kübik fit"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_INQ
+msgid "Cubic inch"
+msgstr "Kübik inç"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_MTQ
+msgid "Cubic metre"
+msgstr "Kübik metre"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10110000
+msgid "Cut flowers and floral supplies"
+msgstr "Kesme çiçekler ve çiçekçilik sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43220000
+msgid ""
+"Data Voice or Multimedia Network Equipment or Platforms and Accessories"
+msgstr ""
+"Veri Ses veya Multimedya Ağ Ekipmanı veya Platformları ve Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_DAY
+msgid "Day"
+msgstr "Gün"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46000000
+msgid ""
+"Defense and Law Enforcement and Security and Safety Equipment and Supplies"
+msgstr ""
+"Savunma ve Kolluk Kuvvetleri ve Güvenlik ve Emniyet Ekipmanı ve Sarf "
+"Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_56121900
+msgid "Demonstration furnishings"
+msgstr "Tanıtım mobilyaları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53131500
+msgid "Dental"
+msgstr "Diş hekimliği"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42151600
+msgid "Dental and subspecialty instruments and devices"
+msgstr "Diş ve alt uzmanlık aletleri ve cihazları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42150000
+msgid "Dental equipment and supplies"
+msgstr "Diş hekimliği ekipmanı ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42152000
+msgid "Dental imaging equipment and supplies"
+msgstr "Diş görüntüleme ekipmanı ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42152100
+msgid "Dental impression and forming equipment and supplies"
+msgstr "Diş ölçü ve şekillendirme ekipmanı ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42152400
+msgid "Dental materials"
+msgstr "Diş malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42152600
+msgid "Dental operatory specific supplies"
+msgstr "Diş muayenehanesine özgü sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41106100
+msgid "Deoxyribonucleic acid DNA analysis kits"
+msgstr "Deoksiribonükleik asit DNA analiz kitleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51241200
+msgid "Dermatologic agents"
+msgstr "Dermatolojik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44121600
+msgid "Desk supplies"
+msgstr "Masa sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43211507
+msgid "Desktop computers"
+msgstr "Masaüstü bilgisayarlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42181500
+msgid "Diagnostic assessment and exam products for general use"
+msgstr "Genel kullanım için tanı değerlendirme ve muayene ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42160000
+msgid "Dialysis equipment and supplies"
+msgstr "Diyaliz ekipmanı ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51191900
+msgid "Dietary supplements and nutritional therapy products"
+msgstr "Diyet takviyeleri ve beslenme tedavisi ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42281700
+msgid "Disinfecting or presterilization cleaning equipment and solutions"
+msgstr ""
+"Dezenfeksiyon veya sterilizasyon öncesi temizleme ekipmanı ve "
+"solüsyonları"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_template__display_name
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__display_name
+#: model:ir.model.fields,field_description:product_unspsc.field_uom_uom__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42322000
+msgid "Distal joint orthopedic implants"
+msgstr "Distal eklem ortopedik implantları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40000000
+msgid "Distribution and Conditioning Systems and Equipment and Components"
+msgstr "Dağıtım ve Şartlandırma Sistemleri ve Ekipmanı ve Bileşenleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51191500
+msgid "Diuretics"
+msgstr "Diüretikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_01010101
+msgid "Does not exist in the catalog"
+msgstr "Katalogda mevcut değil"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101502
+msgid "Dogs"
+msgstr "Köpekler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52000000
+msgid "Domestic Appliances and Supplies and Consumer Electronic Products"
+msgstr "Ev Aletleri ve Sarf Malzemeleri ve Tüketici Elektronik Ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52151500
+msgid "Domestic disposable kitchenware"
+msgstr "Ev tipi tek kullanımlık mutfak gereçleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52151700
+msgid "Domestic flatware and cutlery"
+msgstr "Ev tipi çatal-kaşık ve kesici takımlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52150000
+msgid "Domestic kitchenware and kitchen supplies"
+msgstr "Ev tipi mutfak gereçleri ve mutfak sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30171500
+msgid "Doors"
+msgstr "Kapılar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30170000
+msgid "Doors and windows and glass"
+msgstr "Kapılar ve pencereler ve cam"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_DZN
+msgid "Dozen"
+msgstr "Düzine"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53102000
+msgid "Dresses and skirts and saris and kimonos"
+msgstr "Elbiseler ve etekler ve sariler ve kimonolar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_26111800
+msgid "Drive components"
+msgstr "Tahrik bileşenleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51240000
+msgid "Drugs affecting the ears, eye, nose and skin"
+msgstr "Kulak, göz, burun ve deriyi etkileyen ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51170000
+msgid "Drugs affecting the gastrointestinal system"
+msgstr "Gastrointestinal sistemi etkileyen ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51160000
+msgid "Drugs affecting the respiratory tract"
+msgstr "Solunum yolunu etkileyen ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51000000
+msgid "Drugs and Pharmaceutical Products"
+msgstr "İlaçlar ve Farmasötik Ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51212400
+msgid "Drugs to treat sexual disfunction"
+msgstr "Cinsel işlev bozukluğunu tedavi eden ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51121900
+msgid "Drugs used for congestive heart failure"
+msgstr "Konjestif kalp yetmezliği için kullanılan ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51161700
+msgid "Drugs used for respiratory tract disorders"
+msgstr "Solunum yolu bozuklukları için kullanılan ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44101500
+msgid "Duplicating machines"
+msgstr "Çoğaltma makineleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_EA
+msgid "Each"
+msgstr "Adet"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_82000000
+msgid "Editorial and Design and Graphic and Fine Art Services"
+msgstr "Editoryal ve Tasarım ve Grafik ve Güzel Sanatlar Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_86000000
+msgid "Education and Training Services"
+msgstr "Eğitim ve Öğretim Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39000000
+msgid ""
+"Electrical Systems and Lighting and Components and Accessories and Supplies"
+msgstr ""
+"Elektrik Sistemleri ve Aydınlatma ve Bileşenleri ve Aksesuarları ve "
+"Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39121300
+msgid "Electrical boxes and enclosures and fittings and accessories"
+msgstr ""
+"Elektrik kutuları ve mahfazaları ve bağlantı parçaları ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_26121600
+msgid "Electrical cable and accessories"
+msgstr "Elektrik kablosu ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39121500
+msgid "Electrical controls and accessories"
+msgstr "Elektrik kontrolleri ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39120000
+msgid "Electrical equipment and components and supplies"
+msgstr "Elektrik ekipmanı ve bileşenleri ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39121700
+msgid "Electrical hardware and supplies"
+msgstr "Elektrik donanımı ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39121400
+msgid "Electrical lugs plugs and connectors"
+msgstr "Elektrik pabuçları fişleri ve konektörleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41113600
+msgid "Electrical measuring and testing equipment and accessories"
+msgstr "Elektrik ölçme ve test ekipmanı ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39122200
+msgid "Electrical switches and accessories"
+msgstr "Elektrik anahtarları ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72151500
+msgid "Electrical system services"
+msgstr "Elektrik sistemi hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_26120000
+msgid "Electrical wire and cable and harness"
+msgstr "Elektrik teli ve kablo ve kablo demeti"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39130000
+msgid "Electrical wire management devices and accessories and supplies"
+msgstr "Elektrik teli yönetim cihazları ve aksesuarları ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51191600
+msgid "Electrolytes"
+msgstr "Elektrolitler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_32000000
+msgid "Electronic Components and Supplies"
+msgstr "Elektronik Bileşenler ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_55111500
+msgid "Electronic publications and music"
+msgstr "Elektronik yayınlar ve müzik"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_12140000
+msgid "Elements and gases"
+msgstr "Elementler ve gazlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42170000
+msgid "Emergency and field medical services products"
+msgstr "Acil ve saha tıbbi hizmet ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42172100
+msgid "Emergency medical services resuscitation products"
+msgstr "Acil tıbbi hizmetler resüsitasyon ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42294800
+msgid "Endoscopes and accessories and related products"
+msgstr "Endoskoplar ve aksesuarları ile ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42295000
+msgid "Endoscopic equipment and accessories and related products"
+msgstr "Endoskopik ekipman ve aksesuarları ile ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42294900
+msgid ""
+"Endoscopic instruments and supplies and accessories and related products"
+msgstr ""
+"Endoskopik aletler ve sarf malzemeleri ve aksesuarları ile ilgili "
+"ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_11122000
+msgid "Engineered wood products"
+msgstr "Mühendislik ürünü ahşap ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_81000000
+msgid "Engineering and Research and Technology Based Services"
+msgstr "Mühendislik ve Araştırma ve Teknoloji Tabanlı Hizmetler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_77000000
+msgid "Environmental Services"
+msgstr "Çevresel Hizmetler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53121705
+msgid "Equipment cases"
+msgstr "Ekipman kutuları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51181800
+msgid "Estrogens and progestins and internal contraceptives"
+msgstr "Östrojenler ve progestinler ve dahili kontraseptifler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42311600
+msgid "Exogenous topical hemostatic agents"
+msgstr "Eksojen topikal hemostatik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30150000
+msgid "Exterior finishing materials"
+msgstr "Dış kaplama malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42161600
+msgid "Extracorporeal hemodialysis equipment and supplies"
+msgstr "Ekstrakorporeal hemodiyaliz ekipmanı ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_11160000
+msgid "Fabrics and leather materials"
+msgstr "Kumaşlar ve deri malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72102900
+msgid "Facility maintenance and repair services"
+msgstr "Tesis bakım ve onarım hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_70000000
+msgid "Farming and Fishing and Forestry and Wildlife Contracting Services"
+msgstr "Tarım ve Balıkçılık ve Ormancılık ve Yaban Hayatı Sözleşme Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_21000000
+msgid ""
+"Farming and Fishing and Forestry and Wildlife Machinery and Accessories"
+msgstr ""
+"Tarım ve Balıkçılık ve Ormancılık ve Yaban Hayatı Makineleri ve "
+"Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_91101900
+msgid "Fashion consultants"
+msgstr "Moda danışmanları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44122100
+msgid "Fastening supplies"
+msgstr "Sabitleme sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30181700
+msgid "Faucets or taps"
+msgstr "Musluklar veya bataryalar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40161500
+msgid "Filters"
+msgstr "Filtreler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_84000000
+msgid "Financial and Insurance Services"
+msgstr "Finansal ve Sigorta Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30151900
+msgid "Finishing materials and products"
+msgstr "Yüzey bitirme malzemeleri ve ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46191600
+msgid "Fire fighting equipment"
+msgstr "Yangın söndürme ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46191500
+msgid "Fire prevention"
+msgstr "Yangın önleme"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46190000
+msgid "Fire protection"
+msgstr "Yangından korunma"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52100000
+msgid "Floor coverings"
+msgstr "Yer kaplamaları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40140000
+msgid "Fluid and gas distribution"
+msgstr "Sıvı ve gaz dağıtımı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40142200
+msgid "Fluid and gas regulators"
+msgstr "Sıvı ve gaz regülatörleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_OZA
+msgid "Fluid ounce (US)"
+msgstr "Sıvı ons (ABD)"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30102000
+msgid "Foil"
+msgstr "Folyo"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44122000
+msgid "Folders and binders and indexes"
+msgstr "Dosyalar ve klasörler ve dizinler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_50000000
+msgid "Food Beverage and Tobacco Products"
+msgstr "Gıda İçecek ve Tütün Ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_48101700
+msgid "Food and beverage dispensing equipment"
+msgstr "Gıda ve içecek dağıtım ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_FOT
+msgid "Foot"
+msgstr "Fit"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42231800
+msgid "Formulas and products for nutritional support"
+msgstr "Beslenme desteği için formüller ve ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_15100000
+msgid "Fuels"
+msgstr "Yakıtlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_15000000
+msgid "Fuels and Fuel Additives and Lubricants and Anti corrosive Materials"
+msgstr ""
+"Yakıtlar ve Yakıt Katkıları ve Yağlayıcılar ve Korozyon Önleyici "
+"Malzemeler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_56101500
+msgid "Furniture"
+msgstr "Mobilya"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_56000000
+msgid "Furniture and Furnishings"
+msgstr "Mobilya ve Döşemelikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_GLL
+msgid "Gallon (US)"
+msgstr "Galon (ABD)"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_76111500
+msgid "General building and office cleaning and maintenance services"
+msgstr "Genel bina ve ofis temizliği ve bakım hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41121800
+msgid "General laboratory glassware and plasticware and supplies"
+msgstr "Genel laboratuvar cam eşyası ve plastik eşyası ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101508
+msgid "Goats"
+msgstr "Keçiler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51181900
+msgid "Gonadotropic hormones and ovarian stimulants and inhibitors"
+msgstr "Gonadotropik hormonlar ve over stimülanları ve inhibitörleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_GRM
+msgid "Gram"
+msgstr "Gram"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_92121500
+msgid "Guard services"
+msgstr "Koruma hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101513
+msgid "Guinea pigs"
+msgstr "Kobaylar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_27110000
+msgid "Hand tools"
+msgstr "El aletleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31160000
+msgid "Hardware"
+msgstr "Donanım"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_85000000
+msgid "Healthcare Services"
+msgstr "Sağlık Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42182400
+msgid "Hearing testing products"
+msgstr "İşitme testi ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72151200
+msgid ""
+"Heating and cooling and air conditioning HVAC construction and maintenance "
+"services"
+msgstr "Isıtma ve soğutma ve iklimlendirme (HVAC) yapım ve bakım hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40100000
+msgid "Heating and ventilation and air circulation"
+msgstr "Isıtma ve havalandırma ve hava sirkülasyonu"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40101800
+msgid "Heating equipment and parts and accessories"
+msgstr "Isıtma ekipmanı ve parçaları ile aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72140000
+msgid "Heavy construction services"
+msgstr "Ağır yapı hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51130000
+msgid "Hematolic drugs"
+msgstr "Hematolojik ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51132000
+msgid "Hemorrheologic agents"
+msgstr "Hemoreolojik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51212000
+msgid "Herbal drugs"
+msgstr "Bitkisel ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42321700
+msgid "Hip joint implants"
+msgstr "Kalça eklemi implantları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51111800
+msgid "Hormones and antihormones"
+msgstr "Hormonlar ve antihormonlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51180000
+msgid "Hormones and hormone antagonists"
+msgstr "Hormonlar ve hormon antagonistleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101506
+msgid "Horses"
+msgstr "Atlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42132100
+msgid "Hospital housekeeping textiles"
+msgstr "Hastane temizlik tekstilleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_HUR
+msgid "Hour"
+msgstr "Saat"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51141800
+msgid "Hypnotics"
+msgstr "Hipnotikler"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_template__id
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__id
+#: model:ir.model.fields,field_description:product_unspsc.field_uom_uom__id
+msgid "ID"
+msgstr "ID"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51200000
+msgid "Immunomodulating drugs"
+msgstr "İmmünomodülatör ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51201800
+msgid "Immunostimulating agents"
+msgstr "İmmünostimülan ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51201500
+msgid "Immunosuppressants"
+msgstr "İmmünosüpresanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_INH
+msgid "Inch"
+msgstr "İnç"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42210000
+msgid "Independent living aids for the physically challenged"
+msgstr "Fiziksel engelliler için bağımsız yaşam yardımcıları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_76000000
+msgid "Industrial Cleaning Services"
+msgstr "Endüstriyel Temizlik Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_23000000
+msgid "Industrial Manufacturing and Processing Machinery and Accessories"
+msgstr "Endüstriyel Temizleme ve İşleme Makineleri ve Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_73000000
+msgid "Industrial Production and Manufacturing Services"
+msgstr "Endüstriyel Üretim ve İmalat Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40160000
+msgid "Industrial filtering and purification"
+msgstr "Endüstriyel filtreleme ve arıtma"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40171600
+msgid "Industrial pipe and piping"
+msgstr "Endüstriyel boru ve boru tesisatı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40150000
+msgid "Industrial pumps and compressors"
+msgstr "Endüstriyel pompalar ve kompresörler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_14120000
+msgid "Industrial use papers"
+msgstr "Endüstriyel kullanım kağıtları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43232600
+msgid "Industry specific software"
+msgstr "Sektöre özgü yazılım"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43000000
+msgid "Information Technology Broadcasting and Telecommunications"
+msgstr "Bilgi Teknolojisi Yayıncılık ve Telekomünikasyon"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72141100
+msgid "Infrastructure building and surfacing and paving services"
+msgstr "Altyapı inşaat ve yüzey kaplama ve asfaltlama hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72103300
+msgid "Infrastructure maintenance and repair services"
+msgstr "Altyapı bakım ve onarım hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42142500
+msgid "Injection and aspiration needles and accessories"
+msgstr "Enjeksiyon ve aspirasyon iğneleri ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_48100000
+msgid "Institutional food services equipment"
+msgstr "Kurumsal yemek hizmetleri ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_81102700
+msgid "Instrumented control systems design and engineering services"
+msgstr "Enstrümanlı kontrol sistemleri tasarım ve mühendislik hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_32101600
+msgid "Integrated circuits"
+msgstr "Tümleşik devreler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72153600
+msgid "Interior finishing and furnishing and remodeling services"
+msgstr "İç mekan bitirme ve döşeme ve yenileme hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30160000
+msgid "Interior finishing materials"
+msgstr "İç mekan bitirme malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42220000
+msgid "Intravenous and arterial administration products"
+msgstr "İntravenöz ve arteriyel uygulama ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42221500
+msgid "Intravenous and arterial cannulas and catheters and accessories"
+msgstr "İntravenöz ve arteriyel kanüller ve kateterler ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42221700
+msgid ""
+"Intravenous and arterial infusion bags and containers and related products"
+msgstr ""
+"İntravenöz ve arteriyel infüzyon torbaları ve kapları ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42221600
+msgid ""
+"Intravenous and arterial tubing and administration sets and related products"
+msgstr ""
+"İntravenöz ve arteriyel hortumlar ve uygulama setleri ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42222000
+msgid ""
+"Intravenous infusion pumps and its analyzers and sensors and its accessories"
+msgstr ""
+"İntravenöz infüzyon pompaları ve analizörleri ve sensörleri ve "
+"aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42272000
+msgid "Intubation supplies"
+msgstr "Entübasyon sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_12142200
+msgid "Isotopes"
+msgstr "İzotoplar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47120000
+msgid "Janitorial equipment"
+msgstr "Kapıcılık ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_KGM
+msgid "Kilogram"
+msgstr "Kilogram"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_KMT
+msgid "Kilometre"
+msgstr "Kilometre"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_KWH
+msgid "Kilowatt hour"
+msgstr "Kilowatt saat"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42321800
+msgid "Knee joint implants"
+msgstr "Diz eklemi implantları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_55121600
+msgid "Labels"
+msgstr "Etiketler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41000000
+msgid "Laboratory and Measuring and Observing and Testing Equipment"
+msgstr "Laboratuvar ve Ölçme ve Gözlemleme ve Test Ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41100000
+msgid "Laboratory and scientific equipment"
+msgstr "Laboratuvar ve bilimsel ekipman"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41103900
+msgid "Laboratory centrifuges and accessories"
+msgstr "Laboratuvar santrifüjleri ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41103000
+msgid "Laboratory cooling equipment"
+msgstr "Laboratuvar soğutma ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41102400
+msgid "Laboratory heating and drying equipment"
+msgstr "Laboratuvar ısıtma ve kurutma ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41122600
+msgid "Laboratory microscope slides and supplies"
+msgstr "Laboratuvar mikroskop lamları ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41120000
+msgid "Laboratory supplies and fixtures"
+msgstr "Laboratuvar sarf malzemeleri ve demirbaşları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41122700
+msgid "Laboratory tapes and labels"
+msgstr "Laboratuvar bantları ve etiketleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41103200
+msgid "Laboratory washing and cleaning equipment"
+msgstr "Laboratuvar yıkama ve temizleme ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41104200
+msgid "Laboratory water purification equipment and supplies"
+msgstr "Laboratuvar su arıtma ekipmanı ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39101600
+msgid "Lamps and lightbulbs"
+msgstr "Lambalar ve ampuller"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39100000
+msgid "Lamps and lightbulbs and lamp components"
+msgstr "Lambalar ve ampuller ve lamba bileşenleri"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51171600
+msgid "Laxatives"
+msgstr "Laksatifler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51102100
+msgid "Leprostatics"
+msgstr "Leprostatikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39110000
+msgid "Lighting Fixtures and Accessories"
+msgstr "Aydınlatma Armatürleri ve Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39111800
+msgid "Lighting accessories"
+msgstr "Aydınlatma aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41113300
+msgid "Liquid and solid and elemental analyzers"
+msgstr "Sıvı ve katı ve elemental analizörler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_LTR
+msgid "Litre"
+msgstr "Litre"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10000000
+msgid "Live Plant and Animal Material and Accessories and Supplies"
+msgstr "Canlı Bitki ve Hayvan Malzemesi ve Aksesuarları ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10100000
+msgid "Live animals"
+msgstr "Canlı hayvanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101700
+msgid "Live fish"
+msgstr "Canlı balıklar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101500
+msgid "Livestock"
+msgstr "Çiftlik hayvanları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_83111500
+msgid "Local and long distance telephone communications"
+msgstr "Yerel ve uzun mesafe telefon iletişimi"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_73180000
+msgid "Machining and processing services"
+msgstr "İşleme ve talep işleme hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44121500
+msgid "Mailing supplies"
+msgstr "Posta sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_80100000
+msgid "Management advisory services"
+msgstr "Yönetim danışmanlığı hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_80000000
+msgid "Management and Business Professionals and Administrative Services"
+msgstr "Yönetim ve İş Profesyonelleri ve İdari Hizmetler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41116100
+msgid "Manual test kits and quality controls and calibrators and standards"
+msgstr ""
+"Manuel test kitleri ve kalite kontrolleri ve kalibratörler ve "
+"standartlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31000000
+msgid "Manufacturing Components and Supplies"
+msgstr "İmalat Bileşenleri ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_73152100
+msgid "Manufacturing equipment maintenance and repair services"
+msgstr "İmalat ekipmanı bakım ve onarım hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_73150000
+msgid "Manufacturing support services"
+msgstr "İmalat destek hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_81140000
+msgid "Manufacturing technologies"
+msgstr "İmalat teknolojileri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_80140000
+msgid "Marketing and distribution"
+msgstr "Pazarlama ve dağıtım"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_24000000
+msgid ""
+"Material Handling and Conditioning and Storage Machinery and their "
+"Accessories and Supplies"
+msgstr ""
+"Malzeme Taşıma ve Şartlandırma ve Depolama Makineleri ve Aksesuarları "
+"ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41110000
+msgid "Measuring and observing and testing instruments"
+msgstr "Ölçme ve gözlemleme ve test aletleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43201800
+msgid "Media storage devices"
+msgstr "Medya depolama cihazları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42000000
+msgid "Medical Equipment and Accessories and Supplies"
+msgstr "Tıbbi Ekipman ve Aksesuarları ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_85160000
+msgid ""
+"Medical Surgical Equipment Maintenance Refurbishment and Repair Services"
+msgstr "Tıbbi Cerrahi Ekipman Bakım Yenileme ve Onarım Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42311700
+msgid ""
+"Medical and surgical adherent tapes and related products for specialty use"
+msgstr ""
+"Özel kullanım için tıbbi ve cerrahi yapışkan bantlar ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42130000
+msgid "Medical apparel and textiles"
+msgstr "Tıbbi giyim ve tekstiller"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42201500
+msgid "Medical computed tomography CT or CAT systems and related products"
+msgstr ""
+"Tıbbi bilgisayarlı tomografi (BT veya CAT) sistemleri ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42200000
+msgid "Medical diagnostic imaging and nuclear medicine products"
+msgstr "Tıbbi tanı görüntüleme ve nükleer tıp ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42201800
+msgid "Medical diagnostic x ray products"
+msgstr "Tıbbi tanı röntgen ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42142300
+msgid "Medical documentation products"
+msgstr "Tıbbi dokümantasyon ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42192500
+msgid "Medical equipment protectors"
+msgstr "Tıbbi ekipman koruyucuları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42191600
+msgid "Medical facility building systems"
+msgstr "Tıbbi tesis bina sistemleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42190000
+msgid "Medical facility products"
+msgstr "Tıbbi tesis ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42132200
+msgid "Medical gloves and accessories"
+msgstr "Tıbbi eldivenler ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_85121800
+msgid "Medical laboratories"
+msgstr "Tıbbi laboratuvarlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42201600
+msgid "Medical magnetic resonance imaging MRI products"
+msgstr "Tıbbi manyetik rezonans görüntüleme (MRG) ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_85161500
+msgid "Medical or surgical equipment repair"
+msgstr "Tıbbi veya cerrahi ekipman onarımı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_85120000
+msgid "Medical practice"
+msgstr "Tıbbi uygulama"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42131600
+msgid "Medical staff clothing and related articles"
+msgstr "Tıbbi personel kıyafetleri ve ilgili makaleler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42280000
+msgid "Medical sterilization products"
+msgstr "Tıbbi sterilizasyon ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42142400
+msgid "Medical suction and vacuum products"
+msgstr "Tıbbi emme ve vakum ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42182200
+msgid "Medical thermometers and accessories"
+msgstr "Tıbbi termometreler ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42312000
+msgid "Medical tissue closure and related products"
+msgstr "Tıbbi doku kapatma ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42300000
+msgid "Medical training and education supplies"
+msgstr "Tıbbi eğitim ve öğretim sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42201700
+msgid "Medical ultrasound and doppler and echo imaging products"
+msgstr "Tıbbi ultrason ve doppler ve eko görüntüleme ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42182800
+msgid "Medical weight scales"
+msgstr "Tıbbi vücut terazileri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_MTR
+msgid "Metre"
+msgstr "Metre"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101510
+msgid "Mice"
+msgstr "Fareler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_MGM
+msgid "Milligram"
+msgstr "Miligram"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_MLT
+msgid "Millilitre"
+msgstr "Mililitre"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_MMT
+msgid "Millimetre"
+msgstr "Milimetre"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_11000000
+msgid "Mineral and Textile and Inedible Plant and Animal Materials"
+msgstr "Mineral ve Tekstil ve Yenmeyen Bitki ve Hayvan Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42294300
+msgid ""
+"Minimally invasive breast biopsy instruments and supplies and equipment"
+msgstr ""
+"Minimal invaziv meme biyopsisi aletleri ve sarf malzemeleri ve ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_20000000
+msgid "Mining Machinery and Accessories"
+msgstr "Madencilik Makineleri ve Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_71000000
+msgid "Mining and oil and gas services"
+msgstr "Madencilik ve petrol ve gaz hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101504
+msgid "Mink"
+msgstr "Vizon"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_MIN
+msgid "Minute"
+msgstr "Dakika"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51210000
+msgid "Miscellaneous drug categories"
+msgstr "Muhtelif ilaç kategorileri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31162400
+msgid "Miscellaneous fasteners"
+msgstr "Muhtelif bağlantı elemanları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31162800
+msgid "Miscellaneous hardware"
+msgstr "Muhtelif donanım"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_MON
+msgid "Month"
+msgstr "Ay"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_60000000
+msgid ""
+"Musical Instruments and Games and Toys and Arts and Crafts and Educational "
+"Equipment and Materials and Accessories and Supplies"
+msgstr ""
+"Müzik Aletleri ve Oyunlar ve Oyuncaklar ve Sanat ve El Sanatları ve "
+"Eğitim Ekipmanı ve Malzemeleri ve Aksesuarları ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_unspsc_code__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51142200
+msgid "Narcotic analgesics"
+msgstr "Narkotik analjezikler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_92000000
+msgid "National Defense and Public Order and Security and Safety Services"
+msgstr "Ulusal Savunma ve Kamu Düzeni ve Güvenlik ve Emniyet Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51111900
+msgid "Natural antineoplastic products"
+msgstr "Doğal antineoplastik ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43222500
+msgid "Network security equipment"
+msgstr "Ağ güvenliği ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51152000
+msgid "Neuromuscular blocking agents"
+msgstr "Nöromüsküler bloke edici ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42296100
+msgid "Neurosurgical implants"
+msgstr "Nöroşirürjik implantlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_11120000
+msgid "Non edible plant and forestry products"
+msgstr "Yenmeyen bitki ve ormancılık ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_12141900
+msgid "Non metals and pure and elemental gases"
+msgstr "Metal olmayanlar ve saf ve elemental gazlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_25160000
+msgid "Non motorized cycles"
+msgstr "Motorlu olmayan bisikletler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51142000
+msgid "Non narcotic analgesics and antipyretics"
+msgstr "Narkotik olmayan analjezikler ve ateş düşürücüler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30181600
+msgid "Non sanitary residential fixtures"
+msgstr "Sıhhi olmayan konut armatürleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72120000
+msgid "Nonresidential building construction services"
+msgstr "Konut dışı bina inşaat hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51142100
+msgid "Nonsteroidal anti inflammatory drugs NSAIDs"
+msgstr "Steroid olmayan antienflamatuar ilaçlar (NSAID'ler)"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43211503
+msgid "Notebook computers"
+msgstr "Dizüstü bilgisayarlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_14111600
+msgid "Novelty paper"
+msgstr "Yenilikçi kağıt"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44000000
+msgid "Office Equipment and Accessories and Supplies"
+msgstr "Ofis Ekipmanı ve Aksesuarları ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44110000
+msgid "Office and desk accessories"
+msgstr "Ofis ve masa aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44100000
+msgid "Office machines and their supplies and accessories"
+msgstr "Ofis makineleri ve sarf malzemeleri ile aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44120000
+msgid "Office supplies"
+msgstr "Ofis sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_83101600
+msgid "Oil and gas utilities"
+msgstr "Petrol ve gaz kamu hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42294700
+msgid ""
+"Open heart perfusion equipment and monitors and accessories and related "
+"products"
+msgstr ""
+"Açık kalp perfüzyon ekipmanı ve monitörleri ve aksesuarları ve ilgili "
+"ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42295300
+msgid "Open heart surgical supplies and accessories and related products"
+msgstr "Açık kalp cerrahi sarf malzemeleri ve aksesuarları ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51241100
+msgid "Ophthalmic agents"
+msgstr "Oftalmik ajanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42183000
+msgid "Ophthalmic diagnostic exam products"
+msgstr "Oftalmik tanı muayene ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_94000000
+msgid "Organizations and Clubs"
+msgstr "Kuruluşlar ve Kulüpler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42240000
+msgid "Orthopedic and prosthetic and sports medicine products"
+msgstr "Ortopedik ve protez ve spor hekimliği ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42241700
+msgid "Orthopedic softgoods for lower extremity"
+msgstr "Alt ekstremite için ortopedik yumuşak malzemeler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42241800
+msgid "Orthopedic softgoods for upper extremity and torso"
+msgstr "Üst ekstremite ve gövde için ortopedik yumuşak malzemeler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42320000
+msgid "Orthopedic surgical implants"
+msgstr "Ortopedik cerrahi implantlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42321500
+msgid "Orthopedic trauma implants"
+msgstr "Ortopedik travma implantları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42312100
+msgid "Ostomy supplies and non surgical wound drainage products"
+msgstr "Ostomi sarf malzemeleri ve cerrahi olmayan yara drenaj ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31201600
+msgid "Other adhesives and sealants"
+msgstr "Diğer yapıştırıcılar ve sızdırmazlık malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_ONZ
+msgid "Ounce"
+msgstr "Ons"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42271700
+msgid "Oxygen therapy delivery systems and devices"
+msgstr "Oksijen tedavisi uygulama sistemleri ve cihazları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_PK
+msgid "Pack"
+msgstr "Paket"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_24121800
+msgid "Packaging cans"
+msgstr "Ambalaj kutuları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_24120000
+msgid "Packaging materials"
+msgstr "Ambalaj malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31211900
+msgid "Paint applicators and painting accessories"
+msgstr "Boya aplikatörleri ve boyama aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31211500
+msgid "Paints and primers"
+msgstr "Boyalar ve astarlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31210000
+msgid "Paints and primers and finishes"
+msgstr "Boyalar ve astarlar ve yüzey cilaları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_PR
+msgid "Pair"
+msgstr "Çift"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_14000000
+msgid "Paper Materials and Products"
+msgstr "Kağıt Malzemeler ve Ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_14110000
+msgid "Paper products"
+msgstr "Kağıt ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_32120000
+msgid "Passive discrete components"
+msgstr "Pasif ayrık bileşenler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42191800
+msgid "Patient beds and accessories"
+msgstr "Hasta yatakları ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42140000
+msgid "Patient care and treatment products and supplies"
+msgstr "Hasta bakım ve tedavi ürünleri ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42131500
+msgid "Patient clothing"
+msgstr "Hasta kıyafetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42180000
+msgid "Patient exam and monitoring products"
+msgstr "Hasta muayene ve izleme ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41116200
+msgid "Patient point of care testing supplies and equipment"
+msgstr "Hasta başı test sarf malzemeleri ve ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_25161500
+msgid "Pedal powered vehicles"
+msgstr "Pedallı araçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42161500
+msgid "Peritoneal and equilibrium dialysis equipment and supplies"
+msgstr "Peritoneal ve denge diyaliz ekipmanı ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_91000000
+msgid "Personal and Domestic Services"
+msgstr "Kişisel ve Ev Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_91100000
+msgid "Personal appearance"
+msgstr "Kişisel görünüm"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53130000
+msgid "Personal care products"
+msgstr "Kişisel bakım ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43191600
+msgid "Personal communications device accessories or parts"
+msgstr "Kişisel iletişim cihazı aksesuarları veya parçaları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46180000
+msgid "Personal safety and protection"
+msgstr "Kişisel güvenlik ve koruma"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72102100
+msgid "Pest control"
+msgstr "Haşere kontrolü"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10190000
+msgid "Pest control products"
+msgstr "Haşere kontrol ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10191500
+msgid "Pesticides or pest repellents"
+msgstr "Pestisitler veya haşere kovucular"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42143700
+msgid "Phototherapy systems and accessories"
+msgstr "Fototerapi sistemleri ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_60121400
+msgid "Picture framing"
+msgstr "Resim çerçeveleme"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40170000
+msgid "Pipe piping and pipe fittings"
+msgstr "Boru tesisatı ve boru bağlantı parçaları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44112000
+msgid "Planning systems"
+msgstr "Planlama sistemleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30180000
+msgid "Plumbing fixtures"
+msgstr "Sıhhi tesisat armatürleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_93000000
+msgid "Politics and Civic Affairs Services"
+msgstr "Siyaset ve Sivil İşler Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41106300
+msgid ""
+"Polymerase chain reaction PCR and reverse transcriptase polymerase chain "
+"reaction RT PCR products"
+msgstr ""
+"Polimeraz zincir reaksiyonu (PZR) ve ters transkriptaz polimeraz zincir "
+"reaksiyonu (RT-PZR) ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42272200
+msgid "Positive mechanical pressure ventilators and accessories"
+msgstr "Pozitif mekanik basınçlı ventilatörler ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51182100
+msgid "Posterior pituitary hormones"
+msgstr "Arka hipofiz hormonları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101600
+msgid "Poultry and fowl"
+msgstr "Kümes hayvanları ve kanatlılar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_LBR
+msgid "Pound"
+msgstr "Pound"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_26000000
+msgid "Power Generation and Distribution Machinery and Accessories"
+msgstr "Enerji Üretimi ve Dağıtımı Makineleri ve Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39121000
+msgid "Power conditioning equipment"
+msgstr "Güç şartlandırma ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_26100000
+msgid "Power sources"
+msgstr "Güç kaynakları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101514
+msgid "Primates"
+msgstr "Primatlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_82101500
+msgid "Print advertising"
+msgstr "Basılı reklam"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_32100000
+msgid "Printed circuits and integrated circuits and microassemblies"
+msgstr "Baskılı devreler ve tümleşik devreler ve mikro montajlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_55100000
+msgid "Printed media"
+msgstr "Basılı medya"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_55101500
+msgid "Printed publications"
+msgstr "Basılı yayınlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44103100
+msgid "Printer and facsimile and photocopier supplies"
+msgstr "Yazıcı ve faks ve fotokopi sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_14111500
+msgid "Printing and writing paper"
+msgstr "Baskı ve yazı kağıdı"
+
+#. module: product_unspsc
+#: model:ir.model,name:product_unspsc.model_product_template
+#: model:ir.model.fields.selection,name:product_unspsc.selection__product_unspsc_code__applies_to__product
+msgid "Product"
+msgstr "Ürün"
+
+#. module: product_unspsc
+#: model:ir.model,name:product_unspsc.model_uom_uom
+msgid "Product Unit of Measure"
+msgstr "Ürün Ölçü Birimi"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_81100000
+msgid "Professional engineering services"
+msgstr "Profesyonel mühendislik hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_83000000
+msgid "Public Utilities and Public Sector Related Services"
+msgstr "Kamu Hizmetleri ve Kamu Sektörüyle İlgili Hizmetler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_92100000
+msgid "Public order and safety"
+msgstr "Kamu düzeni ve güvenlik"
+
+#. module: product_unspsc
+#: model:ir.module.module,summary:base.module_product_unspsc
+msgid ""
+"Public standard UNSPSC classification codes for products and units of "
+"measure"
+msgstr ""
+"Ürünler ve ölçü birimleri için kamu standardı UNSPSC sınıflandırma "
+"kodları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_55000000
+msgid "Published Products"
+msgstr "Yayınlanmış Ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_81141500
+msgid "Quality control"
+msgstr "Kalite kontrol"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_QT
+msgid "Quart (US)"
+msgstr "Kuart (ABD)"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101512
+msgid "Rabbits"
+msgstr "Tavşanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_23261600
+msgid "Rapid prototyping machine accessories"
+msgstr "Hızlı prototipleme makinesi aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_23261500
+msgid "Rapid prototyping machines"
+msgstr "Hızlı prototipleme makineleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101505
+msgid "Rats"
+msgstr "Sıçanlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43202000
+msgid "Removable storage media"
+msgstr "Çıkarılabilir depolama ortamı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_92101900
+msgid "Rescue services"
+msgstr "Kurtarma hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42270000
+msgid "Respiratory and anesthesia and resuscitation products"
+msgstr "Solunum ve anestezi ve resüsitasyon ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42271800
+msgid "Respiratory humidity and aerosol therapy products"
+msgstr "Solunum nemi ve aerosol tedavisi ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_90100000
+msgid "Restaurants and catering"
+msgstr "Restoranlar ve ikram"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42143600
+msgid "Restraints and accessories"
+msgstr "Kısıtlayıcılar ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101515
+msgid "Rodents"
+msgstr "Kemirgenler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_52101500
+msgid "Rugs and mats"
+msgstr "Halılar ve paspaslar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72151700
+msgid "Safety and security system installation services"
+msgstr "Emniyet ve güvenlik sistemi kurulum hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46181500
+msgid "Safety apparel"
+msgstr "Emniyet giyimi"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46181600
+msgid "Safety footwear"
+msgstr "Emniyet ayakkabıları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_80141600
+msgid "Sales and business promotion activities"
+msgstr "Satış ve iş teşvik faaliyetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30181500
+msgid "Sanitary ware"
+msgstr "Sıhhi tesisat ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42182000
+msgid "Scopes and specula and accessories for medical exam diagnostic use"
+msgstr ""
+"Tıbbi muayene ve tanı kullanımı için endoskoplar ve spekulumlar ve "
+"aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_27112600
+msgid "Sealing tools"
+msgstr "Sızdırmazlık aletleri"
+
+#. module: product_unspsc
+#: model_terms:ir.ui.view,arch_db:product_unspsc.view_product_uom_categ_search_unspsc
+msgid "Search UNSPSC Codes"
+msgstr "UNSPSC Kodlarını Ara"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_92120000
+msgid "Security and personal safety"
+msgstr "Güvenlik ve kişisel emniyet"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46170000
+msgid "Security surveillance and detection"
+msgstr "Güvenlik gözetleme ve algılama"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_55121502
+msgid "Security tags"
+msgstr "Güvenlik etiketleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_48000000
+msgid "Service Industry Machinery and Equipment and Supplies"
+msgstr "Hizmet Sektörü Makineleri ve Ekipmanı ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_SET
+msgid "Set"
+msgstr "Set"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101507
+msgid "Sheep"
+msgstr "Koyunlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_55121700
+msgid "Signage"
+msgstr "Tabela"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_55120000
+msgid "Signage and accessories"
+msgstr "Tabela ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42322200
+msgid "Soft tissue fixation products"
+msgstr "Yumuşak doku sabitleme ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_43230000
+msgid "Software"
+msgstr "Yazılım"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_81112200
+msgid "Software maintenance and support"
+msgstr "Yazılım bakım ve desteği"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40175300
+msgid "Specialized pipe fittings and flanges"
+msgstr "Özel boru bağlantı parçaları ve flanşlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72150000
+msgid "Specialized trade construction and maintenance services"
+msgstr "Özel ticari inşaat ve bakım hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72154000
+msgid "Specialty building and trades services"
+msgstr "Özel bina ve zanaat hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_11162100
+msgid "Specialty fabrics or cloth"
+msgstr "Özel kumaşlar veya bez"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41104100
+msgid "Specimen collection and transport containers and supplies"
+msgstr "Numune toplama ve taşıma kapları ve sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_49000000
+msgid "Sports and Recreational Equipment and Supplies and Accessories"
+msgstr "Spor ve Rekreasyon Ekipmanı ve Sarf Malzemeleri ve Aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_FTK
+msgid "Square foot"
+msgstr "Kare fit"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_MTK
+msgid "Square metre"
+msgstr "Kare metre"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_SMI
+msgid "Statute mile"
+msgstr "Kara mili"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42281800
+msgid "Sterilization indicators and controls"
+msgstr "Sterilizasyon göstergeleri ve kontrolleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51142600
+msgid "Stimulants and anorexiants"
+msgstr "Stimülanlar ve iştah kesiciler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_24112400
+msgid "Storage chests and cabinets and trunks"
+msgstr "Depolama sandıkları ve dolapları ve bavullar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30100000
+msgid "Structural components and basic shapes"
+msgstr "Yapısal bileşenler ve temel şekiller"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_30000000
+msgid ""
+"Structures and Building and Construction and Manufacturing Components and "
+"Supplies"
+msgstr "Yapılar ve Bina ve İnşaat ve İmalat Bileşenleri ve Sarf Malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42291800
+msgid ""
+"Surgical clamps and forceps and surgical ligators and related instruments"
+msgstr ""
+"Cerrahi klempler ve forsepsler ve cerrahi bağlayıcılar ve ilgili aletler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42291600
+msgid "Surgical cutting instruments and snares and related products"
+msgstr "Cerrahi kesme aletleri ve snareler ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42292700
+msgid "Surgical dissectors and elevators and picks and related products"
+msgstr ""
+"Cerrahi diseksiyon aletleri ve elevatörler ve kancalar ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42293300
+msgid "Surgical distractors and spreaders and separators and related products"
+msgstr "Cerrahi distraktörler ve ekartörler ve ayırıcılar ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42295100
+msgid "Surgical equipment and accessories and related products"
+msgstr "Cerrahi ekipman ve aksesuarları ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42291700
+msgid ""
+"Surgical hand drills and reamers and puncturing instruments and accessories "
+"and related products"
+msgstr ""
+"Cerrahi el matkapları ve raybalar ve delme aletleri ve aksesuarları ve "
+"ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42295500
+msgid ""
+"Surgical implants and expanders and extenders and surgical wires and related"
+" products"
+msgstr ""
+"Cerrahi implantlar ve genişleticiler ve genişleteler ve cerrahi teller "
+"ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42293200
+msgid "Surgical myoma instruments"
+msgstr "Cerrahi myom aletleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42295200
+msgid "Surgical power equipment and accessories and related products"
+msgstr "Cerrahi elektrikli ekipman ve aksesuarları ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42290000
+msgid "Surgical products"
+msgstr "Cerrahi ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42293100
+msgid "Surgical retractors and related products"
+msgstr "Cerrahi retraktörler ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42296200
+msgid "Surgical robotic equipment and accessories and related products"
+msgstr "Cerrahi robotik ekipman ve aksesuarları ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42295900
+msgid "Surgical stents"
+msgstr "Cerrahi stentler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42293500
+msgid ""
+"Surgical suction and irrigation cannulas and tips and stylets and related "
+"products"
+msgstr ""
+"Cerrahi emme ve irrigasyon kanülleri ve uçları ve stiletleri ve ilgili "
+"ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42295400
+msgid "Surgical support supplies"
+msgstr "Cerrahi destek sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42131700
+msgid "Surgical textiles"
+msgstr "Cerrahi tekstiller"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_46171600
+msgid "Surveillance and detection equipment"
+msgstr "Gözetleme ve algılama ekipmanı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42312200
+msgid "Suture and related products"
+msgstr "Süturlar ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42292900
+msgid "Suture and surgical tissue closure instruments and related products"
+msgstr "Sütur ve cerrahi doku kapatma aletleri ve ilgili ürünler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_10101511
+msgid "Swine"
+msgstr "Domuzlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51151700
+msgid "Sympathomimetic or adrenergic drugs"
+msgstr "Sempatomimetik veya adrenerjik ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42142600
+msgid "Syringes and accessories"
+msgstr "Enjektörler ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_31201500
+msgid "Tape"
+msgstr "Bant"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_83110000
+msgid "Telecommunications media services"
+msgstr "Telekomünikasyon medya hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_83111800
+msgid "Television services"
+msgstr "Televizyon hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41112200
+msgid "Temperature and heat measuring instruments"
+msgstr "Sıcaklık ve ısı ölçme aletleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41121700
+msgid "Test Tubes"
+msgstr "Test Tüpleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51131700
+msgid "Thrombolytic drugs and platelet aggregation inhibitors"
+msgstr "Trombolitik ilaçlar ve trombosit agregasyon inhibitörleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_54110000
+msgid "Timepieces"
+msgstr "Saatler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_54000000
+msgid "Timepieces and Jewelry and Gemstone Products"
+msgstr "Saatler ve Mücevher ve Değerli Taş Ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_14121600
+msgid "Tissue papers"
+msgstr "Kağıt mendil ve peçeteler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_TNE
+msgid "Tonne"
+msgstr "Ton"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_27112800
+msgid "Tool attachments and accessories"
+msgstr "Alet ataşmanları ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_24111507
+msgid "Tool bags"
+msgstr "Alet çantaları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_27000000
+msgid "Tools and General Machinery"
+msgstr "Aletler ve Genel Makineler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51141900
+msgid "Tranquilizers and antimanic and antianxiety drugs"
+msgstr "Sakinleştiriciler ve antimanik ve anksiyolitik ilaçlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_78000000
+msgid "Transportation and Storage and Mail Services"
+msgstr "Ulaşım ve Depolama ve Posta Hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_90000000
+msgid "Travel and Food and Lodging and Entertainment Services"
+msgstr "Seyahat ve Yiyecek ve Konaklama ve Eğlence Hizmetleri"
+
+#. module: product_unspsc
+#: model_terms:ir.ui.view,arch_db:product_unspsc.product_template_unspsc
+msgid "UNSPSC"
+msgstr "UNSPSC"
+
+#. module: product_unspsc
+#: model:ir.model.fields,field_description:product_unspsc.field_product_product__unspsc_code_id
+#: model:ir.model.fields,field_description:product_unspsc.field_product_template__unspsc_code_id
+#: model:ir.model.fields,field_description:product_unspsc.field_uom_uom__unspsc_code_id
+msgid "UNSPSC Category"
+msgstr "UNSPSC Kategorisi"
+
+#. module: product_unspsc
+#: model:ir.model,name:product_unspsc.model_product_unspsc_code
+#: model_terms:ir.ui.view,arch_db:product_unspsc.view_product_unspsc_code_form
+msgid "UNSPSC Code"
+msgstr "UNSPSC Kodu"
+
+#. module: product_unspsc
+#: model_terms:ir.ui.view,arch_db:product_unspsc.view_product_uom_categ_tree_unspsc
+msgid "UNSPSC Codes"
+msgstr "UNSPSC Kodları"
+
+#. module: product_unspsc
+#: model:ir.module.module,shortdesc:base.module_product_unspsc
+msgid "UNSPSC Product Codes"
+msgstr "UNSPSC Ürün Kodları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_14122100
+msgid "Uncoated base papers"
+msgstr "Kaplamasız baz kağıtlar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53102300
+msgid "Undergarments"
+msgstr "İç çamaşırları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_53102700
+msgid "Uniforms"
+msgstr "Üniformalar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_C62
+msgid "Unit"
+msgstr "Birim"
+
+#. module: product_unspsc
+#: model:ir.model.fields.selection,name:product_unspsc.selection__product_unspsc_code__applies_to__uom
+msgid "Unit of Measure"
+msgstr "Ölçü Birimi"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_25132100
+msgid "Unmanned aerial vehicle"
+msgstr "İnsansız hava aracı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42142700
+msgid "Urological supplies"
+msgstr "Üroloji sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_83100000
+msgid "Utilities"
+msgstr "Kamu hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51201600
+msgid "Vaccines and antigens and toxoids"
+msgstr "Aşılar ve antijenler ve toksoidler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_40141600
+msgid "Valves"
+msgstr "Vanalar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42203400
+msgid ""
+"Vascular imaging and interventional cardiology and cardiac catheterization "
+"lab products"
+msgstr ""
+"Vasküler görüntüleme ve girişimsel kardiyoloji ve kalp kateterizasyonu "
+"laboratuvarı ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_51122100
+msgid "Vasodilators"
+msgstr "Vazodilatörler"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_25174419
+msgid "Vehicle audio video system"
+msgstr "Araç ses video sistemi"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_41111700
+msgid "Viewing and observing instruments and accessories"
+msgstr "Görüntüleme ve gözlemleme aletleri ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47121700
+msgid "Waste containers and accessories"
+msgstr "Atık kapları ve aksesuarları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_83101500
+msgid "Water and sewer utilities"
+msgstr "Su ve kanalizasyon kamu hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47100000
+msgid "Water and wastewater treatment supply and disposal"
+msgstr "Su ve atık su arıtma sarf ve bertarafı"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_47101600
+msgid "Water treatment consumables"
+msgstr "Su arıtma sarf malzemeleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_WEE
+msgid "Week"
+msgstr "Hafta"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_72152400
+msgid "Window and door installation and erection services"
+msgstr "Pencere ve kapı montaj ve kurulum hizmetleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_39131700
+msgid "Wire Raceways Conduit and Busways"
+msgstr "Kablo Kanalları Boru ve Bara Kanalları"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_42310000
+msgid "Wound care products"
+msgstr "Yara bakım ürünleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_27111700
+msgid "Wrenches and drivers"
+msgstr "İngiliz anahtarları ve tornavidalar"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_product_44121700
+msgid "Writing instruments"
+msgstr "Yazı aletleri"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_YRD
+msgid "Yard"
+msgstr "Yard"
+
+#. module: product_unspsc
+#: model:product.unspsc.code,name:product_unspsc.unspsc_code_uom_ANN
+msgid "Year"
+msgstr "Yıl"

@@ -1,0 +1,844 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* databases
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:52+0000\n"
+"PO-Revision-Date: 2026-12-30 16:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: databases
+#: model:ir.module.module,description:base.module_databases
+msgid ""
+"# Databases\n"
+"\n"
+"Self-hosted client database fleet management on top of community Project.\n"
+"\n"
+"## Scope\n"
+"\n"
+"- Database projects with hosting type, normalized URL, API login and a masked\n"
+"  API key stored outside standard ORM field exposure.\n"
+"- On-demand and scheduled synchronization using the standard JSON-2 endpoint\n"
+"  with graceful XML-RPC fallback.\n"
+"- Bulk Invite Users / Remove Users wizards and a user profile Databases tab with\n"
+"  a guarded Revoke all access action.\n"
+"- Databases settings for a project template, optional SaaS SSO auto-login,\n"
+"  optional self-hosted fleet registry URL/API key, and no vendor links.\n"
+"- The **Settings** row action on the Databases list is handled in the web\n"
+"  client: it opens the database project form directly with the Database tab\n"
+"  available and a list-aware pager that moves to the previous and next\n"
+"  database in the current list, while keeping new-window targets. The server\n"
+"  open-self action remains for compatibility, and the action stays restricted\n"
+"  to the Databases Administrator group.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"- [Databases Fleet](../../docs/assets/databases/databases_list.png)\n"
+"- [Database Project Form](../../docs/assets/databases/databases_form.png)\n"
+"- [Databases Settings Form with List Pager](../../docs/assets/databases/databases_settings_form.png)\n"
+"- [Databases Settings Form Dark](../../docs/assets/databases/databases_settings_form_dark.png)\n"
+"- [Databases Settings Form Mobile](../../docs/assets/databases/databases_settings_form_mobile.png)\n"
+"- [Invite Users Wizard](../../docs/assets/databases/invite_users_wizard.png)\n"
+"- [User Databases Tab](../../docs/assets/databases/databases_user_tab.png)\n"
+"- [Databases Fleet Dark](../../docs/assets/databases/databases_list_dark.png)\n"
+"- [Databases Fleet Mobile](../../docs/assets/databases/databases_list_mobile.png)\n"
+"\n"
+"## Provenance\n"
+"\n"
+"Spec package: 038-wave-d10-compliance-imports-saas. The provenance record is\n"
+"maintained by the slice orchestrator at `provenance/databases.yaml`.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=databases\n"
+"```\n"
+"\n"
+"The browser tests exercise the Settings row action, the list-aware form pager\n"
+"(previous and next database moves), new-window handling, anchor prevention and\n"
+"the Databases Administrator group restriction. The on-demand screenshot test\n"
+"is skipped unless `DATABASES_SCREENS` is set:\n"
+"\n"
+"```\n"
+"podman compose --env-file docker/versions.env --env-file docker/.env -f docker/compose.yaml run --rm -e DATABASES_SCREENS=1 -v \"$PWD/.cache/databases_screens:/mnt/shots\" odoo odoo -d test_databases -i databases --test-tags databases_screens --screenshots /mnt/shots --stop-after-init\n"
+"```\n"
+msgstr ""
+"# Veritabanları\n"
+"\n"
+"Topluluk Projesi üzerinde kendi kendine barındırılan istemci veritabanı "
+"filosu yönetimi.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"- Barındırma türü, normalleştirilmiş URL, API oturum adı ve standart "
+"ORM alanı açığa çıkarmasının dışında saklanan maskeli bir API anahtarı "
+"içeren veritabanı projeleri.\n"
+"- Standart JSON-2 uç noktasıyla isteğe bağlı ve zamanlanmış eşitleme, "
+"sorunsuz XML-RPC geri dönüşüyle.\n"
+"- Toplu Kullanıcı Davet Et / Kullanıcıları Kaldır sihirbazları ve "
+"korumalı Tüm erişimi iptal et eylemi içeren bir kullanıcı profili "
+"Veritabanları sekmesi.\n"
+"- Bir proje şablonu, isteğe bağlı SaaS SSO otomatik oturum açma, isteğe "
+"bağlı kendi kendine barındırılan filo kayıt defteri URL'si/API anahtarı "
+"için Veritabanları ayarları ve satıcı bağlantısı yok.\n"
+"- Veritabanları listesindeki **Ayarlar** satır eylemi web istemcisinde "
+"işlenir: Veritabanı sekmesi kullanılabilir durumda doğrudan veritabanı "
+"projesi formunu açar ve geçerli listedeki önceki ve sonraki "
+"veritabanına geçen liste bilincine sahip bir sayfalayıcı sunarken yeni "
+"pencere hedeflerini korur. Sunucu open-self eylemi uyumluluk için kalır "
+"ve eylem Veritabanları Yöneticisi grubuyla sınırlı kalır.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"- [Veritabanları Filosu](../../docs/assets/databases/databases_list.png)\n"
+"- [Veritabanı Projesi "
+"Formu](../../docs/assets/databases/databases_form.png)\n"
+"- [Liste Sayfalayıcılı Veritabanları Ayarları "
+"Formu](../../docs/assets/databases/databases_settings_form.png)\n"
+"- [Veritabanları Ayarları Formu "
+"Koyu](../../docs/assets/databases/databases_settings_form_dark.png)\n"
+"- [Veritabanları Ayarları Formu "
+"Mobil](../../docs/assets/databases/databases_settings_form_mobile.png)\n"
+"- [Kullanıcı Davet Etme "
+"Sihirbazı](../../docs/assets/databases/invite_users_wizard.png)\n"
+"- [Kullanıcı Veritabanları "
+"Sekmesi](../../docs/assets/databases/databases_user_tab.png)\n"
+"- [Veritabanları Filosu "
+"Koyu](../../docs/assets/databases/databases_list_dark.png)\n"
+"- [Veritabanları Filosu "
+"Mobil](../../docs/assets/databases/databases_list_mobile.png)\n"
+"\n"
+"## Köken\n"
+"\n"
+"Belge paketi: 038-wave-d10-compliance-imports-saas. Köken kaydı dilim "
+"düzenleyicisi tarafından `provenance/databases.yaml` konumunda tutulur.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=databases\n"
+"```\n"
+"\n"
+"Tarayıcı testleri Ayarlar satır eylemini, liste bilincine sahip form "
+"sayfalayıcısını (önceki ve sonraki veritabanı geçişleri), yeni pencere "
+"işlemeyi, bağlantı önlemeyi ve Veritabanları Yöneticisi grup "
+"kısıtlamasını sınar. İsteğe bağlı ekran görüntüsü testi "
+"`DATABASES_SCREENS` ayarlanmadıkça atlanır:\n"
+"\n"
+"```\n"
+"podman compose --env-file docker/versions.env --env-file docker/.env -f "
+"docker/compose.yaml run --rm -e DATABASES_SCREENS=1 -v "
+"\"$PWD/.cache/databases_screens:/mnt/shots\" odoo odoo -d test_databases "
+"-i databases --test-tags databases_screens --screenshots /mnt/shots "
+"--stop-after-init\n"
+"```\n"
+""
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/wizard/databases_manage_users.py:0
+#: code:addons/databases/wizard/databases_synchronization.py:0
+msgid "%(database)s has no database URL configured."
+msgstr "%(database)s için yapılandırılmış veritabanı URL'si yok."
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_users_form_databases_inherit
+msgid ""
+"<span class=\"text-muted small\">Cut access to every client database at "
+"once.</span>"
+msgstr ""
+"<span class=\"text-muted small\">Tüm istemci veritabanlarına erişimi tek "
+"seferde kesin.</span>"
+
+#. module: databases
+#: model:ir.model.constraint,message:databases.constraint_project_project_database_url_required
+msgid "A database URL is required when a hosting type is set."
+msgstr "Bir barındırma türü ayarlandığında veritabanı URL'si gerekir."
+
+#. module: databases
+#: model:ir.model.constraint,message:databases.constraint_project_project_database_url_unique
+msgid "A database URL must be unique across database projects."
+msgstr ""
+"Bir veritabanı URL'si veritabanı projeleri genelinde benzersiz "
+"olmalıdır."
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_synchronization_wizard_form
+msgid "Add Metrics to Dashboard"
+msgstr "Gösterge Paneline Metrik Ekle"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+msgid "Add a user"
+msgstr "Kullanıcı ekle"
+
+#. module: databases
+#: model_terms:ir.actions.act_window,help:databases.action_view_databases_all
+msgid "Add your first client database"
+msgstr "İlk istemci veritabanınızı ekleyin"
+
+#. module: databases
+#: model:res.groups,name:databases.group_databases_manager
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: databases
+#: model:res.groups,comment:databases.group_databases_manager
+msgid "Administrator: manages client databases, rosters and settings."
+msgstr "Yönetici: istemci veritabanlarını, listeleri ve ayarları yönetir."
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_manage_users_wizard_form
+msgid "Choose the local users to invite to the selected client databases."
+msgstr ""
+"Seçili istemci veritabanlarına davet edilecek yerel kullanıcıları seçin."
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_manage_users_wizard_form
+msgid "Choose the local users to remove from the selected client databases."
+msgstr ""
+"Seçili istemci veritabanlarından kaldırılacak yerel kullanıcıları seçin."
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_synchronization_wizard_form
+msgid "Close"
+msgstr "Kapat"
+
+#. module: databases
+#: model:ir.model,name:databases.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: databases
+#: model:ir.ui.menu,name:databases.menu_configuration
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+msgid "Connect"
+msgstr "Bağlan"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__create_uid
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__create_uid
+#: model:ir.model.fields,field_description:databases.field_databases_user__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__create_date
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__create_date
+#: model:ir.model.fields,field_description:databases.field_databases_user__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_user__project_id
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+#: model_terms:ir.ui.view,arch_db:databases.project_project_view_form_simplified_template_databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+#: model_terms:ir.ui.view,arch_db:databases.view_users_form_databases_inherit
+msgid "Database"
+msgstr "Veritabanı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_api_key
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__database_api_key
+msgid "Database API Key"
+msgstr "Veritabanı API Anahtarı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_api_login
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__database_api_login
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+#: model_terms:ir.ui.view,arch_db:databases.project_project_view_form_simplified_template_databases
+msgid "Database API Login"
+msgstr "Veritabanı API Oturum Adı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_can_access
+msgid "Database Can Access"
+msgstr "Veritabanına Erişebilir"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_name
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__database_name
+msgid "Database Name"
+msgstr "Veritabanı Adı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_url
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__database_url
+msgid "Database URL"
+msgstr "Veritabanı URL'si"
+
+#. module: databases
+#: model:ir.model,name:databases.model_databases_user
+msgid "Database User"
+msgstr "Veritabanı Kullanıcısı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_user_ids
+msgid "Database Users"
+msgstr "Veritabanı Kullanıcıları"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_version
+msgid "Database Version"
+msgstr "Veritabanı Sürümü"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/wizard/databases_synchronization.py:0
+msgid "Database synchronization failed: %(error)s"
+msgstr "Veritabanı eşitlemesi başarısız oldu: %(error)s"
+
+#. module: databases
+#: model:ir.actions.act_window,name:databases.action_view_databases_all
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__database_ids
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__database_ids
+#: model:ir.model.fields,field_description:databases.field_res_users__database_user_ids
+#: model:ir.module.module,shortdesc:base.module_databases
+#: model:ir.ui.menu,name:databases.menu_databases
+#: model:ir.ui.menu,name:databases.menu_main_databases
+#: model:res.groups.privilege,name:databases.res_groups_privilege_databases
+#: model_terms:ir.ui.view,arch_db:databases.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+#: model_terms:ir.ui.view,arch_db:databases.view_users_form_databases_inherit
+msgid "Databases"
+msgstr "Veritabanları"
+
+#. module: databases
+#: model:ir.actions.server,name:databases.ir_cron_synchronize_all_databases_ir_actions_server
+msgid "Databases: Synchronize client databases"
+msgstr "Veritabanları: İstemci veritabanlarını eşitle"
+
+#. module: databases
+#: model:ir.actions.server,name:databases.ir_cron_synchronize_registry_ir_actions_server
+msgid "Databases: Synchronize optional fleet registry"
+msgstr "Veritabanları: İsteğe bağlı filo kayıt defterini eşitle"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_manage_users_wizard_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__display_name
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__display_name
+#: model:ir.model.fields,field_description:databases.field_databases_user__display_name
+#: model:ir.model.fields,field_description:databases.field_project_project__display_name
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__display_name
+#: model:ir.model.fields,field_description:databases.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:databases.field_res_users__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__database_fetch_documents
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+msgid "Documents"
+msgstr "Belgeler"
+
+#. module: databases
+#: model:ir.model.fields.selection,name:databases.selection__databases_manage_users_wizard__state__done
+msgid "Done"
+msgstr "Yapıldı"
+
+#. module: databases
+#: model:ir.model.fields.selection,name:databases.selection__databases_manage_users_wizard__state__draft
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_fetch_draft_entries
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__database_fetch_draft_entries
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+msgid "Draft Journal Entries"
+msgstr "Taslak Yevmiye Kayıtları"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__error_message
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__error_message
+msgid "Errors"
+msgstr "Hatalar"
+
+#. module: databases
+#: model:ir.model.fields.selection,name:databases.selection__project_project__database_hosting__other
+#: model:ir.model.fields.selection,name:databases.selection__project_template_create_wizard__database_hosting__other
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+msgid "External"
+msgstr "Dış"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+msgid "Fetch"
+msgstr "Getir"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_fetch_documents
+msgid "Fetch Documents"
+msgstr "Belgeleri Getir"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__fetched_values
+msgid "Fetched Values"
+msgstr "Getirilen Değerler"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_res_config_settings__databases_apikey
+msgid "Fleet Registry API Key"
+msgstr "Filo Kayıt Defteri API Anahtarı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_res_config_settings__databases_registry_url
+msgid "Fleet Registry URL"
+msgstr "Filo Kayıt Defteri URL'si"
+
+#. module: databases
+#: model:ir.model.fields.selection,name:databases.selection__project_project__database_hosting__saas
+#: model:ir.model.fields.selection,name:databases.selection__project_template_create_wizard__database_hosting__saas
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+msgid "Hosted SaaS"
+msgstr "Barındırılan SaaS"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_hosting
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__database_hosting
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+msgid "Hosting"
+msgstr "Barındırma"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__id
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__id
+#: model:ir.model.fields,field_description:databases.field_databases_user__id
+#: model:ir.model.fields,field_description:databases.field_project_project__id
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__id
+#: model:ir.model.fields,field_description:databases.field_res_config_settings__id
+#: model:ir.model.fields,field_description:databases.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_nb_documents
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+msgid "Inbox"
+msgstr "Gelen Kutusu"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_kanban
+msgid "Inbox:"
+msgstr "Gelen Kutusu:"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_manage_users_wizard_form
+msgid "Invite"
+msgstr "Davet Et"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/models/project_project.py:0
+#: code:addons/databases/wizard/databases_manage_users.py:0
+#: model:ir.actions.server,name:databases.action_invite_users
+#: model:ir.model.fields.selection,name:databases.selection__databases_manage_users_wizard__mode__invite
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+msgid "Invite Users"
+msgstr "Kullanıcı Davet Et"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/wizard/databases_manage_users.py:0
+msgid "Invited users to %(count)s database(s): %(names)s"
+msgstr "%(count)s veritabanına davet edilen kullanıcılar: %(names)s"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__user_is_database_user
+msgid "Is Database User"
+msgstr "Veritabanı Kullanıcısı mı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__property_definition
+#: model:ir.model.fields,field_description:databases.field_project_project__database_kpi_base_definition_id
+msgid "KPI Definition"
+msgstr "KPI Tanımı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_kpi_properties
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+msgid "KPIs"
+msgstr "KPI'lar"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_last_synchro
+msgid "Last Synchronization"
+msgstr "Son Eşitleme"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__write_uid
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__write_uid
+#: model:ir.model.fields,field_description:databases.field_databases_user__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__write_date
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__write_date
+#: model:ir.model.fields,field_description:databases.field_databases_user__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_user__latest_authentication
+msgid "Latest Authentication"
+msgstr "En Son Kimlik Doğrulama"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_user__local_user_id
+msgid "Local User"
+msgstr "Yerel Kullanıcı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_user__login
+msgid "Login"
+msgstr "Oturum Aç"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_manage_users_wizard_form
+msgid "Manage Users"
+msgstr "Kullanıcıları Yönet"
+
+#. module: databases
+#: model:ir.model,name:databases.model_databases_manage_users_wizard
+msgid "Manage Users on Client Databases"
+msgstr "İstemci Veritabanlarındaki Kullanıcıları Yönet"
+
+#. module: databases
+#: model:ir.module.module,summary:base.module_databases
+msgid ""
+"Manage a self-hosted fleet of client databases on project records with XML-"
+"RPC and JSON-2 synchronization, KPI tracking and bulk user management"
+msgstr ""
+"Proje kayıtlarında XML-RPC ve JSON-2 eşitleme, KPI izleme ve toplu "
+"kullanıcı yönetimi ile kendi kendine barındırılan istemci veritabanı "
+"filosunu yönetin"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_users_form_databases_inherit
+msgid "Manage access:"
+msgstr "Erişimi yönet:"
+
+#. module: databases
+#: model:ir.model.fields.selection,name:databases.selection__project_project__database_hosting__paas
+#: model:ir.model.fields.selection,name:databases.selection__project_template_create_wizard__database_hosting__paas
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+msgid "Managed PaaS"
+msgstr "Yönetilen PaaS"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__mode
+msgid "Mode"
+msgstr "Mod"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_user__name
+msgid "Name"
+msgstr "Adı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__new_properties
+msgid "New Properties"
+msgstr "Yeni Özellikler"
+
+#. module: databases
+#: model:res.groups.privilege,placeholder:databases.res_groups_privilege_databases
+msgid "No"
+msgstr "Hayır"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/models/project_project.py:0
+msgid "No database URL is configured for this project."
+msgstr "Bu proje için yapılandırılmış veritabanı URL'si yok."
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__notify_user
+msgid "Notify User"
+msgstr "Kullanıcıyı Bilgilendir"
+
+#. module: databases
+#: model:ir.model.fields.selection,name:databases.selection__project_project__database_hosting__premise
+#: model:ir.model.fields.selection,name:databases.selection__project_template_create_wizard__database_hosting__premise
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+msgid "On Premise"
+msgstr "Şirket İçi"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/models/project_project.py:0
+msgid "Only database projects can be synchronized."
+msgstr "Yalnızca veritabanı projeleri eşitlenebilir."
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.res_config_settings_view_form
+msgid ""
+"Optional self-hosted fleet registry endpoint. Leave empty to keep the fleet "
+"local."
+msgstr ""
+"İsteğe bağlı kendi kendine barındırılan filo kayıt defteri uç noktası. "
+"Filoyu yerel tutmak için boş bırakın."
+
+#. module: databases
+#: model:ir.model,name:databases.model_project_project
+msgid "Project"
+msgstr "Proje"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_res_config_settings__databases_project_template_id
+msgid "Project Template"
+msgstr "Proje Şablonu"
+
+#. module: databases
+#: model:ir.model,name:databases.model_project_template_create_wizard
+msgid "Project Template create Wizard"
+msgstr "Proje Şablonu Oluşturma Sihirbazı"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.res_config_settings_view_form
+msgid "Registry API key"
+msgstr "Kayıt Defteri API anahtarı"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__removable_user_ids
+msgid "Removable Users"
+msgstr "Kaldırılabilir Kullanıcılar"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_manage_users_wizard_form
+msgid "Remove"
+msgstr "Kaldır"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/models/project_project.py:0
+#: code:addons/databases/wizard/databases_manage_users.py:0
+#: model:ir.actions.server,name:databases.action_remove_users
+#: model:ir.model.fields.selection,name:databases.selection__databases_manage_users_wizard__mode__remove
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+msgid "Remove Users"
+msgstr "Kullanıcıları Kaldır"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+#: model_terms:ir.ui.view,arch_db:databases.view_users_form_databases_inherit
+msgid "Remove access"
+msgstr "Erişimi kaldır"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/wizard/databases_manage_users.py:0
+msgid "Removed users from %(count)s database(s): %(names)s"
+msgstr "%(count)s veritabanından kaldırılan kullanıcılar: %(names)s"
+
+#. module: databases
+#: model:ir.actions.act_window,name:databases.action_view_reporting
+#: model:ir.ui.menu,name:databases.menu_reporting
+msgid "Reporting"
+msgstr "Raporlama"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+msgid "Responsible"
+msgstr "Sorumlu"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_users_form_databases_inherit
+msgid "Revoke all access"
+msgstr "Tüm erişimi iptal et"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_res_config_settings__databases_saas_single_sign_on
+#: model_terms:ir.ui.view,arch_db:databases.res_config_settings_view_form
+msgid "SaaS SSO Auto-login"
+msgstr "SaaS SSO Otomatik Oturum Açma"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/models/project_project.py:0
+msgid "Select at least one client database to synchronize."
+msgstr "Eşitlenecek en az bir istemci veritabanı seçin."
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_manage_users_wizard_form
+msgid "Select users..."
+msgstr "Kullanıcı seç..."
+
+#. module: databases
+#: model:ir.actions.act_window,name:databases.action_databases_configuration
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__state
+msgid "State"
+msgstr "Durum"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__summary_message
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__summary_message
+msgid "Summary"
+msgstr "Özet"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+msgid "Sync Errors"
+msgstr "Eşitleme Hataları"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/models/project_project.py:0
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_synchronization_wizard_form
+msgid "Synchronization"
+msgstr "Eşitleme"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_nb_synchro_errors
+msgid "Synchronization Errors"
+msgstr "Eşitleme Hataları"
+
+#. module: databases
+#: model:ir.actions.server,name:databases.action_synchronize_all_databases
+#: model:ir.actions.server,name:databases.action_synchronize_database
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+msgid "Synchronize"
+msgstr "Eşitle"
+
+#. module: databases
+#: model:ir.model,name:databases.model_databases_synchronization_wizard
+msgid "Synchronize Client Databases"
+msgstr "İstemci Veritabanlarını Eşitle"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/wizard/databases_synchronization.py:0
+msgid "Synchronized %(count)s database(s)."
+msgstr "%(count)s veritabanı eşitlendi."
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_synchronization_wizard__created_database_ids
+msgid "Synchronized Databases"
+msgstr "Eşitlenen Veritabanları"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_filter
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+msgid "Tags"
+msgstr "Etiketler"
+
+#. module: databases
+#: model:ir.actions.act_window,name:databases.action_view_tasks_all
+#: model:ir.ui.menu,name:databases.menu_tasks
+msgid "Tasks"
+msgstr "Görevler"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_project_project__database_fetch_tax_returns
+#: model:ir.model.fields,field_description:databases.field_project_template_create_wizard__database_fetch_tax_returns
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+msgid "Tax Returns"
+msgstr "Vergi Beyannameleri"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.res_config_settings_view_form
+msgid ""
+"Template offered when creating a client database from a project template."
+msgstr "Bir proje şablonundan istemci veritabanı oluştururken sunulan şablon."
+
+#. module: databases
+#: model_terms:ir.actions.act_window,help:databases.action_view_databases_all
+msgid ""
+"Track hosting, credentials and synchronization for each client database in "
+"one place."
+msgstr ""
+"Her istemci veritabanı için barındırmayı, kimlik bilgilerini ve "
+"eşitlemeyi tek yerde izleyin."
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.res_config_settings_view_form
+msgid "Use single sign-on when connecting to hosted SaaS databases."
+msgstr ""
+"Barındırılan SaaS veritabanlarına bağlanırken tek oturum açmayı "
+"kullanın."
+
+#. module: databases
+#: model:ir.model,name:databases.model_res_users
+#: model:res.groups,name:databases.group_databases_user
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+msgid "User Management"
+msgstr "Kullanıcı Yönetimi"
+
+#. module: databases
+#: model:res.groups,comment:databases.group_databases_user
+msgid "User: can synchronize and connect to assigned client databases."
+msgstr ""
+"Kullanıcı: atanmış istemci veritabanlarını eşitleyebilir ve bunlara "
+"bağlanabilir."
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__user_ids
+#: model:ir.model.fields,field_description:databases.field_project_project__database_nb_users
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_list
+msgid "Users"
+msgstr "Kullanıcılar"
+
+#. module: databases
+#: model:ir.model.fields,field_description:databases.field_databases_manage_users_wizard__everywhere_user_ids
+msgid "Users Present in Every Database"
+msgstr "Her Veritabanında Bulunan Kullanıcılar"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.view_databases_project_kanban
+msgid "Users:"
+msgstr "Kullanıcılar:"
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/models/databases_user.py:0
+#: code:addons/databases/wizard/databases_manage_users.py:0
+msgid "You cannot remove your own access to a database."
+msgstr "Kendi veritabanı erişiminizi kaldıramazsınız."
+
+#. module: databases
+#. odoo-python
+#: code:addons/databases/models/res_users.py:0
+msgid "You cannot revoke your own database access."
+msgstr "Kendi veritabanı erişiminizi iptal edemezsiniz."
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.edit_project
+#: model_terms:ir.ui.view,arch_db:databases.project_project_view_form_simplified_template_databases
+msgid "https://example.com"
+msgstr "https://example.com"
+
+#. module: databases
+#: model_terms:ir.ui.view,arch_db:databases.res_config_settings_view_form
+msgid "https://registry.example.com"
+msgstr "https://registry.example.com"
