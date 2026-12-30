@@ -1,0 +1,466 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_map
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 11:56+0000\n"
+"PO-Revision-Date: 2026-12-30 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: web_map
+#: model:ir.module.module,description:base.module_web_map
+msgid ""
+"# Web Map (`web_map`)\n"
+"\n"
+"Clean-room AGPL-3.0-only Map View framework for Odoo 20 Community.\n"
+"\n"
+"Provides `<map>` view registration (`ir.ui.view`, `ir.actions.act_window.view`),\n"
+"QWeb `<popover>` support, schema validation, `_get_default_map_view`, shared\n"
+"partner address and coordinate persistence (`contact_address_complete`,\n"
+"`update_latitude_longitude`), optional Mapbox token configuration in General\n"
+"Settings, zero-config OpenStreetMap slippy-tile rendering with offline fallback,\n"
+"teardrop markers, count badges, color-coded grouping, resizable Pin List sidebar,\n"
+"CardPopover integration, dark theme parity, and mobile Locations bottom sheet.\n"
+"\n"
+"## Screenshots\n"
+"\n"
+"Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/cohort_map/`:\n"
+"\n"
+"![Map Contacts](../../docs/assets/cohort_map/02-map-contacts.png)\n"
+"\n"
+"![Map Contacts (Dark)](../../docs/assets/cohort_map/02-map-contacts-dark.png)\n"
+"\n"
+"![Map Contacts (Mobile)](../../docs/assets/cohort_map/02-map-contacts.mobile.png)\n"
+"\n"
+"## User location behavior\n"
+"\n"
+"- The map model's user-position lookup accepts an explicit view-data argument (`_resolveUserAnchor(data = this.state)`) and defaults to the current map state when called without one; the resolved position is always a fresh copy, never an alias of a service-owned object.\n"
+"- The locate-current-user toolbar button carries an active state while a user position is displayed; the first click clears the shown position and the next one resolves the current position again through the existing browser-GPS/manual/saved/company-address path, without starting or stopping any timer or watch. The Field Service map and Live Map inherit this behavior.\n"
+"- The existing map markers, routes, pins, sidebar, dark theme, and technician locate action are unchanged.\n"
+"\n"
+"## Screenshot limitations\n"
+"\n"
+"The three PNGs above are the existing baseline captures under `docs/assets/cohort_map/`; no new Complete captures were added for the user-location active-state or toggle behavior, which is covered by the `TestWebMapUserLocationUI` headless browser test instead.\n"
+msgstr ""
+"# Web Harita (`web_map`)\n"
+"\n"
+"Odoo 20 Community için temiz oda AGPL-3.0-only Harita Görünümü çerçevesi.\n"
+"\n"
+"`<map>` görünüm türü kaydını (`ir.ui.view`, `ir.actions.act_window.view`),\n"
+"QWeb `<popover>` desteğini, şema doğrulamasını, `_get_default_map_view` yöntemini,\n"
+"ortak adres ve koordinat kalıcılığını (`contact_address_complete`,\n"
+"`update_latitude_longitude`), Genel Ayarlar'da isteğe bağlı Mapbox belirteci\n"
+"yapılandırmasını, çevrimdışı yedekli sıfır yapılandırmalı OpenStreetMap\n"
+"kaydırmalı kutucuk çizimini, damla işaretçileri, sayı rozetlerini, renk kodlu\n"
+"gruplamayı, yeniden boyutlandırılabilir Pin Listesi kenar çubuğunu, CardPopover\n"
+"entegrasyonunu, koyu tema eşliğini ve mobil Konumlar alt sayfasını sağlar.\n"
+"\n"
+"## Ekran Görüntüleri\n"
+"\n"
+"Odoo 20 Community üzerinde yakalandı (`1600x900` masaüstü açık/koyu, `390x844` mobil), `docs/assets/cohort_map/` altında:\n"
+"\n"
+"![Harita Kontakları](../../docs/assets/cohort_map/02-map-contacts.png)\n"
+"\n"
+"![Harita Kontakları (Koyu)](../../docs/assets/cohort_map/02-map-contacts-dark.png)\n"
+"\n"
+"![Harita Kontakları (Mobil)](../../docs/assets/cohort_map/02-map-contacts.mobile.png)\n"
+"\n"
+"## Kullanıcı konumu davranışı\n"
+"\n"
+"- Harita modelinin kullanıcı konumu araması açık bir görünüm verisi bağımsız değişkeni (`_resolveUserAnchor(data = this.state)`) kabul eder ve yokken çağrıldığında geçerli harita durumunu varsayılan alır; çözülen konum her zaman yeni bir kopyadır, asla bir hizmetin sahip olduğu bir nesnenin diğer adı değildir.\n"
+"- Geçerli kullanıcı konumunu bul düğmesi, bir kullanıcı konumu gösterilirken etkin bir durum taşır; ilk tıklama gösterilen konumu temizler ve sonraki tıklama geçerli konumu mevcut tarayıcı GPS/el ile/kayıtlı/firma adresi yolu üzerinden yeniden çözer; hiçbir zamanlayıcı veya izleme başlatmaz ya da durdurmaz. Saha Hizmeti haritası ve Canlı Harita bu davranışı devralır.\n"
+"- Mevcut harita işaretçileri, rotalar, iğneler, kenar çubuğu, koyu tema ve teknisyen konum bulma eylemi değişmeden kalır.\n"
+"\n"
+"## Ekran görüntüsü sınırlamaları\n"
+"\n"
+"Yukarıdaki üç PNG, `docs/assets/cohort_map/` altındaki mevcut temel yakalamalardır; kullanıcı konumu etkin durumu veya aç/kapat davranışı için yeni Complete yakalaması eklenmemiştir; bu davranış bunun yerine `TestWebMapUserLocationUI` başsız tarayıcı testiyle kapsanır.\n"
+
+#. module: web_map
+#: model:ir.model,name:web_map.model_ir_actions_act_window_view
+msgid "Action Window View"
+msgstr "Eylem Penceresi Görünümü"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.js:0
+#: code:addons/web_map/static/src/map_renderer.xml:0
+#: model_terms:ir.ui.view,arch_db:web_map.view_res_partner_filter_inherit_map
+msgid "Address"
+msgstr "Adres"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/geolocation.js:0
+msgid ""
+"Address lookup via OpenStreetMap is temporarily unavailable or rate-limited."
+" Please try again later."
+msgstr ""
+"OpenStreetMap üzerinden adres araması geçici olarak kullanılamıyor veya hız sınırına ulaşıldı. Lütfen daha sonra tekrar deneyin."
+
+#. module: web_map
+#: model:ir.model,name:web_map.model_base
+msgid "Base"
+msgstr "Temel"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_model.js:0
+msgid "Browser geolocation is not available in this environment."
+msgstr "Bu ortamda tarayıcı coğrafi konumu kullanılamıyor."
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Close"
+msgstr "Kapat"
+
+#. module: web_map
+#: model:ir.model.fields,field_description:web_map.field_res_partner__contact_address_complete
+#: model:ir.model.fields,field_description:web_map.field_res_users__contact_address_complete
+msgid "Complete Address"
+msgstr "Tam Adres"
+
+#. module: web_map
+#: model:ir.model,name:web_map.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid ""
+"Configure a map provider token in General Settings to calculate driving "
+"routes on this map."
+msgstr ""
+"Bu haritada sürüş rotalarını hesaplamak için Genel Ayarlar'da bir harita sağlayıcı belirteci yapılandırın."
+
+#. module: web_map
+#: model_terms:ir.ui.view,arch_db:web_map.res_config_settings_view_form_inherit_map
+msgid ""
+"Configure an optional token to enable custom Mapbox tile styles and driving "
+"routes on Map views."
+msgstr ""
+"Harita görünümlerinde özel Mapbox kutucuk stillerini ve sürüş rotalarını etkinleştirmek için isteğe bağlı bir belirteç yapılandırın."
+
+#. module: web_map
+#: model:ir.model,name:web_map.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_model.js:0
+msgid "Could not determine your current location from the browser."
+msgstr "Geçerli konumunuz tarayıcıdan belirlenemedi."
+
+#. module: web_map
+#. odoo-python
+#: code:addons/web_map/models/res_config_settings.py:0
+msgid ""
+"Could not reach the Mapbox validation endpoint within 5 seconds. The token "
+"has been cleared so OpenStreetMap remains active."
+msgstr ""
+"Mapbox doğrulama uç noktasına 5 saniye içinde ulaşılamadı. OpenStreetMap etkin kalacak şekilde belirteç temizlendi."
+
+#. module: web_map
+#: model:ir.model,website_form_label:web_map.model_res_partner
+msgid "Create a Customer"
+msgstr "Müşteri Oluştur"
+
+#. module: web_map
+#: model:ir.model.fields,field_description:web_map.field_ir_actions_act_window_view__display_name
+#: model:ir.model.fields,field_description:web_map.field_ir_http__display_name
+#: model:ir.model.fields,field_description:web_map.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:web_map.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:web_map.field_res_partner__display_name
+msgid "Display Name"
+msgstr "İsim Göster"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.js:0
+msgid "Edit"
+msgstr "Düzenle"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.js:0
+msgid "Geolocation"
+msgstr "Coğrafi Konum"
+
+#. module: web_map
+#: model:ir.model,name:web_map.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Yönlendirme"
+
+#. module: web_map
+#: model:ir.model.fields,field_description:web_map.field_ir_actions_act_window_view__id
+#: model:ir.model.fields,field_description:web_map.field_ir_http__id
+#: model:ir.model.fields,field_description:web_map.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:web_map.field_res_config_settings__id
+#: model:ir.model.fields,field_description:web_map.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: web_map
+#: model:ir.module.module,summary:base.module_web_map
+msgid ""
+"Interactive geospatial map view framework with OpenStreetMap and optional "
+"routing"
+msgstr ""
+"OpenStreetMap ve isteğe bağlı yönlendirme ile etkileşimli coğrafi konum harita görünümü çerçevesi"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Locating new addresses..."
+msgstr "Yeni adreslerin konumu belirleniyor..."
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_model.js:0
+msgid "Location permission was denied. Using company address instead."
+msgstr "Konum izni reddedildi. Bunun yerine firma adresi kullanılıyor."
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Locations"
+msgstr "Konumlar"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_arch_parser.js:0
+#: model:ir.model.fields.selection,name:web_map.selection__ir_actions_act_window_view__view_mode__map
+#: model:ir.model.fields.selection,name:web_map.selection__ir_ui_view__type__map
+msgid "Map"
+msgstr "Harita"
+
+#. module: web_map
+#. odoo-python
+#: code:addons/web_map/models/res_config_settings.py:0
+msgid "Map Token Validation"
+msgstr "Harita Belirteci Doğrulaması"
+
+#. module: web_map
+#: model:ir.module.module,shortdesc:base.module_web_map
+msgid "Map View"
+msgstr "Harita Görünümü"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/geolocation.js:0
+msgid "Map provider could not compute this request right now (HTTP %s)."
+msgstr "Harita sağlayıcısı bu isteği şu anda hesaplayamadı (HTTP %s)."
+
+#. module: web_map
+#: model_terms:ir.ui.view,arch_db:web_map.res_config_settings_view_form_inherit_map
+msgid "Mapbox"
+msgstr "Mapbox"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/geolocation.js:0
+msgid ""
+"Mapbox requests failed; falling back to OpenStreetMap tiles without "
+"automated routing."
+msgstr ""
+"Mapbox istekleri başarısız oldu; otomatik yönlendirme olmadan OpenStreetMap kutucuklarına geri dönülüyor."
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_controller.xml:0
+msgid "Maps"
+msgstr "Haritalar"
+
+#. module: web_map
+#. odoo-python
+#: code:addons/web_map/models/models.py:0
+msgid ""
+"Model '%s' lacks a partner field required to generate a default map view."
+msgstr ""
+"'%s' modelinde varsayılan bir harita görünümü oluşturmak için gerekli ortak alan eksik."
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Navigate to"
+msgstr "Yol Tarifi Al"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_controller.xml:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_model.js:0
+msgid "No"
+msgstr "Hayır"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.js:0
+msgid "No matching addresses found."
+msgstr "Eşleşen adres bulunamadı."
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Open group in Google Maps"
+msgstr "Grubu Google Maps'te aç"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_controller.js:0
+msgid "Open visible locations and directions in Google Maps"
+msgstr "Görünür konumları ve yön tariflerini Google Maps'te aç"
+
+#. module: web_map
+#: model:ir.model.fields,help:web_map.field_res_config_settings__map_box_token
+msgid ""
+"Optional provider token for custom map tile styles and driving route "
+"calculation."
+msgstr ""
+"Özel harita kutucuk stilleri ve sürüş rotası hesaplama için isteğe bağlı sağlayıcı belirteci."
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_controller.js:0
+#: code:addons/web_map/static/src/map_model.js:0
+msgid "Records"
+msgstr "Kayıtlar"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Resize sidebar"
+msgstr "Kenar çubuğunu yeniden boyutlandır"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/geolocation.js:0
+msgid "Route calculation supports at most %s addresses for %s routing."
+msgstr "Rota hesaplama, %s yönlendirme için en fazla %s adresi destekler."
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Search..."
+msgstr "Ara..."
+
+#. module: web_map
+#. odoo-python
+#: code:addons/web_map/models/res_config_settings.py:0
+msgid ""
+"The Mapbox routing endpoint is temporarily unavailable. Please retry later."
+msgstr ""
+"Mapbox yönlendirme uç noktası geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin."
+
+#. module: web_map
+#. odoo-python
+#: code:addons/web_map/models/res_config_settings.py:0
+msgid ""
+"The entered Mapbox token does not permit requests from this server. The "
+"field has been cleared."
+msgstr ""
+"Girilen Mapbox belirteci bu sunucudan gelen isteklere izin vermiyor. Alan temizlendi."
+
+#. module: web_map
+#. odoo-python
+#: code:addons/web_map/models/res_config_settings.py:0
+msgid ""
+"The entered Mapbox token was rejected as invalid. The field has been cleared"
+" so OpenStreetMap remains active."
+msgstr ""
+"Girilen Mapbox belirteci geçersiz olarak reddedildi. OpenStreetMap etkin kalacak şekilde alan temizlendi."
+
+#. module: web_map
+#: model:ir.model.fields,field_description:web_map.field_res_config_settings__map_box_token
+#: model_terms:ir.ui.view,arch_db:web_map.res_config_settings_view_form_inherit_map
+msgid "Token"
+msgstr "Belirteç"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.js:0
+msgid "Type at least 3 characters to search..."
+msgstr "Aramak için en az 3 karakter yazın..."
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_model.js:0
+msgid "Undefined"
+msgstr "Tanımsız"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Unlocated"
+msgstr "Konumu Belirlenmemiş"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Use your location"
+msgstr "Konumunuzu kullanın"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.js:0
+#: model:ir.model,name:web_map.model_ir_ui_view
+msgid "View"
+msgstr "Görünüm"
+
+#. module: web_map
+#: model:ir.model.fields,field_description:web_map.field_ir_actions_act_window_view__view_mode
+#: model:ir.model.fields,field_description:web_map.field_ir_ui_view__type
+msgid "View Type"
+msgstr "Görünüm Türü"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_model.js:0
+msgid "Yes"
+msgstr "Evet"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_model.js:0
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Your location"
+msgstr "Konumunuz"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Zoom in"
+msgstr "Yakınlaştır"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "Zoom out"
+msgstr "Uzaklaştır"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "© OpenStreetMap"
+msgstr "© OpenStreetMap"
+
+#. module: web_map
+#. odoo-javascript
+#: code:addons/web_map/static/src/map_renderer.xml:0
+msgid "→ Set up token"
+msgstr "→ Belirteç ayarla"
