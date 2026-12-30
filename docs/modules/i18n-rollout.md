@@ -142,7 +142,7 @@ database (`r2_i18n_scratch`, `tr_TR` active):
 5. **R3 final wave — T2 + excluded:** the last 73 modules (T2 15 + excluded 58; 5,975
    source terms) translated in buckets B1/B1b and B2–B8; every Odoo-POT msgid covered 100%;
    all 73 files imported into scratch DB `local_all_r2` and rendered labels spot-checked;
-   merged locally; see the [delivery history](../delivery-history.md) (R3 section).
+   pushed to `origin/main` with CI run `52764377572` 6/6 green; see the [delivery history](../delivery-history.md) (R3 section).
 6. **All 331 repository modules** now carry a `tr.po`; inventory missing 0.
 
 All translations (T0, T1, T2 and excluded) are AI-authored and need native-speaker/owner spot review.

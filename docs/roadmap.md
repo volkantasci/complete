@@ -82,14 +82,14 @@ Owner-approved R2 order: hygiene/tests/docs+provenance → Turkish localisation 
 
 ### R3 — Final Turkish localisation wave and GitHub issue check (2026-12-30)
 
-Owner order: translate **every** remaining module (T2 plus the excluded set) and re-check GitHub issues. State at local main `eecd4bbf` (R2 remains pushed with CI `52728859094` 6/6 green; **R3 push + CI pending owner approval**):
+Owner order: translate **every** remaining module (T2 plus the excluded set) and re-check GitHub issues. State at code tip `eecd4bbf` (R2 pushed with CI `52728859094` 6/6 green; **R3 pushed** with CI `52764377572` 6/6 green for `984f5e12`):
 
 | Track | Content | Status |
 |---|---|---|
-| **Turkish localisation (final wave)** | 73 missing modules / 5,975 source terms (T2 15 / 553 + excluded 58 / 5,422) translated in 9 buckets from authoritative Odoo POTs exported from scratch DB `local_all_r2`; 73/73 `validate` OK, 100% POT coverage per module, `make gate` 781 + static gates passed, all 73 files imported into `local_all_r2` and rendered labels spot-checked; repo now **331 `tr.po` files**, inventory 328/328 addons+oca modules, missing **0** (T0 18/18, T1 234/234, T2 18/18, excluded 58/58). All AI-authored; native-speaker/owner review pending. Terminology: Helpdesk = Yardım Masası, Ticket = Bilet (aligned across B1/B3/B4); Spreadsheet = Hesap Tablosu, Dashboard = Pano; open `Credit Note` inconsistency (İade Faturası vs Alacak Notu) recorded for review | **Complete**; merged locally (`eecd4bbf`) |
-| **Docs** | README, delivery history, i18n rollout and roadmap updated to `eecd4bbf` counts and R3 evidence | Updated (local commit) |
+| **Turkish localisation (final wave)** | 73 missing modules / 5,975 source terms (T2 15 / 553 + excluded 58 / 5,422) translated in 9 buckets from authoritative Odoo POTs exported from scratch DB `local_all_r2`; 73/73 `validate` OK, 100% POT coverage per module, `make gate` 781 + static gates passed, all 73 files imported into `local_all_r2` and rendered labels spot-checked; repo now **331 `tr.po` files**, inventory 328/328 addons+oca modules, missing **0** (T0 18/18, T1 234/234, T2 18/18, excluded 58/58). All AI-authored; native-speaker/owner review pending. Terminology: Helpdesk = Yardım Masası, Ticket = Bilet (aligned across B1/B3/B4); Spreadsheet = Hesap Tablosu, Dashboard = Pano; open `Credit Note` inconsistency (İade Faturası vs Alacak Notu) recorded for review | **Complete**; pushed (`eecd4bbf`) |
+| **Docs** | README, delivery history, i18n rollout and roadmap updated to `eecd4bbf` counts and R3 evidence | Updated and pushed |
 | **GitHub issues check** | `#3` remaining mobile UI/layout feedback (PDF rendering confirmed fixed); `#6` awaiting reporter environment details; `#7` mirror/backup offer awaiting owner decision; no open PRs; no comments/labels/closes made | Triaged; owner decision + follow-up needed |
-| **Push / CI** | R3 translations + docs committed on local `main`; origin remains at the R2 tip | **Pending owner approval** |
+| **Push / CI** | R3 translations + docs pushed to `origin/main` (`2da4aa8b..984f5e12`); CI run `52764377572` 6/6 green (all six jobs; ~63 min) | **Pushed; CI green** |
 
 
 Back to the [README](../README.md) or the [process](process.md).
