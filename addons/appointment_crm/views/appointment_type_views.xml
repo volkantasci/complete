@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="appointment_type_view_form_create_opportunity">
+        <field eval="'appointment.type.view.form.create.opportunity'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field ref="appointment.appointment_type_view_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//page[@name='options']/group/group[@name='options_left']">
+                <field name="create_opportunity"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
