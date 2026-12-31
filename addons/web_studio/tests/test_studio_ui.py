@@ -446,6 +446,323 @@ class TestWebStudioUI(HttpCase):
             ready="document.readyState === 'complete'",
         )
 
+    def test_chrome_issue2_editor_sidebar_list_and_section_action(self):
+        """Issue #2 items 2/8 (sidebar state + existing fields), 4 (section action)."""
+        action = self.env.ref("base.action_partner_form", raise_if_not_found=False)
+        self.assertTrue(action, "base.action_partner_form must exist")
+        js_flow = """
+        (async () => {
+            const waitFor = (fn, label, ms = 20000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 150);
+                    };
+                    tick();
+                });
+            // Open Studio on the Customers list view.
+            await waitFor(
+                () =>
+                    document.querySelector(".o_list_view") &&
+                    document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn"),
+                "Customers list + Studio toggle"
+            );
+            document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn").click();
+            await waitFor(
+                () => document.querySelector(".o_studio_list_canvas"), "List editor canvas"
+            );
+            const sidebar = () => document.querySelector(".o_studio_sidebar");
+
+            // Item 8: Existing Fields stays populated after an edit.
+            const toggleExisting = Array.from(
+                sidebar().querySelectorAll(".o_studio_accordion_toggle")
+            ).find((b) => b.textContent.includes("Existing Fields"));
+            if (!toggleExisting) throw new Error("Existing Fields toggle missing");
+            if (!sidebar().querySelector(".o_studio_tile_list")) toggleExisting.click();
+            const tilesBefore = await waitFor(() => {
+                const t = sidebar().querySelectorAll(".o_studio_tile_list .o_studio_drag_tile");
+                return t.length > 3 ? t : null;
+            }, "Existing Fields tiles on list");
+            const beforeCount = tilesBefore.length;
+
+            // Item 2: select a list column, tick Invisible, sidebar keeps the tick and
+            // the Saved attribute carries column_invisible (not only invisible).
+            const col = await waitFor(
+                () => document.querySelector(".o_studio_list_canvas .o_studio_list_col"),
+                "List column header"
+            );
+            const columns = document.querySelectorAll(".o_studio_list_canvas .o_studio_list_col");
+            const firstCol = columns[1] || col;
+            firstCol.click();
+            const invisibleCb = await waitFor(() => {
+                const row = Array.from(sidebar().querySelectorAll(".o_studio_sb_check_row")).find(
+                    (r) => (r.textContent || "").includes("Invisible")
+                );
+                return row && row.querySelector("input[type='checkbox']");
+            }, "Invisible checkbox in sidebar");
+            const wasChecked = invisibleCb.checked;
+            invisibleCb.click();
+            await waitFor(
+                () =>
+                    Array.from(
+                        document.querySelectorAll(".o_notification, .o_studio_save_badge")
+                    ).some((n) => (n.textContent || "").includes("Saved")),
+                "Saved status after invisible toggle"
+            );
+            const updatedCb = await waitFor(() => {
+                const row = Array.from(sidebar().querySelectorAll(".o_studio_sb_check_row")).find(
+                    (r) => (r.textContent || "").includes("Invisible")
+                );
+                return row && row.querySelector("input[type='checkbox']");
+            }, "Invisible checkbox after save");
+            if (updatedCb.checked === wasChecked) {
+                throw new Error("Invisible checkbox did not stay toggled after save (item 2)");
+            }
+            // Item 8: Existing Fields list still has fields after the edit.
+            const addTab = Array.from(sidebar().querySelectorAll(".o_studio_stab")).find(
+                (b) => b.textContent.trim() === "Add"
+            );
+            addTab.click();
+            await waitFor(
+                () => sidebar().querySelector(".o_studio_accordion_toggle"), "Add tab back"
+            );
+            if (!sidebar().querySelector(".o_studio_tile_list")) {
+                const toggle2 = Array.from(
+                    sidebar().querySelectorAll(".o_studio_accordion_toggle")
+                ).find((b) => b.textContent.includes("Existing Fields"));
+                if (!toggle2) throw new Error("Existing Fields toggle missing after edit");
+                toggle2.click();
+            }
+            await waitFor(
+                () =>
+                    sidebar().querySelectorAll(".o_studio_tile_list .o_studio_drag_tile")
+                        .length > 3,
+                "Existing Fields still populated after edit (item 8)"
+            );
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_ISSUE2_LIST_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        try:
+            self.browser_js(
+                f"/odoo/action-{action.id}",
+                js_flow,
+                login="admin",
+                ready="document.readyState === 'complete'",
+            )
+            # Item 2 backend evidence: the list edit also persisted column_invisible.
+            self.env.invalidate_all()
+            studio_archs = "\n".join(
+                self.env["ir.ui.view"]
+                .sudo()
+                .search([("key", "=like", "web_studio.extension_%")])
+                .mapped("arch_db")
+            )
+            self.assertIn("column_invisible", studio_archs)
+        finally:
+            # Remove the Studio extension view created by the UI interaction.
+            self.env.invalidate_all()
+            ext_views = (
+                self.env["ir.ui.view"]
+                .sudo()
+                .search([("key", "=like", "web_studio.extension_%")])
+            )
+            if ext_views:
+                ext_views.unlink()
+
+    def test_chrome_issue2_section_standard_action(self):
+        """Issue #2 item 4: section tabs show the standard action inside Studio."""
+        action = self.env.ref("base.action_partner_form", raise_if_not_found=False)
+        self.assertTrue(action, "base.action_partner_form must exist")
+        js_flow = """
+        (async () => {
+            const waitFor = (fn, label, ms = 20000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 150);
+                    };
+                    tick();
+                });
+            await waitFor(
+                () =>
+                    document.querySelector(".o_list_view") &&
+                    document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn"),
+                "Customers list + Studio toggle"
+            );
+            document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn").click();
+            await waitFor(
+                () => document.querySelector(".o_studio_editor_menu"), "Studio editor menu"
+            );
+            const tab = await waitFor(
+                () =>
+                    Array.from(
+                        document.querySelectorAll(".o_studio_editor_menu .o_studio_section_tab")
+                    ).find(
+                        (b) => b.textContent.trim() === "Automations"
+                    ),
+                "Automations section tab"
+            );
+            tab.click();
+            // Standard action inside the Studio main area: control panel, New, Model facet.
+            await waitFor(
+                () => document.querySelector(".o_studio_section_view .o_control_panel"),
+                "Section control panel"
+            );
+            await waitFor(
+                () =>
+                    document.querySelector(
+                        ".o_studio_section_view .o_list_button_add, "
+                        ".o_studio_section_view .o-kanban-button-new"
+                    ),
+                "Section action New button"
+            );
+            const facet = await waitFor(
+                () => document.querySelector(".o_studio_section_view .o_searchview_facet"),
+                "Model facet in section search bar"
+            );
+            if (!(facet.textContent || "").includes("res.partner")) {
+                throw new Error("Model facet must show res.partner: " + facet.textContent);
+            }
+            if (
+                !document.querySelector(
+                    ".o_studio_section_view .o_searchview_facet .o_facet_remove"
+                )
+            ) {
+                throw new Error("Model facet must be removable");
+            }
+            if (!document.querySelector(".o_studio_section_view .o_control_panel")) {
+                throw new Error("Section is not embedded in the Studio main area");
+            }
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_ISSUE2_SECTION_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        self.browser_js(
+            f"/odoo/action-{action.id}",
+            js_flow,
+            login="admin",
+            ready="document.readyState === 'complete'",
+        )
+
+    def test_chrome_issue2_report_editor_selection(self):
+        """Issue #2 item 5: report preview hover/selection maps to the template source."""
+        partner = self.env["res.partner"].create({"name": "Issue2 Report Partner"})
+        self.authenticate("admin", "admin")
+        created = self.make_jsonrpc_request(
+            "/web_studio/create_new_report",
+            {"model_name": "res.partner", "layout": "web.external_layout"},
+        )
+        report_name = created["name"]
+        js_flow = """
+        (async () => {
+            const waitFor = (fn, label, ms = 20000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+            await waitFor(
+                () =>
+                    document.querySelector(".o_form_view .o_form_sheet") &&
+                    document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn"),
+                "Partner form ready"
+            );
+            document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn").click();
+            await waitFor(
+                () => document.querySelector(".o_studio_editor_menu"), "Studio editor menu"
+            );
+            const reportsTab = await waitFor(
+                () =>
+                    Array.from(
+                        document.querySelectorAll(".o_studio_editor_menu .o_studio_section_tab")
+                    ).find((b) => b.textContent.trim() === "Reports"),
+                "Reports tab"
+            );
+            reportsTab.click();
+            const tile = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_studio_report_tile")).find((t) =>
+                        (t.textContent || "").includes("__REPORT_NAME__")
+                    ),
+                "Report tile"
+            );
+            tile.click();
+            const frame = await waitFor(
+                () => document.querySelector(".o_studio_re_page_frame"),
+                "Report editor iframe"
+            );
+            // No permanent dashed outlines or blue field backgrounds in editor mode.
+            const srcdoc = frame.srcdoc || "";
+            if (srcdoc.includes(".header, .article, .page, table, .row")) {
+                throw new Error("Permanent element outlines still present in iframe CSS");
+            }
+            if (srcdoc.includes("rgba(147, 197, 253, 0.35)")) {
+                throw new Error("Blue field backgrounds still present in iframe CSS");
+            }
+            if (
+                !srcdoc.includes(".o_studio_re_hover") ||
+                !srcdoc.includes(".o_studio_re_selected")
+            ) {
+                throw new Error("Hover/selection highlight classes missing from iframe CSS");
+            }
+            // Hover highlights only the hovered element; click selects it and maps to source code.
+            const doc = frame.contentDocument;
+            const target = await waitFor(() => {
+                const el = doc.querySelector("[data-oe-id][data-oe-xpath]");
+                return el && !el.closest(".o_studio_slash_hint") ? el : null;
+            }, "Branded preview element in iframe");
+            target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+            const hovered = doc.querySelectorAll(".o_studio_re_hover");
+            if (hovered.length !== 1 || hovered[0] !== target) {
+                throw new Error("Hover must highlight exactly the hovered element");
+            }
+            target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+            const selected = doc.querySelectorAll(".o_studio_re_selected");
+            if (selected.length !== 1) {
+                throw new Error("Click must show exactly one selected highlight");
+            }
+            const codePane = await waitFor(
+                () => document.querySelector(".o_studio_re_selected_code pre"),
+                "Selected element code preview"
+            );
+            if (!(codePane.textContent || "").trim()) {
+                throw new Error("Selected element code mapping is empty");
+            }
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_ISSUE2_REPORT_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """.replace("__REPORT_NAME__", report_name)
+        self.browser_js(
+            f"/odoo/res.partner/{partner.id}",
+            js_flow,
+            login="admin",
+            ready="document.readyState === 'complete'",
+        )
+
     def test_chrome_approval_popover_reports_and_export(self):
         admin = self.env.ref("base.user_admin")
         partner = self.env["res.partner"].create({"name": "Studio Approval Partner"})
