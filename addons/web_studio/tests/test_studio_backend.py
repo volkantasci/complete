@@ -129,7 +129,7 @@ class TestWebStudioBackend(TransactionCase):
         )
         # Simulate a base view upgrade removing a field that an existing Studio view targets
         broken_arch = (
-            '<data><xpath expr="//field[@name=\'nonexistent_xyz_field\']" '
+            "<data><xpath expr=\"//field[@name='nonexistent_xyz_field']\" "
             'position="after"><field name="ref"/></xpath></data>'
         )
         self.env.cr.execute(
@@ -259,9 +259,7 @@ class TestWebStudioBackend(TransactionCase):
         self.assertTrue(imd.studio, "sms.template must be a Studio-tracked model")
         self.assertTrue(imd.noupdate)
 
-        partner_model = (
-            self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
-        )
+        partner_model = self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
         sms_action = (
             self.env["ir.actions.server"]
             .with_context(studio=True)
@@ -306,9 +304,7 @@ class TestWebStudioBackend(TransactionCase):
         sms.unlink()
 
     def test_r23_server_action_activity_fields_export(self):
-        partner_model = (
-            self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
-        )
+        partner_model = self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
         activity_type = self.env["mail.activity.type"].search([], limit=1)
         action = (
             self.env["ir.actions.server"]
@@ -349,9 +345,7 @@ class TestWebStudioBackend(TransactionCase):
         action.unlink()
 
     def test_r24_approval_check_without_governing_rule(self):
-        partner_model = (
-            self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
-        )
+        partner_model = self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
         partner = self.env["res.partner"].create({"name": "R24 Target Partner"})
         rule = self.env["studio.approval.rule"].create(
             {
@@ -385,8 +379,10 @@ class TestWebStudioBackend(TransactionCase):
                 "res.partner", partner.id, method="action_archive"
             )
         admin = self.env.ref("base.user_admin")
-        ok = self.env["studio.approval.rule"].with_user(admin).check_approval(
-            "res.partner", partner.id, method="action_archive"
+        ok = (
+            self.env["studio.approval.rule"]
+            .with_user(admin)
+            .check_approval("res.partner", partner.id, method="action_archive")
         )
         self.assertIn("approved", ok)
         rule.unlink()
@@ -397,10 +393,259 @@ class TestWebStudioBackend(TransactionCase):
         self.assertIn("partner_ids", NOT_EXPORTED_RELATIONS["ir.actions.server"])
         self.assertIn("activity_user_id", NOT_EXPORTED_RELATIONS["ir.actions.server"])
 
+    def _make_studio_extension(self, arch):
+        """Create a Studio extension view on base.view_partner_form with ``arch`` raw."""
+        base_form = self.env.ref("base.view_partner_form")
+        primary = base_form._get_closest_primary_view()
+        studio_view = (
+            self.env["ir.ui.view"]
+            .sudo()
+            .with_context(studio=True)
+            .create(
+                {
+                    "name": "Odoo Studio: issue2 normalize test",
+                    "model": "res.partner",
+                    "type": "form",
+                    "inherit_id": primary.id,
+                    "mode": "extension",
+                    "priority": 99,
+                    "arch": "<data/>",
+                }
+            )
+        )
+        # Bypass write-time validation to simulate legacy/broken Studio arches.
+        self.env.cr.execute(
+            "UPDATE ir_ui_view SET arch_db = jsonb_build_object('en_US', %s) WHERE id = %s",
+            (arch, studio_view.id),
+        )
+        self.env.invalidate_all()
+        self.env.transaction.invalidate_ormcache("templates")
+        return self.env["ir.ui.view"].sudo().browse(studio_view.id)
+
+    def test_normalize_does_not_reapply_studio_arch(self):
+        """Issue #2 item 1: normalize builds the base without the Studio view."""
+        arch = (
+            '<data><xpath expr="//field[@name=\'vat\']" position="attributes">'
+            '<attribute name="invisible">1</attribute></xpath></data>'
+        )
+        studio_view = self._make_studio_extension(arch)
+        try:
+            result = studio_view.normalize()
+            studio_view.invalidate_recordset()
+            self.assertIn("//field[@name='vat']", result)
+            self.assertIn("invisible", result)
+            # Normalize must not have duplicated or re-applied the spec.
+            self.assertEqual(result.count("<xpath"), 1)
+            # Idempotent on a second pass.
+            self.assertEqual(studio_view.normalize(), result)
+            combined = studio_view.inherit_id.get_combined_arch()
+            self.assertIn('invisible="1"', combined)
+        finally:
+            studio_view.unlink()
+
+    def test_normalize_collapses_duplicate_xpath(self):
+        """Issue #2 item 1: repeated identical xpath specs collapse to one."""
+        spec = (
+            '<xpath expr="//field[@name=\'vat\']" position="attributes">'
+            '<attribute name="invisible">1</attribute></xpath>'
+        )
+        studio_view = self._make_studio_extension(f"<data>{spec}{spec}{spec}</data>")
+        try:
+            result = studio_view.normalize()
+            studio_view.invalidate_recordset()
+            self.assertEqual(result.count("<xpath"), 1)
+            self.assertEqual(result.count('name="invisible"'), 1)
+            # Second normalize is a no-op: the canonical arch is stable.
+            self.assertEqual(studio_view.normalize(), result)
+        finally:
+            studio_view.unlink()
+
+    def test_normalize_drops_stale_xpath(self):
+        """Issue #2 item 1: canonicalization removes specs that no longer locate."""
+        arch = (
+            '<data><xpath expr="//field[@name=\'vat\']" position="after">'
+            '<field name="ref"/></xpath>'
+            '<xpath expr="//field[@name=\'removed_xyz_field\']" position="attributes">'
+            '<attribute name="invisible">1</attribute></xpath></data>'
+        )
+        studio_view = self._make_studio_extension(arch)
+        try:
+            result = studio_view.normalize()
+            studio_view.invalidate_recordset()
+            self.assertNotIn("removed_xyz_field", result)
+            self.assertIn("//field[@name='vat']", result)
+            self.assertEqual(result.count("<xpath"), 1)
+        finally:
+            studio_view.unlink()
+
+    def test_approval_and_studio_actions_carry_views(self):
+        """Issue #2 item 3: transient act_window dicts carry views matching view_mode."""
+        action = self.env["studio.approval.rule"].sudo().open_kanban_rules("res.partner")
+        self.assertEqual(action["type"], "ir.actions.act_window")
+        self.assertIn("views", action)
+        self.assertEqual(
+            action["views"],
+            [(False, mode) for mode in action["view_mode"].split(",")],
+        )
+
 
 @tagged("post_install", "-at_install")
 class TestWebStudioHttpAndExport(HttpCase):
     """Verify Studio HTTP/JSON-RPC endpoints, security enforcement, and ZIP export."""
+
+    def _jsonrpc(self, path, params):
+        payload = {"jsonrpc": "2.0", "method": "call", "params": params}
+        resp = self.url_open(
+            path,
+            data=json.dumps(payload),
+            headers={"Content-Type": "application/json"},
+        )
+        self.assertEqual(resp.status_code, 200)
+        body = resp.json()
+        self.assertNotIn("error", body, body.get("error"))
+        return body.get("result")
+
+    def test_get_studio_action_views_match_view_mode(self):
+        """Issue #2 item 3: every Studio section action carries views for its view_mode."""
+        self.authenticate("admin", "admin")
+        for action_name in (
+            "reports",
+            "automations",
+            "webhooks",
+            "actions_server",
+            "access",
+            "filters",
+        ):
+            result = self._jsonrpc(
+                "/web_studio/get_studio_action",
+                {"action_name": action_name, "model": "res.partner"},
+            )
+            self.assertEqual(result["type"], "ir.actions.act_window", action_name)
+            self.assertIn("views", result, action_name)
+            expected = [[False, mode] for mode in result["view_mode"].split(",")]
+            self.assertEqual(result["views"], expected, action_name)
+
+    def test_report_resources_include_parent_inherit_templates(self):
+        """Issue #2 item 6: Sources includes parent templates reached via inherit_id."""
+        self.authenticate("admin", "admin")
+        env = self.env
+        suffix = "issue2_sources_probe"
+        root_key = f"issue2.{suffix}_root"
+        parent_key = f"issue2.{suffix}_parent"
+        child_key = f"issue2.{suffix}_child"
+        view_model = env["ir.ui.view"].sudo().with_context(studio=True)
+        parent = view_model.create(
+            {
+                "name": "Issue2 Sources Parent",
+                "type": "qweb",
+                "key": parent_key,
+                "arch": f"<t t-name='{parent_key}'><div class='tax_totals'>parent</div></t>",
+            }
+        )
+        view_model.create(
+            {
+                "name": "Issue2 Sources Child",
+                "type": "qweb",
+                "key": child_key,
+                "inherit_id": parent.id,
+                "mode": "extension",
+                "arch": "<xpath expr='//div' position='inside'><span>child</span></xpath>",
+            }
+        )
+        view_model.create(
+            {
+                "name": "Issue2 Sources Root",
+                "type": "qweb",
+                "key": root_key,
+                "arch": f"<t t-name='{root_key}'><t t-call='{child_key}'/></t>",
+            }
+        )
+        report = (
+            env["ir.actions.report"]
+            .sudo()
+            .create(
+                {
+                    "name": "Issue2 Sources Report",
+                    "model": "res.partner",
+                    "report_type": "qweb-html",
+                    "report_name": root_key,
+                }
+            )
+        )
+        try:
+            resources = self._jsonrpc("/web_studio/get_report_resources", {"report_id": report.id})
+            keys = {v["key"] for v in resources["views"]}
+            self.assertIn(parent_key, keys, "Parent template must be walked via inherit_id")
+            self.assertIn(child_key, keys)
+        finally:
+            report.unlink()
+            view_model.search([("key", "in", [root_key, parent_key, child_key])]).unlink()
+
+        # Real Sale report: sale.document_tax_totals inherits
+        # account.document_tax_totals_template; the latter must be listed.
+        sale_report = env.ref("sale.action_report_saleorder", raise_if_not_found=False)
+        if sale_report:
+            resources = self._jsonrpc(
+                "/web_studio/get_report_resources", {"report_id": sale_report.id}
+            )
+            keys = {v["key"] for v in resources["views"]}
+            self.assertIn("account.document_tax_totals_template", keys)
+
+    def test_edit_view_same_anchor_preserves_field_order(self):
+        """Issue #2 item 11: two fields added after the same anchor keep their order."""
+        self.authenticate("admin", "admin")
+        base_form = self.env.ref("base.view_partner_form")
+        params = {
+            "view_id": base_form.id,
+            "model": "res.partner",
+            "operations": [
+                {
+                    "type": "add",
+                    "target": {"xpath_info": "//field[@name='vat']"},
+                    "position": "after",
+                    "node": {"tag": "field", "attrs": {"name": "active"}},
+                },
+                {
+                    "type": "add",
+                    "target": {"xpath_info": "//field[@name='vat']"},
+                    "position": "after",
+                    "node": {"tag": "field", "attrs": {"name": "create_date"}},
+                },
+            ],
+        }
+        res = self._jsonrpc("/web_studio/edit_view", params)
+        arch = res.get("studio_view_arch", "")
+        self.assertEqual(arch.count("<xpath"), 1, arch)
+        self.assertLess(arch.index('name="active"'), arch.index('name="create_date"'), arch)
+        combined = self.env["res.partner"].get_views([(base_form.id, "form")])["views"]["form"][
+            "arch"
+        ]
+        self.assertLess(
+            combined.index('name="active"'), combined.index('name="create_date"'), combined
+        )
+        self.assertLess(combined.index('name="vat"'), combined.index('name="active"'), combined)
+
+    def test_edit_view_repeated_same_edit_does_not_duplicate_xpath(self):
+        """Issue #2 item 1: repeating the identical edit does not clone the xpath."""
+        self.authenticate("admin", "admin")
+        base_form = self.env.ref("base.view_partner_form")
+        params = {
+            "view_id": base_form.id,
+            "model": "res.partner",
+            "operations": [
+                {
+                    "type": "attributes",
+                    "target": {"xpath_info": "//field[@name='vat']"},
+                    "new_attrs": {"invisible": "1"},
+                }
+            ],
+        }
+        first = self._jsonrpc("/web_studio/edit_view", params)
+        params["studio_view_arch"] = first.get("studio_view_arch")
+        second = self._jsonrpc("/web_studio/edit_view", params)
+        arch = second.get("studio_view_arch", "")
+        self.assertEqual(arch.count("<xpath"), 1, arch)
+        self.assertEqual(arch.count('name="invisible"'), 1, arch)
 
     def test_edit_view_companion_fields_and_zip_export(self):
         self.authenticate("admin", "admin")
@@ -481,9 +726,7 @@ class TestWebStudioHttpAndExport(HttpCase):
         custom_model_name = custom_model.model
         with self.env.cr.savepoint():
             imd_rows = (
-                self.env["ir.model.data"]
-                .sudo()
-                .search([("module", "=", "studio_customization")])
+                self.env["ir.model.data"].sudo().search([("module", "=", "studio_customization")])
             )
             imd_pairs = [(r.model, r.res_id) for r in imd_rows]
             for mod_name in (
@@ -499,13 +742,9 @@ class TestWebStudioHttpAndExport(HttpCase):
                 if ids and mod_name in self.env:
                     self.env[mod_name].sudo().browse(ids).exists().unlink()
             imd_rows.exists().unlink()
-            self.env["ir.module.module"]._import_zipfile(
-                io.BytesIO(exp_resp.content), force=True
-            )
+            self.env["ir.module.module"]._import_zipfile(io.BytesIO(exp_resp.content), force=True)
             recreated = (
-                self.env["ir.model"]
-                .sudo()
-                .search([("model", "=", custom_model_name)], limit=1)
+                self.env["ir.model"].sudo().search([("model", "=", custom_model_name)], limit=1)
             )
             self.assertTrue(
                 recreated,

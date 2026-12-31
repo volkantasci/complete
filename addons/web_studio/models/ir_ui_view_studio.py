@@ -67,6 +67,59 @@ def _lis_indices(seq):
     return kept
 
 
+def _append_merged_xpath(data_root, xp):
+    """Append ``xp`` to ``data_root``, merging same-anchor insertion specs.
+
+    Successive insertions after/before/inside the same anchor must keep their
+    insertion order: two ``position="after"`` specs targeting the same node each
+    insert right after that node, reversing the visual order.  Merging their
+    children into one spec preserves the order (core inserts children of a spec
+    sequentially, never reversing them).
+    """
+    position = xp.get("position")
+    if position in ("after", "before", "inside", "attributes"):
+        expr = xp.get("expr")
+        for existing in data_root:
+            if (
+                isinstance(existing.tag, str)
+                and existing.tag == "xpath"
+                and existing.get("expr") == expr
+                and existing.get("position") == position
+            ):
+                for child in list(xp):
+                    if position == "attributes" and child.tag == "attribute":
+                        # Last write wins for the same attribute name.
+                        for same in existing.findall(f"attribute[@name='{child.get('name')}']"):
+                            existing.remove(same)
+                        existing.append(child)
+                    elif etree.tostring(child) not in {etree.tostring(c) for c in existing}:
+                        existing.append(child)
+                return existing
+    data_root.append(xp)
+    return xp
+
+
+def _iter_studio_specs(specs_tree):
+    """Yield the individual specs of a Studio extension arch, flattening ``<data>``."""
+    queue = [specs_tree]
+    while queue:
+        spec = queue.pop(0)
+        if not isinstance(spec.tag, str):
+            continue
+        if spec.tag == "data":
+            queue = list(spec) + queue
+            continue
+        yield spec
+
+
+def _merge_studio_specs(specs_tree):
+    """Return a ``<data>`` tree with same-anchor insertion specs merged in order."""
+    data_root = etree.Element("data")
+    for spec in _iter_studio_specs(specs_tree):
+        _append_merged_xpath(data_root, copy.deepcopy(spec))
+    return data_root
+
+
 class IrUiViewStudio(models.Model):
     _name = "ir.ui.view"
     _inherit = ["ir.ui.view", "studio.mixin"]
@@ -104,6 +157,15 @@ class IrUiViewStudio(models.Model):
         )
         return candidates.filtered(lambda v: v._is_studio_extension_view())
 
+    def _get_inheriting_views(self):
+        """Allow excluding specific views while combining an arch (used by
+        ``normalize`` to compute the parent arch without the Studio view)."""
+        views = super()._get_inheriting_views()
+        excluded = self.env.context.get("studio_exclude_view_ids")
+        if excluded:
+            views = views.filtered(lambda v: v.id not in excluded)
+        return views
+
     @api.model
     def create_automatic_views(self, res_model):
         model_rec = self.env["ir.model"].sudo().search([("model", "=", res_model)], limit=1)
@@ -136,7 +198,9 @@ class IrUiViewStudio(models.Model):
     def _apply_studio_specs(self, source, specs_tree, pre_locate=None):
         """Apply Studio XPath specs one by one; outside Studio, skip broken specs safely."""
         if self.env.context.get("studio"):
-            return super().apply_inheritance_specs(source, specs_tree, pre_locate=pre_locate)
+            return super().apply_inheritance_specs(
+                source, _merge_studio_specs(specs_tree), pre_locate=pre_locate
+            )
         result = source
         for spec in specs_tree:
             if not isinstance(spec.tag, str):
@@ -260,7 +324,9 @@ class IrUiViewStudio(models.Model):
                 if not anchor_expr:
                     continue
 
-                xp = etree.SubElement(data_root, "xpath", expr=anchor_expr, position=position)
+                xp = _append_merged_xpath(
+                    data_root, etree.Element("xpath", expr=anchor_expr, position=position)
+                )
                 if is_moved:
                     src_expr = _node_xpath_locator(b_by_key[tk][1], base_tree)
                     if src_expr:
@@ -281,17 +347,50 @@ class IrUiViewStudio(models.Model):
         if not self.inherit_id or not self.arch_db:
             return self.arch_db
         try:
-            base_arch = self.inherit_id.get_combined_arch()
+            # Build the parent arch WITHOUT this Studio extension view: the parent's
+            # combined arch normally already includes this view, so re-applying our
+            # own specs on top would duplicate them (and fail on fields we created).
+            base_arch = self.inherit_id.with_context(
+                studio_exclude_view_ids=(self.id,)
+            ).get_combined_arch()
             base_tree = etree.fromstring(base_arch.encode("utf-8"))
             # Assign synthetic keys on base tree
             keyed_base = copy.deepcopy(base_tree)
             for idx, el in enumerate(keyed_base.iter()):
                 if isinstance(el.tag, str):
                     el.set("studio_key", f"k{idx}")
-            specs_tree = etree.fromstring(self.arch_db.encode("utf-8"))
-            modified_tree = super().apply_inheritance_specs(copy.deepcopy(keyed_base), specs_tree)
+            specs_tree = _merge_studio_specs(etree.fromstring(self.arch_db.encode("utf-8")))
+            # Apply specs one by one on top of the clean base: identical repeated
+            # specs are collapsed, and stale specs that no longer locate a node in
+            # the parent are dropped from the canonical output.
+            modified_tree = copy.deepcopy(keyed_base)
+            seen_specs = set()
+            dropped = False
+            for spec in _iter_studio_specs(specs_tree):
+                spec_key = etree.tostring(spec, encoding="unicode")
+                if spec_key in seen_specs:
+                    dropped = True
+                    continue
+                seen_specs.add(spec_key)
+                wrapper = etree.Element("data")
+                wrapper.append(copy.deepcopy(spec))
+                try:
+                    modified_tree = super().apply_inheritance_specs(modified_tree, wrapper)
+                except Exception as spec_err:
+                    dropped = True
+                    _logger.info(
+                        "Dropping stale Studio spec during normalize for view %s: %s",
+                        self.id,
+                        spec_err,
+                    )
             diff_data = self._compute_normalized_xpath_diff(keyed_base, modified_tree)
             if len(diff_data) == 0:
+                if dropped:
+                    # Every spec was stale or duplicate: canonical form is an empty arch.
+                    candidate_arch = "<data/>\n"
+                    with self.env.cr.savepoint():
+                        self.with_context(studio=True).write({"arch_db": candidate_arch})
+                    return candidate_arch
                 return self.arch_db
             candidate_arch = etree.tostring(diff_data, encoding="unicode", pretty_print=True)
             # Validate candidate before replacing
@@ -299,6 +398,7 @@ class IrUiViewStudio(models.Model):
                 self.with_context(studio=True).write({"arch_db": candidate_arch})
             return candidate_arch
         except Exception as err:
+            self.invalidate_recordset(["arch_db"])
             _logger.info("Keeping unnormalized Studio arch for view %s: %s", self.id, err)
             return self.arch_db
 
