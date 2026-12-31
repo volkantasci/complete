@@ -119,8 +119,16 @@ class TestWebsiteSaleRenting(HttpCase):
             rec = Module.search([("name", "=", name)], limit=1)
             self.assertTrue(rec, f"Missing {name}")
             self.assertEqual(rec.state, "installed", f"Expected {name} installed")
+        # website_appointment is now delivered in Complete and auto-installs when
+        # appointment + website are installed; it is no longer a deferred bridge.
+        appointment_installed = bool(
+            Module.search_count([("name", "=", "appointment"), ("state", "=", "installed")])
+        )
+        if appointment_installed:
+            rec = Module.search([("name", "=", "website_appointment")], limit=1)
+            self.assertTrue(rec, "Missing website_appointment")
+            self.assertEqual(rec.state, "installed", "Expected website_appointment installed")
         deferred = (
-            "website_appointment",
             "website_appointment_account_payment",
             "website_appointment_crm",
             "website_appointment_sale",

@@ -734,15 +734,15 @@ class TestWebStudioUI(HttpCase):
                 return el && !el.closest(".o_studio_slash_hint") ? el : null;
             }, "Branded preview element in iframe");
             target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
-            const hovered = doc.querySelectorAll(".o_studio_re_hover");
-            if (hovered.length !== 1 || hovered[0] !== target) {
-                throw new Error("Hover must highlight exactly the hovered element");
-            }
+            await waitFor(() => {
+                const hovered = doc.querySelectorAll(".o_studio_re_hover");
+                return hovered.length === 1 && hovered[0] === target;
+            }, "Hover highlight on the hovered element");
             target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
-            const selected = doc.querySelectorAll(".o_studio_re_selected");
-            if (selected.length !== 1) {
-                throw new Error("Click must show exactly one selected highlight");
-            }
+            await waitFor(
+                () => doc.querySelectorAll(".o_studio_re_selected").length === 1,
+                "Single selected highlight"
+            );
             const codePane = await waitFor(
                 () => document.querySelector(".o_studio_re_selected_code pre"),
                 "Selected element code preview"
