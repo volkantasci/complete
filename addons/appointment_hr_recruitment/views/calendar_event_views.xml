@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="calendar_event_view_form_interview">
+        <field eval="'calendar.event.view.form.interview'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field ref="calendar.view_calendar_event_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="after" expr="//field[@name='res_model']">
+                <field name="interview_invite_applicant_id" invisible="not interview_invite_applicant_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
