@@ -35,11 +35,18 @@
                             />
                             <t t-foreach="this.parsed.columns" t-as="col" t-key="col.key">
                                 <th
-                                    class="o_studio_editable_node"
+                                    class="o_studio_editable_node o_studio_list_col"
                                     t-att-class="{
                                         'o_studio_selected': this.isSelected(col.xpath),
                                         'o_studio_invisible_preview': col.isInvisible,
+                                        'o_studio_row_drop_before': this.state.dragSlot === col.key + '_before',
+                                        'o_studio_row_drop_after': this.state.dragSlot === col.key + '_after',
                                     }"
+                                    draggable="true"
+                                    t-on-dragstart="(ev) => this.onColDragStart(col, ev)"
+                                    t-on-dragover.prevent="(ev) => this.onColDragOver(col, ev)"
+                                    t-on-dragleave="this.clearDragSlot"
+                                    t-on-drop.prevent="(ev) => this.onColDrop(col, ev)"
                                     t-on-click.stop="() => this.props.onSelectNode(col)"
                                     t-out="col.label"
                                 />

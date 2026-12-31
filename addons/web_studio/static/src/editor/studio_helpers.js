@@ -369,7 +369,35 @@ export function reportSourceViewForSelection(sourceViews, selection) {
     if (oeId === "" || oeId === null || oeId === undefined) {
         return null;
     }
-    return sourceViews.find((v) => String(v.id) === String(oeId)) || null;
+    const byId = sourceViews.find((v) => String(v.id) === String(oeId));
+    if (byId) {
+        return byId;
+    }
+    const xpath = String(selection.oeXpath || "").toLowerCase();
+    if (!xpath) {
+        return null;
+    }
+    const tokens = xpath.split("/").filter(Boolean);
+    const tag = tokens.length ? tokens[tokens.length - 1].replace(/\[\d+\]$/, "") : "";
+    const score = (view) => {
+        const arch = String(view.arch || "").toLowerCase();
+        const key = String(view.key || "").toLowerCase();
+        let value = 0;
+        if (tag && arch.includes(`<${tag}`)) {
+            value += 1;
+        }
+        for (const token of tokens.slice(0, -1)) {
+            const cls = token.replace(/^[a-z0-9_-]+\[\d+\]$/i, "");
+            if (cls && (arch.includes(cls) || key.includes(cls))) {
+                value += 1;
+            }
+        }
+        return value;
+    };
+    const best = sourceViews
+        .map((v) => ({ view: v, score: score(v) }))
+        .sort((a, b) => b.score - a.score)[0];
+    return best && best.score > 0 ? best.view : null;
 }
 
 /** Add `views` derived from view_mode when an action lacks them (defensive fallback). */

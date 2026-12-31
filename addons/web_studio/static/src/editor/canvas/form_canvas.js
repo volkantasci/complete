@@ -7,6 +7,7 @@ import { evaluateBooleanExpr } from "@web/core/py_js/py";
 import { user } from "@web/core/user";
 
 import { StudioApprovalBadge } from "@web_studio/approval/studio_approval";
+import { dropPositionForEvent } from "@web_studio/editor/studio_helpers";
 
 function readAttrs(el) {
     const out = {};
@@ -519,6 +520,7 @@ export class FormCanvas extends Component {
         this.state = proxy({
             activePageIdx: 0,
             dragOverKey: null,
+            dragOverPos: "after",
         });
     }
 
@@ -757,6 +759,35 @@ export class FormCanvas extends Component {
 
     setDragOver(key) {
         this.state.dragOverKey = key;
+        this.state.dragOverPos = "after";
+    }
+
+    /** Item 10: a row/column itself accepts a drop before or after (larger hit area). */
+    setRowDragOver(key, ev) {
+        const pos = dropPositionForEvent(ev, ev.currentTarget, "y");
+        this.state.dragOverKey = `${key}_${pos}`;
+        this.state.dragOverPos = pos;
+    }
+
+    /** Item 7: drag an existing field/column to move it. */
+    onFieldDragStart(node, ev) {
+        if (!node || !node.xpath) {
+            return;
+        }
+        const payload = {
+            kind: "move",
+            node: { tag: node.tag || "field", attrs: node.attrs || {}, xpath: node.xpath },
+        };
+        if (ev.dataTransfer) {
+            ev.dataTransfer.effectAllowed = "move";
+            ev.dataTransfer.setData("application/x-studio-drag", JSON.stringify(payload));
+        }
+    }
+
+    onDropOnRow(xpath, ev) {
+        const pos = dropPositionForEvent(ev, ev.currentTarget, "y");
+        this.clearDragOver();
+        this.props.onDropAt(xpath, pos, ev);
     }
 
     clearDragOver() {

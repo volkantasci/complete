@@ -4,6 +4,8 @@
 
 import { Component, proxy, t, useProps } from "@odoo/owl";
 
+import { dropPositionForEvent } from "@web_studio/editor/studio_helpers";
+
 function readAttrs(el) {
     const out = {};
     for (const a of el.attributes || []) {
@@ -146,6 +148,32 @@ export class ListCanvas extends Component {
 
     clearDragSlot() {
         this.state.dragSlot = null;
+    }
+
+    /** Item 7: drag an existing column header to move the field. */
+    onColDragStart(col, ev) {
+        if (!col || !col.xpath) {
+            return;
+        }
+        const payload = {
+            kind: "move",
+            node: { tag: "field", attrs: col.attrs || {}, xpath: col.xpath },
+        };
+        if (ev.dataTransfer) {
+            ev.dataTransfer.effectAllowed = "move";
+            ev.dataTransfer.setData("application/x-studio-drag", JSON.stringify(payload));
+        }
+    }
+
+    /** Item 10: the header cell itself accepts a drop before or after the column. */
+    onColDragOver(col, ev) {
+        const pos = dropPositionForEvent(ev, ev.currentTarget, "x");
+        this.state.dragSlot = `${col.key}_${pos}`;
+    }
+
+    onColDrop(col, ev) {
+        const pos = dropPositionForEvent(ev, ev.currentTarget, "x");
+        this.onDropSlot(col.xpath, pos, ev);
     }
 
     onDropSlot(xpath, position, ev) {
