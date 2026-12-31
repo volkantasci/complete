@@ -815,8 +815,14 @@ class AccountReportEngine(models.Model):
         )
         sel_grp = int(prev.get("selected_journal_group_id") or 0) or False
         options["journals"] = j_list
+        # CE 20.0 ledgers (account.journal.group) list their journals through
+        # journal_group_id; there is no exclusion list on the model.
         options["journal_groups"] = [
-            {"id": g.id, "name": g.name, "excluded_journal_ids": g.excluded_journal_ids.ids}
+            {
+                "id": g.id,
+                "name": g.name,
+                "included_journal_ids": g.included_journal_ids.ids,
+            }
             for g in groups
         ]
         options["selected_journal_ids"] = list(sel_ids)
@@ -1190,7 +1196,8 @@ class AccountReportEngine(models.Model):
                         keys = []
                         for fn, rec in combo:
                             if fn == "journal_group_id":
-                                dom.append(("journal_id", "not in", rec.excluded_journal_ids.ids))
+                                # A ledger slice holds the journals of that ledger only.
+                                dom.append(("journal_id.journal_group_id", "=", rec.id))
                             else:
                                 dom.append((fn, "=", rec.id))
                             lbls.append(rec.display_name)
@@ -1495,8 +1502,9 @@ class AccountReportEngine(models.Model):
                 .browse(options["selected_journal_group_id"])
                 .exists()
             )
-            if grp and grp.excluded_journal_ids:
-                dom.append(("journal_id", "not in", grp.excluded_journal_ids.ids))
+            if grp:
+                # CE 20.0 ledger filter: keep the journals assigned to the ledger.
+                dom.append(("journal_id.journal_group_id", "=", grp.id))
         if options.get("partner_ids"):
             dom.append(("partner_id", "in", options["partner_ids"]))
         if options.get("partner_categories"):

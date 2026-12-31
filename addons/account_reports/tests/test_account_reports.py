@@ -845,3 +845,106 @@ class TestAccountReportsCore(AccountReportsTestBase):
             bs.generate_csv_export(reg_opts)["file_type"],
             "csv",
         )
+
+    def test_09_journal_group_ledger_semantics(self) -> None:
+        """C1: CE 20.0 ledgers expose included journals; group filter and ledger slices."""
+        Journal = self.co_env["account.journal"]
+        ledger = self.co_env["account.journal.group"].create(
+            {"name": "US GAAP Ledger", "sequence": 50}
+        )
+        ledger_journal = Journal.create(
+            {
+                "name": "US GAAP Sales",
+                "type": "general",
+                "code": "USG1",
+                "company_id": self.company.id,
+                "journal_group_id": ledger.id,
+            }
+        )
+        other_journal = Journal.create(
+            {
+                "name": "Local GAAP Sales",
+                "type": "general",
+                "code": "LOC1",
+                "company_id": self.company.id,
+            }
+        )
+        self._post_entry(
+            self.company,
+            ledger_journal,
+            date(2026, 5, 10),
+            [
+                (self.recv_acc, 700.0, 0.0, self.partner_cust),
+                (self.inc_acc, 0.0, 700.0, self.partner_cust),
+            ],
+        )
+        self._post_entry(
+            self.company,
+            other_journal,
+            date(2026, 5, 11),
+            [
+                (self.recv_acc, 1300.0, 0.0, self.partner_cust),
+                (self.inc_acc, 0.0, 1300.0, self.partner_cust),
+            ],
+        )
+        pl = self.co_env.ref("account_reports.profit_and_loss")
+        may = {
+            "mode": "range",
+            "filter": "custom",
+            "date_from": "2026-05-01",
+            "date_to": "2026-05-31",
+        }
+        base_info = pl.get_report_information({"date": may})
+        groups = {g["id"]: g for g in base_info["options"]["journal_groups"]}
+        self.assertIn(ledger.id, groups)
+        self.assertEqual(groups[ledger.id]["name"], "US GAAP Ledger")
+        self.assertEqual(groups[ledger.id]["included_journal_ids"], [ledger_journal.id])
+        self.assertNotIn("excluded_journal_ids", groups[ledger.id])
+        self.assertAlmostEqual(
+            self._find_line(base_info, "AR_PL_INC")["columns"][0]["no_format"], 2000.0, places=2
+        )
+
+        # Selecting a ledger keeps only the journals assigned to it
+        ledger_info = pl.get_report_information(
+            {"date": may, "selected_journal_group_id": ledger.id}
+        )
+        self.assertEqual(ledger_info["options"]["selected_journal_group_id"], ledger.id)
+        self.assertEqual(ledger_info["options"]["journals_label"], "US GAAP Ledger")
+        self.assertAlmostEqual(
+            self._find_line(ledger_info, "AR_PL_INC")["columns"][0]["no_format"], 700.0, places=2
+        )
+
+        # Explicit journal selection still takes precedence over the ledger filter
+        explicit_info = pl.get_report_information(
+            {"date": may, "selected_journal_ids": [other_journal.id]}
+        )
+        self.assertAlmostEqual(
+            self._find_line(explicit_info, "AR_PL_INC")["columns"][0]["no_format"], 1300.0, places=2
+        )
+
+        # Horizontal group by ledger: each slice holds the journals of that ledger only
+        hg = self.co_env["account.report.horizontal.group"].create(
+            {
+                "name": "By Ledger Test",
+                "report_ids": [Command.set([pl.id])],
+                "rule_ids": [Command.create({"field_name": "journal_group_id", "domain": "[]"})],
+            }
+        )
+        hg_info = pl.get_report_information(
+            {"date": may, "selected_horizontal_group_id": hg.id}
+        )
+        hg_opts = hg_info["options"]
+        col_groups = hg_opts["column_groups"]
+        leaf_keys = [c["column_group_key"] for c in hg_opts["columns"]]
+        revenue = self._find_line(hg_info, "AR_PL_INC")
+
+        def _slice_value(label: str | None = None, total: bool = False):
+            cg = next(
+                c
+                for c in col_groups
+                if (c.get("is_hg_total") if total else c.get("hg_label") == label)
+            )
+            return revenue["columns"][leaf_keys.index(cg["key"])]["no_format"]
+
+        self.assertAlmostEqual(_slice_value("US GAAP Ledger"), 700.0, places=2)
+        self.assertAlmostEqual(_slice_value(total=True), 2000.0, places=2)
