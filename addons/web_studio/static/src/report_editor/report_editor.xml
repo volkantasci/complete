@@ -247,6 +247,11 @@
                     />
                 </div>
 
+                <div t-if="this.state.selectedElementCode" class="o_studio_re_selected_code">
+                    <div class="o_studio_re_card_title">Selected Element Code</div>
+                    <pre t-out="this.state.selectedElementCode"/>
+                </div>
+
                 <iframe
                     class="o_studio_re_page_frame"
                     t-att-style="'width:' + (this.state.pageWidthPx or 794) + 'px;'"

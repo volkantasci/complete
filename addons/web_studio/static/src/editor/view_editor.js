@@ -26,6 +26,9 @@ import { XmlEditorPanel } from "@web_studio/editor/xml_editor_panel";
 import {
     consumeAutoClick,
     defineFieldLabel,
+    extractPresentFieldNames,
+    normalizeActionViews,
+    refreshSelectedNode,
     scheduleAutoClick,
 } from "@web_studio/editor/studio_helpers";
 
@@ -47,16 +50,7 @@ function parseRootAttrs(arch) {
 }
 
 function extractPresentFields(arch) {
-    if (!arch) {
-        return [];
-    }
-    const doc = new DOMParser().parseFromString(arch, "application/xml");
-    if (doc.querySelector("parsererror")) {
-        return [];
-    }
-    return Array.from(doc.querySelectorAll("field"))
-        .map((f) => f.getAttribute("name"))
-        .filter(Boolean);
+    return extractPresentFieldNames(arch);
 }
 
 function extractKanbanComponents(arch) {
@@ -124,6 +118,7 @@ export class ViewEditor extends Component {
             studioViewArch: "<data/>",
             arch: "",
             modelFields: {},
+            fieldCatalog: {},
             sampleRecord: null,
             sampleRecordId: this.props.resId || false,
             sampleRecords: [],
@@ -252,7 +247,11 @@ export class ViewEditor extends Component {
             } catch {
                 fullFields = {};
             }
-            this.state.modelFields = { ...fullFields, ...viewFields };
+            // Keep the complete fields_get catalog separate from the per-view field
+            // metadata: after an edit the response only carries view-used fields, and
+            // replacing the catalog would empty the Existing Fields list (item 8).
+            this.state.fieldCatalog = { ...fullFields, ...viewFields };
+            this.state.modelFields = { ...this.state.fieldCatalog };
             if (!this.state.mainViewId && vinfo && vinfo.id) {
                 this.state.mainViewId = vinfo.id;
             }
@@ -544,7 +543,8 @@ export class ViewEditor extends Component {
             this.state.arch = vinfo.arch;
         }
         if (minfo && minfo.fields) {
-            this.state.modelFields = minfo.fields;
+            this.state.fieldCatalog = { ...this.state.fieldCatalog, ...minfo.fields };
+            this.state.modelFields = { ...this.state.fieldCatalog, ...minfo.fields };
         }
         if (res.studio_view_id) {
             this.state.studioViewId = res.studio_view_id;
@@ -558,6 +558,14 @@ export class ViewEditor extends Component {
                 this.state.historyIndex = trimmed.length - 1;
                 this._notifyHistory();
             }
+        }
+        // Re-resolve the selected node from the reloaded arch so the properties
+        // sidebar reflects the saved state (item 2).
+        if (this.state.selectedNode) {
+            this.state.selectedNode = refreshSelectedNode(
+                this.state.arch,
+                this.state.selectedNode
+            );
         }
         this.state.rev += 1;
     }
@@ -709,6 +717,18 @@ export class ViewEditor extends Component {
                 target: { xpath_info: targetXpath },
                 position,
                 node: { tag: "field", attrs },
+            });
+        } else if (payload.kind === "move") {
+            const src = payload.node || {};
+            const srcXpath = src.xpath;
+            if (!srcXpath || srcXpath === targetXpath) {
+                return;
+            }
+            this.applyOperation({
+                type: "move",
+                node: { tag: src.tag || "field", attrs: src.attrs || {}, xpath_info: srcXpath },
+                target: { xpath_info: targetXpath },
+                position,
             });
         } else if (payload.kind === "component") {
             this._insertComponent(payload.component, targetXpath, position);

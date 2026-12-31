@@ -229,3 +229,181 @@ export function scheduleAutoClick(state, xpath) {
         state.pendingAutoClickXpath = xpath;
     }
 }
+
+/**
+ * Field names present in the view itself: fields nested inside another field
+ * (embedded one2many/many2many sub-lists such as order_line lines) are ignored
+ * so that model fields with the same name stay available in Existing Fields.
+ */
+export function extractPresentFieldNames(archXml) {
+    if (!archXml) {
+        return [];
+    }
+    let doc;
+    try {
+        doc = new DOMParser().parseFromString(archXml, "application/xml");
+    } catch {
+        return [];
+    }
+    if (!doc || doc.querySelector("parsererror")) {
+        return [];
+    }
+    return Array.from(doc.querySelectorAll("field"))
+        .filter((f) => !(f.parentElement && f.parentElement.closest("field")))
+        .map((f) => f.getAttribute("name"))
+        .filter(Boolean);
+}
+
+/**
+ * Re-resolve the selected node from a freshly reloaded architecture so the
+ * properties sidebar reflects the saved attributes (invisible/required/readonly).
+ * Looks up the node by its xpath first, then by tag+name. When the node cannot
+ * be located the previous selection is preserved.
+ */
+export function refreshSelectedNode(archXml, selectedNode) {
+    if (!selectedNode) {
+        return null;
+    }
+    let el = null;
+    if (archXml) {
+        if (selectedNode.xpath) {
+            el = locateUniqueNode(archXml, selectedNode.xpath);
+        }
+        if (!el && selectedNode.tag && selectedNode.attrs && selectedNode.attrs.name) {
+            el = locateUniqueNode(
+                archXml,
+                `//${selectedNode.tag}[@name='${selectedNode.attrs.name}']`
+            );
+        }
+    }
+    if (!el) {
+        return selectedNode;
+    }
+    const attrs = {};
+    for (const attr of el.attributes || []) {
+        attrs[attr.name] = attr.value;
+    }
+    const node = {
+        ...selectedNode,
+        tag: el.tagName,
+        attrs,
+        xpath: selectedNode.xpath || `//${el.tagName}[@name='${attrs.name || ""}']`,
+    };
+    defineFieldLabel(node);
+    return node;
+}
+
+/**
+ * Drop position (before/after) for a dragover/drop event on a row/column,
+ * using the element midpoint along the given axis ("x" for columns, "y" for rows).
+ */
+export function dropPositionForEvent(ev, el, axis = "y") {
+    if (!el || !ev) {
+        return "after";
+    }
+    const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    if (!rect) {
+        return "after";
+    }
+    if (axis === "x") {
+        return ev.clientX < rect.left + rect.width / 2 ? "before" : "after";
+    }
+    return ev.clientY < rect.top + rect.height / 2 ? "before" : "after";
+}
+
+/** CSS injected in the report editor iframe: hover/selection highlights only (no permanent outlines). */
+export const REPORT_EDITOR_OVERLAY_CSS = `
+    body { padding: 20px 28px !important; }
+    .header svg, .footer svg {
+        display: none !important;
+    }
+    .o_studio_re_hover {
+        outline: 1px dashed rgba(37, 99, 235, 0.85) !important;
+        outline-offset: 2px !important;
+        cursor: pointer !important;
+    }
+    .o_studio_re_selected {
+        outline: 2px solid rgba(37, 99, 235, 0.95) !important;
+        outline-offset: 2px !important;
+    }
+    .o_studio_slash_hint {
+        color: #adb5bd;
+        font-size: 13px;
+        margin: 10px 0;
+        padding: 4px 2px;
+        outline: none;
+    }
+`;
+
+/**
+ * Read the branding data-oe-* attributes and layout context of the clicked
+ * report preview element.
+ */
+export function reportSelectionFromElement(target) {
+    if (!target || !target.closest) {
+        return null;
+    }
+    const branded = target.closest(
+        "[data-oe-id], [data-oe-xpath], [data-oe-model], [data-oe-field]"
+    ) || target;
+    const attr = (name) => (branded.getAttribute ? branded.getAttribute(name) || "" : "");
+    const oeIdRaw = attr("data-oe-id");
+    const oeId = oeIdRaw && /^\d+$/.test(oeIdRaw) ? Number(oeIdRaw) : oeIdRaw;
+    return {
+        oeId,
+        oeXpath: attr("data-oe-xpath"),
+        oeModel: attr("data-oe-model"),
+        oeField: attr("data-oe-field"),
+        inHeaderFooter: Boolean(target.closest(".header, .footer")),
+        inArticle: Boolean(target.closest(".article")),
+        inReportBody: Boolean(target.closest(".page")),
+    };
+}
+
+/** Source view matching a report selection by its data-oe-id (or null). */
+export function reportSourceViewForSelection(sourceViews, selection) {
+    if (!selection || !Array.isArray(sourceViews)) {
+        return null;
+    }
+    const oeId = selection.oeId;
+    if (oeId === "" || oeId === null || oeId === undefined) {
+        return null;
+    }
+    return sourceViews.find((v) => String(v.id) === String(oeId)) || null;
+}
+
+/** Add `views` derived from view_mode when an action lacks them (defensive fallback). */
+export function normalizeActionViews(action) {
+    if (!action) {
+        return action;
+    }
+    if (Array.isArray(action.views) && action.views.length) {
+        return action;
+    }
+    const mode = action.view_mode || "list,form";
+    const views = String(mode)
+        .split(",")
+        .map((m) => m.trim())
+        .filter(Boolean)
+        .map((type) => [false, type]);
+    return { ...action, views };
+}
+
+/** Context entry that pre-filters a section action with a removable Model facet. */
+export function sectionModelFacetContext(resModel, modelName, modelId) {
+    if (!resModel || resModel === "ir.model") {
+        return {};
+    }
+    const column = resModel === "ir.filters" || resModel === "ir.actions.report" ? "model_id" : "model_id";
+    const value = resModel === "ir.filters" ? modelName : modelId;
+    if (!value) {
+        return {};
+    }
+    if (resModel === "ir.actions.server" || resModel === "base.automation" || resModel === "ir.filters") {
+        return { [`search_default_${column}`]: value };
+    }
+    if (resModel === "ir.actions.report") {
+        return { search_default_model: modelName };
+    }
+    return { [`search_default_${column}`]: value };
+}

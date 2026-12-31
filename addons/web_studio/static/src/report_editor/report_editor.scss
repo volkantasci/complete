@@ -245,6 +245,23 @@
                 outline: none;
             }
         }
+
+        .o_studio_re_selected_code {
+            width: 300px;
+            flex: 0 0 300px;
+            background: #18171d;
+            color: #dbfe5c;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 11px;
+            overflow: auto;
+
+            pre {
+                white-space: pre-wrap;
+                word-break: break-all;
+                margin: 0;
+            }
+        }
     }
 }
 

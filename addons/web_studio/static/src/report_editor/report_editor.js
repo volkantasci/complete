@@ -14,6 +14,9 @@ import {
     getLanguageLabel,
     isSharedLayoutContext,
     isStandardLayoutView,
+    REPORT_EDITOR_OVERLAY_CSS,
+    reportSelectionFromElement,
+    reportSourceViewForSelection,
     reportFieldPath,
 } from "@web_studio/editor/studio_helpers";
 
@@ -149,6 +152,7 @@ export class ReportEditor extends Component {
             undoStack: [],
             undoIndex: -1,
             iframeSelection: null,
+            selectedElementCode: "",
             languages: [],
             activeLanguage: "",
             translationTerms: [],
@@ -236,16 +240,75 @@ export class ReportEditor extends Component {
             return;
         }
         doc.__studioSelectionBound = true;
+        const clearHighlight = (cls) => {
+            for (const el of doc.querySelectorAll(`.${cls}`)) {
+                el.classList.remove(cls);
+            }
+        };
+        doc.addEventListener("mouseover", (hoverEv) => {
+            const target = hoverEv.target;
+            if (!target || !target.closest || target.closest(".o_studio_slash_hint")) {
+                return;
+            }
+            clearHighlight("o_studio_re_hover");
+            if (target.classList) {
+                target.classList.add("o_studio_re_hover");
+            }
+        });
+        doc.addEventListener("mouseout", () => clearHighlight("o_studio_re_hover"));
         doc.addEventListener("click", (clickEv) => {
             const target = clickEv.target;
             if (!target || !target.closest) {
                 return;
             }
-            const inHeaderFooter = Boolean(target.closest(".header, .footer"));
-            const inArticle = Boolean(target.closest(".article"));
-            const inReportBody = Boolean(target.closest(".page"));
-            this.state.iframeSelection = { inHeaderFooter, inArticle, inReportBody };
+            const selection = reportSelectionFromElement(target);
+            if (!selection) {
+                return;
+            }
+            clickEv.preventDefault();
+            clearHighlight("o_studio_re_selected");
+            const selectedEl = target.closest(".o_studio_re_hover") || target;
+            if (selectedEl.classList) {
+                selectedEl.classList.add("o_studio_re_selected");
+            }
+            this.state.iframeSelection = selection;
+            this._mapSelectionToSource(selection);
         });
+    }
+
+    /** Map the clicked preview element to its source view and code snippet (item 5). */
+    _mapSelectionToSource(selection) {
+        const view = reportSourceViewForSelection(this.state.sourceViews, selection);
+        const xpath = selection.oeXpath || "";
+        if (!view) {
+            this.state.selectedElementCode = xpath;
+            return;
+        }
+        this.state.activeSourceId = view.id;
+        this.state.sourceArch = view.arch || "";
+        const lines = xpath
+            .split("/")
+            .filter(Boolean)
+            .map((seg) => seg.replace(/\[\d+\]$/, ""));
+        const tag = lines.length ? lines[lines.length - 1] : "";
+        this.state.selectedElementCode = tag && view.arch ? this._extractCodeForTag(view.arch, tag) : xpath;
+    }
+
+    /** Find the first snippet of the selected tag in the template arch for the code preview. */
+    _extractCodeForTag(arch, tag) {
+        try {
+            const doc = new DOMParser().parseFromString(arch, "application/xml");
+            if (doc.querySelector("parsererror")) {
+                return "";
+            }
+            const el = Array.from(doc.querySelectorAll(tag)).find((node) => !node.closest("t")) || doc.querySelector(tag);
+            if (!el) {
+                return "";
+            }
+            return new XMLSerializer().serializeToString(el).slice(0, 600);
+        } catch {
+            return "";
+        }
     }
 
     get iframeDocumentHtml() {
@@ -253,30 +316,7 @@ export class ReportEditor extends Component {
         if (this.state.mode === "preview") {
             return raw;
         }
-        const editorOverlayCss = `
-            <style>
-                body { padding: 20px 28px !important; }
-                .header, .article, .page, table, .row {
-                    outline: 1px dashed rgba(115, 134, 165, 0.55);
-                    outline-offset: 2px;
-                }
-                .header svg, .footer svg {
-                    display: none !important;
-                }
-                [t-field], [data-oe-field], [data-oe-expression] {
-                    background: rgba(147, 197, 253, 0.35);
-                    padding: 0 3px;
-                    border-radius: 2px;
-                }
-                .o_studio_slash_hint {
-                    color: #adb5bd;
-                    font-size: 13px;
-                    margin: 10px 0;
-                    padding: 4px 2px;
-                    outline: none;
-                }
-            </style>
-        `;
+        const editorOverlayCss = `<style>${REPORT_EDITOR_OVERLAY_CSS}</style>`;
         const slashBar = `<div class="o_studio_slash_hint" contenteditable="true">Type "/" for commands</div>`;
         if (raw.includes("</body>")) {
             return raw

@@ -208,7 +208,11 @@ export class SidebarProperties extends Component {
     }
 
     modifierState(name) {
-        const raw = this.attrs[name];
+        let raw = this.attrs[name];
+        // In the list view the Invisible state is carried by column_invisible.
+        if (name === "invisible" && this.props.viewType === "list") {
+            raw = this.attrs.column_invisible || this.attrs.invisible;
+        }
         if (!raw || raw === "0" || raw === "False" || raw === "false") {
             return "false";
         }
@@ -289,6 +293,11 @@ export class SidebarProperties extends Component {
             return;
         }
         const patch = { [attrName]: value };
+        // Item 2: in a list view the Invisible checkbox must toggle the column
+        // visibility attribute (column_invisible) as well, and clear both on untick.
+        if (attrName === "invisible" && this.props.viewType === "list") {
+            patch.column_invisible = value === "1" ? "1" : "0";
+        }
         if (attrName === "readonly" && value === "1" && this.props.viewType === "form") {
             patch.force_save = "1";
         }
