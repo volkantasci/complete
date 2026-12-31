@@ -17,7 +17,7 @@ import { listView } from "@web/views/list/list_view";
 import { DocumentsDetailsPanel } from "../components/documents_details_panel";
 import { DocumentsPreviewViewer } from "../components/documents_preview_viewer";
 import { DocumentsShareDialog } from "../components/documents_share_dialog";
-import { generateDocumentThumbnail } from "./documents_pdf_thumbnails";
+import { generateDocumentThumbnail, supportsThumbnailGeneration } from "./documents_pdf_thumbnails";
 
 const PREF_VIEW_KEY = "complete.documents.view_mode";
 const PREF_PANEL_KEY = "complete.documents.right_panel_open";
@@ -285,7 +285,7 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             this.ws.folderTree = data.folder_tree || [];
             this.ws.subfolders = data.subfolders || [];
             this.ws.files = data.files || [];
-            this._queuePdfThumbnails();
+            this._queueDocumentThumbnails();
             this.ws.totalCount = data.total_count || 0;
             this.ws.pinnedActions = data.pinned_actions || [];
             this.ws.allEmbeddedActions = data.all_embedded_actions || [];
@@ -331,19 +331,19 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
         }
 
         /**
-         * Issue #3: uploaded PDFs had no card thumbnail while the seeded documents did. Render
-         * the first page in the browser (PDF.js) and persist it through the existing thumbnail
-         * endpoint; only the visible page's PDFs without a thumbnail are processed, two at a
-         * time, and each document is tried once per session.
+         * Issue #3: uploaded PDFs had no card thumbnail while the seeded documents did; image
+         * documents get the same treatment (issue #3 follow-up). Render the first PDF page with
+         * PDF.js or downscale the raster image on a canvas in the browser and persist it through
+         * the existing thumbnail endpoint; only the visible page's documents without a thumbnail
+         * are processed, two at a time, and each document is tried once per session.
          */
-        _queuePdfThumbnails() {
+        _queueDocumentThumbnails() {
             const pending = [];
             for (const doc of this.ws.files || []) {
                 if (
-                    doc.type !== "binary" ||
                     doc.has_thumbnail ||
                     !doc.access_token ||
-                    (doc.file_extension || "").toLowerCase() !== "pdf" ||
+                    !supportsThumbnailGeneration(doc) ||
                     this._thumbnailsRequested.has(doc.id)
                 ) {
                     continue;
