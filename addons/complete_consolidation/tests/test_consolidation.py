@@ -414,3 +414,122 @@ class TestMultiCompanyConsolidation(HttpCase):
             r_pdf.content.startswith(b"%PDF") or b"Balance Sheet" in r_pdf.content,
             f"Unexpected PDF prefix: {r_pdf.content[:60]!r}",
         )
+
+    def test_06_ledger_filter_includes_only_ledger_journals(self):
+        """C3: selecting a ledger keeps only the journals assigned to that ledger."""
+        env = self._multi_env()
+        pnl = env.ref("complete_consolidation.report_profit_and_loss")
+        rng = {"filter": "custom", "date_from": "2026-01-01", "date_to": "2026-12-31"}
+        elim_aml_ids = set(
+            env["account.move.line"]
+            .search([("journal_id", "=", self.elim_journal.id)])
+            .ids
+        )
+        self.assertTrue(elim_aml_ids)
+
+        elim_payload = pnl.get_report_information(
+            {"date": rng, "selected_ledger_ids": [self.ldg_elim.id]}
+        )
+        elim_opts = elim_payload["options"]
+        self.assertEqual(elim_opts["selected_ledger_ids"], [self.ldg_elim.id])
+        self.assertEqual(elim_opts["ledgers_label"], "Test Eliminations")
+        self.assertIn(
+            {"id": self.ldg_elim.id, "name": "Test Eliminations"},
+            elim_opts["available_ledgers"],
+        )
+        elim_by_id = {ln["id"]: ln for ln in elim_payload["lines"]}
+        # Only the elimination move (income debit 20,000 / expense credit 20,000) remains.
+        self.assertAlmostEqual(elim_by_id["pl_rev"]["raw_values"][0], -20000.0, places=2)
+        self.assertAlmostEqual(elim_by_id["pl_opex"]["raw_values"][0], -20000.0, places=2)
+        self.assertTrue(elim_by_id["pl_rev"]["aml_ids"])
+        self.assertTrue(set(elim_by_id["pl_rev"]["aml_ids"]) <= elim_aml_ids)
+
+        # The Operating ledger keeps the operating journals and excludes eliminations.
+        op_payload = pnl.get_report_information(
+            {"date": rng, "selected_ledger_ids": [self.ldg_operating.id]}
+        )
+        self.assertEqual(op_payload["options"]["ledgers_label"], "Test Operating")
+        op_by_id = {ln["id"]: ln for ln in op_payload["lines"]}
+        self.assertTrue(op_by_id["pl_rev"]["aml_ids"])
+        self.assertFalse(set(op_by_id["pl_rev"]["aml_ids"]) & elim_aml_ids)
+
+        # Unfiltered report includes the elimination journal.
+        all_payload = pnl.get_report_information({"date": rng})
+        all_by_id = {ln["id"]: ln for ln in all_payload["lines"]}
+        self.assertTrue(set(all_by_id["pl_rev"]["aml_ids"]) & elim_aml_ids)
+
+        # Horizontal group by ledger still yields one column per ledger (C1 consumer).
+        hg_ldg = env.ref("complete_consolidation.horizontal_group_ledger")
+        hg_payload = pnl.get_report_information(
+            {"date": rng, "selected_horizontal_group_id": hg_ldg.id}
+        )
+        labels = [h["label"] for h in hg_payload["column_headers"]]
+        self.assertIn("Test Operating", labels)
+        self.assertIn("Test Eliminations", labels)
+        self.assertIn("Total", labels)
+
+    def test_07_consolidation_menus_are_reachable(self):
+        """C2: dedicated Consolidation submenu exposes the four reports without duplicates."""
+        parent = self.env.ref("complete_consolidation.menu_consolidation")
+        self.assertEqual(parent.name, "Consolidation")
+        self.assertEqual(parent.parent_id, self.env.ref("account.menu_finance_reports"))
+        self.assertTrue(parent.active)
+        self.assertNotEqual(
+            parent.parent_id,
+            self.env.ref("account.account_reports_legal_statements_menu"),
+        )
+        # The legacy inactive Audit Reports folder is gone.
+        self.assertFalse(
+            self.env.ref(
+                "complete_consolidation.account_reports_audit_reports_menu",
+                raise_if_not_found=False,
+            )
+        )
+        expected = {
+            "complete_consolidation.menu_consolidation_balance_sheet": (
+                "complete_consolidation.action_consolidation_balance_sheet",
+                "consolidation-balance-sheet",
+            ),
+            "complete_consolidation.menu_consolidation_profit_and_loss": (
+                "complete_consolidation.action_consolidation_profit_and_loss",
+                "consolidation-profit-and-loss",
+            ),
+            "complete_consolidation.menu_consolidation_trial_balance": (
+                "complete_consolidation.action_consolidation_trial_balance",
+                "consolidation-trial-balance",
+            ),
+            "complete_consolidation.menu_consolidation_general_ledger": (
+                "complete_consolidation.action_consolidation_general_ledger",
+                "consolidation-general-ledger",
+            ),
+        }
+        admin = self.env.ref("base.user_admin")
+        visible = self.env["ir.ui.menu"].with_user(admin)._visible_menu_ids()
+        self.assertIn(parent.id, visible)
+        for menu_xmlid, (action_xmlid, path) in expected.items():
+            menu = self.env.ref(menu_xmlid)
+            action = self.env.ref(action_xmlid)
+            self.assertTrue(menu.active, menu_xmlid)
+            self.assertEqual(menu.parent_id, parent, menu_xmlid)
+            self.assertEqual(menu.action, action, menu_xmlid)
+            self.assertIn(menu.id, visible, menu_xmlid)
+            self.assertEqual(action.tag, "consolidation_account_report", action_xmlid)
+            self.assertEqual(action.path, path, action_xmlid)
+        # Standard report names are not duplicated under the legal statements menu.
+        legal_children = self.env.ref(
+            "account.account_reports_legal_statements_menu"
+        ).child_id
+        self.assertFalse(
+            legal_children & self.env["ir.ui.menu"].search(
+                [("id", "in", [self.env.ref(x).id for x in expected])]
+            )
+        )
+        # Horizontal group configuration is reachable from the same submenu.
+        hg_menu = self.env.ref("complete_consolidation.menu_horizontal_groups")
+        self.assertTrue(hg_menu.active)
+        self.assertEqual(hg_menu.parent_id, parent)
+        self.assertEqual(
+            hg_menu.action,
+            self.env.ref("account_reports.action_account_report_horizontal_groups"),
+        )
+        self.assertIn(hg_menu.id, visible)

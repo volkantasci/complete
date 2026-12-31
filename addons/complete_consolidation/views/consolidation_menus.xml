@@ -29,62 +29,65 @@
         <field name="context" eval="{'report_xmlid': 'complete_consolidation.report_general_ledger'}"/>
     </record>
 
+    <!-- Dedicated Consolidation submenu under Reporting: the four consolidated
+         statements keep their names but are grouped here, so no standard report
+         name is duplicated under Statement Reports / Ledgers. -->
+    <menuitem
+        id="menu_consolidation"
+        name="Consolidation"
+        parent="account.menu_finance_reports"
+        sequence="6"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+
     <menuitem
         id="menu_consolidation_balance_sheet"
         name="Balance Sheet"
-        parent="account.account_reports_legal_statements_menu"
+        parent="menu_consolidation"
         action="action_consolidation_balance_sheet"
         sequence="10"
-        active="False"
+        active="True"
         groups="account.group_account_readonly,account.group_account_basic"
     />
 
     <menuitem
         id="menu_consolidation_profit_and_loss"
         name="Profit and Loss"
-        parent="account.account_reports_legal_statements_menu"
+        parent="menu_consolidation"
         action="action_consolidation_profit_and_loss"
         sequence="20"
-        active="False"
-        groups="account.group_account_readonly,account.group_account_basic"
-    />
-
-    <menuitem
-        id="account_reports_audit_reports_menu"
-        name="Audit Reports"
-        parent="account.menu_finance_reports"
-        sequence="2"
-        active="False"
+        active="True"
         groups="account.group_account_readonly,account.group_account_basic"
     />
 
     <menuitem
         id="menu_consolidation_trial_balance"
         name="Trial Balance"
-        parent="account_reports_audit_reports_menu"
+        parent="menu_consolidation"
         action="action_consolidation_trial_balance"
-        sequence="10"
-        active="False"
+        sequence="30"
+        active="True"
         groups="account.group_account_readonly,account.group_account_basic"
     />
 
     <menuitem
         id="menu_consolidation_general_ledger"
         name="General Ledger"
-        parent="account_reports_audit_reports_menu"
+        parent="menu_consolidation"
         action="action_consolidation_general_ledger"
-        sequence="20"
-        active="False"
+        sequence="40"
+        active="True"
         groups="account.group_account_readonly,account.group_account_basic"
     />
 
+    <!-- Horizontal group configuration (accounting administrators). -->
     <menuitem
         id="menu_horizontal_groups"
         name="Horizontal Groups"
-        parent="account.account_account_menu"
+        parent="menu_consolidation"
         action="account_reports.action_account_report_horizontal_groups"
-        sequence="12"
-        active="False"
+        sequence="50"
+        active="True"
         groups="account.group_account_manager"
     />
 </odoo>
