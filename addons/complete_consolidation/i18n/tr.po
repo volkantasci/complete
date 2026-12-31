@@ -117,11 +117,6 @@ msgid "Apply"
 msgstr "Uygula"
 
 #. module: complete_consolidation
-#: model:ir.ui.menu,name:complete_consolidation.account_reports_audit_reports_menu
-msgid "Audit Reports"
-msgstr "Denetim Raporları"
-
-#. module: complete_consolidation
 #. odoo-python
 #: code:addons/complete_consolidation/models/consolidation_report.py:0
 #: model_terms:ir.ui.view,arch_db:complete_consolidation.view_move_line_consolidation_audit_tree
@@ -185,6 +180,7 @@ msgstr "Konsolide finansal tablolar, yatay gruplar, CTA ve şirketler arası fat
 #. module: complete_consolidation
 #. odoo-javascript
 #: code:addons/complete_consolidation/static/src/components/consolidation_report.xml:0
+#: model:ir.ui.menu,name:complete_consolidation.menu_consolidation
 msgid "Consolidation"
 msgstr "Konsolidasyon"
 

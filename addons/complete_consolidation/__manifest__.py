@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 {
     "name": "Multi-Company Consolidation",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Accounting/Accounting",
     "summary": "Consolidated financial statements, horizontal groups, CTA, and intercompany bills",
     "author": "Complete contributors",

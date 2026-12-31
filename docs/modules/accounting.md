@@ -25,6 +25,18 @@ Accounting, and the same paths start there.
   offer as filters. Settings > Technical > Date ranges.
 - **report_xlsx**, **report_xlsx_helper**: the Excel output of the reports above; no menu.
 
+## Consolidation
+
+- **complete_consolidation**: the four consolidated statements (Balance Sheet, Profit and Loss,
+  Trial Balance, General Ledger) over the selected companies, with configurable horizontal groups
+  (By Company, Consolidation Ledger, custom rules), CTA translation, cross-company account code
+  merging, XLSX/PDF and audit drill-down. Invoicing > Reporting > Consolidation; Horizontal Groups
+  under the same submenu; ledgers (Multi-Ledger) under Invoicing > Configuration > Accounting >
+  Multi-Ledger. The report's Ledger filter keeps only the journals assigned to a ledger
+  (`journal_group_id`, CE 20.0's Multi-Ledger model); a ledger horizontal group slices a report into
+  one column per ledger. The same journal-group filter is used by the standard reports of
+  `account_reports`.
+
 ## Bank
 
 - **account_statement_base**: the base of bank statements and statement lines that the other bank

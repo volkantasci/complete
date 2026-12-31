@@ -8,6 +8,17 @@ exchange rates, cross-company account code merging preserving subsidiary-only ac
 12-decimal `consolidation_rate` audit drill-down, loop-free inter-company invoice-to-bill
 automation, XLSX/PDF exports, full dark theme, and responsive mobile layout.
 
+## Menu path
+
+All four consolidated statements are reachable from **Accounting > Reporting > Consolidation**
+(`complete_consolidation.menu_consolidation`): Balance Sheet, Profit and Loss, Trial Balance and
+General Ledger. They keep their standard report names but live in this dedicated submenu, so no
+name is duplicated under Statement Reports or Ledgers. The same submenu carries **Horizontal
+Groups** (accounting administrators) and reuses the standard **Multi-Ledger** configuration
+(Accounting > Configuration > Accounting > Multi-Ledger) to assign journals to ledgers through
+`journal_group_id`; the report options then filter by ledger or column-slice by ledger. The
+legacy inactive `Audit Reports` folder was removed.
+
 License: AGPL-3.0-only.
 
 ## Screenshots
