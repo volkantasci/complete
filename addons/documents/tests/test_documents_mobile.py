@@ -90,7 +90,7 @@ const checkCardsBasics = async (rtl) => {
         }
     }
 };
-const checkFiletypeTiles = () => {
+const checkFiletypeTiles = async () => {
     const docx = findCard("Mobile Note.docx");
     check(docx, "DOCX card missing from workspace");
     const docxTile = docx?.querySelector(".o_docs_filetype_tile");
@@ -113,10 +113,13 @@ const checkFiletypeTiles = () => {
     check(Boolean(csv?.querySelector(".o_docs_csv_preview")), "CSV preview preserved");
     const url = findCard("Mobile Link");
     check(Boolean(url?.querySelector(".o_docs_url_link")), "URL card preserved");
+    // Issue #3 follow-up: the image document without a stored thumbnail gets a generated
+    // thumbnail persisted server-side, so its card shows the real image thumbnail.
     const photo = findCard("Mobile Photo.png");
-    const photoTile = photo?.querySelector(".o_docs_filetype_tile");
-    check(photoTile && photoTile.getAttribute("data-extension") === "png", "PNG fallback tile");
-    check(photoTile.querySelector(".o_docs_filetype_icon")?.getAttribute("data-icon") === "image", "PNG tile icon");
+    const photoImg = await waitFor(() => photo?.querySelector("img.o_docs_thumb_img"), "PNG generated thumbnail");
+    check(photoImg.getAttribute("src").includes("/documents/thumbnail/"), "PNG thumbnail source: " + photoImg.getAttribute("src"));
+    await waitFor(() => photoImg.complete && photoImg.naturalWidth > 0, "loaded PNG thumbnail");
+    check(!photo.querySelector(".o_docs_filetype_tile"), "PNG card should show the thumbnail, not a file-type tile");
 };
 """
 
@@ -188,7 +191,7 @@ class TestDocumentsMobileUi(HttpCase):
     noPageOverflow("after details close");
     // C3/C4: cards, star visibility, file-type tiles and preserved previews.
     await checkCardsBasics(false);
-    checkFiletypeTiles();
+    await checkFiletypeTiles();
     noPageOverflow("cards");
     // C2/C3: PDF preview: close, compact pinned action, full-width viewer, top nav.
     await openCardPreview("Mobile Card.pdf");
@@ -276,7 +279,7 @@ class TestDocumentsMobileUi(HttpCase):
     check(getComputedStyle(row).direction === "rtl", "RTL direction not applied to cards: " + getComputedStyle(row).direction);
     noPageOverflow("RTL initial");
     await checkCardsBasics(true);
-    checkFiletypeTiles();
+    await checkFiletypeTiles();
     noPageOverflow("RTL cards");
     await openCardPreview("Mobile Card.pdf");
     const closeBtn = await waitFor(() => document.querySelector(".o_docs_preview_close"), "preview close button");

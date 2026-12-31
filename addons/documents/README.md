@@ -17,6 +17,11 @@ routes. Coexists cleanly alongside `oca/dms*`.
   rendered in the browser with PDF.js and stored through the existing
   `/documents/document/<id>/update_thumbnail` endpoint; failures are best-effort and keep the
   generic file icon.
+- Image documents (PNG/JPEG/GIF/WebP/BMP/TIFF) without a stored thumbnail get the same treatment:
+  the image is downscaled on a canvas in the browser and persisted through the same endpoint, so
+  the card shows the image thumbnail; documents with a stored thumbnail are left untouched, SVG
+  keeps the generic file-type tile, and undecodable images fall back to it without breaking the
+  workspace.
 
 ## Wave R1 delta (batch 043)
 
