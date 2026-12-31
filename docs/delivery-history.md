@@ -6,7 +6,7 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 
 ---
 
-## Current Baseline (local `main` @ `a687da09` — R2 wave: `043`/`048`, T0/T1 Turkish i18n, `049`, `050`; R3 final Turkish i18n wave; issue #3 mobile follow-up; owner terminology corrections; Credit Note decision; planning reschedule fix; issue fix wave (stock_barcode, web_studio, image thumbnails); R2, R3 and follow-ups pushed to `origin/main`; follow-up CI run `52832793353` (for `12510423`) 6/6 green; R2 CI run `52728859094` and R3 CI run `52764377572` (for `984f5e12`) also 6/6 green; Credit Note CI run `52935990068` (for `67b0d681`) 6/6 green; issue-fix CI run `52955669541` (for `a687da09`) 6/6 green)
+## Current Baseline (local `main` @ `a687da09` — R2 wave: `043`/`048`, T0/T1 Turkish i18n, `049`, `050`; R3 final Turkish i18n wave; issue #3 mobile follow-up; owner terminology corrections; Credit Note decision; planning reschedule fix; issue fix wave (stock_barcode, web_studio, image thumbnails); R2, R3 and follow-ups pushed to `origin/main`; follow-up CI run `52832793353` (for `12510423`) 6/6 green; R2 CI run `52728859094` and R3 CI run `52764377572` (for `984f5e12`) also 6/6 green; Credit Note CI run `52935990068` (for `67b0d681`) 6/6 green; issue-fix CI run `52955669541` (for `a687da09`) 6/6 green; README/docs restructure `248b4009` (docs-only CI `52968042511` green); EE 20.0 parity assessment docs on top)
 
 | Metric | Value |
 |---|---|
@@ -197,6 +197,18 @@ Combined verification on merged main `a687da09`: `/web_studio` 32 tests, `/stock
 
 - **GİB live portal / SMMM:** owner decision of 2026-12-26 — no separate SMMM sign-off is required; documentation records internal regulatory verification against the statutes and automated tests, not an external SMMM approval. GİB live portal acceptance still awaits an owner test account (consult the owner at that point); the prerequisites are listed in the [SMMM checklist](modules/l10n_tr/smmm_review_checklist.md) under "GİB live-acceptance prerequisites". No live GİB/Nilvera calls are made in this wave.
 - **AI/OCR policy:** all AI/OCR features use the owner's [`volkantasci/odoo-ai-gateway`](https://github.com/volkantasci/odoo-ai-gateway) service; missing AI/OCR capabilities are developed in that repository, not in `complete`.
+
+---
+
+### Docs restructure and EE 20.0 parity assessment (2026-12-31)
+
+| Workstream | Evidence | Verification |
+|---|---|---|
+| **README/docs restructure** | Commit `248b4009`: README rewritten as a mature landing page (Why Complete, status at a glance, EE parity summary, Product Suites, curated screenshots, roadmap at a glance, layout, quick start, documentation map, license); full status table + delivery highlights moved to `docs/status.md`; full 1,448-capture gallery moved to `docs/screenshots.md`; new `docs/README.md` navigation index. No information removed. | `make gate` 781 + static gates; docs-only CI `52968042511` green (`checks` success, `odoo` skipped) |
+| **EE 20.0 parity assessment** | `docs/ee-parity.md`: public-source Odoo 20.0 EE inventory (687 release-note items: 341 CE / 90 partial / 256 EE-only; 659 CE addons; 284 named EE modules as a public lower bound, 258 with explicit license evidence; 19 IAP services) vs Complete's verified coverage; "Where Complete leads", 33-row application coverage matrix, gap register, next-wave plan (P0 baseline, P1 self-hostable gaps, P2 owner decisions, P3 beyond-EE lead). Independent public-EE and Complete-coverage inventories compiled 2026-12-31; coverage counts verified against the tree (219/219 provenance, 331 modules, 1,448 PNGs). | `make gate` + static gates; docs-only CI green |
+| **Roadmap update** | New "EE 20.0 parity closure — next wave" section with verdict, gap priorities and success metrics; top-level Roadmap table adds the parity assessment row; README parity section and docs index link the assessment. | `make gate` + static gates; docs-only CI green |
+
+**Verdict recorded:** Complete covers the self-hostable EE application surface broadly and leads in several dimensions (open self-hosted stack, Türkiye statutory depth, self-hosted AI/OCR, 22 original modules, full Turkish localization, 219/219 provenance, full-suite co-install CI, 109 OCA ports), but "all Odoo 20.0 EE features are covered" is not yet verified. Remaining self-hostable gaps: Appointments sub-bridges; project/planning/timesheet holiday and subscription bridges; `account_online_payment`; general live currency rates; `data_merge`; `website_sign`; delivery/carrier connectors; CRM Enterprise extras; Website AI/importer; AI agentic breadth; industry packages; non-Türkiye localizations/payroll/EDI. Out of scope by policy: hosted infrastructure/IAP (Odoo.sh/Odoo Online, bank-sync backend, hosted Phone Service/PBX, IAP credits, native mobile apps/push, IoT hardware, marketplace/EDI/e-sign partner services).
 
 ---
 

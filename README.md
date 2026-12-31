@@ -38,7 +38,7 @@ The repository currently ships **331 co-installed modules** (`219` clean-room/st
 
 ## Status at a glance
 
-_As of 2026-12-31 · `origin/main` @ `6c370dc9` (code tip `a687da09`)_
+_As of 2026-12-31 · code tip `a687da09` · docs on top of `248b4009`_
 
 | Area | Current state |
 |---|---|
@@ -47,7 +47,7 @@ _As of 2026-12-31 · `origin/main` @ `6c370dc9` (code tip `a687da09`)_
 | **EE parity waves** | Track A-UX **40/40 slices · 730/730 scenarios**; R1 EE refresh **8/8 batches** delivered with per-batch gaps documented |
 | **Turkish localization** | **331 `tr.po`** files; inventory **328/328**, missing **0** |
 | **Quality gates** | `make gate`: **781** tests + all static gates; latest module suites: `/stock_barcode` + `/stock_barcode_mrp` 41, `/web_studio` 32 + Hoot 28, `/documents` 25 |
-| **CI** | **6/6 GREEN** for code tip `a687da09` (run `52955669541`); docs-only run `52965503788` green |
+| **CI** | **6/6 GREEN** for code tip `a687da09` (run `52955669541`); docs-only runs `52965503788`, `52968042511` green |
 | **Screenshots** | **1,448** PNG captures in `138` module asset folders |
 | **GitHub issues** | `#3`, `#4`, `#5` closed; `#1`, `#2` fixed and pushed, open for reporter confirmation; `#6`, `#7` awaiting reporter/owner replies |
 
@@ -59,8 +59,11 @@ Full metrics, latest wave details, CI ledger and issue notes live in **[Project 
 
 Complete targets functional, visual and workflow parity with Odoo 20.0 Enterprise on Community Edition — and deliberately exceeds it where open, self-hosted or Türkiye-specific capability matters.
 
+A dated, public-source assessment — coverage matrix, gap register and next-wave plan — is in **[EE 20.0 Parity](docs/ee-parity.md)**. In short: broad coverage of self-hostable EE apps and clear leads in several dimensions, but not yet a verified "all EE features" claim.
+
 - **Delivered parity:** Track A-UX `40/40` slices (`730/730` scenarios), all `8/8` R1 EE refresh batches against the `20261223` reference build, `17` EE app names provided as Complete apps, and Türkiye `l10n_tr` parity at `9/9`.
 - **Beyond EE:** 22 original modules (workcenter costing, purchase accrual accounting, account follow-up, analytic budgets, bank-statement OCR, finance dashboards), the complete Türkiye statutory stack, self-hosted AI/OCR, `109` OCA 20.0 ports, full Turkish localization, and full-suite co-install CI.
+- **Not yet full parity:** Appointments sub-bridges, project/planning/timesheet holiday and subscription bridges, `account_online_payment`, general live currency rates, `data_merge`, `website_sign`, delivery/carrier connectors, CRM Enterprise extras, website AI/importer, AI agentic parity (agents/MCP/voice/image generation), industry packages and non-Türkiye localizations remain gaps; see the [EE 20.0 Parity](docs/ee-parity.md) gap register.
 - **Explicit boundaries:** hosted services and paid IAP are not replicated (hosted VoIP Phone Service/PBX, online bank sync, marketplace/IAP credits); VoIP ships its self-hosted softphone baseline; hardware/IoT waits for a real device list; GİB live-portal acceptance awaits an owner test account. R1 per-batch gaps (`043`, `048`) and deferred modules are recorded in the [Roadmap](docs/roadmap.md).
 
 ---
@@ -121,7 +124,8 @@ The full gallery — 1,448 captures across desktop light/dark, mobile and module
 | **R2 — localization, original work, accounting close-out** | Turkish T0/T1, `049` workcenter costing, `050` purchase/MRP accountant, follow-up, budgets, bank OCR, dashboards | **Done** |
 | **R3 — final Turkish wave** | Last 73 modules / 5,975 terms; all 331 `tr.po` files | **Done** |
 | **Issue-fix wave (2026-12-31)** | `#1` stock_barcode, `#2` web_studio (backend + frontend), `#3` image thumbnails | **Done** — pushed; CI green; reporters confirming |
-| **Next: EE 20.0 parity closure** | Public EE application inventory vs Complete coverage matrix; close remaining gaps and define the self-hosted/hosted boundary | **Planning** — see [Roadmap](docs/roadmap.md) |
+| **EE 20.0 parity assessment (2026-12-31)** | Public EE inventory, coverage matrix, gap register and next-wave plan | **Published** — [EE 20.0 Parity](docs/ee-parity.md) |
+| **Next: EE 20.0 parity closure** | Verified per-app baseline; P1 self-hostable gaps (services bridges, accounting checks, `data_merge`/`website_sign`, Website AI), owner decisions on carriers/marketplaces/CRM/localizations/industries | **Scoped** — [EE 20.0 Parity](docs/ee-parity.md) · [Roadmap](docs/roadmap.md) |
 | **Wave E5b–E8** | Remaining cross-app integration bundles (Helpdesk, Omnichannel, POS, accounting dashboards) | **Planned** |
 | **Wave F–G & continuous** | Open connectors (calendar, open banking, social, ESC/POS), tier-1 non-TR localizations, performance, security | **Planned** |
 
@@ -178,7 +182,7 @@ python -m tools.check_docs_links
 
 Full navigation: **[Documentation Index](docs/README.md)**.
 
-- **Start here:** [Project Status](docs/status.md) · [Roadmap](docs/roadmap.md) · [Delivery History](docs/delivery-history.md) · [Screenshots](docs/screenshots.md)
+- **Start here:** [Project Status](docs/status.md) · [EE 20.0 Parity](docs/ee-parity.md) · [Roadmap](docs/roadmap.md) · [Delivery History](docs/delivery-history.md) · [Screenshots](docs/screenshots.md)
 - **Product guides:** [Platform](docs/modules/platform/platform_views.md) · [Accounting](docs/modules/accounting.md) · [Türkiye Statutory](docs/modules/l10n_tr/smmm_review_checklist.md) · [People](docs/modules/people/people.md) · [Operations](docs/modules/operations/operations.md) · [Services](docs/modules/services/services.md) · [Productivity](docs/modules/productivity/productivity.md) · [Studio](docs/modules/studio/studio.md) · [Growth](docs/modules/growth/growth.md) · [AI/OCR](docs/modules/ai/complete_ai_gateway.md)
 - **Engineering & governance:** [Clean-Room Process](docs/process.md) · [Isolation Model](docs/isolation.md) · [Module Authoring](docs/module-authoring.md) · [Licensing](docs/licensing.md) · [OCA Porting](docs/oca-porting.md) · [Slice Runbook](docs/slice-runbook.md) · [Provenance Ledger](provenance/README.md)
 - **Community:** [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md)

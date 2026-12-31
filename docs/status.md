@@ -1,10 +1,10 @@
 # Project Status
 
-Snapshot of **Complete** as of **2026-12-31**. This page is the current-state dashboard; for the chronological delivery ledger see [Delivery History](delivery-history.md), and for plans and phase scope see [Roadmap](roadmap.md).
+Snapshot of **Complete** as of **2026-12-31**. This page is the current-state dashboard; for the chronological delivery ledger see [Delivery History](delivery-history.md), for plans and phase scope see [Roadmap](roadmap.md), and for the Odoo 20.0 EE comparison see [EE 20.0 Parity](ee-parity.md).
 
 ## Current State
 
-`origin/main` @ `6c370dc9` (docs; code tip `a687da09`; Odoo 20.0 Community Edition; R1 refresh reference build `20261223`; R2, R3, issue #3, terminology, planning, Credit Note and issue-fix follow-ups pushed to `origin/main`; R2 CI run `52728859094`, R3 CI run `52764377572` for `984f5e12`, follow-up CI run `52832793353` for `12510423`, Credit Note CI run `52935990068` for `67b0d681` and issue-fix CI run `52955669541` for `a687da09` are 6/6 green):
+`origin/main` @ `248b4009` (README/status/screenshots docs; code tip `a687da09`; EE parity assessment docs on top; Odoo 20.0 Community Edition; R1 refresh reference build `20261223`; R2, R3, issue #3, terminology, planning, Credit Note and issue-fix follow-ups pushed to `origin/main`; R2 CI run `52728859094`, R3 CI run `52764377572` for `984f5e12`, follow-up CI run `52832793353` for `12510423`, Credit Note CI run `52935990068` for `67b0d681` and issue-fix CI run `52955669541` for `a687da09` are 6/6 green):
 
 | Metric | Value |
 |---|---|
@@ -37,6 +37,7 @@ Snapshot of **Complete** as of **2026-12-31**. This page is the current-state da
 
 | CI run | Commit | Scope | Result |
 |---|---|---|---|
+| [`52968042511`](https://github.com/volkantasci/complete/actions/runs/52968042511) | `248b4009` | docs-only (README/docs restructure) | **green** (`checks` success, `odoo` skipped) |
 | [`52965503788`](https://github.com/volkantasci/complete/actions/runs/52965503788) | `6c370dc9` | docs-only (issue-fix docs) | **green** (`checks` success, `odoo` skipped) |
 | [`52955669541`](https://github.com/volkantasci/complete/actions/runs/52955669541) | `a687da09` | issue-fix wave (#1/#2/#3) | **6/6 GREEN** |
 | [`52935990068`](https://github.com/volkantasci/complete/actions/runs/52935990068) | `67b0d681` | Credit Note decision | **6/6 GREEN** |

@@ -7,6 +7,7 @@ Complete rebuilds Odoo 20.0 Enterprise functionality as clean-room, AGPL-3.0 mod
 - [README](../README.md) — project overview, product suites, screenshots and quick start
 - [Project Status](status.md) — current metrics, latest delivery waves, CI ledger and open issues
 - [Roadmap](roadmap.md) — phases, delivered waves, R1 EE parity evidence, known gaps and upcoming work
+- [EE 20.0 Parity](ee-parity.md) — public-source coverage matrix, gap register and next-wave plan against Odoo 20.0 Enterprise
 - [Delivery History](delivery-history.md) — chronological verification ledger
 - [Screenshots](screenshots.md) — curated desktop light/dark and mobile captures
 
