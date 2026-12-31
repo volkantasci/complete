@@ -979,8 +979,14 @@ msgstr "Yükle"
 #. module: account_accountant
 #. odoo-python
 #: code:addons/account_accountant/models/account_bank_statement_line.py:0
-msgid "Vendor Billin_invoiceCredit Note"
-msgstr "Tedarikçi Faturasıin_invoiceİade Faturası"
+msgid "Vendor Bill"
+msgstr "Tedarikçi Faturası"
+
+#. module: account_accountant
+#. odoo-python
+#: code:addons/account_accountant/models/account_bank_statement_line.py:0
+msgid "Credit Note"
+msgstr "İade Faturası"
 
 #. module: account_accountant
 #. odoo-javascript

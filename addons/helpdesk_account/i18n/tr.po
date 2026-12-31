@@ -46,8 +46,8 @@ msgstr ""
 "# Yardım Masası Muhasebe\n"
 "\n"
 "`helpdesk` modülünü satış sonrası geri ödemeler için `account` ile eşleştiren köprü.\n"
-"Taleplere **Geri Ödeme** işlemi ve **Alacak Notları** akıllı düğmesi, Yardım Masası'na\n"
-"özgü bir alacak notu ters kayıt sihirbazı (birincil mod görünümü), alacak notlarında\n"
+"Taleplere **Geri Ödeme** işlemi ve **İade Faturaları** akıllı düğmesi, Yardım Masası'na\n"
+"özgü bir iade faturası ters kayıt sihirbazı (birincil mod görünümü), iade faturalarında\n"
 "talep bağlantıları ve sohbet güncellemeleri, ayrıca `/my/tickets/<id>/invoices`\n"
 "listesiyle müşteri portalı kenar çubuğu bağlantıları ekler.\n"
 "\n"
@@ -58,7 +58,7 @@ msgstr ""
 "## Ekran Görüntüleri\n"
 "\n"
 "- [yardım masası muhasebe geri ödeme sihirbazı](../../docs/assets/helpdesk_bridges/07-helpdesk-account-refund-wizard.png)\n"
-"- [yardım masası muhasebe alacak notu formu](../../docs/assets/helpdesk_bridges/08-helpdesk-account-credit-note-form.png)\n"
+"- [yardım masası muhasebe iade faturası formu](../../docs/assets/helpdesk_bridges/08-helpdesk-account-credit-note-form.png)\n"
 "- [yardım masası portal talep bağlantıları](../../docs/assets/helpdesk_bridges/16-helpdesk-portal-ticket-links.png)\n"
 "- [yardım masası muhasebe geri ödeme sihirbazı.dark](../../docs/assets/helpdesk_bridges/19-helpdesk-account-refund-wizard.dark.png)\n"
 "\n"
@@ -71,13 +71,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/helpdesk_account/models/account_move.py:0
 msgid "A credit note linked to a helpdesk ticket must contain at least one invoice line."
-msgstr "Bir yardım masası talebine bağlı alacak notu en az bir fatura satırı içermelidir."
+msgstr "Bir yardım masası talebine bağlı iade faturası en az bir fatura satırı içermelidir."
 
 #. module: helpdesk_account
 #. odoo-python
 #: code:addons/helpdesk_account/models/account_move.py:0
 msgid "A credit note was created for this ticket:"
-msgstr "Bu talep için bir alacak notu oluşturuldu:"
+msgstr "Bu talep için bir iade faturası oluşturuldu:"
 
 #. module: helpdesk_account
 #: model:ir.model,website_form_label:helpdesk_account.model_helpdesk_ticket
@@ -87,13 +87,13 @@ msgstr "Talep Oluştur"
 #. module: helpdesk_account
 #: model_terms:ir.ui.view,arch_db:helpdesk_account.helpdesk_team_view_form_account
 msgid "Create credit notes for refunds directly from tickets handled by this team"
-msgstr "Bu ekibin yönettiği taleplerden doğrudan geri ödemeler için alacak notları oluşturun"
+msgstr "Bu ekibin yönettiği taleplerden doğrudan geri ödemeler için iade faturaları oluşturun"
 
 #. module: helpdesk_account
 #. odoo-python
 #: code:addons/helpdesk_account/controllers/portal.py:0
 msgid "Credit Note"
-msgstr "Alacak Notu"
+msgstr "İade Faturası"
 
 #. module: helpdesk_account
 #. odoo-python
@@ -101,23 +101,23 @@ msgstr "Alacak Notu"
 #: model:ir.model.fields,field_description:helpdesk_account.field_helpdesk_ticket__invoice_ids
 #: model_terms:ir.ui.view,arch_db:helpdesk_account.helpdesk_ticket_view_form_account
 msgid "Credit Notes"
-msgstr "Alacak Notları"
+msgstr "İade Faturaları"
 
 #. module: helpdesk_account
 #: model:ir.model.fields,field_description:helpdesk_account.field_helpdesk_ticket__invoices_count
 msgid "Credit Notes Count"
-msgstr "Alacak Notu Sayısı"
+msgstr "İade Faturası Sayısı"
 
 #. module: helpdesk_account
 #. odoo-python
 #: code:addons/helpdesk_account/models/account_move.py:0
 msgid "Credit note status updated to"
-msgstr "Alacak notu durumu şuna güncellendi:"
+msgstr "İade faturası durumu şuna güncellendi:"
 
 #. module: helpdesk_account
 #: model:ir.module.module,summary:base.module_helpdesk_account
 msgid "Credit-note refunds from helpdesk tickets with portal links and status tracking"
-msgstr "Portal bağlantıları ve durum takibiyle yardım masası taleplerinden alacak notu geri ödemeleri"
+msgstr "Portal bağlantıları ve durum takibiyle yardım masası taleplerinden iade faturası düzenleme"
 
 #. module: helpdesk_account
 #: model:ir.model.fields,field_description:helpdesk_account.field_account_move__display_name

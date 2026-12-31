@@ -511,7 +511,7 @@ class CompleteBankStatementLine(models.Model):
             )
         return {
             "type": "ir.actions.act_window",
-            "name": _("Vendor Bill" if move_type == "in_invoice" else "Credit Note"),
+            "name": _("Vendor Bill") if move_type == "in_invoice" else _("Credit Note"),
             "res_model": "account.move",
             "res_id": bill.id,
             "view_mode": "form",
