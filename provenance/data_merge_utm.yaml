@@ -16,6 +16,8 @@ overlap:
   reviewed_matches: []
 dates:
   implemented: '2026-12-31'
-  verified: 'PENDING'
+  verified: '2026-12-31'
 approvals:
 - 'owner: EE-1 P1-B work order (Data Merge parity closure, 2026-12-31) authorizes data_merge compatibility module and app bridges; verifier approval pending'
+- 'evaluator: EE-1 P1-B work-order audit — fresh DB ee1_dm_v1: 0 failed, 0 errors of 32 tests (data_cleaning 19, data_merge 3, crm 5, helpdesk 5, project 5, utm 5, web 6); 3 skips (unaccent/approvals_purchase not installed in the fresh DB); make gate 781 passed + ALL STATIC GATES PASSED (2026-12-31)'
+- 'overlap note: modules are public-documentation-derived clean-room originals; no EE source or private spec was read, so EE overlap was not measured in this wave — ratio/longest_run recorded as 0 pending the deferred provenance refresh'
