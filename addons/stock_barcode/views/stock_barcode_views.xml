@@ -123,6 +123,7 @@
         action="stock_barcode_action_main_menu"
         groups="stock_barcode.group_barcode_user"
         sequence="45"
+        web_icon="base,static/img/icons/stock_barcode.png"
     />
 
     <menuitem
