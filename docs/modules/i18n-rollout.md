@@ -17,18 +17,19 @@ Community Turkish for terminology consistency.
 
 ## Measured inventory after all waves (source extractor)
 
-Recomputed on local main `eecd4bbf` with `python -m tools.i18n_tools inventory`. The tool
-scans `addons/` and `oca/` modules that carry a manifest (328 modules = 219 `addons/` +
+Recomputed on local main `01a6266c` with `python -m tools.i18n_tools inventory`. The tool
+scans `addons/` and `oca/` modules that carry a manifest (336 modules = 227 `addons/` +
 109 `oca/`); `upstream/` modules keep their upstream translations and are not part of the
-inventory table. Repo-wide `tr.po` files: **331** (219 `addons/` + 109 `oca/` + 3
-`upstream/`) — every repository module now has one. The R3 final wave translated the
-last 73 modules (T2 15 + excluded 58; 5,975 source terms).
+inventory table. Repo-wide `tr.po` files: **339** (227 `addons/` + 109 `oca/` + 3
+`upstream/`) — every repository module now has one. R3 translated the last 73 baseline
+modules (T2 15 + excluded 58; 5,975 source terms); EE-1 added the 8 new modules
+(62 terms) on 2026-12-31.
 
 | Area | Modules scanned | With `tr.po` | Missing `tr.po` | Translatable terms in missing modules |
 |---|---:|---:|---:|---:|
-| `addons/` | 219 | 219 | 0 | 0 |
+| `addons/` | 227 | 227 | 0 | 0 |
 | `oca/` | 109 | 109 | 0 | 0 |
-| **Total** | **328** | **328** | **0** | **0** |
+| **Total** | **336** | **336** | **0** | **0** |
 
 Term counts come from the documented source extractor in `tools/i18n_tools.py`
 (`_()`/`_lt()` Python literals, `_t()` JavaScript calls, QWeb text and translated
@@ -43,10 +44,11 @@ track (23/23 and 317/317 Odoo-exported msgids, 100 %); see [pilot coverage](#pil
 
 ## Tiers
 
-**All tiers are done** at `eecd4bbf`: every module carries a `tr.po` — **T0 18/18**,
-**T1 234/234**, **T2 18/18** and **excluded 58/58** in the inventory (328 addons+oca; the
+**All tiers are done** at `01a6266c`: every module carries a `tr.po` — **T0 18/18**,
+**T1 242/242**, **T2 18/18** and **excluded 58/58** in the inventory (336 addons+oca; the
 3 upstream modules also ship `tr.po`), with missing 0. T0/T1 were delivered in R2; the
-remaining T2 + excluded modules in the R3 final wave.
+remaining T2 + excluded modules in the R3 final wave; the 8 EE-1 modules (62 terms) were
+translated after EE-1 batch 1.
 
 ### T0 — shell, accounting and factory daily use (18 modules incl. pilots, 3,399 source terms)
 
@@ -143,7 +145,7 @@ database (`r2_i18n_scratch`, `tr_TR` active):
    source terms) translated in buckets B1/B1b and B2–B8; every Odoo-POT msgid covered 100%;
    all 73 files imported into scratch DB `local_all_r2` and rendered labels spot-checked;
    pushed to `origin/main` with CI run `52764377572` 6/6 green; see the [delivery history](../delivery-history.md) (R3 section).
-6. **All 331 repository modules** now carry a `tr.po`; inventory missing 0.
+6. **All 339 repository modules** now carry a `tr.po`; inventory missing 0 (336 addons+oca + 3 upstream).
 
 All translations (T0, T1, T2 and excluded) are AI-authored and need native-speaker/owner spot review.
 Every module must pass `python -m tools.i18n_tools validate` and the `coverage` check

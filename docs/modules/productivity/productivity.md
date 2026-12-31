@@ -48,6 +48,10 @@ Review on Odoo 20 Community.
    - `document.page`: AI Knowledge article summarization and actionable takeaways.
    - `complete.sign.request`: Pre-signature AI contract overview and risk highlights.
 
+## EE-1 parity additions (2026-12-31)
+
+- **Data Merge module surface** — `data_merge` is a thin EE-name compatibility module; `data_merge_crm`, `data_merge_helpdesk`, `data_merge_project` and `data_merge_utm` bridge CRM leads, helpdesk tickets, project tasks and UTM models into the deduplication engine already implemented in `data_cleaning` (`data_merge.*`). No engine duplication; CRM merges delegate to the native CRM merge. See [EE-1 Data Merge design](ee1_data_merge.md).
+
 ## Verification
 
 All 19 Phase 5 modules are co-installed and verified with `tr_TR` active against Odoo 20 Community,

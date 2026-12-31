@@ -13,3 +13,7 @@ Complete's Services phase combines Complete's standalone clean-room `helpdesk` a
 - **`complete_helpdesk_ai`**: Adds **AI Triage** (structured JSON summary, priority/category/team suggestions, editable customer draft reply via `complete_ai_gateway`), **Send Draft Reply**, and the interactive **AI Assistant** directly on `helpdesk.ticket`.
 - **`complete_project_gantt`**: Adds Gantt timeline scheduling (`gantt_date_start` → `date_deadline`) with task dependency arrows (`depend_on_ids` / `dependent_ids`) across project task actions, powered by `web_gantt`.
 - **`complete_planning`**: Standalone AGPL-3.0-only **Planning** application (`complete.planning.role`, `complete.planning.slot`) with Gantt scheduling by employee or role, open shift claiming, double-booking overlap conflict detection, chatter publish workflow, and idempotent previous-week copying.
+
+## EE-1 parity additions (2026-12-31)
+
+- **Appointment bridges** — `website_appointment` (per-website publication, Published ribbon, `/appointment` filtering), `appointment_crm` (Create Opportunity -> CRM opportunity with salesperson, contact and booking answers), and `appointment_hr_recruitment` (applicant Meetings smart button, Schedule Interview actions, self-service interview link). See [EE-1 Appointment bridges](ee1_appointment_bridges.md).

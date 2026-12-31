@@ -245,7 +245,35 @@ Append one section per wave, newest first. Keep the baseline rows stable; add a 
 5. Re-check out-of-scope decisions: if an owner decision changes, move the row between §4(a)/§4(b) and record the date/source.
 6. Never use a scorecard delta as evidence that EE has *only* those features: public EE data remains a lower bound (see [EE 20.0 Parity](ee-parity.md#method-evidence-and-limits)).
 
+## Delta — 2026-12-31 · EE-1 batch 1 (P0 baseline + P1)
+
+- **Header:** Complete base `01a6266c` (code merges at `c429f63f` + i18n `d0b70602`); EE public baseline date 2026-12-31 (public counts unchanged: 687 release items / 659 CE addons / 284 named EE modules); full CI pending at publish (merged locally).
+- **Rubric version:** unchanged (v1).
+- **New evidence:**
+  - Appointment bridges (row 21): `website_appointment`, `appointment_crm`, `appointment_hr_recruitment`; 17 new tests; fresh DB `ee1_appt_verify` 32 tests 0 failed/errors; WOA `20261231-163357-65b387` (42 files +1786, tests 6614->6631), review 100/100; merged `2449fc14`.
+  - Data Merge module surface (row 29): `data_merge` + `data_merge_crm/helpdesk/project/utm`; 13 new tests; fresh DB `ee1_dm_verify` 32 tests 0 failed/errors; WOA `20261231-163359-5321f8` (38 files +1025, tests 6614->6627), review 100/100; merged `d39817b8`.
+  - Accounting fixes (row 11): CE 20.0 ledger semantics (`included_journal_ids`/`journal_group_id`), active Consolidation submenu + migration `20.0.1.1.0`, ledger-filter/menu tests (3 new); fresh DB `ee1_final_acc` 47 tests 0 failed/errors; WOA `20261231-164445-d4f024` (9 files +311/-32, tests 6614->6617), review 100/100; merged `c429f63f`.
+  - i18n: 8 new modules / 62 terms; inventory 336/336 missing 0; WOA `20261231-172248-b1ad96` (8 files +716), review 100/100; merged `01a6266c`.
+  - Combined merged DB `ee1_final_app`: 62 tests 0 failed/errors (appointment + appointment bridges + Data Merge + data_cleaning); `make gate` 781 + static gates; 339 modules, 227/227 provenance, 339 `tr.po`, 1,448 PNGs; test declarations 6614 -> 6647.
+- **Status changes (rows):**
+
+| Row | Was | Now | Evidence | Ref |
+|---|---|---|---|---|
+| 11 Multi-ledger consolidation & online bill pay | Partial (consolidation) / Out of scope (`account_online_payment`) | **Covered (consolidation ledger support)** / Out of scope (`account_online_payment`) | ledger semantics fix, active Consolidation submenu + migration, 47 tests; `account_online_payment` remains a hosted bridge | C-4/C-5 closed |
+| 21 Appointments | Partial (core only) | Partial (3 of 5 bridges delivered; `appointment_account_payment`, `website_appointment_crm` remain) | 3 modules, 32 tests | G-02 partly closed |
+| 29 Data cleaning & Data Merge | Covered (engine in `data_cleaning`; no app bridges) | **Covered** (engine + app-specific bridges; `data_merge_stock_account` and browser test remain) | 5 modules, 32 tests | C-1 closed |
+| 10 Assets & live rates | Covered (alternative) / Partial | unchanged (asset niceties + provider breadth are batch 2/decisions) | — | P-12 |
+| 6 AI & agentic | Partial | unchanged (evaluation only; P1 candidates scoped) | AI evaluation | G-04/G-09 |
+
+- **Closed gaps:** Data Merge module surface (G-04 part), appointment bridges (G-02 part), ledger bug/menu/ledger test (G-03 part), new-module `tr.po` (G-12).
+- **Still open:** remaining services bridges, `website_sign`, `data_merge_stock_account` + browser test, carriers/marketplaces, CRM extras, Website AI/importer, AI agentic platform features, industry packages, non-TR localizations/payroll/EDI, R1 gaps/provenance refresh, GİB live acceptance.
+- **Corrections to `docs/ee-parity.md`:** C-1…C-12 applied in `8ac241de` and the EE-1 update; matrix/status wording updated for `data_merge`, assets/live rates, `account_online_payment`, consolidation, `website_sign`, POS, appointments.
+- **Decisions:** no new owner decisions recorded; P-01…P-13 pending (decisions register).
+- **CI / test evidence:** full CI pending push; targeted merged-DB suites: 62 + 47 tests 0 failed/errors; `make gate` 781; test declarations 6614 -> 6647.
+- **Reviewer:** supervisor — DONE; four WOA reviews 100/100 TRUSTED WITH NOTES.
+- **Next delta focus:** services bridges batch 2 + `website_sign`; Data Merge browser test; SEO AI/transcription; P2 decisions; full CI once pushed.
+
 ---
 
-**Verified at:** Complete `4aa2c7b9` (code tip `a687da09`), 2026-12-31.
+**Verified at:** Complete `01a6266c` (baseline v1 at code tip `a687da09`), 2026-12-31; EE-1 batch 1 delta appended.
 

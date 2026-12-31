@@ -8,6 +8,7 @@ Complete rebuilds Odoo 20.0 Enterprise functionality as clean-room, AGPL-3.0 mod
 - [Project Status](status.md) — current metrics, latest delivery waves, CI ledger and open issues
 - [Roadmap](roadmap.md) — phases, delivered waves, R1 EE parity evidence, known gaps and upcoming work
 - [EE 20.0 Parity](ee-parity.md) — public-source coverage matrix, gap register and next-wave plan against Odoo 20.0 Enterprise
+- [Verified Scorecard v1](ee-parity-scorecard.md) — per-app EE parity scorecard, evidence tiers, decisions register and delta template
 - [Delivery History](delivery-history.md) — chronological verification ledger
 - [Screenshots](screenshots.md) — curated desktop light/dark and mobile captures
 
@@ -20,8 +21,8 @@ Complete rebuilds Odoo 20.0 Enterprise functionality as clean-room, AGPL-3.0 mod
 | **Türkiye statutory** | [SMMM Review Checklist](modules/l10n_tr/smmm_review_checklist.md) · [Statements](modules/l10n_tr/complete_l10n_tr_statements.md) · [Closing](modules/l10n_tr/complete_l10n_tr_closing.md) · [Legal Books](modules/l10n_tr/complete_l10n_tr_books.md) · [Declarations](modules/l10n_tr/complete_l10n_tr_declarations.md) · [e-Defter](modules/l10n_tr/complete_l10n_tr_edefter.md) · [Rates](modules/l10n_tr/complete_l10n_tr_rates.md) · [Revaluation](modules/l10n_tr/complete_l10n_tr_revaluation.md) · [Cheques](modules/l10n_tr/complete_l10n_tr_cheques.md) |
 | **People & HR** | [People](modules/people/people.md) |
 | **Operations & supply chain** | [Operations](modules/operations/operations.md) · [Operations Wave 1](modules/operations/ee_operations_wave1.md) · [Workcenter Costing](modules/operations/workcenter_costing.md) |
-| **Services, planning & field service** | [Services](modules/services/services.md) |
-| **Productivity, documents & studio** | [Productivity](modules/productivity/productivity.md) · [Studio](modules/studio/studio.md) |
+| **Services, planning & field service** | [Services](modules/services/services.md) · [EE-1 Appointment bridges](modules/services/ee1_appointment_bridges.md) |
+| **Productivity, documents & studio** | [Productivity](modules/productivity/productivity.md) · [EE-1 Data Merge](modules/productivity/ee1_data_merge.md) · [Studio](modules/studio/studio.md) |
 | **Growth & omnichannel** | [Growth](modules/growth/growth.md) · [Wave B clean-room apps](modules/wave_b_clean_room_apps.md) |
 | **AI & OCR** | [AI Gateway](modules/ai/complete_ai_gateway.md) · [OCR Suite](modules/ai/complete_ocr.md) |
 | **Turkish localization** | [i18n Rollout](modules/i18n-rollout.md) · [i18n Terms](modules/i18n-terms-tr.md) · [Accounting Terms](modules/accounting-terms-tr.md) |

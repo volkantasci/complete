@@ -7,10 +7,11 @@
 [![CI](https://github.com/volkantasci/complete/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/volkantasci/complete/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE)
 [![Odoo 20.0 CE](https://img.shields.io/badge/Odoo-20.0%20Community-714B67.svg)](docker/versions.env)
-[![Modules](https://img.shields.io/badge/Co--Installed%20Modules-331-2ea44f.svg)](docs/status.md)
-[![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-219%2F219-017E84.svg)](provenance/README.md)
+[![Modules](https://img.shields.io/badge/Co--Installed%20Modules-339-2ea44f.svg)](docs/status.md)
+[![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-227%2F227-017E84.svg)](provenance/README.md)
 [![Track A-UX](https://img.shields.io/badge/Track%20A--UX%20Parity-40%2F40%20Slices%20%C2%B7%20730%2F730%20Scenarios-success.svg)](docs/delivery-history.md)
 [![R1 EE Refresh](https://img.shields.io/badge/R1%20EE%20Refresh-8%2F8%20Batches%20Delivered-007EC6.svg)](docs/roadmap.md)
+[![EE Parity Scorecard](https://img.shields.io/badge/EE%20Parity%20Scorecard-v1%20%C2%B7%2041%20Apps-017E84.svg)](docs/ee-parity-scorecard.md)
 [![Turkish i18n](https://img.shields.io/badge/T%C3%BCrk%C3%A7e%20i18n-T%C3%BCm%20Mod%C3%BCller%20%C3%87evrildi-2ea44f.svg)](docs/modules/i18n-rollout.md)
 
 [Why Complete](#why-complete) · [Status](#status-at-a-glance) · [EE 20.0 Parity](#odoo-200-ee-parity) · [Product Suites](#product-suites) · [Screenshots](#screenshots) · [Roadmap](#roadmap) · [Quick Start](#quick-start) · [Documentation](#documentation)
@@ -21,18 +22,18 @@
 
 **Complete** rebuilds the functionality, visual polish, and daily workflows of Odoo Enterprise as free, open-source modules for **Odoo 20.0 Community Edition** — complemented by Odoo 20.0 ports of [OCA](oca/SOURCES.md) modules, preserved LGPL-3 upstream connectors, self-hosted AI & OCR through the separate [`volkantasci/odoo-ai-gateway`](https://github.com/volkantasci/odoo-ai-gateway) service, and full Türkiye statutory accounting & payroll compliance.
 
-The repository currently ships **331 co-installed modules** (`219` clean-room/statutory `addons/` + `109` OCA ports + `3` upstream), **219/219** clean-room provenance records, **1,448** curated screenshots across `138` module asset folders, and a complete Turkish interface — all exercised together on every push.
+The repository currently ships **339 co-installed modules** (`227` clean-room/statutory `addons/` + `109` OCA ports + `3` upstream), **227/227** clean-room provenance records, **1,448** curated screenshots across `138` module asset folders, and a complete Turkish interface — all exercised together on every push.
 
 ---
 
 ## Why Complete
 
-- **100% clean-room & auditable.** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`219/219`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`). R1-refreshed modules keep their original verified records until the wave-end provenance refresh.
-- **Broad Odoo 20.0 Enterprise parity — and beyond.** Visual and UX parity is verified across desktop light, desktop dark and mobile touch (`390×844`, `0px` horizontal overflow) with Material Symbols iconography and zero vendor upsells, IAP credit walls or upgrade banners. Track A-UX covers `40/40` slices and `730/730` acceptance scenarios; all `8/8` R1 EE parity refresh batches are delivered. Complete goes further with 22 original modules, a complete Türkiye statutory stack, self-hosted AI/OCR, `109` OCA 20.0 ports and full Turkish localization.
-- **Full-suite co-install verified.** All **`331` modules** + `l10n_tr` install and run together, verified on every push across **6 parallel GitHub Actions CI shards**. `make gate` runs **781** tests plus static gates (headers, manifests, sources, provenance, docs links, test inventory).
+- **100% clean-room & auditable.** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`227/227`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`). R1-refreshed modules keep their original verified records until the wave-end provenance refresh.
+- **Broad Odoo 20.0 Enterprise parity — and beyond.** Visual and UX parity is verified across desktop light, desktop dark and mobile touch (`390×844`, `0px` horizontal overflow) with Material Symbols iconography and zero vendor upsells, IAP credit walls or upgrade banners. Track A-UX covers `40/40` slices and `730/730` acceptance scenarios; all `8/8` R1 EE parity refresh batches are delivered. Complete goes further with 22 original modules (plus 8 public-doc-derived EE-1 parity modules on the original track), a complete Türkiye statutory stack, self-hosted AI/OCR, `109` OCA 20.0 ports and full Turkish localization.
+- **Full-suite co-install verified.** All **`339` modules** + `l10n_tr` install and run together, verified on every push across **6 parallel GitHub Actions CI shards**. `make gate` runs **781** tests plus static gates (headers, manifests, sources, provenance, docs links, test inventory).
 - **Türkiye statutory compliance, end to end.** 9/9 Nilvera e-Fatura/e-Arşiv/e-İrsaliye parity, MSUGT statements, legal books, TCMB EVDS FX rates, inflation/FX revaluation, cheques, e-Beyanname XML (GİB v134.0), e-Defter XBRL-GL, and Turkish statutory payroll (5510 SGK, 193 GVK, Law 7566, MUHSGK).
 - **AI & OCR, self-hosted.** All AI/OCR capabilities run through the owner's [`odoo-ai-gateway`](https://github.com/volkantasci/odoo-ai-gateway) service; Complete ships the Odoo-side integration modules (`complete_ai_gateway`, `complete_ocr`, domain copilots and OCR bridges).
-- **Complete Turkish interface.** `331` `tr.po` files cover all 328 addons+OCA modules (T0/T1/T2/excluded: missing `0`). Translations are AI-authored; native-speaker/owner spot review is pending.
+- **Complete Turkish interface.** `339` `tr.po` files cover all 336 addons+OCA modules (T0/T1/T2/excluded: missing `0`), including the 8 new EE-1 modules. Translations are AI-authored; native-speaker/owner spot review is pending.
 
 ---
 
@@ -42,12 +43,13 @@ _As of 2026-12-31 · code tip `a687da09` · docs on top of `248b4009`_
 
 | Area | Current state |
 |---|---|
-| **Co-installed modules** | **331** (`219` `addons/` + `109` `oca/` + `3` `upstream/`) |
-| **Clean-room provenance** | **219/219** (`177` clean-room, `22` original, `8` regulatory) |
-| **EE parity waves** | Track A-UX **40/40 slices · 730/730 scenarios**; R1 EE refresh **8/8 batches** delivered with per-batch gaps documented |
-| **Turkish localization** | **331 `tr.po`** files; inventory **328/328**, missing **0** |
-| **Quality gates** | `make gate`: **781** tests + all static gates; latest module suites: `/stock_barcode` + `/stock_barcode_mrp` 41, `/web_studio` 32 + Hoot 28, `/documents` 25 |
-| **CI** | **6/6 GREEN** for code tip `a687da09` (run `52955669541`); docs-only runs `52965503788`, `52968042511` green |
+| **Co-installed modules** | **339** (`227` `addons/` + `109` `oca/` + `3` `upstream/`) |
+| **Clean-room provenance** | **227/227** (`189` clean-room: 177 explicit + 12 default, `30` original, `8` regulatory) |
+| **EE parity waves** | Track A-UX **40/40 slices · 730/730 scenarios**; R1 EE refresh **8/8 batches** delivered with per-batch gaps documented; **EE-1 P0 Verified Scorecard v1** published (41 rows) |
+| **EE parity baseline** | **Verified Scorecard v1**: 41 rows — 22 Covered (core), 2 Covered (alternative), 6 Partial, 6 Gap, 1 Decision pending, 2 Out of scope, 2 Beyond EE; rubric, decisions and next actions in [Verified Scorecard v1](docs/ee-parity-scorecard.md) |
+| **Turkish localization** | **339 `tr.po`** files; inventory **336/336**, missing **0** |
+| **Quality gates** | `make gate`: **781** tests + all static gates; latest suites: EE-1 `/appointment` + appointment bridges + Data Merge **62**, `/account_reports` + `/complete_consolidation` **47**; earlier `/stock_barcode` + `/stock_barcode_mrp` 41, `/web_studio` 32 + Hoot 28, `/documents` 25 |
+| **CI** | **6/6 GREEN** for code tip `a687da09` (run `52955669541`); docs-only runs `52965503788`, `52968042511` green; EE-1 merged locally at `01a6266c` — full CI pending |
 | **Screenshots** | **1,448** PNG captures in `138` module asset folders |
 | **GitHub issues** | `#3`, `#4`, `#5` closed; `#1`, `#2` fixed and pushed, open for reporter confirmation; `#6`, `#7` awaiting reporter/owner replies |
 
@@ -59,12 +61,12 @@ Full metrics, latest wave details, CI ledger and issue notes live in **[Project 
 
 Complete targets functional, visual and workflow parity with Odoo 20.0 Enterprise on Community Edition — and deliberately exceeds it where open, self-hosted or Türkiye-specific capability matters.
 
-A dated, public-source assessment — coverage matrix, gap register and next-wave plan — is in **[EE 20.0 Parity](docs/ee-parity.md)**. In short: broad coverage of self-hostable EE apps and clear leads in several dimensions, but not yet a verified "all EE features" claim.
+A dated, public-source assessment — coverage matrix, gap register and next-wave plan — is in **[EE 20.0 Parity](docs/ee-parity.md)**; per-app evidence, evidence tiers and the decision register are in **[Verified Scorecard v1](docs/ee-parity-scorecard.md)**. In short: broad coverage of self-hostable EE apps and clear leads in several dimensions, but not yet a verified "all EE features" claim.
 
-- **Delivered parity:** Track A-UX `40/40` slices (`730/730` scenarios), all `8/8` R1 EE refresh batches against the `20261223` reference build, `17` EE app names provided as Complete apps, and Türkiye `l10n_tr` parity at `9/9`.
-- **Beyond EE:** 22 original modules (workcenter costing, purchase accrual accounting, account follow-up, analytic budgets, bank-statement OCR, finance dashboards), the complete Türkiye statutory stack, self-hosted AI/OCR, `109` OCA 20.0 ports, full Turkish localization, and full-suite co-install CI.
-- **Not yet full parity:** Appointments sub-bridges, project/planning/timesheet holiday and subscription bridges, `account_online_payment`, general live currency rates, `data_merge`, `website_sign`, delivery/carrier connectors, CRM Enterprise extras, website AI/importer, AI agentic parity (agents/MCP/voice/image generation), industry packages and non-Türkiye localizations remain gaps; see the [EE 20.0 Parity](docs/ee-parity.md) gap register.
-- **Explicit boundaries:** hosted services and paid IAP are not replicated (hosted VoIP Phone Service/PBX, online bank sync, marketplace/IAP credits); VoIP ships its self-hosted softphone baseline; hardware/IoT waits for a real device list; GİB live-portal acceptance awaits an owner test account. R1 per-batch gaps (`043`, `048`) and deferred modules are recorded in the [Roadmap](docs/roadmap.md).
+- **Delivered parity:** Track A-UX `40/40` slices (`730/730` scenarios), all `8/8` R1 EE refresh batches against the `20261223` reference build, `17` EE app names provided as Complete apps, and Türkiye `l10n_tr` parity at `9/9`. EE-1 batch 1 (2026-12-31) adds the appointment bridges (`website_appointment`, `appointment_crm`, `appointment_hr_recruitment`), the Data Merge module surface (`data_merge` + crm/helpdesk/project/utm bridges) and multi-ledger accounting fixes (CE 20.0 ledger semantics, active Consolidation submenu, ledger filter test).
+- **Beyond EE:** 22 original modules (workcenter costing, purchase accrual accounting, account follow-up, analytic budgets, bank-statement OCR, finance dashboards), plus 8 public-doc-derived EE-1 parity modules on the original track, the complete Türkiye statutory stack, self-hosted AI/OCR, `109` OCA 20.0 ports, full Turkish localization, and full-suite co-install CI.
+- **Not yet full parity:** the remaining appointment bridges (`appointment_account_payment`, `website_appointment_crm`), project/planning/timesheet holiday and subscription bridges, general live currency rates (provider breadth), `website_sign`, `data_merge_stock_account`, delivery/carrier connectors, CRM Enterprise extras, website AI/importer, AI agentic parity (AI fields, agents, MCP, voice, image generation), industry packages and non-Türkiye localizations remain gaps; see the [EE 20.0 Parity](docs/ee-parity.md) gap register and the [scorecard](docs/ee-parity-scorecard.md) next actions. `account_online_payment` is out of scope (hosted bank-sync bridge), not a self-hostable gap.
+- **Explicit boundaries:** hosted services and paid IAP are not replicated (hosted VoIP Phone Service/PBX, online bank sync and `account_online_payment`, marketplace/IAP credits); VoIP ships its self-hosted softphone baseline; hardware/IoT waits for a real device list; GİB live-portal acceptance awaits an owner test account. R1 per-batch gaps (`043`, `048`) and deferred modules are recorded in the [Roadmap](docs/roadmap.md).
 
 ---
 
@@ -80,12 +82,12 @@ A dated, public-source assessment — coverage matrix, gap register and next-wav
 | **Equity & ESG** | Corporate governance cap table, securities, valuation and UBO portal (`equity`), carbon accounting and CSRD/VSME disclosure app (`esg`), HR sex parity/pay gap and Fleet commuting bridges (`esg_hr`, `esg_hr_fleet`) | [Equity](addons/equity/README.md) · [ESG](addons/esg/README.md) · [ESG HR](addons/esg_hr/README.md) · [ESG HR Fleet](addons/esg_hr_fleet/README.md) |
 | **Compliance, Imports & SaaS** | EU Intrastat goods/services reports (`account_intrastat`), SAF-T export/import (`account_saft`, `account_saft_import`), guided accounting import (`account_base_import`), OFX/QIF bank statement importers (`account_bank_statement_import_ofx`, `account_bank_statement_import_qif`), generic external-tax interface (`account_external_tax`), UNSPSC catalog (`product_unspsc`), hosted database fleet manager + OAuth2 SSO (`databases`, `databases_auth`), enterprise Discuss/Website/eCommerce dashboard (`mail_enterprise`, `website_enterprise`, `website_sale_dashboard`), standards-based Web Push (`social_push_notifications`) | [Compliance](addons/account_intrastat/README.md) · [Imports](addons/account_base_import/README.md) · [Databases](addons/databases/README.md) · [Social Push](addons/social_push_notifications/README.md) |
 | **Operations & Supply Chain** | Master Production Schedule (`mrp_mps`), Manufacturing Cost Analysis & Work Order Employee Costing (`mrp_account_enterprise`, `mrp_subcontracting*`, `mrp_workorder_hr_account`), original Workcenter Costing (`complete_workcenter_costing`: cost components, Workcenter Cost Analysis, Live Workcenter Cost — R2 `049`), Shop Floor Kiosk (`mrp_workorder`), PLM (`mrp_plm`), Barcode Scanner (`stock_barcode*`), Quality (`quality*`), Maintenance, Stock Enterprise (`stock_enterprise` Warehouse Analysis & Transfers Map) + 33 OCA Operations modules | [Operations](docs/modules/operations/operations.md) · [Workcenter Costing](docs/modules/operations/workcenter_costing.md) |
-| **Services & Field Service** | Project Enterprise Gantt & Resource Forecasting (`project_enterprise*`, `project_forecast`, `sale_planning`), Planning-Unified Field Service (`planning_field_service*` with Live Map, Haversine travel bars, custom Worksheets, Equipment & Stock), Timesheet Grid (`timesheet_grid`, `sale_timesheet_enterprise`), Shift Planning (`planning`), Helpdesk & SLA (`helpdesk`, `website_helpdesk*`) | [Services](docs/modules/services/services.md) |
-| **Productivity & Studio** | 3-Pane Drive Documents Hub (`documents` + 18 cross-app `documents_*` bridges), Knowledge Wiki (`knowledge`, `website_knowledge`), e-Signature (`sign`), Meeting Rooms & Tablet Kiosk (`room`), Data Cleaning (`data_cleaning`), Custom Worksheets (`worksheet`), Visual App/View/Report Builder (`web_studio`, `website_studio`) | [Productivity](docs/modules/productivity/productivity.md) · [Studio](docs/modules/studio/studio.md) |
+| **Services & Field Service** | Project Enterprise Gantt & Resource Forecasting (`project_enterprise*`, `project_forecast`, `sale_planning`), Planning-Unified Field Service (`planning_field_service*` with Live Map, Haversine travel bars, custom Worksheets, Equipment & Stock), Timesheet Grid (`timesheet_grid`, `sale_timesheet_enterprise`), Shift Planning (`planning`), Appointment bridges (`website_appointment`, `appointment_crm`, `appointment_hr_recruitment`), Helpdesk & SLA (`helpdesk`, `website_helpdesk*`) | [Services](docs/modules/services/services.md) |
+| **Productivity & Studio** | 3-Pane Drive Documents Hub (`documents` + 18 cross-app `documents_*` bridges), Knowledge Wiki (`knowledge`, `website_knowledge`), e-Signature (`sign`), Meeting Rooms & Tablet Kiosk (`room`), Data Cleaning & Data Merge (`data_cleaning`, `data_merge*`), Custom Worksheets (`worksheet`), Visual App/View/Report Builder (`web_studio`, `website_studio`) | [Productivity](docs/modules/productivity/productivity.md) · [Studio](docs/modules/studio/studio.md) |
 | **Growth & Omnichannel** | Subscriptions (`sale_subscription*`), Rental (`sale_renting*`), Marketing Automation Flow Builder (`marketing_automation`), Appointments (`appointment`), Social Marketing (`social`, `event_social`), VoIP Softphone (`voip`), Reception Frontdesk (`frontdesk`), WhatsApp Business (`whatsapp*`) + 18 OCA Growth modules | [Growth](docs/modules/growth/growth.md) |
 | **Point of Sale & Displays** | Preparation Display touchscreen board (`pos_enterprise`), Restaurant Kitchen Display (`pos_restaurant_preparation_display`), public Customer Order Tracking (`pos_order_tracking_display`), kiosk Self-Order paper alerts (`pos_self_order_preparation_display`), online-payment confirmation bridge (`pos_online_payment_self_order_preparation_display`), SMS/WhatsApp order notifications (`pos_enterprise_sms_whatsapp`), and Customer Settle Due (`pos_settle_due`) | [Preparation Display](addons/pos_enterprise/README.md) |
 | **AI & OCR (via `odoo-ai-gateway`)** | All AI/OCR capabilities use [`volkantasci/odoo-ai-gateway`](https://github.com/volkantasci/odoo-ai-gateway); missing AI/OCR capabilities are developed there, not in `complete`. Complete ships the Odoo-side `complete_ai_gateway` (HMAC webhooks, chatter copilot, prompt templates, audit logs) and `complete_ocr` (vendor bills, expenses, recruitment CVs) plus domain copilots (`complete_{helpdesk,productivity,operations,growth,studio}_ai`) | [AI Gateway](docs/modules/ai/complete_ai_gateway.md) · [OCR](docs/modules/ai/complete_ocr.md) |
-| **Türkçe Arayüz (i18n)** | Turkish localization for Complete's own clean-room addons and OCA modules: **all tiers complete** — 331 `tr.po` files, 328/328 inventory modules (T0 18, T1 234, T2 18, excluded 58), missing 0; R3 translated the final 73 modules / 5,975 source terms with Odoo-POT coverage validation, 73/73 `validate` OK and DB import + rendered-label evidence. All translations are AI-authored and need native speaker / owner spot review | [i18n Rollout](docs/modules/i18n-rollout.md) · [Glossary](docs/modules/i18n-terms-tr.md) |
+| **Türkçe Arayüz (i18n)** | Turkish localization for Complete's own clean-room addons and OCA modules: **all tiers complete** — 339 `tr.po` files, 336/336 inventory modules (T0 18, T1 242, T2 18, excluded 58), missing 0; R3 translated the final 73 baseline modules / 5,975 source terms and EE-1 added the 8 new modules / 62 terms with Odoo-POT coverage validation, `validate` OK and DB import + rendered-label evidence. All translations are AI-authored and need native speaker / owner spot review | [i18n Rollout](docs/modules/i18n-rollout.md) · [Glossary](docs/modules/i18n-terms-tr.md) |
 
 For the full phase-by-phase and slice-by-slice verification ledger, see [Delivery History](docs/delivery-history.md) and the [Roadmap](docs/roadmap.md).
 
@@ -122,10 +124,11 @@ The full gallery — 1,448 captures across desktop light/dark, mobile and module
 | **Track A-UX parity** (`003`–`040`) | Visual/UX parity across 40 slices, desktop light/dark + mobile | **Done** — 40/40 slices, 730/730 scenarios |
 | **R1 EE parity refresh** (`20261223`) | 85 addons modules with Enterprise changes, 8 batches (`041`–`048`) | **Done** — 8/8 batches; `043`/`048` known gaps recorded |
 | **R2 — localization, original work, accounting close-out** | Turkish T0/T1, `049` workcenter costing, `050` purchase/MRP accountant, follow-up, budgets, bank OCR, dashboards | **Done** |
-| **R3 — final Turkish wave** | Last 73 modules / 5,975 terms; all 331 `tr.po` files | **Done** |
+| **R3 — final Turkish wave** | Last 73 modules / 5,975 terms; 331 baseline `tr.po` files (339 now with EE-1) | **Done** |
 | **Issue-fix wave (2026-12-31)** | `#1` stock_barcode, `#2` web_studio (backend + frontend), `#3` image thumbnails | **Done** — pushed; CI green; reporters confirming |
 | **EE 20.0 parity assessment (2026-12-31)** | Public EE inventory, coverage matrix, gap register and next-wave plan | **Published** — [EE 20.0 Parity](docs/ee-parity.md) |
-| **Next: EE 20.0 parity closure** | Verified per-app baseline; P1 self-hostable gaps (services bridges, accounting checks, `data_merge`/`website_sign`, Website AI), owner decisions on carriers/marketplaces/CRM/localizations/industries | **Scoped** — [EE 20.0 Parity](docs/ee-parity.md) · [Roadmap](docs/roadmap.md) |
+| **EE-1 — P0 baseline + P1 batch 1 (2026-12-31)** | Verified Scorecard v1; appointment bridges (`website_appointment`, `appointment_crm`, `appointment_hr_recruitment`); Data Merge module surface (`data_merge` + crm/helpdesk/project/utm bridges); accounting ledger + Consolidation menu fixes; AI/accounting evaluations; tr.po for new modules | **Done** — merged locally; CI pending |
+| **Next: EE-1 batch 2 + P2 decisions** | Remaining services bridges, `appointment_account_payment`, `website_sign`, Data Merge browser test/stock_account, SEO AI/transcription, currency providers; owner decisions P-01…P-13 | **Planned** — [Verified Scorecard v1](docs/ee-parity-scorecard.md) · [Roadmap](docs/roadmap.md) |
 | **Wave E5b–E8** | Remaining cross-app integration bundles (Helpdesk, Omnichannel, POS, accounting dashboards) | **Planned** |
 | **Wave F–G & continuous** | Open connectors (calendar, open banking, social, ESC/POS), tier-1 non-TR localizations, performance, security | **Planned** |
 
@@ -137,10 +140,10 @@ Detailed phase scope, per-batch parity evidence, known gaps and decisions: **[Ro
 
 ```text
 complete/
-├── addons/         # 219 clean-room AGPL-3.0-only & statutory modules (177 clean-room, 22 original, 8 regulatory)
+├── addons/         # 227 clean-room AGPL-3.0-only & statutory modules (189 clean-room, 30 original, 8 regulatory)
 ├── oca/            # 109 Odoo 20.0 ports of OCA modules (see oca/SOURCES.md)
 ├── upstream/       # 3 preserved LGPL-3 upstream modules (l10n_tr_nilvera*)
-├── provenance/     # 219/219 per-module clean-room provenance YAML records
+├── provenance/     # 227/227 per-module clean-room provenance YAML records
 ├── docker/         # Pinned Odoo 20.0 CE container & Postgres 17 compose stack
 ├── tools/          # Static gates (headers, manifests, sources, provenance, links, pytest)
 └── docs/           # Status, roadmap, process, licensing, module guides & screenshots
@@ -182,7 +185,7 @@ python -m tools.check_docs_links
 
 Full navigation: **[Documentation Index](docs/README.md)**.
 
-- **Start here:** [Project Status](docs/status.md) · [EE 20.0 Parity](docs/ee-parity.md) · [Roadmap](docs/roadmap.md) · [Delivery History](docs/delivery-history.md) · [Screenshots](docs/screenshots.md)
+- **Start here:** [Project Status](docs/status.md) · [EE 20.0 Parity](docs/ee-parity.md) · [Verified Scorecard v1](docs/ee-parity-scorecard.md) · [Roadmap](docs/roadmap.md) · [Delivery History](docs/delivery-history.md) · [Screenshots](docs/screenshots.md)
 - **Product guides:** [Platform](docs/modules/platform/platform_views.md) · [Accounting](docs/modules/accounting.md) · [Türkiye Statutory](docs/modules/l10n_tr/smmm_review_checklist.md) · [People](docs/modules/people/people.md) · [Operations](docs/modules/operations/operations.md) · [Services](docs/modules/services/services.md) · [Productivity](docs/modules/productivity/productivity.md) · [Studio](docs/modules/studio/studio.md) · [Growth](docs/modules/growth/growth.md) · [AI/OCR](docs/modules/ai/complete_ai_gateway.md)
 - **Engineering & governance:** [Clean-Room Process](docs/process.md) · [Isolation Model](docs/isolation.md) · [Module Authoring](docs/module-authoring.md) · [Licensing](docs/licensing.md) · [OCA Porting](docs/oca-porting.md) · [Slice Runbook](docs/slice-runbook.md) · [Provenance Ledger](provenance/README.md)
 - **Community:** [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md)
