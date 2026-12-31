@@ -205,6 +205,11 @@ COMPATIBILITY_NAMES = frozenset({
     "helpdesk_sale_loyalty",  # slice 039-wave-e5a-helpdesk-bridges
     "website_helpdesk_sale_loyalty",  # slice 039-wave-e5a-helpdesk-bridges
     "helpdesk_sms",  # slice 039-wave-e5a-helpdesk-bridges
+    "data_merge",  # slice ee1-p1b-data-merge
+    "data_merge_crm",  # slice ee1-p1b-data-merge
+    "data_merge_helpdesk",  # slice ee1-p1b-data-merge
+    "data_merge_project",  # slice ee1-p1b-data-merge
+    "data_merge_utm",  # slice ee1-p1b-data-merge
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

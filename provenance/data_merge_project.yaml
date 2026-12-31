@@ -1,0 +1,23 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: data_merge_project
+track: original
+design_doc: docs/modules/productivity/ee1_data_merge.md
+public_sources:
+- 'Public Odoo 20 Data Cleaning documentation: https://www.odoo.com/documentation/20.0/applications/productivity/data_cleaning.html (raw content/applications/productivity/data_cleaning.rst, accessed 2026-12-31) — module list (data_recycle, data_cleaning, data_merge, data_merge_crm, data_merge_helpdesk, data_merge_project, data_merge_utm, data_merge_stock_account) and deduplication feature description'
+- 'Odoo 20 Community public source (odoo-reference/community/odoo-20.0.post20261223): data_recycle menu ids, data_cleaning/model APIs of this worktree, app models (crm.lead merge_opportunity, helpdesk.ticket, project.task, utm.source/medium/campaign)'
+- 'Odoo 20 Community public source: project/models/project_task.py fields name/description and mail.chatter behaviour'
+- 'Complete original data_cleaning engine reused unchanged; no EE code or private specs read'
+implementer_sessions:
+- 5c49d5b9-bfd3-4900-bb4f-6679517c6c05
+overlap:
+  ratio: 0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2026-12-31'
+  verified: '2026-12-31'
+approvals:
+- 'owner: EE-1 P1-B work order (Data Merge parity closure, 2026-12-31) authorizes data_merge compatibility module and app bridges; verifier approval pending'
+- 'evaluator: EE-1 P1-B work-order audit — fresh DB ee1_dm_v1: 0 failed, 0 errors of 32 tests (data_cleaning 19, data_merge 3, crm 5, helpdesk 5, project 5, utm 5, web 6); 3 skips (unaccent/approvals_purchase not installed in the fresh DB); make gate 781 passed + ALL STATIC GATES PASSED (2026-12-31)'
+- 'overlap note: modules are public-documentation-derived clean-room originals; no EE source or private spec was read, so EE overlap was not measured in this wave — ratio/longest_run recorded as 0 pending the deferred provenance refresh'
