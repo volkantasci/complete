@@ -624,7 +624,7 @@ class TestWebStudioUI(HttpCase):
             await waitFor(
                 () =>
                     document.querySelector(
-                        ".o_studio_section_view .o_list_button_add, "
+                        ".o_studio_section_view .o_list_button_add, " +
                         ".o_studio_section_view .o-kanban-button-new"
                     ),
                 "Section action New button"
