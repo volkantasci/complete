@@ -2,10 +2,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, onWillStart, proxy } from "@odoo/owl";
+import { Component, onWillStart, proxy, t, useProps, xml } from "@odoo/owl";
+import { useSubEnv } from "@web/owl2/utils";
 import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
 import { useBus, useService } from "@web/core/utils/hooks";
+import { patch } from "@web/core/utils/patch";
+import { ControlPanel } from "@web/search/control_panel/control_panel";
+import { session } from "@web/session";
+import { View } from "@web/views/view";
 
 import { VIEW_TYPE_META } from "@web_studio/client_action/studio_icons";
 import { EditorMenu } from "@web_studio/editor/editor_menu";
@@ -13,6 +18,263 @@ import { ViewEditor } from "@web_studio/editor/view_editor";
 import { ViewsOverview } from "@web_studio/editor/views_overview";
 import { ReportEditor } from "@web_studio/report_editor/report_editor";
 import { ReportsKanban } from "@web_studio/report_editor/reports_kanban";
+import {
+    normalizeActionViews,
+    sectionModelFacet,
+} from "@web_studio/editor/studio_helpers";
+
+// The embedded section view lives outside the action manager: its control
+// panel view-switcher must switch the embedded view instead of calling the
+// action service (which has no view controller on the Studio stack).
+patch(ControlPanel.prototype, {
+    switchView(viewType, newWindow) {
+        const handler = this.env.config && this.env.config.oStudioSwitchView;
+        if (typeof handler === "function") {
+            return handler(viewType, newWindow);
+        }
+        return super.switchView(viewType, newWindow);
+    },
+});
+
+/**
+ * Embedded standard action inside the Studio main area (item 4): a real Odoo
+ * view (control panel with New, search bar with a removable Model facet, view
+ * switcher, help, records opening in a form with breadcrumbs) rendered under
+ * the Studio editor menu instead of the old custom card/popup.
+ */
+export class StudioSectionView extends Component {
+    static template = xml`
+        <div class="o_studio_section_view h-100 w-100 overflow-auto">
+            <View t-props="this.viewProps"/>
+        </div>
+    `;
+    static components = { View };
+
+    props = useProps({
+        action: t.object(),
+        modelName: t.string().optional(),
+        modelId: t.any().optional(),
+        onBackToStudio: t.function().optional(),
+    });
+
+    setup() {
+        this.action = useService("action");
+        this.state = proxy({ viewType: null, formResId: false, nonce: 0 });
+        const action = this.props.action || {};
+        const views = action.views || [[false, "list"], [false, "form"]];
+        const multiView = views.find((v) => v[1] !== "form" && v[1] !== "search");
+        this.initialViewType = multiView ? multiView[1] : "form";
+        this.state.viewType = this.initialViewType;
+        this.views = views;
+
+        this.crumbs = [
+            {
+                jsId: "studio_section",
+                name: action.name || "Automations",
+                isFormView: false,
+                url: "#",
+                onSelected: () => {
+                    if (this.props.onBackToStudio) {
+                        this.props.onBackToStudio();
+                    }
+                },
+            },
+            {
+                jsId: "studio_section_list",
+                name: action.name || "Automations",
+                isFormView: false,
+                url: "#",
+                onSelected: () => {
+                    this.state.formResId = false;
+                    this.state.viewType = this.initialViewType;
+                },
+            },
+        ];
+        this._installEnv();
+    }
+
+    _installEnv() {
+        const parentEnv = this.env;
+        const self = this;
+        const config = {
+            ...(parentEnv.config || {}),
+            actionId: false,
+            actionType: "ir.actions.act_window",
+            actionName: this.props.action.name || "",
+            get viewType() {
+                return self.state.viewType;
+            },
+            get views() {
+                return self.views;
+            },
+            get viewSwitcherEntries() {
+                return self.viewSwitcherEntries;
+            },
+            get breadcrumbs() {
+                return self.state.viewType === "form" ? self.formBreadcrumbs : self.breadcrumbs;
+            },
+            oStudioSwitchView: (viewType) => self._switchViewType(viewType),
+            noBreadcrumbs: false,
+            isReloadingController: false,
+            getDisplayName: () => (self.props.action && self.props.action.name) || "",
+            setDisplayName: () => {},
+            historyBack: () => {},
+            onLoadError: () => {},
+            pagerProps: {},
+        };
+        useSubEnv({ config });
+    }
+
+    get viewSwitcherEntries() {
+        return this.views
+            .filter((v) => v[1] !== "form" && v[1] !== "search")
+            .map((v) => ({
+                type: v[1],
+                name: this._viewName(v[1]),
+                icon: this._viewIcon(v[1]),
+                multiRecord: true,
+                active: v[1] === this.state.viewType,
+                onSelected: () => this._switchViewType(v[1]),
+            }));
+    }
+
+    get breadcrumbs() {
+        return this.crumbs;
+    }
+
+    async _switchViewType(viewType) {
+        if (viewType === this.state.viewType && !this.state.formResId) {
+            return;
+        }
+        this.state.formResId = false;
+        this.state.viewType = viewType;
+    }
+
+    async onSelectRecord(resId) {
+        this.state.formResId = resId || false;
+        this.state.viewType = "form";
+    }
+
+    onCreateRecord() {
+        return this.onSelectRecord(false);
+    }
+
+    async onSaveRecord(record) {
+        if (record && record.resId) {
+            this.state.formResId = record.resId;
+        }
+    }
+
+    onDiscardRecord() {
+        if (this.props.onBackToStudio) {
+            // stay in the section list when discarding a new record
+            this.state.formResId = false;
+            this.state.viewType = this.initialViewType;
+        }
+    }
+
+    get formBreadcrumbs() {
+        if (this.state.viewType !== "form") {
+            return this.crumbs;
+        }
+        return [
+            this.crumbs[0],
+            {
+                jsId: "studio_section_list",
+                name: this.props.action.name || "Automations",
+                isFormView: false,
+                url: "#",
+                onSelected: () => {
+                    this.state.formResId = false;
+                    this.state.viewType = this.initialViewType;
+                },
+            },
+            {
+                jsId: "studio_section_form",
+                name: this.state.formResId ? `#${this.state.formResId}` : "New",
+                isFormView: true,
+                url: "#",
+                onSelected: () => {},
+            },
+        ];
+    }
+
+    get displayName() {
+        return this.props.action.name || "";
+    }
+
+    _viewName(viewType) {
+        const info = (session && session.view_info) || {};
+        return (info[viewType] && info[viewType].display_name) || viewType;
+    }
+
+    _viewIcon(viewType) {
+        const info = (session && session.view_info) || {};
+        return (info[viewType] && info[viewType].icon) || "view_list";
+    }
+
+    get viewProps() {
+        const action = this.props.action || {};
+        const views = [...normalizeActionViews(action).views];
+        if (!views.some((v) => v[1] === "search")) {
+            const searchViewId = Array.isArray(action.search_view_id)
+                ? action.search_view_id[0]
+                : action.search_view_id || false;
+            views.push([searchViewId, "search"]);
+        }
+        const resModel = action.res_model;
+        const context = { ...(action.context || {}) };
+        // Model facet: a removable pre-filter created as a default dynamic
+        // filter; the model domain term is dropped from the action domain so
+        // removing the facet really widens the section (item 4).
+        const facet = sectionModelFacet(resModel, this.props.modelName, this.props.modelId);
+        const dynamicFilters = [];
+        if (facet) {
+            dynamicFilters.push({
+                description: facet.label,
+                domain: [[facet.field, "=", facet.value]],
+                is_default: true,
+            });
+        }
+        const domain = Array.isArray(action.domain)
+            ? action.domain.filter(
+                  (term) =>
+                      !(
+                          Array.isArray(term) &&
+                          facet &&
+                          facet.domainFields.includes(term[0]) &&
+                          term[1] === "="
+                      )
+              )
+            : [];
+        const viewType = this.state.viewType;
+        const props = {
+            resModel,
+            type: viewType,
+            views,
+            context,
+            domain,
+            dynamicFilters,
+            searchViewId: views.find((v) => v[1] === "search")[0],
+            display: { controlPanel: {} },
+            noBreadcrumbs: false,
+            loadActionMenus: false,
+            loadIrFilters: true,
+            noContentHelp: action.help || undefined,
+            className: "o_studio_section_action",
+            createRecord: () => this.onCreateRecord(),
+            selectRecord: (resId) => this.onSelectRecord(resId),
+            onActionLink: (action) => this.action.doAction(action),
+        };
+        // Records open in the embedded form with a visible Studio section trail.
+        if (viewType === "form") {
+            props.resId = this.state.formResId || false;
+            props.onSave = (record) => this.onSaveRecord(record);
+            props.onDiscard = () => this.onDiscardRecord();
+        }
+        return props;
+    }
+}
 
 export class StudioEditor extends Component {
     static template = "web_studio.StudioEditor";
@@ -20,6 +282,7 @@ export class StudioEditor extends Component {
         EditorMenu,
         ReportEditor,
         ReportsKanban,
+        StudioSectionView,
         ViewEditor,
         ViewsOverview,
     };
@@ -41,7 +304,7 @@ export class StudioEditor extends Component {
             saveStatus: "",
             sectionAction: null,
             sectionActionName: "",
-            sectionRows: [],
+            sectionModelId: false,
             rev: 0,
         });
 
@@ -175,7 +438,7 @@ export class StudioEditor extends Component {
                 orm: this.orm,
             });
             if (customAct) {
-                this.state.sectionAction = customAct;
+                this.state.sectionAction = normalizeActionViews(customAct);
                 this.state.sectionActionName = customAct.name || tabDef.label || tabId;
                 await this.action.doAction(customAct);
             }
@@ -185,15 +448,19 @@ export class StudioEditor extends Component {
             action_name: tabId,
             model: this.resModel,
         });
-        this.state.sectionAction = act;
+        this.state.sectionAction = normalizeActionViews(act);
         this.state.sectionActionName = (act && act.name) || tabId;
-        if (act && act.res_model) {
-            this.state.sectionRows = await this.orm.searchRead(
-                act.res_model,
-                act.domain || [],
-                ["id", "display_name"],
-                { limit: 50, context: act.context || {} }
+        this.state.sectionModelId = false;
+        try {
+            const modelRows = await this.orm.searchRead(
+                "ir.model",
+                [["model", "=", this.resModel]],
+                ["id"],
+                { limit: 1 }
             );
+            this.state.sectionModelId = (modelRows[0] && modelRows[0].id) || false;
+        } catch {
+            this.state.sectionModelId = false;
         }
     }
 
@@ -219,22 +486,9 @@ export class StudioEditor extends Component {
         this.studio.editedReport = null;
     }
 
-    async onOpenSectionInMainApp() {
-        if (this.state.sectionAction) {
-            await this.action.doAction({ ...this.state.sectionAction, target: "new" });
-        }
-    }
-
-    async onOpenSectionRecord(recId) {
-        if (!this.state.sectionAction) {
-            return;
-        }
-        await this.action.doAction({
-            type: "ir.actions.act_window",
-            res_model: this.state.sectionAction.res_model,
-            res_id: recId,
-            views: [[false, "form"]],
-            target: "new",
-        });
+    /** Item 4: section tabs keep the standard action inside the Studio main area. */
+    onBackToStudioSection() {
+        this.state.sectionAction = null;
+        this.state.sectionActionName = "";
     }
 }

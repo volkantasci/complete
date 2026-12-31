@@ -417,21 +417,28 @@ export function normalizeActionViews(action) {
     return { ...action, views };
 }
 
-/** Context entry that pre-filters a section action with a removable Model facet. */
-export function sectionModelFacetContext(resModel, modelName, modelId) {
-    if (!resModel || resModel === "ir.model") {
-        return {};
+/**
+ * Model pre-filter facet for a Studio section action: which field carries the
+ * model, the value to compare, the facet label and the domain fields to strip
+ * from the action domain so removing the facet widens the section.
+ */
+export function sectionModelFacet(resModel, modelName, modelId) {
+    if (!resModel || !modelName || resModel === "ir.model") {
+        return null;
     }
-    const column = resModel === "ir.filters" || resModel === "ir.actions.report" ? "model_id" : "model_id";
-    const value = resModel === "ir.filters" ? modelName : modelId;
-    if (!value) {
-        return {};
-    }
-    if (resModel === "ir.actions.server" || resModel === "base.automation" || resModel === "ir.filters") {
-        return { [`search_default_${column}`]: value };
+    if (resModel === "ir.filters") {
+        return { field: "model_id", value: modelName, label: `Model: ${modelName}`, domainFields: ["model_id"] };
     }
     if (resModel === "ir.actions.report") {
-        return { search_default_model: modelName };
+        return { field: "model", value: modelName, label: `Model: ${modelName}`, domainFields: ["model"] };
     }
-    return { [`search_default_${column}`]: value };
+    if (!modelId) {
+        return null;
+    }
+    return {
+        field: "model_id",
+        value: modelId,
+        label: `Model: ${modelName}`,
+        domainFields: ["model_id", "model"],
+    };
 }
