@@ -6,9 +6,19 @@ import uuid
 
 from lxml import etree
 from odoo import _, http
+from odoo.addons.web_studio.models.ir_ui_view_studio import _append_merged_xpath
 from odoo.exceptions import AccessError, UserError
 from odoo.http import request
 from odoo.tools.safe_eval import safe_eval
+
+
+def _action_with_views(action):
+    """Ensure a transient act_window dict carries the ``views`` list the web
+    action service expects (``_preprocessAction`` runs ``action.views.map``)."""
+    if action.get("type") == "ir.actions.act_window" and "views" not in action:
+        view_mode = action.get("view_mode") or "list,form"
+        action["views"] = [(False, v) for v in view_mode.split(",") if v]
+    return action
 
 
 def _require_studio_admin():
@@ -74,75 +84,87 @@ class WebStudioController(http.Controller):
             raise UserError(_("Model '%s' could not be found.", model))
 
         if action_name == "reports":
-            return {
-                "type": "ir.actions.act_window",
-                "name": _("Reports"),
-                "res_model": "ir.actions.report",
-                "view_mode": "kanban,form",
-                "domain": [
-                    ("model", "=", model),
-                    ("report_type", "in", ["qweb-pdf", "qweb-html"]),
-                ],
-                "context": {"default_model": model, "default_model_id": model_rec.id},
-            }
+            return _action_with_views(
+                {
+                    "type": "ir.actions.act_window",
+                    "name": _("Reports"),
+                    "res_model": "ir.actions.report",
+                    "view_mode": "kanban,form",
+                    "domain": [
+                        ("model", "=", model),
+                        ("report_type", "in", ["qweb-pdf", "qweb-html"]),
+                    ],
+                    "context": {"default_model": model, "default_model_id": model_rec.id},
+                }
+            )
         if action_name == "automations":
-            return {
-                "type": "ir.actions.act_window",
-                "name": _("Automation Rules"),
-                "res_model": "base.automation",
-                "view_mode": "list,form",
-                "domain": [("model_id", "=", model_rec.id)],
-                "context": {
-                    "default_model_id": model_rec.id,
-                    "active_test": False,
-                },
-            }
+            return _action_with_views(
+                {
+                    "type": "ir.actions.act_window",
+                    "name": _("Automation Rules"),
+                    "res_model": "base.automation",
+                    "view_mode": "list,form",
+                    "domain": [("model_id", "=", model_rec.id)],
+                    "context": {
+                        "default_model_id": model_rec.id,
+                        "active_test": False,
+                    },
+                }
+            )
         if action_name == "webhooks":
-            return {
-                "type": "ir.actions.act_window",
-                "name": _("Webhooks"),
-                "res_model": "base.automation",
-                "view_mode": "list,form",
-                "domain": [
-                    ("model_id", "=", model_rec.id),
-                    ("trigger", "=", "on_webhook"),
-                ],
-                "context": {
-                    "default_model_id": model_rec.id,
-                    "default_trigger": "on_webhook",
-                    "active_test": False,
-                },
-            }
+            return _action_with_views(
+                {
+                    "type": "ir.actions.act_window",
+                    "name": _("Webhooks"),
+                    "res_model": "base.automation",
+                    "view_mode": "list,form",
+                    "domain": [
+                        ("model_id", "=", model_rec.id),
+                        ("trigger", "=", "on_webhook"),
+                    ],
+                    "context": {
+                        "default_model_id": model_rec.id,
+                        "default_trigger": "on_webhook",
+                        "active_test": False,
+                    },
+                }
+            )
         if action_name == "actions_server":
-            return {
-                "type": "ir.actions.act_window",
-                "name": _("Server Actions"),
-                "res_model": "ir.actions.server",
-                "view_mode": "list,form",
-                "domain": [("model_id", "=", model_rec.id)],
-                "context": {
-                    "default_model_id": model_rec.id,
-                    "web_studio.auto_add_to_context": True,
-                },
-            }
+            return _action_with_views(
+                {
+                    "type": "ir.actions.act_window",
+                    "name": _("Server Actions"),
+                    "res_model": "ir.actions.server",
+                    "view_mode": "list,form",
+                    "domain": [("model_id", "=", model_rec.id)],
+                    "context": {
+                        "default_model_id": model_rec.id,
+                        "web_studio.auto_add_to_context": True,
+                    },
+                }
+            )
         if action_name == "access":
-            return {
-                "type": "ir.actions.act_window",
-                "name": _("Access Control"),
-                "res_model": "ir.access",
-                "view_mode": "list,form",
-                "domain": [("model_id", "=", model_rec.id)],
-                "context": {"default_model_id": model_rec.id},
-            }
+            return _action_with_views(
+                {
+                    "type": "ir.actions.act_window",
+                    "name": _("Access Control"),
+                    "res_model": "ir.access",
+                    "view_mode": "list,form",
+                    "domain": [("model_id", "=", model_rec.id)],
+                    "context": {"default_model_id": model_rec.id},
+                }
+            )
         if action_name == "filters":
-            return {
-                "type": "ir.actions.act_window",
-                "name": _("Filter Rules"),
-                "res_model": "ir.filters",
-                "view_mode": "list,form",
-                "domain": [("model_id", "=", model)],
-                "context": {"default_model_id": model},
-            }
+            return _action_with_views(
+                {
+                    "type": "ir.actions.act_window",
+                    "name": _("Filter Rules"),
+                    "res_model": "ir.filters",
+                    "view_mode": "list,form",
+                    "domain": [("model_id", "=", model)],
+                    "context": {"default_model_id": model},
+                }
+            )
         raise UserError(_("Unknown Studio section '%s'.", action_name))
 
     @http.route("/web_studio/create_new_app", type="jsonrpc", auth="user")
@@ -814,7 +836,7 @@ class WebStudioController(http.Controller):
 
         for op in operations or []:
             for xp_el in self._operation_to_xpath_elements(env, model_name, op):
-                data_tree.append(xp_el)
+                _append_merged_xpath(data_tree, xp_el)
 
         new_arch = etree.tostring(data_tree, encoding="unicode", pretty_print=True)
         studio_view.with_context(studio=True).write({"arch_db": new_arch})

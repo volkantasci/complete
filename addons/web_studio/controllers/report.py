@@ -320,6 +320,11 @@ class WebStudioReportController(http.Controller):
                             walk_view(sub)
             except Exception:
                 pass
+            # Include the parent template(s) the view inherits from: e.g.
+            # sale.document_tax_totals inherits account.document_tax_totals_template,
+            # which renders the tax totals block of the report.
+            if v.inherit_id:
+                walk_view(v.inherit_id)
             for child in env["ir.ui.view"].sudo().search([("inherit_id", "=", v.id)]):
                 walk_view(child)
 

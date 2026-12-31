@@ -836,6 +836,7 @@ class StudioApprovalRule(models.Model):
             "name": _("Delegate Approval"),
             "res_model": "studio.approval.rule.delegate",
             "view_mode": "form",
+            "views": [(False, "form")],
             "target": "new",
             "context": {"default_approval_rule_id": self.id},
         }
@@ -858,6 +859,7 @@ class StudioApprovalRule(models.Model):
             "name": _("Approval Rules"),
             "res_model": "studio.approval.rule",
             "view_mode": "kanban,list,form",
+            "views": [(False, mode) for mode in ("kanban", "list", "form")],
             "domain": dom,
             "context": ctx,
         }
@@ -964,6 +966,7 @@ class StudioApprovalEntry(models.Model):
             "res_model": self.model,
             "res_id": self.res_id,
             "view_mode": "form",
+            "views": [(False, "form")],
         }
 
     @api.model
