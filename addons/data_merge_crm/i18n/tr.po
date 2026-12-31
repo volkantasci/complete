@@ -1,0 +1,66 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* data_merge_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:25+0000\n"
+"PO-Revision-Date: 2026-12-31 17:35+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: data_merge_crm
+#: model:ir.module.module,description:base.module_data_merge_crm
+msgid ""
+"# CRM Deduplication (`data_merge_crm`)\n"
+"\n"
+"Auto-installed bridge (`depends: data_merge, crm`) that enables Complete's Data\n"
+"Cleaning deduplication engine on **CRM leads and opportunities** (`crm.lead`).\n"
+"\n"
+"## What it does\n"
+"\n"
+"- Seeds a deduplication rule **CRM Lead / Opportunity** (`crm.lead`) with Unique ID\n"
+"  Field lines on `Email From`, `Phone`, and `Name` (case/accent-insensitive when\n"
+"  PostgreSQL `unaccent` is available, exact otherwise).\n"
+"- Elects the master record with CRM's own confidence ordering\n"
+"  (`_sort_by_confidence_level`), so the merge head is the same record the CRM merge\n"
+"  wizard would keep.\n"
+"- Delegates the actual merge to **CRM's native merge**\n"
+"  (`crm.lead._merge_opportunity`): descriptions are concatenated, tags, followers,\n"
+"  attachments and messages move to the master, the CRM merge summary is posted in\n"
+"  the master's chatter and the duplicate leads are unlinked.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`"
+msgstr ""
+"# CRM Tekilleştirme (`data_merge_crm`)\n"
+"\n"
+"Complete'in Veri Temizleme tekilleştirme motorunu **CRM adayları ve fırsatları** (`crm.lead`) üzerinde etkinleştiren otomatik kurulan köprü (`depends: data_merge, crm`).\n"
+"\n"
+"## Ne yapar\n"
+"\n"
+"- **CRM Adayı / Fırsatı** (`crm.lead`) için `Email From`, `Phone` ve `Name` üzerinde Benzersiz Kimlik Alanı satırlarıyla bir tekilleştirme kuralı oluşturur (PostgreSQL `unaccent` kullanılabilirse büyük/küçük harf ve aksan duyarsız, aksi halde tam eşleşme).\n"
+"- Ana kaydı CRM'nin kendi güven sıralamasıyla (`_sort_by_confidence_level`) seçer; böylece birleştirme başı CRM birleştirme sihirbazının koruyacağı kaydın aynısıdır.\n"
+"- Gerçek birleştirmeyi **CRM'nin yerel birleştirmesine** (`crm.lead._merge_opportunity`) devreder: açıklamalar birleştirilir, etiketler, takipçiler, ekler ve iletiler ana kayda taşınır, CRM birleştirme özeti ana kaydın sohbetine gönderilir ve yinelenen adayların bağlantısı kaldırılır.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`"
+
+#. module: data_merge_crm
+#: model:ir.module.module,shortdesc:base.module_data_merge_crm
+msgid "CRM Deduplication"
+msgstr "CRM Tekilleştirme"
+
+#. module: data_merge_crm
+#: model:ir.module.module,summary:base.module_data_merge_crm
+msgid "Enable Data Cleaning deduplication for CRM leads and opportunities"
+msgstr "CRM adayları ve fırsatları için Veri Temizleme tekilleştirmesini etkinleştirin"

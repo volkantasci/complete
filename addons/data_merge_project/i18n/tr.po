@@ -1,0 +1,64 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* data_merge_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:25+0000\n"
+"PO-Revision-Date: 2026-12-31 17:35+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: data_merge_project
+#: model:ir.module.module,description:base.module_data_merge_project
+msgid ""
+"# Project Merge action (`data_merge_project`)\n"
+"\n"
+"Auto-installed bridge (`depends: data_merge, project`) that enables Complete's Data\n"
+"Cleaning deduplication engine for **Project tasks** (`project.task`).\n"
+"\n"
+"## What it does\n"
+"\n"
+"- Seeds a deduplication rule **Project Task** (`project.task`) matched on `Name`\n"
+"  (case/accent-insensitive when PostgreSQL `unaccent` is available, exact otherwise).\n"
+"- Makes `project.task` available to the Duplicates dashboard, the **Deduplicate**\n"
+"  button and the contextual **Merge** action (`data_merge.record.action_deduplicates`).\n"
+"- Merges duplicate tasks with the generic engine: incoming relations, attachments,\n"
+"  followers and messages move to the master, the master chatter logs each merged entry\n"
+"  with a link to the archived old task (as documented for Project tasks in the public\n"
+"  Data Cleaning docs), and the duplicate task is archived.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`"
+msgstr ""
+"# Proje Birleştirme eylemi (`data_merge_project`)\n"
+"\n"
+"Complete'in Veri Temizleme tekilleştirme motorunu **Proje görevleri** (`project.task`) için etkinleştiren otomatik kurulan köprü (`depends: data_merge, project`).\n"
+"\n"
+"## Ne yapar\n"
+"\n"
+"- **Proje Görevi** (`project.task`) için `Name` üzerinden eşleşen bir tekilleştirme kuralı oluşturur (PostgreSQL `unaccent` kullanılabilirse büyük/küçük harf ve aksan duyarsız, aksi halde tam eşleşme).\n"
+"- `project.task` modelini Yinelenenler panosuna, **Tekilleştir** düğmesine ve bağlamsal **Birleştir** eylemine (`data_merge.record.action_deduplicates`) sunar.\n"
+"- Yinelenen görevleri genel motorla birleştirir: gelen ilişkiler, ekler, takipçiler ve iletiler ana kayda taşınır, ana kaydın sohbeti arşivlenen eski göreve bağlantıyla her birleştirilen girişi kaydeder (genel Veri Temizleme belgelerinde Proje görevleri için belgelendiği gibi) ve yinelenen görev arşivlenir.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`"
+
+#. module: data_merge_project
+#: model:ir.module.module,shortdesc:base.module_data_merge_project
+msgid "Project Merge action"
+msgstr "Proje Birleştirme eylemi"
+
+#. module: data_merge_project
+#: model:ir.module.module,summary:base.module_data_merge_project
+msgid "Enable Data Cleaning deduplication for project tasks"
+msgstr "Proje görevleri için Veri Temizleme tekilleştirmesini etkinleştirin"

@@ -1,0 +1,112 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* appointment_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:25+0000\n"
+"PO-Revision-Date: 2026-12-31 17:35+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: appointment_crm
+#: model:ir.module.module,description:base.module_appointment_crm
+msgid ""
+"# Appointment CRM (`appointment_crm`)\n"
+"\n"
+"Clean-room AGPL-3.0-only bridge that creates CRM opportunities from scheduled appointments.\n"
+"\n"
+"## Features\n"
+"- `Create Opportunity` option on `appointment.type` (Options tab).\n"
+"- Each non-cancelled booking of an enabled type creates a `crm.lead` of type Opportunity.\n"
+"- Salesperson: booked user for user-based types, appointment type creator for resource-based types.\n"
+"- Contact name/e-mail/phone copied from the booker; booking question answers written to Internal Notes.\n"
+"- The appointment is logged in the opportunity chatter and reachable through a bookings smart button.\n"
+"\n"
+"## Dependencies\n"
+"`appointment`, `crm` (auto-install when both are installed).\n"
+"\n"
+"## Limitations\n"
+"- Opportunities are created once per booking; later edits to answers do not rewrite existing notes.\n"
+"- Cancelling a booking does not delete the already-created opportunity.\n"
+"\n"
+"## Verification\n"
+"Fresh-DB tests: `--test-tags /appointment_crm` (see test_appointment_crm.py)."
+msgstr ""
+"# Randevu CRM (`appointment_crm`)\n"
+"\n"
+"Planlanan randevulardan CRM fırsatları oluşturan temiz oda AGPL-3.0-only köprü.\n"
+"\n"
+"## Özellikler\n"
+"- `appointment.type` üzerinde `Fırsat Oluştur` seçeneği (Seçenekler sekmesi).\n"
+"- Etkin bir türün iptal edilmemiş her rezervasyonu, Fırsat türünde bir `crm.lead` oluşturur.\n"
+"- Satış Temsilcisi: kullanıcı tabanlı türler için rezerve eden kullanıcı, kaynak tabanlı türler için randevu türünün oluşturucusu.\n"
+"- İletişim adı/e-postası/telefonu rezerve edenden kopyalanır; rezervasyon sorusu yanıtları İç Notlara yazılır.\n"
+"- Randevu, fırsatın sohbetine kaydedilir ve bir rezervasyon akıllı düğmesiyle erişilebilir.\n"
+"\n"
+"## Bağımlılıklar\n"
+"`appointment`, `crm` (ikisi de yüklü olduğunda otomatik kurulur).\n"
+"\n"
+"## Sınırlamalar\n"
+"- Fırsatlar rezervasyon başına bir kez oluşturulur; yanıtlarda sonraki düzenlemeler mevcut notları yeniden yazmaz.\n"
+"- Rezervasyonu iptal etmek zaten oluşturulmuş fırsatı silmez.\n"
+"\n"
+"## Doğrulama\n"
+"Yeni veritabanı testleri: `--test-tags /appointment_crm` (bkz. tests/test_appointment_crm.py)."
+
+#. module: appointment_crm
+#: model:ir.module.module,shortdesc:base.module_appointment_crm
+msgid "Appointment CRM"
+msgstr "Randevu CRM"
+
+#. module: appointment_crm
+#: model:ir.module.module,summary:base.module_appointment_crm
+msgid "Create CRM opportunities from scheduled appointments"
+msgstr "Planlanan randevulardan CRM fırsatları oluşturun"
+
+#. module: appointment_crm
+msgid "Appointment"
+msgstr "Randevu"
+
+#. module: appointment_crm
+msgid "Appointment Bookings"
+msgstr "Randevu Rezervasyonları"
+
+#. module: appointment_crm
+msgid "Appointment Bookings Count"
+msgstr "Randevu Rezervasyonu Sayısı"
+
+#. module: appointment_crm
+msgid "Appointment Opportunity"
+msgstr "Randevu Fırsatı"
+
+#. module: appointment_crm
+msgid "Appointment questions"
+msgstr "Randevu soruları"
+
+#. module: appointment_crm
+msgid "Appointment: %s"
+msgstr "Randevu: %s"
+
+#. module: appointment_crm
+msgid "Booked by %s"
+msgstr "Rezerve eden: %s"
+
+#. module: appointment_crm
+msgid "Create Opportunity"
+msgstr "Fırsat Oluştur"
+
+#. module: appointment_crm
+msgid "Create a CRM opportunity for each scheduled appointment and assign it to the responsible user."
+msgstr "Her planlanan randevu için bir CRM fırsatı oluşturun ve sorumlu kullanıcıya atayın."
+
+#. module: appointment_crm
+msgid "Scheduled at %s"
+msgstr "Planlanan zaman: %s"

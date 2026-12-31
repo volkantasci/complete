@@ -1,0 +1,176 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* appointment_hr_recruitment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:25+0000\n"
+"PO-Revision-Date: 2026-12-31 17:35+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: appointment_hr_recruitment
+#: model:ir.module.module,description:base.module_appointment_hr_recruitment
+msgid ""
+"# Appointment Recruitment (`appointment_hr_recruitment`)\n"
+"\n"
+"Clean-room AGPL-3.0-only bridge that schedules recruitment interviews with self-service booking links.\n"
+"\n"
+"## Features\n"
+"- Each `hr.applicant` gets a private `interview_invite_code` and a computed scheduling URL.\n"
+"- `Send Interview Link` (applicant form header and Applications kanban menu) sends the `Recruitment: Schedule interview` email template with the private booking link.\n"
+"- Public `/appointment/interview/<code>` route redirects to the recruiter's private `/book/<short_code>` page, only reachable through the emailed link.\n"
+"- When the applicant books, the created `calendar.event` is linked to the applicant (`applicant_id`, `interview_invite_applicant_id`), added to the participants' calendars and shown by the `Meetings` smart button (No Meeting / 1 Meeting / Next Meeting / Last Meeting).\n"
+"- `Schedule Interview` (applicant form header, kanban menu and Meetings smart button) opens the meeting calendar prefilled with the applicant and the private interview appointment type.\n"
+"\n"
+"## Dependencies\n"
+"`appointment`, `hr_recruitment` (auto-install when both are installed).\n"
+"\n"
+"## Limitations\n"
+"- The scheduling link is token-based (`appointment.invite.access_token`) rather than a dedicated one-time token table; the invite is kept private (`is_published=False`) and re-used for the applicant.\n"
+"- The stage email-template auto-send relies on the standard Odoo `hr.recruitment.stage.template_id` mechanism; the template is shipped but not pre-assigned to First/Second Interview stages (matching the public docs).\n"
+"- The `/appointment/interview/<code>` page redirects to the booked invitation; the applicant enters contact details on the standard appointment form.\n"
+"- `calendar.event.applicant_id` is used for the applicant link; `applicant.meeting_ids` remains the source of truth for the smart button.\n"
+"\n"
+"## Verification\n"
+"Fresh-DB tests: `--test-tags /appointment_hr_recruitment` (see tests/test_appointment_hr_recruitment.py)."
+msgstr ""
+"# Randevu İşe Alım (`appointment_hr_recruitment`)\n"
+"\n"
+"Self-servis rezervasyon bağlantılarıyla işe alım görüşmeleri planlayan temiz oda AGPL-3.0-only köprü.\n"
+"\n"
+"## Özellikler\n"
+"- Her `hr.applicant` özel bir `interview_invite_code` ve hesaplanmış bir planlama URL'si alır.\n"
+"- `Görüşme Bağlantısı Gönder` (başvuru sahibi formu başlığı ve Uygulamalar kanban menüsü), özel rezervasyon bağlantısıyla `İşe Alım: Görüşme planla` e-posta şablonunu gönderir.\n"
+"- Genel `/appointment/interview/<code>` rotası, yalnızca e-postayla gönderilen bağlantı üzerinden erişilebilen işe alım uzmanının özel `/book/<short_code>` sayfasına yönlendirir.\n"
+"- Başvuru sahibi rezerve ettiğinde oluşturulan `calendar.event` başvuru sahibine linklenir (`applicant_id`, `interview_invite_applicant_id`), katılımcıların takvimlerine eklenir ve `Toplantılar` akıllı düğmesiyle gösterilir (Toplantı Yok / 1 Toplantı / Sonraki Toplantı / Son Toplantı).\n"
+"- `Görüşme Planla` (başvuru sahibi formu başlığı, kanban menüsü ve Toplantılar akıllı düğmesi) başvuru sahibi ve özel görüşme randevu türüyle önceden doldurulmuş toplantı takvimini açar.\n"
+"\n"
+"## Bağımlılıklar\n"
+"`appointment`, `hr_recruitment` (ikisi de yüklü olduğunda otomatik kurulur).\n"
+"\n"
+"## Sınırlamalar\n"
+"- Planlama bağlantısı, özel bir tek kullanımlık token tablosu yerine token tabanlıdır (`appointment.invite.access_token`); davet özel tutulur (`is_published=False`) ve başvuru sahibi için yeniden kullanılır.\n"
+"- Aşama e-posta şablonu otomatik gönderimi standart Odoo `hr.recruitment.stage.template_id` mekanizmasına dayanır; şablon gönderilir ancak Birinci/İkinci Görüşme aşamalarına önceden atanmaz (genel belgelerle uyumlu).\n"
+"- `/appointment/interview/<code>` sayfası rezerve edilen davete yönlendirir; başvuru sahibi iletişim bilgilerini standart randevu formuna girer.\n"
+"- Başvuru sahibi bağlantısı için `calendar.event.applicant_id` kullanılır; `applicant.meeting_ids` akıllı düğme için doğruluk kaynağı olarak kalır.\n"
+"\n"
+"## Doğrulama\n"
+"Yeni veritabanı testleri: `--test-tags /appointment_hr_recruitment` (bkz. tests/test_appointment_hr_recruitment.py)."
+
+#. module: appointment_hr_recruitment
+#: model:ir.module.module,shortdesc:base.module_appointment_hr_recruitment
+msgid "Appointment Recruitment"
+msgstr "Randevu İşe Alım"
+
+#. module: appointment_hr_recruitment
+#: model:ir.module.module,summary:base.module_appointment_hr_recruitment
+msgid "Schedule recruitment interviews with self-service booking links"
+msgstr "Self-servis rezervasyon bağlantılarıyla işe alım görüşmeleri planlayın"
+
+#. module: appointment_hr_recruitment
+msgid "%(user)s - Interview Availability"
+msgstr "%(user)s - Görüşme Müsaitliği"
+
+#. module: appointment_hr_recruitment
+msgid "Applicant"
+msgstr "Aday"
+
+#. module: appointment_hr_recruitment
+msgid "Best regards,"
+msgstr "Saygılarımızla,"
+
+#. module: appointment_hr_recruitment
+msgid "Hello"
+msgstr "Merhaba"
+
+#. module: appointment_hr_recruitment
+msgid "Interview"
+msgstr "Görüşme"
+
+#. module: appointment_hr_recruitment
+msgid "Interview Applicant"
+msgstr "Görüşme Adayı"
+
+#. module: appointment_hr_recruitment
+msgid "Interview Appointment Type"
+msgstr "Görüşme Randevu Türü"
+
+#. module: appointment_hr_recruitment
+msgid "Interview Invite Code"
+msgstr "Görüşme Davet Kodu"
+
+#. module: appointment_hr_recruitment
+msgid "Interview Invite Link"
+msgstr "Görüşme Davet Bağlantısı"
+
+#. module: appointment_hr_recruitment
+msgid "Interview Scheduling URL"
+msgstr "Görüşme Planlama URL'si"
+
+#. module: appointment_hr_recruitment
+msgid "Interview scheduled: %s"
+msgstr "Görüşme planlandı: %s"
+
+#. module: appointment_hr_recruitment
+msgid "Invitation Label"
+msgstr "Davet Etiketi"
+
+#. module: appointment_hr_recruitment
+msgid "Recruitment: Schedule interview"
+msgstr "İşe Alım: Görüşme planla"
+
+#. module: appointment_hr_recruitment
+msgid "Schedule Interview"
+msgstr "Görüşme Planla"
+
+#. module: appointment_hr_recruitment
+msgid "Schedule my interview"
+msgstr "Görüşmemi planla"
+
+#. module: appointment_hr_recruitment
+msgid "Schedule the interview at %s"
+msgstr "Görüşmeyi şu tarihte planlayın: %s"
+
+#. module: appointment_hr_recruitment
+msgid "Schedule your interview: {{ object.job_id.name or object.partner_name or '' }}"
+msgstr "Görüşmenizi planlayın: {{ object.job_id.name or object.partner_name or '' }}"
+
+#. module: appointment_hr_recruitment
+msgid "Send Interview Link"
+msgstr "Görüşme Bağlantısı Gönder"
+
+#. module: appointment_hr_recruitment
+msgid "Set this template on an interview stage (or send it from the applicant) to let the applicant book their interview time slot."
+msgstr "Başvuru sahibinin görüşme zaman aralığını rezerve etmesini sağlamak için bu şablonu bir görüşme aşamasına ayarlayın (veya başvuru sahibinden gönderin)."
+
+#. module: appointment_hr_recruitment
+msgid "Short label shown to applicants on the private interview scheduling page."
+msgstr "Başvuru sahiplerine özel görüşme planlama sayfasında gösterilen kısa etiket."
+
+#. module: appointment_hr_recruitment
+msgid "Thank you for your interest in the"
+msgstr "Şu pozisyona gösterdiğiniz ilgi için teşekkür ederiz:"
+
+#. module: appointment_hr_recruitment
+msgid ""
+"position.\n"
+"        We would like to invite you to an interview. Please pick a time slot that suits you:"
+msgstr ""
+".\n"
+"        Sizinle bir görüşme yapmaya davet etmek istiyoruz. Size uygun bir zaman aralığı seçin:"
+
+#. module: appointment_hr_recruitment
+msgid "The applicant must have an email address to receive a scheduling link."
+msgstr "Başvuru sahibinin planlama bağlantısı alabilmesi için bir e-posta adresi olmalıdır."
+
+#. module: appointment_hr_recruitment
+msgid "This scheduling page is private and only accessible through this link."
+msgstr "Bu planlama sayfası özeldir ve yalnızca bu bağlantı üzerinden erişilebilir."

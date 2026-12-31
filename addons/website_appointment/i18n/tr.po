@@ -1,0 +1,88 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_appointment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:25+0000\n"
+"PO-Revision-Date: 2026-12-31 17:35+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_appointment
+#: model:ir.module.module,description:base.module_website_appointment
+msgid ""
+"# Website Appointments (`website_appointment`)\n"
+"\n"
+"Clean-room AGPL-3.0-only bridge that publishes appointment types on websites.\n"
+"\n"
+"## Features\n"
+"- `Website` field on `appointment.type` (visible with multi-website) selecting the website a type is published on.\n"
+"- Published ribbon on the appointment type form and kanban when `is_published` is set.\n"
+"- Website directory (`/appointment`) and booking page filter types by the current website (unassigned types stay visible everywhere; types assigned to another website are hidden/403).\n"
+"- An `Appointments` website menu entry is created per website with published types and removed when none remain.\n"
+"- `Go to Website` smart button on the appointment type form.\n"
+"\n"
+"## Dependencies\n"
+"`appointment`, `website` (auto-install when both are installed).\n"
+"\n"
+"## Limitations\n"
+"- Website menu entry is created/deleted automatically; renaming it in the website editor is kept until the last published type is removed.\n"
+"- Website-specific booking is resolved from the website served for the request; no per-website theme/asset override is provided.\n"
+"\n"
+"## Verification\n"
+"Fresh-DB tests: `--test-tags /website_appointment` (see tests/test_website_appointment.py)."
+msgstr ""
+"# Web Sitesi Randevuları (`website_appointment`)\n"
+"\n"
+"Randevu türlerini web sitelerinde yayımlayan temiz oda AGPL-3.0-only köprü.\n"
+"\n"
+"## Özellikler\n"
+"- `appointment.type` üzerinde `Website` alanı (çoklu web sitesiyle görünür) bir türün yayımlandığı web sitesini seçer.\n"
+"- `is_published` ayarlandığında randevu türü formunda ve kanbanında Yayımlandı şeridi.\n"
+"- Web sitesi dizini (`/appointment`) ve rezervasyon sayfası türleri geçerli web sitesine göre filtreler (atanmamış türler her yerde görünür; başka bir web sitesine atanmış türler gizlenir/403).\n"
+"- Yayımlanmış türleri olan her web sitesi için bir `Randevular` web sitesi menü girişi oluşturulur ve hiç kalmadığında kaldırılır.\n"
+"- Randevu türü formunda `Web Sitesine Git` akıllı düğmesi.\n"
+"\n"
+"## Bağımlılıklar\n"
+"`appointment`, `website` (ikisi de yüklü olduğunda otomatik kurulur).\n"
+"\n"
+"## Sınırlamalar\n"
+"- Web sitesi menü girişi otomatik olarak oluşturulur/silinir; web sitesi düzenleyicisinde yeniden adlandırma, son yayımlanmış tür kaldırılana kadar korunur.\n"
+"- Web sitesine özgü rezervasyon, istek için sunulan web sitesinden çözülür; web sitesi başına tema/varlık geçersiz kılma sağlanmaz.\n"
+"\n"
+"## Doğrulama\n"
+"Yeni veritabanı testleri: `--test-tags /website_appointment` (bkz. tests/test_website_appointment.py)."
+
+#. module: website_appointment
+#: model:ir.module.module,shortdesc:base.module_website_appointment
+msgid "Website Appointments"
+msgstr "Web Sitesi Randevuları"
+
+#. module: website_appointment
+#: model:ir.module.module,summary:base.module_website_appointment
+msgid "Publish appointment types on websites and filter bookings per website"
+msgstr "Randevu türlerini web sitelerinde yayımlayın ve rezervasyonları web sitesine göre filtreleyin"
+
+#. module: website_appointment
+msgid "Appointments Menu"
+msgstr "Randevular Menüsü"
+
+#. module: website_appointment
+msgid "Go to Website"
+msgstr "Web Sitesine Git"
+
+#. module: website_appointment
+msgid "Published"
+msgstr "Yayımlandı"
+
+#. module: website_appointment
+msgid "Website Menus"
+msgstr "Web Sitesi Menüleri"
