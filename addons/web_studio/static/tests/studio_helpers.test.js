@@ -245,7 +245,7 @@ describe("Issue #2 item 8/9 existing fields catalog and nested fields", () => {
 
 describe("Issue #2 item 5 report preview selection", () => {
     const arch = `<div class="page"><div class="header"><h1 data-oe-id="7" data-oe-xpath="/t/div/h1" data-oe-model="ir.ui.view" data-oe-field="arch">Report</h1></div>
-        <p data-oe-id="7" data-oe-xpath="/t/div/p[1]"><span data-oe-id="7" data-oe-xpath="/t/div/p[1]/span[1]" data-oe-field="arch">x</span></p><table class="table"><tr><td class="row">a</td></tr></table></div>`;
+        <p data-oe-id="7" data-oe-xpath="/t/div/p[1]"><em>unbranded</em></p><table class="table"><tr><td class="row">a</td></tr></table></div>`;
 
     test("selection reads data-oe-id/xpath/model from the clicked element", () => {
         const container = document.createElement("div");
@@ -262,10 +262,10 @@ describe("Issue #2 item 5 report preview selection", () => {
     test("clicking a nested field uses the nearest branded ancestor and a non-branded click still yields a selection", () => {
         const container = document.createElement("div");
         container.innerHTML = arch;
-        expect(reportSelectionFromElement(container.querySelector("h1 span")).oeXpath).toBe("/t/div/h1");
+        expect(reportSelectionFromElement(container.querySelector("p em")).oeXpath).toBe("/t/div/p[1]");
         const table = container.querySelector("table");
         const sel = reportSelectionFromElement(table);
-        expect(sel).toBeTruthy();
+        expect(Boolean(sel)).toBe(true);
         expect(sel.oeXpath).toBe("");
         expect(reportSelectionFromElement(null)).toBe(null);
     });

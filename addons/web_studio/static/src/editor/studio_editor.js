@@ -45,7 +45,7 @@ patch(ControlPanel.prototype, {
 export class StudioSectionView extends Component {
     static template = xml`
         <div class="o_studio_section_view h-100 w-100 overflow-auto">
-            <View t-props="this.viewProps"/>
+            <View t-key="this.viewKey" t-props="this.viewProps"/>
         </div>
     `;
     static components = { View };
@@ -264,7 +264,6 @@ export class StudioSectionView extends Component {
             className: "o_studio_section_action",
             createRecord: () => this.onCreateRecord(),
             selectRecord: (resId) => this.onSelectRecord(resId),
-            onActionLink: (action) => this.action.doAction(action),
         };
         // Records open in the embedded form with a visible Studio section trail.
         if (viewType === "form") {
@@ -273,6 +272,11 @@ export class StudioSectionView extends Component {
             props.onDiscard = () => this.onDiscardRecord();
         }
         return props;
+    }
+
+    /** Force a fresh View/controller mount on view type or form record changes. */
+    get viewKey() {
+        return `${this.state.viewType}:${this.state.formResId || "new"}`;
     }
 }
 
