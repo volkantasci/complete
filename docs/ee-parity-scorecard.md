@@ -247,7 +247,7 @@ Append one section per wave, newest first. Keep the baseline rows stable; add a 
 
 ## Delta — 2026-12-31 · EE-1 batch 1 (P0 baseline + P1)
 
-- **Header:** Complete base `01a6266c` (code merges at `c429f63f` + i18n `d0b70602`); EE public baseline date 2026-12-31 (public counts unchanged: 687 release items / 659 CE addons / 284 named EE modules); full CI pending at publish (merged locally).
+- **Header:** Complete base `01a6266c` (code merges at `c429f63f` + i18n `d0b70602`); EE public baseline date 2026-12-31 (public counts unchanged: 687 release items / 659 CE addons / 284 named EE modules); full CI run `52993505240` 6/6 GREEN for `f5a95e54` (feature code tip `01a6266c` + CI-test fix `d6d60d35`).
 - **Rubric version:** unchanged (v1).
 - **New evidence:**
   - Appointment bridges (row 21): `website_appointment`, `appointment_crm`, `appointment_hr_recruitment`; 17 new tests; fresh DB `ee1_appt_verify` 32 tests 0 failed/errors; WOA `20261231-163357-65b387` (42 files +1786, tests 6614->6631), review 100/100; merged `2449fc14`.
@@ -269,11 +269,11 @@ Append one section per wave, newest first. Keep the baseline rows stable; add a 
 - **Still open:** remaining services bridges, `website_sign`, `data_merge_stock_account` + browser test, carriers/marketplaces, CRM extras, Website AI/importer, AI agentic platform features, industry packages, non-TR localizations/payroll/EDI, R1 gaps/provenance refresh, GİB live acceptance.
 - **Corrections to `docs/ee-parity.md`:** C-1…C-12 applied in `8ac241de` and the EE-1 update; matrix/status wording updated for `data_merge`, assets/live rates, `account_online_payment`, consolidation, `website_sign`, POS, appointments.
 - **Decisions:** no new owner decisions recorded; P-01…P-13 pending (decisions register).
-- **CI / test evidence:** full CI pending push; targeted merged-DB suites: 62 + 47 tests 0 failed/errors; `make gate` 781; test declarations 6614 -> 6647.
+- **CI / test evidence:** full CI run `52993505240` 6/6 GREEN for `f5a95e54` (first run `52983629697` failed erp-modules on two tests, fixed in `d6d60d35`); targeted merged-DB suites: 62 + 47 tests 0 failed/errors; `make gate` 781; test declarations 6614 -> 6647.
 - **Reviewer:** supervisor — DONE; four WOA reviews 100/100 TRUSTED WITH NOTES.
 - **Next delta focus:** services bridges batch 2 + `website_sign`; Data Merge browser test; SEO AI/transcription; P2 decisions; full CI once pushed.
 
 ---
 
-**Verified at:** Complete `01a6266c` (baseline v1 at code tip `a687da09`), 2026-12-31; EE-1 batch 1 delta appended.
+**Verified at:** Complete `f5a95e54` (feature code `01a6266c` + CI-test fix; baseline v1 at code tip `a687da09`), 2026-12-31; EE-1 batch 1 delta appended.
 

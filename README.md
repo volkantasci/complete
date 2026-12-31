@@ -39,7 +39,7 @@ The repository currently ships **339 co-installed modules** (`227` clean-room/st
 
 ## Status at a glance
 
-_As of 2026-12-31 · code tip `a687da09` · docs on top of `248b4009`_
+_As of 2026-12-31 · code tip `f5a95e54` · CI run `52993505240` 6/6 green_
 
 | Area | Current state |
 |---|---|
@@ -49,7 +49,7 @@ _As of 2026-12-31 · code tip `a687da09` · docs on top of `248b4009`_
 | **EE parity baseline** | **Verified Scorecard v1**: 41 rows — 22 Covered (core), 2 Covered (alternative), 6 Partial, 6 Gap, 1 Decision pending, 2 Out of scope, 2 Beyond EE; rubric, decisions and next actions in [Verified Scorecard v1](docs/ee-parity-scorecard.md) |
 | **Turkish localization** | **339 `tr.po`** files; inventory **336/336**, missing **0** |
 | **Quality gates** | `make gate`: **781** tests + all static gates; latest suites: EE-1 `/appointment` + appointment bridges + Data Merge **62**, `/account_reports` + `/complete_consolidation` **47**; earlier `/stock_barcode` + `/stock_barcode_mrp` 41, `/web_studio` 32 + Hoot 28, `/documents` 25 |
-| **CI** | **6/6 GREEN** for code tip `a687da09` (run `52955669541`); docs-only runs `52965503788`, `52968042511` green; EE-1 merged locally at `01a6266c` — full CI pending |
+| **CI** | **EE-1 wave 6/6 GREEN** for code tip `f5a95e54` (run `52993505240`: all six jobs); previous code tip `a687da09` 6/6 green (run `52955669541`); docs-only runs `52965503788`, `52968042511` green |
 | **Screenshots** | **1,448** PNG captures in `138` module asset folders |
 | **GitHub issues** | `#3`, `#4`, `#5` closed; `#1`, `#2` fixed and pushed, open for reporter confirmation; `#6`, `#7` awaiting reporter/owner replies |
 
@@ -127,7 +127,7 @@ The full gallery — 1,448 captures across desktop light/dark, mobile and module
 | **R3 — final Turkish wave** | Last 73 modules / 5,975 terms; 331 baseline `tr.po` files (339 now with EE-1) | **Done** |
 | **Issue-fix wave (2026-12-31)** | `#1` stock_barcode, `#2` web_studio (backend + frontend), `#3` image thumbnails | **Done** — pushed; CI green; reporters confirming |
 | **EE 20.0 parity assessment (2026-12-31)** | Public EE inventory, coverage matrix, gap register and next-wave plan | **Published** — [EE 20.0 Parity](docs/ee-parity.md) |
-| **EE-1 — P0 baseline + P1 batch 1 (2026-12-31)** | Verified Scorecard v1; appointment bridges (`website_appointment`, `appointment_crm`, `appointment_hr_recruitment`); Data Merge module surface (`data_merge` + crm/helpdesk/project/utm bridges); accounting ledger + Consolidation menu fixes; AI/accounting evaluations; tr.po for new modules | **Done** — merged locally; CI pending |
+| **EE-1 — P0 baseline + P1 batch 1 (2026-12-31)** | Verified Scorecard v1; appointment bridges (`website_appointment`, `appointment_crm`, `appointment_hr_recruitment`); Data Merge module surface (`data_merge` + crm/helpdesk/project/utm bridges); accounting ledger + Consolidation menu fixes; AI/accounting evaluations; tr.po for new modules | **Done** — pushed at `f5a95e54`; CI `52993505240` 6/6 green |
 | **Next: EE-1 batch 2 + P2 decisions** | Remaining services bridges, `appointment_account_payment`, `website_sign`, Data Merge browser test/stock_account, SEO AI/transcription, currency providers; owner decisions P-01…P-13 | **Planned** — [Verified Scorecard v1](docs/ee-parity-scorecard.md) · [Roadmap](docs/roadmap.md) |
 | **Wave E5b–E8** | Remaining cross-app integration bundles (Helpdesk, Omnichannel, POS, accounting dashboards) | **Planned** |
 | **Wave F–G & continuous** | Open connectors (calendar, open banking, social, ESC/POS), tier-1 non-TR localizations, performance, security | **Planned** |
