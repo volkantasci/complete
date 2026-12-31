@@ -186,12 +186,16 @@ converted), Social app/menu = **Sosyal Medya** (not Sosyal Pazarlama), while
 Spreadsheet = **Hesap Tablosu** and Dashboard = **Pano** stay; the finance-dashboard
 summary now uses "Hesap Tablosu Panosu" instead of English "Spreadsheet Dashboard".
 
-Open terminology question for owner/native review:
+Credit Note resolution (owner decision 2026-12-31, applied in `0d6b270d`):
 
-- `Credit Note` is "İade Faturası" in `documents_account` (per
-  [accounting-terms-tr.md](accounting-terms-tr.md)) but "Alacak Notu" in
-  `helpdesk_account` (legacy `hr_payroll`); the two are not reconciled yet.
-  Owner will provide a decision later.
+- Accounting and helpdesk surfaces use **İade Faturası**: `documents_account`,
+  `helpdesk_account`, `account_accountant`, `partner_commission`, `pos_settle_due` and
+  `complete_l10n_tr_revaluation`. The malformed `account_accountant` msgid was split into
+  `Vendor Bill` / `Credit Note` and `complete_account_ocr` selection labels were added.
+- The `hr_payroll` `credit_note` payslip flag keeps **Alacak Notu**: it is a negative
+  (credit-note) payslip concept, not an accounting credit note, and stays separate.
+- Odoo CE core uses "İade/Fiyat Farkı" for generic `account.move` credit notes; Complete
+  uses the shorter **İade Faturası** on its own user-facing surfaces.
 
 ## Rules
 

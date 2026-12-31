@@ -69,6 +69,10 @@ the table says which word these modules use and why.
 | Partner | Cari (İş Ortağı in Community's base texts) |
 | Receivable / Payable | Alacak / Borç |
 | Invoice / Bill / Credit Note | Fatura / Tedarikçi Faturası / İade Faturası |
+
+> Owner decision 2026-12-31: `Credit Note` = **İade Faturası** on accounting/helpdesk
+> surfaces; the `hr_payroll` credit-note payslip flag keeps **Alacak Notu** (a separate payroll
+> concept). Applied in commit `0d6b270d`.
 | Due Date | Vade Tarihi |
 | Residual / Outstanding amount | Kalan Tutar / Açık Tutar |
 | Payment | Ödeme |
