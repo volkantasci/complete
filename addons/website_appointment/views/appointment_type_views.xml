@@ -1,0 +1,45 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="appointment_type_view_kanban_website">
+        <field eval="'appointment.type.view.kanban.website'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field ref="appointment.appointment_type_view_kanban" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//field[@name='category']">
+                <field name="is_published"/>
+                <field name="website_id"/>
+            </xpath>
+            <xpath position="inside" expr="//t[@t-name='card']/div">
+                <widget title="Published" bg_color="text-bg-success" name="web_ribbon" invisible="not is_published"/>
+            </xpath>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="appointment_type_view_tree_website">
+        <field eval="'appointment.type.view.list.website'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field ref="appointment.appointment_type_view_tree" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//list">
+                <field name="website_id" optional="hide" groups="website.group_multi_website"/>
+                <field name="is_published" optional="show" string="Published"/>
+            </xpath>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="appointment_type_view_form_website">
+        <field eval="'appointment.type.view.form.website'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field ref="appointment.appointment_type_view_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="before" expr="//form/header/button[@name='action_customer_preview']">
+                <button type="object" name="action_open_website" string="Go to Website" class="btn-secondary"/>
+            </xpath>
+            <xpath position="after" expr="//sheet/widget[@name='web_ribbon'][1]">
+                <widget title="Published" bg_color="text-bg-success" name="web_ribbon" invisible="not is_published"/>
+            </xpath>
+            <xpath position="after" expr="//page[@name='options']/group/group[@name='options_left']/field[@name='show_avatars']">
+                <field name="website_id" groups="website.group_multi_website"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

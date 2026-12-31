@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="hr_applicant_view_form_interview">
+        <field eval="'hr.applicant.view.form.interview'" name="name"/>
+        <field eval="'hr.applicant'" name="model"/>
+        <field ref="hr_recruitment.hr_applicant_view_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//header">
+                <button name="action_schedule_interview" string="Schedule Interview" type="object" class="btn-secondary" invisible="not email_from or not active"/>
+            </xpath>
+            <xpath position="inside" expr="//page[@name='application_details']/group">
+                <field name="interview_invite_url" readonly="1" groups="hr_recruitment.group_hr_recruitment_user" invisible="not interview_invite_code"/>
+                <field name="interview_type_id" readonly="1" groups="hr_recruitment.group_hr_recruitment_user" invisible="not interview_type_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="hr_kanban_view_applicant_interview">
+        <field eval="'hr.applicant.kanban.interview'" name="name"/>
+        <field eval="'hr.applicant'" name="model"/>
+        <field ref="hr_recruitment.hr_kanban_view_applicant" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//t[@t-name='menu']">
+                <a role="menuitem" name="action_schedule_interview" type="object" class="dropdown-item" invisible="not email_from or not active">Send Interview Link</a>
+            </xpath>
+        </field>
+    </record>
+</odoo>

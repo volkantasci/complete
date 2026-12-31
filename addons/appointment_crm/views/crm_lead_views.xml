@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="crm_lead_view_form_appointment">
+        <field eval="'crm.lead.view.form.appointment'" name="name"/>
+        <field eval="'crm.lead'" name="model"/>
+        <field ref="crm.crm_lead_view_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//div[hasclass('oe_button_box')]">
+                <button name="action_open_appointment_bookings" type="object" class="oe_stat_button" icon="calendar_today" invisible="not appointment_count">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="appointment_count"/></span>
+                        <span class="o_stat_text">Appointment Bookings</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

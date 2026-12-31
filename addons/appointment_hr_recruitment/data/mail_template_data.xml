@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="applicant_interview_schedule_mail_template" model="mail.template">
+            <field name="name">Recruitment: Schedule interview</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="subject">Schedule your interview: {{ object.job_id.name or object.partner_name or '' }}</field>
+            <field name="email_to">{{ object.email_from or '' }}</field>
+            <field name="email_from">{{ object.recruiter_id.work_email or object.company_id.email_formatted or '' }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="description">Set this template on an interview stage (or send it from the applicant) to let the applicant book their interview time slot.</field>
+            <field name="body_html" type="html">
+<div style="font-size: 13px; margin: 0px; padding: 0px;">
+    <p>Hello <t t-out="object.partner_name or ''"/>,</p>
+    <p>
+        Thank you for your interest in the <b t-out="object.job_id.name or object.company_id.name or ''"/> position.
+        We would like to invite you to an interview. Please pick a time slot that suits you:
+    </p>
+    <p style="margin: 16px 0;">
+        <a t-att-href="object.interview_invite_url"
+           t-attf-style="background-color: {{ object.company_id.email_secondary_color or '#875A7B' }}; text-decoration: none; color: {{ object.company_id.email_primary_color or '#FFFFFF' }}; padding: 8px 16px; border-radius: 5px; display: inline-block;">
+            Schedule my interview
+        </a>
+    </p>
+    <p>This scheduling page is private and only accessible through this link.</p>
+    <p>Best regards,<br/><t t-out="object.recruiter_id.name or object.company_id.name or ''"/></p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

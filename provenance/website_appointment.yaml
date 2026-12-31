@@ -1,0 +1,33 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: website_appointment
+track: original
+design_doc: docs/modules/services/ee1_appointment_bridges.md
+public_sources:
+  - 'Odoo 20 documentation: Appointment types (Options tab Website field, Published ribbon, publishing an appointment) - https://www.odoo.com/documentation/20.0/applications/productivity/appointments/appointment_types.html (raw: https://raw.githubusercontent.com/odoo/documentation/20.0/content/applications/productivity/appointments/appointment_types.rst)'
+  - 'Public Odoo 20 CE source (odoo-reference/community/odoo-20.0.post20261223): website/models/mixins.py (website.multi.mixin website_id, website.published.mixin), website/models/website_menu.py, website/controllers/main.py (website_force), website_hr_recruitment/models/hr_job.py (multi-website publication example)'
+implementer_sessions:
+  - d2f9ebd8-a255-4584-ab6e-8d4008c8d511
+overlap:
+  ratio: 0.0171
+  longest_run: 1
+  reviewed_matches:
+    - category: generic Odoo 20 framework boilerplate / documented field and xml-id names
+      summary: >-
+        Raw scan of all non-comment/non-import lines >=20 chars vs the public CE source tree:
+        16 matched / 145 eligible (0.1103), longest contiguous run 3 (class/_inherit,
+        @api.model_create_multi with super().create, ondelete, manifest keys, field names
+        is_published/website_id, render()/is_internal() idioms). Excluding generic framework
+        boilerplate: 2 matched / 117 eligible, ratio 0.0171, longest run 1. Matches below are
+        the boilerplate-excluded set plus the documented field/group names.
+      matches:
+        - 'appointment_type.py: return self.sudo().search(domain) (generic ORM search idiom)'
+        - 'appointment.py: if request.env.user._is_internal(): (generic public/user check)'
+        - 'views: field names is_published, website_id and website_id groups=website.group_multi_website (documented fields/group)'
+dates:
+  implemented: '2026-12-31'
+  verified: '2026-12-31'
+approvals:
+  - 'implementer: clean-room from public Odoo 20 docs and public CE source only; no EE source or private spec read; new auto_install bridge; no edits to complete/, other worktrees, or addons/appointment'
+  - 'tests: PASS - fresh DB ee1_appt_web1, website_appointment: 5 tests, 0 failed, 0 errors; together with base appointment suite: 18 tests, 0 failed, 0 errors (odoo -d ee1_appt_web1 -u appointment,website_appointment --test-tags /appointment,/website_appointment)'
+  - 'i18n: NOT DONE (tr.po not added in this pass)'
