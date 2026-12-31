@@ -24,6 +24,10 @@
     <record id="view_picking_type_barcode_kanban" model="ir.ui.view">
         <field name="name">stock.picking.type.barcode.kanban</field>
         <field name="model">stock.picking.type</field>
+        <!-- Below the standard stock.stock_picking_type_kanban (priority 16) so
+             default_view() keeps the standard Inventory Overview; the barcode
+             action below still selects this view explicitly. -->
+        <field name="priority">20</field>
         <field name="arch" type="xml">
             <kanban
                 class="o_cb_operations_kanban"
@@ -79,6 +83,10 @@
     <record id="view_picking_barcode_kanban" model="ir.ui.view">
         <field name="name">stock.picking.barcode.kanban</field>
         <field name="model">stock.picking</field>
+        <!-- Below the standard stock.stock_picking_kanban (priority 16) so
+             actions without an explicit view show the standard kanban; the
+             barcode action below still selects this view explicitly. -->
+        <field name="priority">20</field>
         <field name="arch" type="xml">
             <kanban
                 class="o_cb_picking_kanban"
