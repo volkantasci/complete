@@ -6,6 +6,8 @@ import {
     applyShowInvisibleMarker,
     consumeAutoClick,
     defineFieldLabel,
+    dropPositionForEvent,
+    extractPresentFieldNames,
     findLanguageLabel,
     getFieldLabel,
     isReportBlacklisted,
@@ -13,9 +15,15 @@ import {
     isStandardLayoutView,
     isTemplateOnlyNode,
     locateUniqueNode,
+    normalizeActionViews,
+    refreshSelectedNode,
+    REPORT_EDITOR_OVERLAY_CSS,
     reportFieldPath,
+    reportSelectionFromElement,
+    reportSourceViewForSelection,
     rendersElement,
     scheduleAutoClick,
+    sectionModelFacet,
     shouldShowTrackingOption,
     SHOW_INVISIBLE_CLASS,
 } from "../src/editor/studio_helpers";
@@ -178,5 +186,143 @@ describe("R27.2 bilingual language labels", () => {
         expect(findLanguageLabel(languages, "French").code).toBe("fr_FR");
         expect(findLanguageLabel(languages, "Spanish / Español").code).toBe("es_ES");
         expect(findLanguageLabel(languages, "German")).toBe(null);
+    });
+});
+
+describe("Issue #2 item 2 selected node refresh after edit", () => {
+    const arch = "<form><sheet><field name='name' invisible='1' required='1'/></sheet></form>";
+    test("new arch attrs replace stale selected attrs", () => {
+        const selected = {
+            tag: "field",
+            attrs: { name: "name" },
+            xpath: "//field[@name='name']",
+        };
+        const refreshed = refreshSelectedNode(arch, selected);
+        expect(refreshed.attrs.invisible).toBe("1");
+        expect(refreshed.attrs.required).toBe("1");
+        expect(refreshed.xpath).toBe("//field[@name='name']");
+    });
+
+    test("a missing node keeps the previous selection instead of crashing", () => {
+        const selected = { tag: "field", attrs: { name: "gone" }, xpath: "//field[@name='gone']" };
+        expect(refreshSelectedNode(arch, selected)).toBe(selected);
+        expect(refreshSelectedNode(arch, null)).toBe(null);
+    });
+
+    test("readonly state is re-read after save", () => {
+        const ro = "<form><field name='name' readonly='1' force_save='1'/></form>";
+        const refreshed = refreshSelectedNode(ro, {
+            tag: "field",
+            attrs: { name: "name" },
+            xpath: "//field[@name='name']",
+        });
+        expect(refreshed.attrs.readonly).toBe("1");
+    });
+});
+
+describe("Issue #2 item 8/9 existing fields catalog and nested fields", () => {
+    test("nested order-line fields are not counted as present on the form itself", () => {
+        const arch = `<form><sheet>
+            <field name="partner_id"/>
+            <field name="order_line"><list><field name="name"/><field name="product_id"/><field name="company_id"/></list></field>
+        </sheet></form>`;
+        const present = extractPresentFieldNames(arch);
+        expect(present).toInclude("partner_id");
+        expect(present).toInclude("order_line");
+        expect(present).not.toInclude("product_id");
+        expect(present).not.toInclude("company_id");
+        // `name` only appears nested: it must stay available for the order itself
+        expect(present).not.toInclude("name");
+    });
+
+    test("top-level fields at every nesting level are preserved", () => {
+        const arch = `<form><sheet><group><field name="name"/></group>
+            <notebook><page><field name="note"/></page></notebook></sheet></form>`;
+        const present = extractPresentFieldNames(arch);
+        expect(present).toEqual(["name", "note"]);
+    });
+});
+
+describe("Issue #2 item 5 report preview selection", () => {
+    const arch = `<div class="page"><div class="header"><h1 data-oe-id="7" data-oe-xpath="/t/div/h1" data-oe-model="ir.ui.view" data-oe-field="arch">Report</h1></div>
+        <p data-oe-id="7" data-oe-xpath="/t/div/p[1]"><em>unbranded</em></p><table class="table"><tr><td class="row">a</td></tr></table></div>`;
+
+    test("selection reads data-oe-id/xpath/model from the clicked element", () => {
+        const container = document.createElement("div");
+        container.innerHTML = arch;
+        const h1 = container.querySelector("h1");
+        const sel = reportSelectionFromElement(h1);
+        expect(sel.oeId).toBe(7);
+        expect(sel.oeXpath).toBe("/t/div/h1");
+        expect(sel.oeModel).toBe("ir.ui.view");
+        expect(sel.inHeaderFooter).toBe(true);
+        expect(sel.inReportBody).toBe(true);
+    });
+
+    test("clicking a nested field uses the nearest branded ancestor and a non-branded click still yields a selection", () => {
+        const container = document.createElement("div");
+        container.innerHTML = arch;
+        expect(reportSelectionFromElement(container.querySelector("p em")).oeXpath).toBe("/t/div/p[1]");
+        const table = container.querySelector("table");
+        const sel = reportSelectionFromElement(table);
+        expect(Boolean(sel)).toBe(true);
+        expect(sel.oeXpath).toBe("");
+        expect(reportSelectionFromElement(null)).toBe(null);
+    });
+
+    test("selection maps to the source view by id, then by xpath tag fallback", () => {
+        const views = [
+            { id: 3, name: "Layout", key: "web.external_layout", arch: "<t><div class=\"header\"/></t>" },
+            { id: 7, name: "Report Document", key: "studio_customization.report", arch: "<t><div class=page><h1/></div></t>" },
+        ];
+        expect(reportSourceViewForSelection(views, { oeId: 7 }).id).toBe(7);
+        expect(reportSourceViewForSelection(views, { oeId: 99, oeXpath: "/t/div[1]/h1[1]" }).id).toBe(7);
+        expect(reportSourceViewForSelection(views, { oeId: "" })).toBe(null);
+        expect(reportSourceViewForSelection(null, { oeId: 7 })).toBe(null);
+    });
+
+    test("overlay CSS has no permanent outlines or blue field backgrounds and highlights only hover/selection", () => {
+        expect(REPORT_EDITOR_OVERLAY_CSS).not.toInclude(".header, .article, .page, table, .row");
+        expect(REPORT_EDITOR_OVERLAY_CSS).not.toInclude("rgba(147, 197, 253, 0.35)");
+        expect(REPORT_EDITOR_OVERLAY_CSS).toInclude(".o_studio_re_hover");
+        expect(REPORT_EDITOR_OVERLAY_CSS).toInclude(".o_studio_re_selected");
+        expect(REPORT_EDITOR_OVERLAY_CSS).toInclude(".header svg, .footer svg");
+    });
+});
+
+describe("Issue #2 item 4 section action helpers", () => {
+    test("missing views are derived from view_mode", () => {
+        expect(normalizeActionViews({ view_mode: "kanban,list,form" }).views).toEqual([
+            [false, "kanban"],
+            [false, "list"],
+            [false, "form"],
+        ]);
+        const withViews = { view_mode: "list,form", views: [[5, "list"], [6, "form"]] };
+        expect(normalizeActionViews(withViews).views).toEqual([[5, "list"], [6, "form"]]);
+        expect(normalizeActionViews(null)).toBe(null);
+    });
+
+    test("model facet maps each section model to its model column", () => {
+        expect(sectionModelFacet("base.automation", "sale.order", 42)).toEqual({
+            field: "model_id",
+            value: 42,
+            label: "Model: sale.order",
+            domainFields: ["model_id", "model"],
+        });
+        expect(sectionModelFacet("ir.filters", "sale.order", false).value).toBe("sale.order");
+        expect(sectionModelFacet("ir.actions.report", "sale.order", false).field).toBe("model");
+        expect(sectionModelFacet("base.automation", "sale.order", false)).toBe(null);
+        expect(sectionModelFacet("ir.model", "ir.model", 1)).toBe(null);
+    });
+});
+
+describe("Issue #2 item 10 wide drop targets", () => {
+    test("drop position uses the midpoint along the row/column axis", () => {
+        const el = { getBoundingClientRect: () => ({ left: 100, top: 200, width: 80, height: 40 }) };
+        expect(dropPositionForEvent({ clientY: 205 }, el, "y")).toBe("before");
+        expect(dropPositionForEvent({ clientY: 235 }, el, "y")).toBe("after");
+        expect(dropPositionForEvent({ clientX: 110 }, el, "x")).toBe("before");
+        expect(dropPositionForEvent({ clientX: 170 }, el, "x")).toBe("after");
+        expect(dropPositionForEvent(null, el)).toBe("after");
     });
 });

@@ -57,30 +57,20 @@
             </t>
 
             <!-- Model-scoped secondary sections (Automations, Actions, Webhooks, Security, Filter Rules) -->
-            <div t-else="" class="flex-grow-1 overflow-auto p-3 bg-light">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="mb-0" t-out="this.state.sectionActionName or this.state.activeTab"/>
-                    <button type="button" class="btn btn-primary btn-sm" t-on-click="this.onOpenSectionInMainApp">
-                        Open Full Manager
-                    </button>
+            <t t-elif="this.state.sectionAction">
+                <StudioSectionView
+                    t-if="this.state.sectionAction.res_model and this.state.sectionAction.type === 'ir.actions.act_window'"
+                    action="this.state.sectionAction"
+                    modelName="this.resModel"
+                    modelId="this.state.sectionModelId"
+                    onBackToStudio.bind="this.onBackToStudioSection"
+                />
+                <div t-else="" class="flex-grow-1 overflow-auto p-3 text-muted">
+                    This section is not available for <strong t-out="this.resModel"/>.
                 </div>
-                <div t-if="this.state.sectionRows.length" class="list-group">
-                    <t t-foreach="this.state.sectionRows" t-as="row" t-key="row.id">
-                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                            <span class="fw-medium" t-out="row.display_name or row.name"/>
-                            <button
-                                type="button"
-                                class="btn btn-sm btn-outline-secondary"
-                                t-on-click="() => this.onOpenSectionRecord(row.id)"
-                            >
-                                Edit
-                            </button>
-                        </div>
-                    </t>
-                </div>
-                <div t-else="" class="alert alert-light border text-muted">
-                    No records configured for <strong t-out="this.resModel"/> yet.
-                </div>
+            </t>
+            <div t-else="" class="flex-grow-1 d-flex align-items-center justify-content-center text-muted">
+                Loading section...
             </div>
         </div>
     </t>

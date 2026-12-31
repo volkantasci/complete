@@ -124,8 +124,14 @@
                 >
                     <t t-foreach="this.parsed.groupColumns" t-as="col" t-key="col.key">
                         <div
-                            class="d-flex flex-column"
-                            t-att-class="{ 'o_studio_parent_group_outline': this.isGroupSelected(col) }"
+                            class="d-flex flex-column o_studio_group_col"
+                            t-att-class="{
+                                'o_studio_parent_group_outline': this.isGroupSelected(col),
+                                'o_studio_group_drag_active': this.state.dragOverKey === col.key + '_inside',
+                            }"
+                            t-on-dragover.prevent="() => this.setDragOver(col.key + '_inside')"
+                            t-on-dragleave="this.clearDragOver"
+                            t-on-drop.prevent="(ev) => this.onDropOnHook(col.xpath, 'inside', ev)"
                         >
                             <div
                                 class="o_studio_drop_hook"
@@ -140,7 +146,14 @@
                                     t-att-class="{
                                         'o_studio_selected': this.isSelected(fld.xpath),
                                         'o_studio_invisible_preview': fld.isInvisible,
+                                        'o_studio_row_drop_before': this.state.dragOverKey === fld.key + '_before',
+                                        'o_studio_row_drop_after': this.state.dragOverKey === fld.key + '_after',
                                     }"
+                                    draggable="true"
+                                    t-on-dragstart="(ev) => this.onFieldDragStart(fld, ev)"
+                                    t-on-dragover.prevent="(ev) => this.setRowDragOver(fld.key, ev)"
+                                    t-on-dragleave="this.clearDragOver"
+                                    t-on-drop.prevent="(ev) => this.onDropOnRow(fld.xpath, ev)"
                                     t-on-click.stop="() => this.props.onSelectNode(fld)"
                                 >
                                     <div class="o_studio_field_lbl" t-out="fld.label"/>
@@ -189,10 +202,27 @@
 
                     <div t-if="this.activePage" class="pt-3">
                         <t t-foreach="this.activePage.fields" t-as="pf" t-key="pf.key">
+                            <!-- Item 12: per-field drop hook before each notebook field (and row drop after) -->
+                            <div
+                                class="o_studio_drop_hook o_studio_nb_hook"
+                                t-att-class="{ 'o_drag_active': this.state.dragOverKey === pf.key + '_before_hook' }"
+                                t-on-dragover.prevent="() => this.setDragOver(pf.key + '_before_hook')"
+                                t-on-dragleave="this.clearDragOver"
+                                t-on-drop.prevent="(ev) => this.onDropOnHook(pf.xpath, 'before', ev)"
+                            />
                             <div
                                 t-if="pf.isOne2Many"
-                                class="o_studio_editable_node border rounded p-2 mb-3"
-                                t-att-class="{ 'o_studio_selected': this.isSelected(pf.xpath) }"
+                                class="o_studio_editable_node border rounded p-2 mb-3 o_studio_nb_field"
+                                t-att-class="{
+                                    'o_studio_selected': this.isSelected(pf.xpath),
+                                    'o_studio_row_drop_before': this.state.dragOverKey === pf.key + '_before',
+                                    'o_studio_row_drop_after': this.state.dragOverKey === pf.key + '_after',
+                                }"
+                                draggable="true"
+                                t-on-dragstart="(ev) => this.onFieldDragStart(pf, ev)"
+                                t-on-dragover.prevent="(ev) => this.setRowDragOver(pf.key, ev)"
+                                t-on-dragleave="this.clearDragOver"
+                                t-on-drop.prevent="(ev) => this.onDropOnRow(pf.xpath, ev)"
                                 t-on-click.stop="() => this.props.onSelectNode(pf)"
                             >
                                 <table class="table table-sm mb-0 small">
@@ -238,8 +268,17 @@
                             </div>
                             <div
                                 t-elif="pf.isTaxTotals"
-                                class="o_studio_editable_node d-flex justify-content-end mb-2"
-                                t-att-class="{ 'o_studio_selected': this.isSelected(pf.xpath) }"
+                                class="o_studio_editable_node d-flex justify-content-end mb-2 o_studio_nb_field"
+                                t-att-class="{
+                                    'o_studio_selected': this.isSelected(pf.xpath),
+                                    'o_studio_row_drop_before': this.state.dragOverKey === pf.key + '_before',
+                                    'o_studio_row_drop_after': this.state.dragOverKey === pf.key + '_after',
+                                }"
+                                draggable="true"
+                                t-on-dragstart="(ev) => this.onFieldDragStart(pf, ev)"
+                                t-on-dragover.prevent="(ev) => this.setRowDragOver(pf.key, ev)"
+                                t-on-dragleave="this.clearDragOver"
+                                t-on-drop.prevent="(ev) => this.onDropOnRow(pf.xpath, ev)"
                                 t-on-click.stop="() => this.props.onSelectNode(pf)"
                             >
                                 <t t-set="taxRows" t-value="this.formatTaxTotals(pf)"/>
@@ -256,11 +295,18 @@
                             </div>
                             <div
                                 t-else=""
-                                class="o_studio_field_row o_studio_editable_node"
+                                class="o_studio_field_row o_studio_editable_node o_studio_nb_field"
                                 t-att-class="{
                                     'o_studio_selected': this.isSelected(pf.xpath),
                                     'o_studio_invisible_preview': pf.isInvisible,
+                                    'o_studio_row_drop_before': this.state.dragOverKey === pf.key + '_before',
+                                    'o_studio_row_drop_after': this.state.dragOverKey === pf.key + '_after',
                                 }"
+                                draggable="true"
+                                t-on-dragstart="(ev) => this.onFieldDragStart(pf, ev)"
+                                t-on-dragover.prevent="(ev) => this.setRowDragOver(pf.key, ev)"
+                                t-on-dragleave="this.clearDragOver"
+                                t-on-drop.prevent="(ev) => this.onDropOnRow(pf.xpath, ev)"
                                 t-on-click.stop="() => this.props.onSelectNode(pf)"
                             >
                                 <div class="o_studio_field_lbl" t-out="pf.label"/>
