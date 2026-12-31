@@ -204,6 +204,9 @@ COMPATIBILITY_NAMES = frozenset({
     "helpdesk_repair",  # slice 039-wave-e5a-helpdesk-bridges
     "helpdesk_sale_loyalty",  # slice 039-wave-e5a-helpdesk-bridges
     "website_helpdesk_sale_loyalty",  # slice 039-wave-e5a-helpdesk-bridges
+    "website_appointment",  # ee-parity-r1 P1-A appointment bridges
+    "appointment_crm",  # ee-parity-r1 P1-A appointment bridges
+    "appointment_hr_recruitment",  # ee-parity-r1 P1-A appointment bridges
     "helpdesk_sms",  # slice 039-wave-e5a-helpdesk-bridges
 })
 LICENSES = {"AGPL-3", "LGPL-3"}

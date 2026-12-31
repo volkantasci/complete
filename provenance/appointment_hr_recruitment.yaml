@@ -1,0 +1,33 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: appointment_hr_recruitment
+track: original
+design_doc: docs/modules/services/ee1_appointment_bridges.md
+public_sources:
+  - 'Odoo 20 documentation: Schedule interviews (Meetings smart button states, Schedule Interview from applicant form and Applications kanban, Recruitment: Schedule interview email template, self-service scheduling link) - https://www.odoo.com/documentation/20.0/applications/hr/recruitment/schedule_interviews.html (raw: https://raw.githubusercontent.com/odoo/documentation/20.0/content/applications/hr/recruitment/schedule_interviews.rst)'
+  - 'Public Odoo 20 CE source (odoo-reference/community/odoo-20.0.post20261223): hr_recruitment/models/hr_applicant.py (meeting_ids, meeting_display_text/date, action_create_meeting), hr_recruitment/models/hr_recruitment_stage.py (template_id), hr_recruitment/models/calendar.py (applicant_id), hr_recruitment/data/mail_template_data.xml (applicant mail templates)'
+implementer_sessions:
+  - d2f9ebd8-a255-4584-ab6e-8d4008c8d511
+overlap:
+  ratio: 0.015
+  longest_run: 1
+  reviewed_matches:
+    - category: generic Odoo 20 framework boilerplate against public CE source
+      summary: >-
+        Raw scan of all non-comment/non-import lines >=20 chars vs the public CE source tree:
+        35 matched / 204 eligible (0.1716), longest contiguous run 3 (class/_inherit,
+        @api.model_create_multi with super().create, ondelete/index attributes, manifest data
+        paths, mail.template XML tags, message_post/subtype_xmlid calls, field declarations).
+        Excluding generic framework boilerplate: 2 matched / 133 eligible, ratio 0.015,
+        longest run 1. No business logic matches.
+      matches:
+        - 'appointment_type.py: is_published False (documented private appointment type flag)'
+        - 'hr_applicant.py: applicant.message_post( (generic mail.thread call)'
+        - 'mail_template_data.xml: model_id hr_recruitment.model_hr_applicant, use_default_to False, body_html/auto_delete (generic mail.template tags)'
+dates:
+  implemented: '2026-12-31'
+  verified: '2026-12-31'
+approvals:
+  - 'implementer: clean-room from public Odoo 20 docs and public CE source only; no EE source or private spec read; new auto_install bridge; no edits to complete/, other worktrees, addons/appointment or hr_recruitment'
+  - 'tests: PASS - fresh DB ee1_appt_hr1, appointment_hr_recruitment: 7 tests, 0 failed, 0 errors (odoo -d ee1_appt_hr1 -u appointment_hr_recruitment --test-tags /appointment_hr_recruitment)'
+  - 'i18n: NOT DONE (tr.po not added in this pass)'

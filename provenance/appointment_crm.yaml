@@ -1,0 +1,35 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: appointment_crm
+track: original
+design_doc: docs/modules/services/ee1_appointment_bridges.md
+public_sources:
+  - 'Odoo 20 documentation: Create opportunities from appointments - https://www.odoo.com/documentation/20.0/applications/productivity/appointments/create-opps.html (raw: https://raw.githubusercontent.com/odoo/documentation/20.0/content/applications/productivity/appointments/create-opps.rst)'
+  - 'Odoo 20 documentation: Appointment types, Options tab (Create Opportunity checkbox) - https://www.odoo.com/documentation/20.0/applications/productivity/appointments/appointment_types.html'
+  - 'Public Odoo 20 CE source (odoo-reference/community/odoo-20.0.post20261223): crm/models/crm_lead.py (contact_name, partner_name, email_from, phone, description, user_id, type), crm/models/calendar.py (opportunity_id), crm/views/crm_lead_views.xml (button box)'
+implementer_sessions:
+  - d2f9ebd8-a255-4584-ab6e-8d4008c8d511
+overlap:
+  ratio: 0.009
+  longest_run: 1
+  reviewed_matches:
+    - category: generic Odoo 20 framework boilerplate against public CE source
+      summary: >-
+        Raw scan of all non-comment/non-import lines >=20 chars vs the public CE source tree:
+        15 matched / 133 eligible (0.1128), longest contiguous run 3. Every match is generic
+        framework boilerplate (class/_inherit declarations, @api.model_create_multi with
+        super().create, ondelete/index field attributes, manifest data path/auto_install keys,
+        one ir.actions.act_window dict, one o_stat_info div). No business logic matches;
+        boilerplate-excluded ratio 0.0 (0 matched).
+      matches:
+        - 'manifest: views/crm_lead_views.xml, auto_install'
+        - 'calendar_event.py: class CalendarEvent/_inherit; index=btree_not_null; ondelete=set null; @api.model_create_multi/def create/events = super().create (x2)'
+        - 'crm_lead.py: class CrmLead/_inherit; act_window type dict'
+        - 'views/crm_lead_views.xml: o_stat_info div'
+dates:
+  implemented: '2026-12-31'
+  verified: '2026-12-31'
+approvals:
+  - 'implementer: clean-room from public Odoo 20 docs and public CE source only; no EE source or private spec read; new auto_install bridge; no edits to complete/ or other worktrees'
+  - 'tests: PASS - fresh DB ee1_appt_crm2, appointment_crm: 5 tests, 0 failed, 0 errors (odoo -d ee1_appt_crm2 -u appointment_crm --test-tags /appointment_crm)'
+  - 'i18n: NOT DONE (tr.po not added in this pass)'
