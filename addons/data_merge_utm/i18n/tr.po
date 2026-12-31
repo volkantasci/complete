@@ -1,0 +1,66 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* data_merge_utm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 17:25+0000\n"
+"PO-Revision-Date: 2026-12-31 17:35+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: data_merge_utm
+#: model:ir.module.module,description:base.module_data_merge_utm
+msgid ""
+"# UTM Deduplication (`data_merge_utm`)\n"
+"\n"
+"Auto-installed bridge (`depends: data_merge, utm`) that enables Complete's Data\n"
+"Cleaning deduplication engine for the **UTM Tracker** models: `utm.source`,\n"
+"`utm.medium` and `utm.campaign`.\n"
+"\n"
+"## What it does\n"
+"\n"
+"- Seeds three deduplication rules (**UTM Source**, **UTM Medium**, **UTM Campaign**)\n"
+"  matched on `Name` (case/accent-insensitive when PostgreSQL `unaccent` is available,\n"
+"  exact otherwise).\n"
+"- Makes the three models available to the Duplicates dashboard, the **Deduplicate**\n"
+"  button and the contextual **Merge** action (`data_merge.record.action_deduplicates`).\n"
+"- Merges duplicate UTM records with the generic engine: references move to the master\n"
+"  record, the master chatter logs the merge, and duplicate records are archived.\n"
+"  `utm.source`/media/campaign names are unique per model; look-alike duplicates that\n"
+"  differ only by case or accent are found by the accent-insensitive rule.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`"
+msgstr ""
+"# UTM Tekilleştirme (`data_merge_utm`)\n"
+"\n"
+"Complete'in Veri Temizleme tekilleştirme motorunu **UTM Tracker** modelleri için etkinleştiren otomatik kurulan köprü (`depends: data_merge, utm`): `utm.source`, `utm.medium` ve `utm.campaign`.\n"
+"\n"
+"## Ne yapar\n"
+"\n"
+"- `Name` üzerinden eşleşen üç tekilleştirme kuralı (**UTM Kaynak**, **UTM Medium**, **UTM Kampanyası**) oluşturur (PostgreSQL `unaccent` kullanılabilirse büyük/küçük harf ve aksan duyarsız, aksi halde tam eşleşme).\n"
+"- Üç modeli Yinelenenler panosuna, **Tekilleştir** düğmesine ve bağlamsal **Birleştir** eylemine (`data_merge.record.action_deduplicates`) sunar.\n"
+"- Yinelenen UTM kayıtlarını genel motorla birleştirir: referanslar ana kayda taşınır, ana kaydın sohbeti birleştirmeyi kaydeder ve yinelenen kayıtlar arşivlenir. `utm.source`/medya/kampanya adları model başına benzersizdir; yalnızca büyük/küçük harf veya aksanda farklılaşan benzer yinelenenler aksan duyarsız kuralla bulunur.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`"
+
+#. module: data_merge_utm
+#: model:ir.module.module,shortdesc:base.module_data_merge_utm
+msgid "UTM Deduplication"
+msgstr "UTM Tekilleştirme"
+
+#. module: data_merge_utm
+#: model:ir.module.module,summary:base.module_data_merge_utm
+msgid "Enable Data Cleaning deduplication for UTM sources, mediums and campaigns"
+msgstr "UTM kaynakları, ortamları ve kampanyaları için Veri Temizleme tekilleştirmesini etkinleştirin"
