@@ -10,7 +10,7 @@ public_sources:
   - 'Public Odoo 20 docs/change explorer for the public field names: appointment.type.has_payment_step (Up-front Payment), product_id (Booking Product), product_currency_id; public forum/blog guidance that the option picks a service product, charges its price at booking and links to Configure Payment Providers'
   - 'Public CE account tests (account/tests/common.py, account_payment/tests/common.py): chart loading and payment_transaction post-processing setup patterns'
 implementer_sessions:
-  - PENDING-SESSION
+  - da787c20-f0fd-4832-a68a-e1fa3e563507
 overlap:
   ratio: 0.0331
   longest_run: 3

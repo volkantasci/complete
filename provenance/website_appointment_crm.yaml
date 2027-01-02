@@ -9,7 +9,7 @@ public_sources:
   - 'Public Odoo 20 CE source (odoo-reference/community/odoo-20.0.post20261223): utm/models/utm_mixin.py (tracking cookies odoo_utm_source/medium/campaign, _find_or_create_record), utm/models/ir_http.py (_set_utm), crm/models/crm_lead.py (utm.mixin inheritance, campaign_id/medium_id/source_id), crm/views/crm_lead_views.xml (Marketing group), website_crm/models/crm_lead.py, website/models/website.py'
   - 'Complete EE-1 bridge sources in the worktree: addons/appointment_crm (create_opportunity, _appointment_crm_build_opportunity), addons/website_appointment (website_id, is_published)'
 implementer_sessions:
-  - PENDING-SESSION
+  - da787c20-f0fd-4832-a68a-e1fa3e563507
 overlap:
   ratio: 0.0074
   longest_run: 2
