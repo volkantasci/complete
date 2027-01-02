@@ -1,6 +1,6 @@
 # Odoo 20.0 EE Parity
 
-_Assessment date: 2026-12-31 · code tip `406e09e7` (EE-2 merged; full CI pending; EE-1 CI run `52993505240` 6/6 green; gateway `d9d29f7`) · baseline v1: [Verified Scorecard v1](ee-parity-scorecard.md)_
+_Assessment date: 2026-12-31 · code tip `68516291` (EE-2 CI run `53290826260` 6/6 green; EE-1 CI run `52993505240` 6/6 green; gateway `d9d29f7`) · baseline v1: [Verified Scorecard v1](ee-parity-scorecard.md)_
 
 Complete aims to cover the self-hostable, behaviour-level functionality of **Odoo 20.0 Enterprise** on Community Edition — and to lead where open, self-hosted or Türkiye-specific capability matters. This page records what "parity" means today, where Complete leads, where gaps remain, and how the next wave will close them. It is a public-source assessment, not a marketing checklist. The per-app evidence, evidence tiers, decision register and delta process are in **[Verified Scorecard v1](ee-parity-scorecard.md)**.
 
@@ -42,7 +42,7 @@ These are dimensions where Complete is ahead of, or structurally different from,
 - [Odoo IAP catalogue](https://iap.odoo.com/iap/all-in-app-services) — 19 listed in-app services; [Odoo Apps Store](https://apps.odoo.com/apps/modules/browse?series=20.0).
 - Independent secondary analyses: [OCA blog](https://www.odoo-community.org/blog/news-updates-1/odoo-20-what-is-actually-in-community-257) and the [public 20.0 CE release-notes classification](https://smaddlsoft.github.io/odoo-community-release-notes/v20/) (module-license evidence and item split).
 
-**Internal evidence (checked against the Complete tree on 2026-12-31 / 2027-01-02):** 352 co-installed modules, 240 provenance records (effective 189 clean-room, 43 original, 8 regulatory), 352 `tr.po` files, 1,448 screenshots, docs and CI state at code tip `406e09e7` (EE-2 merged; full CI pending; EE-1 CI run `52993505240` 6/6 green; gateway `d9d29f7`) and previous green CI runs including `52955669541` (6/6). Module mapping is name/README-level; it is not a per-feature certification. The per-app scorecard adds test-file evidence, recorded suite runs, evidence tiers and corrections.
+**Internal evidence (checked against the Complete tree on 2026-12-31 / 2027-01-02):** 352 co-installed modules, 240 provenance records (effective 189 clean-room, 43 original, 8 regulatory), 352 `tr.po` files, 1,448 screenshots, docs and CI state at code tip `68516291` (EE-2 CI run `53290826260` 6/6 green; EE-1 CI run `52993505240` 6/6 green; gateway `d9d29f7`) and previous green CI runs including `52955669541` (6/6). Module mapping is name/README-level; it is not a per-feature certification. The per-app scorecard adds test-file evidence, recorded suite runs, evidence tiers and corrections.
 
 **Clean-room:** no Odoo Enterprise source was read for this page. All EE facts come from public documentation, release notes, the public CE repository, the IAP catalogue and public third-party analyses. Comparisons are behaviour-level.
 

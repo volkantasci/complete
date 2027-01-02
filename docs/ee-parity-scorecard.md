@@ -289,7 +289,7 @@ Append one section per wave, newest first. Keep the baseline rows stable; add a 
 
 ## Delta — 2027-01-02 · EE-2 batch 2 + AI P1
 
-- **Header:** Complete base `406e09e7` (+ `b4c5864c` test alignment); gateway repo `d9d29f7`; EE public baseline date 2026-12-31 (public counts unchanged); full CI pending at publish.
+- **Header:** Complete base `406e09e7` + test-only CI fixes `b3334687`/`68516291`; gateway repo `d9d29f7`; EE public baseline date 2026-12-31 (public counts unchanged); full CI run `53290826260` 6/6 green (earlier runs `53279087084`/`53286270162` fixed test-only in `b3334687`/`68516291`).
 - **Owner decisions recorded in this delta:** P-01…P-13 accepted per recommendations; A-01…A-07: OpenRouter provider, `deepseek/deepseek-v4.1-flash-1214` model, `OPENROUTER_API_KEY` handling, image generation deprioritized, AI P1 scope, EE-2 scope (see §4(b) and §4(b-2), commit `f5bc8c00`).
 - **Rubric version:** unchanged (v1).
 - **New evidence:**
@@ -318,11 +318,11 @@ Append one section per wave, newest first. Keep the baseline rows stable; add a 
 - **Still open:** AI agentic P2, website importer/page assistant, CRM extras, carriers/marketplaces, industries, non-TR localizations/payroll/EDI, R1 gaps/provenance refresh, GİB live acceptance, quote-extras verification, live OpenRouter smoke.
 - **Corrections to `docs/ee-parity.md`:** matrix/status updates for AI, appointments, holiday/subscription bridges, `website_sign`, `data_merge`, counts; decisions register updated.
 - **Decisions:** P-01…P-13 + A-01…A-07 recorded 2027-01-02; no new pending owner decisions for batch 2.
-- **CI / test evidence:** full CI pending push; merged-DB suites AI 59 + bridges 68 + appointment 44; `make gate` 781; test declarations 6,746; gateway pytest 321.
+- **CI / test evidence:** full CI run `53290826260` 6/6 green for `68516291`; merged-DB suites AI 59 + bridges 68 + appointment 44; `make gate` 781; test declarations 6,746; gateway pytest 321.
 - **Reviewer:** supervisor — DONE; eight WOA reviews 100/100 TRUSTED WITH NOTES (gateway, AI platform, AI web, appointment, holiday, subscription, web-data, i18n).
 - **Next delta focus:** push Complete + gateway; full CI; P2 AI agentic, CRM extras, carriers/marketplaces, industries, non-TR localizations; live OpenRouter smoke when the key is available.
 
 ---
 
-**Verified at:** Complete `406e09e7` (feature code `01a6266c` + EE-2; baseline v1 at code tip `a687da09`), 2026-12-31; EE-1 and EE-2 deltas appended.
+**Verified at:** Complete `68516291` (EE-1 at `406e09e7`; EE-2 + test-only CI fixes `b3334687`/`68516291`; baseline v1 at `a687da09`), 2027-01-02; EE-1 and EE-2 deltas appended.
 
