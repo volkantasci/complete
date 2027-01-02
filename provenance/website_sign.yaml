@@ -8,7 +8,7 @@ public_sources:
 - 'Complete worktree addons/sign (controllers/main.py public /sign/document route, models/sign_request.py, models/sign_template.py) and addons/website (website.layout, website.page) — public CE/Complete source'
 - 'Public Odoo 20 documentation lists old Enterprise module name website_sign; no EE source or private spec was read'
 implementer_sessions:
-- PENDING-SESSION
+- 934af4b1-e890-4652-9992-30b06d9b3faa
 overlap:
   ratio: 0
   longest_run: 0
