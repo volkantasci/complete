@@ -1,0 +1,82 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="planning_slot_list_on_time_off" model="ir.ui.view">
+        <field name="name">planning.slot.list.on.time.off</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.complete_planning_slot_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='resource_ids']" position="after">
+                <field name="on_time_off" widget="badge" decoration-warning="on_time_off == 'requested'" decoration-danger="on_time_off == 'approved'" optional="show"/>
+                <field name="time_off_warning" optional="hide"/>
+            </xpath>
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-warning">on_time_off == 'requested'</attribute>
+                <attribute name="decoration-danger">on_time_off == 'approved'</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="planning_slot_search_on_time_off" model="ir.ui.view">
+        <field name="name">planning.slot.search.on.time.off</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.complete_planning_slot_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='needs_attention']" position="after">
+                <filter name="on_time_off" string="On Time Off" domain="[('on_time_off', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="planning_slot_form_on_time_off" model="ir.ui.view">
+        <field name="name">planning.slot.form.on.time.off</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.complete_planning_slot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_planning_conflict_banner')]" position="after">
+                <div class="alert alert-warning d-flex align-items-center gap-2 mb-2 mx-3 mt-2 rounded o_planning_time_off_banner" invisible="not time_off_warning" role="alert">
+                    <i class="oi" data-icon="warning" title="Warning"/>
+                    <span><field nolabel="1" readonly="1" name="time_off_warning"/></span>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field invisible="True" name="time_off_warning"/>
+                <field invisible="True" name="on_time_off"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="planning_slot_gantt_on_time_off" model="ir.ui.view">
+        <field name="name">planning.slot.gantt.on.time.off</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.complete_planning_slot_gantt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//gantt" position="attributes">
+                <attribute name="decoration-danger">overlap_slot_count &gt; 0 or on_time_off == 'approved'</attribute>
+                <attribute name="decoration-warning">publication_warning or time_off_warning or (request_to_switch and not is_past) or resources_without_correct_role_count &gt; 0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="after">
+                <field invisible="1" name="on_time_off"/>
+                <field invisible="1" name="time_off_warning"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="planning_slot_kanban_on_time_off" model="ir.ui.view">
+        <field name="name">planning.slot.kanban.on.time.off</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.complete_planning_slot_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="time_off_warning"/>
+                <field name="on_time_off"/>
+            </xpath>
+            <xpath expr="//t[@t-name='card']/div/footer" position="before">
+                <div class="d-flex align-items-center gap-1 small text-warning" t-if="record.time_off_warning.raw_value">
+                    <i class="oi" data-icon="warning" style="font-size: 14px;" title="Time Off"/>
+                    <span class="text-truncate"><field name="time_off_warning"/></span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

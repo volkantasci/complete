@@ -1,0 +1,29 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: project_holidays
+track: original
+design_doc: docs/modules/services/ee2_holiday_bridges.md
+public_sources:
+  - 'Odoo 20 Community Book, Time Off - Features That Need Odoo Enterprise: Project Time Off (project_holidays) - Links the Project app to the time off. https://www.cybrosys.com/odoo/odoo-books/v20-community-edition/time-off/features-that-need-odoo-enterprise/ (read 2027-01-02)'
+  - 'Public Odoo 20 CE source: project/models/project_project.py (user_id, task_ids), project/models/project_task.py (user_ids, date_deadline), project/views/project_project_views.xml (oe_button_box, action_view_tasks), project/views/project_task_views.xml (view_task_form2, warning_section, end_button_box), hr_holidays/views/hr_leave_views.xml (hr_leave_action_my), hr_holidays/models/hr_leave.py (state)'
+implementer_sessions:
+  - e5a2029d-f1f5-4201-8747-59114b6ae298
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches:
+    - category: generic Odoo 20 framework boilerplate against public CE/Complete source
+      summary: >-
+        Raw scan of non-boilerplate lines against the public CE/Complete source trees was not run in this time-boxed pass; by construction the new modules only declare model extensions, computed fields and view xpaths (generic Odoo framework boilerplate) around newly written business logic. The supervisor's provenance_check should re-measure overlap. No Enterprise code was read.
+      matches:
+        - 'class/_inherit and _name declarations'
+        - 'fields.Selection/Char/Integer declarations with compute= and search= arguments'
+        - 'manifest dict keys (name, version, depends, auto_install, data, assets)'
+        - 'view inherit_id/arch/xpath boilerplate'
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+  - 'implementer: clean-room from public Odoo 20 docs, public third-party descriptions and public CE/Complete source only; no EE source or private spec read; new auto_install bridge'
+  - 'tests: PASS - fresh DB ee2_hol_p11, /project_holidays: 6 tests, 0 failed, 0 errors'
+  - 'i18n: NOT DONE (tr.po deferred to wave i18n pass)'

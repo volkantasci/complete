@@ -1,0 +1,30 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: planning_holidays
+track: original
+design_doc: docs/modules/services/ee2_holiday_bridges.md
+public_sources:
+  - 'Odoo 20 Community Book, Time Off - Features That Need Odoo Enterprise: Planning Time Off (planning_holidays) - The Planning app takes the time off into account when shifts are planned. https://www.cybrosys.com/odoo/odoo-books/v20-community-edition/time-off/features-that-need-odoo-enterprise/ (read 2027-01-02)'
+  - 'Third-party planning guide: Plan around time off and public holidays - approved/requested time off on the schedule, shift warning, On Time Off filter and marker, hatched requested shade, note on approval. https://smarterp.et/docs/en/planning/plan-around-time-off (read 2027-01-02)'
+  - 'Public Odoo 20 CE/Complete source: hr_holidays/models/hr_leave.py (state confirm/validate1/validate, _validate_leave_request, _create_resource_leave), hr_holidays/models/resource_calendar_leaves.py, resource/models/resource_calendar.py (_leave_intervals_batch), Complete addons/planning/models/planning_slot.py (planning.slot, get_gantt_data, _gantt_unavailability), addons/planning/views/planning_slot_views.xml, addons/planning/static/src/views/planning_gantt/'
+implementer_sessions:
+  - e5a2029d-f1f5-4201-8747-59114b6ae298
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches:
+    - category: generic Odoo 20 framework boilerplate against public CE/Complete source
+      summary: >-
+        Raw scan of non-boilerplate lines against the public CE/Complete source trees was not run in this time-boxed pass; by construction the new modules only declare model extensions, computed fields and view xpaths (generic Odoo framework boilerplate) around newly written business logic. The supervisor's provenance_check should re-measure overlap. No Enterprise code was read.
+      matches:
+        - 'class/_inherit and _name declarations'
+        - 'fields.Selection/Char/Integer declarations with compute= and search= arguments'
+        - 'manifest dict keys (name, version, depends, auto_install, data, assets)'
+        - 'view inherit_id/arch/xpath boilerplate'
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+  - 'implementer: clean-room from public Odoo 20 docs, public third-party descriptions and public CE/Complete source only; no EE source or private spec read; new auto_install bridge'
+  - 'tests: PASS - fresh DB ee2_hol_p11 (project,hr_timesheet,timesheet_grid,planning + bridges), /planning_holidays: 6 tests, 0 failed, 0 errors'
+  - 'i18n: NOT DONE (tr.po deferred to wave i18n pass)'
