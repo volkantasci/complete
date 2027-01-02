@@ -213,6 +213,8 @@ COMPATIBILITY_NAMES = frozenset({
     "data_merge_helpdesk",  # slice ee1-p1b-data-merge
     "data_merge_project",  # slice ee1-p1b-data-merge
     "data_merge_utm",  # slice ee1-p1b-data-merge
+    "website_sign",  # slice ee2-web-data
+    "data_merge_stock_account",  # slice ee2-web-data
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
