@@ -1,0 +1,21 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_ai_transcription
+track: original
+design_doc: docs/modules/ai/ee2_ai_web.md
+public_sources:
+- 'Odoo 20 documentation content/applications/productivity/ai/voice.rst (AI voice transcription: transcripts in Description/Notes fields and Knowledge articles; recorded audio discarded after transcription)'
+- 'odoo-ai-gateway repository (read-only): app/main.py POST /api/odoo_ai/1/get_transcription, app/service.py::transcription (audio base64, mimetype, language -> {text}), app/provider.py::transcribe (OpenAI-compatible /audio/transcriptions), app/protocol.py JSON-RPC envelope/error codes, README.md transcription section'
+- 'complete_ai_gateway JSON-RPC client and complete_ai_transcription UI conventions from Odoo 20 Community mail.thread/mail.mt_note chatter'
+implementer_sessions:
+- 1d312ab7-a36a-44c2-8ec2-03328293c5ea
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+- 'owner: EE-2 P1 AI web scope approved (2027-01-02) — work order ee2-ai-web.md'
+- 'odoo_tests: PASS fresh DB ee2_aiweb_1250: 0 failed, 0 error(s) of 18 tests (complete_ai_website 13, complete_ai_transcription 9; gateway transcribe test run separately)'
