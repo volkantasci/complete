@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_website_sign" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.website.sign</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sign.res_config_settings_view_form_sign"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//block[@name='sign_settings']" position="inside">
+                    <setting
+                        id="website_sign_enabled_setting"
+                        string="Website Signature Requests"
+                        help="Let website visitors request an electronic signature from /sign/request"
+                    >
+                        <field name="website_sign_enabled"/>
+                    </setting>
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>

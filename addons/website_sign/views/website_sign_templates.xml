@@ -1,0 +1,75 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="website_sign_request_page" name="Website Sign Request">
+        <t t-call="website.layout">
+            <t t-set="title">Request an electronic signature</t>
+            <div id="wrap" class="oe_structure o_wsign_page py-5">
+                <div class="container" style="max-width: 720px;">
+                    <h1 class="fw-bold mb-3">Request an electronic signature</h1>
+                    <p class="text-muted mb-4">
+                        Choose a document, tell us who you are, and open the secure signing page.
+                    </p>
+                    <div t-if="errors" class="alert alert-danger o_wsign_errors" role="alert">
+                        <ul class="mb-0">
+                            <li t-foreach="errors" t-as="error" t-out="error"/>
+                        </ul>
+                    </div>
+                    <div t-if="not enabled" class="alert alert-warning">
+                        Signature requests are currently disabled.
+                    </div>
+                    <div t-if="not templates" class="alert alert-info o_wsign_empty">
+                        No signature documents are available yet.
+                    </div>
+                    <form t-if="templates" method="post" action="/sign/request" class="o_wsign_form card p-4 shadow-sm">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="mb-3">
+                            <label class="form-label" for="o_wsign_template">Document</label>
+                            <select id="o_wsign_template" name="template_id" class="form-select">
+                                <option value="">Select a document…</option>
+                                <option t-foreach="templates" t-as="tpl" t-att-value="tpl.id" t-att-selected="str(tpl.id) == values.get('template_id')" t-out="tpl.name"/>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="o_wsign_name">Full name</label>
+                            <input id="o_wsign_name" name="name" type="text" class="form-control" required="required" t-att-value="values.get('name')"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="o_wsign_email">Email</label>
+                            <input id="o_wsign_email" name="email" type="email" class="form-control" required="required" t-att-value="values.get('email')"/>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input id="o_wsign_terms" name="accepted_terms" value="1" type="checkbox" class="form-check-input"/>
+                            <label class="form-check-label" for="o_wsign_terms">I agree to sign this document electronically.</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary o_wsign_submit">Open signing page</button>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="website_sign_request_done" name="Website Sign Request Ready">
+        <t t-call="website.layout">
+            <t t-set="title">Your document is ready to sign</t>
+            <div id="wrap" class="oe_structure o_wsign_done py-5">
+                <div class="container text-center" style="max-width: 640px;">
+                    <h1 class="fw-bold mb-3">Your document is ready</h1>
+                    <p class="text-muted">
+                        Reference <strong t-out="sign_request.reference"/> has been prepared for you.
+                    </p>
+                    <a t-attf-href="{{sign_document_url}}" class="btn btn-primary btn-lg o_wsign_open">
+                        Open the signing page
+                    </a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <record model="website.page" id="website_sign_request_page_record">
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="False"/>
+        <field name="url" eval="'/sign/request'"/>
+        <field ref="website_sign_request_page" name="view_id"/>
+    </record>
+</odoo>
