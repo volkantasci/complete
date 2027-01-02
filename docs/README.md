@@ -24,7 +24,7 @@ Complete rebuilds Odoo 20.0 Enterprise functionality as clean-room, AGPL-3.0 mod
 | **Services, planning & field service** | [Services](modules/services/services.md) · [EE-1 Appointment bridges](modules/services/ee1_appointment_bridges.md) |
 | **Productivity, documents & studio** | [Productivity](modules/productivity/productivity.md) · [EE-1 Data Merge](modules/productivity/ee1_data_merge.md) · [Studio](modules/studio/studio.md) |
 | **Growth & omnichannel** | [Growth](modules/growth/growth.md) · [Wave B clean-room apps](modules/wave_b_clean_room_apps.md) |
-| **AI & OCR** | [AI Gateway](modules/ai/complete_ai_gateway.md) · [OCR Suite](modules/ai/complete_ocr.md) |
+| **AI & OCR** | [AI Gateway](modules/ai/complete_ai_gateway.md) · [AI Fields & MCP Server](modules/ai/ee2_ai_platform.md) · [OCR Suite](modules/ai/complete_ocr.md) |
 | **Turkish localization** | [i18n Rollout](modules/i18n-rollout.md) · [i18n Terms](modules/i18n-terms-tr.md) · [Accounting Terms](modules/accounting-terms-tr.md) |
 
 Every module under `addons/`, `oca/`, and `upstream/` also carries its own `README.md` with scope, models, routes and known limitations.

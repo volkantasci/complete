@@ -1,0 +1,13 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="ir_cron_compute_ai_fields" model="ir.cron">
+        <field name="name">AI Fields: Compute AI fields</field>
+        <field name="model_id" ref="model_complete_ai_field"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_generate_empty_fields()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

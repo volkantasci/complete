@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_complete_ai_mcp_root" name="AI MCP Server" sequence="91"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_complete_ai_mcp_models" name="Allowed Models" parent="menu_complete_ai_mcp_root"
+              action="action_complete_ai_mcp_model" sequence="10"/>
+    <menuitem id="menu_complete_ai_mcp_tokens" name="API Keys" parent="menu_complete_ai_mcp_root"
+              action="action_complete_ai_mcp_token" sequence="20"/>
+    <menuitem id="menu_complete_ai_mcp_logs" name="Logs" parent="menu_complete_ai_mcp_root"
+              action="action_complete_ai_mcp_log" sequence="30"/>
+
+</odoo>

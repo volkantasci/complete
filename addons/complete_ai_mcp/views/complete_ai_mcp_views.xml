@@ -1,0 +1,192 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_ai_mcp_model_list" model="ir.ui.view">
+        <field name="name">complete.ai.mcp.model.list</field>
+        <field name="model">complete.ai.mcp.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="model_name"/>
+                <field name="allow_read"/>
+                <field name="allow_create"/>
+                <field name="allow_update"/>
+                <field name="max_read_limit"/>
+                <field name="tool_names"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_ai_mcp_model_form" model="ir.ui.view">
+        <field name="name">complete.ai.mcp.model.form</field>
+        <field name="model">complete.ai.mcp.model</field>
+        <field name="arch" type="xml">
+            <form string="MCP Allowed Model">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="model_name" placeholder="res.partner"/>
+                            <field name="name" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="allow_read"/>
+                            <field name="allow_create"/>
+                            <field name="allow_update"/>
+                            <field name="max_read_limit"/>
+                        </group>
+                    </group>
+                    <group string="Field Allow-list">
+                        <field name="field_names" placeholder="name, email, phone"/>
+                        <field name="readable_field_names" readonly="1"/>
+                        <field name="writable_field_names" readonly="1"/>
+                    </group>
+                    <group string="Exposed Tools">
+                        <field name="tool_names" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complete_ai_mcp_model" model="ir.actions.act_window">
+        <field name="name">MCP Models</field>
+        <field name="res_model">complete.ai.mcp.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_complete_ai_mcp_token_list" model="ir.ui.view">
+        <field name="name">complete.ai.mcp.token.list</field>
+        <field name="model">complete.ai.mcp.token</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="token_hint"/>
+                <field name="user_id"/>
+                <field name="allow_write"/>
+                <field name="rate_limit"/>
+                <field name="last_used"/>
+                <field name="request_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_ai_mcp_token_form" model="ir.ui.view">
+        <field name="name">complete.ai.mcp.token.form</field>
+        <field name="model">complete.ai.mcp.token</field>
+        <field name="arch" type="xml">
+            <form string="MCP API Key">
+                <header>
+                    <button name="action_regenerate_key" type="object" string="Regenerate Key" class="btn-secondary" confirm="The old key stops working immediately. Continue?"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not new_key">
+                        Copy the API key now; it is only shown once:
+                        <field name="new_key" readonly="1" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="token_hint" readonly="1"/>
+                            <field name="active"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="allow_write"/>
+                            <field name="rate_limit"/>
+                            <field name="last_used" readonly="1"/>
+                            <field name="request_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Allowed Models">
+                        <field name="allowed_model_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complete_ai_mcp_token" model="ir.actions.act_window">
+        <field name="name">MCP API Keys</field>
+        <field name="res_model">complete.ai.mcp.token</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_complete_ai_mcp_log_list" model="ir.ui.view">
+        <field name="name">complete.ai.mcp.log.list</field>
+        <field name="model">complete.ai.mcp.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date"/>
+                <field name="token_id"/>
+                <field name="method"/>
+                <field name="tool_name"/>
+                <field name="model_name"/>
+                <field name="status"/>
+                <field name="duration_ms"/>
+                <field name="error_message"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_ai_mcp_log_form" model="ir.ui.view">
+        <field name="name">complete.ai.mcp.log.form</field>
+        <field name="model">complete.ai.mcp.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <group>
+                    <group>
+                        <field name="token_id"/>
+                        <field name="client_name"/>
+                        <field name="method"/>
+                        <field name="tool_name"/>
+                        <field name="model_name"/>
+                        <field name="status"/>
+                    </group>
+                    <group>
+                        <field name="user_id"/>
+                        <field name="duration_ms"/>
+                        <field name="remote_addr"/>
+                        <field name="error_message"/>
+                    </group>
+                </group>
+                <group string="Arguments">
+                    <field name="params_summary" nolabel="1"/>
+                </group>
+                <group string="Result">
+                    <field name="result_summary" nolabel="1"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_complete_ai_mcp_log_search" model="ir.ui.view">
+        <field name="name">complete.ai.mcp.log.search</field>
+        <field name="model">complete.ai.mcp.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="tool_name"/>
+                <field name="model_name"/>
+                <field name="method"/>
+                <filter string="Denied" name="denied" domain="[('status', '=', 'denied')]"/>
+                <filter string="Errors" name="errors" domain="[('status', '=', 'error')]"/>
+                <filter string="Success" name="success" domain="[('status', '=', 'success')]"/>
+                <group>
+                    <filter string="Tool" name="group_tool" context="{'group_by': 'tool_name'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                    <filter string="API Key" name="group_token" context="{'group_by': 'token_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_complete_ai_mcp_log" model="ir.actions.act_window">
+        <field name="name">MCP Logs</field>
+        <field name="res_model">complete.ai.mcp.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_complete_ai_mcp_log_search"/>
+    </record>
+</odoo>

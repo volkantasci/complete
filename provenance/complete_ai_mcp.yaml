@@ -1,0 +1,29 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_ai_mcp
+track: original
+design_doc: docs/modules/ai/ee2_ai_platform.md
+public_sources:
+- 'https://modelcontextprotocol.io/specification/2025-06-18/basic (JSON-RPC 2.0 messages)'
+- 'https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle (initialize, protocol version negotiation, notifications/initialized, ping)'
+- 'https://modelcontextprotocol.io/specification/2025-06-18/basic/transports (Streamable HTTP, 202 for notifications, MCP-Protocol-Version header, Origin validation)'
+- 'https://modelcontextprotocol.io/specification/2025-06-18/server/tools (tools/list, tools/call, content/structuredContent, isError, pagination)'
+- 'Odoo 20 Community source (odoo/http make_json_response, auth=public, csrf=False; orm access checks)'
+implementer_sessions:
+- 7ddc0be3-c85d-4a15-bec5-cd1b496c27c8
+overlap:
+  ratio: 0
+  longest_run: 0
+  reviewed_matches: []
+  note: >-
+    No Odoo Enterprise source was read. Overlap was not measured against the Enterprise
+    MCP/Odoo AI app; no Enterprise identifiers are used. This record states the
+    clean-room origin only and does not claim a measured overlap.
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+- 'clean-room: public MCP spec, CE source and this worktree only'
+- 'owner decision: no LLM dependency, no OpenRouter calls, API-key auth, model allow-list'
+- 'tests: fresh DB run of /complete_ai_mcp (TransactionCase + HttpCase) - see wave report for counts'
+- 'i18n: tr.po deferred to the wave i18n pass (NOT DONE)'

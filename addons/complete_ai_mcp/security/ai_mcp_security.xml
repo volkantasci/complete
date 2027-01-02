@@ -1,0 +1,11 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Company restriction on the audit log (global restriction rule). -->
+    <record id="complete_ai_mcp_log_company_rule" model="ir.access">
+        <field name="name">MCP Log: own companies</field>
+        <field name="model_id" ref="model_complete_ai_mcp_log"/>
+        <field name="operation">r</field>
+        <field name="domain">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
