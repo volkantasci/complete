@@ -1,0 +1,70 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* project_sale_subscription
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: project_sale_subscription
+msgid "Link projects and analytic accounts to recurring subscriptions"
+msgstr "Projeleri ve analitik hesapları yinelenen aboneliklere bağlar"
+
+#. module: project_sale_subscription
+msgid "Project Subscriptions"
+msgstr "Proje Abonelikleri"
+
+#. module: project_sale_subscription
+msgid "Subscriptions"
+msgstr "Abonelikler"
+
+#. module: project_sale_subscription
+msgid ""
+"# Project Subscriptions (`project_sale_subscription`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 auto-install bridge linking projects and analytic accounts to recurring subscription orders.\n"
+"\n"
+"- **Dependencies:** `project`, `sale_subscription`, `sale_project`\n"
+"- **Auto-Install:** Yes (`['project', 'sale_subscription']`, `application: False`)\n"
+"\n"
+"## What it adds\n"
+"\n"
+"- **Subscription count on projects and analytic accounts:** `project.project.subscription_count` and `account.analytic.account.subscription_count` count subscription orders whose `project_id` points at the project or whose lines carry the account in `analytic_distribution`.\n"
+"- **Smart buttons:** a **Subscriptions** stat button on the project form and on the analytic account form (hidden when zero) opens the subscription list filtered with the same domain.\n"
+"- **Subscription order action:** `sale.order.action_view_project_subscriptions` opens the subscriptions of the order's project; `sale.order._compute_project_ids` also reports the project assigned to a subscription order.\n"
+"\n"
+"## Notes\n"
+"\n"
+"- The public evidence is `account.analytic.account.subscription_count` declared by Enterprise `project_sale_subscription`; the project button and order action are documented extensions of this clean-room bridge (see `docs/modules/services/ee2_subscription_bridges.md`).\n"
+"- The link is derived from existing fields (project -> analytic account -> subscription lines); no new relation or migration.\n"
+"- `tr.po` translations are deferred (NOT DONE in this pass)."
+msgstr ""
+"# Proje Abonelikleri (`project_sale_subscription`)\n"
+"\n"
+"Projeleri ve analitik hesapları yinelenen abonelik siparişlerine bağlayan temiz oda Odoo 20.0 AGPL-3 otomatik kurulum köprüsü.\n"
+"\n"
+"- **Bağımlılıklar:** `project`, `sale_subscription`, `sale_project`\n"
+"- **Otomatik Kurulum:** Evet (`['project', 'sale_subscription']`, `application: False`)\n"
+"\n"
+"## Ekledikleri\n"
+"\n"
+"- **Projelerde ve analitik hesaplarda abonelik sayısı:** `project.project.subscription_count` ve `account.analytic.account.subscription_count`, `project_id` alanı projeye işaret eden ya da satırları hesabı `analytic_distribution` içinde taşıyan abonelik siparişlerini sayar.\n"
+"- **Akıllı düğmeler:** proje formunda ve analitik hesap formunda bir **Abonelikler** istatistik düğmesi (sıfırken gizlenir) abonelik listesini aynı alan kümesiyle filtreleyerek açar.\n"
+"- **Abonelik siparişi işlemi:** `sale.order.action_view_project_subscriptions` siparişin projesinin aboneliklerini açar; `sale.order._compute_project_ids` bir abonelik siparişine atanmış projeyi de bildirir.\n"
+"\n"
+"## Notlar\n"
+"\n"
+"- Kamuya açık kanıt, Enterprise `project_sale_subscription` modülünün tanımladığı `account.analytic.account.subscription_count` alanıdır; proje düğmesi ve sipariş işlemi bu temiz oda köprüsünün belgelenmiş uzantılarıdır (bkz. `docs/modules/services/ee2_subscription_bridges.md`).\n"
+"- Bağlantı mevcut alanlardan türetilir (proje -> analitik hesap -> abonelik satırları); yeni ilişki ya da taşıma yoktur.\n"
+"- `tr.po` çevirileri bu turda yapılmamıştır (NOT DONE)."
+

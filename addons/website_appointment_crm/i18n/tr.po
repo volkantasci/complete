@@ -1,0 +1,116 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_appointment_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_appointment_crm
+msgid "Appointment Website"
+msgstr "Randevu Web Sitesi"
+
+#. module: website_appointment_crm
+msgid "Booking Campaign"
+msgstr "Rezervasyon Kampanyası"
+
+#. module: website_appointment_crm
+msgid "Booking Medium"
+msgstr "Rezervasyon Ortamı"
+
+#. module: website_appointment_crm
+msgid "Booking Source"
+msgstr "Rezervasyon Kaynağı"
+
+#. module: website_appointment_crm
+msgid "Booking Website"
+msgstr "Rezervasyon Web Sitesi"
+
+#. module: website_appointment_crm
+msgid "Campaign"
+msgstr "Kampanya"
+
+#. module: website_appointment_crm
+msgid "Carry website and UTM context from website appointments into CRM opportunities"
+msgstr "Web sitesi randevularındaki web sitesi ve UTM bağlamını CRM fırsatlarına taşır"
+
+#. module: website_appointment_crm
+msgid "Default acquisition medium written on CRM opportunities created from this type."
+msgstr "Bu türden oluşturulan CRM fırsatlarına yazılan varsayılan edinim ortamı."
+
+#. module: website_appointment_crm
+msgid "Default acquisition source written on CRM opportunities created from this type."
+msgstr "Bu türden oluşturulan CRM fırsatlarına yazılan varsayılan edinim kaynağı."
+
+#. module: website_appointment_crm
+msgid "Default campaign written on CRM opportunities created from this type."
+msgstr "Bu türden oluşturulan CRM fırsatlarına yazılan varsayılan kampanya."
+
+#. module: website_appointment_crm
+msgid "Medium"
+msgstr "Ortam"
+
+#. module: website_appointment_crm
+msgid "Source"
+msgstr "Kaynak"
+
+#. module: website_appointment_crm
+msgid "Website Appointment CRM"
+msgstr "Web Sitesi Randevu CRM"
+
+#. module: website_appointment_crm
+msgid ""
+"# Website Appointment CRM (`website_appointment_crm`)\n"
+"\n"
+"Clean-room AGPL-3.0-only bridge between `website_appointment` and `appointment_crm`: it carries the website and UTM context of a website booking into the CRM opportunity created for that booking.\n"
+"\n"
+"## Features\n"
+"- `auto_install` when both `website_appointment` and `appointment_crm` are installed.\n"
+"- Default acquisition fields on `appointment.type` (Options tab, shown when `Create Opportunity` is enabled): `Source`, `Medium`, `Campaign`.\n"
+"- `calendar.event` records the booking's website and UTM values (`appointment_website_id`, `appointment_source_id`, `appointment_medium_id`, `appointment_campaign_id`), taken from the HTTP request (current website + `utm_source`/`utm_medium`/`utm_campaign` parameters or the standard UTM cookies) and falling back to the type defaults; a booking made on a website defaults to the `Website` medium.\n"
+"- The opportunity created by `appointment_crm` receives the same website and UTM values in one pass (no second opportunity is created; `appointment_crm` remains the only creator).\n"
+"- `crm.lead` gets an `Appointment Website` field shown on the Extra Info tab when set.\n"
+"\n"
+"## Dependencies\n"
+"`website_appointment`, `appointment_crm` (auto-install when both are installed).\n"
+"\n"
+"## Verification\n"
+"Fresh-DB tests: `--test-tags /website_appointment_crm` (see `tests/test_website_appointment_crm.py`): auto-install, form/lead view hooks, type defaults propagation to event and opportunity, request UTM context override with a single opportunity, and an HTTP booking flow with UTM parameters.\n"
+"\n"
+"## Limitations\n"
+"- One opportunity per booking, created by `appointment_crm`; the bridge only adds the website/UTM values to that opportunity and never re-opens or re-assigns it.\n"
+"- UTM values come from the request parameters/cookies at booking submit time; a later visit with different UTM parameters does not update an existing opportunity.\n"
+"- No click-through/attribution analytics beyond storing the website and UTM records on the event and lead."
+msgstr ""
+"# Web Sitesi Randevu CRM (`website_appointment_crm`)\n"
+"\n"
+"`website_appointment` ve `appointment_crm` arasındaki temiz oda AGPL-3.0-only köprü: bir web sitesi rezervasyonunun web sitesi ve UTM bağlamını, o rezervasyon için oluşturulan CRM fırsatına taşır.\n"
+"\n"
+"## Özellikler\n"
+"- `website_appointment` ve `appointment_crm` birlikte kurulduğunda `auto_install`.\n"
+"- `appointment.type` üzerinde varsayılan edinim alanları (Seçenekler sekmesi, `Create Opportunity` etkinken gösterilir): `Source`, `Medium`, `Campaign`.\n"
+"- `calendar.event` rezervasyonun web sitesi ve UTM değerlerini kaydeder (`appointment_website_id`, `appointment_source_id`, `appointment_medium_id`, `appointment_campaign_id`), HTTP isteğinden alınır (geçerli web sitesi + `utm_source`/`utm_medium`/`utm_campaign` parametreleri veya standart UTM çerezleri) ve tür varsayılanlarına düşer; bir web sitesinde yapılan rezervasyon varsayılan olarak `Website` ortamını alır.\n"
+"- `appointment_crm` tarafından oluşturulan fırsat aynı web sitesi ve UTM değerlerini tek seferde alır (ikinci bir fırsat oluşturulmaz; `appointment_crm` tek oluşturucu olarak kalır).\n"
+"- `crm.lead` bir `Appointment Website` alanı alır ve dolu olduğunda Ek Bilgi sekmesinde gösterilir.\n"
+"\n"
+"## Bağımlılıklar\n"
+"`website_appointment`, `appointment_crm` (ikisi de kurulduğunda otomatik kurulum).\n"
+"\n"
+"## Doğrulama\n"
+"Yeni veritabanı testleri: `--test-tags /website_appointment_crm` (bkz. `tests/test_website_appointment_crm.py`): otomatik kurulum, form/lead görünüm kancaları, tür varsayılanlarının etkinliğe ve fırsata yayılması, tek fırsatla istek UTM bağlamı geçersiz kılma ve UTM parametreleriyle HTTP rezervasyon akışı.\n"
+"\n"
+"## Sınırlamalar\n"
+"- Rezervasyon başına bir fırsat, `appointment_crm` tarafından oluşturulur; köprü yalnızca web sitesi/UTM değerlerini o fırsata ekler ve fırsatı asla yeniden açmaz veya yeniden atamaz.\n"
+"- UTM değerleri rezervasyon gönderimi sırasında istek parametrelerinden/çerezlerinden gelir; farklı UTM parametreleriyle yapılan sonraki bir ziyaret mevcut bir fırsatı güncellemez.\n"
+"- Etkinlik ve lead üzerinde web sitesi ve UTM kayıtlarını saklamanın ötesinde tıklama/atıf analitiği yoktur."
+

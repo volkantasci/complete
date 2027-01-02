@@ -1,0 +1,633 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_ai_mcp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: complete_ai_mcp
+msgid "API Key"
+msgstr "API Anahtarı"
+
+#. module: complete_ai_mcp
+msgid "Allow Create / Update"
+msgstr "Oluşturma / Güncellemeye İzin Ver"
+
+#. module: complete_ai_mcp
+msgid "Allow external MCP clients to call the /mcp/1 endpoint with an API key. Disabled by default."
+msgstr "Dış MCP istemcilerinin bir API anahtarıyla /mcp/1 uç noktasını çağırmasına izin verir. Varsayılan olarak devre dışıdır."
+
+#. module: complete_ai_mcp
+msgid "Allowed Fields"
+msgstr "İzin Verilen Alanlar"
+
+#. module: complete_ai_mcp
+msgid "Allowed Models"
+msgstr "İzin Verilen Modeller"
+
+#. module: complete_ai_mcp
+msgid "Allowed Origins"
+msgstr "İzin Verilen Kökenler"
+
+#. module: complete_ai_mcp
+msgid "Arguments"
+msgstr "Argümanlar"
+
+#. module: complete_ai_mcp
+msgid "Client"
+msgstr "İstemci"
+
+#. module: complete_ai_mcp
+msgid "Comma separated Origin header values accepted for browser-originated requests. Empty means no Origin header is accepted (server-to-server only)."
+msgstr "Tarayıcı kaynaklı istekler için kabul edilen virgülle ayrılmış Origin başlığı değerleri. Boş, hiçbir Origin başlığının kabul edilmediği anlamına gelir (yalnızca sunucudan sunucuya)."
+
+#. module: complete_ai_mcp
+msgid "Comma separated Origin header values allowed for browser clients. Leave empty for server-to-server use only."
+msgstr "Tarayıcı istemcileri için izin verilen virgülle ayrılmış Origin başlığı değerleri. Yalnızca sunucudan sunucuya kullanım için boş bırakın."
+
+#. module: complete_ai_mcp
+msgid "Comma separated technical field names exposed to MCP clients for this model. Leave empty to use the default non-sensitive scalar fields."
+msgstr "Bu model için MCP istemcilerine açılan virgülle ayrılmış teknik alan adları. Varsayılan hassas olmayan skaler alanları kullanmak için boş bırakın."
+
+#. module: complete_ai_mcp
+msgid "Company"
+msgstr "Firma"
+
+#. module: complete_ai_mcp
+msgid "Complete AI MCP Server"
+msgstr "Complete AI MCP Sunucusu"
+
+#. module: complete_ai_mcp
+msgid "Copy the API key now; it is only shown once:"
+msgstr "API anahtarını şimdi kopyalayın; yalnızca bir kez gösterilir:"
+
+#. module: complete_ai_mcp
+msgid "Create"
+msgstr "Oluştur"
+
+#. module: complete_ai_mcp
+msgid "Custom models cannot be exposed through MCP."
+msgstr "Özel modeller MCP aracılığıyla açılamaz."
+
+#. module: complete_ai_mcp
+msgid "Default number of tool calls allowed per minute for one API key (0 disables the limit)."
+msgstr "Bir API anahtarı için dakikada izin verilen varsayılan araç çağrısı sayısı (0 sınırı devre dışı bırakır)."
+
+#. module: complete_ai_mcp
+msgid "Denied"
+msgstr "Reddedildi"
+
+#. module: complete_ai_mcp
+msgid "Duration (ms)"
+msgstr "Süre (ms)"
+
+#. module: complete_ai_mcp
+msgid "Enable MCP Server"
+msgstr "MCP Sunucusunu Etkinleştir"
+
+#. module: complete_ai_mcp
+msgid "Error"
+msgstr "Hata"
+
+#. module: complete_ai_mcp
+msgid "Errors"
+msgstr "Hatalar"
+
+#. module: complete_ai_mcp
+msgid "Expose MCP Server Endpoint"
+msgstr "MCP Sunucu Uç Noktasını Aç"
+
+#. module: complete_ai_mcp
+msgid "Expose an allow-listed set of Odoo models to external MCP clients (JSON-RPC 2.0 over HTTP: initialize, tools/list, tools/call)"
+msgstr "İzin verilen bir Odoo model kümesini dış MCP istemcilerine açar (HTTP üzerinden JSON-RPC 2.0: initialize, tools/list, tools/call)"
+
+#. module: complete_ai_mcp
+msgid "Expose the /mcp/1 endpoint. Disabled by default."
+msgstr "/mcp/1 uç noktasını açar. Varsayılan olarak devre dışıdır."
+
+#. module: complete_ai_mcp
+msgid "Exposed Tools"
+msgstr "Açılan Araçlar"
+
+#. module: complete_ai_mcp
+msgid "Field %(field)s does not exist on model %(model)s."
+msgstr "%(field)s alanı %(model)s modelinde yok."
+
+#. module: complete_ai_mcp
+msgid "Field Allow-list"
+msgstr "Alan İzin Listesi"
+
+#. module: complete_ai_mcp
+msgid "Invalid request"
+msgstr "Geçersiz istek"
+
+#. module: complete_ai_mcp
+msgid "JSON-RPC Method"
+msgstr "JSON-RPC Yöntemi"
+
+#. module: complete_ai_mcp
+msgid "Key Digest"
+msgstr "Anahtar Özeti"
+
+#. module: complete_ai_mcp
+msgid "Key Hint"
+msgstr "Anahtar İpucu"
+
+#. module: complete_ai_mcp
+msgid "Label"
+msgstr "Etiket"
+
+#. module: complete_ai_mcp
+msgid "Last Used"
+msgstr "Son Kullanım"
+
+#. module: complete_ai_mcp
+msgid "Leave empty to use the global allow-list on the MCP configuration."
+msgstr "MCP yapılandırmasındaki genel izin listesini kullanmak için boş bırakın."
+
+#. module: complete_ai_mcp
+msgid "List / Search / Read"
+msgstr "Listele / Ara / Oku"
+
+#. module: complete_ai_mcp
+msgid "MCP API Key"
+msgstr "MCP API Anahtarı"
+
+#. module: complete_ai_mcp
+msgid "MCP API Keys"
+msgstr "MCP API Anahtarları"
+
+#. module: complete_ai_mcp
+msgid "MCP Allowed Model"
+msgstr "MCP İzin Verilen Model"
+
+#. module: complete_ai_mcp
+msgid "MCP Audit Log"
+msgstr "MCP Denetim Günlüğü"
+
+#. module: complete_ai_mcp
+msgid "MCP Log: own companies"
+msgstr "MCP Günlüğü: kendi firmaları"
+
+#. module: complete_ai_mcp
+msgid "MCP Logs"
+msgstr "MCP Günlükleri"
+
+#. module: complete_ai_mcp
+msgid "MCP Models"
+msgstr "MCP Modelleri"
+
+#. module: complete_ai_mcp
+msgid "Max Records per Search"
+msgstr "Arama Başına En Fazla Kayıt"
+
+#. module: complete_ai_mcp
+msgid "Max Records per Search must be between 1 and 100."
+msgstr "Arama Başına En Fazla Kayıt 1 ile 100 arasında olmalıdır."
+
+#. module: complete_ai_mcp
+msgid "Maximum tool calls per minute for one API key (0 disables the limit)."
+msgstr "Bir API anahtarı için dakikada en fazla araç çağrısı (0 sınırı devre dışı bırakır)."
+
+#. module: complete_ai_mcp
+msgid "Maximum tool calls per minute for this key; 0 means the global setting."
+msgstr "Bu anahtar için dakikada en fazla araç çağrısı; 0 genel ayar anlamına gelir."
+
+#. module: complete_ai_mcp
+msgid "Model"
+msgstr "Model"
+
+#. module: complete_ai_mcp
+msgid "Model %s does not exist."
+msgstr "%s modeli yok."
+
+#. module: complete_ai_mcp
+msgid "Rate Limit"
+msgstr "Hız Sınırı"
+
+#. module: complete_ai_mcp
+msgid "Record access rules of this user are applied to every MCP tool call."
+msgstr "Bu kullanıcının kayıt erişim kuralları her MCP araç çağrısına uygulanır."
+
+#. module: complete_ai_mcp
+msgid "Records read or written with this key are limited to this company when set."
+msgstr "Bu anahtarla okunan veya yazılan kayıtlar, ayarlandığında bu firmayla sınırlıdır."
+
+#. module: complete_ai_mcp
+msgid "Regenerate Key"
+msgstr "Anahtarı Yeniden Oluştur"
+
+#. module: complete_ai_mcp
+msgid "Remote Address"
+msgstr "Uzak Adres"
+
+#. module: complete_ai_mcp
+msgid "Requests"
+msgstr "İstekler"
+
+#. module: complete_ai_mcp
+msgid "Requests per Minute"
+msgstr "Dakikadaki İstek"
+
+#. module: complete_ai_mcp
+msgid "Requests per Minute per Key"
+msgstr "Anahtar Başına Dakikadaki İstek"
+
+#. module: complete_ai_mcp
+msgid "Resolved Read Fields"
+msgstr "Çözümlenen Okuma Alanları"
+
+#. module: complete_ai_mcp
+msgid "Resolved Write Fields"
+msgstr "Çözümlenen Yazma Alanları"
+
+#. module: complete_ai_mcp
+msgid "Result"
+msgstr "Sonuç"
+
+#. module: complete_ai_mcp
+msgid "Result Summary"
+msgstr "Sonuç Özeti"
+
+#. module: complete_ai_mcp
+msgid "Run As User"
+msgstr "Şu Kullanıcı Olarak Çalıştır"
+
+#. module: complete_ai_mcp
+msgid "SHA-256 digest of the API key; the plain key is only shown once at creation."
+msgstr "API anahtarının SHA-256 özeti; düz anahtar yalnızca oluşturma sırasında bir kez gösterilir."
+
+#. module: complete_ai_mcp
+msgid "Status"
+msgstr "Durum"
+
+#. module: complete_ai_mcp
+msgid "Success"
+msgstr "Başarılı"
+
+#. module: complete_ai_mcp
+msgid "The old key stops working immediately. Continue?"
+msgstr "Eski anahtar hemen çalışmayı durdurur. Devam edilsin mi?"
+
+#. module: complete_ai_mcp
+msgid "Tool"
+msgstr "Araç"
+
+#. module: complete_ai_mcp
+msgid "Update"
+msgstr "Güncelle"
+
+#. module: complete_ai_mcp
+msgid "Upper bound on the number of records returned by a search (1-100)."
+msgstr "Bir aramanın döndürdüğü kayıt sayısı için üst sınır (1-100)."
+
+#. module: complete_ai_mcp
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: complete_ai_mcp
+msgid "When disabled this key can only list, search and read records."
+msgstr "Devre dışıyken bu anahtar yalnızca kayıtları listeleyebilir, arayabilir ve okuyabilir."
+
+#. module: complete_ai_mcp
+msgid "[('company_id', 'in', company_ids)]"
+msgstr "[('company_id', 'in', company_ids)]"
+
+#. module: complete_ai_mcp
+msgid "list,form"
+msgstr "list,form"
+
+#. module: complete_ai_mcp
+msgid "name, email, phone"
+msgstr "name, email, phone"
+
+#. module: complete_ai_mcp
+msgid "r"
+msgstr "r"
+
+#. module: complete_ai_mcp
+msgid ""
+"# Complete AI MCP Server (`complete_ai_mcp`)\n"
+"\n"
+"Clean-room Model Context Protocol (MCP) server for Odoo 20 Community. It\n"
+"exposes an allow-listed set of Odoo models to external AI agents over JSON-RPC\n"
+"2.0 / Streamable HTTP (JSON response mode), without any LLM dependency and\n"
+"without contacting the AI gateway or OpenRouter.\n"
+"\n"
+"Implemented against the public MCP specification\n"
+"(https://modelcontextprotocol.io/specification/2025-06-18): the `initialize`\n"
+"lifecycle, `tools/list` (with cursor pagination) and `tools/call`\n"
+"(`content` text + `structuredContent`, `isError` for tool execution errors,\n"
+"standard JSON-RPC error codes for unknown tools / invalid arguments).\n"
+"\n"
+"## Endpoint\n"
+"\n"
+"```\n"
+"POST https://<odoo-host>/mcp/1\n"
+"Authorization: Bearer <api-key>      (or: X-API-Key: <api-key>)\n"
+"Content-Type: application/json\n"
+"Accept: application/json\n"
+"MCP-Protocol-Version: 2025-06-18      (optional after initialize)\n"
+"```\n"
+"\n"
+"- One JSON-RPC 2.0 message per POST. Responses are `application/json`.\n"
+"- Notifications (no `id`, e.g. `notifications/initialized`) are accepted with\n"
+"  HTTP 202 and an empty body.\n"
+"- Unauthorized requests return HTTP 401; a disabled server or a disallowed\n"
+"  `Origin` returns HTTP 403; malformed JSON returns HTTP 400.\n"
+"- `GET` and `DELETE` on `/mcp/1` return HTTP 405 (no server-initiated SSE\n"
+"  stream in this implementation).\n"
+"\n"
+"### Supported methods\n"
+"\n"
+"| Method | Behaviour |\n"
+"|---|---|\n"
+"| `initialize` | Negotiates `protocolVersion` (2024-11-05 / 2025-03-26 / 2025-06-18, default `2025-06-18`), returns `capabilities.tools` and `serverInfo` |\n"
+"| `notifications/initialized` | Accepted silently (202) |\n"
+"| `ping` | `{}` |\n"
+"| `tools/list` | Tool definitions with JSON `inputSchema`, `annotations`, pagination (`cursor`/`nextCursor`, 20 tools per page) |\n"
+"| `tools/call` | Runs one tool; read tools return `{model, count, records}` or `{model, record}`, write tools return `{model, id, record}` |\n"
+"\n"
+"### Tools\n"
+"\n"
+"For every allow-listed model `res.partner` the server exposes (subject to the\n"
+"model row switches and the API key's `Allow Create / Update` flag):\n"
+"\n"
+"- `search_<model>` — `domain` (validated Odoo domain), `limit` (capped by the\n"
+"  model's `max_read_limit`, hard cap 100), `order` (validated field + asc/desc),\n"
+"  `fields` (subset of the model's read allow-list)\n"
+"- `read_<model>` — `id`, optional `fields`\n"
+"- `create_<model>` — `values` (only writable allow-listed fields; required\n"
+"  fields must be present)\n"
+"- `update_<model>` — `id`, `values`\n"
+"\n"
+"## Configuration\n"
+"\n"
+"1. **Settings → General Settings → Complete AI MCP Server** (or\n"
+"   `ir.config_parameter`): **Enable MCP Server** (`complete_ai_mcp.enabled`,\n"
+"   disabled by default), **Rate Limit** (`complete_ai_mcp.rate_limit`, requests\n"
+"   per minute per key, default 60, 0 = unlimited), **Allowed Origins**\n"
+"   (`complete_ai_mcp.allowed_origins`, comma separated; empty means browser\n"
+"   `Origin` headers are rejected and only server-to-server clients work).\n"
+"2. **AI MCP Server → Allowed Models** (`complete.ai.mcp.model`): add one row per\n"
+"   exposed model with read/create/update switches, the field allow-list\n"
+"   (`field_names`, comma separated; empty = safe default of non-readonly scalar\n"
+"   fields), the search limit and the exposed tool names preview.\n"
+"3. **AI MCP Server → API Keys** (`complete.ai.mcp.token`): create a key. The\n"
+"   plain key is shown once (and again on **Regenerate Key**); only its SHA-256\n"
+"   digest is stored. For each key choose the **Run As User** (record rules of\n"
+"   this user apply), the company restriction, `Allow Create / Update` and an\n"
+"   optional per-key rate limit and per-key model allow-list.\n"
+"\n"
+"## Security model\n"
+"\n"
+"- **Authentication:** constant-time-free SHA-256 lookup of the key digest;\n"
+"  only active keys match; every request without a valid key is rejected with\n"
+"  401 and logged as `denied`.\n"
+"- **Authorization:** tool calls run in an environment bound to the key's\n"
+"  `Run As User`, so standard Odoo record rules and access rights apply.\n"
+"  `read`/`write`/`create` access is explicitly checked on the record; a key's\n"
+"  company restricts record visibility through `allowed_company_ids`.\n"
+"- **Model allow-list:** only models with an active `complete.ai.mcp.model` row\n"
+"  (and, when a key has its own list, only those) get tools. Unknown models and\n"
+"  disabled actions return JSON-RPC `-32602` / tool error.\n"
+"- **Field allow-list:** read and write fields come from the model row, filtered\n"
+"  to scalar types, non-password, non-readonly (writes) and non-compute fields;\n"
+"  binary, one2many, many2many, reference and properties fields are never\n"
+"  exposed. `fields`, domain fields, order fields and write values are all\n"
+"  validated against the allow-list.\n"
+"- **Domain validation:** only a list domain of 3-element `[field, operator,\n"
+"  value]` leaves and the `|`, `&`, `!` operators is accepted; dict conditions,\n"
+"  unknown operators, nesting deeper than 6 and fields outside the read\n"
+"  allow-list are rejected with `-32602`.\n"
+"- **Rate limit:** per key per minute on `tools/call`, checked against the audit\n"
+"  log; exceeded calls return a tool error `Rate limit exceeded` and are logged\n"
+"  as `denied`.\n"
+"- **Origin check:** a browser `Origin` header must be listed in Allowed Origins.\n"
+"- **Audit:** every request writes `complete.ai.mcp.log` (key, user, method,\n"
+"  tool, model, status success/denied/error/invalid, argument and result\n"
+"  summaries truncated to 2000 characters, duration, remote address). Logs are\n"
+"  restricted to `base.group_system` and filtered by company.\n"
+"- No secrets are returned by the API; the key is only stored as a digest.\n"
+"\n"
+"## Client configuration examples\n"
+"\n"
+"### Claude Desktop / Claude Code style (HTTP MCP server)\n"
+"\n"
+"```json\n"
+"{\n"
+"  \"mcpServers\": {\n"
+"    \"odoo\": {\n"
+"      \"type\": \"http\",\n"
+"      \"url\": \"https://erp.example.com/mcp/1\",\n"
+"      \"headers\": {\n"
+"        \"Authorization\": \"Bearer mcp_<your-key>\"\n"
+"      }\n"
+"    }\n"
+"  }\n"
+"}\n"
+"```\n"
+"\n"
+"### Curl smoke test\n"
+"\n"
+"```bash\n"
+"curl -s https://erp.example.com/mcp/1 \\\n"
+"  -H \"Authorization: Bearer mcp_<key>\" -H \"Content-Type: application/json\" \\\n"
+"  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1\"}}}'\n"
+"curl -s https://erp.example.com/mcp/1 -H \"Authorization: Bearer mcp_<key>\" -H \"Content-Type: application/json\" \\\n"
+"  -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}'\n"
+"curl -s https://erp.example.com/mcp/1 -H \"Authorization: Bearer mcp_<key>\" -H \"Content-Type: application/json\" \\\n"
+"  -d '{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"search_res_partner\",\"arguments\":{\"domain\":[[\"name\",\"ilike\",\"acme\"]],\"fields\":[\"name\",\"email\"]}}}'\n"
+"```\n"
+"\n"
+"## Limitations\n"
+"\n"
+"- JSON response mode only: no SSE streaming and no server-initiated messages\n"
+"  (`GET`/`DELETE` return 405); no MCP resources/prompts/sampling capabilities.\n"
+"- No MCP session management (`Mcp-Session-Id` is not issued or required); each\n"
+"  request is independently authenticated and rate-limited.\n"
+"- No batch JSON-RPC arrays (a JSON array body is rejected as invalid request).\n"
+"- No destructive tools (delete/unlink) and no method execution: only\n"
+"  search/read/create/update on allow-listed models.\n"
+"- The rate limit counts `tools/call` rows in the audit log; deleting audit rows\n"
+"  resets the window.\n"
+"- No live third-party MCP client is run in the tests; the HTTP tests send the\n"
+"  exact JSON-RPC messages a client would send.\n"
+"- Create/update do not validate business workflow constraints beyond Odoo's\n"
+"  own ORM constraints and access checks.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"podman compose --env-file docker/versions.env --env-file docker/.env -f docker/compose.yaml \\\n"
+"  run --rm --no-deps -T odoo odoo -d <fresh_db> -i complete_ai_mcp \\\n"
+"  --test-tags /complete_ai_mcp --stop-after-init\n"
+"```\n"
+"\n"
+"`TestCompleteAiMcpService` (TransactionCase) covers initialize negotiation,\n"
+"tools/list schema, search/read/create/update, domain/field/order validation,\n"
+"unknown tools and disallowed models, per-key write flag and allow-list, rate\n"
+"limit, invalid JSON-RPC and audit rows. `TestCompleteAiMcpHttp` (HttpCase)\n"
+"covers authentication (401/403), Origin checks, the full initialize →\n"
+"notifications/initialized → tools/list → tools/call flow over `/mcp/1`,\n"
+"invalid JSON, GET/DELETE 405 and audit rows."
+msgstr ""
+"# Complete AI MCP Sunucusu (`complete_ai_mcp`)\n"
+"\n"
+"Odoo 20 Community için temiz oda Model Context Protocol (MCP) sunucusu. İzin verilen bir Odoo model kümesini dış AI ajanlarına JSON-RPC\n"
+"2.0 / Streamable HTTP (JSON yanıt modu) üzerinden açar; hiçbir LLM bağımlılığı yoktur ve\n"
+"AI ağ geçidine ya da OpenRouter'a bağlanmaz.\n"
+"\n"
+"Kamuya açık MCP belirtimine göre uygulanmıştır\n"
+"(https://modelcontextprotocol.io/specification/2025-06-18): `initialize`\n"
+"yaşam döngüsü, `tools/list` (imleç sayfalamasıyla) ve `tools/call`\n"
+"(`content` metni + `structuredContent`, araç yürütme hataları için `isError`,\n"
+"bilinmeyen araçlar / geçersiz argümanlar için standart JSON-RPC hata kodları).\n"
+"\n"
+"## Uç Nokta\n"
+"\n"
+"```\n"
+"POST https://<odoo-host>/mcp/1\n"
+"Authorization: Bearer <api-key>      (or: X-API-Key: <api-key>)\n"
+"Content-Type: application/json\n"
+"Accept: application/json\n"
+"MCP-Protocol-Version: 2025-06-18      (optional after initialize)\n"
+"```\n"
+"\n"
+"- POST başına bir JSON-RPC 2.0 mesajı. Yanıtlar `application/json`'dur.\n"
+"- Bildirimler (`id` yok, örn. `notifications/initialized`) HTTP 202 ve boş gövdeyle kabul edilir.\n"
+"- Yetkisiz istekler HTTP 401 döndürür; devre dışı sunucu ya da izin verilmeyen `Origin` HTTP 403 döndürür; bozuk JSON HTTP 400 döndürür.\n"
+"- `/mcp/1` üzerinde `GET` ve `DELETE` HTTP 405 döndürür (bu uygulamada sunucu başlatımlı bir SSE\n"
+"  akışı yoktur).\n"
+"\n"
+"### Desteklenen yöntemler\n"
+"\n"
+"| Yöntem | Davranış |\n"
+"|---|---|\n"
+"| `initialize` | `protocolVersion`'ı anlaşır (2024-11-05 / 2025-03-26 / 2025-06-18, varsayılan `2025-06-18`), `capabilities.tools` ve `serverInfo` döndürür |\n"
+"| `notifications/initialized` | Sessizce kabul edilir (202) |\n"
+"| `ping` | `{}` |\n"
+"| `tools/list` | JSON `inputSchema`, `annotations` içeren araç tanımları, sayfalama (`cursor`/`nextCursor`, sayfa başına 20 araç) |\n"
+"| `tools/call` | Bir aracı çalıştırır; okuma araçları `{model, count, records}` ya da `{model, record}`, yazma araçları `{model, id, record}` döndürür |\n"
+"\n"
+"### Araçlar\n"
+"\n"
+"İzin verilen her model (örn. `res.partner`) için sunucu şunları açar (model satırı anahtarlarına\n"
+"ve API anahtarının `Allow Create / Update` bayrağına bağlı olarak):\n"
+"\n"
+"- `search_<model>` — `domain` (doğrulanmış Odoo alan kümesi), `limit` (modelin\n"
+"  `max_read_limit` alanıyla sınırlı, en fazla 100), `order` (doğrulanmış alan + asc/desc),\n"
+"  `fields` (modelin okuma izin listesinin alt kümesi)\n"
+"- `read_<model>` — `id`, isteğe bağlı `fields`\n"
+"- `create_<model>` — `values` (yalnızca yazılabilir izinli alanlar; zorunlu\n"
+"  alanlar bulunmalıdır)\n"
+"- `update_<model>` — `id`, `values`\n"
+"\n"
+"## Yapılandırma\n"
+"\n"
+"1. **Ayarlar → Genel Ayarlar → Complete AI MCP Sunucusu** (ya da\n"
+"   `ir.config_parameter`): **MCP Sunucusunu Etkinleştir** (`complete_ai_mcp.enabled`,\n"
+"   varsayılan devre dışı), **Hız Sınırı** (`complete_ai_mcp.rate_limit`, anahtar\n"
+"   başına dakikadaki istek, varsayılan 60, 0 = sınırsız), **İzin Verilen Kökenler**\n"
+"   (`complete_ai_mcp.allowed_origins`, virgülle ayrılmış; boş, tarayıcı\n"
+"   `Origin` başlıklarının reddedildiği ve yalnızca sunucudan sunucuya istemcilerin çalıştığı anlamına gelir).\n"
+"2. **AI MCP Sunucusu → İzin Verilen Modeller** (`complete.ai.mcp.model`): açılan her\n"
+"   model için okuma/oluşturma/güncelleme anahtarları, alan izin listesi\n"
+"   (`field_names`, virgülle ayrılmış; boş = salt okunur olmayan skaler alanların güvenli varsayılanı),\n"
+"   arama sınırı ve açılan araç adları önizlemesiyle bir satır ekleyin.\n"
+"3. **AI MCP Sunucusu → API Anahtarları** (`complete.ai.mcp.token`): bir anahtar oluşturun. Düz\n"
+"   anahtar bir kez gösterilir (ve **Anahtarı Yeniden Oluştur**'da tekrar); yalnızca SHA-256\n"
+"   özeti saklanır. Her anahtar için **Şu Kullanıcı Olarak Çalıştır**'ı (bu kullanıcının kayıt kuralları uygulanır), firma sınırlamasını, `Allow Create / Update` bayrağını ve\n"
+"   isteğe bağlı anahtar başına hız sınırını ve anahtar başına model izin listesini seçin.\n"
+"\n"
+"## Güvenlik modeli\n"
+"\n"
+"- **Kimlik doğrulama:** anahtar özetinin sabit zamanlı olmayan SHA-256 araması;\n"
+"  yalnızca etkin anahtarlar eşleşir; geçerli anahtarı olmayan her istek\n"
+"  401 ile reddedilir ve `denied` olarak günlüğe yazılır.\n"
+"- **Yetkilendirme:** araç çağrıları anahtarın `Run As User` kullanıcısına bağlı bir ortamda çalışır, böylece standart Odoo kayıt kuralları ve erişim hakları uygulanır.\n"
+"  Kayıt üzerinde `read`/`write`/`create` erişimi açıkça denetlenir; bir anahtarın\n"
+"  firması, kayıt görünürlüğünü `allowed_company_ids` üzerinden sınırlar.\n"
+"- **Model izin listesi:** yalnızca etkin bir `complete.ai.mcp.model` satırı olan modeller\n"
+"  (ve anahtarın kendi listesi varsa yalnızca onlar) araç alır. Bilinmeyen modeller ve\n"
+"  devre dışı aksiyonlar JSON-RPC `-32602` / araç hatası döndürür.\n"
+"- **Alan izin listesi:** okuma ve yazma alanları model satırından gelir; skaler türlere, parola olmayan, salt okunur olmayan (yazmalar) ve hesaplanmış olmayan alanlara\n"
+"  filtrelenir; ikili, one2many, many2many, referans ve özellik alanları asla\n"
+"  açılmaz. `fields`, domain alanları, order alanları ve yazma değerleri izin listesine göre doğrulanır.\n"
+"- **Domain doğrulaması:** yalnızca 3 öğeli `[field, operator,\n"
+"  value]` yaprak listelerinden ve `|`, `&`, `!` operatörlerinden oluşan bir liste domaini kabul edilir; sözlük koşulları,\n"
+"  bilinmeyen operatörler, 6'dan derin iç içe yerleştirme ve okuma izin listesi dışındaki alanlar `-32602` ile reddedilir.\n"
+"- **Hız sınırı:** `tools/call` için anahtar başına dakika başına, denetim günlüğüne göre denetlenir; aşılan çağrılar `Rate limit exceeded` araç hatası döndürür ve `denied` olarak günlüğe yazılır.\n"
+"- **Köken denetimi:** bir tarayıcı `Origin` başlığı İzin Verilen Kökenler'de listelenmelidir.\n"
+"- **Denetim:** her istek `complete.ai.mcp.log` yazar (anahtar, kullanıcı, yöntem,\n"
+"  araç, model, durum başarılı/reddedildi/hata/geçersiz, 2000 karaktere kırpılmış argüman ve sonuç\n"
+"  özetleri, süre, uzak adres). Günlükler `base.group_system` ile sınırlıdır ve firmaya göre filtrelenir.\n"
+"- API tarafından hiçbir gizli değer döndürülmez; anahtar yalnızca özet olarak saklanır.\n"
+"\n"
+"## İstemci yapılandırma örnekleri\n"
+"\n"
+"### Claude Desktop / Claude Code tarzı (HTTP MCP sunucusu)\n"
+"\n"
+"```json\n"
+"{\n"
+"  \"mcpServers\": {\n"
+"    \"odoo\": {\n"
+"      \"type\": \"http\",\n"
+"      \"url\": \"https://erp.example.com/mcp/1\",\n"
+"      \"headers\": {\n"
+"        \"Authorization\": \"Bearer mcp_<your-key>\"\n"
+"      }\n"
+"    }\n"
+"  }\n"
+"}\n"
+"```\n"
+"\n"
+"### Curl duman testi\n"
+"\n"
+"```bash\n"
+"curl -s https://erp.example.com/mcp/1   -H \"Authorization: Bearer mcp_<key>\" -H \"Content-Type: application/json\"   -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1\"}}}'\n"
+"curl -s https://erp.example.com/mcp/1 -H \"Authorization: Bearer mcp_<key>\" -H \"Content-Type: application/json\"   -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}'\n"
+"curl -s https://erp.example.com/mcp/1 -H \"Authorization: Bearer mcp_<key>\" -H \"Content-Type: application/json\"   -d '{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"search_res_partner\",\"arguments\":{\"domain\":[[\"name\",\"ilike\",\"acme\"]],\"fields\":[\"name\",\"email\"]}}}'\n"
+"```\n"
+"\n"
+"## Sınırlamalar\n"
+"\n"
+"- Yalnızca JSON yanıt modu: SSE akışı ve sunucu başlatımlı mesajlar yok\n"
+"  (`GET`/`DELETE` 405 döndürür); MCP kaynakları/istemleri/örnekleme yetenekleri yok.\n"
+"- MCP oturum yönetimi yok (`Mcp-Session-Id` verilmez veya gerekmez); her\n"
+"  istek bağımsız olarak doğrulanır ve hız sınırına tabidir.\n"
+"- Toplu JSON-RPC dizileri yok (JSON dizi gövdesi geçersiz istek olarak reddedilir).\n"
+"- Yıkıcı araç yok (silme/bağlantıyı kaldırma) ve yöntem yürütme yok: yalnızca\n"
+"  izin verilen modellerde arama/okuma/oluşturma/güncelleme.\n"
+"- Hız sınırı, denetim günlüğündeki `tools/call` satırlarını sayar; denetim satırlarını\n"
+"  silmek pencereyi sıfırlar.\n"
+"- Testlerde canlı üçüncü taraf MCP istemcisi çalıştırılmaz; HTTP testleri bir\n"
+"  istemcinin göndereceği tam JSON-RPC mesajlarını gönderir.\n"
+"- Oluşturma/güncelleme, Odoo'nun kendi ORM kısıtlamaları ve erişim denetimlerinin ötesinde iş akışı\n"
+"  kısıtlamalarını doğrulamaz.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"podman compose --env-file docker/versions.env --env-file docker/.env -f docker/compose.yaml   run --rm --no-deps -T odoo odoo -d <fresh_db> -i complete_ai_mcp   --test-tags /complete_ai_mcp --stop-after-init\n"
+"```\n"
+"\n"
+"`TestCompleteAiMcpService` (TransactionCase) initialize anlaşmasını,\n"
+"tools/list şemasını, arama/okuma/oluşturma/güncellemeyi, domain/alan/order doğrulamasını,\n"
+"bilinmeyen araçları ve izin verilmeyen modelleri, anahtar başına yazma bayrağını ve izin listesini, hız\n"
+"sınırını, geçersiz JSON-RPC'yi ve denetim satırlarını kapsar. `TestCompleteAiMcpHttp` (HttpCase)\n"
+"kimlik doğrulamayı (401/403), Origin denetimlerini, `/mcp/1` üzerinden tam initialize →\n"
+"notifications/initialized → tools/list → tools/call akışını,\n"
+"geçersiz JSON'u, GET/DELETE 405'i ve denetim satırlarını kapsar."
+

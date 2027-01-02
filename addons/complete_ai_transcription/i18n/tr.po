@@ -1,0 +1,464 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_ai_transcription
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: complete_ai_transcription
+msgid "AI Audio Transcription"
+msgstr "AI Ses Transkripsiyonu"
+
+#. module: complete_ai_transcription
+msgid "AI Audio Transcription Wizard"
+msgstr "AI Ses Transkripsiyonu Sihirbazı"
+
+#. module: complete_ai_transcription
+msgid "Audio"
+msgstr "Ses"
+
+#. module: complete_ai_transcription
+msgid "Audio File"
+msgstr "Ses Dosyası"
+
+#. module: complete_ai_transcription
+msgid "Audio File Name"
+msgstr "Ses Dosyası Adı"
+
+#. module: complete_ai_transcription
+msgid "Audio MIME Type"
+msgstr "Ses MIME Türü"
+
+#. module: complete_ai_transcription
+msgid "Audio Size (bytes)"
+msgstr "Ses Boyutu (bayt)"
+
+#. module: complete_ai_transcription
+msgid "Audio Transcription"
+msgstr "Ses Transkripsiyonu"
+
+#. module: complete_ai_transcription
+msgid "Audio Transcriptions"
+msgstr "Ses Transkripsiyonları"
+
+#. module: complete_ai_transcription
+msgid "Chatter Note"
+msgstr "Günlük Notu"
+
+#. module: complete_ai_transcription
+msgid "Close"
+msgstr "Kapat"
+
+#. module: complete_ai_transcription
+msgid "Company"
+msgstr "Firma"
+
+#. module: complete_ai_transcription
+msgid "Complete AI Transcription"
+msgstr "Complete AI Transkripsiyon"
+
+#. module: complete_ai_transcription
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: complete_ai_transcription
+msgid "Error"
+msgstr "Hata"
+
+#. module: complete_ai_transcription
+msgid "Error Message"
+msgstr "Hata Mesajı"
+
+#. module: complete_ai_transcription
+msgid "Errors"
+msgstr "Hatalar"
+
+#. module: complete_ai_transcription
+msgid "Field %s is not a writable text field on %s."
+msgstr "%s alanı %s üzerinde yazılabilir bir metin alanı değil."
+
+#. module: complete_ai_transcription
+msgid "File Name"
+msgstr "Dosya Adı"
+
+#. module: complete_ai_transcription
+msgid "Insert Into"
+msgstr "Şunun İçine Ekle"
+
+#. module: complete_ai_transcription
+msgid "Insert Transcript"
+msgstr "Transkripti Ekle"
+
+#. module: complete_ai_transcription
+msgid "Insert Transcript Into"
+msgstr "Transkripti Şuna Ekle"
+
+#. module: complete_ai_transcription
+msgid "Keep in the Transcription Job"
+msgstr "Transkripsiyon İşinde Tut"
+
+#. module: complete_ai_transcription
+msgid "Language"
+msgstr "Dil"
+
+#. module: complete_ai_transcription
+msgid "New"
+msgstr "Yeni"
+
+#. module: complete_ai_transcription
+msgid "No audio file is attached to this transcription."
+msgstr "Bu transkripsiyona eklenmiş ses dosyası yok."
+
+#. module: complete_ai_transcription
+msgid "Only internal users can use AI transcription."
+msgstr "AI transkripsiyonunu yalnızca iç kullanıcılar kullanabilir."
+
+#. module: complete_ai_transcription
+msgid "Open Job"
+msgstr "İşi Aç"
+
+#. module: complete_ai_transcription
+msgid "Optional ISO language hint (e.g. tr, en). Leave empty to auto-detect."
+msgstr "İsteğe bağlı ISO dil ipucu (örn. tr, en). Otomatik algılama için boş bırakın."
+
+#. module: complete_ai_transcription
+msgid "Optional ISO language hint passed to the gateway (e.g. tr, en)."
+msgstr "Ağ geçidine iletilen isteğe bağlı ISO dil ipucu (örn. tr, en)."
+
+#. module: complete_ai_transcription
+msgid "Please upload or record an audio file first."
+msgstr "Lütfen önce bir ses dosyası yükleyin veya kaydedin."
+
+#. module: complete_ai_transcription
+msgid "Record"
+msgstr "Kayıt"
+
+#. module: complete_ai_transcription
+msgid "Record ID"
+msgstr "Kayıt ID"
+
+#. module: complete_ai_transcription
+msgid "Record Model"
+msgstr "Kayıt Modeli"
+
+#. module: complete_ai_transcription
+msgid "Requested By"
+msgstr "Talep Eden"
+
+#. module: complete_ai_transcription
+msgid "Retry"
+msgstr "Yeniden Dene"
+
+#. module: complete_ai_transcription
+msgid "Status"
+msgstr "Durum"
+
+#. module: complete_ai_transcription
+msgid "Subject"
+msgstr "Konu"
+
+#. module: complete_ai_transcription
+msgid "Target"
+msgstr "Hedef"
+
+#. module: complete_ai_transcription
+msgid "Target Field"
+msgstr "Hedef Alan"
+
+#. module: complete_ai_transcription
+msgid "Target Model"
+msgstr "Hedef Model"
+
+#. module: complete_ai_transcription
+msgid "Target Record"
+msgstr "Hedef Kayıt"
+
+#. module: complete_ai_transcription
+msgid "Target Record ID"
+msgstr "Hedef Kayıt ID"
+
+#. module: complete_ai_transcription
+msgid "Target Text Field"
+msgstr "Hedef Metin Alanı"
+
+#. module: complete_ai_transcription
+msgid "Target record:"
+msgstr "Hedef kayıt:"
+
+#. module: complete_ai_transcription
+msgid "Technical name of a Text/Html field on the target record (e.g. description, note)."
+msgstr "Hedef kayıttaki bir Metin/Html alanının teknik adı (örn. description, note)."
+
+#. module: complete_ai_transcription
+msgid "Text Field of the Record"
+msgstr "Kaydın Metin Alanı"
+
+#. module: complete_ai_transcription
+msgid "The AI Gateway returned an empty transcript."
+msgstr "AI Gateway boş bir transkript döndürdü."
+
+#. module: complete_ai_transcription
+msgid "The audio file is empty."
+msgstr "Ses dosyası boş."
+
+#. module: complete_ai_transcription
+msgid "The audio file is too large (%(size)s MB); the maximum is %(max)s MB."
+msgstr "Ses dosyası çok büyük (%(size)s MB); en fazla %(max)s MB olabilir."
+
+#. module: complete_ai_transcription
+msgid "The target record does not support chatter; choose a text field instead."
+msgstr "Hedef kayıt günlüğü desteklemiyor; bunun yerine bir metin alanı seçin."
+
+#. module: complete_ai_transcription
+msgid "The target record no longer exists."
+msgstr "Hedef kayıt artık yok."
+
+#. module: complete_ai_transcription
+msgid "The uploaded audio file. Kept only for the lifetime of the job."
+msgstr "Yüklenen ses dosyası. Yalnızca işin ömrü boyunca saklanır."
+
+#. module: complete_ai_transcription
+msgid "There is no transcript to insert yet."
+msgstr "Henüz eklenecek transkript yok."
+
+#. module: complete_ai_transcription
+msgid "Transcribe"
+msgstr "Transkript Et"
+
+#. module: complete_ai_transcription
+msgid "Transcribe Audio"
+msgstr "Sesi Transkript Et"
+
+#. module: complete_ai_transcription
+msgid "Transcribe the audio before inserting the transcript."
+msgstr "Transkripti eklemeden önce sesi transkript edin."
+
+#. module: complete_ai_transcription
+msgid "Transcribed"
+msgstr "Transkript Edildi"
+
+#. module: complete_ai_transcription
+msgid "Transcribed At"
+msgstr "Transkript Zamanı"
+
+#. module: complete_ai_transcription
+msgid "Transcript"
+msgstr "Transkript"
+
+#. module: complete_ai_transcription
+msgid "Transcription Job"
+msgstr "Transkripsiyon İşi"
+
+#. module: complete_ai_transcription
+msgid "Transcription subject"
+msgstr "Transkripsiyon konusu"
+
+#. module: complete_ai_transcription
+msgid "Transcription: %s"
+msgstr "Transkripsiyon: %s"
+
+#. module: complete_ai_transcription
+msgid "Unsupported audio MIME type: %s. Upload MP3, M4A, WAV, OGG or WEBM audio."
+msgstr "Desteklenmeyen ses MIME türü: %s. MP3, M4A, WAV, OGG veya WEBM sesi yükleyin."
+
+#. module: complete_ai_transcription
+msgid "Unsupported audio file type: %s. Upload an audio file such as MP3, M4A, WAV, OGG or WEBM."
+msgstr "Desteklenmeyen ses dosyası türü: %s. MP3, M4A, WAV, OGG veya WEBM gibi bir ses dosyası yükleyin."
+
+#. module: complete_ai_transcription
+msgid "Upload or record audio and transcribe it to text with the self-hosted Complete AI Gateway (speech-to-text), then insert the transcript into a chatter note or a text field of the target record"
+msgstr "Ses yükleyin veya kaydedin ve kendi barındırılan Complete AI Gateway (konuşmadan metne) ile metne dönüştürün, ardından transkripti bir günlük notuna ya da hedef kaydın bir metin alanına ekleyin"
+
+#. module: complete_ai_transcription
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: complete_ai_transcription
+msgid "You cannot transcribe audio for another company."
+msgstr "Başka bir firma için ses transkript edemezsiniz."
+
+#. module: complete_ai_transcription
+msgid "You need write access on this record to insert a transcript."
+msgstr "Transkript eklemek için bu kayıt üzerinde yazma erişimine ihtiyacınız var."
+
+#. module: complete_ai_transcription
+msgid "action = records.action_open_ai_transcription()"
+msgstr "action = records.action_open_ai_transcription()"
+
+#. module: complete_ai_transcription
+msgid "code"
+msgstr "kod"
+
+#. module: complete_ai_transcription
+msgid "e.g. description"
+msgstr "örn. description"
+
+#. module: complete_ai_transcription
+msgid "e.g. tr, en (optional)"
+msgstr "örn. tr, en (isteğe bağlı)"
+
+#. module: complete_ai_transcription
+msgid "form"
+msgstr "form"
+
+#. module: complete_ai_transcription
+msgid "list,form"
+msgstr "list,form"
+
+#. module: complete_ai_transcription
+msgid "new"
+msgstr "yeni"
+
+#. module: complete_ai_transcription
+msgid ""
+"# Complete AI Transcription (`complete_ai_transcription`)\n"
+"\n"
+"Speech-to-text for Odoo 20 Community via a self-hosted `odoo-ai-gateway` instance.\n"
+"Upload or record an audio file, transcribe it with the gateway's\n"
+"`POST /api/odoo_ai/1/get_transcription` JSON-RPC endpoint, and insert the returned\n"
+"text into a chatter note, a text field of the target record, or keep it on the\n"
+"transcription job. AGPL-3.0-only.\n"
+"\n"
+"## Features\n"
+"\n"
+"- **Transcribe Audio wizard** (`complete.ai.transcription.wizard`): audio file\n"
+"  upload (MP3, M4A, WAV, OGG, WebM, FLAC, MP4, AAC), optional ISO language hint,\n"
+"  transcript preview, and one-click insertion into: Chatter Note (posts an internal\n"
+"  note `mail.mt_note` to the target record), Text Field of the Record (appends the\n"
+"  transcript to a writable Text/Html/Char field; HTML fields get escaped `<p>`\n"
+"  paragraphs), or Keep in the Transcription Job (stores the transcript on the job only).\n"
+"- **Generic record entry point**: every `mail.thread` record gains the\n"
+"  `action_open_ai_transcription()` method (and a **Transcribe Audio** header button\n"
+"  on the contact form / an action-menu entry bound to `res.partner`).\n"
+"- **Transcription jobs** (`complete.ai.transcription`): persistent audit trail with\n"
+"  audio attachment, MIME type, size, language, status (`draft`/`done`/`error`),\n"
+"  transcript, error message, and target model/record/field; retry button on errors.\n"
+"- **Gateway client extension**: `complete.ai.gateway.transcribe(audio_b64, mimetype=...,\n"
+"  `language=..., res_model=..., res_id=...)` sends the gateway JSON-RPC request and\n"
+"  returns `{\"text\": ..., \"raw\": ...}`. Odoo never calls OpenRouter/Whisper directly\n"
+"  and stores no API key.\n"
+"\n"
+"## Configuration\n"
+"\n"
+"Install `complete_ai_gateway` and configure its URL in\n"
+"**Settings → General Settings → Complete AI Gateway**. On the gateway side set\n"
+"`TRANSCRIPTION_ENABLED=true` and an OpenAI-compatible STT provider (for example\n"
+"`TRANSCRIPTION_PROVIDER=openrouter`, `TRANSCRIPTION_MODEL=microsoft/mai-transcribe-2`,\n"
+"`TRANSCRIPTION_API_KEY_FILE=/run/secrets/openrouter_api_key`); see the\n"
+"`odoo-ai-gateway` README. The gateway answers `{text}` from\n"
+"`POST /api/odoo_ai/1/get_transcription` with JSON-RPC params\n"
+"`{\"audio\": <base64>, \"mimetype\": <audio/*>, \"language\": <optional code>}`.\n"
+"\n"
+"## Usage\n"
+"\n"
+"1. Open the target record (any `mail.thread` model; e.g. a contact or project task).\n"
+"2. Click **Transcribe Audio** (header button on contacts, action menu elsewhere, or\n"
+"   the **AI Gateway → New Transcription** menu for a standalone job).\n"
+"3. Upload/record an audio file and optionally set a language code; click **Transcribe**.\n"
+"4. Review the transcript and click **Insert Transcript** to post it to chatter or\n"
+"   write it into the chosen text field.\n"
+"\n"
+"## Permissions\n"
+"\n"
+"All records live in `complete.ai.transcription` (accessible to internal users\n"
+"`base.group_user`, restricted to the user's companies) and the transient wizard.\n"
+"Insertion requires write access on the target record; opening the wizard requires an\n"
+"internal user. Cross-company transcription is rejected.\n"
+"\n"
+"## Limitations\n"
+"\n"
+"- **Audio limits**: files above 20 MB are rejected before any network call; only\n"
+"  `audio/*` extensions/MIME types (MP3, M4A/MP4, WAV, OGG, WebM, FLAC, AAC) are accepted.\n"
+"- **No real STT in CI**: tests mock the gateway HTTP call (`requests.post`) with the\n"
+"  documented JSON-RPC response; a live gateway + provider key is required for real audio.\n"
+"- **Gateway availability**: transcription is enabled only when the gateway has\n"
+"  `TRANSCRIPTION_ENABLED=true` and a configured STT provider; otherwise the gateway\n"
+"  returns a JSON-RPC `UnsupportedFeature` error which is stored on the job.\n"
+"- **Browser recording** depends on the browser's file/audio input (the binary field\n"
+"  uses a standard file upload widget); no in-browser microphone capture is implemented.\n"
+"- **No streaming/real-time transcription**; requests are synchronous JSON-RPC writes.\n"
+"- **Audio storage**: the attachment is kept with the job for audit (transcribe it\n"
+"  again with Retry); delete the job's attachment if audio must not be retained.\n"
+"- **`tr.po`** translation is deferred to the next i18n wave.\n"
+"- **Not built**: meeting summaries, speaker diarization, real-time voice session\n"
+"  endpoints (`get_realtime_session_token`), Knowledge/HTML editor powerbox integration."
+msgstr ""
+"# Complete AI Transkripsiyon (`complete_ai_transcription`)\n"
+"\n"
+"Kendi barındırılan `odoo-ai-gateway` örneği üzerinden Odoo 20 Community için konuşmadan metne.\n"
+"Bir ses dosyası yükleyin veya kaydedin, ağ geçidinin\n"
+"`POST /api/odoo_ai/1/get_transcription` JSON-RPC uç noktasıyla transkript edin ve dönen metni\n"
+"bir günlük notuna, hedef kaydın bir metin alanına ekleyin ya da transkripsiyon\n"
+"işinde tutun. AGPL-3.0-only.\n"
+"\n"
+"## Özellikler\n"
+"\n"
+"- **Sesi Transkript Et sihirbazı** (`complete.ai.transcription.wizard`): ses dosyası\n"
+"  yükleme (MP3, M4A, WAV, OGG, WebM, FLAC, MP4, AAC), isteğe bağlı ISO dil ipucu,\n"
+"  transkript önizlemesi ve tek tıkla şunlara ekleme: Günlük Notu (hedef kayda bir iç not\n"
+"  `mail.mt_note` yayınlar), Kaydın Metin Alanı (transkripti yazılabilir bir Text/Html/Char alanına ekler; HTML alanları kaçışlı `<p>`\n"
+"  paragrafları alır) veya Transkripsiyon İşinde Tut (transkripti yalnızca işte saklar).\n"
+"- **Genel kayıt giriş noktası**: her `mail.thread` kaydı\n"
+"  `action_open_ai_transcription()` yöntemini kazanır (ve kişi formunda bir **Sesi Transkript Et** başlık düğmesi / `res.partner`'a bağlı bir aksiyon menüsü girişi).\n"
+"- **Transkripsiyon işleri** (`complete.ai.transcription`): ses eki, MIME türü, boyut, dil, durum (`draft`/`done`/`error`),\n"
+"  transkript, hata mesajı ve hedef model/kayıt/alan ile kalıcı denetim izi; hatalarda yeniden dene düğmesi.\n"
+"- **Ağ geçidi istemci uzantısı**: `complete.ai.gateway.transcribe(audio_b64, mimetype=...,\n"
+"  language=..., res_model=..., res_id=...)` ağ geçidi JSON-RPC isteğini gönderir ve\n"
+"  `{\"text\": ..., \"raw\": ...}` döndürür. Odoo OpenRouter/Whisper'ı asla doğrudan çağırmaz\n"
+"  ve API anahtarı saklamaz.\n"
+"\n"
+"## Yapılandırma\n"
+"\n"
+"`complete_ai_gateway` modülünü kurun ve URL'sini\n"
+"**Ayarlar → Genel Ayarlar → Complete AI Gateway** bölümünde yapılandırın. Ağ geçidi tarafında\n"
+"`TRANSCRIPTION_ENABLED=true` ve OpenAI uyumlu bir STT sağlayıcısı ayarlayın (örneğin\n"
+"`TRANSCRIPTION_PROVIDER=openrouter`, `TRANSCRIPTION_MODEL=microsoft/mai-transcribe-2`,\n"
+"`TRANSCRIPTION_API_KEY_FILE=/run/secrets/openrouter_api_key`); `odoo-ai-gateway` README'sine bakın. Ağ geçidi\n"
+"`POST /api/odoo_ai/1/get_transcription` adresinden\n"
+"`{\"audio\": <base64>, \"mimetype\": <audio/*>, \"language\": <optional code>}` JSON-RPC parametreleriyle `{text}` yanıtı verir.\n"
+"\n"
+"## Kullanım\n"
+"\n"
+"1. Hedef kaydı açın (herhangi bir `mail.thread` modeli; örn. bir kişi veya proje görevi).\n"
+"2. **Sesi Transkript Et** düğmesine tıklayın (kişilerde başlık düğmesi, başka yerde aksiyon menüsü ya da\n"
+"   tek başına bir iş için **AI Gateway → Yeni Transkripsiyon** menüsü).\n"
+"3. Bir ses dosyası yükleyin/kaydedin ve isteğe bağlı olarak bir dil kodu girin; **Transkript Et**'e tıklayın.\n"
+"4. Transkripti inceleyin ve günlüğe göndermek ya da seçilen metin alanına yazmak için\n"
+"   **Transkripti Ekle**'ye tıklayın.\n"
+"\n"
+"## İzinler\n"
+"\n"
+"Tüm kayıtlar `complete.ai.transcription` içinde yaşar (iç kullanıcılara açık\n"
+"`base.group_user`, kullanıcının firmalarıyla sınırlı) ve geçici sihirbazdadır.\n"
+"Ekleme hedef kayıt üzerinde yazma erişimi ister; sihirbazı açmak\n"
+"iç kullanıcı ister. Firmalar arası transkripsiyon reddedilir.\n"
+"\n"
+"## Sınırlamalar\n"
+"\n"
+"- **Ses sınırları**: 20 MB üzerindeki dosyalar herhangi bir ağ çağrısından önce reddedilir; yalnızca\n"
+"  `audio/*` uzantıları/MIME türleri (MP3, M4A/MP4, WAV, OGG, WebM, FLAC, AAC) kabul edilir.\n"
+"- **CI'da gerçek STT yok**: testler ağ geçidi HTTP çağrısını (`requests.post`) belgelenmiş\n"
+"  JSON-RPC yanıtıyla taklit eder; gerçek ses için canlı bir ağ geçidi + sağlayıcı anahtarı gerekir.\n"
+"- **Ağ geçidi kullanılabilirliği**: transkripsiyon yalnızca ağ geçidinde\n"
+"  `TRANSCRIPTION_ENABLED=true` ve yapılandırılmış bir STT sağlayıcısı olduğunda etkindir; aksi halde ağ geçidi\n"
+"  bir JSON-RPC `UnsupportedFeature` hatası döndürür ve bu hata işte saklanır.\n"
+"- **Tarayıcı kaydı** tarayıcının dosya/ses girdisine bağlıdır (ikili alan\n"
+"  standart bir dosya yükleme bileşeni kullanır); tarayıcı içi mikrofon kaydı uygulanmamıştır.\n"
+"- **Akış/gerçek zamanlı transkripsiyon yok**; istekler eşzamanlı JSON-RPC yazmalarıdır.\n"
+"- **Ses depolama**: ek, denetim için işle birlikte saklanır (Yeniden Dene ile\n"
+"  yeniden transkript edin); sesin saklanmaması gerekiyorsa işin ekini silin.\n"
+"- **`tr.po`** çevirisi bir sonraki i18n turuna ertelenmiştir.\n"
+"- **Yapılmayanlar**: toplantı özetleri, konuşmacı günlükleme (diarization), gerçek zamanlı ses oturumu\n"
+"  uç noktaları (`get_realtime_session_token`), Bilgi Birikimi/HTML düzenleyici powerbox entegrasyonu."
+

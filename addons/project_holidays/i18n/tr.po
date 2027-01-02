@@ -1,0 +1,94 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* project_holidays
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: project_holidays
+msgid "%(names)s on time off: %(count)s request(s) in the task period."
+msgstr "%(names)s izinde: görev döneminde %(count)s talep."
+
+#. module: project_holidays
+msgid "Links projects and tasks to the time off of their team members"
+msgstr "Projeleri ve görevleri ekip üyelerinin izinlerine bağlar"
+
+#. module: project_holidays
+msgid "Project Time Off"
+msgstr "Proje İzni"
+
+#. module: project_holidays
+msgid "Time Off"
+msgstr "İzin"
+
+#. module: project_holidays
+msgid "Time Off Warning"
+msgstr "İzin Uyarısı"
+
+#. module: project_holidays
+msgid "Time off requests of the project team members (manager and task assignees)."
+msgstr "Proje ekip üyelerinin (yönetici ve görev atananlar) izin talepleri."
+
+#. module: project_holidays
+msgid "Warning"
+msgstr "Uyarı"
+
+#. module: project_holidays
+msgid ""
+"# Project Time Off (`project_holidays`)\n"
+"\n"
+"Auto-installed bridge linking **Project** (`project`) and **Time Off** (`hr_holidays`): links\n"
+"the Project app to the time off of the project team.\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- `project.project.time_off_count` and a `Time Off` smart button (`action_view_time_off`) on the\n"
+"  project form. The count covers the approved and requested time off of the project manager and\n"
+"  of every task assignee; the button opens the `hr.leave` list filtered to them.\n"
+"- `project.task.time_off_count` and `time_off_warning` on the task form: a `Time Off` smart button\n"
+"  and a warning banner when an assignee has time off during the task period (`now` up to the\n"
+"  task deadline, or 30 days when the task has no deadline).\n"
+"\n"
+"## Notes\n"
+"\n"
+"- Team members are resolved from users (`res.users`) to employees (`hr.employee.user_id`);\n"
+"  portal users are ignored.\n"
+"- Time off considered is `hr.leave` in `confirm` (requested), `validate1` and `validate`\n"
+"  (approved) states; refused and cancelled requests are ignored.\n"
+"- Timesheet-linking behaviour for time off stays the CE `project_timesheet_holidays` module; this\n"
+"  bridge only surfaces the time off on projects and tasks.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`"
+msgstr ""
+"# Proje İzni (`project_holidays`)\n"
+"\n"
+"Otomatik kurulan köprü, **Proje** (`project`) ve **İzin** (`hr_holidays`) uygulamalarını bağlar: Proje uygulamasını proje ekibinin izinlerine bağlar.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- Proje formunda `project.project.time_off_count` alanı ve bir `İzin` akıllı düğmesi (`action_view_time_off`). Sayı, proje yöneticisinin ve her görev atananın onaylı ve talep edilen izinlerini kapsar; düğme `hr.leave` listesini bu kişilere göre filtreleyerek açar.\n"
+"- Görev formunda `project.task.time_off_count` ve `time_off_warning`: bir `İzin` akıllı düğmesi ve görev döneminde (şimdiden görev bitiş tarihine kadar, ya da görevin bitiş tarihi yoksa 30 gün) bir atananın izni olduğunda bir uyarı bandı.\n"
+"\n"
+"## Notlar\n"
+"\n"
+"- Ekip üyeleri kullanıcılardan (`res.users`) çalışanlara (`hr.employee.user_id`) çözülür; portal kullanıcıları yok sayılır.\n"
+"- Dikkate alınan izinler `confirm` (talep edildi), `validate1` ve `validate` (onaylandı) durumlarındaki `hr.leave` kayıtlarıdır; reddedilen ve iptal edilen talepler yok sayılır.\n"
+"- İzinler için zaman çizelgesi bağlama davranışı CE `project_timesheet_holidays` modülünde kalır; bu köprü yalnızca projelerde ve görevlerde izinleri görünür kılar.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`"
+

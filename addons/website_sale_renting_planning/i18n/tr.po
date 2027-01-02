@@ -1,0 +1,94 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_sale_renting_planning
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_sale_renting_planning
+msgid "Create Rental Shift"
+msgstr "Kiralama Vardiyası Oluştur"
+
+#. module: website_sale_renting_planning
+msgid "Link online rental orders to Planning shifts"
+msgstr "Çevrimiçi kiralama siparişlerini Planlama vardiyalarına bağlar"
+
+#. module: website_sale_renting_planning
+msgid "Online rental order this shift prepares."
+msgstr "Bu vardiyanın hazırladığı çevrimiçi kiralama siparişi."
+
+#. module: website_sale_renting_planning
+msgid "Only rental orders with a rental period can be planned."
+msgstr "Yalnızca kiralama dönemi olan kiralama siparişleri planlanabilir."
+
+#. module: website_sale_renting_planning
+msgid "Rental Order"
+msgstr "Kiralama Siparişi"
+
+#. module: website_sale_renting_planning
+msgid "Rental Planning"
+msgstr "Kiralama Planlama"
+
+#. module: website_sale_renting_planning
+msgid "Rental Shifts"
+msgstr "Kiralama Vardiyaları"
+
+#. module: website_sale_renting_planning
+msgid "Rental: %s"
+msgstr "Kiralama: %s"
+
+#. module: website_sale_renting_planning
+msgid "eCommerce Rental Planning"
+msgstr "e-Ticaret Kiralama Planlama"
+
+#. module: website_sale_renting_planning
+msgid ""
+"# eCommerce Rental Planning (`website_sale_renting_planning`)\n"
+"\n"
+"Clean-room Odoo 20.0 AGPL-3 auto-install bridge linking online rental orders to Planning shifts.\n"
+"\n"
+"- **Dependencies:** `website_sale_renting`, `planning`\n"
+"- **Auto-Install:** Yes (`['website_sale_renting', 'planning']`, `application: False`)\n"
+"\n"
+"## What it adds\n"
+"\n"
+"- **Rental shifts link:** `planning.slot.rental_order_id` links a Planning shift to the online rental order it prepares (read-only on the shift form).\n"
+"- **Smart button:** **Rental Shifts** on rental sale orders opens the Planning gantt/calendar/list filtered on the order and shows the linked-shift count.\n"
+"- **Create Rental Shift:** creates one Planning shift for the order's rental period (start/end = rental dates, allocated hours = rental duration in hours) and opens it; non-rental orders are rejected.\n"
+"\n"
+"## Notes\n"
+"\n"
+"- Public Odoo 20 docs describe Rental periods and Planning shifts; the public Enterprise module name is not documented in detail. This bridge implements the documented, testable integration (order -> shift link, smart button, one-click shift creation) and does not claim automatic resource assignment or availability rules.\n"
+"- No hooks; xpath on `sale.view_order_form` and `planning.complete_planning_slot_form`.\n"
+"- `tr.po` translations are deferred (NOT DONE in this pass)."
+msgstr ""
+"# e-Ticaret Kiralama Planlama (`website_sale_renting_planning`)\n"
+"\n"
+"Çevrimiçi kiralama siparişlerini Planlama vardiyalarına bağlayan temiz oda Odoo 20.0 AGPL-3 otomatik kurulum köprüsü.\n"
+"\n"
+"- **Bağımlılıklar:** `website_sale_renting`, `planning`\n"
+"- **Otomatik Kurulum:** Evet (`['website_sale_renting', 'planning']`, `application: False`)\n"
+"\n"
+"## Ekledikleri\n"
+"\n"
+"- **Kiralama vardiyası bağlantısı:** `planning.slot.rental_order_id`, bir Planlama vardiyasını hazırladığı çevrimiçi kiralama siparişine bağlar (vardiya formunda salt okunur).\n"
+"- **Akıllı düğme:** kiralama satış siparişlerinde **Kiralama Vardiyaları**, Planlama gantt/takvim/listesini siparişe göre filtreleyerek açar ve bağlı vardiya sayısını gösterir.\n"
+"- **Kiralama Vardiyası Oluştur:** siparişin kiralama dönemi için bir Planlama vardiyası oluşturur (başlangıç/bitiş = kiralama tarihleri, ayrılan saat = saat cinsinden kiralama süresi) ve açar; kiralama dışı siparişler reddedilir.\n"
+"\n"
+"## Notlar\n"
+"\n"
+"- Kamuya açık Odoo 20 belgeleri kiralama dönemlerini ve Planlama vardiyalarını anlatır; kamuya açık Enterprise modül adı ayrıntılı olarak belgelenmemiştir. Bu köprü belgelenmiş, test edilebilir entegrasyonu (sipariş -> vardiya bağlantısı, akıllı düğme, tek tıkla vardiya oluşturma) uygular ve otomatik kaynak ataması ya da uygunluk kuralları iddia etmez.\n"
+"- Kanca yoktur; `sale.view_order_form` ve `planning.complete_planning_slot_form` üzerinde xpath kullanılır.\n"
+"- `tr.po` çevirileri bu turda yapılmamıştır (NOT DONE)."
+
