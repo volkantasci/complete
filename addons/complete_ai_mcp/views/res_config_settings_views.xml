@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_complete_ai_mcp" model="ir.ui.view">
+        <field name="name">res.config.settings.form.complete.ai.mcp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='integration']" position="after">
+                <block title="Complete AI MCP Server" id="complete_ai_mcp_settings">
+                    <setting
+                        id="complete_ai_mcp_enabled_setting"
+                        string="Expose MCP Server Endpoint"
+                        help="Allow external MCP clients to call the /mcp/1 endpoint with an API key. Disabled by default."
+                    >
+                        <field name="complete_ai_mcp_enabled"/>
+                    </setting>
+                    <setting
+                        id="complete_ai_mcp_rate_setting"
+                        string="Rate Limit"
+                        help="Maximum tool calls per minute for one API key (0 disables the limit)."
+                    >
+                        <field name="complete_ai_mcp_rate_limit"/>
+                    </setting>
+                    <setting
+                        id="complete_ai_mcp_origins_setting"
+                        string="Allowed Origins"
+                        help="Comma separated Origin header values allowed for browser clients. Leave empty for server-to-server use only."
+                    >
+                        <field name="complete_ai_mcp_allowed_origins"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

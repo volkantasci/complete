@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_complete_ai_fields_root" name="AI Fields" sequence="90"
+              groups="complete_ai_fields.group_ai_fields_manager"/>
+
+    <menuitem id="menu_complete_ai_fields_config" name="AI Fields" parent="menu_complete_ai_fields_root"
+              action="action_complete_ai_field" sequence="10"/>
+    <menuitem id="menu_complete_ai_fields_logs" name="Logs" parent="menu_complete_ai_fields_root"
+              action="action_complete_ai_field_log" sequence="20"/>
+    <menuitem id="menu_complete_ai_fields_runs" name="Runs" parent="menu_complete_ai_fields_root"
+              action="action_complete_ai_field_run" sequence="30"/>
+
+</odoo>

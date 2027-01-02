@@ -1,0 +1,27 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_ai_fields
+track: original
+design_doc: docs/modules/ai/ee2_ai_platform.md
+public_sources:
+- 'https://www.odoo.com/documentation/20.0/applications/productivity/ai/fields.html (Odoo 20 documentation: AI fields concept, field types, prompt /field selector, daily scheduled action for empty fields)'
+- 'Odoo 20 Community source (odoo/addons/base, odoo/http): ORM models, ir.ui.view._get_view, ir.access CSV, res.groups.privilege, ir.cron'
+- 'complete_ai_gateway (worktree addons/complete_ai_gateway): complete.ai.gateway.complete_sync JSON-RPC client and complete.ai.log audit'
+implementer_sessions:
+- 7ddc0be3-c85d-4a15-bec5-cd1b496c27c8
+overlap:
+  ratio: 0
+  longest_run: 0
+  reviewed_matches: []
+  note: >-
+    No Odoo Enterprise source was read. Overlap was not measured against the Enterprise
+    AI fields module; no Enterprise identifiers are used. This record states the
+    clean-room origin only and does not claim a measured overlap.
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+- 'clean-room: public Odoo 20 docs, CE source, complete_ai_gateway and this worktree only'
+- 'owner decision: AI provider OpenRouter, model DeepSeek V4.1 Flash 1214 gateway-side; Odoo calls complete_ai_gateway only; no direct OpenRouter; no keys stored; image generation out of scope'
+- 'tests: 2027-01-02 fresh DB ee2_aiplat_final: combined /complete_ai_fields,/complete_ai_mcp 0 failed, 0 errors of 36 tests (complete_ai_fields 22 tests); mocked gateway, no live LLM'
+- 'i18n: tr.po deferred to the wave i18n pass (NOT DONE)'

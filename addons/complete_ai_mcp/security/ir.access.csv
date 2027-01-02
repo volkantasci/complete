@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_ai_mcp_model_manager,MCP Allowed Model: manage,complete.ai.mcp.model,base.group_system,crud,
+access_ai_mcp_token_manager,MCP API Key: manage,complete.ai.mcp.token,base.group_system,crud,
+access_ai_mcp_log_manager,MCP Log: manage,complete.ai.mcp.log,base.group_system,crud,
+
