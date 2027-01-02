@@ -845,6 +845,14 @@ class TestWebStudioUI(HttpCase):
             );
             toggleBtn.click();
 
+            // Studio assets can load slowly under parallel CI shards; wait for the
+            // editor menu first, then allow extra time for the form canvas.
+            await waitFor(
+                () => document.querySelector(".o_studio_editor_menu"),
+                "Studio editor menu",
+                30000
+            );
+
             const studioHeaderBtn = await waitFor(
                 () =>
                     Array.from(
@@ -852,7 +860,8 @@ class TestWebStudioUI(HttpCase):
                             ".o_studio_form_topbar_row .o_studio_editable_node"
                         )
                     ).find((el) => el.textContent.includes("Archive Partner")),
-                "Studio Form Canvas header button"
+                "Studio Form Canvas header button",
+                30000
             );
             studioHeaderBtn.click();
 

@@ -503,6 +503,17 @@ class TestAEP(common.TransactionCase):
                 "parent_id": self.company.id,
             }
         )
+        # The branch needs its own general journal: when a move is reassigned to the
+        # branch, the journal recomputation triggered by sale_order_type looks for the
+        # default general journal of the new company (draft moves included).
+        self.branch_journal = self.journal_model.create(
+            {
+                "company_id": self.branch.id,
+                "name": "AEP Branch Journal",
+                "code": "AEPBR",
+                "type": "general",
+            }
+        )
         # create branch move in March this year
         branch_move = self._create_move(
             date=datetime.date(self.curr_year, 3, 1),

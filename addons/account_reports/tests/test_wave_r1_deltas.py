@@ -2006,6 +2006,29 @@ class TestWaveR1ReportsDeltas(AccountReportsTestBase):
                     }
                     throw new Error("timeout: " + what);
                 };
+                const setYear = async (year) => {
+                    await waitFor(
+                        () => document.querySelector('.o_ar_chip[data-filter="date"]'),
+                        'date filter chip'
+                    );
+                    document.querySelector('.o_ar_chip[data-filter="date"]').click();
+                    await waitFor(
+                        () => document.querySelector('.o_ar_popover input[type="text"]'),
+                        'quick date input'
+                    );
+                    const quick = document.querySelector('.o_ar_popover input[type="text"]');
+                    quick.value = String(year);
+                    quick.dispatchEvent(new Event('input', {bubbles: true}));
+                    quick.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+                    await waitFor(
+                        () => {
+                            const c = document.querySelector('.o_ar_chip[data-filter="date"]');
+                            return c && (c.textContent || '').includes(String(year)) && !document.querySelector('.o_ar_popover');
+                        },
+                        'date range ' + year
+                    );
+                };
+                await setYear(2026);
                 await waitFor(() => document.querySelector('.o_ar_search_wrap input'), 'search input');
                 const input = document.querySelector('.o_ar_search_wrap input');
                 input.value = 'Harbor';
@@ -2131,6 +2154,29 @@ class TestWaveR1ReportsDeltas(AccountReportsTestBase):
                     }
                     throw new Error("timeout: " + what);
                 };
+                const setYear = async (year) => {
+                    await waitFor(
+                        () => document.querySelector('.o_ar_chip[data-filter="date"]'),
+                        'date filter chip'
+                    );
+                    document.querySelector('.o_ar_chip[data-filter="date"]').click();
+                    await waitFor(
+                        () => document.querySelector('.o_ar_popover input[type="text"]'),
+                        'quick date input'
+                    );
+                    const quick = document.querySelector('.o_ar_popover input[type="text"]');
+                    quick.value = String(year);
+                    quick.dispatchEvent(new Event('input', {bubbles: true}));
+                    quick.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+                    await waitFor(
+                        () => {
+                            const c = document.querySelector('.o_ar_chip[data-filter="date"]');
+                            return c && (c.textContent || '').includes(String(year)) && !document.querySelector('.o_ar_popover');
+                        },
+                        'date range ' + year
+                    );
+                };
+                await setYear(2026);
                 await waitFor(() => document.querySelector('.o_ar_root tbody tr'), 'BS rows');
                 const oca = [...document.querySelectorAll('.o_ar_root tbody tr')]
                     .find((tr) => (tr.textContent || '').includes('Other Current Assets'));
