@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="calendar_event_view_form_booking_payment">
+        <field eval="'calendar.event.view.form.booking.payment'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field ref="appointment.calendar_event_view_form_appointment" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="after" expr="//field[@name='total_capacity_reserved']">
+                <field name="appointment_payment_status" invisible="appointment_payment_status == 'none'"/>
+                <field name="appointment_invoice_id" invisible="not appointment_invoice_id"/>
+                <button type="object" name="action_appointment_pay" string="Pay Now"
+                        class="btn-secondary" invisible="not appointment_payment_pending"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

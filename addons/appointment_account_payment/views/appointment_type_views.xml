@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="appointment_type_view_form_upfront_payment">
+        <field eval="'appointment.type.view.form.upfront.payment'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field ref="appointment.appointment_type_view_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//page[@name='options']/group/group[@name='options_left']">
+                <field name="has_payment_step"/>
+                <field name="product_id" invisible="not has_payment_step"/>
+                <field name="product_currency_id" invisible="1"/>
+                <div invisible="not has_payment_step">
+                    <button type="object" name="action_configure_payment_providers"
+                            string="Configure Payment Providers" class="btn-link p-0"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="product_booking_fees" model="product.product">
+        <field name="name">Booking Fees</field>
+        <field name="type">service</field>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+        <field name="list_price">50.0</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="description_sale">Booking fee charged when a customer books an appointment with up-front payment.</field>
+    </record>
+</odoo>

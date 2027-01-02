@@ -1,0 +1,36 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: website_appointment_crm
+track: original
+design_doc: docs/modules/services/ee2_appointment_bridges.md
+public_sources:
+  - 'Odoo 20 documentation: Appointment types, Options tab (Create Opportunity checkbox; Website field selects which website an appointment type is published on) - https://www.odoo.com/documentation/20.0/applications/productivity/appointments/appointment_types.html'
+  - 'Odoo 20 documentation: Create opportunities from appointments - https://www.odoo.com/documentation/20.0/applications/productivity/appointments/create-opps.html'
+  - 'Public Odoo 20 CE source (odoo-reference/community/odoo-20.0.post20261223): utm/models/utm_mixin.py (tracking cookies odoo_utm_source/medium/campaign, _find_or_create_record), utm/models/ir_http.py (_set_utm), crm/models/crm_lead.py (utm.mixin inheritance, campaign_id/medium_id/source_id), crm/views/crm_lead_views.xml (Marketing group), website_crm/models/crm_lead.py, website/models/website.py'
+  - 'Complete EE-1 bridge sources in the worktree: addons/appointment_crm (create_opportunity, _appointment_crm_build_opportunity), addons/website_appointment (website_id, is_published)'
+implementer_sessions:
+  - PENDING-SESSION
+overlap:
+  ratio: 0.0074
+  longest_run: 2
+  reviewed_matches:
+    - category: generic Odoo 20 framework boilerplate against public CE source
+      summary: >-
+        Raw scan of all non-comment/non-import lines >=20 chars vs the public CE source tree
+        (all files, including tests): 29 matched / 271 eligible (0.107), longest contiguous run 2
+        (import/from block excluded). Classified framework boilerplate excluded: 2 matched / 271
+        eligible, ratio 0.0074; non-test files only: 0 matched / 109 eligible. The two remaining
+        matches are the documented field names source_id/medium_id/campaign_id. No business
+        logic matches. Note: the separate Complete provenance_check tool measures EE-only line
+        overlap; EE source was not read, so this scan is against public CE only.
+      matches:
+        - 'appointment_type.py: source_id = fields.Many2one( / medium_id = fields.Many2one( (generic field declarations for documented UTM fields)'
+        - 'calendar_event.py/crm_lead.py: class CalendarEvent/CrmLead / _inherit = "calendar.event"/"crm.lead" / @api.model_create_multi / def create(self, vals_list): / return super().create(vals_list) (generic Odoo model override boilerplate)'
+dates:
+  implemented: '2027-01-02'
+  verified: 'PENDING'
+approvals:
+  - 'implementer: clean-room from public Odoo 20 docs and public CE source only; no EE source or private spec read; new auto_install bridge extending EE-1 appointment_crm/website_appointment; no edits to complete/ or other worktrees'
+  - 'tests: PASS - fresh DB ee2_appt2_full1, combined appointment,website,appointment_crm,appointment_hr_recruitment,website_appointment,appointment_account_payment,website_appointment_crm: 44 tests, 0 failed, 0 errors; website_appointment_crm: 9 tests'
+  - 'i18n: NOT DONE (tr.po deferred to wave i18n pass)'
+  - 'implementer session UUID: PENDING-SESSION (agent ee2-appointment-bridges-2; lead to fill from DSH session log)'
