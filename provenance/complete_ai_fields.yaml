@@ -23,5 +23,5 @@ dates:
 approvals:
 - 'clean-room: public Odoo 20 docs, CE source, complete_ai_gateway and this worktree only'
 - 'owner decision: AI provider OpenRouter, model DeepSeek V4.1 Flash 1214 gateway-side; Odoo calls complete_ai_gateway only; no direct OpenRouter; no keys stored; image generation out of scope'
-- 'tests: fresh DB run of /complete_ai_fields (mocked gateway) - see wave report for counts'
+- 'tests: 2027-01-02 fresh DB ee2_aiplat_final: combined /complete_ai_fields,/complete_ai_mcp 0 failed, 0 errors of 36 tests (complete_ai_fields 22 tests); mocked gateway, no live LLM'
 - 'i18n: tr.po deferred to the wave i18n pass (NOT DONE)'

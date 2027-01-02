@@ -190,8 +190,12 @@ truncated argument/result JSON, duration and remote address; readable only by
 
 ## Verification
 
-Fresh databases via podman compose (see each module README). Suites:
-`/complete_ai_fields` (17 tests) and `/complete_ai_mcp` (service + HTTP
-tests). `make gate` (static checks: headers, manifests, provenance, docs
-links) must be green.
+Fresh databases via podman compose (see each module README). Combined command
+used for this wave:
+`podman compose ... run --rm --no-deps -T odoo odoo -d ee2_aiplat_final -i
+complete_ai_fields,complete_ai_mcp --test-tags
+/complete_ai_fields,/complete_ai_mcp --stop-after-init`. Result on 2027-01-02:
+0 failed, 0 errors of 36 tests (complete_ai_fields 22 incl. 1 install test;
+complete_ai_mcp 22 incl. 1 install test; plus the web JS suite 6). `make gate`
+(ruff, pytest 781, headers, manifests, sources, provenance, docs links) is green.
 

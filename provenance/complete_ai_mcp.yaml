@@ -25,5 +25,5 @@ dates:
 approvals:
 - 'clean-room: public MCP spec, CE source and this worktree only'
 - 'owner decision: no LLM dependency, no OpenRouter calls, API-key auth, model allow-list'
-- 'tests: fresh DB run of /complete_ai_mcp (TransactionCase + HttpCase) - see wave report for counts'
+- 'tests: 2027-01-02 fresh DB ee2_aiplat_final: combined /complete_ai_fields,/complete_ai_mcp 0 failed, 0 errors of 36 tests (complete_ai_mcp 22 tests); mocked gateway, no live LLM'
 - 'i18n: tr.po deferred to the wave i18n pass (NOT DONE)'
