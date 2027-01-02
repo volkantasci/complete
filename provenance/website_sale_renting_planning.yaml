@@ -9,7 +9,7 @@ public_sources:
   - 'Public Odoo 20 CE / Complete worktree: addons/sale_renting/models/sale_order.py (is_rental_order, rental_start_date, rental_return_date), addons/website_sale_renting, addons/planning/models/planning_slot.py (start_datetime, end_datetime, allocated_hours)'
   - 'Public Odoo 20 Enterprise module name website_sale_renting_planning referenced in Complete deferred-boundary tests; no detailed public docs found'
 implementer_sessions:
-  - PENDING-SESSION (ee2-subscription-bridges-3; UUID not exposed by runtime)
+  - 998ad258-aef0-4ec3-8e87-29b561d4ab17
 overlap:
   ratio: 0.0
   longest_run: 0

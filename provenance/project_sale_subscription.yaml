@@ -9,7 +9,7 @@ public_sources:
   - 'Public Odoo 20 CE source: project/models/project_project.py (account_id), project/models/account_analytic_account.py (project_ids, project_count), sale_project/models/sale_order.py (project_id, project_ids), analytic/models/analytic_mixin.py (analytic_distribution)'
   - 'Complete worktree: addons/sale_subscription/models/sale_order.py (is_subscription, plan_id, subscription_state), addons/sale_subscription/models/sale_order_line.py'
 implementer_sessions:
-  - PENDING-SESSION (ee2-subscription-bridges-3; UUID not exposed by runtime)
+  - 998ad258-aef0-4ec3-8e87-29b561d4ab17
 overlap:
   ratio: 0.0
   longest_run: 0
