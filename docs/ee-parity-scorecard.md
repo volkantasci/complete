@@ -287,7 +287,42 @@ Append one section per wave, newest first. Keep the baseline rows stable; add a 
 - **Reviewer:** supervisor — DONE; four WOA reviews 100/100 TRUSTED WITH NOTES.
 - **Next delta focus:** services bridges batch 2 + `website_sign`; Data Merge browser test; SEO AI/transcription; P2 decisions; full CI once pushed.
 
+## Delta — 2027-01-02 · EE-2 batch 2 + AI P1
+
+- **Header:** Complete base `406e09e7` (+ `b4c5864c` test alignment); gateway repo `d9d29f7`; EE public baseline date 2026-12-31 (public counts unchanged); full CI pending at publish.
+- **Owner decisions recorded in this delta:** P-01…P-13 accepted per recommendations; A-01…A-07: OpenRouter provider, `deepseek/deepseek-v4.1-flash-1214` model, `OPENROUTER_API_KEY` handling, image generation deprioritized, AI P1 scope, EE-2 scope (see §4(b) and §4(b-2), commit `f5bc8c00`).
+- **Rubric version:** unchanged (v1).
+- **New evidence:**
+  - AI gateway (OpenRouter default): gateway commit `37d992f` / merge `d9d29f7`; pytest 321 passed; ruff clean; WOA `20270102-112834-efa407`; live OpenRouter smoke NOT CHECKED (`~/openrouter_env.env` missing).
+  - AI platform: `complete_ai_fields` 22 tests + `complete_ai_mcp` 22 tests; fresh DB `ee2_aiplat_verify` 36 tests; WOA `20270102-112820-ab2563` (51 files +5132/-1, review 100/100); merged `94887c90`.
+  - AI web: `complete_ai_website` 13 tests + `complete_ai_transcription` 9 tests + gateway transcribe test; fresh DB `ee2_aiweb_verify` 25 tests; WOA `20270102-112822-912110` (32 files +2079, review 100/100); merged `69ade44c`.
+  - Appointment bridges: `appointment_account_payment` 11 tests + `website_appointment_crm` 9 tests; fresh DB `ee2_appt_verify` 44 tests; WOA `20270102-112824-ace012` (35 files +1508, review 100/100); merged `da3ded64`.
+  - Holiday bridges: `planning_holidays` 6 + `project_holidays` 6 + `timesheet_grid_holidays` 6; fresh DB `ee2_hol_verify` 14 tests; base suites 67/306 tests; WOA `20270102-112826-c64f80` (34 files +1574, review 100/100); merged `47c80849`.
+  - Subscription/rental bridges: `project_sale_subscription` 7 + `website_sale_renting_planning` 4; fresh DB `ee2_sub_verify` 11 tests; WOA `20270102-112828-fc989f` (25 files +704/-2, review 100/100); merged `73b13b3f`.
+  - Web-data: `website_sign` 12 tests + Data Merge browser test + `data_merge_stock_account` 8 tests; fresh DB `ee2_wd_verify` 35 tests; WOA `20270102-112830-f12d35` (30 files +1212/-2, review 100/100); merged `340971e6`.
+  - i18n: 13 modules / 426 terms; inventory 349/349 missing 0; 352 `tr.po`; WOA `20270102-121316-ed73e4` (13 files +3151, review 100/100); merged `406e09e7`.
+  - Integration: `b4c5864c` rental deferred-boundary alignment (1 targeted test 0 failed/errors); combined merged DBs AI 59 + bridges 68 + appointment 44 tests 0 failed/errors; `make gate` 781 + static gates; counts 352 modules / 240 provenance / 43 original / 352 tr.po / 1,448 PNGs; test declarations 6,746.
+- **Status changes (rows):**
+
+  | Row | Was | Now | Evidence | Ref |
+  |---|---|---|---|---|
+  | 6 AI & agentic AI | Partial (self-hosted alternative; agentic breadth Gap) | **Partial** (self-hosted alternative + AI fields, MCP server, SEO Fill, transcription; agents/skills/triggers, conversation store, image generation remain) | AI platform/web modules, 59 tests | G-09 partly closed |
+  | 21 Appointments | Partial (3 of 5 bridges) | **Covered** (all 5 appointment bridges delivered; payment flow + website CRM; no browser tour) | appointment batch 44 tests | G-02 closed |
+  | 19 Project, planning, field service | Covered / Partial (holiday + subscription bridges missing) | **Covered** (holiday + subscription/rental bridges delivered; documented interpretations) | 14 + 11 tests | G-02 closed |
+  | 20 Timesheets & timer | Covered / Partial (`timesheet_grid_holidays` missing) | **Covered** (`timesheet_grid_holidays` delivered) | 6 tests | G-02 closed |
+  | 28 Documents, Sign, Knowledge | Covered / Gap (`website_sign`) | **Covered** (`website_sign` delivered as documented clean-room interpretation) | 12 tests | G-04 partly closed |
+  | 29 Data cleaning & Data Merge | Covered (engine + app bridges; stock_account/browser gap) | **Covered** (browser UI test + `data_merge_stock_account` delivered) | 35 tests | C-1 closed |
+  | 14 Sales, commissions, subscriptions, rental | Covered (alternative for commissions) / Decision pending (quote extras) | **Covered** (subscription/rental planning bridges added; quote extras P-13 verification pending) | 11 tests | — |
+
+- **Closed gaps:** remaining appointment bridges, holiday/subscription bridges, `website_sign`, Data Merge browser/`data_merge_stock_account`, SEO Fill/transcription/AI fields/MCP P1 items, new-module `tr.po` (G-12).
+- **Still open:** AI agentic P2, website importer/page assistant, CRM extras, carriers/marketplaces, industries, non-TR localizations/payroll/EDI, R1 gaps/provenance refresh, GİB live acceptance, quote-extras verification, live OpenRouter smoke.
+- **Corrections to `docs/ee-parity.md`:** matrix/status updates for AI, appointments, holiday/subscription bridges, `website_sign`, `data_merge`, counts; decisions register updated.
+- **Decisions:** P-01…P-13 + A-01…A-07 recorded 2027-01-02; no new pending owner decisions for batch 2.
+- **CI / test evidence:** full CI pending push; merged-DB suites AI 59 + bridges 68 + appointment 44; `make gate` 781; test declarations 6,746; gateway pytest 321.
+- **Reviewer:** supervisor — DONE; eight WOA reviews 100/100 TRUSTED WITH NOTES (gateway, AI platform, AI web, appointment, holiday, subscription, web-data, i18n).
+- **Next delta focus:** push Complete + gateway; full CI; P2 AI agentic, CRM extras, carriers/marketplaces, industries, non-TR localizations; live OpenRouter smoke when the key is available.
+
 ---
 
-**Verified at:** Complete `f5a95e54` (feature code `01a6266c` + CI-test fix; baseline v1 at code tip `a687da09`), 2026-12-31; EE-1 batch 1 delta appended.
+**Verified at:** Complete `406e09e7` (feature code `01a6266c` + EE-2; baseline v1 at code tip `a687da09`), 2026-12-31; EE-1 and EE-2 deltas appended.
 

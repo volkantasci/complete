@@ -10,6 +10,7 @@ Self-hosted AI and OCR gateway integration for Odoo 20 Community, built directly
   - `POST /api/odoo_ai/1/get_completions` (`complete_async()`)
   - `POST /api/olg/1/chat` (`olg_chat()`)
   - `POST /api/odoo_ai/1/get_embeddings` (`embed()`)
+  - `POST /api/odoo_ai/1/get_transcription` (`transcribe()`)
   - `POST /api/extract/<doc_type>/2/{parse,get_result,validate}` (`ocr_parse()`, `ocr_get_result()`, `ocr_validate()`)
 - **`complete.ai.request`**: Tracks asynchronous completion requests (`pending` → `done` / `error`) and verifies incoming callbacks on `POST /complete_ai/completion_result_ready` using constant-time HMAC-SHA256 verification matching `odoo-ai-gateway/app/protocol.py` (`repr(("odoo_ai-webhook", (request_uuid, llm_result, llm_error)))`). Programmatic record callbacks are restricted to methods prefixed with `_on_ai_completion_`.
 - **`complete.ai.prompt`**: Reusable, translatable, multi-company prompt template library shipped with four ready-to-use templates (`summarize_thread`, `draft_reply`, `extract_actions`, `explain_accounting`).
@@ -26,6 +27,10 @@ Open **Settings → General Settings → Complete AI Gateway** to configure:
 - **Webhook HMAC Secret** (`complete_ai_gateway.webhook_secret`): Auto-generated 64-character hex secret on first async request if left empty.
 
 Click **Test Connection** to verify `/healthz` and `/capabilities` live and inspect active provider, model, OCR document types, OLG, and embeddings status.
+
+## AI provider profile (OpenRouter + DeepSeek V4.1 Flash 1214)
+
+The gateway defaults (owner decision 2027-01-02) to OpenRouter with `deepseek/deepseek-v4.1-flash-1214` for text and reasoning; the owner key is read from `OPENROUTER_API_KEY` / `AI_API_KEY` or a secret file (`/run/secrets/openrouter_api_key`); local runs can source `~/openrouter_env.env`. OCR remains Datalab; embeddings/transcription use OpenRouter; image generation is optional and deprioritized/disabled. See [AI Platform (EE-2)](ee2_ai_platform.md), [AI Web (EE-2)](ee2_ai_web.md), and the [EE-2 delivery records](../../delivery-history.md).
 
 ## Security & Privacy
 
