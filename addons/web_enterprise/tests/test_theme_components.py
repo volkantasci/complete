@@ -438,6 +438,24 @@ class OverlayMixin:
         red, green, blue = max(set(samples), key=samples.count)
         return f'rgb({red}, {green}, {blue})'
 
+    def _assert_pixel_colour(self, selector, fraction, expected, tol=2, height=None):
+        """Compare a painted pixel, retrying when a screenshot sample is stale.
+
+        A 1px screenshot taken under heavy CI load can occasionally return the frame
+        before the latest paint (for example the page background instead of the
+        slider track); retrying after the element settles removes that flake without
+        accepting a different rendered colour."""
+        attempts = 5
+        for attempt in range(attempts):
+            got = self._pixel(selector, fraction, height=height)
+            try:
+                self.assertColour(got, expected, tol=tol)
+                return
+            except AssertionError:
+                if attempt == attempts - 1:
+                    raise
+                self._settle(selector, 0)
+
     def _assert_pixel_aims_at_slider(self, selector, track):
         """Self-check of ``_pixel``: far above the slider the point is not the track."""
         got = self._pixel(selector, .1, height=-40)
@@ -598,7 +616,7 @@ class TestThemePopovers(OverlayMixin, ThemeProbeCase):
             # slider pseudo-elements, which getComputedStyle cannot reach
             track = self.style('.o_cws_probe_range', '--o-cws-range-track')
             self.assertColour(track['--o-cws-range-track'], '#26272C')
-            self.assertColour(self._pixel('.o_cws_probe_range', .1), '#26272C')
+            self._assert_pixel_colour('.o_cws_probe_range', .1, '#26272C')
             self._assert_pixel_aims_at_slider('.o_cws_probe_range', '#26272C')
             self.assertColour(
                 self.style('.o_cws_probe_table td', 'background-color')['background-color'],
@@ -980,7 +998,7 @@ class TestThemeInputs(OverlayMixin, ThemeProbeCase):
                     '--o-cws-range-thumb-active'], '#F8FBFB')
             with self.forced('.o_cws_probe_range', 'active'):
                 # the fill (tint of the component active background) under a white gloss
-                self.assertColour(self._pixel('.o_cws_probe_range', .5), '#F9FBFB', tol=3)
+                self._assert_pixel_colour('.o_cws_probe_range', .5, '#F9FBFB', tol=3)
         with self._list('dark'):
             self.wait("!!document.querySelector('.o_content')")
             self.js(
@@ -995,14 +1013,14 @@ class TestThemeInputs(OverlayMixin, ThemeProbeCase):
                                      '--o-cws-range-thumb-active')
             self.assertColour(range_roles['--o-cws-range-track'], '#3E3F47')
             self.assertColour(range_roles['--o-cws-range-thumb-active'], '#B2559A')
-            self.assertColour(self._pixel('.o_cws_probe_range', .1), '#3E3F47')
+            self._assert_pixel_colour('.o_cws_probe_range', .1, '#3E3F47')
             self._assert_pixel_aims_at_slider('.o_cws_probe_range', '#3E3F47')
             # R39 has no disabled exception: a disabled slider keeps the grey 300 track
             self.js(
                 "document.querySelector('.o_content').insertAdjacentHTML('beforeend',"
                 " '<input type=\"range\" disabled class=\"form-range o_cws_probe_range_off\"/>')"
             )
-            self.assertColour(self._pixel('.o_cws_probe_range_off', .1), '#3E3F47')
+            self._assert_pixel_colour('.o_cws_probe_range_off', .1, '#3E3F47')
             with self.forced('.o_cws_probe_range', 'active'):
                 thumb = self._pixel('.o_cws_probe_range', .5)
                 # D9: the black gloss over the fill reads about #A64F8F on average

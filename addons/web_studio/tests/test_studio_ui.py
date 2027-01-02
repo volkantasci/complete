@@ -768,6 +768,24 @@ class TestWebStudioUI(HttpCase):
         partner = self.env["res.partner"].create({"name": "Studio Approval Partner"})
         partner_model = self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
         base_form = self.env.ref("base.view_partner_form")
+        # Reuse an existing header when another installed module already provides
+        # one (for example complete_ai_transcription): a form has only one Studio
+        # topbar header, so a second <header> would not be editable in Studio.
+        base_arch = self.env["res.partner"].get_view(view_type="form")["arch"]
+        if "<header" in base_arch:
+            header_arch = (
+                '<data><xpath expr="//header" position="inside">'
+                '<button name="action_archive" type="object" '
+                'string="Archive Partner" class="btn-primary"/>'
+                "</xpath></data>"
+            )
+        else:
+            header_arch = (
+                '<data><xpath expr="//sheet" position="before">'
+                '<header><button name="action_archive" type="object" '
+                'string="Archive Partner" class="btn-primary"/></header>'
+                "</xpath></data>"
+            )
         hdr_view = (
             self.env["ir.ui.view"]
             .sudo()
@@ -778,12 +796,7 @@ class TestWebStudioUI(HttpCase):
                     "type": "form",
                     "inherit_id": base_form.id,
                     "mode": "extension",
-                    "arch": (
-                        '<data><xpath expr="//sheet" position="before">'
-                        '<header><button name="action_archive" type="object" '
-                        'string="Archive Partner" class="btn-primary"/></header>'
-                        "</xpath></data>"
-                    ),
+                    "arch": header_arch,
                 }
             )
         )
