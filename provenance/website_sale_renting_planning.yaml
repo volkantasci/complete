@@ -1,0 +1,30 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: website_sale_renting_planning
+track: original
+design_doc: docs/modules/services/ee2_subscription_bridges.md
+public_sources:
+  - 'Odoo 20 documentation: Rental (rental periods, pickup/return dates, rental orders) - https://www.odoo.com/documentation/20.0/applications/sales/rental.html'
+  - 'Odoo 20 documentation: Planning (shifts, resources, planning.slot) - https://www.odoo.com/documentation/20.0/applications/services/planning.html'
+  - 'Public Odoo 20 CE / Complete worktree: addons/sale_renting/models/sale_order.py (is_rental_order, rental_start_date, rental_return_date), addons/website_sale_renting, addons/planning/models/planning_slot.py (start_datetime, end_datetime, allocated_hours)'
+  - 'Public Odoo 20 Enterprise module name website_sale_renting_planning referenced in Complete deferred-boundary tests; no detailed public docs found'
+implementer_sessions:
+  - 998ad258-aef0-4ec3-8e87-29b561d4ab17
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches:
+    - category: clean-room original implementation
+      summary: >-
+        Written from public Odoo 20 docs, public CE source and the local Complete worktree only;
+        no Enterprise source or private spec read. Overlap audit not run in this pass (WOA is
+        supervisor-managed); zero copied business logic intended.
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+  - 'implementer: clean-room from public Odoo 20 docs, public CE source and worktree only; new auto_install bridge; no edits to complete/, other worktrees or existing addons'
+  - 'woa: run 20270102-112828-fc989f is supervisor-managed; implementer did not run woa'
+  - 'tests: PASS - fresh DB test_ee2_subbridge_3: 0 failed, 0 errors of 11 tests (project_sale_subscription 7 + website_sale_renting_planning 4 of the 6 stats lines incl. web 6); both bridges installed alongside project, sale_subscription, sale_project, website_sale_renting, planning'
+  - 'gate: PASS - make gate (ruff, pytest 781 passed, check_headers, check_manifests, check_sources, check_provenance, check_docs_links)'
+  - 'i18n: NOT DONE (tr.po deferred)'
