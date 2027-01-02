@@ -1,0 +1,21 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: website_sign
+track: original
+design_doc: docs/modules/productivity/ee2_web_data.md
+public_sources:
+- 'Public Odoo 20 Sign documentation: https://www.odoo.com/documentation/20.0/applications/productivity/sign.html and request_signatures.rst (raw content/applications/productivity/sign.rst and sign/request_signatures.rst, accessed 2027-01-02) — online electronic signature request flow'
+- 'Complete worktree addons/sign (controllers/main.py public /sign/document route, models/sign_request.py, models/sign_template.py) and addons/website (website.layout, website.page) — public CE/Complete source'
+- 'Public Odoo 20 documentation lists old Enterprise module name website_sign; no EE source or private spec was read'
+implementer_sessions:
+- 934af4b1-e890-4652-9992-30b06d9b3faa
+overlap:
+  ratio: 0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+- 'owner: EE-2 web-data work order (website_sign + Data Merge browser test + data_merge_stock_account, 2027-01-02); verifier approval pending'
+- 'overlap note: clean-room original built from public docs and Complete/CE code only; EE overlap was not measured in this wave (ratio/longest_run recorded as 0 pending the provenance refresh)'

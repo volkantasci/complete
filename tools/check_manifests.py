@@ -218,6 +218,8 @@ COMPATIBILITY_NAMES = frozenset({
     "planning_holidays",  # slice ee2-holiday-bridges
     "project_holidays",  # slice ee2-holiday-bridges
     "timesheet_grid_holidays",  # slice ee2-holiday-bridges
+    "website_sign",  # slice ee2-web-data
+    "data_merge_stock_account",  # slice ee2-web-data
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

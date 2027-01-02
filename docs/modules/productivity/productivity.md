@@ -50,6 +50,7 @@ Review on Odoo 20 Community.
 
 ## EE-1 parity additions (2026-12-31)
 
+- **Website Sign & WMS Accounting Merge** — `website_sign` adds a public `/sign/request` webpage reusing the `sign` signer flow; `data_merge_stock_account` guards product merges that may affect inventory valuation; the Data Merge UI browser test covers the Duplicates queue. See [EE-2 web-data design](ee2_web_data.md).
 - **Data Merge module surface** — `data_merge` is a thin EE-name compatibility module; `data_merge_crm`, `data_merge_helpdesk`, `data_merge_project` and `data_merge_utm` bridge CRM leads, helpdesk tickets, project tasks and UTM models into the deduplication engine already implemented in `data_cleaning` (`data_merge.*`). No engine duplication; CRM merges delegate to the native CRM merge. See [EE-1 Data Merge design](ee1_data_merge.md).
 
 ## Verification

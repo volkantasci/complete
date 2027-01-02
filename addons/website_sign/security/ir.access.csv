@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+website_sign_template_public_read,website.sign.template public read,website.sign.template,base.group_public,r,
+website_sign_template_portal_read,website.sign.template portal read,website.sign.template,base.group_portal,r,
+website_sign_template_user_read,website.sign.template internal read,website.sign.template,base.group_user,r,
