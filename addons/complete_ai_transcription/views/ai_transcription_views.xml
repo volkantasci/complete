@@ -1,0 +1,102 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_ai_transcription_list" model="ir.ui.view">
+        <field name="name">complete.ai.transcription.list</field>
+        <field name="model">complete.ai.transcription</field>
+        <field name="arch" type="xml">
+            <list string="Audio Transcriptions" create="false">
+                <field name="name"/>
+                <field name="audio_filename"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'error'"/>
+                <field name="audio_size"/>
+                <field name="language"/>
+                <field name="user_id"/>
+                <field name="transcribed_at"/>
+                <field name="target_model" optional="hide"/>
+                <field name="target_field" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_ai_transcription_form" model="ir.ui.view">
+        <field name="name">complete.ai.transcription.form</field>
+        <field name="model">complete.ai.transcription</field>
+        <field name="arch" type="xml">
+            <form string="Audio Transcription">
+                <header>
+                    <button name="action_transcribe" type="object" string="Transcribe" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_retry" type="object" string="Retry" class="btn-primary" invisible="state == 'draft' or state == 'done'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Transcription subject"/></h1>
+                    </div>
+                    <group>
+                        <group string="Audio">
+                            <field name="attachment_id" readonly="1"/>
+                            <field name="audio_filename" readonly="1"/>
+                            <field name="mimetype" readonly="1"/>
+                            <field name="audio_size" readonly="1"/>
+                            <field name="language" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Target">
+                            <field name="target_model" readonly="1"/>
+                            <field name="target_res_id" readonly="1"/>
+                            <field name="target_field" readonly="1"/>
+                            <field name="user_id" readonly="1"/>
+                            <field name="transcribed_at" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Transcript" invisible="not transcript">
+                        <field name="transcript" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="Error" invisible="not error_message">
+                        <field name="error_message" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_complete_ai_transcription_search" model="ir.ui.view">
+        <field name="name">complete.ai.transcription.search</field>
+        <field name="model">complete.ai.transcription</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="audio_filename"/>
+                <filter string="Transcribed" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Errors" name="error" domain="[('state', '=', 'error')]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_complete_ai_transcription" model="ir.actions.act_window">
+        <field name="name">Audio Transcriptions</field>
+        <field name="res_model">complete.ai.transcription</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_complete_ai_transcription"
+        name="Audio Transcriptions"
+        parent="complete_ai_gateway.menu_complete_ai_root"
+        action="action_complete_ai_transcription"
+        sequence="40"
+    />
+    <menuitem
+        id="menu_complete_ai_transcription_new"
+        name="New Transcription"
+        parent="complete_ai_gateway.menu_complete_ai_root"
+        action="action_complete_ai_transcription_wizard"
+        sequence="41"
+    />
+</odoo>

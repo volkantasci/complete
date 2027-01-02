@@ -1,0 +1,48 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_ai_transcription_wizard_form" model="ir.ui.view">
+        <field name="name">complete.ai.transcription.wizard.form</field>
+        <field name="model">complete.ai.transcription.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Transcribe Audio">
+                <div class="alert alert-info" role="alert" invisible="not res_id">
+                    Target record: <field name="record_display_name" readonly="1" class="d-inline"/>
+                    <field name="res_model" invisible="1"/>
+                    <field name="res_id" invisible="1"/>
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="not error_message">
+                    <field name="error_message" readonly="1" nolabel="1"/>
+                </div>
+                <group>
+                    <group string="Audio">
+                        <field name="audio" widget="binary" options="{'accepted_file_extensions': '.mp3,.m4a,.wav,.ogg,.webm,.flac,.mp4,.aac'}" invisible="state == 'done'"/>
+                        <field name="audio_filename" invisible="state == 'done'"/>
+                        <field name="language" invisible="state == 'done'" placeholder="e.g. tr, en (optional)"/>
+                    </group>
+                    <group string="Insert Into" invisible="state != 'done'">
+                        <field name="insert_target"/>
+                        <field name="target_field_name" invisible="insert_target != 'field'" placeholder="e.g. description"/>
+                        <field name="job_id"/>
+                    </group>
+                </group>
+                <group string="Transcript" invisible="not transcript">
+                    <field name="transcript" nolabel="1" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_transcribe" type="object" string="Transcribe" class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_insert" type="object" string="Insert Transcript" class="btn-primary" invisible="state != 'done' or insert_target == 'transcript'"/>
+                    <button name="action_open_job" type="object" string="Open Job" class="btn-secondary" invisible="not job_id"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complete_ai_transcription_wizard" model="ir.actions.act_window">
+        <field name="name">Transcribe Audio</field>
+        <field name="res_model">complete.ai.transcription.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

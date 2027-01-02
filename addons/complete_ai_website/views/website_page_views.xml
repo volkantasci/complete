@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_website_page_form_ai_seo" model="ir.ui.view">
+        <field name="name">website.page.form.ai.seo</field>
+        <field name="model">website.page</field>
+        <field name="inherit_id" ref="website.website_pages_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="SEO" name="complete_ai_seo">
+                    <div class="w-100">
+                        <p class="text-muted mb-2">
+                            "Fill with AI" is available in the frontend SEO dialog (Website → Site → Optimize SEO). The button below fills the three meta fields on this backend form from the page content through the Complete AI Gateway.
+                        </p>
+                        <button
+                            name="action_complete_ai_fill_seo"
+                            type="object"
+                            string="Fill SEO with AI"
+                            class="btn-primary"
+                        />
+                    </div>
+                    <field name="website_meta_title" placeholder="Meta title (max 70)"/>
+                    <field name="website_meta_description" placeholder="Meta description (50-160 chars)"/>
+                    <field name="website_meta_keywords" placeholder="keyword one, keyword two"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

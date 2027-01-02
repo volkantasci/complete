@@ -280,3 +280,36 @@ class TestCompleteAiGateway(TransactionCase):
         wizard.action_post_to_chatter()
         self.assertEqual(len(partner.message_ids), msg_count_before + 1)
         self.assertIn("KDV iade faturası", partner.message_ids[0].body)
+
+    def test_07_transcribe_calls_gateway_contract(self):
+        transcript_resp = {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "result": {"text": "  Müşteri görüşmesi özeti.\n"},
+        }
+        gw = self.env["complete.ai.gateway"]
+        with patch(
+            "odoo.addons.complete_ai_gateway.models.ai_gateway.requests.post",
+            return_value=_mock_response(transcript_resp),
+        ) as mock_post:
+            result = gw.transcribe(
+                "data:audio/mpeg;base64,UklGRg==",
+                mimetype="audio/mpeg",
+                language="tr",
+                res_model="res.partner",
+                res_id=1,
+            )
+        self.assertEqual(mock_post.call_count, 1)
+        url = mock_post.call_args.args[0]
+        self.assertEqual(url, "http://ai-gateway.local:8000/api/odoo_ai/1/get_transcription")
+        params = mock_post.call_args.kwargs["json"]["params"]
+        self.assertEqual(params, {"audio": "UklGRg==", "mimetype": "audio/mpeg", "language": "tr"})
+        self.assertEqual(result["text"], "Müşteri görüşmesi özeti.")
+        self.assertEqual(result["raw"], {"text": "  Müşteri görüşmesi özeti.\n"})
+        log = self.env["complete.ai.log"].search([("operation", "=", "transcribe")], limit=1)
+        self.assertTrue(log)
+        self.assertEqual(log.endpoint_path, "/api/odoo_ai/1/get_transcription")
+        self.assertEqual(log.res_model, "res.partner")
+
+        with self.assertRaises(UserError):
+            gw.transcribe("   ")

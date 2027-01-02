@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+ai_transcription_user,AI Transcription: internal users read,complete.ai.transcription,base.group_user,r,"[('company_id', 'in', company_ids)]"
+ai_transcription_user_create,AI Transcription: internal users create,complete.ai.transcription,base.group_user,c,
+ai_transcription_user_write,AI Transcription: internal users update,complete.ai.transcription,base.group_user,u,"[('company_id', 'in', company_ids)]"
+ai_transcription_admin,AI Transcription: system admins,complete.ai.transcription,base.group_system,crud,
+ai_transcription_wizard_user,AI Transcription Wizard: internal users,complete.ai.transcription.wizard,base.group_user,crud,

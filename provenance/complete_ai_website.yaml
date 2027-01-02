@@ -1,0 +1,21 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_ai_website
+track: original
+design_doc: docs/modules/ai/ee2_ai_web.md
+public_sources:
+- 'Odoo 20 documentation content/applications/websites/website/structure/seo.rst (''Click Fill with AI to automatically generate a meta title, a description, and get keyword suggestions.'')'
+- 'Odoo 20 Community website addon source: website.seo.metadata mixin, website.page, ir.ui.view, views/website_pages_views.xml, static/src/components/dialog/seo.js|xml (OptimizeSEODialog, TitleDescription, seoContext, autoFill), controllers/main.py get_seo_data/seo_suggest, security/website_security.xml, data/ir_asset.xml'
+- 'complete_ai_gateway JSON-RPC client (complete_sync -> POST /api/odoo_ai/1/get_completions_sync) and complete.ai.log'
+implementer_sessions:
+- 1d312ab7-a36a-44c2-8ec2-03328293c5ea
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+- 'owner: EE-2 P1 AI web scope approved (2027-01-02) — work order ee2-ai-web.md'
+- 'odoo_tests: PASS fresh DB ee2_aiweb_1250: 0 failed, 0 error(s) of 18 tests (complete_ai_website 13, complete_ai_transcription 9; gateway transcribe test run separately)'

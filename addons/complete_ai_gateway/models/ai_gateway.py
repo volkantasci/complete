@@ -541,6 +541,48 @@ class CompleteAiGateway(models.AbstractModel):
             operation="ocr_validate",
         )
 
+    @api.model
+    def transcribe(
+        self,
+        audio_b64: str,
+        *,
+        mimetype: str = "audio/mpeg",
+        language: str | None = None,
+        res_model: str | None = None,
+        res_id: int | None = None,
+    ) -> dict[str, Any]:
+        """Send base64 audio to /api/odoo_ai/1/get_transcription and return extracted text.
+
+        Gateway contract (odoo-ai-gateway app/service.py transcribe):
+        JSON-RPC params {"audio": <base64>, "mimetype": <audio MIME>, "language": <code>?}
+        and result {"text": <transcript>}. The gateway forwards the audio to the
+        configured OpenAI-compatible speech-to-text provider; Odoo never talks to the
+        provider directly and never stores an API key.
+        """
+        audio = (audio_b64 or "").strip()
+        if not audio:
+            raise UserError(_("Audio data is required for transcription."))
+        if audio.startswith("data:") and "," in audio:
+            audio = audio.split(",", 1)[1]
+        params: dict[str, Any] = {
+            "audio": audio,
+            "mimetype": (mimetype or "audio/mpeg").strip() or "audio/mpeg",
+        }
+        if language:
+            params["language"] = language
+        result = self._jsonrpc(
+            "/api/odoo_ai/1/get_transcription",
+            params,
+            operation="transcribe",
+            res_model=res_model,
+            res_id=res_id,
+        )
+        text = result.get("text") if isinstance(result, dict) else ""
+        return {
+            "text": text.strip() if isinstance(text, str) else "",
+            "raw": result,
+        }
+
 
 class CompleteAiLog(models.Model):
     _name = "complete.ai.log"
@@ -569,6 +611,7 @@ class CompleteAiLog(models.Model):
             ("ocr_parse", "OCR Parse"),
             ("ocr_result", "OCR Result"),
             ("ocr_validate", "OCR Validate"),
+            ("transcribe", "Transcription"),
             ("webhook", "Webhook Callback"),
         ],
         required=True,

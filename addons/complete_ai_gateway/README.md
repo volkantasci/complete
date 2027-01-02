@@ -14,6 +14,10 @@ Odoo IAP credits or proprietary Enterprise modules.
   (`/api/odoo_ai/1/get_embeddings`).
 - **Document OCR client** (`/api/extract/<doc_type>/2/{parse,get_result,validate}`)
   used by `complete_ocr` and its accounting, expense, and recruitment bridges.
+- **Speech-to-text client** (`/api/odoo_ai/1/get_transcription`, implemented by
+  `complete.ai.gateway.transcribe(audio_b64, mimetype=..., language=...)`) used by
+  `complete_ai_transcription`; audio is sent to the gateway only (never to a
+  provider directly).
 - **Prompt Template Library** (`complete.ai.prompt`) and **AI Assistant** wizard
   with chatter context extraction and one-click note/message posting.
 - **Audit log** (`complete.ai.log`) recording latency, target record, and errors
