@@ -1,0 +1,42 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: appointment_account_payment
+track: original
+design_doc: docs/modules/services/ee2_appointment_bridges.md
+public_sources:
+  - 'Odoo 20 documentation: Appointment types, Options tab (Enable Up-front Payment to require customers to pay at the time of booking) - https://www.odoo.com/documentation/20.0/applications/productivity/appointments/appointment_types.html'
+  - 'Odoo 20 documentation: Create opportunities from appointments - https://www.odoo.com/documentation/20.0/applications/productivity/appointments/create-opps.html'
+  - 'Public Odoo 20 CE source (odoo-reference/community/odoo-20.0.post20261223): account/models/account_move.py (portal mixed in, access_token), account/controllers/portal.py (/my/invoices/<id>), account_payment/controllers/payment.py (/invoice/transaction/<id>), account_payment/models/payment_transaction.py (_post_process, _create_payment, invoice_ids), payment/models/payment_transaction.py (_set_done, _try_post_process), account/wizard/account_payment_register.py, product/models/product_template.py (service_tracking, sale_ok, list_price)'
+  - 'Public Odoo 20 docs/change explorer for the public field names: appointment.type.has_payment_step (Up-front Payment), product_id (Booking Product), product_currency_id; public forum/blog guidance that the option picks a service product, charges its price at booking and links to Configure Payment Providers'
+  - 'Public CE account tests (account/tests/common.py, account_payment/tests/common.py): chart loading and payment_transaction post-processing setup patterns'
+implementer_sessions:
+  - da787c20-f0fd-4832-a68a-e1fa3e563507
+overlap:
+  ratio: 0.0331
+  longest_run: 3
+  reviewed_matches:
+    - category: generic Odoo 20 framework boilerplate against public CE source
+      summary: >-
+        Raw scan of all non-comment/non-import lines >=20 chars vs the public CE source tree
+        (all files, including tests): 76 matched / 484 eligible (0.157), longest contiguous run 3.
+        Classified framework boilerplate (lines appearing in >=3 distinct CE files, _inherit
+        declarations, field declarations, manifest data paths, generic XML tags) excluded:
+        16 matched / 484 eligible, ratio 0.0331; non-test files only: 1 matched / 222 eligible
+        (0.0045), the single match being 'return self.env.ref('. No business logic matches.
+        Note: the separate Complete provenance_check tool measures EE-only line overlap; EE
+        source was not read, so this scan is against public CE only.
+      matches:
+        - 'appointment_type.py: return self.env.ref( (generic ORM ref helper)'
+        - 'calendar_event.py: class CalendarEvent(...) / _inherit = "calendar.event" / @api.model_create_multi / def create(self, vals_list): / events = super().create(vals_list) (generic Odoo model override boilerplate)'
+        - 'payment_transaction.py: class PaymentTransaction(models.Model) / _inherit = "payment.transaction" / def _post_process(self): (generic override declaration)'
+        - 'calendar_event.py: "move_type": "out_invoice", "partner_id": partner.id, "invoice_line_ids": [ / "quantity": quantity, / invoice.action_post() (documented account.move fields and standard invoice creation calls)'
+        - 'data/ir_cron_data.xml: generic ir.cron tags (model_id calendar.model_calendar_event, interval_number 5, interval_type minutes, active True)'
+        - 'data/product_data.xml: <field name="list_price">50.0</field> (generic product field)'
+dates:
+  implemented: '2027-01-02'
+  verified: 'PENDING'
+approvals:
+  - 'implementer: clean-room from public Odoo 20 docs and public CE source only; no EE source or private spec read; new auto_install bridge; no edits to complete/ or other worktrees'
+  - 'tests: PASS - fresh DB ee2_appt2_full1, combined appointment,website,appointment_crm,appointment_hr_recruitment,website_appointment,appointment_account_payment,website_appointment_crm: 44 tests, 0 failed, 0 errors; appointment_account_payment: 11 tests'
+  - 'i18n: NOT DONE (tr.po deferred to wave i18n pass)'
+  - 'implementer session UUID: PENDING-SESSION (agent ee2-appointment-bridges-2; lead to fill from DSH session log)'

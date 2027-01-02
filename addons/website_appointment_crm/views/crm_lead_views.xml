@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="crm_lead_view_form_appointment_website">
+        <field eval="'crm.lead.view.form.appointment.website'" name="name"/>
+        <field eval="'crm.lead'" name="model"/>
+        <field ref="crm.crm_lead_view_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//page[@name='extra']/group/group[@name='categorization']">
+                <field name="appointment_website_id" invisible="not appointment_website_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

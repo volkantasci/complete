@@ -209,6 +209,8 @@ COMPATIBILITY_NAMES = frozenset({
     "appointment_hr_recruitment",  # ee-parity-r1 P1-A appointment bridges
     "project_sale_subscription",  # ee-parity-r1 EE-2 subscription/rental bridges
     "website_sale_renting_planning",  # ee-parity-r1 EE-2 subscription/rental bridges
+    "appointment_account_payment",  # ee-parity-r1 EE-2 appointment bridges
+    "website_appointment_crm",  # ee-parity-r1 EE-2 appointment bridges
     "helpdesk_sms",  # slice 039-wave-e5a-helpdesk-bridges
     "data_merge",  # slice ee1-p1b-data-merge
     "data_merge_crm",  # slice ee1-p1b-data-merge
