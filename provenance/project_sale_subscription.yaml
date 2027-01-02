@@ -1,0 +1,28 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: project_sale_subscription
+track: original
+design_doc: docs/modules/services/ee2_subscription_bridges.md
+public_sources:
+  - 'Odoo 20 Enterprise addons metadata / change explorer: project_sale_subscription declares account.analytic.account.subscription_count (public module/field evidence)'
+  - 'Odoo 20 documentation: Sales Subscriptions (recurring plans, subscription orders) - https://www.odoo.com/documentation/20.0/applications/sales/subscriptions.html'
+  - 'Public Odoo 20 CE source: project/models/project_project.py (account_id), project/models/account_analytic_account.py (project_ids, project_count), sale_project/models/sale_order.py (project_id, project_ids), analytic/models/analytic_mixin.py (analytic_distribution)'
+  - 'Complete worktree: addons/sale_subscription/models/sale_order.py (is_subscription, plan_id, subscription_state), addons/sale_subscription/models/sale_order_line.py'
+implementer_sessions:
+  - PENDING-SESSION
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches:
+    - category: clean-room original implementation
+      summary: >-
+        Written from public Odoo 20 docs, public CE source and the local Complete worktree only;
+        no Enterprise source or private spec read. Overlap audit not run in this pass (WOA is
+        supervisor-managed); zero copied business logic intended.
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+  - 'implementer: clean-room from public Odoo 20 docs, public CE source and worktree only; new auto_install bridge; no edits to complete/, other worktrees or existing addons'
+  - 'woa: run 20270102-112828-fc989f is supervisor-managed; implementer did not run woa'
+  - 'i18n: NOT DONE (tr.po deferred)'

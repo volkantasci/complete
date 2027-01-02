@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_order_form_inherit_rental_planning" model="ir.ui.view">
+        <field name="name">sale.order.form.rental.planning</field>
+        <field name="model">sale.order</field>
+        <field ref="sale.view_order_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_create_rental_shift" type="object" class="btn-secondary"
+                    invisible="not is_rental_order">Create Rental Shift</button>
+                <button name="action_view_rental_planning" type="object" class="oe_stat_button"
+                    icon="fa-calendar" invisible="not is_rental_order">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="planning_rental_slot_count"/>
+                        </span>
+                        <span class="o_stat_text">Rental Shifts</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

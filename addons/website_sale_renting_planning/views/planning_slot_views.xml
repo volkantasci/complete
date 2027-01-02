@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_planning_slot_form_inherit_rental_planning" model="ir.ui.view">
+        <field name="name">complete.planning.slot.form.rental.planning</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="rental_order_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
