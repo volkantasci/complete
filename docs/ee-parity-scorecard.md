@@ -142,23 +142,37 @@ Legend: **EE evidence** = public EE modules/features (names marked `~` are weak/
 | D-10 | Paid third-party `om_file_preview` / universal preview | Deferred by owner decision; local file-type tiles instead | `docs/delivery-history.md`; `docs/status.md` issue #3 bullet |
 | D-11 | Odoo 20.1 SaaS / Odoo Online features | Out of scope for this wave (20.1 is not a self-hosted 20.0 source release) | `docs/status.md` |
 
-### 4(b) Decisions pending for the owner
+### 4(b) Owner decisions (recorded 2027-01-02)
 
-| # | Decision | Options | Blocking what | Evidence/ref |
-|---|---|---|---|---|
-| P-01 | Carrier connectors | (a) build OSS generic carrier framework in Wave F; (b) mark partner carriers out of scope; (c) both (framework + self-hosted label templates) | Row 18; G-05 | `docs/ee-parity.md`; §4(a) D-08 |
-| P-02 | Marketplace connectors | (a) out of scope partner services; (b) generic marketplace framework (Shopify/Amazon SP-API); (c) no work | Row 17; G-05 | `docs/ee-parity.md`; public replicability assessment (see [EE 20.0 Parity](ee-parity.md#method-evidence-and-limits)) |
-| P-03 | CRM Enterprise extras | (a) self-hosted lead scoring/distribution with AI gateway; (b) IAP lead generation out of scope only; (c) defer | Row 15; G-06 | `docs/ee-parity.md`; AI/website AI evaluation (2026-12-31) |
-| P-04 | Industry packages (20+) | (a) build original configuration bundles on demand; (b) wait for demand evidence; (c) out of scope | Row 34; G-08 | `docs/ee-parity.md`; inventory §6.2 |
-| P-05 | Non-Türkiye localizations/payroll/EDI | (a) pick next 1–2 countries (public-law specs + partners); (b) demand-driven Wave G; (c) out of scope for now | Row 33; G-07 | `docs/ee-parity.md`; `docs/roadmap.md` Wave G |
-| P-06 | Website AI scope | (a) SEO Fill with AI only (S, P1); (b) page-level AI assistant (M, P2); (c) full editor assistant (L); importer defer or fund | Row 8; G-04 | AI/website AI evaluation (2026-12-31) |
-| P-07 | Bank-sync / open-banking approach | (a) Wave F open-banking abstraction (provider contract); (b) file import only (current); (c) out of scope | Row 11/13; G-03 | accounting verification findings (2026-12-31) |
-| P-08 | Native mobile / push | (a) stay web-bridge only; (b) PWA push; (c) native app (out of scope per D-05) | Row 2/37; D-05 | `docs/roadmap.md` Wave D7; `docs/ee-parity.md` |
-| P-09 | IoT / hardware device list | (a) none until real device list; (b) WebSerial/scanner software path; (c) out of scope | Row 38; G-03/G-10 | `docs/roadmap.md`; §4(a) D-06 |
-| P-10 | Naming: canonical EE technical names vs `complete_*` for new accounting/statutory modules | Keep canonical where app-level; decide `complete_*` vs EE name for `account_budget`/`account_followup`/etc. | Row 12; 050 deferral note | `docs/roadmap.md` 050 row (`Naming ... is an owner decision`); `docs/status.md` |
-| P-11 | `account_reports` `excluded_journal_ids` vs CE `included_journal_ids` and consolidation menu visibility | (a) fix to CE semantics; (b) add Complete field; (c) leave menus hidden | Row 11 | accounting verification findings (2026-12-31) |
-| P-12 | `account_asset` EE niceties (pause/resume, revalue, no-depreciation, rate-based) | (a) build; (b) accept OCA parity; (c) defer | Row 10 | accounting verification findings (2026-12-31) |
-| P-13 | Sales quote extras: PDF quote builder and online quote signature (EE feature names; no public module name) | (a) verify against public docs/screenshots then build; (b) confirm absent from EE 20.0 and drop; (c) defer | Row 14 | public Odoo 20 feature list (no module name); repo grep 0 |
+Owner approved the recommended options for all pending decisions and set the AI provider profile. The pending list is closed; follow-ups are tracked below.
+
+| # | Decision | Owner decision (2027-01-02) | Follow-up |
+|---|---|---|---|
+| P-01 | Carrier connectors | Partner carrier APIs (DHL/FedEx/UPS/Sendcloud) stay out of scope; a generic OSS carrier framework (carrier interface, label/tracking import, self-hosted label templates) is a conditional Wave F item only when a concrete demand appears. | No batch-2 work; revisit on demand. |
+| P-02 | Marketplace connectors | Out of scope as partner services; no generic marketplace framework now. A single-real-seller spike can be evaluated later. | No work. |
+| P-03 | CRM Enterprise extras | Self-hosted lead scoring/distribution with the AI gateway is approved in principle (P2, scoped); IAP lead-generation/enrichment/autocomplete stays out of scope (D-02). | Scope in a later wave after batch 2. |
+| P-04 | Industry packages | Demand-driven original configuration bundles only; no speculative 20+ vertical builds. | Revisit on real demand. |
+| P-05 | Non-Türkiye localizations/payroll/EDI | Demand-driven Wave G; pick 1-2 countries with public-law specs + a real user/partner when demand appears. | No batch-2 work. |
+| P-06 | Website AI scope | SEO Fill with AI + transcription button now (P1); page-level AI assistant P2; website importer deferred (L, legal/ToS); full editor assistant not planned. | SEO + transcription in EE-2 AI web workstream. |
+| P-07 | Bank-sync / open banking | File import (OFX/QIF/CAMT/MT940) is the committed path; hosted bank sync and account_online_payment out of scope (D-03); only a conditional Wave F open-banking interface spike if a real bank/provider partner exists. | No work. |
+| P-08 | Native mobile / push | Web mobile bridge only; PWA/web push via social_push_notifications if push is needed; no native app. | No work. |
+| P-09 | IoT / hardware | No investment until a real device list exists; WebSerial/scanner software path only on demand. | No work. |
+| P-10 | Naming | Keep current convention: canonical EE technical names for EE application/bridge identity (data_merge, website_appointment, appointment_crm, appointment_hr_recruitment, ...); complete_* for original/statutory additions (complete_account_budget, complete_account_followup, complete_purchase_accountant, complete_mrp_accountant, complete_workcenter_costing, Turkish statutory modules). Mapping documented. | Apply to EE-2 modules. |
+| P-11 | Ledger semantics + Consolidation menus | Confirm the EE-1 batch 1 fixes: CE 20.0 included_journal_ids/journal_group_id semantics, active Consolidation submenu + migration 20.0.1.1.0, ledger-filter/menu tests; no extra excluded_journal_ids field. | Confirmed/closed. |
+| P-12 | account_asset EE niceties | Accept OCA account_asset_management as Covered (alternative); optionally add No Depreciation and rate-based straight-line later only on demand; no pause/revalue/multi-ledger asset rebuild. | No batch-2 work. |
+| P-13 | Sales quote extras | Run a verification spike against public Odoo 20 docs/CE first; build a scoped version only if real, otherwise drop. | Verification before any build. |
+
+### 4(b-2) AI platform decisions and provider profile (recorded 2027-01-02)
+
+| # | Decision | Owner decision / value |
+|---|---|---|
+| A-01 | AI provider | OpenRouter for AI calls (gateway provider = OpenRouter, base https://openrouter.ai/api/v1). |
+| A-02 | Model | Always DeepSeek V4.1 Flash 1214 on OpenRouter: deepseek/deepseek-v4.1-flash-1214 (text and reasoning model default). |
+| A-03 | Key handling | Owner key is stored in ~/openrouter_env.env as OPENROUTER_API_KEY; never commit/print it; production uses secret file/env; gateway tests mock. |
+| A-04 | Image generation | Deprioritized; may never be used; keep disabled/optional and do not invest in EE image-generation parity now. |
+| A-05 | AI P1 scope (EE-2) | AI fields, MCP server (Odoo), SEO Fill with AI, transcription button, gateway deployment smoke; OCR already covered. |
+| A-06 | AI P2 scope | Agents/skills/triggers + conversation store (after P1); no IAP/hosted AI; provider stays OpenRouter/DeepSeek. |
+| A-07 | EE-2 scope | Approved: remaining appointment/holiday/subscription bridges, website_sign, Data Merge UI browser test + data_merge_stock_account, AI P1; optional currency providers/asset methods later on demand. |
 
 ### 4(c) Beyond EE (not parity; do not count as EE coverage)
 
