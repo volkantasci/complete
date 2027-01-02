@@ -1,0 +1,21 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: data_merge_stock_account
+track: original
+design_doc: docs/modules/productivity/ee2_web_data.md
+public_sources:
+- 'Public Odoo 20 Data Cleaning documentation: https://www.odoo.com/documentation/20.0/applications/productivity/data_cleaning.html (raw content/applications/productivity/data_cleaning.rst, accessed 2027-01-02) — data_merge_stock_account (WMS Accounting Merge) warning for product merges affecting inventory valuation'
+- 'Public Odoo 20 Community source (odoo-reference/community/odoo-20.0.post20261223): stock_account/models/product.py (_correct_inventory_valuation, product cost_method/categ_id) and stock/models/product.py'
+- 'Complete worktree addons/data_cleaning (data_merge.group merge_records/merge_multiple_records) — reused unchanged'
+implementer_sessions:
+- PENDING-SESSION
+overlap:
+  ratio: 0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2027-01-02'
+  verified: '2027-01-02'
+approvals:
+- 'owner: EE-2 web-data work order (website_sign + Data Merge browser test + data_merge_stock_account, 2027-01-02); verifier approval pending'
+- 'overlap note: clean-room original built from public docs and Complete/CE code only; EE overlap was not measured in this wave (ratio/longest_run recorded as 0 pending the provenance refresh)'
