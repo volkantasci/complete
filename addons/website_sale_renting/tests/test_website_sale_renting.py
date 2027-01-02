@@ -128,14 +128,26 @@ class TestWebsiteSaleRenting(HttpCase):
             rec = Module.search([("name", "=", "website_appointment")], limit=1)
             self.assertTrue(rec, "Missing website_appointment")
             self.assertEqual(rec.state, "installed", "Expected website_appointment installed")
+        # EE-2 delivered website_appointment_crm (with appointment_crm) and
+        # website_sale_renting_planning (with planning); they are no longer deferred.
+        if appointment_installed and Module.search_count(
+            [("name", "=", "appointment_crm"), ("state", "=", "installed")]
+        ):
+            rec = Module.search([("name", "=", "website_appointment_crm")], limit=1)
+            self.assertTrue(rec, "Missing website_appointment_crm")
+            self.assertEqual(rec.state, "installed", "Expected website_appointment_crm installed")
+        if Module.search_count([("name", "=", "planning"), ("state", "=", "installed")]):
+            rec = Module.search([("name", "=", "website_sale_renting_planning")], limit=1)
+            self.assertTrue(rec, "Missing website_sale_renting_planning")
+            self.assertEqual(
+                rec.state, "installed", "Expected website_sale_renting_planning installed"
+            )
         deferred = (
             "website_appointment_account_payment",
-            "website_appointment_crm",
             "website_appointment_sale",
             "website_appointment_sale_project",
             "website_sale_stock_renting",
             "website_sale_collect_renting",
-            "website_sale_renting_planning",
             "website_sale_enterprise",
             "website_event_social",
             "website_event_track_social",
@@ -485,4 +497,3 @@ class TestWebsiteSaleRenting(HttpCase):
         cart.order_line.write({"product_uom_qty": 1})
         self.assertIn(self.min_rental.name, cart._get_rental_dates_error_message())
         self.assertIn("too short", cart._get_rental_dates_error_message())
-
