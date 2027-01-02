@@ -9,7 +9,7 @@ public_sources:
   - 'Public Odoo 20 CE source: project/models/project_project.py (account_id), project/models/account_analytic_account.py (project_ids, project_count), sale_project/models/sale_order.py (project_id, project_ids), analytic/models/analytic_mixin.py (analytic_distribution)'
   - 'Complete worktree: addons/sale_subscription/models/sale_order.py (is_subscription, plan_id, subscription_state), addons/sale_subscription/models/sale_order_line.py'
 implementer_sessions:
-  - PENDING-SESSION
+  - PENDING-SESSION (ee2-subscription-bridges-3; UUID not exposed by runtime)
 overlap:
   ratio: 0.0
   longest_run: 0
@@ -25,4 +25,6 @@ dates:
 approvals:
   - 'implementer: clean-room from public Odoo 20 docs, public CE source and worktree only; new auto_install bridge; no edits to complete/, other worktrees or existing addons'
   - 'woa: run 20270102-112828-fc989f is supervisor-managed; implementer did not run woa'
+  - 'tests: PASS - fresh DB test_ee2_subbridge_3: 0 failed, 0 errors of 11 tests (project_sale_subscription 7 + website_sale_renting_planning 4 of the 6 stats lines incl. web 6); both bridges installed alongside project, sale_subscription, sale_project, website_sale_renting, planning'
+  - 'gate: PASS - make gate (ruff, pytest 781 passed, check_headers, check_manifests, check_sources, check_provenance, check_docs_links)'
   - 'i18n: NOT DONE (tr.po deferred)'
