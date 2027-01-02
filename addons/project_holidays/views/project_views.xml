@@ -1,0 +1,39 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="edit_project_time_off" model="ir.ui.view">
+        <field name="name">project.project.form.time.off</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_tasks']" position="after">
+                <button class="oe_stat_button" type="object" name="action_view_time_off" icon="fa-calendar"
+                        invisible="time_off_count == 0 and not user_id">
+                    <field name="time_off_count" widget="statinfo" string="Time Off"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_form_time_off" model="ir.ui.view">
+        <field name="name">project.task.form.time.off</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@name='warning_section']" position="after">
+                <div class="alert alert-warning d-flex align-items-center gap-2 m-3 o_task_time_off_warning" role="alert"
+                     invisible="not time_off_warning">
+                    <i class="oi" data-icon="warning" title="Warning"/>
+                    <span><field nolabel="1" readonly="1" name="time_off_warning"/></span>
+                    <field invisible="1" name="time_off_count"/>
+                </div>
+            </xpath>
+            <xpath expr="//span[@id='end_button_box']" position="before">
+                <button name="action_view_time_off" type="object" class="oe_stat_button" icon="fa-calendar"
+                        invisible="time_off_count == 0">
+                    <field name="time_off_count" widget="statinfo" string="Time Off"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

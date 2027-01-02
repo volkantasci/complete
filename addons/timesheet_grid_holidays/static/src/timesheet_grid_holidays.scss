@@ -1,0 +1,19 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.o_grid_time_off {
+    background-color: rgba(var(--o-brand-primary-rgb, 113, 75, 103), 0.12);
+    border-radius: 6px;
+    padding: 0 3px;
+}
+
+.o_grid_time_off_requested {
+    background-image: repeating-linear-gradient(
+        135deg,
+        rgba(var(--o-brand-primary-rgb, 113, 75, 103), 0.16) 0 3px,
+        transparent 3px 6px
+    );
+}
+
+.o_grid_time_off_holiday {
+    font-weight: 600;
+}
