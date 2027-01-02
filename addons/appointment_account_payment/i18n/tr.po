@@ -1,0 +1,226 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* appointment_account_payment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: appointment_account_payment
+msgid ") is paid."
+msgstr ") ödendiğinde."
+
+#. module: appointment_account_payment
+msgid "A booker contact is required to invoice an appointment."
+msgstr "Bir randevuyu faturalamak için rezervasyonu yapan bir cari gerekir."
+
+#. module: appointment_account_payment
+msgid "Appointment Account Payment"
+msgstr "Randevu Hesap Ödemesi"
+
+#. module: appointment_account_payment
+msgid "Appointments: confirm paid bookings"
+msgstr "Randevular: ödenen rezervasyonları onayla"
+
+#. module: appointment_account_payment
+msgid "Booking Fees"
+msgstr "Rezervasyon Ücreti"
+
+#. module: appointment_account_payment
+msgid "Booking Invoice"
+msgstr "Rezervasyon Faturası"
+
+#. module: appointment_account_payment
+msgid "Booking Payment"
+msgstr "Rezervasyon Ödemesi"
+
+#. module: appointment_account_payment
+msgid "Booking Product"
+msgstr "Rezervasyon Ürünü"
+
+#. module: appointment_account_payment
+msgid "Booking Product Currency"
+msgstr "Rezervasyon Ürünü Kur"
+
+#. module: appointment_account_payment
+msgid "Booking fee charged when a customer books an appointment with up-front payment."
+msgstr "Müşteri ön ödemeli bir randevu rezerve ettiğinde alınan rezervasyon ücreti."
+
+#. module: appointment_account_payment
+msgid "Complete the payment to confirm this appointment."
+msgstr "Bu randevuyu onaylamak için ödemeyi tamamlayın."
+
+#. module: appointment_account_payment
+msgid "Configure Payment Providers"
+msgstr "Ödeme Sağlayıcılarını Yapılandır"
+
+#. module: appointment_account_payment
+msgid "Configure accounting before booking appointments that require payment."
+msgstr "Ödeme gerektiren randevuları rezerve etmeden önce muhasebeyi yapılandırın."
+
+#. module: appointment_account_payment
+msgid "False"
+msgstr "Yanlış"
+
+#. module: appointment_account_payment
+msgid "No payment required"
+msgstr "Ödeme gerekmiyor"
+
+#. module: appointment_account_payment
+msgid "Paid"
+msgstr "Ödendi"
+
+#. module: appointment_account_payment
+msgid "Paid booking."
+msgstr "Ödenmiş rezervasyon."
+
+#. module: appointment_account_payment
+msgid "Pay Now"
+msgstr "Şimdi Öde"
+
+#. module: appointment_account_payment
+msgid "Payment Pending"
+msgstr "Ödeme Bekliyor"
+
+#. module: appointment_account_payment
+msgid "Payment pending"
+msgstr "Ödeme bekliyor"
+
+#. module: appointment_account_payment
+msgid "Payment pending."
+msgstr "Ödeme bekliyor."
+
+#. module: appointment_account_payment
+msgid "Payment received for booking invoice %s."
+msgstr "Rezervasyon faturası %s için ödeme alındı."
+
+#. module: appointment_account_payment
+msgid "Require an up-front payment before confirming an appointment booking"
+msgstr "Bir randevu rezervasyonunu onaylamadan önce ön ödeme gerektir"
+
+#. module: appointment_account_payment
+msgid "Require customers to pay at the time of booking."
+msgstr "Müşterilerin rezervasyon anında ödeme yapmasını ister."
+
+#. module: appointment_account_payment
+msgid "Select a Booking Product when Up-front Payment is enabled."
+msgstr "Ön Ödeme etkinken bir Rezervasyon Ürünü seçin."
+
+#. module: appointment_account_payment
+msgid "Service product charged for the booking; its sales price is the booking fee."
+msgstr "Rezervasyon için ücretlendirilen hizmet ürünü; satış fiyatı rezervasyon ücretidir."
+
+#. module: appointment_account_payment
+msgid ""
+"The booking is confirmed once the booking fee\n"
+"                ("
+msgstr ""
+"Rezervasyon ücreti ödendiğinde rezervasyon onaylanır\n"
+"                ("
+
+#. module: appointment_account_payment
+msgid "The booking payment must be completed before the appointment can be confirmed."
+msgstr "Randevu onaylanmadan önce rezervasyon ödemesi tamamlanmalıdır."
+
+#. module: appointment_account_payment
+msgid "This appointment has already been paid and can no longer be cancelled online."
+msgstr "Bu randevu zaten ödendi ve artık çevrimiçi iptal edilemez."
+
+#. module: appointment_account_payment
+msgid "True"
+msgstr "Doğru"
+
+#. module: appointment_account_payment
+msgid "Up-front Payment"
+msgstr "Ön Ödeme"
+
+#. module: appointment_account_payment
+msgid "Up-front payment required."
+msgstr "Ön ödeme gerekli."
+
+#. module: appointment_account_payment
+msgid "code"
+msgstr "kod"
+
+#. module: appointment_account_payment
+msgid "minutes"
+msgstr "dakika"
+
+#. module: appointment_account_payment
+msgid "service"
+msgstr "hizmet"
+
+#. module: appointment_account_payment
+msgid ""
+"# Appointment Account Payment (`appointment_account_payment`)\n"
+"\n"
+"Clean-room AGPL-3.0-only bridge that brings the documented **Up-front Payment** option to Queen/Complete appointments using standard Community accounting and payment modules.\n"
+"\n"
+"## Features\n"
+"- `Up-front Payment` (`has_payment_step`) checkbox on the appointment type Options tab, with a `Booking Product` service product selector and a `Configure Payment Providers` link.\n"
+"- A default `Booking Fees` service product (price 50, no default taxes) is created on install and preselected for new appointment types.\n"
+"- Bookings of an up-front payment type stay `Request` until paid:\n"
+"  - A posted customer invoice (`account.move`) is created for the booking fee on the booker contact; the service is charged per seat when `Manage Capacities` is on, otherwise once per booking.\n"
+"  - Confirming a booking (`Confirm`, `action_set_appointment_booked`) before the invoice is paid raises a validation error.\n"
+"  - The public confirmation page shows a `Payment pending` banner with a `Pay Now` button that opens the invoice portal page (`/my/invoices/<id>?access_token=...`).\n"
+"  - The public booking submit redirects the customer straight to that invoice portal page when the type requires payment; the appointment itself is already created (pending).\n"
+"  - When the invoice is paid (portal payment transaction post-processing, or the 5-minute cron `Appointments: confirm paid bookings`), the booking is confirmed (`Booked`) and a chatter note is posted.\n"
+"  - Paid bookings cannot be cancelled online (`state=paid_locked` warning on the confirmation page); the appointment remains active.\n"
+"- Backend appointment form shows the `Booking Payment` status, the booking invoice and a `Pay Now` button.\n"
+"\n"
+"## Dependencies\n"
+"`appointment`, `account_payment` (which pulls `account` and `payment`). `auto_install` when both are installed.\n"
+"\n"
+"## Verification\n"
+"Fresh-DB tests: `--test-tags /appointment_account_payment` (see `tests/test_appointment_account_payment.py`): option/product/default data and form hooks, missing-product validation, invoice creation and booking blocking, free type without invoice, paid-booking confirmation via payment register and cron, capacity per-seat pricing, and an HTTP end-to-end booking -> invoice redirect -> portal payment -> confirmation/cancel lock flow.\n"
+"\n"
+"## Limitations\n"
+"- Online payment requires a configured, published payment provider (e.g. Stripe, PayPal, Demo); offline payments use the standard invoice registration (`Register Payment`) which does not auto-confirm until the invoice is posted as paid and the cron/transaction hook runs.\n"
+"- Booking product must be a service with `sale_ok` and `service_tracking = 'no'`; other service-tracking products (events, project tasks, etc.) are excluded by the field domain.\n"
+"- The invoice uses the product's standard taxes and the company's standard accounts; no per-appointment tax or discount override is provided.\n"
+"- Price is read from the product's sales price at booking time; changing the product price later does not re-bill existing invoices. Multi-currency relies on the product currency.\n"
+"- The booking is created as a pending appointment and holds its slot while payment is pending; abandoned unpaid bookings must be cancelled manually (no automatic expiry).\n"
+"- Refunds are standard account refunds; paid bookings stay confirmed after a refund (manual status action required).\n"
+"- Cancelling a paid booking online is blocked; staff can still cancel from the backend (a backend cancellation does not automatically issue a refund)."
+msgstr ""
+"# Randevu Hesap Ödemesi (`appointment_account_payment`)\n"
+"\n"
+"Belgelenmiş **Ön Ödeme** seçeneğini standart Community muhasebe ve ödeme modüllerini kullanarak Queen/Complete randevularına taşıyan temiz oda AGPL-3.0-only köprü.\n"
+"\n"
+"## Özellikler\n"
+"- Randevu türü Seçenekler sekmesinde `Ön Ödeme` (`has_payment_step`) onay kutusu, bir `Rezervasyon Ürünü` hizmet ürünü seçicisi ve bir `Ödeme Sağlayıcılarını Yapılandır` bağlantısı.\n"
+"- Kurulumda bir varsayılan `Rezervasyon Ücreti` hizmet ürünü (fiyat 50, varsayılan vergi yok) oluşturulur ve yeni randevu türleri için önceden seçilir.\n"
+"- Ön ödemeli bir türün rezervasyonları ödenene kadar `Request` durumunda kalır:\n"
+"  - Rezervasyonu yapan caride rezervasyon ücreti için onaylanmış bir müşteri faturası (`account.move`) oluşturulur; `Manage Capacities` açıkken hizmet koltuk başına, aksi halde rezervasyon başına bir kez ücretlendirilir.\n"
+"  - Fatura ödenmeden bir rezervasyonu onaylamak (`Confirm`, `action_set_appointment_booked`) bir doğrulama hatası yükseltir.\n"
+"  - Herkese açık onay sayfası, fatura portal sayfasını (`/my/invoices/<id>?access_token=...`) açan bir `Pay Now` düğmesiyle bir `Payment pending` bandı gösterir.\n"
+"  - Tür ödeme gerektirdiğinde herkese açık rezervasyon gönderimi müşteriyi doğrudan o fatura portal sayfasına yönlendirir; randevunun kendisi zaten (beklemede) oluşturulmuştur.\n"
+"  - Fatura ödendiğinde (portal ödeme işlemi sonrası işleme, ya da 5 dakikalık cron `Appointments: confirm paid bookings`), rezervasyon onaylanır (`Booked`) ve bir günlük notu yayınlanır.\n"
+"  - Ödenmiş rezervasyonlar çevrimiçi iptal edilemez (onay sayfasında `state=paid_locked` uyarısı); randevu etkin kalır.\n"
+"- Arka uç randevu formu `Booking Payment` durumunu, rezervasyon faturasını ve bir `Pay Now` düğmesini gösterir.\n"
+"\n"
+"## Bağımlılıklar\n"
+"`appointment`, `account_payment` (`account` ve `payment` modüllerini de çeker). İkisi de kurulduğunda `auto_install`.\n"
+"\n"
+"## Doğrulama\n"
+"Yeni veritabanı testleri: `--test-tags /appointment_account_payment` (bkz. `tests/test_appointment_account_payment.py`): seçenek/ürün/varsayılan veri ve form kancaları, eksik ürün doğrulaması, fatura oluşturma ve rezervasyon engelleme, faturasız ücretsiz tür, ödeme kaydı ve cron ile ödenmiş rezervasyon onayı, kapasite başına koltuk fiyatlandırması ve uçtan uca HTTP rezervasyon -> fatura yönlendirme -> portal ödeme -> onay/iptal kilidi akışı.\n"
+"\n"
+"## Sınırlamalar\n"
+"- Çevrimiçi ödeme, yapılandırılmış ve yayımlanmış bir ödeme sağlayıcısı gerektirir (örn. Stripe, PayPal, Demo); çevrimdışı ödemeler, fatura ödendi olarak onaylanana ve cron/işlem kancası çalışana kadar otomatik onaylamayan standart fatura kaydını (`Register Payment`) kullanır.\n"
+"- Rezervasyon ürünü `sale_ok` ve `service_tracking = 'no'` olan bir hizmet olmalıdır; diğer hizmet izleme ürünleri (etkinlikler, proje görevleri vb.) alan tanım kümesiyle hariç tutulur.\n"
+"- Fatura ürünün standart vergilerini ve firmanın standart hesaplarını kullanır; randevu başına vergi veya indirim geçersiz kılması sunulmaz.\n"
+"- Fiyat, rezervasyon anında ürünün satış fiyatından okunur; ürün fiyatını sonradan değiştirmek mevcut faturaları yeniden faturalandırmaz. Çoklu kur, ürün kuruna dayanır.\n"
+"- Rezervasyon, beklemede bir randevu olarak oluşturulur ve ödeme beklemedeyken yerini tutar; terk edilmiş ödenmemiş rezervasyonlar elle iptal edilmelidir (otomatik süre sonu yoktur).\n"
+"- İadeler standart hesap iadeleridir; ödenmiş rezervasyonlar bir iadeden sonra onaylı kalır (elle durum işlemi gerekir).\n"
+"- Ödenmiş bir rezervasyonu çevrimiçi iptal etmek engellenir; personel arka uçtan yine iptal edebilir (arka uç iptali otomatik olarak iade oluşturmaz)."
+

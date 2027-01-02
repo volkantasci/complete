@@ -1,0 +1,207 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: website_sign
+msgid "Allow visitors to request a signature from the website page."
+msgstr "Ziyaretçilerin web sitesi sayfasından imza talep etmesine izin verir."
+
+#. module: website_sign
+msgid "Choose a document, tell us who you are, and open the secure signing page."
+msgstr "Bir belge seçin, kim olduğunuzu bildirin ve güvenli imzalama sayfasını açın."
+
+#. module: website_sign
+msgid "Document"
+msgstr "Belge"
+
+#. module: website_sign
+msgid "Document Source"
+msgstr "Belge Kaynağı"
+
+#. module: website_sign
+msgid "Email"
+msgstr "E-posta"
+
+#. module: website_sign
+msgid "Existing signature template reused for website requests."
+msgstr "Web sitesi talepleri için yeniden kullanılan mevcut imza şablonu."
+
+#. module: website_sign
+msgid "Full name"
+msgstr "Tam ad"
+
+#. module: website_sign
+msgid "I agree to sign this document electronically."
+msgstr "Bu belgeyi elektronik olarak imzalamayı kabul ediyorum."
+
+#. module: website_sign
+msgid "Let website visitors request an electronic signature from /sign/request"
+msgstr "Web sitesi ziyaretçilerinin /sign/request üzerinden elektronik imza talep etmesine izin verir"
+
+#. module: website_sign
+msgid "No signature documents are available yet."
+msgstr "Henüz imza belgesi yok."
+
+#. module: website_sign
+msgid "Open signing page"
+msgstr "İmzalama Sayfasını Aç"
+
+#. module: website_sign
+msgid "Open the signing page"
+msgstr "İmzalama sayfasını aç"
+
+#. module: website_sign
+msgid "PDF document offered for signature on the website."
+msgstr "Web sitesinde imzaya sunulan PDF belgesi."
+
+#. module: website_sign
+msgid "Please sign %(document)s"
+msgstr "Lütfen %(document)s belgesini imzalayın"
+
+#. module: website_sign
+msgid "Reference"
+msgstr "Referans"
+
+#. module: website_sign
+msgid "Request an electronic signature"
+msgstr "Elektronik imza talep et"
+
+#. module: website_sign
+msgid "Request electronic signatures for any website document from a public form"
+msgstr "Herkese açık bir formdan herhangi bir web sitesi belgesi için elektronik imza talep edin"
+
+#. module: website_sign
+msgid "Select a document…"
+msgstr "Bir belge seçin…"
+
+#. module: website_sign
+msgid "Select the signature template used for the website request."
+msgstr "Web sitesi talebi için kullanılan imza şablonunu seçin."
+
+#. module: website_sign
+msgid "Signature Template"
+msgstr "İmza Şablonu"
+
+#. module: website_sign
+msgid "Signature requests are currently disabled."
+msgstr "İmza talepleri şu anda devre dışı."
+
+#. module: website_sign
+msgid "Upload a website document for the signature request template."
+msgstr "İmza talep şablonu için bir web sitesi belgesi yükleyin."
+
+#. module: website_sign
+msgid "Visitor"
+msgstr "Ziyaretçi"
+
+#. module: website_sign
+msgid "Website"
+msgstr "Web Sitesi"
+
+#. module: website_sign
+msgid "Website Sign"
+msgstr "Web Sitesi İmza"
+
+#. module: website_sign
+msgid "Website Signature Request Template"
+msgstr "Web Sitesi İmza Talep Şablonu"
+
+#. module: website_sign
+msgid "Website Signature Requests"
+msgstr "Web Sitesi İmza Talepleri"
+
+#. module: website_sign
+msgid "Website documents create a one-time sign template from the file stored on the website page; Signature Templates reuse an existing sign template."
+msgstr "Web sitesi belgeleri, web sitesi sayfasında saklanan dosyadan tek kullanımlık bir imza şablonu oluşturur; İmza Şablonları mevcut bir imza şablonunu yeniden kullanır."
+
+#. module: website_sign
+msgid "Your document is ready"
+msgstr "Belgeniz hazır"
+
+#. module: website_sign
+msgid "Your document is ready to sign"
+msgstr "Belgeniz imzalamaya hazır"
+
+#. module: website_sign
+msgid "has been prepared for you."
+msgstr "sizin için hazırlandı."
+
+#. module: website_sign
+msgid ""
+"# Website Sign (`website_sign`)\n"
+"\n"
+"Auto-installed bridge (`depends: website, sign`) that exposes an electronic-signature\n"
+"request flow on the public website, reusing Complete's `sign` module end to end.\n"
+"\n"
+"## What it does\n"
+"\n"
+"- Adds a **website sign template** registry (`website.sign.template`) where staff choose\n"
+"  what a visitor may request: either an existing `sign.template` or a PDF stored on the\n"
+"  entry (`origin = website`), which becomes a one-time sign template for that visitor.\n"
+"- Installs the public page **`/sign/request`** (website page `website_sign.website_sign_request_page_record`):\n"
+"  the visitor selects the document, enters full name and email, accepts the e-signature\n"
+"  terms and submits. Odoo creates a partner, a `sign.request` (no invitation email needed)\n"
+"  and redirects to the **existing public signer page** `/sign/document/<id>/<token>`.\n"
+"- Seeds one published entry (\"Standard agreement\") with a generated sample PDF and a\n"
+"  signature field on page 1, so the flow works out of the box.\n"
+"- Exposes the Settings toggle **Website Signature Requests**\n"
+"  (`ir.config_parameter` key `website_sign.enabled`, default on) under Sign Settings;\n"
+"  when disabled the page and POST both refuse to create requests.\n"
+"- Validation errors are rendered on the page (missing name/email, invalid email, terms not\n"
+"  accepted, no document chosen); no sign request is created on invalid input.\n"
+"\n"
+"## Interpretation and limits\n"
+"\n"
+"- The old Enterprise `website_sign` module is not public; this is a clean-room implementation\n"
+"  of the public documented behaviour \"sign documents online\" plus a website surface. It does\n"
+"  not clone any private Enterprise screens or models.\n"
+"- Only a website *request* surface is added; the signing canvas, audit log and portal\n"
+"  `/my/signatures` list come unchanged from the `sign` module.\n"
+"- Email sending of the invitation is suppressed for website requests (`no_sign_mail`): the\n"
+"  visitor opens the signing page immediately from the confirmation page.\n"
+"- The seeded entry is created at install time; creating further entries from the backend UI is\n"
+"  deliberately minimal (model + access rules only, no custom backend menu).\n"
+"- `i18n/tr.po` is NOT DONE in this time-box.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`"
+msgstr ""
+"# Web Sitesi İmza (`website_sign`)\n"
+"\n"
+"Herkese açık web sitesinde elektronik imza talebi akışı sunan otomatik kurulan köprü (`depends: website, sign`), Complete'in `sign` modülünü baştan sona yeniden kullanır.\n"
+"\n"
+"## Ne yapar\n"
+"\n"
+"- Personelin bir ziyaretçinin talep edebileceğini seçtiği bir **web sitesi imza şablonu** kayıt defteri (`website.sign.template`) ekler: mevcut bir `sign.template` ya da kayda kayıtlı bir PDF (`origin = website`), o ziyaretçi için tek kullanımlık bir imza şablonu haline gelir.\n"
+"- Herkese açık **`/sign/request`** sayfasını (web sitesi sayfası `website_sign.website_sign_request_page_record`) kurar: ziyaretçi belgeyi seçer, tam adını ve e-postasını girer, e-imza şartlarını kabul eder ve gönderir. Odoo bir cari oluşturur, bir `sign.request` oluşturur (davet e-postası gerekmez) ve **mevcut herkese açık imzalayan sayfasına** `/sign/document/<id>/<token>` yönlendirir.\n"
+"- Oluşturulmuş örnek bir PDF ve 1. sayfada bir imza alanıyla bir yayımlanmış kayıt (\"Standart sözleşme\") ekler, böylece akış kutudan çıktığı gibi çalışır.\n"
+"- İmza Ayarları altında **Web Sitesi İmza Talepleri** ayar düğmesini sunar (`ir.config_parameter` anahtarı `website_sign.enabled`, varsayılan açık); devre dışı bırakıldığında sayfa ve POST talebi oluşturmayı reddeder.\n"
+"- Doğrulama hataları sayfada gösterilir (eksik ad/e-posta, geçersiz e-posta, şartlar kabul edilmedi, belge seçilmedi); geçersiz girdide imza talebi oluşturulmaz.\n"
+"\n"
+"## Yorum ve sınırlar\n"
+"\n"
+"- Eski Enterprise `website_sign` modülü herkese açık değildir; bu, kamuya açık belgelenmiş \"belgeleri çevrimiçi imzala\" davranışının ve bir web sitesi yüzeyinin temiz oda uygulamasıdır. Özel hiçbir Enterprise ekranını veya modelini kopyalamaz.\n"
+"- Yalnızca bir web sitesi *talep* yüzeyi eklenir; imzalama tuvali, denetim günlüğü ve portal `/my/signatures` listesi `sign` modülünden değişmeden gelir.\n"
+"- Web sitesi talepleri için davet e-postası gönderimi engellenir (`no_sign_mail`): ziyaretçi imzalama sayfasını onay sayfasından hemen açar.\n"
+"- Eklenen kayıt kurulum sırasında oluşturulur; arka uç arayüzünden daha fazla kayıt oluşturmak kasıtlı olarak en aza indirilmiştir (yalnızca model + erişim kuralları, özel arka uç menüsü yok).\n"
+"- `i18n/tr.po` bu zaman aralığında YAPILMADI (NOT DONE).\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`"
+

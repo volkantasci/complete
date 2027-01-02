@@ -1,0 +1,147 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* planning_holidays
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: planning_holidays
+msgid "%(name)s has time off during this shift: %(leave_type)s from %(start)s to %(end)s (not yet approved)."
+msgstr "%(name)s bu vardiyada izinde: %(start)s - %(end)s arası %(leave_type)s (henüz onaylanmadı)."
+
+#. module: planning_holidays
+msgid "%(name)s has time off during this shift: %(leave_type)s from %(start)s to %(end)s."
+msgstr "%(name)s bu vardiyada izinde: %(start)s - %(end)s arası %(leave_type)s."
+
+#. module: planning_holidays
+msgid "%(name)s's %(leave_type)s was approved and overlaps this shift. Reassign it or turn it into an open shift."
+msgstr "%(name)s kişisinin %(leave_type)s talebi onaylandı ve bu vardiyayla çakışıyor. Vardiyayı yeniden atayın veya açık vardiyaya dönüştürün."
+
+#. module: planning_holidays
+msgid "Approved or requested time off (or a public holiday) overlapping this shift."
+msgstr "Bu vardiyayla çakışan onaylı ya da talep edilen izin (veya resmi tatil)."
+
+#. module: planning_holidays
+msgid "On Time Off"
+msgstr "İzinde"
+
+#. module: planning_holidays
+msgid "Planning Time Off"
+msgstr "Planlama İzni"
+
+#. module: planning_holidays
+msgid "Public holiday"
+msgstr "Resmi tatil"
+
+#. module: planning_holidays
+msgid "Show time off and public holidays on the planning schedule and warn on overlaps"
+msgstr "İzinleri ve resmi tatilleri planlama çizelgesinde gösterir ve çakışmalarda uyarır"
+
+#. module: planning_holidays
+msgid "Time Off"
+msgstr "İzin"
+
+#. module: planning_holidays
+msgid "Time Off Requested"
+msgstr "İzin Talebi"
+
+#. module: planning_holidays
+msgid "Time Off Warning"
+msgstr "İzin Uyarısı"
+
+#. module: planning_holidays
+msgid "Warning"
+msgstr "Uyarı"
+
+#. module: planning_holidays
+msgid "Warning listing the time off of the assigned people during this shift."
+msgstr "Bu vardiya sırasında atanan kişilerin izinlerini listeleyen uyarı."
+
+#. module: planning_holidays
+msgid "on_time_off == 'approved'"
+msgstr "on_time_off == 'approved'"
+
+#. module: planning_holidays
+msgid "on_time_off == 'requested'"
+msgstr "on_time_off == 'requested'"
+
+#. module: planning_holidays
+msgid "overlap_slot_count > 0 or on_time_off == 'approved'"
+msgstr "overlap_slot_count > 0 or on_time_off == 'approved'"
+
+#. module: planning_holidays
+msgid "publication_warning or time_off_warning or (request_to_switch and not is_past) or resources_without_correct_role_count > 0"
+msgstr "publication_warning or time_off_warning or (request_to_switch and not is_past) or resources_without_correct_role_count > 0"
+
+#. module: planning_holidays
+msgid ""
+"# Planning Time Off (`planning_holidays`)\n"
+"\n"
+"Auto-installed bridge linking **Planning** (`planning`) and **Time Off** (`hr_holidays`).\n"
+"The Planning app takes employee time off and public holidays into account when shifts are\n"
+"planned, and warns planners when a shift overlaps them.\n"
+"\n"
+"## Capabilities\n"
+"\n"
+"- `planning.slot.on_time_off` (`On Time Off`): approved or requested time off, or a company\n"
+"  public holiday, overlapping the shift. It is stored and searchable, so the shifts list shows\n"
+"  an `On Time Off` badge column and the search view has an `On Time Off` filter.\n"
+"- `planning.slot.time_off_warning`: a sentence per assigned employee on time off during the\n"
+"  shift, e.g. `Name has time off during this shift: Leave type from start to end.` with\n"
+"  `(not yet approved)` appended for pending requests. The shift form shows it as a warning\n"
+"  banner, the kanban card as a warning line, and the gantt pills get the warning decoration.\n"
+"- `planning.slot.get_gantt_data` also returns `time_offs`: per-resource approved, requested and\n"
+"  public-holiday intervals for the displayed window. The Planning gantt shades the requested\n"
+"  (not yet approved) time off with a hatched overlay; approved time off and public holidays keep\n"
+"  the calendar's unavailability shading.\n"
+"- Approving a time off request posts a note on each overlapping shift when the shift has a\n"
+"  chatter (`planning_field_service` adds `mail.thread`); otherwise the overlap is still flagged\n"
+"  by the computed fields above.\n"
+"\n"
+"## Notes\n"
+"\n"
+"- Approved time off and public holidays are read from the employee's resource calendar leaves\n"
+"  (already subtracted from Planning's allocated time and available hours by CE/Complete) plus\n"
+"  the `hr.leave` requests of the shift's employees.\n"
+"- Pending requests do not reduce allocated time; they only raise the warning and the hatched\n"
+"  overlay.\n"
+"- The gantt hatching is client-side (`static/src/planning_holidays_gantt.js`); the server\n"
+"  payload is covered by Python tests and the view/model wiring is covered by list/search/form\n"
+"  arch assertions.\n"
+"\n"
+"## License\n"
+"\n"
+"`AGPL-3.0-only`"
+msgstr ""
+"# Planlama İzni (`planning_holidays`)\n"
+"\n"
+"**Planlama** (`planning`) ve **İzin** (`hr_holidays`) uygulamalarını bağlayan otomatik kurulum köprüsü. Planlama uygulaması vardiyalar planlanırken çalışan izinlerini ve resmi tatilleri dikkate alır ve bir vardiya bunlarla çakıştığında planlamacıları uyarır.\n"
+"\n"
+"## Yetenekler\n"
+"\n"
+"- `planning.slot.on_time_off` (`İzinde`): vardiyayla çakışan onaylı veya talep edilen izin ya da firma resmi tatili. Saklanır ve aranabilir; böylece vardiyalar listesi bir `İzinde` rozet sütunu ve arama görünümü bir `İzinde` filtresi gösterir.\n"
+"- `planning.slot.time_off_warning`: vardiya sırasında izinde olan her atanan çalışan için bir cümle, örn. `Name has time off during this shift: Leave type from start to end.` ve bekleyen talepler için sona `(not yet approved)` eklenir. Vardiya formu bunu uyarı bandı olarak, kanban kartı uyarı satırı olarak ve gantt hapları uyarı süslemesiyle gösterir.\n"
+"- `planning.slot.get_gantt_data` ayrıca `time_offs` döndürür: gösterilen pencere için kaynak başına onaylı, talep edilen ve resmi tatil aralıkları. Planlama gantt'i talep edilen (henüz onaylanmamış) izinleri çapraz kaplamayla gölgeler; onaylı izinler ve resmi tatiller takvimin ulaşılamazlık gölgelemesini korur.\n"
+"- Bir izin talebini onaylamak, vardiyada bir günlük (chatter) varsa her çakışan vardiyaya bir not yayınlar (`planning_field_service` `mail.thread` ekler); aksi halde çakışma yine yukarıdaki hesaplanan alanlarla işaretlenir.\n"
+"\n"
+"## Notlar\n"
+"\n"
+"- Onaylı izinler ve resmi tatiller, çalışanın kaynak takvimi izin kayıtlarından (CE/Complete tarafından Planlama'nın ayrılan zamanından ve kullanılabilir saatlerinden zaten düşülmüştür) ve vardiya çalışanlarının `hr.leave` taleplerinden okunur.\n"
+"- Bekleyen talepler ayrılan zamanı azaltmaz; yalnızca uyarıyı ve çapraz kaplamayı yükseltir.\n"
+"- Gantt çaprazlaması istemci tarafındadır (`static/src/planning_holidays_gantt.js`); sunucu yükü Python testleriyle, görünüm/model bağlantısı ise liste/arama/form arch doğrulamalarıyla kapsanır.\n"
+"\n"
+"## Lisans\n"
+"\n"
+"`AGPL-3.0-only`"
+
